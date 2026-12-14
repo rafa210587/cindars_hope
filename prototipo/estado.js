@@ -80,6 +80,15 @@
   }
   function validInventory(s,loading=false){
     const v=s.village||{},a=s.adv||{};
+    if(v.party!=null||v.outfits!=null){
+      const party=v.party??[],outfits=v.outfits??{};
+      if(!Array.isArray(party)||party.length>3||new Set(party).size!==party.length||!record(outfits))return false;
+      if(party.length||Object.keys(outfits).length){
+        const profiles=(globalThis.RotinasCidade||require('./rotinas-cidade.js')).profiles;
+        if(![...party,...Object.keys(outfits)].every(k=>typeof k==='string'&&Object.hasOwn(profiles,k)&&Object.hasOwn(v.companions||{},k)))return false;
+        if(!Object.values(outfits).every(g=>(globalThis.GrupoCampanha||require('./grupo-campanha.js')).valid(g)))return false;
+      }
+    }
     if((a.upgrades!=null||a.dye!=null)&&!globalThis.ForjaJogo?.valid(a))return false;
     for(const items of [s.bag,v.chest,v.shipment,s.deliveries,a.corpse?.items]){
       if(items!=null&&(!record(items)||!Object.entries(items).every(([id,n])=>knownItem(id)&&Number.isSafeInteger(n)&&n>=0)))return false;

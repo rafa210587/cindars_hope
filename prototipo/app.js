@@ -1139,12 +1139,18 @@
       canvas.setAttribute('aria-label',AldeiaDados.people[key]?.name||'Nymiriano');
       const info=node('div');
       info.append(node('strong',canvas.getAttribute('aria-label')),
-        node('p',Aldeia.companionRole(v.companions[key]),'info'),
+        node('p',(v.party.includes(key)?'No grupo · ':'')+Aldeia.companionRole(v.companions[key])+(v.party.includes(key)&&v.companions[key]>=0?' (pausado)':''),'info'),
+        node('small',Mostruario.slots.weapons[(v.outfits?.[key]||GrupoCampanha.create(key).defaults).id].name),
+        node('br'),
         button(bagText('Treinar e experimentar equipamento','Train and try equipment'),()=>open('training','companions')));
       card.append(canvas,info);body.append(card);
       const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
       sheet.onload=()=>{
-        const paint=ElencoArticulado.jobPortrait(key,v.companions[key],sheet);
+        const member={key,dir:1,gear:v.outfits?.[key]||GrupoCampanha.create(key).defaults};
+        const paint=v.party.includes(key)||v.companions[key]<0&&v.outfits?.[key]?(ctx,ms)=>{
+          ctx.clearRect(0,0,192,192);
+          GrupoCampanha.draw(ctx,member,90,155,2.5,src=>src.includes('habitantes/')?sheet:null,ms/1000);
+        }:ElencoArticulado.jobPortrait(key,v.companions[key],sheet);
         const ctx=canvas.getContext('2d'),start=performance.now();
         let last=-Infinity;
         function draw(now){
@@ -2078,15 +2084,28 @@
       frame.title=bagText('Treino de companheiros','Companion training');
       $('panelTitle').textContent=frame.title;
       frame.style.cssText='display:block;width:100%;height:70vh;border:0';
+      const key=s.village.focus,chosen=s.village.outfits?.[key];
+      let preview=null;
+      const apply=button(bagText('Equipar e salvar','Equip and save'),()=>{
+        const previous=s.village.outfits?.[key];
+        if(!preview||s.village.focus!==key||!GrupoCampanha.equip(s.village,key,preview))return;
+        if(persist())toast('Equipamento salvo · '+(AldeiaDados.people[key]?.name||'Nymiriano'));
+        else if(previous)s.village.outfits[key]=previous;
+        else delete s.village.outfits[key];
+      });
+      apply.disabled=true;
       const resize=event=>{
-        if(event.source!==frame.contentWindow)return;
+        if(event.source!==frame.contentWindow||area!=='training')return;
+        if(event.data?.npc===key&&GrupoCampanha.valid(event.data.gear)){
+          preview=event.data.gear;apply.disabled=false;
+        }
         const height=event.data?.trainingHeight;
         if(Number.isFinite(height)&&height>0&&height<5000)frame.style.height=Math.ceil(height)+'px';
       };
       window.addEventListener('message',resize);
       releaseMovie=()=>{window.removeEventListener('message',resize);releaseMovie=null;};
-      frame.src='companheiros.html?npc='+encodeURIComponent(s.village.focus);
-      body.append(frame);
+      frame.src='companheiros.html?'+(chosen?'gear='+encodeURIComponent(JSON.stringify(chosen))+'&':'')+'npc='+encodeURIComponent(key);
+      body.append(frame,apply,node('p','O conjunto é pessoal e não consome itens da mochila. A arma determina o alcance e o dano.','info'));
     }
     else if(area==='animation'){
       const groups={'Combate e magia':[

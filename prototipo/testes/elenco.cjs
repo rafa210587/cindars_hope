@@ -1,6 +1,45 @@
-module.exports=async({evaluate,viewport,capture,click,label,until,sleep,errors})=>{
+module.exports=async({load,walk,evaluate,viewport,capture,click,label,until,sleep,errors})=>{
   const tag=process.env.PROTO_ELENCO;
   await viewport(840,540);
+  if(tag==='campanha'){
+    await evaluate(`(()=>{
+      const s=Estado.novo(),v=s.village;s.intro=-1;s.tutorial=false;s.scene='town';s.hour=10;
+      s.x=642/1250;s.y=559/833;
+      for(const id of Object.keys(RotinasCidade.profiles)){
+        if(!GrupoCampanha.valid(GrupoCampanha.create(id).defaults))throw Error('Conjunto inicial inválido '+id);
+      }
+      for(const id of ['npc_renko','npc_brumdar','npc_liora']){
+        v.friend[id]=10;
+        Aldeia.act(s,'v:companions:recruit:'+id);Aldeia.act(s,'v:companions:follow:'+id);
+        const gear=GrupoCampanha.create(id).defaults;
+        if(id==='npc_renko')Object.assign(gear,{id:'weapon_bow_steel',cape:'cape_3',element:'fire'});
+        if(!GrupoCampanha.equip(v,id,gear))throw Error(id);
+      }
+      if(!Estado.salvar(s))throw Error('save da campanha');
+    })()`);
+    await load();await click('#start');await until('document.querySelector("#shade").hidden');
+    await sleep(600);await walk('d',700);await sleep(450);await capture('grupo-cidade','png');
+    await load();
+    await evaluate(`(()=>{
+      const s=Estado.carregar();
+      if(s.village.party.length!==3||s.village.outfits.npc_renko.id!=='weapon_bow_steel')throw Error('grupo após recarregar');
+      s.scene='cave';s.adv.world=713;Aventura.arrive(s);
+      const f=s.adv.visited['1-1'],e=f.enemies.find(e=>!e.sealed&&!e.boss);
+      f.enemies=[e];e.hp=e.maxHp=400;e.stun=s.adv.clock+30;
+      for(let i=0;i<16;i++){
+        e.x=s.x+Math.cos(i*Math.PI/8)*.028;e.y=s.y+Math.sin(i*Math.PI/8)*.042;
+        if(PisoCaverna.clear(e.x,e.y,f.nodes)&&Aventura.sight(s,s,e))break;
+      }
+      if(!Estado.salvar(s))throw Error('caverna');
+    })()`);
+    await load();
+    await evaluate(`(()=>{const tick=Aventura.tick;Aventura.tick=(s,dt)=>{window.grupoTeste=s;return tick(s,dt)}})()`);
+    await click('#start');
+    await until("window.grupoTeste?.adv.visited['1-1'].enemies[0].hp<400");
+    await capture('grupo-combate','png');
+    if(errors.length)throw Error(errors.join('\n'));
+    return;
+  }
   if(tag==='jogo'){
     await click('#secondary');await label('Companheiros e trabalhos');
     await label('Convidar · '+await evaluate('AldeiaDados.people.npc_renko.name'));
@@ -13,10 +52,18 @@ module.exports=async({evaluate,viewport,capture,click,label,until,sleep,errors})
     await capture('companheiro-jogo','png');
     await label('Treinar e experimentar equipamento');
     await until('document.querySelector("#panelBody iframe")?.src.endsWith("npc=npc_renko")');
+    await until('[...document.querySelectorAll("#panelBody button")].some(b=>b.textContent==="Equipar e salvar"&&!b.disabled)');
     await sleep(750);
     await capture('companheiro-treino','png');
+    await label('Equipar e salvar');
+    await until("!!Estado.carregar('teste')?.village.outfits?.npc_renko");
     await click('#close');
     await until('document.querySelector(\'canvas[data-companion="npc_renko"][data-job="8"]\')&&!document.querySelector("#panelBody iframe")');
+    await label('Acompanhar · '+await evaluate('AldeiaDados.people.npc_renko.name'));
+    await until("Estado.carregar('teste')?.village.party?.includes('npc_renko')");
+    await sleep(450);await capture('companheiro-equipado','png');
+    await click('#close');await sleep(1250);
+    await capture('companheiro-seguindo','png');
     if(errors.length)throw Error(errors.join('\\n'));
     return;
   }

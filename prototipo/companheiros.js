@@ -2,21 +2,8 @@
 const Companhia=(()=>{
 const $=id=>document.getElementById(id), stage=document.querySelector('canvas'), C=stage.getContext('2d');
 const {slots}=Mostruario,art={},dirs=Piloto.dirs;
-const pilots={
- npc_alaric:['Alaric','Vigia da entrada','sword_steel','heavy_steel','ocean','cape_5','item_shield_round_iron','kanthor','',.84],
- npc_brumdar:['Brumdar','Ferreiro','hammer_bromecian','medium_bromecian','wine','','','kanthor','fire',1.02],
- npc_sylveth:['Sylveth','Cultivadora','bow_steel','light_study2','pine','cape_3','','senya','venom',.77],
- npc_liora:['Liora','Musicista','wand_simple','robe_study1','ivory','cape_2','','nyx','storm',.95]
-};
-const sheetKey=key=>key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key;
-const roster=[...Object.keys(pilots),...Object.keys(RotinasCidade.profiles).filter(key=>!pilots[key])].map(key=>{
- const fullName=AldeiaDados.people[key]?.name||'Nymiriano';
- const suit=ElencoArticulado.cast[key.slice(4)][4];
- const [name,job,id,armor,dye,cape,shield,neck,element,pace]=pilots[key]||
-   [fullName,'',suit==='robe'?'staff_oak':'sword_iron',suit==='robe'?'robe_study1':suit==='plate'?'heavy_steel':'light_leather',null,'','','','',.87];
- const defaults={id:'weapon_'+id,armor:'item_armor_'+armor,cape,shield,neck:neck?'item_acc_amulet_'+neck:'',element};
- return {name,fullName,job,key,pace,dye,defaults,gear:{...defaults},trails:new Map()};
-});
+const {sheetKey,pilots,create}=GrupoCampanha;
+const roster=[...Object.keys(pilots),...Object.keys(RotinasCidade.profiles).filter(key=>!pilots[key])].map(create);
 const gestures={};
 for(const [action,name] of Object.entries({hurt:'Receber dano',fall:'Cair',punch:'Soco',cast:'Conjurar',axe:'Cortar lenha',pick:'Minerar',hoe:'Arar',shovel:'Cavar',sow:'Semear',harvest:'Colher',gather:'Coletar',water:'Regar',fish:'Pescar',reel:'Recolher linha'})){
  gestures[action]={name,ms:action==='hurt'?420:action==='fall'?780:900};
@@ -39,31 +26,8 @@ function gesture(action,phase,dir){
 const surface=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const canvas=surface(400,320),c=canvas.getContext('2d');
 let current=roster[0],playing=true,clock=0,last=0,ready=false;
-// Detalhes locais acompanham o quadril e ficam atrás do braço mais próximo.
-function wardrobe(a,p){
- const back=p.back,side=Math.abs(p.dx)>.95;
- const mark=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)};
- const [x,y]=p.hip;
- if(a.key==='npc_liora'&&!back){
-  for(let j=0;j<15;j++){
-    const cx=x+p.dx*4+j*p.step*.2;
-    mark(cx-4,y+j,9,1,'#745129');mark(cx-3,y+j,7,1,'#355494');mark(cx-2,y+j,3,1,'#6592cc');
-  }
- }
-}
 function equipped(a,dir,action,phase=0){
- const g=a.gear,armor=slots.armor[g.armor],model=slots.weapons[g.id];
- const own=g.armor===a.defaults.armor;
- const body=a.views[dirs.indexOf(dir)];
- const motion=gestures[action]?gesture(action,phase,dir):null;
- // O traje inicial dos moradores conserva as mangas e painéis próprios.
- const costume=own&&(!pilots[a.key]||a.key==='npc_brumdar')?body.native:body.opt.costume;
- return {...body.opt,costume,id:g.id,dir,action:motion?'idle':action,gesture:motion,metalPalette:own&&a.key==='npc_alaric'?['#121e29','#1b2d40','#34495d','#566e83','#a3baca']:null,
-  livery:own&&!a.dye?body.opt.livery:own&&a.key==='npc_sylveth'?['#1f2815','#354817','#4c6920','#769a30','#baca53']:null,
-  insignia:own&&a.key==='npc_liora'?(_,p)=>wardrobe(a,p):null,shield:!!g.shield&&!model.two,shieldType:g.shield.includes('tower')?'tower':'round',
-  suit:armor.style,armorVariant:armor.variant,dye:g.armor===a.defaults.armor?a.dye:null,
-  cloakLength:a.key==='npc_liora'?37:26,cloak:slots.cape[g.cape],pendant:slots.neck[g.neck],element:g.element,level:g.element?4:0,
-  carry:motion?'back':'hand',inHand:!motion,trails:a.trails};
+ return GrupoCampanha.equipped(c,a,dir,action,gestures[action]?gesture(action,phase,dir):null);
 }
 function shadow(ctx,x,y,h){
  ctx.fillStyle='#0f1c2280';ctx.beginPath();ctx.ellipse(x,y,h*.32,h*.08,0,0,7);ctx.fill();
@@ -209,6 +173,7 @@ function select(a){
  }
  $('note').textContent=a.fullName+'. '+($('shield').disabled?'Este conjunto ocupa as duas mãos. ':'')+(bow?'':'Equipe um arco ou uma besta para mirar e disparar.');
  $('resident').value=a.key;
+ if(parent!==window)parent.postMessage({npc:a.key,gear:a.gear},'*');
  const group=['party','battle'].includes($('mode').value);
  $('allies').hidden=!group;
  $('dir').disabled=group||$('mode').value==='demo';
@@ -246,6 +211,15 @@ function init(){
  const chosen=new URLSearchParams(location.search).get('npc');
  if(window.parent!==window){
    document.body.classList.add('embedded');
+   const active=roster.find(a=>a.key===chosen);
+   if(active){
+     $('resident').disabled=true;
+     try{
+       const gear=JSON.parse(new URLSearchParams(location.search).get('gear'));
+       if(GrupoCampanha.valid(gear))active.gear=gear;
+     }catch{}
+     $('note').nextElementSibling.textContent='Use Equipar e salvar abaixo para aplicar este conjunto ao companheiro.';
+   }
    document.querySelector('nav').append($('reset'));
    new ResizeObserver(()=>parent.postMessage({trainingHeight:document.body.offsetHeight},'*')).observe(document.body);
  }

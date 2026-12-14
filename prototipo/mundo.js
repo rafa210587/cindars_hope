@@ -987,6 +987,7 @@
         rumoX:Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft'))||0,
         rumoY:Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'))||0};
       if(target&&!pilot.rumoX&&!pilot.rumoY){pilot.rumoX=(target.x-s.x)*W;pilot.rumoY=(target.y-s.y)*H;}
+      if(s.village?.party?.length)proposed=proposed.filter(p=>!s.village.party.includes(p.key));
       occupants=crowd.resolver(proposed,pilot,(x,y,actor)=>{
         if(s.scene==='farm'&&!abrigo&&actor?.kind==='animal')return farmVisual.animalClear(x/W,y/H,actor);
         return collision(terrain,x/W,y/H,actor?.privateRoom);
@@ -1674,6 +1675,7 @@
         charge:charging?{age:s.adv.clock-charging.start,bow:!!s.adv.chargingSkill||globalThis.AventuraDados?.weapons?.[s.adv.right]?.type===4}:null,
         deadTime:fallenAt==null?null:t-fallenAt});
       const slide=pose.action==='dodge'&&!fx?.freeDash?Math.pow(1-pose.t,3):globalThis.CorpoGolpes?.travel(fx?.skill)&&pose.travel!=null?1-pose.travel:0;
+      if(s.village?.party?.length)for(const ally of GrupoCampanha.members(s))actors.push({ally,x:ally.x*W,y:ally.y*H,height:55});
       actors.push({x:(s.x+((fx?.x??s.x)-s.x)*slide)*W,y:(s.y+((fx?.y??s.y)-s.y)*slide)*H,pose,height:s.scene==='interior'?52:42,player:true});
       const escalaEfeitos=s.scene==='farm'||s.scene==='cave'?mapScale(s):1;
       ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
@@ -1690,7 +1692,9 @@
           continue;
         }
         if(x<camera.left-80||x>camera.right+80||y<camera.top-80||y>camera.bottom+height)continue;
-        if(actor.inhabitant){
+        if(actor.ally){
+          GrupoCampanha.draw(ctx,actor.ally,x,y,actorScale(s)/mapScale(s),img,s.adv.clock);
+        }else if(actor.inhabitant){
           if(actor.kind!=='npc')shadow(x,y,height*.68*actorScale(s)/mapScale(s));
           pixelated(ctx,'actor',x,y,actor.height*actorScale(s)/mapScale(s),actorTexel(s),c=>HabitantesAnimados.draw(c,{...actor,height:actor.height*actorScale(s)/mapScale(s)},img));
           if(actor.bed){
@@ -1789,6 +1793,8 @@
       const previousScene=sceneKey;
       update(s,dt,blocked);
       syncScene(s);
+      if(!blocked&&s.scene!=='cave'&&s.village?.party?.length)
+        GrupoCampanha.advance(s,dt,mapScale(s),(a,b)=>clearPassage(nav(s),a,b));
       if(sceneKey!==previousScene)refreshBodies(s,now/1000,0);
       if(s.scene==='interior'&&s.village)s.village.room=interiorGeo(s).roomAt(s.x,s.y)||s.village.room;
       const dx=(s.x-prevX)*W,dy=(s.y-prevY)*H;

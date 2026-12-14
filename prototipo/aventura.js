@@ -2393,6 +2393,25 @@
     hostileFloorEffects(s,f);
     if(a.dead)return 'Você caiu. Escolha como retornar.';
     let report=triggered||weaponReport||(a.festivalMatch?'':conflict(s,f));
+    if(s.village?.party?.length&&!a.festivalMatch&&!ritualHere(s)){
+      const group=globalThis.GrupoCampanha||require('./grupo-campanha.js');
+      const clear=(p,q)=>{
+        if(!sight(s,p,q))return false;
+        const steps=Math.max(1,Math.ceil(dist(p,q)*1280/6));
+        for(let j=1;j<=steps;j++)if(!caveFloor.clear(p.x+(q.x-p.x)*j/steps,p.y+(q.y-p.y)*j/steps,f.nodes))return false;
+        return true;
+      };
+      const aid=group.advance(s,dt,caveFloor.escala,clear,{
+        foes:living(s).filter(e=>!neutral(s,e)&&!e.reassembleAt&&!e.hidden),
+        visible:(p,e)=>sight(s,p,e)&&sight(s,s,e),
+        hit:(m,e,id)=>{
+          const power=D.weapons[id]?.damage||10;
+          const damage=Math.max(2,Math.round(.38*power+Math.min(12,s.level*.4)));
+          return hit(s,e,damage,null,/^weapon_(staff|wand)_/.test(id),'companion',m,0,null,false,0,false);
+        }
+      });
+      if(aid)report=aid;
+    }
     for(let zone=a.zone;zone;zone=zone.parallel){
       if(zone.floor!==a.floor||zone.end<a.clock||zone.next>a.clock)continue;
       if(zone.count)pulseCloud(s,zone);

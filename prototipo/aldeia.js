@@ -226,6 +226,7 @@
         district:'central_plaza',door:null,station:1,tier:1,unlocks:{},lure:null,lastDay:s.day,resourceUses:0,visits:0,room:null};
     }
     const v=s.village;
+    v.party??=[];
     if(v.daily?.rested){v.restedUntilSleep=true;delete v.daily.rested;}
     if(s.adv&&(v.merchantLists||v.flags?.scq_merchant_list_1)&&v.merchantLists?.run!==s.adv.run){
       const done=v.merchantLists?0:[1,2,3].filter(n=>v.flags['scq_merchant_list_'+n]).length;
@@ -385,7 +386,8 @@
         }
       }else{pet.neglect++;pet.bond=0;if(pet.neglect>=D.animals[type].neglect)delete v.herd[id];}
     }
-    for(const job of Object.values(v.companions)){
+    for(const [key,job] of Object.entries(v.companions)){
+      if(v.party.includes(key))continue;
       if(job===0){const p=v.plots.find((p,i)=>!p.seed&&inSeason(s,wheat,i));if(p&&count(s.bag,wheat)){add(s.bag,wheat,-1);Object.assign(p,{seed:wheat,tilled:true});}}
       if(job===1)v.plots.forEach(p=>{if(p.seed)p.watered=true;});
       if(job===2)v.plots.some(p=>cultivate(s,p));
@@ -1329,11 +1331,16 @@
       });
       if(node)for(const [word,next] of node.choices)if(tree[next])opt(area+':say:'+next,word,p.name,blocked,()=>{v.node=next;return tree[next].text;});
       const gifts=Object.keys(s.bag).filter(id=>count(s.bag,id)>0&&(D.giftItems[id]||/crop_|food_|fish_|^item_gift_/.test(id)));
-      for(const [i,gift] of (gifts.length?gifts:[null]).entries())opt(area+':gift'+(i?':'+gift:''),'Presentear · '+(gift?label(gift):p.name),'Um presente por dia',blocked||once('gift'+chosen)||(!gift?'Leve um presente na mochila.':''),()=>{
-        const birthday=D.birthdays[chosen]===yearDay(s),points=Math.round(giftPoints(chosen,gift)*(v.romance[chosen]?.stage>=2?1.5:1)*(birthday?2:1));
-        add(s.bag,gift,-1);v.friend[chosen]=Math.max(0,count(v.friend,chosen)+points);v.daily['gift'+chosen]=true;v.daily['mood'+chosen]=points<=-5?'hatred':points<0?'disdain':points>=8?'love':points>0?'happiness':undefined;if(points>0)deepen(v,chosen,'gift');
-        return p.name+' · '+(birthday?'aniversário · ':'')+'amizade '+(points>=0?'+':'')+points+'.';
-      });
+      const birthday=D.birthdays[chosen]===yearDay(s);
+      const multiplier=(v.romance[chosen]?.stage>=2?1.5:1)*(birthday?2:1);
+      for(const [i,gift] of (gifts.length?gifts:[null]).entries()){
+        const points=gift?Math.round(giftPoints(chosen,gift)*multiplier):0;
+        const detail=gift?'Amizade '+(points>0?'+':'')+points+' · um presente por dia':'Um presente por dia';
+        opt(area+':gift'+(i?':'+gift:''),'Presentear · '+(gift?label(gift):p.name),detail,blocked||once('gift'+chosen)||(!gift?'Leve um presente na mochila.':''),()=>{
+          add(s.bag,gift,-1);v.friend[chosen]=Math.max(0,count(v.friend,chosen)+points);v.daily['gift'+chosen]=true;v.daily['mood'+chosen]=points<=-5?'hatred':points<0?'disdain':points>=8?'love':points>0?'happiness':undefined;if(points>0)deepen(v,chosen,'gift');
+          return p.name+' · '+(birthday?'aniversário · ':'')+'amizade '+(points>=0?'+':'')+points+'.';
+        });
+      }
       if(D.romanceable.includes(chosen)&&!v.romance[chosen]){
         const end=D.chains.find(q=>q.npc===chosen&&q.step===3);
         opt(area+':confess','Confessar sentimentos',p.name,blocked||(friendLevel(v,chosen)<5?'Requer nível 5 de amizade.':end&&!v.chainLog[end.id]?.done?'Conclua a cadeia pessoal deste morador.':partners(v)>=2?'Você já tem dois parceiros.':''),()=>{
@@ -1462,12 +1469,23 @@
       }break;
     }
     case 'companions':{
-      const ids=Object.keys(v.friend).filter(id=>routines.profiles[id]&&(friendLevel(v,id)>=1||Object.hasOwn(v.companions,id)));
+      const ids=Object.keys(routines.profiles).filter(id=>friendLevel(v,id)>=1||Object.hasOwn(v.companions,id));
+      const selected=v.focus;
+      if(selected&&Object.hasOwn(v.companions,selected)){
+        const active=v.party.includes(selected);
+        opt('companions:'+(active?'stay:':'follow:')+selected,(active?'Voltar à rotina · ':'Acompanhar · ')+npcName(selected),
+          active?'Retoma o trabalho atribuído.':'O trabalho fica pausado durante a viagem.',
+          !active&&v.party.length>=3?'Grupo cheio. Dispense um companheiro primeiro.':'',()=>{
+            if(active)v.party=v.party.filter(id=>id!==selected);
+            else v.party.push(selected);
+            return npcName(selected)+(active?' voltou à rotina.':' entrou no grupo.');
+          });
+      }
       for(const id of ids){
         if(!Object.hasOwn(v.companions,id))opt('companions:recruit:'+id,'Convidar · '+npcName(id),'Amizade '+v.friend[id],'',()=>{v.companions[id]=-1;v.focus=id;return 'Companheiro recrutado.';});
-        else opt('companions:focus:'+id,npcName(id),roles[v.companions[id]]||'Disponível','',()=>{v.focus=id;return npcName(id);});
+        else opt('companions:focus:'+id,npcName(id),v.party.includes(id)?'No grupo':roles[v.companions[id]]||'Disponível','',()=>{v.focus=id;return npcName(id);});
       }
-      if(v.focus&&Object.hasOwn(v.companions,v.focus))for(const [i,role] of roles.entries())opt('companions:job:'+i,role,npcName(v.focus)+' · execução ao amanhecer',v.companions[v.focus]===i?'Já atribuído.':'',()=>{v.companions[v.focus]=i;return 'Trabalho atribuído.';});
+      if(v.focus&&Object.hasOwn(v.companions,v.focus))for(const [i,role] of roles.entries())opt('companions:job:'+i,role,npcName(v.focus)+(v.party.includes(v.focus)?' · pausado durante a viagem':' · execução ao amanhecer'),v.companions[v.focus]===i?'Já atribuído.':'',()=>{v.companions[v.focus]=i;return 'Trabalho atribuído.';});
       break;
     }
     }
@@ -1524,11 +1542,15 @@
         let id=area==='visitors'?visitante(s):v.chosen;
         if(area==='residents'&&s.scene==='interior'){const here=routines.peopleAt(s,s.house);if(!here.includes(id))id=here[0];}
         const person=D.people[id],relationship=v.romance[id],intent=routines.plan(s,id)?.intent;
-        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),(v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(relationship?[stages[relationship.stage]+(relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
+        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(routines.profiles[id]&&!Object.hasOwn(v.companions,id)?(friendLevel(v,id)?' · Convite disponível em Companheiros':' · Faltam '+(10-count(v.friend,id))+' para convidar'):'')+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),(v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(relationship?[stages[relationship.stage]+(relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
       }
       case 'services':return s.scene==='town'?['Consulte os endereços e caminhe até o atendimento.']:['Serviços de '+homeName(s.house)+'.'];
       case 'quests':return [...D.story,...quests].filter(q=>v.quests[q.id]).map(q=>q.name+' · '+(v.quests[q.id].done?'Concluída':q.requirements||q.desc)).concat(D.chains.filter(q=>v.chainLog[q.id]&&!v.chainLog[q.id].done).map(q=>D.people[q.npc].name+' · '+describeChain(q)));
-      case 'companions':return ['O primeiro nível de amizade (10 pontos) permite convidar um morador. Os trabalhos atribuídos acontecem a cada manhã.'];
+      case 'companions':return [
+        'Grupo '+v.party.length+'/3 · '+(v.party.map(npcName).join(' · ')||'Selecione um recrutado e escolha Acompanhar.'),
+        'Convite a partir de 10 pontos de amizade. Converse uma vez por dia (+1) e dê um presente por dia. Favorito +12, apreciado +6, neutro +2, indesejado −2 ou detestado −6. Aniversário dobra o efeito. Pedido pessoal entregue +8.',
+        ...Object.keys(routines.profiles).filter(id=>v.friend[id]>0&&v.friend[id]<10&&!Object.hasOwn(v.companions,id)).map(id=>npcName(id)+' · '+v.friend[id]+'/10')
+      ];
       default:return [];
     }
   }
