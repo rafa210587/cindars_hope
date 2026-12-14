@@ -286,6 +286,6 @@
     layer(neck-1,belt,rise*.5);
     layer(-1,neck-1,rise);
   }
-  const api={town,farm,interior,draw,body,build,travel,occupancy,workPose,gait,extra};
+  const api={town,farm,interior,draw,body,build,travel,occupancy,workPose,gait,extra,period:verb=>gestures[verb]?.[1]||1};
   globalThis.HabitantesAnimados=api;if(typeof module!=='undefined')module.exports=api;
 })();

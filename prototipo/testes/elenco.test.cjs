@@ -36,6 +36,26 @@ test('o elenco completo projeta as articulações do piloto e mantém as suas pr
     }
   }
 });
+test('Dagna e Brumdar separam minério com as duas mãos e sem o adorno civil',()=>{
+  for(const key of ['npc_dagna','npc_brumdar'])for(let i=0;i<8;i++){
+    const frames=new Set();
+    for(let n=0;n<20;n++){
+      const a=actor(key,i,n,false);
+      a.activity=profiles[key].after[0];
+      a.clock=a.sinceStop=n*H.period(a.activity)/20;
+      const work=H.workPose(a),{opt}=env.ElencoArticulado.options(a,work,'sheet',x=>x);
+      assert.equal(work.row,16);
+      frames.add(work.frame);
+      const [l,r]=opt.stance.hands;
+      assert.equal(l[2],r[2]);assert.equal(l[0],r[0]);assert.equal(l[1],-r[1]);
+      env.draws.length=0;
+      H.draw(env.paint,a,x=>x);
+      assert.equal(env.draws.filter(([src])=>src==='arte/habitantes/oficios.png').length,1);
+      assert.ok(!env.draws.some(([src,x,y,w,h])=>src==='arte/habitantes/npc_dagna.png'&&x===14&&y===61&&w===30&&h===29));
+    }
+    assert.equal(frames.size,6);
+  }
+});
 test('a anatomia separa estatura, cintura e força dos ombros',()=>{
   const build=id=>{
     const {opt,height}=env.ElencoArticulado.options(actor('npc_'+id,2,0,false),null);
@@ -45,6 +65,22 @@ test('a anatomia separa estatura, cintura e força dos ombros',()=>{
   assert.ok(build('gurd').arm>build('orlan').arm);
   assert.ok(build('gruta').waist>build('hund').waist);
   assert.ok(build('brumdar').span>build('maelor').span);
+});
+test('a troca de roupa libera as duas mãos e conserva a leitura da espada na marcha',()=>{
+  for(const key of Object.keys(profiles))for(const dir of ['down','downright','downleft']){
+    const {native,opt}=env.ElencoArticulado.companion(key,dir,'sheet');
+    assert.ok(opt.stance.equipped&&opt.stance.hands.every(h=>h===null),key);
+    assert.equal(opt.costume.panel,null);
+    assert.equal(native.skin,opt.costume.skin);
+    if(key==='npc_mella'||key==='npc_gruta'){
+      assert.equal(native.panel,null);
+      assert.equal(native.armArt,null);
+    }
+    for(let frame=0;frame<20;frame++){
+      const p=env.Piloto.pose({...opt,dir,id:'weapon_sword_iron',action:'walk',carry:'hand',inHand:true},frame);
+      assert.ok(Math.hypot(p.blade[0],p.blade[1])>=.71,key+' '+dir);
+    }
+  }
 });
 test('o pé mantém a fase durante uma pausa e só avança pela distância aceita na curva',()=>{
   const sim=require('../corpos-mundo').criar();

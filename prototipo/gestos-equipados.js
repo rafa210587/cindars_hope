@@ -98,5 +98,5 @@ globalThis.GestosEquipados=(()=>{
     const g=gesture(p,'arcana/'+id);
     return Piloto.pose({id:'weapon_sword_iron',dir,action:'idle',gesture:g},p.t*12).limbs[1].hand;
   }
-  return {sample,attack,remaining,origin};
+  return {sample,attack,remaining,origin,gesture};
 })();

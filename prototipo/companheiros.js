@@ -2,79 +2,48 @@
 const Companhia=(()=>{
 const $=id=>document.getElementById(id), stage=document.querySelector('canvas'), C=stage.getContext('2d');
 const {slots}=Mostruario,art={},dirs=Piloto.dirs;
-const roster=[
- // Centro, topo, princípio e fim da mandíbula, meias larguras por vista da folha original.
- ['Alaric','Vigia da entrada','sword_steel','heavy_steel','ocean','cape_5','item_shield_round_iron','kanthor','',42,1.04,.84,
- [[48,12,44,51,14,7],[45,14,44,52,14,7],[49,17,44,51,13,6],[48,13,42,48,14,8],[47,16,44,50,13,8]]],
- ['Brumdar','Ferreiro','hammer_bromecian','medium_bromecian','wine','','','kanthor','fire',38,1.28,1.02,
- [[49,10,36,57,14,8],[45,12,37,56,14,7],[47,15,39,57,14,9],[48,12,34,58,15,9],[48,13,36,58,15,9]]],
- ['Sylveth','Cultivadora','bow_steel','light_study2','pine','cape_3','','senya','venom',41,.96,.77,
- [[46,8,40,49,16,8],[46,9,40,49,16,7],[46,12,39,50,13,7],[48,8,38,53,16,7],[47,9,38,52,15,7]]],
- ['Liora','Musicista','wand_simple','robe_study1','ivory','cape_2','','nyx','storm',42,.99,.95,
- [[48,8,42,48,17,8],[47,10,42,49,16,8],[48,13,43,49,15,9],[49,9,42,53,17,7],[48,12,42,52,16,9]]]
-].map(([name,job,id,armor,dye,cape,shield,neck,element,height,width,pace,mask])=>{
- const defaults={id:'weapon_'+id,armor:'item_armor_'+armor,cape,shield,neck:'item_acc_amulet_'+neck,element};
- return {name,job,key:'npc_'+name.toLowerCase(),height,width,pace,mask,dye,defaults,gear:{...defaults},trails:new Map()};
+const pilots={
+ npc_alaric:['Alaric','Vigia da entrada','sword_steel','heavy_steel','ocean','cape_5','item_shield_round_iron','kanthor','',.84],
+ npc_brumdar:['Brumdar','Ferreiro','hammer_bromecian','medium_bromecian','wine','','','kanthor','fire',1.02],
+ npc_sylveth:['Sylveth','Cultivadora','bow_steel','light_study2','pine','cape_3','','senya','venom',.77],
+ npc_liora:['Liora','Musicista','wand_simple','robe_study1','ivory','cape_2','','nyx','storm',.95]
+};
+const sheetKey=key=>key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key;
+const roster=[...Object.keys(pilots),...Object.keys(RotinasCidade.profiles).filter(key=>!pilots[key])].map(key=>{
+ const fullName=AldeiaDados.people[key]?.name||'Nymiriano';
+ const suit=ElencoArticulado.cast[key.slice(4)][4];
+ const [name,job,id,armor,dye,cape,shield,neck,element,pace]=pilots[key]||
+   [fullName,'',suit==='robe'?'staff_oak':'sword_iron',suit==='robe'?'robe_study1':suit==='plate'?'heavy_steel':'light_leather',null,'','','','',.87];
+ const defaults={id:'weapon_'+id,armor:'item_armor_'+armor,cape,shield,neck:neck?'item_acc_amulet_'+neck:'',element};
+ return {name,fullName,job,key,pace,dye,defaults,gear:{...defaults},trails:new Map()};
 });
-const surface=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-const canvas=surface(160,144),c=canvas.getContext('2d');
-let current=roster[0],playing=true,clock=0,last=0,ready=false;
-function portrait(a,i){
- const {frame,flip}=HabitantesAnimados.gait(a.key,i,0),row=frame/5;
- const [mid,top,taper,end,radius,chin]=a.mask[row],img=surface(48,end-top),ctx=img.getContext('2d');
- ctx.translate(24,0);if(flip)ctx.scale(-1,1);
- for(let y=top;y<end;y++){
-   const t=Math.max(0,(y-taper)/(end-taper)),side=row===2?1:row===1?-1:0;
-   const turn=a.name==='Brumdar'&&row===2?-1:1;
-   const dwarf=a.key==='npc_brumdar';
-   let x=Math.round(t*side*turn*(row===2?6:2)),r=y<taper?22:Math.round(radius+(chin-radius)*t);
-   if(dwarf&&y>=35&&row<=2){
-     x=[0,-4,-7][row];r=Math.max(4,Math.round(12-6*t*t));
-   }
-   if(dwarf&&row===2&&y>=35&&y<48){
-     const lock=48-Math.round((y-35)*.36);
-     ctx.drawImage(art[a.key],mid+10,row*96+y,Math.max(1,lock-40),1,10,y-top,Math.max(1,lock-40),1);
-   }
-   if(dwarf&&row===1&&y>=35&&y<47){
-     const len= Math.max(1,10-Math.floor((y-35)*.83));
-     ctx.drawImage(art[a.key],mid+8,row*96+y,len,1,8,y-top,len,1);
-   }
-   if(dwarf&&row===4&&y>=36){x=-6;r=8;}
-   if(dwarf&&row===3&&y>=36)r=11;
-   ctx.drawImage(art[a.key],mid+x-r,row*96+y,r*2,1,x-r,y-top,r*2,1);
- }
- return (dst,p)=>{
-   const h=Math.round(img.height*(a.name==='Brumdar'?.88:.8));
-   const left=p.head[0]-19,topY=p.head[1]-14;
-   dst.drawImage(img,left,topY,38,h);
-   if(a.key==='npc_brumdar'&&(row===1||row===2)){
-     // Trança sobre o ombro. A mecha se estreita e balança com a passada.
-     const origin=p.head[0]-Math.sign(p.dx)*(row===1?10:12);
-     for(let j=0;j<12;j++){
-       const at=origin+Math.round((p.step*2-Math.sign(p.dx))*j/12),w=j<8?3:2;
-       dst.fillStyle='#36191a';dst.fillRect(at-w,topY+17+j,w*2+1,1);
-       dst.fillStyle=j===8?'#ffcc58':j%3?'#ba470e':'#75220e';
-       dst.fillRect(at-w+1,topY+17+j,w*2-1,1);
-       if(j%3===1){dst.fillStyle='#ee7e20';dst.fillRect(at-1,topY+17+j,2,1)}
-     }
-   }
- };
+const gestures={};
+for(const [action,name] of Object.entries({hurt:'Receber dano',fall:'Cair',punch:'Soco',cast:'Conjurar',axe:'Cortar lenha',pick:'Minerar',hoe:'Arar',shovel:'Cavar',sow:'Semear',harvest:'Colher',gather:'Coletar',water:'Regar',fish:'Pescar',reel:'Recolher linha'})){
+ gestures[action]={name,ms:action==='hurt'?420:action==='fall'?780:900};
 }
+const workNames={bomb:'Bomba improvisada',patch:'Remendo',hammer:'Reparo rápido',water:'Irrigador',stamp:'Marca de eficiência',
+ camp:'Montar acampamento',scout:'Observar',lure:'Preparar isca',dress:'Usar kit',breath:'Recuperar fôlego',signal:'Sinalizar'};
+for(const [id,a] of Object.entries(OficioVisual.actions))gestures['oficio/'+id]={name:workNames[a.kind],ms:a.end,oficio:id};
+for(const [id,a] of Object.entries(SobrevivenciaVisual.moves))gestures['survive/'+id]={name:workNames[a.style],ms:a.end,survival:id};
+const spells={echo:'Eco de Anya',missile:'Projétil arcano',rupture:'Ruptura de Senya',barrier:'Barreira arcana',fireball:'Bola de fogo',cone:'Cone de fogo',heal:'Cura',nova:'Nova de gelo',spike:'Espinho de gelo',mend:'Cura menor',flare:'Chama breve',ward:'Proteção elemental',spark:'Faísca',bind:'Prisão de gelo',chain:'Corrente elétrica',volley:'Rajada gélida',sigils:'Selos de lentidão',cloud:'Nuvem tóxica'};
+for(const [id,[kind,,,,ms]] of Object.entries(MagiasVisuais.spells))gestures['arcana/'+id]={name:spells[kind]||id,ms};
+function gesture(action,phase,dir){
+ const {ms,oficio,survival}=gestures[action];
+ const age=phase*ms;
+ const p=oficio?OficioVisual.pose(oficio,dir,age):survival?SobrevivenciaVisual.body(survival,dir,age):
+   {action:action==='shovel'?'hoe':action.split('/')[0],dir,t:phase,age};
+ const g=GestosEquipados.gesture(p,action);
+ if(action==='shovel')g.kind='shovel';
+ return g;
+}
+const surface=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+const canvas=surface(400,320),c=canvas.getContext('2d');
+let current=roster[0],playing=true,clock=0,last=0,ready=false;
 // Detalhes locais acompanham o quadril e ficam atrás do braço mais próximo.
 function wardrobe(a,p){
  const back=p.back,side=Math.abs(p.dx)>.95;
  const mark=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)};
  const [x,y]=p.hip;
- if(a.key==='npc_brumdar'&&!back){
-   for(let j=-9;j<=10;j++){
-     const width=(side?6:10)-Math.max(0,j-7),cx=x+p.dx*4+p.step*j*.28;
-     mark(cx-width-1,y+j,2*width+2,1,'#261817');
-     mark(cx-width,y+j,2*width,1,j===9?'#9f6735':j<0?'#52301e':'#663b22');
-     mark(cx-width+1,y+j,2,1,'#96522a');
-     if(j%4===0)mark(cx+width-2,y+j,1,1,'#d9944c');
-   }
-   mark(x-4+p.dx*4,y-2,8,4,'#251923');mark(x-2+p.dx*4,y-2,4,3,'#e19745');
- }
  if(a.key==='npc_liora'&&!back){
   for(let j=0;j<15;j++){
     const cx=x+p.dx*4+j*p.step*.2;
@@ -82,39 +51,44 @@ function wardrobe(a,p){
   }
  }
 }
-function equipped(a,dir,action){
+function equipped(a,dir,action,phase=0){
  const g=a.gear,armor=slots.armor[g.armor],model=slots.weapons[g.id];
  const own=g.armor===a.defaults.armor;
- return {id:g.id,dir,action,metalPalette:own&&a.key==='npc_alaric'?['#121e29','#1b2d40','#34495d','#566e83','#a3baca']:null,
-  livery:own&&a.key==='npc_sylveth'?['#1f2815','#354817','#4c6920','#769a30','#baca53']:null,
-  insignia:own?(_,p)=>wardrobe(a,p):null,pauldrons:own&&a.key==='npc_brumdar',shield:!!g.shield&&!model.two,shieldType:g.shield.includes('tower')?'tower':'round',
+ const body=a.views[dirs.indexOf(dir)];
+ const motion=gestures[action]?gesture(action,phase,dir):null;
+ // O traje inicial dos moradores conserva as mangas e painéis próprios.
+ const costume=own&&(!pilots[a.key]||a.key==='npc_brumdar')?body.native:body.opt.costume;
+ return {...body.opt,costume,id:g.id,dir,action:motion?'idle':action,gesture:motion,metalPalette:own&&a.key==='npc_alaric'?['#121e29','#1b2d40','#34495d','#566e83','#a3baca']:null,
+  livery:own&&!a.dye?body.opt.livery:own&&a.key==='npc_sylveth'?['#1f2815','#354817','#4c6920','#769a30','#baca53']:null,
+  insignia:own&&a.key==='npc_liora'?(_,p)=>wardrobe(a,p):null,shield:!!g.shield&&!model.two,shieldType:g.shield.includes('tower')?'tower':'round',
   suit:armor.style,armorVariant:armor.variant,dye:g.armor===a.defaults.armor?a.dye:null,
   cloakLength:a.key==='npc_liora'?37:26,cloak:slots.cape[g.cape],pendant:slots.neck[g.neck],element:g.element,level:g.element?4:0,
-  carry:'hand',inHand:true,portrait:a.faces[dirs.indexOf(dir)],trails:a.trails};
+  carry:motion?'back':'hand',inHand:!motion,trails:a.trails};
 }
 function shadow(ctx,x,y,h){
  ctx.fillStyle='#0f1c2280';ctx.beginPath();ctx.ellipse(x,y,h*.32,h*.08,0,0,7);ctx.fill();
 }
 function show(ctx,a,x,y,dir,action,phase,time,scale=1){
- const hero=!a, height=(hero?42:a.height)*scale;
- const opt=hero?{id:'weapon_sword_iron',suit:'leather',dir,action,level:0,carry:'back'}:equipped(a,dir,action);
- const f=Math.min(Piloto.frames(action,opt.id)-1,Math.floor(Piloto.frames(action,opt.id)*phase));
- const z=height/66,k=z*(hero?1:a.width);
+ const hero=!a,body=hero?null:a.views[dirs.indexOf(dir)],height=(hero?42:body.height)*scale;
+ const opt=hero?{id:'weapon_sword_iron',suit:'leather',dir,action,level:0,carry:'back'}:equipped(a,dir,action,phase);
+ const f=Math.min(Piloto.frames(opt.action,opt.id)-1,Math.floor(Piloto.frames(opt.action,opt.id)*phase));
+ const z=height/66,k=z*(hero?1:body.width);
  const [dx,dy]=Piloto.rootStep(opt,f);
  x+=Math.round(dx*k);y+=Math.round(dy*z);
  Object.assign(opt,{sparkTime:time,worldX:x/k,worldY:y/z});
- c.clearRect(0,0,160,144);
+ c.setTransform(2,0,0,2,40,16);
+ c.clearRect(-20,-8,200,160);
  Oficina.paint(c,art.base,opt,f);
  shadow(ctx,x,y,height);
- ctx.drawImage(canvas,Math.round(x-80*k),Math.round(y-104*z),Math.round(160*k),Math.round(144*z));
+ ctx.drawImage(canvas,Math.round(x-100*k),Math.round(y-112*z),Math.round(200*k),Math.round(160*z));
  if(!hero&&action==='shot'){
    const wind=Piloto.profile(opt.id).wind;
    const elapsed=phase-wind;
    if(elapsed>=0&&elapsed<.3){
      const i=dirs.indexOf(dir),dx=Math.cos(i*Math.PI/4),dy=Math.sin(i*Math.PI/4)*.55;
-     const start=Piloto.pose(opt,Math.floor(wind*(Piloto.frames(action,opt.id)-1))).limbs[1].hand;
+     const start=Piloto.pose(opt,Math.floor(wind*(Piloto.frames(opt.action,opt.id)-1))).limbs[1].hand;
      const tone=Encanto.palette[opt.element]||['#633a21','#e0bc65','#fff5cd'];
-     ctx.save();ctx.beginPath();ctx.rect(282,46,278,220);ctx.clip();
+     ctx.save();ctx.beginPath();if(scale>2)ctx.rect(282,46,278,220);else ctx.rect(0,46,560,264);ctx.clip();
      for(let j=0;j<=35;j++){
        const d=elapsed*320+j;
        ctx.fillStyle=tone[j>31?2:j<8?0:1];
@@ -137,7 +111,7 @@ function legacy(ctx,a,x,y,dir,walking,time,scale){
  const i=dirs.indexOf(dir),theta=i*Math.PI/4;
  const pose={x,y,dx:Math.cos(theta),dy:Math.sin(theta),moving:walking,distance:time*20/a.pace,sinceStop:0,untilMove:10};
  const actor=HabitantesAnimados.body(a.key,'npc',{...pose,y:y+Math.round(1.6*scale)},49*scale,time);
- shadow(ctx,x,y,a.height*scale);
+ shadow(ctx,x,y,40*scale);
  HabitantesAnimados.draw(ctx,actor,url=>art[url.split('/').pop().split('.')[0]]);
 }
 function courtyard(){
@@ -167,21 +141,35 @@ for(let j=1;j<=720;j++){
  const angle=(j-.5)*Math.PI/360;
  loopPath.push(loopPath[j-1]+Math.hypot(207*Math.cos(angle),73*Math.sin(angle))*Math.PI/360);
 }
-function party(t){
+const allies=['ally1','ally2','ally3'];
+function formation(){
+ return [...new Set([current,...allies.map(id=>roster.find(a=>a.key===$(id).value)).filter(Boolean)])];
+}
+function party(t,battle){
  const spot=u=>{
   const distance=((u+8)%8)/8*loopPath.at(-1);
   const angle=loopPath.findIndex(d=>d>=distance)*Math.PI/360,x=280+207*Math.sin(angle),y=175+73*Math.cos(angle);
   return {x,y,dir:dirs[(Math.round(Math.atan2(-73*Math.sin(angle),207*Math.cos(angle))*4/Math.PI)+8)%8]};
  };
- const members=[null,current,...roster.filter(a=>a!==current)];
+ const members=[null,...formation()];
+ if(battle){
+   for(const [i,a] of members.entries()){
+     const phase=(t*.6+1-i*.16)%1;
+     const action=a&&Piloto.profile(a.gear.id).family==='bow'?'shot':i%2?'heavy':'light';
+     const elapsed=Math.min(phase*1.5,.999);
+     show(C,a,52+i*109,193+(i%2)*34,'right',phase<.67?action:'idle',elapsed,t,1.65);
+   }
+   title(280,27,'Treino em grupo  ·  ataques alternados',18);
+   return;
+ }
  const actors=members.map((a,i)=>({...spot(t-i*1.12),a}));
- for(const {a,x,y,dir} of actors.sort((a,b)=>a.y-b.y))show(C,a,x,y,dir,'walk',(t*(a?.key==='npc_brumdar'?16:14)/8)%1,t,1.35);
- title(280,27,'Em formação  ·  '+current.name+' na segunda posição',18);
+ for(const {a,x,y,dir} of actors.sort((a,b)=>a.y-b.y))show(C,a,x,y,dir,'walk',(t/(a?.pace||.8))%1,t,1.35);
+ title(280,27,'Em formação  ·  '+current.name+' segue o herói',18);
 }
 function render(t){
  C.imageSmoothingEnabled=false;C.drawImage(floor,0,0,560,310);
  const a=current,mode=$('mode').value;
- if(mode==='party'){party(t);return}
+ if(mode==='party'||mode==='battle'){party(t,mode==='battle');return}
  const bow=Piloto.profile(a.gear.id).family==='bow';
  const attack=bow?'shot':a.name==='Alaric'?'light':'heavy';
  let dir=$('dir').value,action=mode==='attack'?attack:mode,phase;
@@ -195,14 +183,16 @@ function render(t){
      phase=t<5.8?(t-4.7)/1.1*(wind-.02):t<6.15?wind-.02:Math.min(.999,wind+(t-6.15)*(1-wind)/.78);
    }
  }else{
-   if(action==='guard'&&bow)action='aim';
-   phase=t/(action==='walk'?a.pace:Piloto.duration(action,a.gear.id))%1;
+   if(!bow&&['aim','shot'].includes(action))action='idle';
+   if(bow&&['light','heavy'].includes(action))action='shot';
+   phase=t/(action==='walk'?a.pace:gestures[action]?gestures[action].ms/1000:Piloto.duration(action,a.gear.id))%1;
  }
  C.fillStyle='#122425';C.fillRect(0,0,560,46);C.fillRect(0,266,560,44);C.fillRect(279,46,2,220);
- title(140,30,'Antes',20,'#f4c684');title(420,30,'Depois',20,'#a6e8ca');
- legacy(C,a,140,231,dir,action==='walk',t,3.6);
- show(C,a,420,231,dir,action,phase,t,3.6);
- title(140,294,a.name+' · '+a.job,16);
+ title(140,30,'Traje civil',20,'#f4c684');title(420,30,'Equipado',20,'#a6e8ca');
+ const scale=['walk','idle'].includes(action)||mode==='demo'?3.6:2.65;
+ legacy(C,a,140,231,dir,action==='walk',t,scale);
+ show(C,a,420,231,dir,action,phase,t,scale);
+ title(140,294,a.job?a.name+' · '+a.job:a.name,16);
  title(420,294,slots.weapons[a.gear.id].name.split(' · ')[0]+(a.gear.shield?' e escudo':''),17);
 }
 const fields=['id','armor','cape','shield','neck','element'];
@@ -212,8 +202,16 @@ function select(a){
  if(slots.weapons[a.gear.id].two)a.gear.shield='';
  for(const key of fields)$(key).value=a.gear[key];
  $('shield').disabled=slots.weapons[a.gear.id].two;
- $('note').textContent=a.name+' · '+a.job+'. '+($('shield').disabled?'Este conjunto ocupa as duas mãos. ':'')+'A direção manual vale fora da comparação e do percurso.';
- for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.textContent===a.name));
+ const bow=Piloto.profile(a.gear.id).family==='bow';
+ for(const option of $('mode').options){
+   option.disabled=bow?['light','heavy'].includes(option.value):['aim','shot'].includes(option.value);
+   if(option.selected&&option.disabled)$('mode').value='attack';
+ }
+ $('note').textContent=a.fullName+'. '+($('shield').disabled?'Este conjunto ocupa as duas mãos. ':'')+(bow?'':'Equipe um arco ou uma besta para mirar e disparar.');
+ $('resident').value=a.key;
+ const group=['party','battle'].includes($('mode').value);
+ $('allies').hidden=!group;
+ $('dir').disabled=group||$('mode').value==='demo';
  render(0);
 }
 function loop(now){
@@ -223,9 +221,16 @@ function loop(now){
 function pause(){playing=false;$('play').textContent='Reproduzir'}
 function init(){
  for(const a of roster){
-   a.faces=dirs.map((_,i)=>portrait(a,i));
-   const button=document.createElement('button');button.textContent=a.name;button.onclick=()=>select(a);document.querySelector('nav').append(button);
+   a.views=dirs.map(dir=>ElencoArticulado.companion(a.key,dir,art[sheetKey(a.key)]));
+   for(const id of ['resident',...allies])$(id).add(new Option(a.fullName,a.key));
  }
+ $('resident').onchange=()=>select(roster.find(a=>a.key===$('resident').value));
+ allies.forEach((id,i)=>{
+   $(id).value=roster[i+1].key;
+   $(id).onchange=()=>select(current);
+ });
+ for(const [id,[name]] of Object.entries(Piloto.actions))$('mode').add(new Option(name,id));
+ for(const [id,{name}] of Object.entries(gestures))$('mode').add(new Option(name,id));
  dirs.forEach((d,i)=>$('dir').add(new Option(['Leste','Sudeste','Sul','Sudoeste','Oeste','Noroeste','Norte','Nordeste'][i],d)));
  $('dir').value='downright';
  for(const key of fields){
@@ -238,9 +243,15 @@ function init(){
  $('time').oninput=()=>{pause();clock=+$('time').value/20;current.trails.clear();render(clock)};
  $('reset').onclick=()=>{current.gear={...current.defaults};select(current)};
  $('mode').onchange=$('dir').onchange=()=>select(current);
- select(current);ready=true;requestAnimationFrame(loop);
+ const chosen=new URLSearchParams(location.search).get('npc');
+ if(window.parent!==window){
+   document.body.classList.add('embedded');
+   document.querySelector('nav').append($('reset'));
+   new ResizeObserver(()=>parent.postMessage({trainingHeight:document.body.offsetHeight},'*')).observe(document.body);
+ }
+ select(roster.find(a=>a.key===chosen)||current);ready=true;requestAnimationFrame(loop);
 }
-Promise.all(['base','pausa',...roster.map(a=>a.key)].map(async key=>{
+Promise.all(['base','pausa','oficios',...new Set(roster.map(a=>sheetKey(a.key)))].map(async key=>{
  const img=art[key]=new Image();img.src='arte/'+(key==='base'?'personagem':'habitantes/'+key)+'.png';await img.decode();
 })).then(init).catch(e=>{$('note').textContent=e.message;console.error(e)});
 function record(i,sample=false){
@@ -251,5 +262,5 @@ function record(i,sample=false){
    b.drawImage(stage,j%8*560,Math.floor(j/8)*310);
  }return strip.toDataURL();
 }
-return {get ready(){return ready},record,pause,render,roster,select,equipped};
+return {get ready(){return ready},record,pause,render,roster,select,equipped,gestures,formation};
 })();

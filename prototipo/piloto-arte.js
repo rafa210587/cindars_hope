@@ -64,12 +64,13 @@ const Oficina = (() => {
       }
     }
     function leg({foot,knee,thigh,roll}){
+      if(costume?.leg)return costume.leg(ctx,{foot,knee,thigh,roll},p,{part,dot,between});
       const toe=dot(foot,dx*5,dy*2-1+roll);
       const footwear=costume?.shoes||boot;
       part(thigh,knee,costume?.thigh??6,5,costume?.pants||(plate?fabric:leather?boot:robe?fabric:hide));
       part(knee,dot(foot,0,-2),5,4,footwear);
       part(dot(foot,0,-3),toe,4,3,footwear);
-      if(costume){
+      if(costume&&!costume.equipped){
         // Sola visível também de frente. O peito do pé recebe a luz do chão.
         const [x,y]=toe;
         oval(ink,x,y,5,3);oval(footwear[2],x,y-1,4,2);
@@ -86,7 +87,7 @@ const Oficina = (() => {
       }
     }
     function torso(){
-      if(robe){
+      if(robe&&!costume?.fullApron){
         const sway=R(p.step*3-p.ev*(p.shift[0]*.23+dx*3)+sin(p.phase)*1.5);
         const length=(costume?.hem??17)-R(8*p.ev+2*p.hit+11*(g?.knees||0));
         for(let j=0;j<=length;j++){
@@ -101,12 +102,13 @@ const Oficina = (() => {
           }
         }
       }
-      if(costume){
+      if(costume?.panel)return costume.panel(ctx,p,{part,dot,between});
+      if(costume&&!costume.equipped){
         // Terminar a peça na barra, sem projetar a cintura sobre os joelhos.
         ctx.save();ctx.beginPath();ctx.rect(-80,-104,160,hip[1]+109);ctx.clip();
       }
       part(chest,hip,costume?(side?costume.depth:costume.chest):plate?12:side?9:11,costume?costume.waist:side?8:9,bare&&!dye&&(side||p.back)?vest:cuirass);
-      if(costume){
+      if(costume&&!costume.equipped){
         ctx.restore();
         line(ink,dot(hip,1-costume.waist,4),dot(hip,costume.waist-1,4));
         return;
@@ -185,6 +187,7 @@ const Oficina = (() => {
     }
     function mantle(){
       if(!opt.cloak)return;
+      if(p.back&&costume?.cape)return costume.cape(ctx,p);
       const {color}=opt.cloak,drift=R(sin(p.phase-.8)*(p.walk?3:1)-dx*(p.ev*8+p.hit*5));
       const end=R((opt.cloakLength||26)-p.ev*8-p.hit*3-12*(g?.knees||0));
       for(let j=0;j<end;j++){
@@ -208,7 +211,8 @@ const Oficina = (() => {
       for(const s of [-1,1])line(gold,dot(chest,dx*4+s*5,0),pin);
       gem(pin,opt.pendant.color);
     }
-    function arm({shoulder,elbow,hand}){
+    function arm({shoulder,elbow,hand,s}){
+      if(costume?.armArt)return costume.armArt(ctx,{shoulder,elbow,hand,s},p,{part,dot,between});
       const upper=between(shoulder,elbow,.68);
       part(shoulder,elbow,costume?.arm??5,costume?.forearm??4,costume?.sleeve||(bare?hide:fabric));
       if(bare){
@@ -231,7 +235,7 @@ const Oficina = (() => {
         line(silver[0],dot(edge,-5,2),dot(edge,5,2),2);
         line(gold,dot(edge,-4,1),dot(edge,4,1));
         rect(shine,shoulder[0]-3,shoulder[1]-3,3,1);
-      }else if(costume){
+      }else if(costume&&!costume.equipped){
         const cuff=between(shoulder,elbow,.42);
         line(costume.sleeve[1],dot(cuff,-3,1),dot(cuff,3,1),2);
         line(costume.sleeve[3],dot(cuff,-3,0),dot(cuff,3,0));
@@ -243,9 +247,9 @@ const Oficina = (() => {
       }else line(cloth[1],dot(upper,-3,1),dot(upper,3,1));
       part(elbow,hand,costume?.forearm??4,3,costume?.sleeve||(plate?silver:leather?boot:bare?skin:fabric));
       const cuff=between(elbow,hand,.62);
-      part(between(elbow,hand,.31),cuff,4,3,costume?.sleeve||(robe?cloth:leather||bare?hide:silver));
+      part(between(elbow,hand,.31),cuff,4,3,costume?.sleeve||(robe?(costume?.equipped?fabric:cloth):leather||bare?hide:silver));
       rect(bare?gold:shine,cuff[0]-1,cuff[1]-2,2);
-      part(hand,hand,costume?4:3,costume?4:3,costume?.skin||(leather?boot:skin));
+      part(hand,hand,costume&&!costume.equipped?4:3,costume&&!costume.equipped?4:3,costume?.skin||(leather?boot:skin));
     }
     function face(){
       const tilt=g?.fold||0;
@@ -586,7 +590,7 @@ const Oficina = (() => {
           const a=t*9+j*1.257;rect(g.color,h[0]+cos(a)*8,h[1]+sin(a)*7,2,2);
         }
         oval(g.color,h[0],h[1],4,4);oval(shine,h[0],h[1],2,2);ctx.restore();
-      }else if(!['fall','hurt'].includes(kind))part(h,h,3,3,leather?boot:skin);
+      }else if(!['fall','hurt'].includes(kind))part(h,h,3,3,costume?.skin||(leather?boot:skin));
     }
     function mountPoint(){
       return dot(chest,side?-dx*12:p.back?11:-11,side?-4:-8);
@@ -660,7 +664,7 @@ const Oficina = (() => {
     const dualFar=p.dual&&!onBack&&(left.hand[2]<chest[2]-2);
     function offhand(){
       sword(left.hand,p.secondBlade,false,true);
-      part(left.hand,left.hand,3,3,leather?boot:skin);
+      part(left.hand,left.hand,3,3,costume?.skin||(leather?boot:skin));
     }
     if(layer==='secundaria'){
       const s=p.back?-1:1;
@@ -679,10 +683,11 @@ const Oficina = (() => {
     });
     const legs=limbs.slice().sort((a,b)=>p.walk&&A(dx)>.1?(a.s-b.s)*dx:a.foot[2]-b.foot[2]);
     group('pernas',()=>legs.forEach(leg));
-    group('bracos',()=>limbs.filter(l=>!l.near&&!(costume&&front&&!side&&A(dx)<.1)).forEach(arm));
+    const inFront=l=>costume&&!costume.equipped&&A(dx)<.1?dy>0:l.near;
+    group('bracos',()=>limbs.filter(l=>!inFront(l)).forEach(arm));
     group('roupa',()=>{torso();opt.insignia?.(ctx,p);pendant();if(p.back)mantle();adorn('roupa')});
     group('frente',()=>{
-      limbs.filter(l=>l.near||(costume&&front&&!side&&A(dx)<.1)).forEach(arm);
+      limbs.filter(inFront).forEach(arm);
       // Preserve o contorno da cabeça em todo o arco, inclusive no saque e no retorno.
       // A parte da lâmina que ultrapassa o cabelo continua visível.
       if(onBack&&p.back)carry();
@@ -697,7 +702,7 @@ const Oficina = (() => {
       if(!onBack&&!rear){
         const h=p.bow?left.hand:right.hand;
         if(!p.bow&&p.cut){
-          const palm=leather?boot:skin;
+          const palm=costume?.skin||(leather?boot:skin);
           const cuff=between(right.elbow,h,.67);
           part(cuff,h,3,3,palm);
           // Dedos cruzam o cabo, sem girar o antebraço com a lâmina.
@@ -710,10 +715,10 @@ const Oficina = (() => {
             part(left.hand,left.hand,3,3,palm);
             line(palm[3],dot(left.hand,-v/mag*2,u/mag*2),dot(left.hand,v/mag*2,-u/mag*2),2);
           }
-        }else part(h,h,3,3,leather?boot:skin);
+        }else part(h,h,3,3,costume?.skin||(leather?boot:skin));
       }
-      if(p.joined&&!rear&&!p.cut)part(left.hand,left.hand,3,3,leather?boot:skin);
-      if(p.bow&&!p.back&&(p.bolt||p.raised>.45))part(right.hand,right.hand,3,3,leather?boot:skin);
+      if(p.joined&&!rear&&!p.cut)part(left.hand,left.hand,3,3,costume?.skin||(leather?boot:skin));
+      if(p.bow&&!p.back&&(p.bolt||p.raised>.45))part(right.hand,right.hand,3,3,costume?.skin||(leather?boot:skin));
       adorn('maos');
       face();
       adorn('frente');

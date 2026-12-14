@@ -19,7 +19,7 @@ globalThis.ElencoArticulado=(()=>{
   // mãos, pernas, botas, capa, topo, queixo, raio e centro por vista.
   const cast={
     corvus:[.83,.99,7,3.4,'robe','flax','flax','pale','flax','oak','flax',13,55,14,[46,43,51,49,48]],
-    dagna:[.83,1.12,9,2.5,'leather','umber','oak','skin','coal','oak',null,10,51,18,[46,44,44,48,48]],
+    dagna:[.83,1.12,9,2.5,'leather','umber','oak','skin','coal','oak',null,10,51,18,[46,52,51,48,43]],
     eiran:[.81,.95,7,2.4,'leather','pine','pine','skin','oak','umber',null,12,48,20,[47,44,46,48,47]],
     gruta:[.81,1.18,10,2.1,'robe','rose','cream','orc','rose','oak',null,13,48,20,[46,44,44,47,48]],
     gurd:[.85,1.18,10,2.2,'leather','orc','orc','orc','coal','coal',null,10,47,17,[48,45,49,48,48]],
@@ -45,7 +45,7 @@ globalThis.ElencoArticulado=(()=>{
     yael:[.84,.92,7,2.3,'leather','sky','sky','azure','iron','oak',null,5,46,19,[45,44,48,48,48]],
     zrix:[.8,1.04,8,2.1,'leather','umber','umber','olive','umber','oak','oak',5,47,22,[48,45,46,48,48]],
     alaric:[.81,1.06,9,2.7,'steel','iron','iron','iron','iron','iron',null,12,51,17,[48,45,49,48,48]],
-    brumdar:[.79,1.17,10,2.9,'leather','oak','skin','oak','oak','oak',null,10,57,19,[49,45,46,48,48]],
+    brumdar:[.79,1.17,10,2.9,'leather','oak','skin','oak','oak','oak',null,10,57,19,[49,50,46,50,49]],
     liora:[.85,1.05,8,2.8,'robe','cream','cream','pale','cream','hide','plum',8,48,21,[48,47,48,49,48]],
   };
   cast.nymiriano=cast.vaalara_wanderer_01.slice();
@@ -55,13 +55,13 @@ globalThis.ElencoArticulado=(()=>{
   // As medidas de roupa e pele são independentes das colisões do mapa.
   const shape={
     alaric:[25,13,10,10,6,6,1,1.25],brumdar:[21,13,11,10,6,7,2,1.25],
-    corvus:[27,10,9,9,4,5,0,1.17],dagna:[23,13,11,11,6,7,1,1.36],
+    corvus:[27,10,9,9,4,5,0,1.17],dagna:[23,14,12,10,5,6,1.6,1.28],
     eiran:[24,10,8,8,4,5,0,1.13],gruta:[23,13,13,12,6,7,2,1.27],
-    gurd:[25,15,11,11,7,7,2,1.29],hess:[23,14,12,11,6,7,1,1.32],
-    hund:[26,15,10,11,7,7,1,1.36],liora:[24,10,9,9,4,5,0,1.15],
+    gurd:[25,15,11,10,6,6,2,1.26],hess:[23,14,12,11,6,7,1,1.32],
+    hund:[26,12,10,9,5,6,1,1.2],liora:[24,10,9,9,4,5,0,1.15],
     maelor:[28,9,7,7,4,5,0,1.08],mara:[27,9,8,8,4,5,0,1.08],
     mella:[22,12,12,11,5,6,1,1.24],mirela:[23,11,9,9,5,6,0,1.15],
-    nimble:[22,11,9,9,5,6,1,1.19],orlan:[22,13,13,12,6,7,1,1.29],
+    nimble:[22,11,9,9,5,6,1,1.19],orlan:[22,13,13,11,5,7,1,1.29],
     ozzra:[21,10,8,8,4,5,0,1.12],pip:[21,10,9,8,4,5,1,1.16],
     renko:[22,11,10,9,5,6,1,1.20],sael:[29,10,8,8,4,5,0,1.1],
     savra:[21,11,10,9,5,6,1,1.18],sylveth:[24,10,8,8,4,5,0,1.11],
@@ -71,10 +71,111 @@ globalThis.ElencoArticulado=(()=>{
     zrix:[22,12,10,10,5,6,1,1.22]
   };
   shape.nymiriano=shape.vaalara_wanderer_01;
-  const locks={brumdar:['#9b380e','#ed7020',16],dagna:['#291817','#58311e',19],
-    gruta:['#942f12','#e7612a',20],sylveth:['#813413','#d77124',17],
-    mirela:['#562419','#b06731',19],thalindra:['#9999b1','#e6e3ec',19],
-    corvus:['#aaa5a1','#f6e9d9',15],velorin:['#a5a3a6','#ebe7dc',16]};
+  // Centro do gibão nas cinco vistas, linha da cintura e barra, centro da
+  // manga e da bota na vista frontal. Os recortes acompanham ossos distintos.
+  const tailoring={
+    alaric:[[48,45,48,48,48],66,78,66,54],brumdar:[[49,50,49,51,47],60,79,69,42],
+    corvus:[[46,42,48,50,49],61,84,32,44],dagna:[[46,53,54,48,43],59,79,68,56],
+    eiran:[[47,44,47,48,48],62,75,61,42],gruta:[[46,42,43,47,48],63,81,29,56],
+    gurd:[[47,43,47,48,47],64,76,69,56],hess:[[41,40,41,51,50],60,80,59,31],
+    hund:[[46,44,45,48,48],61,74,66,55],liora:[[48,44,48,48,49],61,86,58,48],
+    maelor:[[50,45,49,47,48],60,70,63,44],mara:[[48,46,49,48,48],61,80,62,53],
+    mella:[[46,43,47,46,47],60,83,29,52],mirela:[[46,43,46,47,48],59,85,31,51],
+    nimble:[[48,45,47,48,48],66,76,64,40],orlan:[[46,45,48,47,48],62,80,65,39],
+    ozzra:[[47,44,45,48,48],66,78,61,42],pip:[[44,42,43,51,46],68,77,57,53],
+    renko:[[47,44,49,48,47],64,76,61,39],sael:[[54,47,49,48,48],61,74,68,57],
+    savra:[[45,44,45,48,48],63,79,59,37],sylveth:[[47,45,46,48,47],63,77,33,52],
+    thalindra:[[48,46,49,48,48],59,84,64,49],tibbet:[[46,44,48,48,47],66,84,67,36],
+    tovin:[[45,44,46,48,47],64,76,66,36],vaalara_wanderer_01:[[48,45,47,48,47],62,82,35,42],
+    velorin:[[46,43,49,48,47],61,84,32,44],yael:[[47,44,48,48,48],60,72,62,52],
+    zrix:[[48,45,46,48,48],64,77,67,42]
+  };
+  tailoring.nymiriano=tailoring.vaalara_wanderer_01;
+  function patch(ctx,sheet,pt,x,y,w,h,rx,ry,flip=false,row=0){
+    ctx.save();ctx.translate(pt[0],pt[1]);if(flip)ctx.scale(-1,1);
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.clip();
+    ctx.drawImage(sheet,x-w,y+row*96-h,w*2,h*2,-rx,-ry,rx*2,ry*2);
+    ctx.restore();
+  }
+  function clothes(id,a,sheet){
+    const [centers,belt,end,sleeve,boot]=tailoring[id],row=Math.floor(a.frame/5);
+    const [leg,chest,waist,depth,arm,thigh]=shape[id],fit=cast[id];
+    const cloth=colors[fit[5]],fabric=colors[fit[6]],skin=colors[fit[7]],pants=colors[fit[8]],shoes=colors[fit[9]];
+    const small=id==='nimble'||id==='pip',side=row===2;
+    return {
+      cape(ctx,p){
+        const x=centers[row],w=id==='zrix'?34:row===3?30:29;
+        const bottom=id==='zrix'?86:87;
+        ctx.save();ctx.translate(...p.chest.slice(0,2));if(a.flip)ctx.scale(-1,1);
+        const r=id==='liora'?23:id==='zrix'?25:21;
+        ctx.drawImage(sheet,x-w,row*96+36,2*w,bottom-36,-r,-6,2*r,leg+14);
+        ctx.restore();
+      },
+      panel(ctx,p,{part,dot}){
+        const r=side?depth:chest,b=side?Math.min(waist,depth):waist;
+        const skirt=fit[4]==='robe'||['mara','orlan','dagna','brumdar','hess','savra','sylveth'].includes(id);
+        const hem=fit[4]==='robe'&&['gruta','mella'].includes(id)?leg-4:id==='dagna'?12:id==='brumdar'?11:skirt?Math.min(leg-5,Math.round((end-belt)*.68)):8;
+        const sway=Math.round(Math.sin(p.phase-.6)*(p.walk?2:1));
+        const [x,y]=p.hip,top=p.chest[1]-6;
+        ctx.save();ctx.beginPath();ctx.rect(-80,-104,160,104+y+hem);ctx.clip();
+        part(p.chest,p.hip,r,b,cloth);
+        ctx.restore();
+        // A barra abre abaixo do cinto sem incluir os braços da folha.
+        // Os perfis dos dois anões têm um braço pintado sobre o gibão.
+        // Use só o miolo do colete e a barra limpa, mesmo ao mover o cotovelo.
+        const dwarf=id==='dagna'||id==='brumdar';
+        const apron=['orlan','gruta','mella'].includes(id);
+        const source=dwarf||apron?(row>=3?3:0):row;
+        const cx=centers[source],srcTop=Math.max(35,belt-25);
+        const width=apron?12:dwarf?(id==='dagna'?14:13):side?depth+3:Math.round(chest*1.24);
+        const flare=dwarf||id==='orlan'?1:apron?3:skirt?(fit[4]==='robe'?6:3):1;
+        const shift=p.chest[0]-x;
+        ctx.save();ctx.translate(x,y);if(a.flip)ctx.scale(-1,1);
+        ctx.beginPath();
+        const delta=shift*(a.flip?-1:1);
+        ctx.moveTo(delta-r,top-y);ctx.lineTo(delta+r,top-y);
+        ctx.lineTo(b+1,0);ctx.lineTo(b+flare+sway,hem-3);ctx.lineTo(b+flare+sway-2,hem-1);
+        ctx.lineTo(sway,hem+1);ctx.lineTo(-b-flare+sway+2,hem-1);ctx.lineTo(-b-flare+sway,hem-3);ctx.lineTo(-b-1,0);ctx.closePath();ctx.clip();
+        const edge=apron?12:dwarf?(id==='dagna'?11:12):width+(skirt?flare:0),drawWidth=r+flare+1;
+        // Painéis superior e inferior têm escalas próprias para manter a fivela no quadril.
+        if(dwarf&&row===1)ctx.translate(-1,0);
+        const baker=id==='mella'&&source===0;
+        // A tábua e os dedos da padeira pertencem à camada das mãos.
+        const seam=baker?49:belt;
+        ctx.drawImage(sheet,cx-width,source*96+srcTop,width*2,seam-srcTop,-r-1,top-y,2*r+2,y-top);
+        const start=baker?68:belt;
+        ctx.drawImage(sheet,cx-edge,source*96+start,edge*2,end-start,-drawWidth,0,drawWidth*2,hem+1);
+        ctx.restore();
+      },
+      armArt(ctx,{shoulder,elbow,hand,s},p,{part,between}){
+        const flip=sleeve<48?s<0:s>0;
+        const r=arm-.25;
+        const cuff=between(elbow,hand,.68);
+        part(shoulder,elbow,r,r-.5,fabric);
+        part(elbow,cuff,r-.5,3,fabric);
+        const armor=['brumdar','dagna','alaric','hund','hess'].includes(id);
+        const y=armor?44:49;
+        patch(ctx,sheet,shoulder,sleeve,y,6,7,armor?r+1.4:r,armor?r+1.4:r+1,flip);
+        patch(ctx,sheet,elbow,sleeve+(sleeve<48?-2:2),55,5,6,r,r,flip);
+        patch(ctx,sheet,cuff,sleeve+(sleeve<48?-2:2),id==='orlan'?53:60,5,5,4,4,flip);
+        part(hand,hand,3,3,skin);
+        if(['gurd','hund','dagna','brumdar','alaric','orlan','nimble'].includes(id))
+          patch(ctx,sheet,hand,sleeve+2,66,5,5,3.6,3.6,flip);
+      },
+      leg(ctx,{thigh:root,knee,foot,roll},p,{part,dot,between}){
+        const toe=dot(foot,p.dx*(small?3:4),p.dy-1+roll);
+        part(root,knee,thigh+1,thigh,pants);
+        const ankle=dot(foot,0,-3);
+        const compact=id==='dagna'||id==='brumdar';
+        part(knee,ankle,thigh,small?3:4,compact?colors.coal:small?pants:shoes);
+        part(ankle,toe,4,small?3:4,shoes);
+        patch(ctx,sheet,between(knee,ankle,compact?.19:.38),boot,small?76:compact?83:80,5,5,thigh-.4,5,p.dx<0);
+        patch(ctx,sheet,toe,boot,87,6,5,small?4.5:5.2,small?3:3.9,p.dx<0);
+      }
+    };
+  }
+  const usesProp=(id,a,work)=>work&&!['sleep','listen','guard','greet'].includes(a.activity)&&!['liora','mella','tibbet','tovin'].includes(id);
+  const pairedProp=work=>[3,5,16,17,21,23].includes(work.row);
   function stance(id,span,a,work){
     const u=work?.contact||0,bend=work?.bend||0,hands=[null,null];
     if(id==='liora'){
@@ -87,26 +188,40 @@ globalThis.ElencoArticulado=(()=>{
       hands[1]=[6+10*u,9-4*u,high];
       if(['read','trade','cook','craft'].includes(a.activity))hands[0]=[10,-6,26+2*u];
     }
-    if(['corvus','velorin'].includes(id))hands[0]=[9,-14,28];
+    if(['corvus','velorin'].includes(id))hands[0]=[9,-16,34];
     if(['ozzra','savra','tibbet','renko','nimble'].includes(id))hands[1]=[7+5*u,14,29+3*u];
-    if(['gruta','tovin'].includes(id))hands[0]=[8+5*u,-14,id==='gruta'?29+3*u:24];
+    if(['gruta','tovin'].includes(id))hands[0]=[8+5*u,-14,id==='gruta'?29+3*u:31];
     if(id==='pip'){
       hands[0]=[8+7*u,-11,28+4*u];hands[1]=[7,11,28];
     }
+    if(id==='mirela')hands[0]=[8,-14,28];
     if(id==='tovin')hands[1]=[7,13,26];
     if(id==='nimble')hands[1]=[10+4*u,13,24+6*u];
-    if(id==='dagna'||id==='sylveth')hands[1]=[8,11,21];
+    if(id==='dagna'||id==='sylveth')hands[1]=[5,14,23];
+    // Os objetos de ofício substituem o adorno de mão. A mão próxima
+    // acompanha o objeto de perfil e as duas palmas o apoiam de frente.
+    if(usesProp(id,a,work)){
+      const pair=pairedProp(work);
+      const side=a.sector===4||a.sector===3||a.sector===5?0:1;
+      const reach=work.row===16?15+3*u:pair?12+4*u:9+6*u;
+      const lift=work.row===16?26+7*u:a.activity==='craft'?36-14*u:26-work.reach;
+      for(let i=0;i<2;i++){
+        if(pair||i===side)hands[i]=[reach,(i?1:-1)*(pair?5:11),lift];
+        else if(!(['corvus','velorin'].includes(id)&&i===0))hands[i]=null;
+      }
+    }
     const [hip,chest,,,,,spread]=shape[id];
-    return {span:Math.max(span,chest-2),hip,spread,hands,forward:bend*.68,bend:bend*.76,turn:work?.32*u:0};
+    return {compact:id==='dagna'||id==='brumdar',span:Math.max(span,chest-2),hip,spread,hands,forward:bend*.68,bend:bend*.76,turn:work?.32*u:0};
   }
   // O retrato acompanha a cabeça projetada. A mandíbula afunila antes
   // da gola para excluir o ombro e os objetos ao lado do rosto.
   // Contorno inferior por vista. Cada trio é y, margem esquerda e direita.
   // Inclui as orelhas, tranças e abas. Exclui ombreiras e itens da folha.
   const masks={
+    dagna:[[32,20,72,40,24,69,47,33,59,51,36,56],[31,28,78,39,32,71,44,35,60,51,39,57],[31,29,78,40,32,82,46,42,68,50,45,51],[31,17,79,44,19,75,56,24,70,62,36,58],[34,16,67,42,17,52,54,17,48,60,25,41]],
     pip:[[37,19,72,45,25,63,54,35,54],[38,19,68,49,26,55,55,35,52],[38,17,66,48,22,52,56,28,43],[35,20,75,47,25,66,51,37,56],[38,18,70,48,25,62,51,32,55]],
     nimble:[[38,17,78,44,31,65,49,40,56],[38,14,73,44,28,59,49,33,49],[39,22,78,47,40,66,52,52,61],[39,22,70,47,33,60],[38,20,66,47,33,59]],
-    brumdar:[[31,24,74,37,34,65,48,35,62,57,41,56],[32,23,73,39,30,56,55,32,49],[32,24,75,39,27,48,53,29,43],[31,23,73,37,31,65,58,35,62],[32,22,72,44,30,53,59,30,47]],
+    brumdar:[[31,24,74,37,34,65,48,35,62,57,41,56],[32,23,73,39,30,56,55,32,49],[32,24,75,39,27,48,53,29,43],[31,23,73,37,31,65,58,35,62],[32,22,72,43,29,52,55,33,45]],
     renko:[[38,12,81,44,27,67,54,36,56],[38,13,80,47,26,60,55,32,47],[40,22,81,48,43,73,57,56,72],[38,16,78,49,33,61],[39,23,78,47,28,58,52,32,46]],
     tibbet:[[32,26,78,42,28,71,48,33,61,63,44,50],[33,27,76,44,28,60,60,33,44],[34,30,77,47,40,74,57,56,68],[31,17,68,42,23,68,52,33,58],[35,30,76,46,30,67,53,33,56]],
     tovin:[[33,16,75,42,29,61,53,30,55,60,39,48],[33,17,75,42,24,57,56,29,47],[35,18,73,43,24,56,55,26,42],[34,19,80,46,32,69,52,41,61],[34,25,80,45,34,69,52,41,65]],
@@ -120,7 +235,8 @@ globalThis.ElencoArticulado=(()=>{
     const t=(y-points[i])/(points[i+3]-points[i]);
     return [1,2].map(k=>Math.round(points[i+k]*(1-t)+points[i+k+3]*t));
   }
-  function portrait(ctx,p,a,sheet,fit){
+  const heads=new WeakMap();
+  function portrait(ctx,p,a,sheet,fit,work){
     const [,end,radius,centers]=fit.slice(11),row=Math.floor(a.frame/5);
     const id=a.key.slice(4),build=shape[id],mask=masks[id]?.[row];
     const sign=a.flip?-1:1,center=centers[row],cy=row*96;
@@ -130,7 +246,27 @@ globalThis.ElencoArticulado=(()=>{
     const anchor=fit[11]+(end-fit[11])*.55;
     // Formar a máscara na resolução original, sem descartar linhas de olhos
     // e contornos antes da redução final para a câmera.
-    ctx.save();ctx.translate(...p.head.slice(0,2));ctx.scale(sign*zoomX,zoom);
+    const inspect=work?.row===16?work.contact:0;
+    ctx.save();ctx.translate(p.head[0],p.head[1]+Math.round(2*inspect));
+    if(inspect&&typeof sheet==='object'){
+      // Inclinar a máscara inteira. Girar as linhas individualmente abre
+      // frestas entre as fileiras de pixels no rosto.
+      if(!heads.has(sheet))heads.set(sheet,[]);
+      const views=heads.get(sheet);
+      if(!views[row]){
+        const surface=Object.assign(document.createElement('canvas'),{width:96,height:96});
+        const out=surface.getContext('2d');
+        for(let y=0;y<bottom;y++){
+          const [l,u]=edges(mask,y);
+          out.drawImage(sheet,l,cy+y,u-l,1,l,y,u-l,1);
+        }
+        views[row]=surface;
+      }
+      ctx.rotate(p.dx*.22*inspect);ctx.scale(sign*zoomX,zoom);
+      ctx.drawImage(views[row],-center,-Math.round(anchor));
+      ctx.restore();return;
+    }
+    ctx.scale(sign*zoomX,zoom);
 
     for(let y=0;y<bottom;y++){
       const t=Math.max(0,(y-end+12)/12),dx=Math.round(row===2?sign*Math.sign(p.dx)*t*5:0);
@@ -138,10 +274,22 @@ globalThis.ElencoArticulado=(()=>{
       let [l,u]=mask?edges(mask,y):[center+dx-r,center+dx+r];
       if(!mask&&y<end-10){l=Math.min(l,center-26);u=Math.max(u,center+26);}
       if(id==='ozzra'&&y>41)l=Math.max(l,33);
-      if(id==='savra'&&y>36)l=Math.max(l,30);
+      if(id==='savra'&&y>31)l=Math.max(l,row===2?29:32);
 
 
       ctx.drawImage(sheet,l,cy+y,u-l,1,l-center,y-Math.round(anchor),u-l,1);
+    }
+    if(id==='vaalara_wanderer_01'||id==='nymiriano'){
+      const top=fit[11]-Math.round(anchor);
+      const rim=(points,color)=>{
+        ctx.beginPath();
+        for(let i=0;i<points.length;i+=2)ctx.lineTo(points[i],top+points[i+1]);
+        ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke();
+      };
+      const peak=[8,11,18,12,13][row]-fit[11];
+      rim([-8,peak+14,-4,peak+10,1,peak+8,5,peak+10],'#59687c');
+      if(row===0)rim([-13,21,-7,17,-1,14,5,15,12,21],'#1f2533');
+      if(row>=3)rim([-12,29,-7,33,1,36,10,31],'#212938');
     }
     ctx.restore();
   }
@@ -149,23 +297,12 @@ globalThis.ElencoArticulado=(()=>{
   // Peças rígidas conservam a pixel art da folha de identidade.
   // A máscara é local à peça e a origem corresponde ao ponto de encaixe.
   const pieces={
-    alaric:[0,48,67,[37,51,47,53,59,51,60,66,55,69,54,81,42,81,41,69,36,67]],
-    dagna:[0,46,59,[31,40,45,44,60,40,61,61,57,77,38,77,33,63]],
-    hess:[0,40,61,[27,43,49,43,51,59,50,80,28,80]],
-    gurd:[0,47,65,[31,41,36,41,43,45,53,45,62,41,62,64,57,74,33,73]],
-    hund:[0,46,60,[32,38,42,43,50,43,59,38,62,62,56,70,33,69]],
-    sael:[0,54,61,[43,44,53,49,62,42,64,66,60,78,44,78]],
-    sylveth:[0,47,61,[39,43,47,45,56,43,58,71,40,76]],
-    ozzra:[0,48,66,[39,51,56,51,60,77,38,79]],
-    savra:[0,45,62,[35,50,55,50,55,76,33,79]],
-    maelor:[0,49,62,[42,44,49,46,56,44,58,65,41,65]],
-    yael:[0,47,61,[39,42,49,45,56,43,56,62,40,62]],
-    mara:[0,49,62,[44,46,52,46,59,74,42,77,46,65]],
-    gruta:[0,47,62,[36,43,47,46,58,43,59,64,51,75,35,78]],
-    mirela:[0,46,65,[37,49,54,49,58,63,65,82,51,85,30,83,35,64]],
-    liora:[0,50,65,[44,44,53,44,54,62,62,85,47,86,42,81]],
-    corvus:[0,47,60,[38,49,45,56,54,49,55,79,47,84,38,78]],
-    velorin:[0,47,60,[38,49,45,56,54,49,55,79,47,84,38,78]],
+    dagger:[0,20,66,[14,62,21,61,25,66,28,65,27,69,43,86,44,90,39,89,22,73,19,75,20,70,15,69]],
+    plait:[2,63,43,[58,22,65,25,68,36,72,54,68,57,63,53,60,41,56,36]],
+    curls:[2,69,47,[56,26,68,29,74,36,81,47,78,58,69,63,66,50,62,38]],
+    hessTail:[2,57,70,[56,62,62,63,70,67,76,76,81,85,73,87,63,82,55,75]],
+    savraTail:[2,58,73,[57,66,67,68,73,65,82,65,76,72,67,79,57,80]],
+    bouquet:[0,67,64,[60,55,65,49,74,51,79,60,75,68,68,74,60,69]],
     staff:[0,69,52,[62,19,66,11,72,10,77,17,73,26,77,36,72,42,71,90,67,90,68,36,64,33,66,25]],
     harp:[0,44,59,[36,49,49,47,55,50,53,61,45,74,38,82,28,81,26,72,30,68,39,69]],
     loaf:[0,48,61,[35,56,40,51,55,50,60,54,62,61,58,65,37,65]],
@@ -176,17 +313,12 @@ globalThis.ElencoArticulado=(()=>{
     bedroll:[2,61,60,[51,48,58,42,66,43,71,49,70,57,74,61,73,71,67,77,59,77,58,63,56,57,51,54]],
     pack:[4,41,61,[24,50,28,44,39,45,49,49,56,48,58,56,56,63,60,70,50,77,39,80,25,73,23,67]],
     hammer:[0,26,65,[14,51,19,49,24,44,29,44,32,49,29,55,29,71,30,75,25,75,23,59,17,58]],
-    buckle:[0,49,60,[38,54,48,55,58,54,58,64,39,64]],
-    apron:[0,49,60,[39,57,57,57,59,75,57,80,40,80,38,75]],
-    pad:[2,53,48,[44,46,47,41,55,40,61,45,61,52,57,58,49,57,45,54]],
     coin:[0,21,59,[13,49,16,45,22,45,26,49,25,55,19,58,14,55]],
     pouch:[2,34,68,[25,65,34,66,41,63,46,71,42,78,30,78,22,72]],
     candle:[0,22,66,[17,47,26,47,26,57,29,58,28,62,25,63,27,75,18,75,18,62,15,61,16,58,18,57]],
     brooch:[0,46,69,[39,65,45,66,53,64,51,75,40,75]],
     book:[0,22,66,[15,59,18,45,26,47,30,53,26,68,22,71,18,69]],
     satchel:[2,61,64,[49,68,66,66,68,58,74,58,76,79,62,85,51,84]],
-    vest:[0,47,63,[39,52,47,57,53,53,54,71,37,71]],
-    lapel:[0,47,63,[35,53,43,53,47,61,52,54,59,53,60,71,36,71]]
   };
   function piece(ctx,sheet,name,point,flip=false,scale=.86){
     const [row,u,v,outline]=pieces[name];
@@ -203,151 +335,23 @@ globalThis.ElencoArticulado=(()=>{
     const {chest,hip,dx,dy,back,limbs}=p;
     const [left,right]=limbs,h=right.hand;
     const side=Math.abs(dx)>.95;
-    if(slot==='roupa'){
-      if(id==='alaric'&&!back&&!side){
-        const [x,y]=dot(chest,dx*6,3);
-        oval(ink,x,y,5,5);oval(gold,x,y,4,4);oval('#422414',x,y,3,3);
-        rect(shine,x-2,y-2,5,1);rect(gold,x,y-1,1,4);
-      }
-      if(id==='brumdar'&&!back){
-        const mid=dot(hip,dx*4,1);
-        rect(ink,mid[0]-8,mid[1]-8,17,14);
-        rect('#59321b',mid[0]-7,mid[1]-8,15,13);
-        rect('#96522a',mid[0]-6,mid[1]-6,2,10);
-        line('#bb8148',dot(hip,-6,4),dot(hip,6,4));
-      }
-    }
     const sway=Math.round(Math.sin(p.phase-.7)*(p.walk?3:1));
-    const far=slot==='costas',near=slot==='maos',front=!back&&!side;
-    const belt=dot(hip,dx*6,0);
-    if(slot==='roupa'){
-      const [leg,torso,waist]=shape[id],fabric=colors[cast[id][5]];
-      const robe=cast[id][4]==='robe';
-      const trim=robe?colors.flax[3]:fabric[3];
-      const r=side?waist-2:waist;
-      // Gola, costuras e fechos próprios sobre o volume do peito.
-      for(const s of [-1,1]){
-        const collar=dot(chest,s*(side?4:torso-3),-3);
-        const base=dot(chest,dx*6,4);
-        line(ink,collar,base,3);line(trim,collar,base);
-        if(robe||['mara','sael','maelor','yael','sylveth','renko'].includes(id)){
-          const bottom=dot(belt,s*(robe?9:6)+sway,Math.min(leg-6,robe?14:9));
-          line(ink,dot(chest,s*5,2),bottom,6);
-          line(fabric[s<0?3:2],dot(chest,s*5,2),bottom,4);
-          line(trim,dot(chest,s*5,2),bottom);
-        }
-      }
-      if(!robe){
-        const strapY=hip[1]-2;
-        rect(ink,hip[0]-r,strapY-2,r*2+1,6);
-        rect(colors.oak[1],hip[0]-r+1,strapY-1,r*2-1,4);
-        rect(colors.oak[3],hip[0]-r+1,strapY-1,r*2-2,1);
-        if(!back){
-          rect(id==='hund'||id==='dagna'?'#999995':gold,belt[0]-2,strapY-2,5,5);
-          rect(ink,belt[0]-1,strapY-1,3,3);
-        }
-      }
-      if(id==='gurd'||id==='hund'){
-        for(const s of [-1,1]){
-          const top=dot(chest,s*9,-4),end=dot(hip,s*6,-3);
-          line(ink,top,end,5);line(colors.oak[2],top,end,3);
-          gem(between(top,end,.65),'#a49a79');
-        }
-      }
-      if(id==='brumdar'&&!back){
-        rect('#271a16',belt[0]-4,belt[1]-4,9,6);
-        rect('#989392',belt[0]-3,belt[1]-3,7,4);
-        rect('#463022',belt[0]-2,belt[1]-2,5,2);
-      }
-      if(id==='nimble'||id==='pip'){
-        for(const s of [-1,1]){
-          const from=dot(chest,6*s,-4),to=dot(hip,6*s,0);
-          line(ink,from,to,5);line('#925423',from,to,3);gem(to);
-        }
-      }
-      if(id==='pip'||id==='renko'||id==='tovin'||id==='ozzra'){
-        const bag=dot(hip,-7,3);
-        part(bag,dot(bag,0,3),4,4,colors.oak);rect(gold,bag[0]-1,bag[1],3,2);
-      }
-      if(id==='thalindra'||id==='corvus'||id==='velorin')gem(dot(chest,dx*5,7),id==='thalindra'?'#428bc3':gold);
-    }
-    if(slot===(back?'roupa':'costas')&&locks[id]&&!(id==='brumdar'&&back)){
-      const [shadow,light,length]=locks[id];
-      const n=id==='sylveth'?1:side?2:5;
-      for(let i=0;i<n;i++){
-        const root=dot(p.head,(i-(n-1)/2)*4-6*dx,5);
-        for(let j=0;j<length;j+=3){
-          const x=root[0]+Math.round((sway-dx*2)*j/length)+(j%2),y=root[1]+j;
-          const r=j>=length-4?2:4;
-          oval(ink,x,y,r+1,4);oval(shadow,x,y,r,3);rect(light,x-1,y-1,1,3);
-          if((n===1||id==='brumdar')&&j===length-5)rect(gold,x-2,y,5,1);
-        }
-      }
-    }
-    if(slot==='roupa'&&id==='liora'&&!back){
-      for(let i=0;i<16;i++){
-        const x=belt[0]+Math.round(sway*i/15);
-        rect(gold,x-4,belt[1]+i,9,1);rect('#295187',x-3,belt[1]+i,7,1);
-      }
-    }
-    if(slot==='roupa'){
-      if(front&&['yael','mara','tovin','thalindra','maelor'].includes(id)){
-        for(let j=0;j<3;j++)rect(gold,chest[0]+dx*5,chest[1]+j*3,2,1);
-        if(id==='maelor')gem(dot(chest,0,3),'#679aff');
-      }
-      if(['mella','orlan','gruta'].includes(id)&&!back){
-        const apron=id==='gruta'?colors.rose:id==='mella'?colors.cream:colors.hide;
-        part(dot(chest,dx*6,5),dot(belt,sway,4),5,5,apron);
-        line(apron[4],dot(belt,-5,2),dot(belt,5,2));
-      }
-      if(id==='mirela'||id==='sylveth'){
-        const fabric=id==='mirela'?colors.jade:colors.pine;
-        part(dot(chest,0,2),dot(hip,0,-2),7,6,fabric);
-        for(const s of [-1,1])line(gold,dot(chest,s*5,0),dot(hip,s*3,1),2);
-        gem(belt,id==='mirela'?'#ed5387':'#9bdb57');
-      }
-      if(['hund','eiran','zrix','renko'].includes(id)){
-        const start=dot(chest,back?8:-8,-3),end=dot(hip,back?-7:7,2);
-        line(ink,start,end,5);line(colors.oak[2],start,end,3);gem(between(start,end,.68));
-      }
-    }
+    const far=slot==='costas',near=slot==='maos';
+    identity(slot,p,d,id,sheet);
     if(slot===(back?'roupa':'costas')){
       const root=dot(chest,-dx*10+(id==='pip'?dy*5:0),3);
-      if(id==='pip'){
+      if(id==='pip'&&!back){
         const roll=dot(root,Math.round(sway*.5)+(side?-dx*2:dy*3),4);
-        piece(ctx,sheet,side||!back?'bedroll':'pack',roll,side?dx>0:dx<0,side?.95:1);
+        piece(ctx,sheet,'bedroll',roll,side?dx>0:dx<0,side?.95:1);
       }
-      if(['hund','eiran','sylveth'].includes(id)){
+      if(['hund','eiran'].includes(id)){
         const tip=dot(root,14,-19),end=dot(root,-7,14);
         line(ink,end,tip,5);line(colors.oak[2],end,tip,3);
         for(let i=0;i<3;i++)rect(gold,tip[0]-i*2,tip[1]+i*3,3,2);
       }
-      if(['hess','sael','savra','ozzra'].includes(id)){
-        const pal=id==='sael'?colors.azure:id==='savra'?colors.pine:colors.umber;
-        let prev=dot(hip,-7*dx,4);
-        for(let i=1;i<=7;i++){
-          const next=dot(hip,-dx*(7+i*2)+(dx===0?1:0)*i*2+sway*i/5,4+9*Math.sin(i*.55));
-          part(prev,next,Math.max(1,5-i*.6),Math.max(1,4-i*.5),pal);prev=next;
-        }
-        if(id==='sael')gem(prev,'#478add');
-      }
     }
-    if(slot==='roupa'&&!back&&!side){
-      if(pieces[id])piece(ctx,sheet,id,dot(hip,dx*5,0),dx>0,.81);
-      if(id==='brumdar'){
-        piece(ctx,sheet,'apron',belt,false,.81);
-        piece(ctx,sheet,'buckle',belt,false,.88);
-      }
-      if(id==='tovin')piece(ctx,sheet,'vest',dot(belt,0,-4));
-      if(id==='renko')piece(ctx,sheet,'lapel',dot(belt,0,-5));
-      if(id==='tibbet')piece(ctx,sheet,'brooch',dot(belt,0,-1));
-    }
-    if(id==='brumdar'){
-      for(const arm of limbs){
-        if(slot===((arm.near||front&&Math.abs(dx)<.1)?'maos':'costas')){
-          piece(ctx,sheet,'pad',between(arm.shoulder,arm.elbow,.18),arm.s<0,.77);
-        }
-      }
+    if(id==='pip'&&back&&slot==='maos'){
+      piece(ctx,sheet,'pack',dot(chest,-dx*8+sway*.5,6),dx<0,.94);
     }
     if(id==='renko'&&slot===(back?'roupa':'maos')){
       const bag=dot(hip,dy*8-dx*4+sway*.4,3);
@@ -359,10 +363,60 @@ globalThis.ElencoArticulado=(()=>{
       const behind=back||(side&&!limb.near);
       if(behind?far:near)paint(limb.hand);
     };
-    if(id==='corvus'||id==='velorin')held(left,pt=>{
-      piece(ctx,sheet,'staff',pt,back,.76);
+    if((id==='corvus'||id==='velorin')&&(!work||a.activity==='listen'))held(left,pt=>{
+      piece(ctx,sheet,'staff',pt,back,.87);
       oval('#c68856',...pt.slice(0,2),3,2);
     });
+    if(id==='vaalara_wanderer_01'||id==='nymiriano'){
+      if(slot==='roupa'&&!back){
+        const brooch=dot(chest,dx*6,5);
+        for(const s of [-1,1]){
+          const rim=dot(chest,s*9,-2);
+          line(colors.ash[0],rim,brooch,4);line(colors.ash[3],rim,brooch,2);
+        }
+        gem(brooch,'#a89b6c');
+        line(ink,dot(hip,-9,0),dot(hip,9,0),3);
+        rect('#a89b6c',hip[0]+dx*5-2,hip[1]-2,4,4);
+      }
+    }
+    if(id==='pip'&&a.activity==='deliver'){
+      if(slot===(back||side&&!left.near?'costas':'frente')){
+        const [x,y]=work?between(left.hand,h,.5):left.hand;
+        const art=load('arte/habitantes/oficios.png');
+        if(art)ctx.drawImage(art,0,32*21,32,32,x-12,y-12,24,24);
+      }
+      return;
+    }
+    if(usesProp(id,a,work)){
+      const pair=pairedProp(work);
+      const arm=dx<-.1?left:right;
+      const pt=pair?between(left.hand,h,back&&Math.abs(dx)>.1?(dx>0?.15:.85):.5):arm.hand;
+      const [x,y]=pt;
+      if(slot===(back?'costas':'maos')){
+        const art=load('arte/habitantes/oficios.png');
+        if(art){
+          const ore=work.row===16;
+          const size=ore?26:27;
+          ctx.save();ctx.translate(x+(back&&ore?dx*7:0),y-(ore?4:pair?2:0));
+          if(dx<-.1)ctx.scale(-1,1);
+          ctx.drawImage(art,work.frame*32,work.row*32,32,32,-size/2,-size/2,size,size);
+          ctx.restore();
+          if(pair&&!back){
+            const glove=id==='dagna'?colors.oak:colors[cast[id][7]];
+            for(const limb of limbs)if(!side||limb.near){
+              const [px,py]=limb.hand;
+              part([px,py],[px,py+1],3,2,glove);
+              if(id==='gruta')patch(ctx,sheet,[px,py],26,68,5,5,3.4,3.4,limb.s>0);
+              if(id==='orlan')patch(ctx,sheet,[px,py],69,63,5,5,3.4,3.4,limb.s>0);
+              if(ore)patch(ctx,sheet,[px,py],id==='dagna'?70:69,65,5,5,3.2,3.2,limb.s>0);
+              rect(glove[3],px-1,py-1,2,1);
+            }
+          }
+        }
+      }
+      return;
+    }
+    if(id==='mirela')held(left,pt=>piece(ctx,sheet,'bouquet',pt,back,.84));
     if(id==='tibbet')held(right,([x,y])=>{
       x-=Math.round(dy*2);
       piece(ctx,sheet,'candle',[x,y],false,.79);
@@ -371,8 +425,8 @@ globalThis.ElencoArticulado=(()=>{
     });
     if(id==='mella'&&slot===(back?'costas':'maos')){
       const [x,y]=between(h,left.hand,.5);
-      part([x-8,y],[x+8,y],5,5,colors.hide);
-      piece(ctx,sheet,'loaf',[x,y],false,.95);
+      part([x-10,y],[x+10,y],3,3,colors.oak);
+      piece(ctx,sheet,'loaf',[x,y-2],false,.79);
     }
     if(id==='tovin')held(right,([x,y])=>{
       piece(ctx,sheet,'book',[x,y],dx<0,.8);
@@ -388,6 +442,9 @@ globalThis.ElencoArticulado=(()=>{
     });
     if(['ozzra','renko','savra','nimble','dagna','sylveth','sael'].includes(id))held(right,pt=>{
       const [x,y]=pt;
+      if(id==='dagna'){
+        piece(ctx,sheet,'dagger',pt,dx<-.1,.63);return;
+      }
       if(id==='nimble'){piece(ctx,sheet,'hammer',pt,dx<0,.9);oval('#df8f40',x,y,3,2);return;}
       if(id==='ozzra'){
         piece(ctx,sheet,'bottle',pt,back,.85);
@@ -403,14 +460,6 @@ globalThis.ElencoArticulado=(()=>{
         line(gold,dot(pt,-4,1),dot(pt,4,1),2);
       }
     });
-    if(id==='pip'&&a.activity==='deliver'){
-      if(slot===(back||side&&!left.near?'costas':'frente')){
-        const [x,y]=left.hand;
-        const art=load('arte/habitantes/oficios.png');
-        if(art)ctx.drawImage(art,0,32*21,32,32,x-12,y-12,24,24);
-      }
-      return;
-    }
     if((id==='tibbet'&&['pray','tend'].includes(a.activity))||id==='mella')return;
     if(slot!==(back?'costas':'maos'))return;
     if(id==='liora'){
@@ -423,23 +472,19 @@ globalThis.ElencoArticulado=(()=>{
       }
       oval('#ffcc88',...h.slice(0,2),2,2);return;
     }
-    if(work&&a.activity!=='sleep'){
-      const art=load('arte/habitantes/oficios.png');
-      const free=['ozzra','renko','savra','nimble','dagna','sylveth','sael'].includes(id)?left.hand:h;
-      if(art)ctx.drawImage(art,work.frame*32,work.row*32,32,32,free[0]-14,free[1]-15,28,28);
-    }
   }
   function options(a,work,sheet,load){
     const id=a.key.slice(4),fit=cast[id];
     const [height,width,span,period,suit,cloth,sleeve,skin,pants,shoe,cape]=fit;
     const action=a.moving?'walk':'idle',frame=a.moving?a.stepFrame:Math.floor((a.clock/period%1)*12);
     const [hip,chest,waist,depth,arm,thigh,,scaleX]=shape[id];
-    const costume={id,chest,waist,depth,arm,thigh,forearm:Math.max(4,arm-1),hem:hip-4,sleeve:colors[sleeve],skin:colors[skin],pants:colors[pants],shoes:colors[shoe],
+    const wanderer=id==='vaalara_wanderer_01'||id==='nymiriano';
+    const costume={fullApron:id==='gruta'||id==='mella',...(wanderer?{}:clothes(id,a,sheet)),id,chest,waist,depth,arm,thigh,forearm:Math.max(4,arm-1),hem:hip-4,sleeve:colors[sleeve],skin:colors[skin],pants:colors[pants],shoes:colors[shoe],
       draw:(slot,p,d)=>adorn(slot,p,d,id,a,work,load,sheet)};
     const opt={dir:Piloto.dirs[a.sector],id:'weapon_sword_iron',carry:'back',empty:true,action,
       suit,livery:colors[cloth],metalPalette:colors.iron,cloak:cape?{color:colors[cape][2]}:null,
-      cloakLength:34,stance:stance(id,span,a,work),costume,portrait:(ctx,p)=>portrait(ctx,p,a,sheet,fit)};
-    opt.pauldrons=['brumdar','dagna'].includes(id);
+      cloakLength:34,stance:stance(id,span,a,work),costume,portrait:(ctx,p)=>portrait(ctx,p,a,sheet,fit,work)};
+    opt.pauldrons=false;
     opt.cloakLength=hip+11;
     return {opt,frame,height:height*72/(hip+46),width:.35*width+.65*scaleX};
   }
@@ -467,5 +512,98 @@ globalThis.ElencoArticulado=(()=>{
     ctx.drawImage(buffer.canvas,Math.round(-80*k),Math.round(-107*z),Math.round(160*k),Math.round(144*z));
     ctx.restore();
   }
-  return {cast,options,draw};
+  function companion(key,dir,sheet){
+    const sector=Piloto.dirs.indexOf(dir);
+    const a={...HabitantesAnimados.gait(key,sector,0),key,sector,clock:0,moving:false};
+    const {opt,height,width}=options(a,null,sheet,()=>null);
+    const stance={...opt.stance,equipped:true,hands:[null,null]};
+    const costume={...opt.costume,equipped:true,fullApron:false,cape:null,panel:null,armArt:null,leg:null,sleeve:null,pants:null,shoes:null,
+      draw:(slot,p,d)=>identity(slot,p,d,opt.costume.id,sheet)};
+    // Tábua, pão e mãos estão impressos no avental da folha de Mella.
+    // Em combate o avental limpo usa o tecido, sem reutilizar esse painel.
+    const native={...costume,panel:opt.costume.panel,armArt:opt.costume.armArt,leg:opt.costume.leg};
+    if(key==='npc_mella'||key==='npc_gruta'){
+      native.armArt=null;
+      native.sleeve=opt.costume.sleeve;
+      native.panel=null;
+      if(key==='npc_gruta'){
+        native.draw=(slot,p,{dot,line,gem})=>{
+          if(slot!=='roupa')return;
+          const belt=dot(p.hip,0,-1);
+          line(colors.oak[0],dot(belt,-12,0),dot(belt,12,0),4);
+          line(colors.oak[2],dot(belt,-11,-1),dot(belt,11,-1),2);
+          if(!p.back)gem(dot(belt,p.dx*7,0),'#bb9155');
+        };
+      }else{
+        native.draw=(slot,p,{part,dot,line})=>{
+          if(slot!=='roupa'||p.back)return;
+          const start=dot(p.chest,p.dx*6,1),end=dot(p.hip,p.dx*7,8);
+          part(start,end,6,8,colors.cream);
+          line(colors.oak[1],dot(p.hip,-10,-1),dot(p.hip,10,-1),2);
+        };
+      }
+    }
+    return {height:height*49*66/72,width,native,opt:{livery:opt.livery,portrait:opt.portrait,stance,costume}};
+  }
+  function identity(slot,p,d,id,sheet){
+    const {ctx,dot,part,gem}=d,{dx,dy,hip,back,head}=p;
+    if(slot==='costas'&&(id==='brumdar'||id==='dagna'))part(dot(head,0,6),p.chest,6,8,colors.oak);
+    if(slot!==(back?'roupa':'costas'))return;
+    const sway=Math.round(Math.sin(p.phase-.7)*(p.walk?3:1));
+    if(id==='dagna'||id==='sylveth'||id==='brumdar'){
+      if(id!=='sylveth'&&back)return;
+      const braid=id==='sylveth',dwarf=id==='brumdar';
+      if(dwarf){
+        if(Math.abs(dx)>.1)piece(ctx,sheet,'plait',dot(head,-dx*10,8),dx>0,.72);
+        return;
+      }
+      if(id==='dagna'&&Math.abs(dx)>.9){
+        piece(ctx,sheet,'curls',dot(head,-dx*12,12),dx>0,.81);return;
+      }
+      const x=braid?35:71;
+      const dir=Math.abs(dx)<.1?1:Math.sign(dx);
+      for(let i=0;i<5;i++){
+        const pt=dot(head,-dir*(braid?10:11)+sway*i/5,6+i*4);
+        patch(ctx,sheet,pt,x-(braid?i*1.6:0),(braid?41:34)+i*5,5,6,braid?3:4,5,braid?dir<0:dir>0,2);
+      }
+    }
+    const side=Math.abs(dx)<.1?1:-Math.sign(dx);
+    if(id==='hess'||id==='savra'){
+      const root=dot(hip,side*(back?2:7),5);
+      ctx.save();ctx.translate(...root);ctx.rotate(side*sway*.05);
+      piece(ctx,sheet,id+'Tail',[0,0],side<0,.86);ctx.restore();
+    }
+    if(id==='sael'||id==='ozzra'){
+      const pal=id==='sael'?colors.azure:colors.umber;
+      const curve=Array.from({length:10},(_,i)=>dot(hip,side*(6+i*2)+sway*i/7,3+7*Math.sin(i*.51)));
+      for(const [color,width] of [[pal[0],3],[pal[2],1.6]]){
+        ctx.beginPath();for(const pt of curve)ctx.lineTo(...pt);
+        ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+      }
+      if(id==='sael')gem(curve.at(-1),'#478add');
+    }
+  }
+  // Mesma ordem dos trabalhos de Aldeia. A prévia não executa o trabalho
+  // nem consulta o inventário do herói.
+  const jobs=['sow','water','harvest','axe','fish','sow','hammer','gather','pick'];
+  function jobPortrait(key,job,sheet){
+    const dir='downright',body=companion(key,dir,sheet),kind=jobs[job];
+    const repair='skill_crafting_quick_repair';
+    const duration=kind==='hammer'?OficioVisual.actions[repair].end:kind==='fish'?1600:1050;
+    const fit=cast[key.slice(4)];
+    const opt={...body.opt,costume:body.native,action:'idle',dir,suit:fit[4],
+      carry:'back',empty:true,id:'weapon_sword_iron'};
+    return (ctx,ms)=>{
+      const age=ms%(duration+650),t=age/duration;
+      const pose=kind==='hammer'?OficioVisual.pose(repair,dir,age):{action:kind,age,t,dir};
+      opt.gesture=kind&&age<duration?GestosEquipados.gesture(pose,kind):null;
+      ctx.clearRect(0,0,192,192);
+      ctx.save();ctx.imageSmoothingEnabled=false;
+      const scale=body.height/28;
+      ctx.translate(82,137);ctx.scale(scale*body.width,scale);ctx.translate(-80,-107);
+      Oficina.paint(ctx,null,opt,Math.floor(ms/170)%12);
+      ctx.restore();
+    };
+  }
+  return {cast,options,draw,companion,jobPortrait};
 })();

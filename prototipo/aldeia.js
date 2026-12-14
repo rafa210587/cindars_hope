@@ -1673,6 +1673,7 @@
     if(!offer?.sale||!Number.isSafeInteger(n)||n<1||n>offer.sale.available)return null;
     return confirmedSale(s,offer.id.split(':')[3],n,offer.sale.unit);
   };
+  api.companionRole=job=>roles[job]||'Disponível';
   api.protectedItem=protectedItem;
   api.feicao=feicao;api.livingWaterId=livingWaterId;api.ashwingNest=ashwingNest;api.festivalCheckpoint=festivalCheckpoint;globalThis.Aldeia=api;
   if(typeof module!=='undefined')module.exports=api;

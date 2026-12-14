@@ -2,7 +2,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const base=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(base,p),'utf8');
 const assets={};
-for(const key of ['base','pausa','npc_alaric','npc_brumdar','npc_sylveth','npc_liora']){
+const keys=Object.keys(require('../rotinas-cidade.js').profiles).filter(k=>k!=='npc_nymiriano');
+for(const key of ['base','pausa','oficios',...keys]){
   const file=key==='base'?'personagem':'habitantes/'+key;
   assets[key]='data:image/png;base64,'+fs.readFileSync(path.join(base,'arte',file+'.png')).toString('base64');
 }
@@ -15,4 +16,4 @@ const page=read('companheiros.html').replace(/<script src="([^"]+)"><\/script>/g
  }
  return '<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>';
 });
-fs.writeFileSync(path.join(base,'evidencia/companhia-portatil.html'),page);
+fs.writeFileSync(path.join(base,'evidencia/companhia-elenco-portatil.html'),page);

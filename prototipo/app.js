@@ -1127,6 +1127,36 @@
   }
   function portrait(body){
     if(area==='market'&&s.scene==='town'&&s.village.shop==='shop_general_store')return;
+    if(area==='companions'){
+      const v=s.village,key=v.focus;
+      if(!Object.hasOwn(v.companions,key)||!RotinasCidade.profiles[key])return;
+      const card=node('div'),canvas=node('canvas'),sheet=new Image();
+      card.style.cssText='display:flex;align-items:center;gap:12px;background:#162b2b;border:1px solid #506562;border-radius:9px;padding:6px';
+      canvas.width=canvas.height=192;
+      canvas.style.cssText='width:min(34vw,148px);height:auto;image-rendering:pixelated';
+      canvas.dataset.companion=key;canvas.dataset.job=v.companions[key];
+      canvas.setAttribute('role','img');
+      canvas.setAttribute('aria-label',AldeiaDados.people[key]?.name||'Nymiriano');
+      const info=node('div');
+      info.append(node('strong',canvas.getAttribute('aria-label')),
+        node('p',Aldeia.companionRole(v.companions[key]),'info'),
+        button(bagText('Treinar e experimentar equipamento','Train and try equipment'),()=>open('training','companions')));
+      card.append(canvas,info);body.append(card);
+      const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      sheet.onload=()=>{
+        const paint=ElencoArticulado.jobPortrait(key,v.companions[key],sheet);
+        const ctx=canvas.getContext('2d'),start=performance.now();
+        let last=-Infinity;
+        function draw(now){
+          if(!canvas.isConnected||area!=='companions')return;
+          if(now-last>=40){paint(ctx,still?420:now-start);last=now;}
+          if(!still)requestAnimationFrame(draw);
+        }
+        draw(start);
+      };
+      sheet.src='arte/habitantes/'+(key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key)+'.png';
+      return;
+    }
     const id=area==='market'?AldeiaDados.shops[s.village.shop]?.npc:(area==='visitors'?s.village.visitor:s.village.chosen);
     if(!id)return;
     const aliases={anciao:'anciao_velorin',velorin:'anciao_velorin',alaric:'ser_alaric_veyr'};
@@ -2043,6 +2073,21 @@
     else if(area==='notes')notesPanel(body);
     else if(area==='reference')references(body);
     else if(area==='powers'){const stop=VisorPoderes.mount(body,s?.adv);releaseMovie=()=>{stop();releaseMovie=null;};}
+    else if(area==='training'){
+      const frame=node('iframe');
+      frame.title=bagText('Treino de companheiros','Companion training');
+      $('panelTitle').textContent=frame.title;
+      frame.style.cssText='display:block;width:100%;height:70vh;border:0';
+      const resize=event=>{
+        if(event.source!==frame.contentWindow)return;
+        const height=event.data?.trainingHeight;
+        if(Number.isFinite(height)&&height>0&&height<5000)frame.style.height=Math.ceil(height)+'px';
+      };
+      window.addEventListener('message',resize);
+      releaseMovie=()=>{window.removeEventListener('message',resize);releaseMovie=null;};
+      frame.src='companheiros.html?npc='+encodeURIComponent(s.village.focus);
+      body.append(frame);
+    }
     else if(area==='animation'){
       const groups={'Combate e magia':[
         ['Guarda com escudo','escudos','Acompanhe a guarda do personagem e a resposta do inimigo.'],

@@ -24,7 +24,7 @@ proc.stdio[4].on('data',d=>{
   }
 });
 function c(method,params={},sid=session){const id=++counter;return new Promise((resolve,reject)=>{
-  const timeout=90000;
+  const timeout=method==='Runtime.evaluate'&&process.argv.includes('--companhia')?240000:90000;
   waiting.set(id,{resolve,reject,timer:setTimeout(()=>{waiting.delete(id);reject(Error('Timeout '+method+' '+stderr));},timeout)});
   proc.stdio[3].write(JSON.stringify({id,method,params,sessionId:sid})+'\0');
 });}
@@ -50,12 +50,77 @@ async function battleUrl(){
 async function main(){
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Page.enable');await viewport(1200,900);
+  if(process.argv.includes('--elenco')){
+    await c('Page.navigate',{url:new URL('evidencia/elenco.html',await battleUrl()).href});
+    await until('document.querySelector("#status")?.textContent.includes("Selecione um morador")');
+    if(process.argv.includes('--oficios')){
+      const pages=await evaluate(fs.readFileSync(path.join(__dirname,'revisar-oficios.js'),'utf8'));
+      for(const [name,data] of Object.entries(pages))fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(data.split(',')[1],'base64'));
+      assert.deepEqual(errors,[]);return;
+    }
+    const stats=await evaluate(fs.readFileSync(path.join(__dirname,'validar-elenco.js'),'utf8'));
+    console.log(stats);assert.deepEqual(errors,[]);return;
+  }
   if(process.argv.includes('--companhia')){
     const portable=process.argv.includes('--portatil');
-    const url=portable?require('node:url').pathToFileURL(path.join(out,'companhia-portatil.html')).href:new URL('companheiros.html',await battleUrl()).href;
+    const url=portable?require('node:url').pathToFileURL(path.join(out,'companhia-elenco-portatil.html')).href:new URL('companheiros.html',await battleUrl()).href;
     await c('Page.navigate',{url});await until('globalThis.document.readyState==="complete"&&typeof Companhia!=="undefined"&&Companhia.ready');
-    console.log(await evaluate(fs.readFileSync(path.join(__dirname,'validar-companhia.js'),'utf8')));
-    if(portable){assert.deepEqual(errors,[]);return;}
+    if(process.argv.includes('--detalhes')){
+      const data=await evaluate(`(()=>{
+        Companhia.pause();
+        const panel=document.createElement('canvas');panel.width=1120;panel.height=1320;
+        const g=panel.getContext('2d'),stage=document.querySelector('canvas');
+        const menu=id=>document.getElementById(id);
+        menu('mode').value='walk';
+        for(const [i,key] of ['npc_dagna','npc_brumdar'].entries()){
+          const actor=Companhia.roster.find(a=>a.key===key);
+          Companhia.select(actor);
+          for(let j=0;j<6;j++){
+            menu('dir').value=['downright','downright','downright','downleft','right','upright'][j];
+            Companhia.render(actor.pace*[0,.25,.5,.25,.7,.26][j]);
+            g.drawImage(stage,0,46,560,220,560*i,j*220,560,220);
+          }
+        }
+        return panel.toDataURL();
+      })()`);
+      fs.writeFileSync(path.join(out,'passada-anoes.png'),Buffer.from(data.split(',')[1],'base64'));
+      const film=await evaluate(`(()=>{
+        const panel=document.createElement('canvas');panel.width=4*560;panel.height=5*440;
+        const g=panel.getContext('2d'),stage=document.querySelector('canvas');
+        document.getElementById('dir').value='downright';
+        for(const [i,key] of ['npc_dagna','npc_brumdar'].entries()){
+          const actor=Companhia.roster.find(a=>a.key===key);Companhia.select(actor);
+          for(let n=0;n<20;n++){
+            Companhia.render(actor.pace*(n+.1)/20);
+            g.drawImage(stage,0,46,560,220,n%4*560,Math.floor(n/4)*440+i*220,560,220);
+          }
+        }
+        return panel.toDataURL();
+      })()`);
+      fs.writeFileSync(path.join(out,'passada-fases.png'),Buffer.from(film.split(',')[1],'base64'));
+      assert.deepEqual(errors,[]);return;
+    }
+    const result=await evaluate(fs.readFileSync(path.join(__dirname,'validar-companhia.js'),'utf8'));
+    console.log(result);
+    if(!process.argv.includes('--galeria'))assert.deepEqual(result.misses,{});
+    if(process.argv.includes('--galeria')){
+      for(const [mode,dir] of [['walk','downright'],['attack','left'],['attack','right'],['guard','upright'],['arcana/spell_fireball','down']]){
+        const data=await evaluate(`(()=>{
+          const panel=document.createElement('canvas');panel.width=1680;panel.height=3100;
+          const ctx=panel.getContext('2d'),stage=document.querySelector('canvas');
+          const menu=id=>document.getElementById(id);
+          menu('mode').value='${mode}';menu('dir').value='${dir}';
+          Companhia.roster.forEach((a,i)=>{
+            Companhia.select(a);Companhia.render('${mode}'==='attack'?Piloto.duration(Piloto.profile(a.gear.id).family==='bow'?'shot':a.name==='Alaric'?'light':'heavy',a.gear.id)*('${dir}'==='right'?.72:.52):.26);
+            ctx.drawImage(stage,560*(i%3),310*Math.floor(i/3));
+          });
+          return panel.toDataURL();
+        })()`);
+        fs.writeFileSync(path.join(out,'companhia-elenco-'+dir+'.png'),Buffer.from(data.split(',')[1],'base64'));
+      }
+      assert.deepEqual(result.misses,{});assert.deepEqual(errors,[]);return;
+    }
+    if(portable||process.argv.includes('--somente-validar')){assert.deepEqual(errors,[]);return;}
     const sample=process.argv.includes('--amostra');
     for(let i=0;i<5;i++){
       const data=await evaluate('Companhia.record('+i+','+sample+')');

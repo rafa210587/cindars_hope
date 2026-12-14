@@ -120,7 +120,7 @@ const Piloto = (() => {
     push+=drive;
     const lean=g?g.lean:push*.48+ev*(forward>0?4:1);
     // Mudar a altura do quadril sem encurtar os braços nem a passada.
-    const bodyHeight=h=>stance?h+(stance.hip-25)*clamp((h-2)/23):h;
+    const bodyHeight=h=>stance?h+(stance.hip-25)*(stance.equipped?1:clamp((h-2)/23)):h;
     const point=(f,r,h)=>[round(f*dx-r*dy),round((f*dy+r*dx)*.55-bodyHeight(h)),f*dy+r*dx];
     const sway=ev*lateral*6+(walk?sin(phase)*1.15:0);
     const hip=point(push*.42,step*.45+sway*.8,25-sink);
@@ -136,7 +136,7 @@ const Piloto = (() => {
     const shaftDepth=.32*extension;
     const gripDistance=family==='spear'?13-4*extension:family==='staff'?10:great?8:9;
     const pitch=readyCarry?.62+.07*step:move?move.pitch:guard?1.20-.37*block:mix(1.74,.94,ready);
-    const yaw=readyCarry?-.38:move?move.yaw:guard?-.9:-.35;
+    const yaw=readyCarry?(stance?.equipped&&joined&&dy>.5?(dx<-.5?.15:-.9):-.38):move?move.yaw:guard?-.9:-.35;
     const axis=[cos(pitch)*cos(yaw),cos(pitch)*sin(yaw),sin(pitch)];
     const anchor=readyCarry?[push+4,6,24-sink]:move?[push+move.f,move.r,move.h-sink]:guard?[6+block*4,6,25+5*block-sink]:
       [mix(-4,4,ready),mix(9,5,ready),mix(41,27,ready)];
@@ -174,10 +174,13 @@ const Piloto = (() => {
       const lead=lateral?s===lateral:s===-forward;
       const stretch=dodge?track([[0,0],[.18,.2],[lead?.42:.6,1],[.8,.54],[1,0]],t):0;
       const spread=(walk?4.3:5)+(stance?.spread??0)+ready*(raised?1:2)+stretch*(lateral?9:2);
-      const footF=stride-s*(ready*(cut?6:3)+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
+      const footF=stride*(stance?.compact?.78:1)-s*(ready*(cut?6:3)+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
       const up=lift+flight*(lead?6:4)+stretch*(lead?1:3)+extension*(1-extension)*(s<0?14:5);
       const foot=point(footF,spread*s,2+up);
+      if(stance?.equipped)foot[1]+=stance.hip-25;
+      if(stance?.compact&&walk)foot[1]-=round(foot[2]*.16);
       const knee=point((g?.knees||0)*(s<0?7:2)+(footF+push*.42)*.48+3+up*.78+ev*3+(walk?1.6*sin(Math.PI*swing):0),spread*s+sway*.42,13-sink*.43+up*.65-(s>0?3:0)*(g?.knees||0));
+      if(stance?.equipped)knee[1]+=round((stance.hip-25)*.5);
       const thigh=point(push*.42,4*s+step*.45+sway*.8,24-sink);
       const socket=sockets[s<0?0:1];
       const shoulder=point(...socket);
@@ -267,17 +270,22 @@ const Piloto = (() => {
         f+=height*7*abs(dx);
         r+=height*6*abs(dy);
       }
-      if(stance){
+      if(stance&&!stance.equipped){
         const target=stance.hands[s<0?0:1];
         if(target){f=push+target[0];r=target[1]+sway;h=target[2]-sink;}
-        else r=s*(span+2);
+        else {r=s*(span+3);h+=.5;f*=.88;}
       }
       const pole=[(walk?-1.4:-1)-raised*(s>0?3:0),s*(.7+raised),-1.5+raised*(s>0?2:0)];
       const [wrist,joint]=solveArm(socket,[f,r,h],pole);
       const hand=point(...wrist),elbow=point(...joint);
+      // A perspectiva da folha civil é mais baixa nos braços que nos pés.
+      if(stance&&!stance.equipped){
+        for(const joint of [shoulder,elbow,hand])joint[1]-=round((joint[2]-chest[2])*.3);
+        shoulder[1]-=2;
+      }
       if(shaftDepth&&joined&&s<0){
         const supportDepth=gripDistance*(axis[0]*dy+axis[1]*dx);
-        hand[1]=round(hand[2]*.55-wrist[2]+shaftDepth*supportDepth);
+        hand[1]=round(hand[2]*.55-bodyHeight(wrist[2])+shaftDepth*supportDepth);
       }
       return {s,roll,foot,knee,thigh,shoulder,hand,elbow,socket,wrist,joint,near:shoulder[2]>=chest[2]};
     });
@@ -301,6 +309,13 @@ const Piloto = (() => {
       const len=.89+.11*rise-.32*sweep*(1-rise);
       blade[0]=cos(ang)*len;blade[1]=sin(ang)*len;
       blade[2]=-.25-.5*sweep;
+    }
+    // Evite que a lâmina de uma mão se reduza à guarda quando aponta para a câmera.
+    if(stance?.equipped&&readyCarry&&!joined&&!bow&&!dual&&!two&&dy>.5){
+      const length=Math.hypot(blade[0],blade[1]);
+      if(length<.72){
+        blade[0]=Math.sign(blade[0]||-1)*Math.sqrt(.72**2-blade[1]**2);
+      }
     }
     if(cut&&!move&&!overhead){
       // Vista encurtada da lâmina. Evita que o fio suma no alinhamento com a câmera.

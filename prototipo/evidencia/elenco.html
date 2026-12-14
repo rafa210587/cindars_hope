@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elenco em movimento · Cindar’s Hope</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121e20;color:#f7efda;font:15px system-ui}
+main{max-width:1240px;margin:auto;padding:22px}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+h1{font:normal 32px Georgia;margin:0 auto 0 0}nav{padding:20px 0}
+select,button{color:inherit;font:inherit;background:#223639;border:1px solid #527174;padding:8px 12px;border-radius:6px}
+button{cursor:pointer}button:hover,button:focus{border-color:#ffd485}button:disabled{opacity:.55}
+canvas{width:100%;image-rendering:pixelated;display:block;border-radius:8px}p{color:#c2d7ce}
+a{color:#ffd485}input{accent-color:#ffcf7d;flex:1;min-width:90px}
+</style>
+<main><header><h1>Elenco em movimento</h1><label><input type="checkbox" id="compare"> Comparar com o original</label> · <a href="../companheiros.html">Ações e equipamento</a></header>
+<nav><select aria-label="Personagem" id="who"><option value="">Todos os moradores</option></select>
+<select aria-label="Ação" id="act"><option value="walk">Caminhar</option><option value="idle">Repousar</option>
+<option value="work">Ofício</option><option value="after">Após o trabalho</option><option value="sleep">Dormir</option></select>
+<select id="dir" aria-label="Direção"><option value="-1">Girar</option></select>
+<button id="play">Pausar</button><button id="step">Avançar quadro</button><input type="range" min="0" max="19" value="0" id="frame" aria-label="Fase"></nav>
+<canvas width="1200" height="780"></canvas>
+<p id="status">Carregando as folhas originais…</p></main>
+<script src="../aldeia-dados.js"></script><script src="../rotinas-cidade.js"></script>
+<script src="../arcos-visuais.js"></script><script src="../arsenal-visual.js"></script>
+<script src="../piloto-catalogo.js"></script><script src="../piloto-tecnicas.js"></script>
+<script src="../piloto-corpo.js"></script><script src="../piloto-elementos.js"></script><script src="../piloto-arte.js"></script><script src="../elenco-articulado.js"></script><script src="../habitantes-animados.js"></script>
+<script>
+(async()=>{
+  const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),g=canvas.getContext('2d');
+  const H=HabitantesAnimados,profiles=RotinasCidade.profiles,keys=Object.keys(profiles),art={};
+  const names=['Leste','Sudeste','Sul','Sudoeste','Oeste','Noroeste','Norte','Nordeste'];
+  const label=k=>AldeiaDados.people[k]?.name||'Nymiriano';
+  for(const key of keys)$('who').add(new Option(label(key),key));
+  canvas.style.cursor='zoom-in';
+  canvas.onclick=e=>{
+    const r=canvas.getBoundingClientRect();
+    const col=Math.floor((e.clientX-r.left)*6/r.width),row=Math.floor((e.clientY-r.top)*5/r.height);
+    $('who').value=$('who').value?'':keys[row*6+col];
+  };
+  names.forEach((name,i)=>$('dir').add(new Option(name,i)));
+  await Promise.all([...keys.filter(k=>k!=='npc_nymiriano'),'oficios','pausa'].map(async key=>{
+    const src='arte/habitantes/'+key+'.png',im=art[src]=new Image();im.src='../'+src;await im.decode();
+  }));
+  let t=0,last=0,playing=true;
+  const offsets=new Map(keys.map(id=>[id,0]));
+  function pause(){playing=false;$('play').textContent='Reproduzir'}
+  $('play').onclick=()=>{if(playing)return pause();playing=true;$('play').textContent='Pausar'};
+  $('frame').oninput=()=>{
+    pause();t=+$('frame').value/20*duration($('who').value||keys[0],$('act').value);
+    for(const id of keys)offsets.set(id,+$('frame').value);
+  };
+  $('step').onclick=()=>{
+    pause();t+=duration($('who').value||keys[0],$('act').value)/20;
+    for(const id of keys)offsets.set(id,(Math.floor(offsets.get(id))+1)%20);
+  };
+  function duration(id,mode){
+    if(mode==='idle')return ElencoArticulado.cast[id.slice(4)][3];
+    return H.period(profiles[id][mode]?.[0]||mode);
+  }
+  function render(now){
+    if(playing){
+      const dt=Math.min(100,now-last)/1000;t+=dt;
+      for(const id of keys)offsets.set(id,(offsets.get(id)+dt*profiles[id].speed)%20);
+    }
+    last=now;
+    const key=$('who').value,mode=$('act').value,dir=+$('dir').value;
+    $('dir').disabled=!!key;
+    const sector=dir<0?(2+Math.floor(t/2))%8:dir;
+    const w=key?300:200,h=key?390:156;
+    g.fillStyle='#121e20';g.fillRect(0,0,1200,780);
+    g.fillStyle='#243839';
+    for(let y=0;y<780;y+=h)for(let x=0;x<1200;x+=w)g.fillRect(x,y,w-2,h-2);
+    g.imageSmoothingEnabled=false;g.textAlign='center';
+    for(let i=0;i<(key?8:keys.length);i++){
+      const id=key||keys[i],profile=profiles[id],d=key?i:sector,angle=d*Math.PI/4;
+      const x=i%(1200/w)*w,y=Math.floor(i/(1200/w))*h;
+
+      const moving=mode==='walk';
+      const clock=playing?t:t*duration(id,mode)/duration(key||keys[0],mode);
+      const a=H.body(id,'npc',{x:x+w/2,y:y+h-(key?64:30),moving,dx:Math.cos(angle),dy:Math.sin(angle),distance:offsets.get(id),sinceStop:clock},key?260:116,clock);
+      a.activity=profile[moving?'work':mode]?.[0]||mode;
+      if($('compare').checked){
+        a.height=key?155:102;
+        const source=id==='npc_nymiriano'?'npc_vaalara_wanderer_01':id;
+        g.save();g.translate(x+w*.26,a.y);if(a.flip)g.scale(-1,1);
+        g.drawImage(art['arte/habitantes/'+source+'.png'],a.frame%5*96,Math.floor(a.frame/5)*96,96,96,
+          -a.height/2,-a.height*94/96,a.height,a.height);
+        g.restore();a.x=x+w*.74;
+      }
+      H.draw(g,a,url=>art[url]);
+      g.fillStyle='#fae5b5';g.font=key?'20px Georgia':'16px Georgia';
+      g.fillText(key?names[i]:label(id),x+w/2,y+h-(key?23:10));
+    }
+    $('frame').value=mode==='walk'?Math.floor(offsets.get(key||keys[0])):Math.floor(t*20/duration(key||keys[0],mode)+.0001)%20;
+    canvas.style.cursor=key?'zoom-out':'zoom-in';
+    const note=$('compare').checked?'Original à esquerda · Corpo articulado à direita. ':'';
+    $('status').textContent=note+(key?(profiles[key][mode]?.[1]||label(key)+' · Oito direções')+' · Clique para voltar.':names[sector]+' · Selecione um morador para ver as oito direções.');
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+})().catch(e=>document.getElementById('status').textContent=e.message);
+</script></html>
