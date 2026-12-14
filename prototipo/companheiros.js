@@ -214,6 +214,7 @@ function init(){
    const active=roster.find(a=>a.key===chosen);
    if(active){
      $('resident').disabled=true;
+     for(const option of [...$('mode').options])if(['party','battle'].includes(option.value))option.remove();
      try{
        const gear=JSON.parse(new URLSearchParams(location.search).get('gear'));
        if(GrupoCampanha.valid(gear))active.gear=gear;

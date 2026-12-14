@@ -9,17 +9,33 @@ function recruit(s,id=key){
  s.village.friend[id]=10;
  act(s,'recruit:'+id);act(s,'follow:'+id);
 }
-test('convite a partir de 10, três vagas, sem duplicar e sem perder trabalho ao retornar',()=>{
+test('uma vaga na caverna e três trabalhos independentes na fazenda',()=>{
  const s=state.novo(),v=s.village;
  v.friend[key]=9;act(s,'recruit:'+key);assert.equal(v.companions[key],undefined);
  for(const id of ids)recruit(s,id);
- assert.deepEqual(v.party,ids.slice(0,3));
- act(s,'focus:'+key);act(s,'follow:'+key);act(s,'job:3');
- assert.equal(v.party.length,3);
- const wood='item_material_wood',before=s.bag[wood]||0;
- village.act(s,'v:bed:sleep');assert.equal(s.bag[wood]||0,before);
- act(s,'stay:'+key);village.act(s,'v:bed:sleep');
- assert.equal(s.bag[wood],before+2);assert.equal(v.companions[key],3);
+ assert.deepEqual(v.party,[key]);
+ for(const [i,id] of ids.slice(1).entries()){act(s,'focus:'+id);act(s,'job:'+i);}
+ assert.deepEqual(village.farmWorkers(v),ids.slice(1));
+ recruit(s,'npc_pip');act(s,'job:3');assert.equal(v.companions.npc_pip,-1);
+ act(s,'focus:'+ids[3]);act(s,'release:'+ids[3]);act(s,'focus:npc_pip');act(s,'job:3');
+ assert.equal(v.companions.npc_pip,3);
+ act(s,'follow:npc_pip');assert.deepEqual(v.party,[key]);
+ act(s,'focus:'+key);act(s,'stay:'+key);act(s,'focus:npc_pip');act(s,'follow:npc_pip');
+ assert.deepEqual(v.party,['npc_pip']);assert.equal(village.farmWorkers(v).length,2);
+ village.act(s,'v:bed:sleep');assert.equal(s.bag.item_material_wood,undefined);
+ act(s,'stay:npc_pip');village.act(s,'v:bed:sleep');
+ assert.equal(s.bag.item_material_wood,2);assert.equal(v.trees[0],s.day+7);
+ v.trees.fill(s.day+7);village.act(s,'v:bed:sleep');assert.equal(s.bag.item_material_wood,2);
+});
+test('save anterior com três viajantes mantém recrutados e trajes e limita a expedição a um',()=>{
+ const s=state.novo(),storage={getItem(){return this.raw??null},setItem(k,value){this.raw=value}};
+ for(const id of ids){recruit(s,id);group.equip(s.village,id,gear);}
+ assert.ok(state.salvar(s,'campanha',storage));
+ const old=JSON.parse(storage.raw);old.village.party=ids.slice(0,3);storage.raw=JSON.stringify(old);
+ const copy=state.carregar('campanha',storage);
+ assert.deepEqual(copy.village.party,[key]);assert.deepEqual(copy.village.outfits,s.village.outfits);
+ assert.deepEqual(copy.village.companions,s.village.companions);
+ assert.ok(state.salvar(copy,'campanha',storage));
 });
 test('save da campanha preserva grupo e peças, rejeita conjunto incompatível sem corromper o anterior',()=>{
  const s=state.novo(),v=s.village,storage={getItem(){return this.raw??null},setItem(k,value){this.raw=value}};
@@ -37,10 +53,12 @@ test('save da campanha preserva grupo e peças, rejeita conjunto incompatível s
 });
 test('caminha atrás do herói e reaparece na nova cena sem gravar poses',()=>{
  const s=state.novo();recruit(s);
+ assert.deepEqual(group.members(s),[]);s.scene='cave';
  const m=group.members(s)[0],x=s.x;
  for(let i=0;i<60;i++){s.x+=.001;group.advance(s,.02,1,()=>true);}
  assert.ok(m.x>x&&m.x<s.x);assert.ok(m.stride>0);
- s.scene='town';s.x=.2;assert.equal(group.members(s)[0].x,.2);
+ s.scene='town';s.x=.2;assert.deepEqual(group.members(s),[]);
+ s.scene='cave';assert.equal(group.members(s)[0].x,.2);
  assert.deepEqual(s.village.party,[key]);
 });
 function cave(){
@@ -85,4 +103,16 @@ test('a primeira conversa dá um ponto e a prévia do minério confere com o pre
    assert.equal(s.bag.item_material_iron_ore,1);
    assert.equal(s.village.friend[key],points+1);
  }
+});
+
+test('três ajudantes semeiam, regam e alimentam sem consumir duas vezes nem executar o quarto trabalho',()=>{
+ const s=state.novo(),v=s.village;
+ v.companions={npc_renko:0,npc_liora:1,npc_brumdar:5,npc_alaric:3};
+ v.herd={animal_chicken:{fed:0,days:0,stock:0,neglect:0}};
+ s.bag.item_animal_feed=2;s.bag.item_seed_wheat=2;
+ village.act(s,'v:bed:sleep');
+ assert.equal(s.bag.item_seed_wheat,1);assert.ok(v.plots[0].watered);
+ assert.equal(s.bag.item_animal_feed,1);assert.equal(v.herd.animal_chicken.fed,s.day);
+ assert.equal(s.bag.item_material_wood,undefined);
+ assert.match(village.assignment(v,'npc_alaric'),/aguardando vaga/);
 });

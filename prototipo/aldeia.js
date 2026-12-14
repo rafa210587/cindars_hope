@@ -227,6 +227,8 @@
     }
     const v=s.village;
     v.party??=[];
+    // Saves do piloto permitiam três viajantes. Só o primeiro mantém a vaga.
+    if(v.party.length>1)v.party=v.party.slice(0,1);
     if(v.daily?.rested){v.restedUntilSleep=true;delete v.daily.rested;}
     if(s.adv&&(v.merchantLists||v.flags?.scq_merchant_list_1)&&v.merchantLists?.run!==s.adv.run){
       const done=v.merchantLists?0:[1,2,3].filter(n=>v.flags['scq_merchant_list_'+n]).length;
@@ -359,6 +361,15 @@
     else Object.assign(p,plot(),{tilled:true});
     return true;
   }
+  function farmWorkers(v){
+    return Object.keys(v?.companions||{}).filter(id=>v.companions[id]>=0&&v.companions[id]<roles.length&&id!==v.party?.[0]).slice(0,3);
+  }
+  function assignment(v,id){
+    const role=roles[v.companions[id]];
+    if(v.party[0]===id)return 'Caverna'+(role?' · '+role+' (pausado)':'');
+    if(!role)return 'Disponível';
+    return farmWorkers(v).includes(id)?'Fazenda · '+role:role+' (aguardando vaga)';
+  }
   function dawn(s) {
     const v=s.village;
     const value=shipmentValue(s,nextShipmentBonus(s));
@@ -386,12 +397,15 @@
         }
       }else{pet.neglect++;pet.bond=0;if(pet.neglect>=D.animals[type].neglect)delete v.herd[id];}
     }
-    for(const [key,job] of Object.entries(v.companions)){
-      if(v.party.includes(key))continue;
+    for(const key of farmWorkers(v)){
+      const job=v.companions[key];
       if(job===0){const p=v.plots.find((p,i)=>!p.seed&&inSeason(s,wheat,i));if(p&&count(s.bag,wheat)){add(s.bag,wheat,-1);Object.assign(p,{seed:wheat,tilled:true});}}
       if(job===1)v.plots.forEach(p=>{if(p.seed)p.watered=true;});
       if(job===2)v.plots.some(p=>cultivate(s,p));
-      if(job===3)add(s.bag,wood,2);
+      if(job===3){
+        const tree=v.trees.findIndex(day=>day<=s.day);
+        if(tree>=0){v.trees[tree]=s.day+7;add(s.bag,wood,2);}
+      }
       if(job===4)add(s.bag,'item_fish_common',1);
       if(job===5)for(const pet of Object.values(v.herd)){
         if(pet.fed!==s.day&&count(s.bag,feed)>0){add(s.bag,feed,-1);pet.fed=s.day;}
@@ -1470,22 +1484,27 @@
     }
     case 'companions':{
       const ids=Object.keys(routines.profiles).filter(id=>friendLevel(v,id)>=1||Object.hasOwn(v.companions,id));
-      const selected=v.focus;
+      const selected=v.focus,workers=farmWorkers(v);
       if(selected&&Object.hasOwn(v.companions,selected)){
         const active=v.party.includes(selected);
-        opt('companions:'+(active?'stay:':'follow:')+selected,(active?'Voltar à rotina · ':'Acompanhar · ')+npcName(selected),
-          active?'Retoma o trabalho atribuído.':'O trabalho fica pausado durante a viagem.',
-          !active&&v.party.length>=3?'Grupo cheio. Dispense um companheiro primeiro.':'',()=>{
-            if(active)v.party=v.party.filter(id=>id!==selected);
-            else v.party.push(selected);
-            return npcName(selected)+(active?' voltou à rotina.':' entrou no grupo.');
+        opt('companions:'+(active?'stay:':'follow:')+selected,(active?'Voltar à rotina · ':'Acompanhar na caverna · ')+npcName(selected),
+          active?'Retoma o trabalho se houver vaga.':'O trabalho na fazenda fica pausado enquanto ocupar a vaga da caverna.',
+          s.scene==='cave'?'Termine a expedição antes de trocar.':!active&&v.party.length?'A vaga é de '+npcName(v.party[0])+'. Libere-a primeiro.':'',()=>{
+            v.party=active?[]:[selected];
+            if(active&&workers.length===3&&v.companions[selected]>=0){
+              const job=v.companions[selected];delete v.companions[selected];v.companions[selected]=job;
+            }
+            return npcName(selected)+(active?' voltou à rotina.':' acompanhará você na caverna.');
           });
+        if(v.companions[selected]>=0)opt('companions:release:'+selected,'Liberar trabalho · '+npcName(selected),roles[v.companions[selected]],'',()=>{
+          v.companions[selected]=-1;return 'Trabalho liberado.';
+        });
       }
       for(const id of ids){
         if(!Object.hasOwn(v.companions,id))opt('companions:recruit:'+id,'Convidar · '+npcName(id),'Amizade '+v.friend[id],'',()=>{v.companions[id]=-1;v.focus=id;return 'Companheiro recrutado.';});
-        else opt('companions:focus:'+id,npcName(id),v.party.includes(id)?'No grupo':roles[v.companions[id]]||'Disponível','',()=>{v.focus=id;return npcName(id);});
+        else opt('companions:focus:'+id,npcName(id),assignment(v,id),'',()=>{v.focus=id;return npcName(id);});
       }
-      if(v.focus&&Object.hasOwn(v.companions,v.focus))for(const [i,role] of roles.entries())opt('companions:job:'+i,role,npcName(v.focus)+(v.party.includes(v.focus)?' · pausado durante a viagem':' · execução ao amanhecer'),v.companions[v.focus]===i?'Já atribuído.':'',()=>{v.companions[v.focus]=i;return 'Trabalho atribuído.';});
+      if(v.focus&&Object.hasOwn(v.companions,v.focus))for(const [i,role] of roles.entries())opt('companions:job:'+i,role,npcName(v.focus)+(v.party.includes(v.focus)?' · pausado durante a viagem':' · execução ao amanhecer'),v.party.includes(selected)?'Libere a vaga da caverna primeiro.':v.companions[selected]===i?'Já atribuído.':workers.length>=3&&!workers.includes(selected)?'Fazenda cheia. Libere um trabalho primeiro.':'',()=>{v.companions[selected]=i;return 'Trabalho atribuído.';});
       break;
     }
     }
@@ -1547,7 +1566,8 @@
       case 'services':return s.scene==='town'?['Consulte os endereços e caminhe até o atendimento.']:['Serviços de '+homeName(s.house)+'.'];
       case 'quests':return [...D.story,...quests].filter(q=>v.quests[q.id]).map(q=>q.name+' · '+(v.quests[q.id].done?'Concluída':q.requirements||q.desc)).concat(D.chains.filter(q=>v.chainLog[q.id]&&!v.chainLog[q.id].done).map(q=>D.people[q.npc].name+' · '+describeChain(q)));
       case 'companions':return [
-        'Grupo '+v.party.length+'/3 · '+(v.party.map(npcName).join(' · ')||'Selecione um recrutado e escolha Acompanhar.'),
+        'Caverna '+v.party.length+'/1 · '+(v.party.map(npcName).join('')||'Sem acompanhante'),
+        'Fazenda '+farmWorkers(v).length+'/3 · '+(farmWorkers(v).map(id=>npcName(id)+' ('+roles[v.companions[id]]+')').join(' · ')||'Escolha um morador e atribua um trabalho ao amanhecer.'),
         'Convite a partir de 10 pontos de amizade. Converse uma vez por dia (+1) e dê um presente por dia. Favorito +12, apreciado +6, neutro +2, indesejado −2 ou detestado −6. Aniversário dobra o efeito. Pedido pessoal entregue +8.',
         ...Object.keys(routines.profiles).filter(id=>v.friend[id]>0&&v.friend[id]<10&&!Object.hasOwn(v.companions,id)).map(id=>npcName(id)+' · '+v.friend[id]+'/10')
       ];
@@ -1695,6 +1715,7 @@
     if(!offer?.sale||!Number.isSafeInteger(n)||n<1||n>offer.sale.available)return null;
     return confirmedSale(s,offer.id.split(':')[3],n,offer.sale.unit);
   };
+  api.farmWorkers=farmWorkers;api.assignment=assignment;
   api.companionRole=job=>roles[job]||'Disponível';
   api.protectedItem=protectedItem;
   api.feicao=feicao;api.livingWaterId=livingWaterId;api.ashwingNest=ashwingNest;api.festivalCheckpoint=festivalCheckpoint;globalThis.Aldeia=api;

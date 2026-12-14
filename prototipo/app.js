@@ -14,7 +14,7 @@
     'O antigo dono se foi e deixou a terra para você. Os campos estão secos, mas a fonte que dorme sob o solo ainda guarda um propósito.',
     'Dizem que a cidade vive em torno de um templo antigo, e que Corvus, o guardião, espera por alguém há muito tempo.',
     'Por ora, descanse. Amanhã o trabalho começa. Talvez uma carta deixada na sua cama tenha as primeiras respostas.'];
-  const routes={farm:['plots','animals','water','farmhouse','greenhouse','chest','workshop','bed','shipping','forest','buildings','shrine','visitors'],
+  const routes={farm:['plots','animals','water','farmhouse','greenhouse','chest','workshop','bed','shipping','forest','buildings','shrine','visitors','companions'],
     town:['market','tavern','residents','services','quests','companions','shrine','doors'],interior:['interior'],
     cave:['battle','mine','descent','ascent','corpse']};
   const dock=[['I','inventory'],['K','character'],['U','skills'],['J','quests'],['C','pocket'],['M','travel']];
@@ -1139,7 +1139,7 @@
       canvas.setAttribute('aria-label',AldeiaDados.people[key]?.name||'Nymiriano');
       const info=node('div');
       info.append(node('strong',canvas.getAttribute('aria-label')),
-        node('p',(v.party.includes(key)?'No grupo · ':'')+Aldeia.companionRole(v.companions[key])+(v.party.includes(key)&&v.companions[key]>=0?' (pausado)':''),'info'),
+        node('p',Aldeia.assignment(v,key),'info'),
         node('small',Mostruario.slots.weapons[(v.outfits?.[key]||GrupoCampanha.create(key).defaults).id].name),
         node('br'),
         button(bagText('Treinar e experimentar equipamento','Train and try equipment'),()=>open('training','companions')));

@@ -60,13 +60,13 @@ function equip(v,key,g){
 const sessions=new WeakMap();
 function members(s){
  const v=s.village;
- if(!v?.party?.length||s.adv?.dead||s.adv?.festivalMatch){sessions.delete(s);return [];}
+ if(s.scene!=='cave'||!v?.party?.length||s.adv?.dead||s.adv?.festivalMatch){sessions.delete(s);return [];}
  const scene=[s.scene,s.house,v.anexo,s.adv?.run,s.adv?.floor].join('/');
  let state=sessions.get(s);
  if(state?.scene!==scene){state={scene,list:[]};sessions.set(s,state);}
- const list=state.list;
- if(list.length!==v.party.length||list.some((m,i)=>m.key!==v.party[i])){
-   state.list=v.party.map(key=>list.find(m=>m.key===key)||{key,x:s.x,y:s.y,dir:2,stride:0,next:0,arriving:true});
+ const key=v.party[0];
+ if(state.list[0]?.key!==key){
+   state.list=[{key,x:s.x,y:s.y,dir:2,stride:0,next:0,arriving:true}];
  }
  for(const m of state.list){
    const choice=v.outfits?.[m.key];
@@ -84,12 +84,12 @@ function advance(s,dt,scale,pass,battle){
  const w=1536*scale,h=1024*scale,dist=(p,q)=>Math.hypot((q.x-p.x)*w,(q.y-p.y)*h);
  const clock=s.adv.clock;
  let report='';
- for(const [i,m] of list.entries()){
+ for(const m of list){
    if(m.arriving){
      m.arriving=false;
-     for(const angle of [[.4,2.65,-.55],[2.65,-.55,.4],[-.55,.4,2.65]][i].concat([1.5,3.4,4.1,5])){
+     for(const angle of [.4,2.65,-.55,1.5,3.4,4.1,5]){
        const p={x:s.x+Math.cos(angle)*36/w,y:s.y+Math.sin(angle)*36/h};
-       if(pass(s,p)&&list.slice(0,i).every(other=>dist(other,p)>26)){Object.assign(m,p);break;}
+       if(pass(s,p)){Object.assign(m,p);break;}
      }
    }
    const face=p=>{m.dir=(Math.round(Math.atan2((p.y-m.y)*h,(p.x-m.x)*w)*4/Math.PI)+8)%8;};
@@ -111,15 +111,14 @@ function advance(s,dt,scale,pass,battle){
      if(clock<a.end)continue;
      m.attack=null;
    }
-   const crowd=[s,...list.slice(0,i)];
-   if(target&&crowd.some(p=>dist(m,p)<24)){
-     // Rodeia o alvo sem ficar sobre os pés do herói ou de outro atacante.
+   if(target&&dist(m,s)<24){
+     // Rodeia o alvo sem ficar sobre os pés do herói.
      const radius=ranged?Math.min(120,Math.max(62,dist(m,target))):range-2;
      let best=null;
      for(let n=0;n<12;n++){
        const angle=n*Math.PI/6;
        const p={x:target.x+Math.cos(angle)*radius/w,y:target.y+Math.sin(angle)*radius/h};
-       if(crowd.some(q=>dist(q,p)<32)||!pass(m,p)||!battle.visible(p,target))continue;
+       if(dist(s,p)<32||!pass(m,p)||!battle.visible(p,target))continue;
        if(!best||dist(m,p)<dist(m,best))best=p;
      }
      if(best){
@@ -138,8 +137,8 @@ function advance(s,dt,scale,pass,battle){
      }
      continue;
    }
-   // Cada aliado segue o anterior. Em curvas guarda os pontos por onde ele passou.
-   const leader=list[i-1]||s;
+   // Guarda o caminho do herói para contornar obstáculos.
+   const leader=s;
    const moving=m.lastLeader&&dist(m.lastLeader,leader)>.05;
    m.lastLeader={x:leader.x,y:leader.y};
    m.rest=moving?0:(m.rest||0)+dt;
@@ -151,9 +150,9 @@ function advance(s,dt,scale,pass,battle){
    const gap=dist(m,leader);
    let aim=target||leader,stop=target?range-3:30;
    // Deixe a formação se abrir enquanto o herói está parado.
-   if(!target&&gap<75&&dist(m,s)>26&&dist(m,s)<43&&list.slice(0,i).every(other=>dist(other,m)>24))continue;
+   if(!target&&gap>26&&gap<43)continue;
    if(!target&&gap<24&&m.rest>.22){
-     const angle=[.42,2.55,Math.PI*1.5][i];
+     const angle=.42;
      aim={x:leader.x+Math.cos(angle)*31/w,y:leader.y+Math.sin(angle)*31/h};stop=1;
    }else if(!target&&gap>30&&trail.length&&!pass(m,leader)){aim=trail[0];stop=1;}
    const d=dist(m,aim),step=Math.min(d-stop,dt*(target?110:gap>65?215:140));
@@ -197,7 +196,26 @@ function draw(ctx,m,x,y,scale,img,time){
  }
  ctx.restore();
 }
-const api={pilots,create,sheetKey,equipped,equip,valid,members,advance,draw};
+const workCache=new Map();
+function drawWorker(ctx,actor,x,y,scale,img,time){
+ const {key,job}=actor,sheet=img('arte/habitantes/'+sheetKey(key)+'.png');
+ if(!sheet?.naturalWidth)return;
+ let entry=workCache.get(key);
+ if(entry?.job!==job||entry.sheet!==sheet){
+   const canvas=Object.assign(document.createElement('canvas'),{width:192,height:192});
+   entry={job,sheet,canvas,paint:ElencoArticulado.jobPortrait(key,job,sheet)};
+   workCache.set(key,entry);
+ }
+ const tick=Math.floor(time*24);
+ if(tick!==entry.tick){
+   entry.paint(entry.canvas.getContext('2d'),tick*1000/24+key.length*67);entry.tick=tick;
+ }
+ const ratio=scale*28/66;
+ ctx.save();ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(entry.canvas,x-82*ratio,y-137*ratio,192*ratio,192*ratio);
+ ctx.restore();
+}
+const api={pilots,create,sheetKey,equipped,equip,valid,members,advance,draw,drawWorker};
 globalThis.GrupoCampanha=api;
 if(typeof module!=='undefined')module.exports=api;
 })();

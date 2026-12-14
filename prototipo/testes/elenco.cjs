@@ -8,9 +8,9 @@ module.exports=async({load,walk,evaluate,viewport,capture,click,label,until,slee
       for(const id of Object.keys(RotinasCidade.profiles)){
         if(!GrupoCampanha.valid(GrupoCampanha.create(id).defaults))throw Error('Conjunto inicial inválido '+id);
       }
-      for(const id of ['npc_renko','npc_brumdar','npc_liora']){
+      for(const [i,id] of ['npc_renko','npc_brumdar','npc_liora','npc_alaric'].entries()){
         v.friend[id]=10;
-        Aldeia.act(s,'v:companions:recruit:'+id);Aldeia.act(s,'v:companions:follow:'+id);
+        Aldeia.act(s,'v:companions:recruit:'+id);Aldeia.act(s,i?'v:companions:job:'+(i-1):'v:companions:follow:'+id);
         const gear=GrupoCampanha.create(id).defaults;
         if(id==='npc_renko')Object.assign(gear,{id:'weapon_bow_steel',cape:'cape_3',element:'fire'});
         if(!GrupoCampanha.equip(v,id,gear))throw Error(id);
@@ -22,7 +22,15 @@ module.exports=async({load,walk,evaluate,viewport,capture,click,label,until,slee
     await load();
     await evaluate(`(()=>{
       const s=Estado.carregar();
-      if(s.village.party.length!==3||s.village.outfits.npc_renko.id!=='weapon_bow_steel')throw Error('grupo após recarregar');
+      if(s.village.party.length!==1||Aldeia.farmWorkers(s.village).length!==3||s.village.outfits.npc_renko.id!=='weapon_bow_steel')throw Error('grupo após recarregar');
+      s.scene='farm';s.x=.445;s.y=.42;if(!Estado.salvar(s))throw Error('fazenda');
+    })()`);
+    await load();
+    await evaluate(`(()=>{const draw=GrupoCampanha.drawWorker;window.trabalhadores=new Set();GrupoCampanha.drawWorker=(c,a,...args)=>{trabalhadores.add(a.key);draw(c,a,...args)}})()`);
+    await click('#start');await until('trabalhadores.size===3');await sleep(450);await capture('grupo-fazenda','png');
+    await load();
+    await evaluate(`(()=>{
+      const s=Estado.carregar();
       s.scene='cave';s.adv.world=713;Aventura.arrive(s);
       const f=s.adv.visited['1-1'],e=f.enemies.find(e=>!e.sealed&&!e.boss);
       f.enemies=[e];e.hp=e.maxHp=400;e.stun=s.adv.clock+30;
@@ -59,7 +67,7 @@ module.exports=async({load,walk,evaluate,viewport,capture,click,label,until,slee
     await until("!!Estado.carregar('teste')?.village.outfits?.npc_renko");
     await click('#close');
     await until('document.querySelector(\'canvas[data-companion="npc_renko"][data-job="8"]\')&&!document.querySelector("#panelBody iframe")');
-    await label('Acompanhar · '+await evaluate('AldeiaDados.people.npc_renko.name'));
+    await label('Acompanhar na caverna · '+await evaluate('AldeiaDados.people.npc_renko.name'));
     await until("Estado.carregar('teste')?.village.party?.includes('npc_renko')");
     await sleep(450);await capture('companheiro-equipado','png');
     await click('#close');await sleep(1250);
