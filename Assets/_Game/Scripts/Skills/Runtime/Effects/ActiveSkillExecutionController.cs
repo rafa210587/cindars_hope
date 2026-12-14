@@ -78,6 +78,10 @@ namespace CindarsHope.Skills.Runtime.Effects
         public void TryUseSlot(int slotIndex) => TryExecuteSlot(slotIndex, false);
         public void BeginChargedSlot(int slotIndex) => TryExecuteSlot(slotIndex, true);
         public void ReleaseChargedSlot() => ReleaseChargedCast();
+        internal void CancelChargedSlot(int slot)
+        {
+            if (_chargedCast != null && _chargedSlotIndex == slot) CancelActiveCast();
+        }
 
         public static ActiveSkillExecutionController Install()
         {

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "boss_archivist_of_silence",
+    "nome": "The Archivist of Silence",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "biped",
+    "movimento": "movement_boss_arena_control",
+    "fatorDeMarcha": 0.7128000000000001,
+    "acoes": [
+      {
+        "id": "litany",
+        "row": 5,
+        "kind": 9,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Aberração do Vazio | Huge | HP 9000 O antagonista canônico da main quest. Luta de INFORMAÇÃO: remove elementos do HUD por fase (a barra de HP some, o minimapa some, os números somem) — o jogador termina lutando com o que aprendeu, não com o que vê. Janelas abertas ao completar a Litania invertida.",
+    "ataque": "",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L969"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/boss_archivist_of_silence.png",
+    "ref": 4
+  },
+  {
+    "id": "boss_cindrathel",
+    "nome": "Cindrathel, the Broken Remembrance",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 98,
+    "familia": "mantle",
+    "movimento": "movement_boss_phase_shift",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "echoShot",
+        "row": 5,
+        "kind": 2,
+        "projectiles": 2,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "echoSpell",
+        "row": 6,
+        "kind": 3,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "echoBlade",
+        "row": 7,
+        "kind": 8,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_skirmisher_melee",
+        "row": 8,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_skirmisher_special",
+        "row": 7,
+        "kind": 7,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.35,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_runepriest_melee",
+        "row": 8,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_runepriest_ranged",
+        "row": 6,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_runepriest_special",
+        "row": 9,
+        "kind": 4,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Espírito | Medium (visual ×2.5) | HP 5500 O Eco de Cindar corrompido. Espelha a BUILD do jogador — usa a classe inferida, as skills e o estilo de quem a enfrenta. Vencer a si mesmo é o pedágio da memória; a recompensa é um fragmento REAL da memória de Cindar.",
+    "ataque": "",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L963"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/boss_cindrathel.png",
+    "ref": 5
+  },
+  {
+    "id": "enemy_abyssal_gatekeeper",
+    "nome": "Abyssal Gatekeeper",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "tendril",
+    "movimento": "movement_boss_arena_control",
+    "fatorDeMarcha": 0.5702400000000001,
+    "acoes": [
+      {
+        "id": "action_abyssal_gatekeeper_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_abyssal_gatekeeper_special",
+        "row": 5,
+        "kind": 10,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "gateTentacles",
+        "row": 4,
+        "kind": 3,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "gatePortal",
+        "row": 5,
+        "kind": 9,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "gateErosion",
+        "row": 6,
+        "kind": 3,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BossArenaControl Narração: o porteiro não pergunta quem é você. Pergunta — com cada tentáculo — se o mundo lá de cima sente a sua falta.\nFases: F1 tentáculos por zona; F2 (66%) ciclo de portais (teleporta o jogador entre 3 plataformas); F3 (33%) devora a arena pelas bordas (a zona segura encolhe).\nDefesas: fraco contra Radiant; os olhos que abrem são CoreExposed. Drops (first-kill): scroll Purify maior + stabilized blackstone ×3.",
+    "ataque": "atk_whip (tentáculos)  ·  F1 tentáculos por zona · F2 (66%) Ciclo de Portais · F3 (33%) Devorar a Arena pelas bordas",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L834",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L355"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/abyssal_gatekeeper.png",
+    "ref": 8
+  },
+  {
+    "id": "enemy_abyssal_lurker",
+    "nome": "Abyssal Lurker",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_treasure_idle_ambush",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_abyssal_lurker_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_abyssal_lurker_special",
+        "row": 5,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "lurkerGrasp",
+        "row": 6,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: TreasureIdleAmbush → ChargeLine Narração: uma dobra na parede que tem opinião sobre a sua passagem. O Abismo de Bromécia cobra pedágio em surpresa.\nAtaques: Tentacle Grab (Root 1s, puxa 2 tiles); Maw Crush.\nDefesas: fraco contra Fire e Radiant.\nComportamento: finge ser cenário; ataca quando o jogador passa rente.",
+    "ataque": "atk_bite (Maw Crush)  ·  Agarrar de Tentáculo — DebuffStrike Root 1s + puxa 2 tiles (delta pull)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L777",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L343"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/abyssal_lurker.png",
+    "ref": 10
+  }
+]

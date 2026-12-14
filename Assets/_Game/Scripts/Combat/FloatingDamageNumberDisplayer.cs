@@ -1,4 +1,5 @@
-﻿using CindarsHope.Core;
+﻿using CindarsHope.Localization;
+using CindarsHope.Core;
 using CindarsHope.Core.Events;
 using UnityEngine;
 using TMPro;
@@ -153,7 +154,7 @@ namespace CindarsHope.Combat
             go.transform.position = worldPosition;
 
             var tmp = go.AddComponent<TextMeshProUGUI>();
-            tmp.text = text;
+            tmp.text = LocalizationService.Display(text);
             tmp.fontSize = _fontSize;
             tmp.color = color;
             tmp.alignment = TextAlignmentOptions.Center;

@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using System.Collections.Generic;
 using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
@@ -150,11 +151,11 @@ namespace CindarsHope.UI.Skills
             var state = _skillTreeManager.State;
 
             if (_skillPointsText != null)
-                _skillPointsText.text = $"Skill Points: {state.AvailableSkillPoints}";
+                _skillPointsText.text = LocalizationService.Display($"Skill Points: {state.AvailableSkillPoints}");
 
             string treeId = _currentTreeIndex < TreeOrder.Length ? TreeOrder[_currentTreeIndex] : string.Empty;
             if (_treeNameText != null)
-                _treeNameText.text = treeId.Length > 0 ? char.ToUpper(treeId[0]) + treeId.Substring(1) : string.Empty;
+                _treeNameText.text = LocalizationService.Display(treeId.Length > 0 ? char.ToUpper(treeId[0]) + treeId.Substring(1) : string.Empty);
 
             var nodes = GetCurrentNodes();
             if (nodes.Count == 0)
@@ -167,9 +168,9 @@ namespace CindarsHope.UI.Skills
             var selected = nodes[_currentNodeIndex];
 
             if (_nodeNameText != null)
-                _nodeNameText.text = selected.DisplayName;
+                _nodeNameText.text = LocalizationService.Display(selected.DisplayName);
             if (_nodeDescText != null)
-                _nodeDescText.text = selected.Description;
+                _nodeDescText.text = LocalizationService.Display(selected.Description);
 
             if (_nodeStatusText != null)
             {
@@ -181,7 +182,7 @@ namespace CindarsHope.UI.Skills
                     status += " [Passiva ativa]";
                 if (!string.IsNullOrWhiteSpace(_feedback))
                     status += $"\n{_feedback}";
-                _nodeStatusText.text = status;
+                _nodeStatusText.text = LocalizationService.Display(status);
             }
 
             if (_purchaseButton != null)

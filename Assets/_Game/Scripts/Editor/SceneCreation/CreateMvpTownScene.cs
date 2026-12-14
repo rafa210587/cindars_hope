@@ -249,7 +249,9 @@ namespace CindarsHope.Editor.SceneCreation
                     player.GetComponent<Rigidbody2D>() == null ||
                     spawn.GetComponent<SceneSpawnPoint>() == null)
                     throw new System.InvalidOperationException("Renko door, Player body, default spawn or Town installer is missing.");
-                if (Vector2.Distance(doorTransform.position, lot.DoorPosition) > 1f)
+                Vector2 doorOffset=(Vector2)doorTransform.position-(Vector2)lot.DoorPosition;
+                bool prototypeCity=System.Array.Exists(scene.GetRootGameObjects(),o=>o.name=="PrototypeTown");
+                if (!prototypeCity && doorOffset.magnitude > 1f)
                     throw new System.InvalidOperationException("Renko scene door differs from catalog; inspect Town before wiring.");
 
                 var runtimeRoot = RequiredTownRoot(scene, "SceneRuntimeReferences");
@@ -282,8 +284,10 @@ namespace CindarsHope.Editor.SceneCreation
                 var pocket = existingPocket ?? new GameObject("town_return_House_Residential_2_DISABLED").transform;
                 if (existingPocket == null) pocket.SetParent(house, false);
                 var outward = TownAccessMetrics.Outward(lot.DoorSide);
-                Vector2 pocketPosition = (Vector2)lot.DoorPosition + outward * 1.5f;
-                if (!TownAccessMetrics.DoorApron(lot).Contains(pocketPosition) ||
+                // The source street turns east past the threshold; the hedge closes the path to the south.
+                Vector2 pocketPosition = (Vector2)doorTransform.position + (prototypeCity?
+                    Vector2.right * 1.25f + outward * .48f : outward * 1.5f);
+                if ((!prototypeCity && !TownAccessMetrics.DoorApron(lot).Contains(pocketPosition-doorOffset)) ||
                     Vector2.Distance(pocketPosition, doorTransform.position) < TownAccessMetrics.ActorBodyRadius * 2f)
                     throw new System.InvalidOperationException("Renko return pocket is outside the verified door apron.");
                 pocket.position = new Vector3(pocketPosition.x, pocketPosition.y, 0f);
@@ -309,7 +313,7 @@ namespace CindarsHope.Editor.SceneCreation
                     ReturnAnchorId = definition.ReturnAnchorId, Prefab = prefab,
                     ReturnPockets = new[] { pocket }
                 };
-                var townBounds = new Bounds(Vector3.zero,
+                var townBounds = new Bounds(Vector3.zero,prototypeCity?new Vector3(160f,106.624f,0):
                     new Vector3(TownDistrictLayout.HalfWidth * 2f, TownDistrictLayout.HalfHeight * 2f, 0f));
                 controller.Configure(player, body, new[] { binding }, "TownInteriorScene", townBounds,
                     config.PresentationOrigin, config.FadeOutSeconds, config.FadeInSeconds,
@@ -501,6 +505,8 @@ namespace CindarsHope.Editor.SceneCreation
             // Navigation is materialized last so edges are checked against the final physical scene,
             // including measured tree/prop supports and market counters.
             CreateNpcTownRouteGraph(npcScheduleAnchorRoot);
+            PrototypeTownSceneComposer.Apply(scene);
+            WriteMapWorkSites(npcScheduleAnchorRoot);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.Refresh();
@@ -513,6 +519,22 @@ namespace CindarsHope.Editor.SceneCreation
             Debug.Log($"MVP TownScene created at {ScenePath} (120x90 v9 organic layout — spec_town_layout_v9_organic).");
         }
 
+        private static void WriteMapWorkSites(Transform anchorRoot)
+        {
+            const string suffix = "_work";
+            var sites = new List<string>();
+            foreach (var anchor in anchorRoot.GetComponentsInChildren<NpcScheduleAnchor>(true))
+            {
+                var id = anchor.AnchorId;
+                if (string.IsNullOrEmpty(id) || !id.EndsWith(suffix, System.StringComparison.Ordinal)) continue;
+                var p = anchor.transform.position;
+                sites.Add(System.FormattableString.Invariant($"{id.Substring(0,id.Length-suffix.Length)}\t{p.x:R}\t{p.y:R}"));
+            }
+            sites.Sort(System.StringComparer.Ordinal);
+            const string asset = "Assets/_Game/Resources/VaalaraTownWorkSites.txt";
+            System.IO.File.WriteAllLines(asset, sites);
+            AssetDatabase.ImportAsset(asset);
+        }
         private static void ResolveFinalNpcWorkPockets(Transform anchorRoot, UnityEngine.SceneManagement.Scene scene)
         {
             Physics2D.SyncTransforms();

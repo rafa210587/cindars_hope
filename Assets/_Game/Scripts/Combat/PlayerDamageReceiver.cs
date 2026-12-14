@@ -93,7 +93,8 @@ namespace CindarsHope.Combat
                 }
 
                 int incomingBlockDamage = rawDamage;
-                rawDamage = Player.Movement.BlockTimingRules.MitigateNormalBlock(rawDamage);
+                var shieldBonus=CindarsHope.Equipment.EquipmentManager.Instance?.CurrentProtection.GuardBonus??0f;
+                rawDamage=shieldBonus>0?Mathf.Max(1,Mathf.CeilToInt(rawDamage*(.5f-shieldBonus))):Player.Movement.BlockTimingRules.MitigateNormalBlock(rawDamage);
                 Core.GameEventBus.Publish(new PlayerNormalBlockEvent(
                     sourceId,
                     incomingBlockDamage,
@@ -104,6 +105,8 @@ namespace CindarsHope.Combat
                 rawDamage, damageType, Time.time, isDamageOverTime);
             rawDamage = CavebornCapstoneProvider.ResolveIncomingDamage(rawDamage, damageType);
 
+            if(damageType==DamageType.Physical && rawDamage>0)
+                rawDamage=Mathf.Max(1,Mathf.RoundToInt(rawDamage*(1f-(CindarsHope.Equipment.EquipmentManager.Instance?.CurrentProtection.PhysicalResistance??0f))));
             var defense = ResolveDefense();
             var resistanceSource = ResistanceProvider.Source;
             var resistance = resistanceSource != null ? resistanceSource(damageType) : 0;

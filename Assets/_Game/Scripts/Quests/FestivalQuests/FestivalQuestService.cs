@@ -121,6 +121,7 @@ namespace CindarsHope.Quests.FestivalQuests
                 (QuestStateStatus)record.State != QuestStateStatus.Completed)
             {
                 record.State = (int)QuestStateStatus.Expired;
+                if (record.Tracked) _questService.TrySetTrackedQuest(null);
                 GameEventBus.Publish(new FestivalQuestExpiredEvent(expiredId, expiredTemplate));
             }
 

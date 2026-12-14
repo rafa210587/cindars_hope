@@ -26,6 +26,8 @@ namespace CindarsHope.Farm.Runtime
     public class FarmSceneRuntimeBootstrap : MonoBehaviour
     {
         [SerializeField] private Collider2D[] _authoredSolidBases = System.Array.Empty<Collider2D>();
+        [SerializeField] private bool _usePrototypeTerrain;
+        public void UsePrototypeTerrain()=>_usePrototypeTerrain=true;
         private System.Collections.Generic.IReadOnlyList<Collider2D> _runtimePropBases = System.Array.Empty<Collider2D>();
 
         // Tile size = 1 Unity unit = 32px. Bounds v6: 64x44, origin centrada (0,0).
@@ -40,7 +42,7 @@ namespace CindarsHope.Farm.Runtime
         {
             // Scene.isLoaded and all authored roots are available by Start; Awake can run
             // while an additive/single scene is still being deserialized.
-            if (gameObject.scene.name == "FarmScene")
+            if (!_usePrototypeTerrain && gameObject.scene.name == "FarmScene")
                 _runtimePropBases = FarmPropPhysicsInstaller.Ensure(gameObject.scene);
             var grid = DomainManagerRegistry.Get<FarmTileGrid>();
             if (grid == null)
@@ -64,6 +66,22 @@ namespace CindarsHope.Farm.Runtime
                 heightTiles: HeightTiles,
                 worldOriginX: WorldOriginX,
                 worldOriginY: WorldOriginY);
+
+            if(_usePrototypeTerrain)
+            {
+                // The prototype has a northern field, two southern plots and the indoor greenhouse.
+                for(int y=FarmLevel1LayoutContract.GridOriginTileY;y<FarmLevel1LayoutContract.GridOriginTileY+HeightTiles;y++)
+                for(int x=FarmLevel1LayoutContract.GridOriginTileX;x<FarmLevel1LayoutContract.GridOriginTileX+WidthTiles;x++)
+                {
+                    var pos=PrototypeFarmSpace.Normalized(grid.TileToWorldCenter(x,y));
+                    bool field=pos.x>=.393f&&pos.x<=.558f&&pos.y>=.327f&&pos.y<=.573f;
+                    bool greenhouse=pos.x>=.751f && pos.x<=.82f && pos.y>=.210f && pos.y<=.284f;
+                    if(!field&&!greenhouse)zones.RegisterBlockedTile(x,y);
+                }
+                var southwest=PrototypeFarmSpace.FromArt(1127,284);var northeast=PrototypeFarmSpace.FromArt(1230,210);
+                RegisterGreenhouseWorldRect(zones,grid,southwest.x,southwest.y,northeast.x-southwest.x,northeast.y-southwest.y);
+                return;
+            }
 
             // The rectangular envelope is not the clearing: forest corners are permanently solid.
             for (var y = FarmLevel1LayoutContract.GridOriginTileY; y < FarmLevel1LayoutContract.GridOriginTileY + HeightTiles; y++)

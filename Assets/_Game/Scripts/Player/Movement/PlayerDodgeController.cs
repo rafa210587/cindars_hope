@@ -15,7 +15,7 @@ namespace CindarsHope.Player.Movement
         [SerializeField] private float _dodgeDistance = 1.8f;
         [SerializeField] private float _dodgeDuration = 0.32f;
         [SerializeField] private float _dodgeCooldown = 0.6f;
-        [SerializeField] private int _dodgeStaminaCost = 40;
+
 
         [SerializeField] private DirectionalDoubleTapDetector _doubleTapDetector;
         [SerializeField] private PlayerMovementDisplacementResolver _displacementResolver;
@@ -56,8 +56,9 @@ namespace CindarsHope.Player.Movement
             var modifier = DirectionalMobilityModifierProvider.Resolve(
                 MobilityActionKind.DodgeCommit, direction.x, direction.y);
             float costMultiplier = DodgeCostModifierProvider.ResolveCurrent(modifier.CostMultiplier);
-            int effectiveCost = Mathf.CeilToInt(_dodgeStaminaCost * costMultiplier);
-            if (_staminaManager != null && !_staminaManager.TrySpendStamina(effectiveCost))
+            float discount=CindarsHope.Equipment.AccessoryEffectRouter.Active?.GetModifier(CindarsHope.Equipment.AccessoryEffectType.DashDodgeStaminaReductionPercent)??0f;
+            float effectiveCost = DodgeCostModifierProvider.StaminaCost(discount,costMultiplier);
+            if (_staminaManager != null && !_staminaManager.TrySpendExactStamina(effectiveCost))
             {
                 GameEventBus.Publish(new PlayerActionFeedbackEvent("Stamina insuficiente para dodge."));
                 return;

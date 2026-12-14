@@ -14,9 +14,10 @@ namespace CindarsHope.NPC.Schedule
         private NpcWanderer _wanderer;
         private Rigidbody2D _body;
         private SpriteRenderer[] _renderers;
+        private SpriteRenderer _workPose;
         private Collider2D[] _colliders;
         private bool[] _rendererEnabled, _colliderEnabled;
-        private bool _bound, _presented;
+        private bool _bound, _presented, _worksInside = true;
         private string _playerHouseId;
         private bool _wandererWasEnabled;
         private bool _pendingRestore;
@@ -41,13 +42,13 @@ namespace CindarsHope.NPC.Schedule
         private void OnDisable() => GameEventBus.Unsubscribe<TownInteriorContextChangedEvent>(OnContextChanged);
 
         public bool BindPilot(string npcId, string houseId, string workAnchorId, string homeAnchorId,
-            Func<string, string, Transform> resolvePresentedAnchor)
+            Func<string, string, Transform> resolvePresentedAnchor, bool worksInside = true)
         {
             if (string.IsNullOrEmpty(npcId) || string.IsNullOrEmpty(houseId) ||
                 string.IsNullOrEmpty(workAnchorId) || string.IsNullOrEmpty(homeAnchorId) ||
                 resolvePresentedAnchor == null) return false;
             _npcId = npcId; _houseId = houseId; _workAnchorId = workAnchorId;
-            _homeAnchorId = homeAnchorId; _resolvePresentedAnchor = resolvePresentedAnchor;
+            _homeAnchorId = homeAnchorId; _resolvePresentedAnchor = resolvePresentedAnchor; _worksInside = worksInside;
             _wanderer = GetComponent<NpcWanderer>();
             if (!_bound) _wandererWasEnabled = _wanderer != null && _wanderer.enabled;
             _body = GetComponent<Rigidbody2D>();
@@ -71,7 +72,7 @@ namespace CindarsHope.NPC.Schedule
         public bool ApplyScheduleBlock(NpcRuntimeBlock block)
         {
             if (!_bound) return false;
-            var anchor = block == NpcRuntimeBlock.Work ? _workAnchorId :
+            var anchor = _worksInside && block == NpcRuntimeBlock.Work ? _workAnchorId :
                 block == NpcRuntimeBlock.Home || block == NpcRuntimeBlock.Night ? _homeAnchorId : null;
             if (anchor == null)
             {
@@ -132,9 +133,13 @@ namespace CindarsHope.NPC.Schedule
                 SetPosition(position);
             }
             else if (_presented) SetPosition(_exteriorPosition);
+            var workPose=shouldPresent && _location.AnchorId==_workAnchorId?anchor.Find("Work pose")?.GetComponent<SpriteRenderer>():null;
+            if(_workPose!=null && _workPose!=workPose)_workPose.enabled=false;
+            _workPose=workPose;
+            if(_workPose!=null)_workPose.enabled=true;
             _presented = shouldPresent;
             for (var i = 0; i < _renderers.Length; i++)
-                if (_renderers[i] != null) _renderers[i].enabled = (!IsInterior || shouldPresent) && _rendererEnabled[i];
+                if (_renderers[i] != null) _renderers[i].enabled = (!IsInterior || shouldPresent) && _workPose==null && _rendererEnabled[i];
             for (var i = 0; i < _colliders.Length; i++)
                 if (_colliders[i] != null) _colliders[i].enabled = (!IsInterior || shouldPresent) && _colliderEnabled[i];
         }

@@ -30,10 +30,12 @@ namespace CindarsHope.Quests.Runtime
     {
         private const int MaxBindAttempts = 120;
         private static QuestRuntimeBootstrap _instance;
+        private QuestProgressEventBridge _progressBridge;
         private static QuestStateSectionSaveData _pendingSaveData;
 
         // Static accessors for other components (avoids Find/FindObjectOfType)
         public static QuestService QuestService { get; private set; }
+        public static CindarsHope.Quests.NpcChains.NpcQuestChainService PersonalRequests { get; private set; }
         public static QuestRegistry QuestRegistry { get; private set; }
 
         // ─── Save/Load Bridge ─────────────────────────────────────────────────────
@@ -161,6 +163,7 @@ namespace CindarsHope.Quests.Runtime
 
         private void OnEnable()
         {
+            GameEventBus.Subscribe<QuestTrackingRequestedEvent>(OnQuestTrackingRequested);
             DomainManagerRegistry.Register<IQuestSaveRuntime>(this);
             StartCoroutine(InitializeWhenReady());
         }
@@ -171,6 +174,10 @@ namespace CindarsHope.Quests.Runtime
             // Quest UI is owned by PresentationRuntimeInstaller.
             if (QuestService != null)
             {
+                _progressBridge?.Subscribe();
+                _mainProgressionBridge?.Subscribe();
+                _caveContractService?.Subscribe();
+                if(!_boardWired){GameEventBus.Subscribe<DayStartedEvent>(OnDayStarted);_boardWired=true;}
                 yield break;
             }
 
@@ -247,6 +254,8 @@ namespace CindarsHope.Quests.Runtime
 
             // Build QuestService
             QuestService = new QuestService(QuestRegistry, saveSection, inventoryAccess, goldAccess, flagService, progressionAccess);
+            PersonalRequests=new CindarsHope.Quests.NpcChains.NpcQuestChainService(QuestService,flagService,
+                (id,level)=>CindarsHope.NPC.Friendship.FriendshipService.Instance?.IsAtLeast(id,level)==true);
             _progressionManager = progressionManager;
 
             // Apply pending save data from LoadGame (if LoadGame ran before Initialize)
@@ -257,8 +266,8 @@ namespace CindarsHope.Quests.Runtime
             }
 
             // Wire event bridge
-            var bridge = new QuestProgressEventBridge(QuestService);
-            bridge.Subscribe();
+            _progressBridge = new QuestProgressEventBridge(QuestService);
+            _progressBridge.Subscribe();
 
             // fable_10 + fable_36 — bridge main-quest act finales (Acts 1-4) to the WAVE 10 Fonte
             // (fragment integration) and to the per-act +1 skill point (idempotent) + ActCompletedEvent.
@@ -403,6 +412,7 @@ namespace CindarsHope.Quests.Runtime
 
         private void OnDisable()
         {
+            GameEventBus.Unsubscribe<QuestTrackingRequestedEvent>(OnQuestTrackingRequested);
             DomainManagerRegistry.Unregister<IQuestSaveRuntime>(this);
 
             if (_boardWired)
@@ -411,12 +421,28 @@ namespace CindarsHope.Quests.Runtime
                 _boardWired = false;
             }
 
+            _progressBridge?.Unsubscribe();
+
             // fable_51 — unsubscribe the cave contracts orchestrator from the bus.
             _caveContractService?.Unsubscribe();
 
             // fable_10 — unsubscribe the main-progression bridge.
             _mainProgressionBridge?.Unsubscribe();
         }
+
+        private void OnDestroy()
+        {
+            if(_instance!=this)return;
+            _instance=null;
+            QuestService=null;
+            QuestRegistry=null;
+            PersonalRequests=null;
+            SecretQuestService=null;SecretQuestWorldEffects=null;
+            MainProgressionBridge=null;
+            CaveContractService=null;
+        }
+
+        private void OnQuestTrackingRequested(QuestTrackingRequestedEvent evt) => QuestService?.TrySetTrackedQuest(evt.QuestId);
 
     }
 }

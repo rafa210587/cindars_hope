@@ -13,6 +13,11 @@ namespace CindarsHope.NPC
     /// consumido por NpcShopController/NpcShopTransactionFacade, sem depender do tipo concreto
     /// CindarsHope.UI.Shop.BuyPanel.
     /// </summary>
+    public interface IMarketTab
+    {
+        void BindTabSwitch(Action switchTab);
+    }
+
     public interface INpcBuyPanel
     {
         event Action OnBackPressed;

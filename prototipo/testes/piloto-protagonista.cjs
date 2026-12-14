@@ -1,0 +1,611 @@
+/* Smoke por DevTools Pipe. Usa somente Node e um Chrome/Edge instalado. */
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const assert=require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const exe=process.env.CHROME_PATH||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium','/usr/bin/google-chrome'].find(fs.existsSync);
+if(!exe)throw Error('Defina CHROME_PATH para um navegador Chromium.');
+const base=path.resolve(__dirname,'..'),out=path.join(base,'evidencia');
+fs.mkdirSync(out,{recursive:true});
+const profile=fs.mkdtempSync(path.join(os.tmpdir(),'cindar-piloto-'));
+
+
+const proc=spawn(exe,['--headless','--disable-gpu','--disable-background-networking','--disable-extensions','--no-first-run','--disable-sync','--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe','pipe','pipe']});
+const waiting=new Map(),errors=[];let counter=0,buf=Buffer.alloc(0),session,stderr='';
+proc.stderr.on('data',d=>stderr=(stderr+d).slice(-3000));
+proc.on('exit',()=>{for(const f of waiting.values()){clearTimeout(f.timer);f.reject(Error('Navegador encerrou. '+stderr));}waiting.clear();});
+proc.stdio[4].on('data',d=>{
+  buf=Buffer.concat([buf,d]);let end;
+  while((end=buf.indexOf(0))>=0){const msg=JSON.parse(buf.subarray(0,end));buf=buf.subarray(end+1);
+    if(msg.id){const cb=waiting.get(msg.id);if(cb){waiting.delete(msg.id);clearTimeout(cb.timer);if(msg.error)cb.reject(Error(msg.error.message));else cb.resolve(msg.result);}}
+    if(msg.method==='Network.loadingFailed'&&msg.params.type==='Script')console.log(msg.params.errorText);
+    if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails.exception?.description||msg.params.exceptionDetails.text);
+    if(msg.method==='Log.entryAdded'&&msg.params.entry.level==='error')errors.push(msg.params.entry.text);
+  }
+});
+function c(method,params={},sid=session){const id=++counter;return new Promise((resolve,reject)=>{
+  const timeout=90000;
+  waiting.set(id,{resolve,reject,timer:setTimeout(()=>{waiting.delete(id);reject(Error('Timeout '+method+' '+stderr));},timeout)});
+  proc.stdio[3].write(JSON.stringify({id,method,params,sessionId:sid})+'\0');
+});}
+async function evaluate(expression){const r=await c('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
+  if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;}
+const sleep=ms=>new Promise(res=>setTimeout(res,ms));
+async function until(expr,maxChecks=160){for(let i=0;i<maxChecks;i++){if(await evaluate(expr))return;await sleep(75);}throw Error('Condição ausente · '+expr+' · '+await evaluate('document.body.innerText.slice(-400)')+' · '+errors.join('\n'));}
+const viewport=(w,h)=>c('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:false});
+async function capture(name,format='webp'){await sleep(220);const shot=await c('Page.captureScreenshot',format==='png'?{format}:{format,quality:82});fs.writeFileSync(path.join(out,name+'.'+format),Buffer.from(shot.data,'base64'));}
+
+let server;
+async function battleUrl(){
+  server=require('node:http').createServer((req,res)=>{
+    let file;
+    try{file=path.resolve(base,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));}catch{}
+    if(!file||!file.startsWith(base+path.sep)||req.method!=='GET')return res.writeHead(403).end();
+    const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json'};
+    fs.readFile(file,(err,data)=>err?res.writeHead(404).end():res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'}).end(data));
+  });
+  await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
+  return 'http://127.0.0.1:'+server.address().port+'/index.html';
+}
+async function main(){
+  const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
+  await c('Runtime.enable');await c('Page.enable');await viewport(1200,900);
+  if(process.argv.includes('--companhia')){
+    const portable=process.argv.includes('--portatil');
+    const url=portable?require('node:url').pathToFileURL(path.join(out,'companhia-portatil.html')).href:new URL('companheiros.html',await battleUrl()).href;
+    await c('Page.navigate',{url});await until('globalThis.document.readyState==="complete"&&typeof Companhia!=="undefined"&&Companhia.ready');
+    console.log(await evaluate(fs.readFileSync(path.join(__dirname,'validar-companhia.js'),'utf8')));
+    if(portable){assert.deepEqual(errors,[]);return;}
+    const sample=process.argv.includes('--amostra');
+    for(let i=0;i<5;i++){
+      const data=await evaluate('Companhia.record('+i+','+sample+')');
+      fs.writeFileSync(path.join(out,'companhia-'+(sample?'teste-':'')+i+'.png'),Buffer.from(data.split(',')[1],'base64'));
+    }
+    assert.deepEqual(errors,[]);return;
+  }
+  if(process.argv.includes('--jogo')){
+    await c('Network.enable');
+    await c('Page.navigate',{url:process.argv.includes('--batalhas')?await battleUrl():process.argv.includes('--local')?require('node:url').pathToFileURL(path.join(base,'index.html')).href:'http://127.0.0.1:8785/index.html'});
+    await until("document.querySelector('#start')?.onclick!=null");
+    if(process.argv.includes('--batalhas')){
+      await evaluate(fs.readFileSync(path.join(base,'testes/batalhas-v15.js'),'utf8'));
+      const active=process.argv.includes('--v16');for(const depth of active?[20,30,45,50]:[20,30,45,50,60,100]){
+        await evaluate('batalhasV15.prepare('+depth+')');
+        for(let n=0;n<3;n++){await sleep(320);await evaluate('batalhasV15.paint()');}
+        const {log,png}=await evaluate('batalhasV15.record('+active+')');
+        console.log(log);
+        const file=path.join(out,(active?'batalha-v16-':'batalha-v15-')+depth);
+        fs.writeFileSync(file+'.json',JSON.stringify(log,null,2));
+        fs.writeFileSync(file+'.png',Buffer.from(png.split(',')[1],'base64'));
+      }
+      assert.deepEqual(errors,[]);return;
+    }
+    if(process.argv.includes('--duelos')){
+      await evaluate(fs.readFileSync(path.join(base,'testes/combate-alcance.js'),'utf8'));
+      for(let i=0;i<4;i++){await sleep(400);await evaluate('bancoAlcance.draw()');}
+      if(process.argv.includes('--ativo')){
+        const {log,png}=await evaluate('bancoAlcance.live()');
+        console.log(log);
+        fs.writeFileSync(path.join(out,'duelo-4.png'),Buffer.from(png.split(',')[1],'base64'));
+        assert.deepEqual(errors,[]);return;
+      }
+      const preview=process.argv.includes('--amostra');
+      for(let i=0;i<(preview?1:4);i++){
+        const {log,png}=await evaluate('bancoAlcance.record('+i+','+preview+')');
+        fs.writeFileSync(path.join(out,'duelo-'+i+'.json'),JSON.stringify(log,null,2));
+        console.log(log.map(x=>[x.id,x.mode,x.delay,x.gap,x.nearest]));
+        fs.writeFileSync(path.join(out,'duelo-'+i+'.png'),Buffer.from(png.split(',')[1],'base64'));
+      }
+      assert.deepEqual(errors,[]);return;
+    }
+    if(process.argv.includes('--caverna')){
+      await evaluate(`(()=>{
+        const s=Estado.novo();s.intro=-1;s.scene='cave';Aventura.preview(s,'spells','spell_fireball');
+        s.adv.worn={armor:'item_armor_heavy_steel',cape:'cape_5'};s.adv.grace=90;
+        if(!Estado.salvar(s,'campanha'))throw Error('Save da amostra');
+        const draw=HeroiEquipado.draw,old=PersonagemAnimado.draw;
+        window.readings=[];window.fallbacks=0;
+        PersonagemAnimado.draw=(...args)=>{if(args[1])fallbacks++;return old(...args)};
+        HeroiEquipado.draw=(...args)=>{
+          const shown=draw(...args),a=args[5],input=args[6];
+          window.actor=a;
+          if(shown&&input.pose?.action==='arcana')readings.push([input.pose.t,a.worn?.armor,a.worn?.cape]);
+          return shown;
+        };
+        document.querySelector('#start').click();
+      })()`);
+      await until('window.actor?.clock>0');
+      await sleep(700);
+      for(const type of ['keyDown','keyUp'])await c('Input.dispatchKeyEvent',{type,key:'f',code:'KeyF'});
+      await sleep(1000);
+      const report=await evaluate('[readings.length,readings[0],readings.at(-1),fallbacks,actor.spell,document.body.innerText.slice(-250)]');
+      console.log(report);assert.ok(report[0]>1);assert.equal(report[3],0);
+      assert.equal(report[2][1],'item_armor_heavy_steel');assert.equal(report[2][2],'cape_5');
+      for(const type of ['keyDown','keyUp'])await c('Input.dispatchKeyEvent',{type,key:'x',code:'KeyX'});
+      await sleep(750);
+      await until('GestosEquipados.remaining(actor)>0',15);
+      console.log('PASS · golpe e arma em mãos');assert.deepEqual(errors,[]);return;
+    }
+    await evaluate(`(()=>{
+      const draw=HeroiEquipado.draw;
+      window.actors=0;
+      HeroiEquipado.draw=(...args)=>{
+        const shown=draw(...args);if(shown){window.actors++;window.hero=args[5];window.texture=args[1];}
+        return shown;
+      };
+      document.querySelector('#start').click();
+    })()`);
+    await until('window.actors>2');
+    if(process.argv.includes('--oclusao')){
+      const data=fs.readFileSync(path.join(base,'arte/personagem.png')).toString('base64');
+      await evaluate(`(async()=>{window.atlasTeste=new Image();atlasTeste.src='data:image/png;base64,${data}';await atlasTeste.decode()})()`);
+      if(process.argv.includes('--todas')){
+        await evaluate(fs.readFileSync(path.join(out,'armas-v10.js'),'utf8'));
+        if(process.argv.includes('--comparar')){
+          const preview=fs.readFileSync(path.join(base,'testes/armas-comparar.js'),'utf8');
+          const revised=process.argv.includes('--hastes');
+          if(revised)await evaluate(fs.readFileSync(path.join(out,'armas-v11.js'),'utf8'));
+          for(const tag of revised?['lanca','grande','machado']:['arco','besta','pesadas','longas','curtas']){
+            const png=await evaluate('('+preview+')("'+tag+'")');
+            fs.writeFileSync(path.join(out,'armas-'+tag+(revised?'-v12.png':'-v11.png')),Buffer.from(png.split(',')[1],'base64'));
+          }
+          assert.deepEqual(errors,[]);return;
+        }
+        const old=process.argv.includes('--antes');
+        const test=fs.readFileSync(path.join(base,'testes/oclusao-arsenal.js'),'utf8');
+        const results={};let frames=0,covered=0;
+        for(const dir of await evaluate('Piloto.dirs')){
+          const data=await evaluate('('+test+')('+(old?'ArmasV10.Oficina':'Oficina')+',"'+dir+'")');
+          results[dir]=data;frames+=data.total;covered+=data.covered;
+          console.log(dir,data.covered,data.hits);
+        }
+        fs.writeFileSync(path.join(out,old?'armas-antes.json':'armas-agora.json'),JSON.stringify(results,null,2));
+        console.log({frames,covered});assert.deepEqual(errors,[]);
+        if(!old)assert.equal(covered,0);return;
+      }
+      const test=fs.readFileSync(path.join(base,'testes/oclusao.js'),'utf8');
+      const {png,...result}=await evaluate('('+test+')()');
+      console.log(result);
+      const version=process.argv.includes('--antes')?'v9':'v10';
+      fs.writeFileSync(path.join(out,'oclusao-'+version+'.png'),Buffer.from(png.split(',')[1],'base64'));
+      assert.deepEqual(errors,[]);
+      if(version==='v10')assert.equal(result.overlap,0);return;
+    }
+    if(process.argv.includes('--perfil')){
+      await evaluate(fs.readFileSync(path.join(out,'perfil-v8.js'),'utf8'));
+      const test=fs.readFileSync(path.join(base,'testes/perfil.js'),'utf8');
+      for(const tag of ['perfil','norte','diagonal','pesado','sul']){
+        const url=await evaluate('('+test+')("'+tag+'")');
+        fs.writeFileSync(path.join(out,tag+'-v9.png'),Buffer.from(url.split(',')[1],'base64'));
+      }
+      assert.deepEqual(errors,[]);return;
+    }
+    if(process.argv.includes('--gestos')){
+      await sleep(900);
+      for(const file of ['evidencia/gestos-antes.js','testes/gestos-equipados.js'])await evaluate(fs.readFileSync(path.join(base,file),'utf8'));
+      const info=await evaluate('gestosTeste.check()');console.log(info);
+      for(const group of info.groups){
+        const url=await evaluate('gestosTeste.strip("'+group+'")');
+        fs.writeFileSync(path.join(out,'gestos-'+group+'-strip.png'),Buffer.from(url.split(',')[1],'base64'));
+      }
+      assert.deepEqual(errors,[]);return;
+    }
+    await evaluate("[...document.querySelectorAll('button')].find(b=>b.innerText==='Pular introdução')?.click()");
+    await sleep(700);
+    await capture('heroi-campanha');
+    console.log(await evaluate(`[hero.right,hero.worn,document.body.innerText.slice(0,180)]`));
+    const report=await evaluate(`(()=>{
+      const canvas=document.createElement('canvas');canvas.width=160;canvas.height=144;
+      const ctx=canvas.getContext('2d');
+      let frames=0;
+      const state={...hero,worn:{armor:'item_armor_heavy_steel',cape:'cape_0',amulet:'item_acc_amulet_anya'}};
+      for(const [id,m] of Object.entries(Mostruario.slots.weapons)){
+        state.right=id;
+        state.upgrades={[id]:{rank:4,element:'fire',runes:['echo']}};
+        for(const dir of Piloto.dirs)for(const action of ['idle','walk','sword','heavy','dodge','guard']){
+          ctx.clearRect(0,0,160,144);
+          if(!HeroiEquipado.draw(ctx,texture,80,104,66,state,{dir,time:2,age:.18,action,walking:action==='walk',distance:21}))throw Error(id);
+          if(action==='heavy'||action==='sword'){
+            const event={kind:action==='heavy'?'heavy':'light',art:id,recovery:.5,element:'fire',echo:true,x:.4,y:.6,tx:.6,ty:.6};
+            for(const ms of [100,180,240,290,350])ArsenalVisual.trail(ctx,event,ms,160,144);
+          }
+          frames++;
+        }
+      }
+      return frames;
+    })()`);
+    console.log({frames:report});assert.equal(report,1920);
+    await evaluate("document.querySelector('[data-panel=inventory]').click()");
+    await sleep(450);await capture('heroi-inventario');
+    await evaluate("document.querySelector('[data-folio=character]').click()");
+    await until("document.querySelector('.gear-forge')!=null");
+    await evaluate("document.querySelector('.gear-forge').open=true");
+    for(let i=1;i<=3;i++){
+      await until("!!document.querySelector('.gear-forge [data-command=plus]')");
+      await evaluate("document.querySelector('.gear-forge [data-command=plus]').click();document.querySelector('.forge-confirm').click()");
+      await until("ForjaJogo.read(Estado.carregar('campanha').adv,'weapon_sword_iron').level==="+i);
+    }
+    await capture('heroi-forja');
+    await c('Page.reload');await until("typeof window.actors==='undefined'&&document.querySelector('#start')?.onclick!=null&&document.readyState==='complete'");
+    assert.equal(await evaluate("ForjaJogo.read(Estado.carregar('campanha').adv,'weapon_sword_iron').level"),3);
+    console.log('PASS · reforço +3 e recarga');
+    await evaluate(`(()=>{
+      const s=Estado.carregar('campanha');s.gold=1000;s.scene='town';Estado.tempo(s,2);
+      Estado.dispatch(s,'v:market:choose');Estado.dispatch(s,'v:market:shop:shop_weapons_armor');
+      Estado.salvar(s,'campanha');document.querySelector('#secondary').click();
+      [...document.querySelectorAll('#panelBody button')].find(b=>b.textContent==='Mercado').click();
+    })()`);
+    await until("!!document.querySelector('.shop-gear-card[data-pair-item=cape_0]')");
+    await evaluate("document.querySelector('.shop-gear-card[data-pair-item=cape_0]').click()");
+    await capture('heroi-loja');
+    await evaluate(`document.querySelector('[data-shop-buy="smithBuy:cape_0"]').click()`);
+    await until("Estado.carregar('teste')?.bag.cape_0===1");
+    assert.equal(await evaluate("Estado.carregar('teste').gold"),820);
+    console.log('PASS · compra de capa no balcão');
+    assert.deepEqual(errors,[]);return;
+  }
+  await c('Page.navigate',{url:'http://127.0.0.1:8785/protagonista.html'});
+  await sleep(650);
+  console.log(await evaluate('document.body.innerText.slice(0,160)'),errors);
+  await until('typeof ready!=="undefined"&&ready');
+  await evaluate('seek(2)');
+  await capture('piloto-pagina','png');
+  const png=async(name,expression)=>{
+    const data=await evaluate(expression);
+    fs.writeFileSync(path.join(out,'piloto-'+name+'.png'),Buffer.from(data.split(',')[1],'base64'));
+  };
+  if(process.argv.includes('--maos')){
+    await evaluate(`(()=>{
+      const select=id=>{const list=$('#weaponList');list.value=id;list.dispatchEvent(new Event('change'))};
+      for(const id of ['weapon_dagger_steel','weapon_sword_blackstone','weapon_axe_steel','weapon_hammer_iron','weapon_spear_steel','weapon_staff_meteoric']){
+        select('weapon_sword_iron');$('#tower').click();
+        if(!cfg.shield)throw Error('Escudo ausente');
+        select(id);
+        if(cfg.shield||!$('#shield').disabled||!$('#tower').disabled)throw Error('Escudo permitido para '+id);
+      }
+      select('weapon_sword_blackstone');cfg.action='heavy';cfg.dir='right';seek(12);
+      for(const b of $('#sparkLevels').children){
+        b.click();if(Mostruario.cost(Mostruario.read(cfg.id))!==+b.dataset.level)throw Error('Brilho');
+      }
+      $('#clearForge').click();return true;
+    })()`);
+    await capture('piloto-maos','png');
+    await png('pegadas',`(()=>{
+      const el=document.createElement('canvas');el.width=1200;el.height=112*8;
+      const c=el.getContext('2d');c.fillStyle='#344b47';c.fillRect(0,0,el.width,el.height);
+      ['sword_blackstone','axe_steel','hammer_iron','spear_steel','staff_meteoric','dagger_steel','flail_iron','crossbow_steel'].forEach((model,row)=>Piloto.dirs.forEach((dir,i)=>{
+        c.save();c.translate(i*150-6,112*row-9);
+        Oficina.paint(c,pics.base,{...cfg,dir,id:'weapon_'+model,action:row===7?'shot':'heavy'},[15,24,17,27,26,19,31,10][row]);c.restore();
+      }));
+      return el.toDataURL()
+    })()`);
+    const report=await evaluate(`(()=>{
+      const c=buffer.getContext('2d'),clipped=new Set();let tested=0;
+      for(const model of ['sword_blackstone','axe_steel','hammer_iron','spear_steel','staff_meteoric','dagger_steel','flail_iron','crossbow_steel','bow_wood','spear_wood']){
+        const id='weapon_'+model;Mostruario.set(id,10,'none');
+        for(const dir of Piloto.dirs)for(const action of (model.includes('bow')?['aim','shot']:['light','heavy','guard'])){
+          for(let f=0;f<Piloto.frames(action,id);f++){
+            c.clearRect(0,0,160,144);Oficina.paint(c,pics.base,{...cfg,id,dir,action},f);
+            const data=c.getImageData(0,0,160,144).data;tested++;
+            for(let j=0;j<160;j++)if(data[j*4+3]||data[(160*143+j)*4+3]||(j<144&&(data[j*640+3]||data[j*640+639])))clipped.add(model+' '+action+' '+dir);
+          }
+        }
+        Mostruario.set(id,0,'none');
+      }return {tested,clipped:[...clipped]};
+    })()`);
+    console.log(report);
+    for(const [tag,model,action,dir] of [
+      ['montante','sword_blackstone','heavy','right'],['machada','axe_steel','heavy','downright'],
+      ['martelo','hammer_iron','heavy','left'],['haste','spear_steel','heavy','right'],['cajado','staff_meteoric','heavy','downleft'],
+      ['par','dagger_steel','heavy','right'],['corrente','flail_iron','heavy','right']
+    ]){
+      await png(tag+'-strip',`(()=>{
+        Object.assign(cfg,{id:'weapon_${model}',dir:'${dir}',action:'${action}',shield:false,suit:'leather',element:'none',runes:[]});
+        sync();const el=document.createElement('canvas');el.width=600*6;el.height=360*8;
+        const c=el.getContext('2d');c.imageSmoothingEnabled=false;
+        for(let i=0;i<44;i++){
+          frame=i;render();const x=i%6*600,y=Math.floor(i/6)*360;
+          c.drawImage(canvas,x,y,600,360);
+        }
+        return el.toDataURL();
+      })()`);
+    }
+    await png('centelhas-strip',`(()=>{
+      const el=document.createElement('canvas');el.width=800*4;el.height=260*11;
+      const c=el.getContext('2d');c.imageSmoothingEnabled=false;
+      const id='weapon_sword_mithril';
+      for(const [i,rank] of [0,3,6,9,10].entries()){
+        const trails=new Map();
+        Mostruario.set(id,rank,'none');
+        for(let j=0;j<44;j++){
+          const x=j%4*800+i*160,y=Math.floor(j/4)*260;
+          c.fillStyle=i%2?'#233738':'#1b3131';c.fillRect(x,y,160,260);
+          const b=buffer.getContext('2d');b.clearRect(0,0,160,144);
+          Oficina.paint(b,pics.base,{...cfg,id,dir:'right',action:'heavy',trails,sparkTime:j/40},j);
+          c.drawImage(buffer,23,0,116,118,x,y+20,160,163);
+          c.textAlign='center';c.font='bold 21px Georgia';c.fillStyle='#ffe6a1';c.fillText('+'+rank,x+80,y+243);
+        }
+      }return el.toDataURL()
+    })()`);
+    assert.deepEqual(errors,[]);assert.deepEqual(report.clipped,[]);return;
+  }
+  if(process.argv.includes('--arsenal')){
+    const metrics=await evaluate(`(()=>{
+      const click=sel=>document.querySelector(sel).click();
+      click('#weapons button:nth-child(2)');cfg.action='light';seek(0);
+      click('#elements button:nth-child(2)');click('#runes button:nth-child(2)');click('#runes button:nth-child(4)');
+      click('#plus');click('#plus');
+      if(span()>=.48||!document.querySelector('#plus').disabled||!document.querySelector('#elements button:nth-child(4)').disabled)throw Error('Regra de custo');
+      click('#clearForge');if(span()!==.48||cfg.runes.length)throw Error('Limpeza');
+      let tested=0;const clipping=new Set(),c=buffer.getContext('2d');
+      for(const [id,item] of Object.entries(Mostruario.slots.weapons)){
+        const ranged=['crossbow','bow'].includes(item.family);
+        for(const dir of Piloto.dirs)for(const action of (ranged?['shot','aim']:['light','heavy'])){
+          const n=Piloto.frames(action,id);
+          for(let f=0;f<n;f++){
+            const opt={...cfg,id,dir,action,element:'none',shield:!item.two};
+            const p=Piloto.pose(opt,f);
+            if(!p.limbs.every(l=>l.hand.every(Number.isFinite)))throw Error(id);
+            if(Object.keys(Mostruario.slots.weapons).find(k=>Mostruario.slots.weapons[k].family===item.family)!==id)continue;
+            tested++;c.clearRect(0,0,160,144);Oficina.paint(c,pics.base,opt,f);
+            const data=c.getImageData(0,0,160,144).data;
+            for(let j=0;j<160;j++)if(data[j*4+3]||data[(160*143+j)*4+3]||(j<144&&(data[j*640+3]||data[j*640+639])))clipping.add(item.family+' '+action+' '+dir);
+          }
+        }
+      }
+      return {tested,clipping:[...clipping]};
+    })()`);
+    console.log(metrics);
+    await evaluate("cfg.action='light';seek(0)");
+    await capture('piloto-arsenal','png');
+    for(const [tag,items] of Object.entries({
+      laminas:['sword','dagger','axe','spear'],
+      impacto:['hammer','mace','flail','sword'],
+      distancia:['bow','crossbow','staff','wand']
+    })){
+      await png(tag+'-strip',`(()=>{
+        const items=${JSON.stringify(items)},out=document.createElement('canvas');
+        out.width=720*8;out.height=480*8;
+        const c=out.getContext('2d');c.imageSmoothingEnabled=false;
+        const names={sword:'Espada',axe:'Machado',spear:'Lança',dagger:'Adaga',hammer:'Martelo',mace:'Maça',flail:'Mangual',bow:'Arco',crossbow:'Besta',staff:'Cajado',wand:'Varinha'};
+        compare=false;background();playing=false;
+        for(const [j,family] of items.entries()){
+          const id=Object.keys(Mostruario.slots.weapons).find(k=>Mostruario.slots.weapons[k].family===family);
+          const ranged=['bow','crossbow'].includes(family);
+          const element=({staff:'storm',wand:'frost',bow:'fire',crossbow:'venom'})[family]||'none';
+          Mostruario.set(id,0,element);
+          Object.assign(cfg,{id,element,dir:'${tag}'==='impacto'?'downright':'right',shield:false,carry:'hand',suit:'leather',dye:['wine','ocean','pine','violet'][j]});
+          for(let i=0;i<64;i++){
+            const half=i>=28;
+            cfg.action=ranged?'shot':half?'heavy':'light';
+            const now=(i-(half?28:0))*.05;
+            frame=frameAt(now);render();
+            const x=i%8*720+(j%2)*360,y=Math.floor(i/8)*480+Math.floor(j/2)*240;
+            c.fillStyle='#142828';c.fillRect(x,y,360,240);
+            c.drawImage(canvas,55,50,690,386,x+1,y+1,358,201);
+            c.fillStyle='#ffe1a1';c.textAlign='center';c.font='bold 16px Georgia';
+            c.fillText(names[family]+' · '+Tecnica.label(id,cfg.action,''),x+180,y+225);
+          }
+        }
+        return out.toDataURL()
+      })()`);
+    }
+    await png('punho-strip',`(()=>{
+      compare=true;background();Object.assign(cfg,{id:'weapon_sword_mithril',element:'none',dir:'right',action:'light',shield:false,dye:'default'});
+      const el=document.createElement('canvas');el.width=640*6;el.height=388*4;const c=el.getContext('2d');c.imageSmoothingEnabled=false;
+      for(let i=0;i<24;i++){frame=i;render();c.drawImage(canvas,i%6*640,Math.floor(i/6)*388,640,388)}
+      return el.toDataURL();
+    })()`);
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(metrics.clipping,[]);
+    for(const hash of ['punho','arsenal']){
+      await c('Page.navigate',{url:'http://127.0.0.1:8785/protagonista.html?teste='+hash+'#'+hash});
+      await sleep(600);await until("ready&&cfg.id==='weapon_sword_mithril'&&cfg.action==='light'");
+      assert.equal(await evaluate('Mostruario.cost(Mostruario.read(cfg.id))'),hash==='arsenal'?10:0);
+    }
+    assert.deepEqual(errors,[]);return;
+  }
+  if(process.argv.includes('--forja')){
+    await evaluate(`(()=>{
+      const select=(id,value)=>{const b=document.querySelector(id);b.value=value;b.dispatchEvent(new Event('change'))};
+      select('#armor','item_armor_heavy_steel');select('#cape','cape_0');select('#neck','item_acc_amulet_anya');
+      select('#weaponList','weapon_sword_mithril');document.querySelector('#tower').click();
+      document.querySelector('#elements button:nth-child(2)').click();
+      for(let i=0;i<9;i++)document.querySelector('#plus').click();
+      if(!cfg.shield||cfg.shieldType!=='tower'||Mostruario.read(cfg.id).rank!==8||!document.querySelector('#plus').disabled)throw Error('Forja');
+      cfg.action='guard';seek(12);return true;
+    })()`);
+    await capture('piloto-forja','png');
+    await viewport(390,844);await capture('piloto-forja-mobile','png');
+    const checks=await evaluate(`(()=>{
+      const c=buffer.getContext('2d');
+      const {slots}=Mostruario;
+      let tested=0;
+      for(const id in slots.weapons){
+        const isBow=['bow','crossbow'].includes(slots.weapons[id].family);
+        for(const dir of Piloto.dirs)for(const action of (isBow?['walk','shot','aim']:['walk','heavy','light'])){
+          for(const t of [0,.32,.5,.65,.9]){
+            const i=tested++,armor=Object.values(slots.armor)[i%18];
+            const opt={...cfg,id,dir,action,shield:!slots.weapons[id].two,suit:armor.style,armorVariant:armor.variant,element:Object.keys(Encanto.palette)[i%4]};
+            c.clearRect(0,0,160,144);Oficina.paint(c,pics.base,opt,Math.floor(Piloto.actions[action][1]*t));
+          }
+        }
+      }
+      return {tested,width:document.documentElement.scrollWidth};
+    })()`);
+    console.log(checks);assert.ok(checks.width<=390);
+    for(const kind of ['flechas','armaduras','capas']){
+      await png(kind+'-strip',`(()=>{
+        const el=document.createElement('canvas'),c=el.getContext('2d');
+        const shots='${kind}'==='flechas',capes='${kind}'==='capas',n=shots?26:capes?20:32;
+        el.width=4*720;el.height=Math.ceil(n/4)*520;
+        c.imageSmoothingEnabled=false;
+        for(let i=0;i<4;i++){
+          const id=shots?'weapon_bow_wood':'weapon_sword_mithril';
+          Mostruario.set(id,0,Object.keys(Encanto.palette)[i]);
+          Object.assign(cfg,{id,dir:shots?'right':capes?'upleft':'downright',action:shots?'shot':capes?'walk':'guard',carry:'hand',shieldType:i%2?'round':'tower',armor:['item_armor_heavy_steel','item_armor_robe_arcane','item_armor_medium_iron','item_armor_light_leather'][i],suit:['steel','robe','mail','leather'][i],dye:['wine','ocean','violet','pine'][i],cape:'cape_'+i});
+          sync();
+          for(let f=0;f<n;f++){
+            frame=f;render();
+            const x=f%4*720+i%2*360,y=Math.floor(f/4)*520+Math.floor(i/2)*260;
+            c.fillStyle='#172c2e';c.fillRect(x,y,360,260);
+            c.drawImage(canvas,400,70,400,350,x+50,y+1,260,228);
+            c.fillStyle='#f6db9d';c.textAlign='center';c.font='bold 16px Georgia';
+            c.fillText((shots?['Fogo','Gelo','Eletricidade','Veneno']:capes?['Brasa','Geada','Tempestade','Hera']:['Placas · Torre','Túnica · Redondo','Cota · Torre','Couro · Redondo'])[i],x+180,y+246);
+          }
+        }return el.toDataURL()
+      })()`);
+    }
+    assert.deepEqual(errors,[]);return;
+  }
+  if(process.argv.includes('--escudo')){
+    await evaluate(fs.readFileSync(path.join(out,'piloto-escudo-antes.js'),'utf8')+';true');
+    await evaluate("Object.assign(cfg,{id:'weapon_sword_mithril',shield:true,action:'walk'});sync();render()");
+    for(const [action,dir,label] of [['walk','downright','andar'],['guard','downright','bloquear'],['walk','upleft','volta']]){
+      await png('escudo-'+label,`(()=>{
+        const el=document.createElement('canvas'),c=el.getContext('2d');
+        const opt={...cfg,action:'${action}',dir:'${dir}'},n=Piloto.actions[opt.action][1];
+        el.width=4*600;el.height=Math.ceil(n/4)*320;
+        c.imageSmoothingEnabled=false;
+        for(let f=0;f<n;f++)for(let j=0;j<2;j++){
+          const b=buffer.getContext('2d'),x=(f%4)*600+j*300,y=Math.floor(f/4)*320;
+          c.fillStyle=j?'#2c4542':'#243937';c.fillRect(x,y,300,320);
+          c.fillStyle='#142a29';c.beginPath();c.ellipse(x+150,y+262,49,14,0,0,Math.PI*2);c.fill();
+          c.font='bold 18px Georgia';c.fillStyle=j?'#ffda91':'#d9e6db';c.textAlign='center';
+          c.fillText(j?'Depois':'Antes',x+150,y+32);
+          b.clearRect(0,0,160,144);(j?Oficina:EscudoAntes).paint(b,pics.base,opt,f);
+          c.drawImage(buffer,30,18,100,100,x,y,300,300);
+        }
+        return el.toDataURL()
+      })()`);
+    }
+    await png('escudo-direcoes',`(()=>{
+      const el=document.createElement('canvas');el.width=1280;el.height=420;
+      const c=el.getContext('2d');c.fillStyle='#344b47';c.fillRect(0,0,1280,420);
+      ['walk','guard'].forEach((action,row)=>Piloto.dirs.forEach((dir,i)=>{
+        c.save();c.translate(i*160-80,210*row-40);c.scale(2,2);
+        Oficina.paint(c,pics.base,{...cfg,action,dir},row?12:2);c.restore();
+      }));return el.toDataURL()
+    })()`);
+    assert.deepEqual(errors,[]);return;
+  }
+  await png('rumos',`(()=>{
+    const el=document.createElement('canvas');el.width=1280;el.height=6*144;
+    const c=el.getContext('2d');c.fillStyle='#435653';c.fillRect(0,0,1280,864);
+    ['walk','heavy','light','guard','shot','dodge'].forEach((action,row)=>Piloto.dirs.forEach((dir,i)=>{
+      c.save();c.translate(i*160,144*row);
+      Oficina.paint(c,pics.base,{...cfg,dir,action,id:row===4?'weapon_bow_wood':'weapon_sword_iron',shield:row===3,suit:['base','leather','robe'][row%3]},Math.floor(Piloto.actions[action][1]*.48));c.restore();
+    }));
+    return el.toDataURL()
+  })()`);
+  await viewport(390,844);await capture('piloto-mobile','png');
+  await evaluate("document.querySelector('#actions button:nth-child(4)').click()");
+  await sleep(650);
+  await evaluate('playing=false');
+  await evaluate("document.querySelector('#weapons button:first-child').click();document.querySelector('#shield').click();document.querySelector('#weapons button:last-child').click()");
+  assert.equal(await evaluate("document.querySelector('#shield').disabled"),true);
+  await evaluate("document.querySelector('#actions button:last-child').click();document.querySelector('#play').click();document.querySelector('#next').click()");
+  assert.equal(await evaluate("frame"),1);
+  await evaluate("document.querySelector('#compare').click();document.querySelector('#scale').click();document.querySelector('#compare').click();document.querySelector('#scale').click()");
+  assert.equal(await evaluate('compare&&!small'),true);
+  await evaluate("document.querySelector('#baseline').value='game';sync();render();document.querySelector('#baseline').value='previous';render()");
+  const sequence=await evaluate(`(()=>{
+    document.querySelector('#carry button:last-child').click();
+    cfg.action='shot';playing=false;
+    const phases=[0,15,16,41,42,57].map(i=>{seek(i);return clipAt(frame).action});
+    const indices=Array.from({length:58},(_,i)=>{const p=clipAt(i);return frameAt(p.start+(p.local+.5)*p.time/p.n)});
+    cfg.carry='hand';return {phases,indices}
+  })()`);
+  assert.deepEqual(sequence.phases,['draw','draw','shot','shot','store','store']);
+  assert.deepEqual(sequence.indices,Array.from({length:58},(_,i)=>i));
+  const results=await evaluate(`(()=>{
+    const c=buffer.getContext('2d',{willReadFrequently:true});
+    let cases=0,total=0;const clipping=new Set();
+    for(const suit of ['base','leather','robe'])for(const dir of Piloto.dirs)
+    for(const id of ['weapon_sword_iron','weapon_sword_mithril','weapon_bow_wood'])
+    for(const shield of id.includes('bow')?[false]:[false,true])
+    for(const carry of id.includes('bow')?['hand','back']:['hand']){
+      Object.assign(cfg,{dir,suit,id,shield,carry});
+      for(const action of moves()){
+        cfg.action=action;cases++;
+        for(let f=0;f<Piloto.actions[action][1];f++){
+          total++;
+          const p=Piloto.pose(cfg,f),mount=p.buckler;
+          if(!!mount!==shield)throw Error('Estado do escudo incorreto');
+          if(mount){
+            const l=p.limbs.find(l=>l.s===-1);
+            if(mount.brace.some((v,i)=>Math.abs(v-(l.elbow[i]*.35+l.hand[i]*.65))>.001))
+              throw Error('Escudo fora do antebraço esquerdo');
+            if(action==='walk'&&mount.behind!==['right','downright','up','upright'].includes(dir))
+              throw Error('Profundidade incorreta em '+dir);
+          }
+          if(f===0){c.clearRect(0,0,160,144);original(c,0)}
+          c.clearRect(0,0,160,144);Oficina.paint(c,pics.base,cfg,f);
+          const data=c.getImageData(0,0,160,144).data;
+          if(!data.some(v=>v))throw Error('Quadro vazio');
+          for(let i=0;i<160;i++){
+            if(data[i*4+3]||data[(160*143+i)*4+3]||(i<144&&(data[i*640+3]||data[i*640+639])))clipping.add(action+' '+dir);
+          }
+        }
+      }
+    }
+    for(const dir of Piloto.dirs){
+      const directions=new Set();
+      for(const action in Piloto.evasions){
+        const setup={...cfg,dir,action};
+        const start=Piloto.pose(setup,0),end=Piloto.pose(setup,15);
+        if(start.i!==end.i||Math.hypot(...end.shift)<11)throw Error('Esquiva sem deslocamento');
+        directions.add(end.shift.join());
+      }
+      if(directions.size!==4)throw Error('Esquivas repetidas');
+    }
+    return {cases,total,clipping:[...clipping]}
+  })()`);
+  console.log(results);assert.equal(results.cases,3*8*(4*11+20));
+  const samples=[
+    ['passo','walk','downright','leather','mithril',false],
+    ['espada','light','right','leather','mithril',false],
+    ['arco','shot','downleft','robe','wood',false],
+    ['defesa','guard','downright','base','iron',true],
+    ['forte','heavy','right','leather','mithril',false],
+    ['guarda','guard','right','leather','iron',true],
+    ['pesado','heavy','downright','leather','iron',false],
+    ['esquiva','dodge','downright','robe','mithril',false],
+    ['recuo','backstep','downright','robe','mithril',false],
+    ['esquerda','leftstep','downright','robe','mithril',false],
+    ['direita','rightstep','downright','robe','mithril',false],
+    ['mira','shot','right','leather','wood',false],
+    ['pronto','walk','right','leather','wood',false],
+    ['costas','walk','upleft','leather','wood',false,'back'],
+    ['saque','draw','left','leather','wood',false,'back'],
+    ['ciclo','shot','left','leather','wood',false,'back']
+  ];
+  for(const [name,action,dir,suit,item,shield,carry='hand'] of samples){
+    const id=item==='wood'?'weapon_bow_wood':'weapon_sword_'+item;
+    await evaluate('Object.assign(cfg,'+JSON.stringify({action,dir,suit,id,shield,carry})+');frame=0;sync();render();true');
+    await png(name+'-strip',`(()=>{
+      const el=document.createElement('canvas');el.width=640*5;el.height=Math.ceil(count()/5)*388;
+      const c=el.getContext('2d');c.imageSmoothingEnabled=false;
+      for(frame=0;frame<count();frame++){
+        render();const x=(frame%5)*640,y=Math.floor(frame/5)*388;
+        for(let j=0;j<2;j++)c.drawImage(canvas,j*400,0,400,485,x+j*320,y,320,388);
+      }
+      return el.toDataURL()
+    })()`);
+    if(name==='passo')for(const layer of ['costas','pernas','bracos','roupa','frente']){
+      await png('camada-'+layer,`(()=>{
+        const el=document.createElement('canvas');el.width=160*20;el.height=144;
+        const c=el.getContext('2d');
+        for(let f=0;f<20;f++){Oficina.paint(c,pics.base,cfg,f,'${layer}');c.translate(160,0)}
+        return el.toDataURL()
+      })()`);
+    }
+  }
+  assert.deepEqual(results.clipping,[]);
+  await c('Page.navigate',{url:require('node:url').pathToFileURL(path.join(out,'protagonista-portatil.html')).href});
+  await sleep(700);
+  assert.equal(await evaluate("typeof embutido!=='undefined'&&ready&&Object.values(pics).every(im=>im.src.startsWith('data:'))"),true);
+  console.log('PASS · versão portátil');
+  assert.deepEqual(errors,[]);
+}
+main().catch(e=>{console.error(e,errors);process.exitCode=1}).finally(()=>{proc.kill();server?.close();});

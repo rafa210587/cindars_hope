@@ -1,11 +1,8 @@
+using static CindarsHope.UI.VaalaraPanelStyle;
 using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
 using CindarsHope.Core.Events;
-using CindarsHope.Equipment;
 using CindarsHope.Foundation;
-using CindarsHope.Inventory;
-using CindarsHope.Localization;
-using CindarsHope.Player;
 using CindarsHope.Player.Progression;
 using CindarsHope.UI.Modal;
 using CindarsHope.UI.Routing;
@@ -14,7 +11,7 @@ using UnityEngine;
 namespace CindarsHope.UI.Character
 {
     [DisallowMultipleComponent]
-    public sealed class CharacterEquipmentPanelController : MonoBehaviour
+    public sealed partial class CharacterEquipmentPanelController : MonoBehaviour
     {
         private enum PanelMode
         {
@@ -24,13 +21,20 @@ namespace CindarsHope.UI.Character
 
         // Attribute rows: Strength, Dexterity, Intelligence, Willpower, Constitution, Breath
         private const int AttributeCount = 6;
-        // Equipment slots drawn in order: Chest, RightHand, LeftHand, Accessory
         private static readonly EquipmentSlot[] EquipmentSlots =
         {
             EquipmentSlot.Chest,
             EquipmentSlot.RightHand,
             EquipmentSlot.LeftHand,
             EquipmentSlot.Accessory,
+            EquipmentSlot.Head,
+            EquipmentSlot.Legs,
+            EquipmentSlot.Boots,
+            EquipmentSlot.Ring1,
+            EquipmentSlot.Ring2,
+            EquipmentSlot.Focus,
+            EquipmentSlot.Shield,
+            EquipmentSlot.Ammunition,
         };
         private static readonly PlayerAttributeType[] AttributeTypes =
         {
@@ -41,18 +45,9 @@ namespace CindarsHope.UI.Character
             PlayerAttributeType.Constitution,
             PlayerAttributeType.Breath,
         };
-        private static readonly string[] AttributeLabels =
-        {
-            "Strength",
-            "Dexterity",
-            "Intelligence",
-            "Willpower",
-            "Constitution",
-            "Breath",
-        };
-
         private static CharacterEquipmentPanelController _instance;
         private bool _isOpen;
+        private bool _closeFocused;
         private PanelMode _mode;
         private string _feedback = string.Empty;
         private int _selectedIndex;
@@ -85,12 +80,22 @@ namespace CindarsHope.UI.Character
         private void OnEnable()
         {
             GameEventBus.Subscribe<EquipmentPanelOpenedEvent>(OnEquipmentOpenRequested);
+            GameEventBus.Subscribe<EquipmentSlotChangedEvent>(MarkCombatStatsDirty);
+            GameEventBus.Subscribe<HPChangedEvent>(MarkCombatStatsDirty);
+            GameEventBus.Subscribe<StaminaChangedEvent>(MarkCombatStatsDirty);
+            GameEventBus.Subscribe<ManaChangedEvent>(MarkCombatStatsDirty);
+            GameEventBus.Subscribe<PlayerResistancesChangedEvent>(MarkCombatStatsDirty);
             GameEventBus.Subscribe<ModalCloseRequestedEvent>(OnModalCloseRequested);
         }
 
         private void OnDisable()
         {
             GameEventBus.Unsubscribe<EquipmentPanelOpenedEvent>(OnEquipmentOpenRequested);
+            GameEventBus.Unsubscribe<EquipmentSlotChangedEvent>(MarkCombatStatsDirty);
+            GameEventBus.Unsubscribe<HPChangedEvent>(MarkCombatStatsDirty);
+            GameEventBus.Unsubscribe<StaminaChangedEvent>(MarkCombatStatsDirty);
+            GameEventBus.Unsubscribe<ManaChangedEvent>(MarkCombatStatsDirty);
+            GameEventBus.Unsubscribe<PlayerResistancesChangedEvent>(MarkCombatStatsDirty);
             GameEventBus.Unsubscribe<ModalCloseRequestedEvent>(OnModalCloseRequested);
             if (_isOpen)
             {
@@ -114,25 +119,48 @@ namespace CindarsHope.UI.Character
             {
                 return;
             }
+            if(_closeFocused && global::UnityEngine.Input.GetKeyDown(KeyCode.Return))
+            {
+                Close();
+                return;
+            }
+            if(global::UnityEngine.Input.anyKeyDown || global::UnityEngine.Input.mouseScrollDelta.y!=0)
+                if(!global::UnityEngine.Input.GetKeyDown(KeyCode.K))_closeFocused=false;
 
+            if (global::UnityEngine.Input.GetKeyDown(KeyCode.C))
+            {
+                if (_showCombatStats) _showCombatStats = false;
+                else OpenCombatStats();
+                return;
+            }
+            if (_showCombatStats)
+            {
+                if (!GameplayInputRouter.IsActive && global::UnityEngine.Input.GetKeyDown(KeyCode.Escape)) _showCombatStats = false;
+                if (global::UnityEngine.Input.GetKeyDown(KeyCode.DownArrow)) _statsScroll.y += 40;
+                if (global::UnityEngine.Input.GetKeyDown(KeyCode.UpArrow)) _statsScroll.y -= 40;
+                return;
+            }
             if (!GameplayInputRouter.IsActive && global::UnityEngine.Input.GetKeyDown(KeyCode.Escape))
             {
                 Close();
                 return;
             }
 
+            if (global::UnityEngine.Input.GetKeyDown(KeyCode.Tab))
+                SetSection(_mode == PanelMode.Attributes ? PanelMode.Equipment : PanelMode.Attributes);
             UpdateKeyboardNavigation();
         }
 
         private void OnEquipmentOpenRequested(EquipmentPanelOpenedEvent _)
         {
-            if (!_isOpen) Toggle(PanelMode.Attributes);
+            if (!_isOpen) Toggle(PanelMode.Equipment);
         }
 
         private void OnModalCloseRequested(ModalCloseRequestedEvent evt)
         {
             if (!evt.Targets(ModalType.CharacterEquipment)) return;
-            if (_isOpen) Close();
+            if (_showCombatStats) _showCombatStats = false;
+            else if (_isOpen) Close();
         }
 
         private void UpdateKeyboardNavigation()
@@ -155,193 +183,35 @@ namespace CindarsHope.UI.Character
 
         private void ExecuteSelectedAction()
         {
-            if (_mode == PanelMode.Attributes)
+            if (_mode == PanelMode.Equipment)
             {
-                var progression = GameBootstrap.Instance?.PlayerProgressionManager as PlayerProgressionManager;
-                if (progression == null || _selectedIndex >= AttributeTypes.Length)
-                {
-                    return;
-                }
-
-                _feedback = progression.TrySpendAttributePoint(AttributeTypes[_selectedIndex])
-                    ? $"{AttributeLabels[_selectedIndex]} aumentado."
-                    : "Sem Attribute Points disponiveis.";
-            }
-            else
-            {
-                if (_selectedIndex >= EquipmentSlots.Length)
-                {
-                    return;
-                }
-
-                // arch: Core|Equipment (spec_arch_core_equipment_cycle_reduction_v35) — EquipmentManager
-                // resolvido via EquipmentManager.Instance (self-registro, molde Craft/Economy/Skills).
-                var equipment = EquipmentManager.Instance;
-                // arch: quebra do par mutuo Core|Inventory (2026-07-15) — cast local para o tipo
-                // concreto (GameBootstrap.InventoryManager agora retorna a porta IInventoryRuntime).
-                var inventory = GameBootstrap.Instance?.InventoryManager as InventoryManager;
-                if (equipment == null || inventory == null)
-                {
-                    return;
-                }
-
                 var slot = EquipmentSlots[_selectedIndex];
-                var itemId = equipment.GetEquippedItem(slot);
-                if (!string.IsNullOrWhiteSpace(itemId))
-                {
-                    // Unequip if already equipped
-                    equipment.UnequipSlot(slot);
-                    inventory.ClearEquippedBinding(slot, itemId);
-                    _feedback = $"Slot {slot} desequipado.";
-                }
-                else
-                {
-                    // Open inventory for equipment selection
-                    var slotLabel = slot.ToString();
-                    OpenEquipmentSelection(slot, slotLabel);
-                }
-            }
-        }
-
-        private void OnGUI()
-        {
-            if (!_isOpen)
-            {
+                OpenEquipmentSelection(slot);
                 return;
             }
 
-            CindarsHope.Core.MenuGuiStyle.Apply();
-            var rect = new Rect((Screen.width - 520f) * 0.5f, (Screen.height - 500f) * 0.5f, 520f, 500f);
-            GUILayout.BeginArea(rect, GUI.skin.window);
-
-            if (_mode == PanelMode.Attributes)
-            {
-                GUILayout.Label("Atributos / Progressao");
-                DrawAttributes(GameBootstrap.Instance?.PlayerProgressionManager as PlayerProgressionManager);
-            }
-            else
-            {
-                GUILayout.Label("Equipamento");
-                DrawEquipment(EquipmentManager.Instance, GameBootstrap.Instance?.InventoryManager as InventoryManager);
-            }
-
-            GUILayout.Space(8f);
-            if (!string.IsNullOrWhiteSpace(_feedback))
-            {
-                GUILayout.Label(_feedback);
-            }
-
-            GUILayout.FlexibleSpace();
-            if (GUILayout.Button("Fechar (Esc)"))
-            {
-                Close();
-            }
-            GUILayout.EndArea();
+            var progression = GameBootstrap.Instance?.PlayerProgressionManager as PlayerProgressionManager;
+            if (progression == null) return;
+            _feedback = progression.TrySpendAttributePoint(AttributeTypes[_selectedIndex])
+                ? AttributeLabel(_selectedIndex) + " +1"
+                : T("Sem pontos de atributo disponíveis.", "No attribute points available.");
         }
 
-        private void DrawAttributes(PlayerProgressionManager progression)
+        private void SetSection(PanelMode mode)
         {
-            if (progression == null)
-            {
-                GUILayout.Label("PlayerProgressionManager nao disponivel.");
-                return;
-            }
-
-            GUILayout.Label($"Level: {progression.Level}  XP: {progression.CurrentXp} / {progression.XpToNextLevel}");
-            GUILayout.Label($"Attribute Points: {progression.UnspentAttributePoints}  Skill Points: {progression.UnspentSkillPoints}");
-            // fable_39: classe INFERIDA (Q9.1) — linha aditiva read-only; titulo derivado do
-            // investimento por arvore (sem estado salvo). Resolvido via LocalizationService.
-            var classProfile = InferredClassRuntime.CurrentProfile;
-            GUILayout.Label($"Classe: {LocalizationService.Get(classProfile.TitleId)}");
-            GUILayout.Label("[W/S] navegar  [E] gastar ponto");
-            DrawAttribute(progression, 0, PlayerAttributeType.Strength, "Strength", progression.Strength);
-            DrawAttribute(progression, 1, PlayerAttributeType.Dexterity, "Dexterity", progression.Dexterity);
-            DrawAttribute(progression, 2, PlayerAttributeType.Intelligence, "Intelligence", progression.Intelligence);
-            DrawAttribute(progression, 3, PlayerAttributeType.Willpower, "Willpower", progression.Willpower);
-            DrawAttribute(progression, 4, PlayerAttributeType.Constitution, "Constitution", progression.Constitution);
-            DrawAttribute(progression, 5, PlayerAttributeType.Breath, "Breath", progression.Breath);
+            _mode = mode;
+            _selectedIndex = 0;
+            _feedback = string.Empty;
         }
 
-        private void DrawEquipment(EquipmentManager equipment, InventoryManager inventory)
-        {
-            if (equipment == null || inventory == null)
-            {
-                GUILayout.Label("EquipmentManager ou InventoryManager nao disponivel.");
-                return;
-            }
-
-            GUILayout.Label("[W/S] navegar  [E] equipar/desequipar");
-            DrawEquipmentSlot(equipment, inventory, 0, EquipmentSlot.Chest, "Corpo + Cabeca / Armadura");
-            DrawEquipmentSlot(equipment, inventory, 1, EquipmentSlot.RightHand, "Mao direita");
-            DrawEquipmentSlot(equipment, inventory, 2, EquipmentSlot.LeftHand, "Mao esquerda");
-            DrawEquipmentSlot(equipment, inventory, 3, EquipmentSlot.Accessory, "Lateral / Acessorio");
-            GUILayout.Space(10f);
-            GUILayout.Label(CindarsHope.Localization.LocalizationService.Get("ui.equipment.stats_unavailable"));
-        }
-
-        private void DrawAttribute(PlayerProgressionManager progression, int rowIndex, PlayerAttributeType type, string label, int value)
-        {
-            var prevColor = GUI.backgroundColor;
-            if (rowIndex == _selectedIndex)
-            {
-                GUI.backgroundColor = Color.yellow;
-            }
-            GUILayout.BeginHorizontal();
-            GUILayout.Label($"{label}: {value}", GUILayout.Width(180f));
-            if (GUILayout.Button("+", GUILayout.Width(40f)))
-            {
-                _selectedIndex = rowIndex;
-                _feedback = progression.TrySpendAttributePoint(type)
-                    ? $"{label} aumentado."
-                    : "Sem Attribute Points disponiveis.";
-            }
-            GUILayout.EndHorizontal();
-            GUI.backgroundColor = prevColor;
-        }
-
-        private void DrawEquipmentSlot(EquipmentManager equipment, InventoryManager inventory, int rowIndex, EquipmentSlot slot, string label)
-        {
-            var itemId = equipment?.GetEquippedItem(slot);
-            var prevColor = GUI.backgroundColor;
-            if (rowIndex == _selectedIndex)
-            {
-                GUI.backgroundColor = Color.yellow;
-            }
-            GUILayout.BeginHorizontal();
-            var displayName = "vazio";
-            if (!string.IsNullOrWhiteSpace(itemId))
-            {
-                var definitionId = itemId.Split('#')[0];
-                displayName = inventory != null && inventory.TryGetItemData(definitionId, out var data)
-                    ? CindarsHope.UI.Shop.ItemDisplayNameFormatter.GetFullName(data) : "Item desconhecido";
-            }
-            GUILayout.Label($"{label}: {displayName}", GUILayout.Width(260f));
-            if (GUILayout.Button(string.IsNullOrWhiteSpace(itemId) ? "Equipar" : "Trocar", GUILayout.Width(82f)))
-            {
-                _selectedIndex = rowIndex;
-                OpenEquipmentSelection(slot, label);
-            }
-
-            var previousEnabled = GUI.enabled;
-            GUI.enabled = !string.IsNullOrWhiteSpace(itemId);
-            if (GUILayout.Button("Desequipar", GUILayout.Width(90f)))
-            {
-                _selectedIndex = rowIndex;
-                equipment.UnequipSlot(slot);
-                inventory.ClearEquippedBinding(slot, itemId);
-                _feedback = $"{label} desequipado.";
-            }
-            GUI.enabled = previousEnabled;
-            GUILayout.EndHorizontal();
-            GUI.backgroundColor = prevColor;
-        }
-
-        private void OpenEquipmentSelection(EquipmentSlot slot, string label)
+        private void OpenEquipmentSelection(EquipmentSlot slot, bool remove = false)
         {
             Close();
-            if (!InventoryPanelController.OpenForEquipmentSelection(slot, HandleEquipmentSelectionClosed))
+            bool opened = remove ? InventoryPanelController.OpenRemovalReview(slot, HandleEquipmentSelectionClosed)
+                : InventoryPanelController.OpenForEquipmentSelection(slot, HandleEquipmentSelectionClosed);
+            if (!opened)
             {
-                _feedback = $"Nao foi possivel abrir selecao para {label}.";
+                _feedback = T("Não foi possível abrir a mochila.", "Could not open inventory.");
                 Debug.LogError(
                     $"Scene '{gameObject.scene.path}' GameObject '{gameObject.name}' component '{nameof(CharacterEquipmentPanelController)}' could not open inventory selection for slot '{slot}'.",
                     this);
@@ -381,6 +251,8 @@ namespace CindarsHope.UI.Character
             _feedback = string.Empty;
             _mode = mode;
             _selectedIndex = 0;
+            _sheetScroll = Vector2.zero;
+            _closeFocused=!global::UnityEngine.Input.GetMouseButton(0);
             _isOpen = true;
         }
 
@@ -402,12 +274,14 @@ namespace CindarsHope.UI.Character
             }
 
             _mode = PanelMode.Equipment;
-            _selectedIndex = 0;
+            _sheetScroll = Vector2.zero;
+            _closeFocused=false;
             _isOpen = true;
         }
 
         private void Close()
         {
+            _showCombatStats = false;
             _isOpen = false;
             GameBootstrap.Instance?.ModalManager?.TryPopModal(ModalType.CharacterEquipment, out _);
         }

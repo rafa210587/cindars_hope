@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using CindarsHope.Core;
 using CindarsHope.Core.Events;
 using TMPro;
@@ -171,7 +172,7 @@ namespace CindarsHope.Enemy.Speech
             textRect.offsetMin = new Vector2(6f, 4f);
             textRect.offsetMax = new Vector2(-6f, -4f);
             var tmp = textGo.AddComponent<TextMeshProUGUI>();
-            tmp.text = line;
+            tmp.text = LocalizationService.Display(line);
             tmp.fontSize = FontSize;
             tmp.color = TextColor;
             tmp.alignment = TextAlignmentOptions.Center;
@@ -193,7 +194,7 @@ namespace CindarsHope.Enemy.Speech
             var tmp = probe.AddComponent<TextMeshProUGUI>();
             tmp.fontSize = FontSize;
             tmp.fontStyle = FontStyles.Bold;
-            tmp.text = line;
+            tmp.text = LocalizationService.Display(line);
             Vector2 pref = tmp.GetPreferredValues(line, MaxWidth - PadX, 0f);
             Destroy(probe);
             return new Vector2(Mathf.Min(pref.x, MaxWidth - PadX), pref.y);

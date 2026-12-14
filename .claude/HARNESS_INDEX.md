@@ -47,6 +47,18 @@ Use `.claude/skills/<name>/SKILL.md` when task matches:
 | `spec-authoring` | Author executable specs proportionate to risk; short maintenance format or detailed blueprint for complex integration |
 | `spec-execution` | Implementing any spec |
 | `gameplay-test-scenario` | Creating human test plan for runtime/gameplay specs |
+| `boss-encounter-audit` | Audit minor bosses, guardians and final choices when encounter access, phases or one-time rewards are in doubt. |
+| `animation-readability-audit` | Audit key poses, attack telegraphs and directional sprite timing when rig or sheet coverage can differ from live animation. |
+| `mining-relic-audit` | Audit ore extraction and deity rewards when material tiers, altar offerings or progression effects may be unreachable. |
+| `playtest-campaign-audit` | Audit a playable RPG campaign across systems, measure organic progression and coordinate a cross-domain review. |
+| `economy-loop-audit` | Audit prices, repeatable profit, crafting tiers and reward payouts across farm, town and cave. |
+| `item-equipment-audit` | Audit obtainable items, inventory transfers, equipment comparisons and consumable mechanics by stable item ID. |
+| `combat-build-audit` | Audit weapon responsiveness, build viability, skill-point gating and per-cast mana costs in paired combat runs. |
+| `cave-encounter-audit` | Audit seeded floor traversal, encounter distribution, packs and stable revisits. Route boss-specific gates and endings to boss-encounter-audit. |
+| `quest-social-audit` | Audit quest predicates, relationship progression, festival windows and service rewards through actual world actions. |
+| `farm-cycle-audit` | Audit crops, animals, fishing and processing over playable calendar cycles and map access. |
+| `save-recovery-audit` | Audit campaign persistence, legacy data, storage contention, quota failures and defeat recovery. |
+| `world-presentation-audit` | Audit playable scene geometry, sorting, doorway access and touch navigation. Route action poses and telegraph timing to animation-readability-audit. |
 | `editmode-test-authoring` | EditMode unit tests para lógica determinística (save DTOs, fórmulas, quests, economy, catálogos) |
 | `docs-governance` | Organizing/archiving docs |
 | `unity-validation` | Select applicable compile, test and asset gates; reuse verified evidence and report limitations |

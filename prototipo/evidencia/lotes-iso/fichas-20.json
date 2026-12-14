@@ -1,0 +1,192 @@
+[
+  {
+    "id": "enemy_gnomorin_rune_tinker",
+    "nome": "Gnomorin Runa-Torta",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_gnome_tinkerer_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gnome_tinkerer_ranged",
+        "row": 5,
+        "kind": 1,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gnome_tinkerer_special",
+        "row": 6,
+        "kind": 10,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Gnomorin Rune Tinker foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_throw (engenhoca)  ·  Runa Detonante — TelegraphedAoE: planta runa sob o player, detona após 0.8s",
+    "desenho": "Gnomorin é uma subespécie/variante de gnomo das ruínas — mais antigo, mais estranho. Corpo pequeno mas cabeça maior que um gnomo comum. Usa uma mochila inteira de peças mecânicas e arcanas que tilintam ao mover. Luvas grandes e rígidas — parecem protéticas, parte ferramenta, parte armadura de mão. Runas desenhadas no corpo (no próprio gnomorin) estão tortas — não são os padrões limpos das ruínas, são adaptações improvisadas. Expressão de concentração permanente.\n\nCores:\n- Pele: cinza-rosado #B09080\n- Mochila de peças: metal velho misturado — cobre #9A6820, prata opaca #8A8890, bronze #8A7030\n- Luvas: metal escuro #5A5A60\n- Runas tortas no corpo: azul-desbotado #5060A0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1724",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L288",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L133"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gnomorin_rune_tinker.png",
+    "ref": 83
+  },
+  {
+    "id": "enemy_goblin_grashnaar_scavenger",
+    "nome": "Saqueador Grash'naar",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_goblin_scrounger_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_goblin_scrounger_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Goblin Grashnaar Scavenger foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slash (adaga suja)  ·  Furto Covarde — atk_leap + após acertar entra em Retreat 2s (foge com o \"loot\")",
+    "desenho": "Goblin de caverna — oportunista, covarde, perigoso em grupo. Corpo curvado para frente, postura sempre agachada. Usa uma faca curta e enferrujada. Carrega uma mochila improvisada de sucata nas costas — pedaços de metal amarrados com couro. Roupa de trapos marrons. Nariz grande e torto. Orelhas rasgadas.\n\nCores:\n- Pele: verde-acinzentado #7A9B6A / luz: #9ABB8A\n- Trapos: marrom-sujo #6A5030\n- Mochila de sucata: metais enferrujados #7A6050, cobre #9A6820\n- Faca: metal opaco #7A7A70 com ferrugem #8A4020\n- Olhos: amarelo-âmbar #D4A020\nLeitura: saqueador oportunista.",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1148",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L99",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L116"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/goblin_grashnaar_scavenger.png",
+    "ref": 84
+  },
+  {
+    "id": "enemy_goblin_scrounger",
+    "nome": "Goblin Scrounger",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_pack_flanker",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_goblin_scrounger_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_goblin_scrounger_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: PackFlanker 3.6 t/s Narração: catador grimento das bordas de Dornécia, mais ladrão que lutador. Os goblins não são todos inimigos — este só ainda não aprendeu boas maneiras (a vila conhecerá um que aprendeu).\nAtaques: Shiv (0.4s); Pocket Sand (0.6s, ConfusionLite 1s, cooldown 8s).\nDefesas: levemente fraco contra tudo — covarde por design.\nComportamento: flanqueia em dupla; foge com <30% HP CARREGANDO loot do chão (dropa se morto na fuga); rouba 1 item caído se ninguém olhar.",
+    "ataque": "atk_slash (adaga)  ·  Areia no Olho (Pocket Sand) — DebuffStrike ConfusionLite 1s",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L155",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L235"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/goblin_scrounger.png",
+    "ref": 85
+  },
+  {
+    "id": "enemy_goblin_shaman",
+    "nome": "Goblin Shaman",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_goblin_shaman_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_goblin_shaman_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_goblin_shaman_special",
+        "row": 6,
+        "kind": 4,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CasterKeepAway 2.4 t/s Narração: o primeiro sinal de que os goblins da caverna têm cultura própria: bastões de glowcap, máscaras de casca, e uma fé barulhenta em algo que mora mais fundo.\nAtaques: Fungal Spark (cast 0.8s, projétil 5 t/s); Mend (cura aliado em 15%, cd 10s).\nDefesas: frágil; fraco contra interrupt e dash.\nComportamento: fica atrás do pack; cura o mais ferido; foge se for o último de pé.",
+    "ataque": "atk_cast (Fungal Spark)  ·  Remendar (Mend) — atk_buff cura aliado 15% (delta heal-aliado)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L280",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L255"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/goblin_shaman.png",
+    "ref": 86
+  }
+]

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Collections;
 using CindarsHope.Cave.Runtime;
@@ -171,7 +171,9 @@ namespace CindarsHope.Save
         private readonly SaveProviderRegistry _providerRegistry = new SaveProviderRegistry();
 
         /// <summary>Caminho completo do arquivo de save em disco.</summary>
-        public string SaveFilePath =>
+        public string SaveFilePath => IsInTestJourney ? JourneySavePath : CampaignSavePath;
+
+        private string CampaignSavePath =>
 #if UNITY_EDITOR
             _validationSaveDirectory != null ? Path.Combine(_validationSaveDirectory, SaveFileName) :
 #endif
@@ -376,7 +378,7 @@ namespace CindarsHope.Save
             if (IsInitialized) SubscribeTownInteriorFinished();
         }
 
-        private void OnDisable() => UnsubscribeTownInteriorFinished();
+        private void OnDisable() { UnsubscribeTownInteriorFinished(); GameEventBus.Unsubscribe<GameLoadedEvent>(FinishJourneyTransition); }
 
         private void OnDestroy() => UnsubscribeTownInteriorFinished();
 
@@ -388,7 +390,9 @@ namespace CindarsHope.Save
         /// Serializa o estado atual do jogo para o slot 1. Recusa o save durante boss fight ativa
         /// na caverna (fable_44). Retorna true se o save foi escrito com sucesso.
         /// </summary>
-        public bool SaveGame()
+        public bool SaveGame() => !_journeyTransition && SaveTo(SaveFilePath, SaveFilePath);
+
+        private bool SaveTo(string targetPath, string previousPath)
         {
             using var profilerScope = SaveMarker.Auto();
 
@@ -411,8 +415,8 @@ namespace CindarsHope.Save
             try
             {
                 GameSaveData existingSaveData = null;
-                if (File.Exists(SaveFilePath)
-                    && !TryReadSaveWithMigration(SaveFilePath, true,
+                if (File.Exists(previousPath)
+                    && !TryReadSaveWithMigration(previousPath, targetPath == previousPath,
                         out existingSaveData, out var existingSaveResult))
                 {
                     var reason = "Save existente inválido; escrita bloqueada para preservar o arquivo original: "
@@ -476,7 +480,7 @@ namespace CindarsHope.Save
                 if (interiorLocation != null && playerData != null)
                     playerData.PlayerPosition = new Vector2(interiorLocation.SafeTownX, interiorLocation.SafeTownY);
 
-                var savePath = SaveFilePath;
+                var savePath = targetPath;
                 var directory = Path.GetDirectoryName(savePath);
                 if (!Directory.Exists(directory))
                 {
@@ -502,7 +506,19 @@ namespace CindarsHope.Save
         /// Carrega o save do slot 1 e aplica o estado ao jogo. Retorna false se o arquivo nÃ£o
         /// existir ou estiver corrompido.
         /// </summary>
-        public bool LoadGame()
+        public bool LoadGame() => !_journeyTransition && LoadFrom(SaveFilePath);
+
+        public bool LoadForConfirmation() => !_journeyTransition && LoadFrom(SaveFilePath,false);
+        public bool RestoreBackupForConfirmation()
+        {
+            string path=SaveFilePath,backup=path+SaveBackupSuffix;
+            if(_journeyTransition || !File.Exists(backup) || !IsReadableValidSave(backup) ||
+                !TryReadSaveWithMigration(backup,false,out _,out _) ||
+                !SaveBackupService.TryRestoreBackup(path,backup,out _)) return false;
+            return LoadFrom(path,false);
+        }
+
+        private bool LoadFrom(string savePath,bool recoverAutomatically=true)
         {
             if (_isApplyingSaveData || _interiorLoadInProgress ||
                 (_townInteriorRuntime != null && _townInteriorRuntime.IsTransitioning))
@@ -511,8 +527,7 @@ namespace CindarsHope.Save
                     "Não é possível carregar durante uma transição de interior."));
                 return false;
             }
-            var savePath = SaveFilePath;
-            TryRecoverFromBackupIfNeeded(savePath);
+            if(recoverAutomatically)TryRecoverFromBackupIfNeeded(savePath);
 
             if (!File.Exists(savePath))
             {
@@ -547,6 +562,13 @@ namespace CindarsHope.Save
                 // JsonUtility may materialize an omitted/null reference section as an empty
                 // exterior DTO. Its presence alone must never route a legacy Town save
                 // through interior restore or replace PlayerPosition with a fallback spawn.
+                if (_journeyTransition && !hasInteriorLocation && IsTownInteriorRuntimeReady() && _townInteriorRuntime.CaptureCommitted().IsInside)
+                {
+                    // A new single scene clears the test interior before restoring exterior coordinates.
+                    _interiorLoadInProgress=true;
+                    StartCoroutine(LoadSceneAndApplySaveData(saveData,false));
+                    return true;
+                }
                 if (!hasInteriorLocation &&
                     IsLegacyLoadBlockedByCurrentInterior(out reason))
                 {
@@ -606,6 +628,8 @@ namespace CindarsHope.Save
             }
             SaveGame();
         }
+
+        public bool IsInsideTownInterior => IsTownInteriorRuntimeReady() && _townInteriorRuntime.CaptureCommitted().IsInside;
 
         private TownInteriorLocationSnapshot? CaptureTownInteriorSnapshot()
         {

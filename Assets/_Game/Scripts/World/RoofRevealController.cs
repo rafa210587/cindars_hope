@@ -25,6 +25,13 @@ namespace CindarsHope.World
         // Conta quantos colliders do jogador estao dentro (root + filhos com trigger): so volta a cobrir
         // quando o ultimo sai. Evita piscar o telhado quando dois colliders do jogador cruzam a borda.
         private int _playerColliders;
+        private bool _separateInterior;
+        public void UseSeparateInterior()
+        {
+            ResetOccupancy();
+            _separateInterior=true;
+            enabled=false;
+        }
         [SerializeField] private BoxCollider2D _feetInterior;
         private Collider2D _trackedPlayerBody;
 
@@ -146,6 +153,7 @@ namespace CindarsHope.World
 
         private void ApplyAlpha(float alpha)
         {
+            if(_separateInterior)return;
             if (_interiorRenderers != null)
                 foreach (var interior in _interiorRenderers)
                     if (interior != null) interior.enabled = _playerColliders > 0;

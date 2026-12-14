@@ -1,0 +1,171 @@
+[
+  {
+    "id": "enemy_pale_grub",
+    "nome": "Pale Grub",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "soft",
+    "movimento": "movement_ground_patrol",
+    "fatorDeMarcha": 0.6318,
+    "acoes": [
+      {
+        "id": "action_pale_grub_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_pale_grub_special",
+        "row": 5,
+        "kind": 10,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: GroundPatrol 1.6 t/s Narração: larva pálida e cega que engorda no escuro. Inofensiva — e é exatamente isso que deveria preocupar: algo lá embaixo planta iscas vivas.\nAtaques: Nip (0.3s) — só se pisada ou atacada.\nDefesas: fraca contra tudo.\nComportamento: quase cega; 3 ou mais juntas atraem Cave Leapers (isca natural).",
+    "ataque": "atk_bite (Nip, só se agredida)  ·  Chiado de Isca — atk_scream sem dano que atrai 1 Cave Leaper (atk_summon 1)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L137",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L233"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/pale_grub.png",
+    "ref": 133
+  },
+  {
+    "id": "enemy_puzzle_golem",
+    "nome": "Golem de Enigma",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.7128000000000001,
+    "acoes": [
+      {
+        "id": "action_gnome_wargolem_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gnome_wargolem_special",
+        "row": 5,
+        "kind": 1,
+        "element": "physical",
+        "projectiles": 3,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Puzzle Golem foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slam  ·  Rearranjo — atk_buff: +50% defense 5s e troca a janela de vulnerabilidade",
+    "desenho": "Golem construído com blocos que se reorganizam. O corpo é composto de placas grandes de pedra/metal que se movem entre si — às vezes o braço muda de posição, às vezes o peito se abre. O núcleo fica exposto em ciclos de reorganização — cristal arcano no centro do torso, azul-roxo brilhante. Quando o núcleo está exposto, é o ponto fraco visualmente destacado. Sem rosto fixo — a \"cabeça\" é uma placa com runas.\n\nCores:\n- Placas: pedra-antiga #808070 / juntas: metal escuro #404048\n- Núcleo exposto: azul-roxo brilhante #7060D0\n- Runas nas placas: azul suave #6070B0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1750",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L297",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L167"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/puzzle_golem.png",
+    "ref": 134
+  },
+  {
+    "id": "enemy_reality_render",
+    "nome": "Reality Render",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "tendril",
+    "movimento": "movement_charge_line",
+    "fatorDeMarcha": 0.6091200000000001,
+    "acoes": [
+      {
+        "id": "action_reality_render_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_reality_render_special",
+        "row": 5,
+        "kind": 11,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Aberration — Large/Chaser — ChargeLine — bote de rasgo-de-fase (silêncio) — radiante — desfaz o que toca; perseguidor de pressão de endgame.",
+    "ataque": "atk_claw  ·  Rasgo de Fase — atk_charge + Silence instantâneo",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L299",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L367"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/reality_render.png",
+    "ref": 135
+  },
+  {
+    "id": "enemy_rime_stalker",
+    "nome": "Rime Stalker",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "beast",
+    "movimento": "movement_circle_strafe",
+    "fatorDeMarcha": 0.9072000000000001,
+    "acoes": [
+      {
+        "id": "action_rime_stalker_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_rime_stalker_special",
+        "row": 5,
+        "kind": 6,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.45,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CircleStrafe 3.8 t/s Narração: felino do gelo de Husinord que desceu atrás de caça num inverno ruim e achou um inverno melhor. Nunca ataca o rosto — o rosto olha de volta.\nAtaques: Frostbite Lunge (0.6s; Chill 25%) — apenas pelo flanco ou costas.\nDefesas: fraco contra Fire; resiste Ice.\nComportamento: caça em par espelhado: um distrai, o outro flanqueia; se encarado, circula.",
+    "ataque": "atk_claw  ·  Investida Frostbite — atk_leap só pelo flanco/costas + Chill 25%",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L459",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L283"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/rime_stalker.png",
+    "ref": 136
+  }
+]

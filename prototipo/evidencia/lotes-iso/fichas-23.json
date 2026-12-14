@@ -1,0 +1,172 @@
+[
+  {
+    "id": "enemy_heralds_hand",
+    "nome": "Herald's Hand",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "biped",
+    "movimento": "movement_charge_line",
+    "fatorDeMarcha": 0.7128000000000001,
+    "acoes": [
+      {
+        "id": "action_heralds_hand_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_heralds_hand_special",
+        "row": 5,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: ChargeLine + puxões gravitacionais Narração: a mão desgarrada do Arauto, fazendo sozinha o trabalho de um exército: agarrar, arrastar, apresentar você ao escuro.\nAtaques: investidas + agarrão que arrasta o jogador para fora da zona segura.\nDefesas: fraco contra Radiant. Janela: após cada agarrão.",
+    "ataque": "atk_slam  ·  S1 Agarrão do Arauto — atk_charge + grab que arrasta p/ fora da zona segura (delta pull/drag) · S2 Investida — atk_charge",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L913",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L371"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/heralds_hand.png",
+    "ref": 96
+  },
+  {
+    "id": "enemy_hoardmaw",
+    "nome": "Hoardmaw",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_treasure_idle_ambush",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_hoardmaw_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_hoardmaw_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: TreasureIdleAmbush Narração: a razão de se bater no baú antes de abrir. Ninguém sabe se Bromécia os criou como armadilha ou se eles simplesmente *aprenderam* a forma do desejo alheio.\nAtaques: Snap Bite (agarra 0.8s se o jogador \"abre o baú\"); Tongue Lash.\nDefesas: fraco contra Fire. Tell: o baú respira sutilmente e nunca tem cadeado.\nComportamento: no máximo 1 por nível; se ignorado, foge engolindo 1 item do chão.",
+    "ataque": "atk_bite (Snap Bite)  ·  Agarrão do Baú — DebuffStrike grab 0.8s (só emboscando quem abre)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L654",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L321"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/hoardmaw.png",
+    "ref": 97
+  },
+  {
+    "id": "enemy_hollow_stagling",
+    "nome": "Cervino Oco",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_hollow_stagling_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_hollow_stagling_special",
+        "row": 5,
+        "kind": 11,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Hollow Stagling foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slam (chifrada)  ·  Investida Oca — atk_charge em linha + Fear 1.5s (o brilho da cavidade)",
+    "desenho": "Cervo subterrâneo com algo profundamente errado. Corpo magro a ponto de contar os ossos. Pernas longas e finas. Chifres tortos e irregulares — nunca simétricos. O peito tem uma cavidade aberta — como se o coração tivesse sido removido e agora há um buraco com brilho verde interno (como se algo vivesse dentro). Olhos brancos sem íris.\n\nCores:\n- Pelo: cinza-frio #7A8090 / partes sem pelo (ossudas): cinza-pálido #C0C0B0\n- Chifres: branco-sujo #D8D0B0\n- Cavidade interna: verde-bioluminescente #40C060\n- Olhos: branco-total #F0F0E0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1276",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L162",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L153"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/hollow_stagling.png",
+    "ref": 98
+  },
+  {
+    "id": "enemy_icebound_sentinel",
+    "nome": "Sentinela Enregelado",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_rimelock_colossus_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_rimelock_colossus_special",
+        "row": 5,
+        "kind": 10,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Icebound Sentinel foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slam (punhos de gelo)  ·  Prisão de Gelo — DebuffStrike Root 1.5s (congela o player no chão)",
+    "desenho": "Constructo antigo — não é Bromeciano, é anterior. Formato humanoide mas claramente não orgânico: partes do corpo são placas de metal antigo e gelo fundidos. O núcleo no peito é visível — cristal azul-claro que pulsa. Movimentos rígidos e geométricos, sem naturalidade orgânica. Gelo cresce sobre o metal ao longo do tempo — algumas partes têm mais gelo acumulado que outras.\n\nCores:\n- Metal antigo: cinza-azul #5068A0 com oxidação #384868\n- Gelo sobre metal: azul-translúcido #80B0E0\n- Núcleo no peito: azul-claro pulsante #A0D0F0\n- Rachaduras no gelo: branco #E0F0F8",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1485",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L220",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L160"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/icebound_sentinel.png",
+    "ref": 99
+  }
+]

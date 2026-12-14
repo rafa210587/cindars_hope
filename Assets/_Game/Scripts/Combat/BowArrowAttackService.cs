@@ -54,14 +54,20 @@ namespace CindarsHope.Combat
             _statusEffectDatabase = statusEffectDatabase;
         }
 
+        public static float EffectiveArrowRange(WeaponDataSO bow, EquipmentSlot hand, PlayerCombatStatsProvider stats, float rangeMultiplier)
+        {
+            float range = stats != null ? stats.FinalBowRange(bow.Range, hand) : bow.Range;
+            return Mathf.Min(MaxArrowRangeTiles, Mathf.Min(MaxArrowRangeTiles, range) * rangeMultiplier);
+        }
+
         public AttackResult TryFire(
             EquipmentSlot ammoSlot,
             ItemDataSO ammoItemData,
             float lastAttackTime,
             Vector2 direction,
-            Vector2 spawnPosition)
+            Vector2 spawnPosition, EquipmentSlot bowHand=EquipmentSlot.None, AttackWeight weight=AttackWeight.Light, float heldSeconds=-1f)
         {
-            var bowSlot = ammoSlot == EquipmentSlot.LeftHand ? EquipmentSlot.RightHand : EquipmentSlot.LeftHand;
+            var bowSlot=bowHand!=EquipmentSlot.None?bowHand:ammoSlot==EquipmentSlot.LeftHand?EquipmentSlot.RightHand:EquipmentSlot.LeftHand;
             var bowItemId = _equipmentManager != null ? _equipmentManager.GetEquippedItem(bowSlot) : null;
 
             ItemDataSO bowItemData = null;
@@ -104,7 +110,7 @@ namespace CindarsHope.Combat
                 return AttackResult.CreateError("NoArrowsInInventory");
             }
 
-            int staminaCost = Mathf.RoundToInt(bowWeapon.StaminaCost);
+            int staminaCost = PlayerCombatStatsProvider.WeaponStaminaCost(bowWeapon, weight);
             if (_staminaManager != null && !_staminaManager.TrySpendStamina(staminaCost))
             {
                 CombatLog.Log($"CombatLog: PlayerAttackBlocked. Reason=InsufficientStamina, Slot={ammoSlot}, StaminaCost={staminaCost}");
@@ -122,14 +128,11 @@ namespace CindarsHope.Combat
             var nonCriticalDamage = bowWeapon.BaseDamage + ballistics.ArrowDamage;
             // Alcance da flecha em tiles (1 tile = 1 metro), capado no maximo de voo (~14m): além disso
             // a flecha para (ProjectileBehaviour destroi ao ultrapassar o range).
-            var finalRange = Mathf.Min(MaxArrowRangeTiles,
-                StatsProvider != null ? StatsProvider.FinalBowRange(bowWeapon.Range, bowSlot) : bowWeapon.Range);
             var finalProjectileSpeed = StatsProvider != null
                 ? StatsProvider.FinalBowProjectileSpeed(bowWeapon.ProjectileSpeed, bowSlot)
                 : bowWeapon.ProjectileSpeed;
             var lunarLaunch = RangedLunarModifierProvider.ResolveLaunchModifier();
-            finalRange = Mathf.Min(MaxArrowRangeTiles,
-                finalRange * lunarLaunch.RangeMultiplier);
+            var finalRange = EffectiveArrowRange(bowWeapon,bowSlot,StatsProvider,lunarLaunch.RangeMultiplier);
             finalProjectileSpeed = Mathf.Max(.1f,
                 finalProjectileSpeed * lunarLaunch.ProjectileSpeedMultiplier);
 
@@ -176,7 +179,7 @@ namespace CindarsHope.Combat
                 int damage = StatsProvider.FinalBowDamage(
                     bowWeapon, ballistics.ArrowDamage, bowSlot,
                     impact.GuaranteedCritical, lunarImpact.CriticalChanceBonus,
-                    lunarImpact.CriticalDamageBonus, out bool isCritical);
+                    lunarImpact.CriticalDamageBonus, out bool isCritical, weight, heldSeconds);
                 return new ProjectileImpactDamage(damage, isCritical);
             };
 
@@ -203,7 +206,7 @@ namespace CindarsHope.Combat
                 AutoSelectNextAmmo(ammoSlot, ammoItemData, bowWeapon);
             }
 
-            return AttackResult.CreateSuccess();
+            return AttackResult.CreateSuccess(cooldown * bowWeapon.RecoveryMultiplier(weight));
         }
 
         // fable_48: troca determinística pós-consumo. Sem munição compatível => mantém o slot atual
@@ -221,6 +224,7 @@ namespace CindarsHope.Combat
 
             if (string.IsNullOrEmpty(nextAmmoId))
             {
+                if(ammoSlot==EquipmentSlot.Ammunition)_equipmentManager.UnequipSlot(ammoSlot);
                 CombatLog.Log($"CombatLog: AmmoAutoSelect. PreviousAmmoId={depletedAmmo.Id}, NewAmmoId=<none>, Reason=NoCompatibleAmmo");
                 GameEventBus.Publish(new AmmoAutoSelectedEvent(depletedAmmo.Id, null));
                 return;

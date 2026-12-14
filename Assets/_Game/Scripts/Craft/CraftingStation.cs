@@ -40,7 +40,13 @@ namespace CindarsHope.Craft
                 return false;
             }
 
-            if (recipe.RequiredStationType != StationType)
+            if (!string.IsNullOrEmpty(recipe.ProcessingStationId))
+            {
+                failureReason = "Requires the farm processing station.";
+                return false;
+            }
+
+            if (!recipe.AcceptsStation(StationType))
             {
                 failureReason = $"Requires {recipe.RequiredStationType}.";
                 return false;
@@ -81,7 +87,7 @@ namespace CindarsHope.Craft
             LivingForgeCraftSelection livingForgeSelection = default,
             CraftingSkillState craftingSkillState = null,
             int livingForgeRank = 0,
-            int dayIndex = 1)
+            int dayIndex = 1, int quantity = 1)
         {
             if (!CanStartCraft(recipe, out failureReason))
             {
@@ -89,6 +95,14 @@ namespace CindarsHope.Craft
                 return false;
             }
 
+            if (quantity <= 0 || (long)recipe.OutputAmount * quantity > int.MaxValue || recipe.OutputAmount <= 0
+                || (staminaCostOverride < 0 && (long)recipe.StaminaCost * quantity > int.MaxValue)
+                || (livingForgeSelection.IsSelected && quantity != 1))
+            {
+                failureReason = livingForgeSelection.IsSelected ? "Living Forge applies to one craft." : "Invalid batch size.";
+                return false;
+            }
+            int outputAmount = recipe.OutputAmount * quantity;
             string livingForgeReservationToken = string.Empty;
             LivingForgePreparation livingForgePreparation = default;
             if (livingForgeSelection.IsSelected)
@@ -129,22 +143,11 @@ namespace CindarsHope.Craft
                 }
             }
 
-            float materialReduction = CraftingPassiveConsumers.ResolveStationMaterialReduction(
-                SkillModifierHooks.CraftCostReduction, StationType, recipe.RequiredStationType);
-            Func<string, bool> eligibility = isCommonIngredient ?? (itemId =>
-                inventory != null && inventory.TryGetItemData(itemId, out var item) &&
-                CraftingPassiveConsumers.IsCommonIngredient(item));
-            var requirements = CraftingPassiveConsumers.BuildRequirements(
-                recipe.Ingredients, materialReduction, eligibility);
-            if (livingForgeSelection.IsSelected &&
-                livingForgePreparation.Choice == LivingForgeBenefitChoice.SaveCommonMaterial &&
-                !TrySaveSelectedCommonMaterial(
-                    requirements, livingForgePreparation.SavedCommonIngredientItemId,
-                    eligibility, out failureReason))
+            if (!TryBuildRequirements(recipe, inventory, quantity, livingForgeSelection, isCommonIngredient,
+                    out var requirements, out failureReason))
             {
-                ReleaseLivingForgeReservation(craftingSkillState, dayIndex,
-                    livingForgeReservationToken);
-                PublishFailure(recipe, failureReason);
+                ReleaseLivingForgeReservation(craftingSkillState, dayIndex,livingForgeReservationToken);
+                PublishFailure(recipe,failureReason);
                 return false;
             }
 
@@ -156,8 +159,8 @@ namespace CindarsHope.Craft
                 return false;
             }
 
-            int staminaCost = staminaCostOverride >= 0 ? staminaCostOverride : recipe.StaminaCost;
-            if (staminaManager != null && staminaCost > 0 && !staminaManager.TrySpendStamina(staminaCost))
+            int staminaCost = staminaCostOverride >= 0 ? staminaCostOverride : recipe.StaminaCost * quantity;
+            if (staminaManager != null && staminaCost > 0 && staminaManager.CurrentStamina < staminaCost)
             {
                 ReleaseLivingForgeReservation(craftingSkillState, dayIndex,
                     livingForgeReservationToken);
@@ -165,11 +168,9 @@ namespace CindarsHope.Craft
                 PublishFailure(recipe, failureReason);
                 return false;
             }
-            if (!TryPrepareOriginCraft(requirements, inventory, recipe.OutputAmount,
-                    out var consumedBatch, out var outputOriginLots))
+            if (!TryPrepareOriginCraft(requirements, inventory, outputAmount,
+                    out var consumedBatch, out var outputOriginLots, quantity))
             {
-                if (staminaManager != null && staminaCost > 0)
-                    staminaManager.AddStamina(staminaCost);
                 ReleaseLivingForgeReservation(craftingSkillState, dayIndex,
                     livingForgeReservationToken);
                 failureReason = "Ingredient origin could not be preserved.";
@@ -181,8 +182,6 @@ namespace CindarsHope.Craft
             if (!inventory.TryCommitBatchRemoval(consumedBatch, out _))
             {
                 inventory.RestoreFromSaveData(inventoryBeforeCraft);
-                if (staminaManager != null && staminaCost > 0)
-                    staminaManager.AddStamina(staminaCost);
                 ReleaseLivingForgeReservation(craftingSkillState, dayIndex,
                     livingForgeReservationToken);
                 failureReason = "Ingredients could not be consumed safely.";
@@ -198,8 +197,6 @@ namespace CindarsHope.Craft
             if (uniqueOutput && recipe.OutputAmount != 1)
             {
                 inventory.RestoreFromSaveData(inventoryBeforeCraft);
-                if (staminaManager != null && staminaCost > 0)
-                    staminaManager.AddStamina(staminaCost);
                 ReleaseLivingForgeReservation(craftingSkillState, dayIndex,
                     livingForgeReservationToken);
                 failureReason = "Non-stackable crafted output must have amount one.";
@@ -232,16 +229,10 @@ namespace CindarsHope.Craft
 
             if (recipe.IsInstantaneous)
             {
-                bool added = !string.IsNullOrWhiteSpace(outputInstanceId)
-                    ? inventory.TryAddItemInstanceWithLots(outputItemId, outputInstanceId,
-                        outputOriginLots, false).Success
-                    : inventory.TryAddItemWithLots(outputItemId, recipe.OutputAmount,
-                        outputOriginLots, false).Success;
+                bool added = TryAddOutput(inventory,outputItemId,outputAmount,outputInstanceId,outputOriginLots);
                 if (!added)
                 {
                     inventory.RestoreFromSaveData(inventoryBeforeCraft);
-                    if (staminaManager != null && staminaCost > 0)
-                        staminaManager.AddStamina(staminaCost);
                     ReleaseLivingForgeReservation(craftingSkillState, dayIndex,
                         livingForgeReservationToken);
                     failureReason = "Inventory is full for crafted output.";
@@ -253,8 +244,6 @@ namespace CindarsHope.Craft
                     !craftingSkillState.Commit(dayIndex, livingForgeReservationToken))
                 {
                     inventory.RestoreFromSaveData(inventoryBeforeCraft);
-                    if (staminaManager != null && staminaCost > 0)
-                        staminaManager.AddStamina(staminaCost);
                     ReleaseLivingForgeReservation(craftingSkillState, dayIndex,
                         livingForgeReservationToken);
                     failureReason = "Living Forge charge could not be committed safely.";
@@ -262,14 +251,15 @@ namespace CindarsHope.Craft
                     return false;
                 }
 
+                if (staminaManager != null && staminaCost > 0) staminaManager.TrySpendStamina(staminaCost);
                 if (outputDurabilityMax > 0)
-                    initializeDurability?.Invoke(outputInstanceId, outputDurabilityMax);
+                    InitializeOutputDurability(outputInstanceId, outputAmount, outputDurabilityMax, initializeDurability);
 
                 PublishOriginCraftInventoryEvents(inventory, consumedBatch, outputItemId,
-                    recipe.OutputAmount);
+                    outputAmount);
 
-                GameEventBus.Publish(new ItemCraftedEvent(recipe.Id, outputItemId, recipe.OutputAmount));
-                GameEventBus.Publish(new CraftingOutputCollectedEvent(StationInstanceId, recipe.Id, outputItemId, recipe.OutputAmount));
+                GameEventBus.Publish(new ItemCraftedEvent(recipe.Id, outputItemId, outputAmount));
+                GameEventBus.Publish(new CraftingOutputCollectedEvent(StationInstanceId, recipe.Id, outputItemId, outputAmount));
                 if (staminaManager != null && staminaCost > 0)
                     onStaminaSpent?.Invoke(staminaCost);
                 failureReason = string.Empty;
@@ -280,7 +270,7 @@ namespace CindarsHope.Craft
             _job = new CraftingJob(StationInstanceId, recipe, craftTimeMultiplier,
                 outputInstanceId, outputDurabilityMax, outputItemId,
                 livingForgeReservationToken, livingForgeSelection.IsSelected ? dayIndex : 0,
-                (int)livingForgePreparation.Choice);
+                (int)livingForgePreparation.Choice, quantity);
             _job.OutputOriginLots = ItemOriginLot.CopyLots(outputOriginLots);
             _job.IngredientsConsumed.Clear();
             foreach (var selection in consumedBatch.Selections)
@@ -292,11 +282,13 @@ namespace CindarsHope.Craft
                     OriginLots = SaveOriginLots(selection.CopyLots())
                 });
             }
+            string startedJobId = _job.JobId;
+            if (staminaManager != null && staminaCost > 0) staminaManager.TrySpendStamina(staminaCost);
             foreach (var selection in consumedBatch.Selections)
                 inventory.PublishCommittedInventoryChange(selection.ItemId, -selection.Quantity);
             if (staminaManager != null && staminaCost > 0)
                 onStaminaSpent?.Invoke(staminaCost);
-            GameEventBus.Publish(new CraftingJobStartedEvent(StationInstanceId, recipe.Id, _job.JobId));
+            GameEventBus.Publish(new CraftingJobStartedEvent(StationInstanceId, recipe.Id, startedJobId));
             failureReason = string.Empty;
             return true;
         }
@@ -318,11 +310,7 @@ namespace CindarsHope.Craft
             var outputLots = _job.OutputOriginLots;
             if (!ItemOriginLot.IsValid(outputLots, _job.OutputAmount))
                 outputLots = ItemOriginLot.Invalid(_job.OutputAmount);
-            bool added = !string.IsNullOrWhiteSpace(_job.OutputInstanceId)
-                ? inventory.TryAddItemInstanceWithLots(_job.OutputItemId, _job.OutputInstanceId,
-                    outputLots, false).Success
-                : inventory.TryAddItemWithLots(_job.OutputItemId, _job.OutputAmount,
-                    outputLots, false).Success;
+            bool added = TryAddOutput(inventory,_job.OutputItemId,_job.OutputAmount,_job.OutputInstanceId,outputLots);
             if (!added)
             {
                 failureReason = "Inventory is full. Output remains at the station.";
@@ -342,14 +330,13 @@ namespace CindarsHope.Craft
                 return false;
             }
 
-            if (_job.OutputDurabilityMax > 0)
-                initializeDurability?.Invoke(_job.OutputInstanceId, _job.OutputDurabilityMax);
-
-            inventory.PublishCommittedInventoryChange(_job.OutputItemId, _job.OutputAmount);
-
-            GameEventBus.Publish(new ItemCraftedEvent(_job.RecipeId, _job.OutputItemId, _job.OutputAmount));
-            GameEventBus.Publish(new CraftingOutputCollectedEvent(StationInstanceId, _job.RecipeId, _job.OutputItemId, _job.OutputAmount));
+            var collected = _job;
             _job = null;
+            if (collected.OutputDurabilityMax > 0)
+                InitializeOutputDurability(collected.OutputInstanceId,collected.OutputAmount,collected.OutputDurabilityMax,initializeDurability);
+            inventory.PublishCommittedInventoryChange(collected.OutputItemId, collected.OutputAmount);
+            GameEventBus.Publish(new ItemCraftedEvent(collected.RecipeId, collected.OutputItemId, collected.OutputAmount));
+            GameEventBus.Publish(new CraftingOutputCollectedEvent(StationInstanceId, collected.RecipeId, collected.OutputItemId, collected.OutputAmount));
             failureReason = string.Empty;
             return true;
         }
@@ -378,15 +365,15 @@ namespace CindarsHope.Craft
                 }
             }
 
-            foreach (var ingredient in _job.IngredientsConsumed)
-                inventory.PublishCommittedInventoryChange(ingredient.ItemId, ingredient.Amount);
-
+            var refunded = _job.IngredientsConsumed;
             var cancelledJobId = _job.JobId;
             var recipeId = _job.RecipeId;
             ReleaseLivingForgeReservation(craftingSkillState, _job.LivingForgeDayIndex,
                 _job.LivingForgeReservationToken);
             _job.Cancel();
             _job = null;
+            foreach (var ingredient in refunded)
+                inventory.PublishCommittedInventoryChange(ingredient.ItemId, ingredient.Amount);
             GameEventBus.Publish(new CraftingJobCancelledEvent(StationInstanceId, recipeId, cancelledJobId));
             failureReason = string.Empty;
             return true;
@@ -444,6 +431,41 @@ namespace CindarsHope.Craft
             };
         }
 
+        internal bool TryBuildRequirements(RecipeDataSO recipe, InventoryManager inventory, int quantity,
+            LivingForgeCraftSelection selection, Func<string,bool> common,
+            out List<CraftingIngredientRequirement> requirements, out string reason)
+        {
+            float reduction = CraftingPassiveConsumers.ResolveStationMaterialReduction(
+                SkillModifierHooks.CraftCostReduction, StationType, recipe.RequiredStationType);
+            common ??= id => inventory != null && inventory.TryGetItemData(id, out var item) && CraftingPassiveConsumers.IsCommonIngredient(item);
+            requirements = CraftingPassiveConsumers.BuildRequirements(recipe.Ingredients,reduction,common);
+            reason = string.Empty;
+            if (selection.IsSelected && selection.Choice == LivingForgeBenefitChoice.SaveCommonMaterial
+                && !TrySaveSelectedCommonMaterial(requirements,selection.CommonIngredientItemId,common,out reason)) return false;
+            for (int i=0;i<requirements.Count;i++)
+            {
+                var row=requirements[i];
+                if (quantity<=0 || (long)row.Amount*quantity>int.MaxValue) { reason="Invalid batch size."; return false; }
+                requirements[i]=new CraftingIngredientRequirement(row.ItemId,row.Amount*quantity);
+            }
+            return true;
+        }
+
+        private static string UnitId(string batchId,int index) => index==0 ? batchId : batchId+"-unit-"+(index+1);
+
+        private static void InitializeOutputDurability(string id,int amount,int durability,Action<string,int> initialize)
+        {
+            if (initialize==null || string.IsNullOrEmpty(id)) return;
+            for(int i=0;i<amount;i++) initialize(UnitId(id,i),durability);
+        }
+
+        private static bool TryAddOutput(InventoryManager inventory,string itemId,int amount,string instanceId,List<ItemOriginLot> lots)
+        {
+            if (string.IsNullOrEmpty(instanceId)) return inventory.TryAddItemWithLots(itemId,amount,lots,false).Success;
+            if (amount==1) return inventory.TryAddItemInstanceWithLots(itemId,instanceId,lots,false).Success;
+            return inventory.TryAddUniqueOutputBatch(itemId, amount, index => UnitId(instanceId,index), lots);
+        }
+
         private static bool ValidateIngredients(
             IReadOnlyList<CraftingIngredientRequirement> requirements,
             InventoryManager inventory,
@@ -474,10 +496,10 @@ namespace CindarsHope.Craft
             return true;
         }
 
-        private static bool TryPrepareOriginCraft(
+        internal static bool TryPrepareOriginCraft(
             IReadOnlyList<CraftingIngredientRequirement> requirements,
             InventoryManager inventory, int outputQuantity,
-            out InventoryLotBatchSelection batch, out List<ItemOriginLot> outputLots)
+            out InventoryLotBatchSelection batch, out List<ItemOriginLot> outputLots, int quantity = 1)
         {
             batch = null;
             outputLots = null;
@@ -499,7 +521,8 @@ namespace CindarsHope.Craft
                     item.BaseValue, SellContext.Shipping);
                 inputs.Add(new ItemOriginDerivation.Input(selected.CopyLots(), liquidation));
             }
-            return ItemOriginDerivation.TryDerive(inputs, outputQuantity, out outputLots);
+            if (quantity==1) return ItemOriginDerivation.TryDerive(inputs,outputQuantity,out outputLots);
+            return CraftBatchOrigin.TryDerive(inputs,outputQuantity,quantity,out outputLots);
         }
 
         private static List<ItemOriginLotSaveData> SaveOriginLots(IReadOnlyList<ItemOriginLot> lots)

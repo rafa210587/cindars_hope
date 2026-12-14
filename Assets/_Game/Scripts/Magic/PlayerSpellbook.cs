@@ -87,6 +87,29 @@ namespace CindarsHope.Magic
         /// </summary>
         public bool CanCast(string spellId) => _state.CanCast(spellId);
 
+        private string _prepared;
+        public string PreparedSpellId
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(_prepared) && CanCast(_prepared)) return _prepared;
+                string first = null;
+                foreach (var id in GetGrantedByEquipment())
+                    if (first == null || string.CompareOrdinal(id,first) < 0) first = id;
+                if (first != null) return first;
+                foreach (var id in KnownSpellIds)
+                    if (first == null || string.CompareOrdinal(id,first) < 0) first = id;
+                return first;
+            }
+        }
+
+        public bool TryPrepare(string id)
+        {
+            if (!CanCast(id)) return false;
+            _prepared=id;
+            return true;
+        }
+
         /// <summary>True se a magia foi aprendida permanentemente (ignora item equipado).</summary>
         public bool IsKnown(string spellId) => _state.IsKnown(spellId);
 
@@ -132,13 +155,13 @@ namespace CindarsHope.Magic
         // ---------------------------------------------------------------- save section (F13/F17 pattern)
 
         /// <summary>Captura o estado persistente do grimório (knownSpellIds + progresso de tomo).</summary>
-        public SpellbookSaveData CaptureSaveData() => _state.CaptureSaveData();
+        public SpellbookSaveData CaptureSaveData() { var data=_state.CaptureSaveData();data.PreparedSpellId=_prepared;return data; }
 
         /// <summary>
         /// Restaura o grimório a partir do save. Null/seção ausente = grimório vazio (saves legados).
         /// IDs inválidos não são filtrados aqui (catálogo resolve no cast); a normalização ignora
         /// entradas vazias. Idempotente: re-restaurar substitui o estado, sem duplicar.
         /// </summary>
-        public void RestoreFromSaveData(SpellbookSaveData saveData) => _state.RestoreFromSaveData(saveData);
+        public void RestoreFromSaveData(SpellbookSaveData saveData) { _state.RestoreFromSaveData(saveData);_prepared=saveData?.PreparedSpellId; }
     }
 }

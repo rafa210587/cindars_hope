@@ -1,0 +1,199 @@
+[
+  {
+    "id": "enemy_oathless_shade",
+    "nome": "Sombra Sem-Juramento",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_phase_short_blink",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_night_haunt_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_night_haunt_special",
+        "row": 5,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "oathDrain",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Oathless Shade foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (garra de fumaça)  ·  Dreno de Juramento — DebuffStrike + cura o shade em 50% do dano causado",
+    "desenho": "Sombra de quem jurou algo e quebrou o juramento — uma forma de morto-vivo específica das ruínas de Elyndor. Humanoide com restos de armadura/vestes de ritual visíveis através da silhueta de sombra — como se as roupas ainda existissem mas o corpo fosse sombra. Semitransparente: o fundo é levemente visível através do sprite. Mãos com marcas brilhantes do juramento quebrado — runas visíveis que pulsam como ferida.\n\nCores:\n- Corpo de sombra: cinza-escuro semitransparente #303040 (simule com pontilhado)\n- Restos de armadura visíveis: azul-antigo #4050A0 em silhueta\n- Runas de juramento quebrado nas mãos: roxo-branco #A080E0 pulsante\n- Olhos: branco-frio #E0E0F0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1762",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L300",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L154"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/oathless_shade.png",
+    "ref": 124
+  },
+  {
+    "id": "enemy_orc_berserker",
+    "nome": "Orc Berserker",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_orc_berserker_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_orc_berserker_special",
+        "row": 5,
+        "kind": 8,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: GroundChase 3.4 t/s Narração: o tambor ficou para trás; sobrou só a batida no peito. Quando os olhos dele acendem, a postura deixa de importar — para ele.\nAtaques: Frenzy Chain (3 golpes acelerando); abaixo de 30% HP ignora posture (tell: olhos brilham).\nDefesas: fraco contra Ice e Chill; nunca bloqueia.\nComportamento: foca quem o feriu por último.",
+    "ataque": "atk_cleave  ·  Corrente de Fúria — atk_flurry 3 golpes; <30% HP ignora posture",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L432",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L280"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/orc_berserker.png",
+    "ref": 125
+  },
+  {
+    "id": "enemy_orc_drummer",
+    "nome": "Orc War-Drummer",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_retreat_and_call",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_orc_drummer_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_orc_drummer_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "status_frenzy",
+        "row": 5,
+        "kind": 4,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Humanoid — Medium/Caster(buff) — RetreatAndCall — tambor de guerra (frenesi nos aliados) — silêncio/atordoamento — reúne os bandos de Kaand; líder de apoio que chama reforço.",
+    "ataque": "atk_slam (baqueta)  ·  Tambor de Guerra — atk_buff aliados +15% dano (delta buff-aliado)",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L190",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L265"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/orc_drummer.png",
+    "ref": 126
+  },
+  {
+    "id": "enemy_orc_kaand_ashcaller",
+    "nome": "Chamador de Cinzas de Kaand",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_orc_drummer_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_orc_drummer_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "status_frenzy",
+        "row": 5,
+        "kind": 4,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Orc Kaand Ashcaller foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cast (brasa, fire)  ·  Chuva de Cinzas — TelegraphedAoE fire no player, Burn 25%",
+    "desenho": "Orc xamânico — menos musculoso que o Berserker, mais alto e anguloso. Ossos queimados usados como adornos: colares, braçais, e presos no cabelo. Cinzas flutuam ao redor das mãos enquanto conjura — não é partícula aleatória, é controlada, obedece aos gestos. Manto de couro queimado e penas chamuscadas. Cajado com crânio na ponta (orc ou animal). Expressão de êxtase ritual.\n\nCores:\n- Pele: verde-cobre escurecido #4A6030\n- Ossos decorativos: cinza-carvão #505048\n- Cinzas nas mãos: cinza-claro flutuante #C0B0A0\n- Manto: couro queimado #3A2010 com penas chamuscadas\n- Cajado: madeira carbonizada #2A1A08",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1591",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L254",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L120"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/orc_kaand_ashcaller.png",
+    "ref": 128
+  }
+]

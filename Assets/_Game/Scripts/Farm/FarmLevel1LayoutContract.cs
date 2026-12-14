@@ -15,6 +15,10 @@ namespace CindarsHope.Farm
         public const int GridOriginTileY = -3;
 
         // Approved enclosed-valley v2 anchors; values are world units, never global art scale.
+        public const float ResourceTreesX = -19.1f;
+        public const float ResourceTreesY = -1.95f;
+        public const float ResourceRocksX = -17.757333f;
+        public const float ResourceRocksY = -2.1f;
         public const float OrchardMinX = -22.75f;
         public const float OrchardMinY = -1.75f;
         public const float OrchardWidth = 12.25f;
@@ -25,17 +29,17 @@ namespace CindarsHope.Farm
         public const float PastureHeight = 8.75f;
         public const float WellX = -7.44f;
         public const float WellY = 12.69f;
-        public const float CoopX = -13.1f;
-        public const float CoopY = -13.1f;
-        public const float BarnX = -7.2f;
-        public const float BarnY = -13.1f;
-        public const float ProcessingAX = -1.0f;
-        public const float ProcessingAY = -13.1f;
-        public const float ProcessingBX = 4.9f;
-        public const float ProcessingBY = -13.1f;
+        public const float CoopX = -14.514667f;
+        public const float CoopY = -10.65f;
+        public const float BarnX = -8.536f;
+        public const float BarnY = -12.05f;
+        public const float ProcessingAX = -1.797333f;
+        public const float ProcessingAY = -12.05f;
+        public const float ProcessingBX = 4.485333f;
+        public const float ProcessingBY = -12.05f;
         public const string FishingSpotId = "farm_spot_7_-10";
-        public const float FishingSpotX = 13.56f;
-        public const float FishingSpotY = -8.75f;
+        public const float FishingSpotX = 10.388f;
+        public const float FishingSpotY = -7.3f;
         public const float DockEntranceX = 13.56f;
         public const float DockEntranceY = -6.75f;
         // ── Dimensoes v6 ─────────────────────────────────────────────────────────────────────────
@@ -80,94 +84,94 @@ namespace CindarsHope.Farm
         /// <summary>
         /// Fixed anchor: Cave entrance location X (canto noroeste da montanha). v6: maior (~5x4).
         /// </summary>
-        public const float CaveEntranceX = -22.75f;
+        public const float CaveEntranceX = -22.368f;
 
         /// <summary>
         /// Fixed anchor: Cave entrance location Y. v6: embutida na montanha.
         /// </summary>
-        public const float CaveEntranceY = 20.1f;
+        public const float CaveEntranceY = 17.4f;
 
         /// <summary>
         /// Fixed anchor: Spawn ao sair da caverna (abaixo do canto NO).
         /// </summary>
-        public const float SpawnFromCaveX = -22.75f;
+        public const float SpawnFromCaveX = -22.064f;
 
         /// <summary>
         /// Fixed anchor: Spawn ao sair da caverna Y.
         /// </summary>
-        public const float SpawnFromCaveY = 18f;
+        public const float SpawnFromCaveY = 16.6f;
 
         // ── Ancora: LESTE — Base / Casa / Saida da Cidade ────────────────────────────────────────
 
         /// <summary>
         /// Fixed anchor: Portal da cidade (extrema direita, altura central) X. v6: (31,0).
         /// </summary>
-        public const float CityExitX = 34.5f;
+        public const float CityExitX = 30.730667f;
 
         /// <summary>
         /// Fixed anchor: Portal da cidade Y.
         /// </summary>
-        public const float CityExitY = 3f;
+        public const float CityExitY = 1.3f;
 
         /// <summary>
         /// Fixed anchor: Spawn ao chegar da cidade X. v6: (29,0).
         /// </summary>
-        public const float SpawnFromTownX = 33f;
+        public const float SpawnFromTownX = 29.362667f;
 
         /// <summary>
         /// Fixed anchor: Spawn ao chegar da cidade Y.
         /// </summary>
-        public const float SpawnFromTownY = 3f;
+        public const float SpawnFromTownY = 1.3f;
 
         /// <summary>
         /// Fixed anchor: Spawn padrao do jogador (em frente a casa, lado leste da ponte) X. v6: (14,2).
         /// </summary>
-        public const float DefaultSpawnX = 16f;
+        public const float DefaultSpawnX = -2f;
 
         /// <summary>
         /// Fixed anchor: Spawn padrao do jogador Y.
         /// </summary>
-        public const float DefaultSpawnY = 3f;
+        public const float DefaultSpawnY = -5f;
 
         /// <summary>
         /// Fixed anchor: Fonte de Anya (respawn + Agua Viva, clareira sul do bosque) X. v6: (-16,8).
         /// </summary>
-        public const float FonteAnchorX = -28f;
+        public const float FonteAnchorX = -27.08f;
 
         /// <summary>
         /// Fixed anchor: Fonte de Anya Y.
         /// </summary>
-        public const float FonteAnchorY = 3.1f;
+        public const float FonteAnchorY = 2f;
 
         /// <summary>
         /// House anchor X (centro da casa WALK-IN). v6: (24,8).
         /// </summary>
-        public const float HouseStartX = 15.3f;
+        public const float HouseStartX = 11.173333f;
 
         /// <summary>
         /// House anchor Y.
         /// </summary>
-        public const float HouseStartY = 13.5f;
+        public const float HouseStartY = 11.6f;
 
         /// <summary>
         /// SellPoint anchor X. v6: (16,4).
         /// </summary>
-        public const float SellPointStartX = 13.5f;
+        public const float SellPointStartX = 18.266667f;
 
         /// <summary>
         /// SellPoint anchor Y.
         /// </summary>
-        public const float SellPointStartY = 6f;
+        public const float SellPointStartY = 4.55f;
 
         /// <summary>
         /// Fixed anchor: Evolution Board (Quadro de Evolucoes) X. v6: (27,3).
         /// </summary>
-        public const float EvolutionBoardX = 19.2f;
+        public const float EvolutionBoardX = 16.594667f;
 
         /// <summary>
         /// Fixed anchor: Evolution Board Y.
         /// </summary>
-        public const float EvolutionBoardY = 6f;
+        public const float EvolutionBoardY = 5.45f;
 
         // ── Ancora: SUDESTE — Agua (acude, rio, ponte, lago) ─────────────────────────────────────
 

@@ -100,6 +100,17 @@ namespace CindarsHope.Tests.EditMode.UI.Calendar
             Assert.AreEqual(1, model.LunarDayInPhase);
         }
 
+        [TestCase(4,LunarPhase.NewMoon,4)]
+        [TestCase(5,LunarPhase.WaxingCrescent,1)]
+        [TestCase(28,LunarPhase.WaningCrescent,3)]
+        [TestCase(29,LunarPhase.NewMoon,1)]
+        public void LunarCalendarCyclesThroughEightPhases(int day,LunarPhase phase,int dayOfPhase)
+        {
+            var cycle=new LunarCycle(day);
+            Assert.AreEqual(phase,cycle.CurrentPhase);
+            Assert.AreEqual(dayOfPhase,cycle.DayInPhase);
+        }
+
         [Test]
         public void WidgetModel_Level_XpPercentClampsAndLabel()
         {

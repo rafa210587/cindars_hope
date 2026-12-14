@@ -1,0 +1,199 @@
+[
+  {
+    "id": "enemy_gravedelver_runepriest",
+    "nome": "Gravedelver Runepriest",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_gravedelver_runepriest_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_runepriest_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_runepriest_special",
+        "row": 6,
+        "kind": 4,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Humanoid — Medium/Caster — CasterKeepAway — barreira rúnica + raio arcano — silêncio — exilados que barganham com as máquinas antigas; conjurador-líder técnico.",
+    "ataque": "atk_cast (raio arcano)  ·  Barreira Rúnica — atk_buff absorve 1 hit",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L256",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L328"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gravedelver_runepriest.png",
+    "ref": 92
+  },
+  {
+    "id": "enemy_gravedelver_warder",
+    "nome": "Gravedelver Warder",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "hover",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7047,
+    "acoes": [
+      {
+        "id": "action_gravedelver_warder_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_warder_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: GuardStationary → TankSlowPush Narração: onde um Warder planta o escudo, o corredor deixa de existir. Os exilados guardam o caminho do culto com a mesma teimosia com que um dia guardaram Khaz Baruk.\nAtaques: Shield Bash (posture); Hold the Line (bloqueio frontal de 70%).\nDefesas: exige GuardBreak ou flanqueio; as costas são honestas.\nComportamento: ancora corredores; avança 1 tile a cada 3s; ranged do pack atira por trás dele.",
+    "ataque": "atk_slam  ·  Segurar a Linha — atk_buff bloqueio frontal 70% (GuardHold)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L441",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L281"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gravedelver_warder.png",
+    "ref": 93
+  },
+  {
+    "id": "enemy_gravelborn_twins",
+    "nome": "Gravelborn Twins",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_gravelborn_twins_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravelborn_twins_ranged",
+        "row": 5,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravelborn_twins_special",
+        "row": 6,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: um TankSlowPush + um KiteRanged (par complementar) Narração: dois irmãos de pedra nascidos do mesmo veio, lapidados pela mesma queda. Um segura; o outro pergunta de longe se você ainda está aí. Mecânica: enquanto AMBOS vivem, regeneram 1% HP/s; matar um e demorar >10s no outro = enrage (+40%).",
+    "ataque": "atk_slam (tank) / atk_throw (ranged)  ·  Vínculo Gêmeo — regen 1%/s enquanto ambos vivem; matar 1 e demorar >10s = enrage +40% (delta twin-link)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L921",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L372"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gravelborn_twins.png",
+    "ref": 94
+  },
+  {
+    "id": "enemy_grimfang_packleader",
+    "nome": "Grimfang Packleader",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "beast",
+    "movimento": "movement_pack_leader",
+    "fatorDeMarcha": 0.9072000000000001,
+    "acoes": [
+      {
+        "id": "action_grimfang_packleader_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_grimfang_packleader_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "arenaLunge",
+        "row": 6,
+        "kind": 6,
+        "element": "physical",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: PackLeader 3.2 t/s Narração: lobo-cinza das trilhas de Cindabar que desceu atrás de presa fácil e virou chefe do que encontrou. Onde ele uiva, o resto corre junto.\nAtaques: Rend (0.5s); Howl (0.9s — buffa o pack com +15% de velocidade por 5s, cd 12s).\nDefesas: fraco contra Fire.\nComportamento: lidera 3-5 bestas; 50% do pack debanda se ele morre primeiro; prioriza quem feriu um aliado dele.",
+    "ataque": "atk_bite (Rend)  ·  Uivo de Matilha (Howl) — atk_buff aliados +15% vel",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L193",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L239"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/grimfang_packleader.png",
+    "ref": 95
+  }
+]

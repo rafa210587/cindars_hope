@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using CindarsHope.Core;
 using CindarsHope.Core.Events;
 using UnityEngine;
@@ -40,7 +41,7 @@ namespace CindarsHope.UI.Notification
             var height = 30f;
             var x = Screen.width * 0.5f - width * 0.5f;
             var y = Screen.height - 105f;
-            GUI.Box(new Rect(x, y, width, height), label);
+            GUI.Box(new Rect(x, y, width, height), LocalizationService.Display(label));
         }
     }
 }

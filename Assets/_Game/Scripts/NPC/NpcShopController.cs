@@ -254,6 +254,11 @@ namespace CindarsHope.NPC
                 return;
             }
 
+            if (!IsThalindra() && _npcData.DialogueTree!=null)
+            {
+                ShowRootShopDialogue();
+                return;
+            }
             DialoguePresenter.OnClose += HandleOpeningClosed;
             DialoguePresenter.Show(_npcData.OpeningLine);
         }
@@ -428,9 +433,71 @@ namespace CindarsHope.NPC
                 IsBrumdar() && CindarsHope.Economy.TemperingForgeAccess.IsGateOpen(),
                 serviceChoice != null ? serviceChoice.Label : null,
                 BuildNpcServiceChoices(),
-                UnityEngine.Debug.isDebugBuild));
+                false));
 
-            DialoguePresenter.ShowWithChoices("Como posso ajudar?", choices);
+            // The merchant counter opens the current catalog, with sale available inside the market.
+            choices.RemoveAll(choice=>choice.ChoiceId=="buy" || choice.ChoiceId=="sell" || choice.ChoiceId=="exit");
+            var talk=choices.Find(choice=>choice.ChoiceId=="talk");
+            if(talk!=null){talk.Label=L("Conversar com ","Talk to ")+_npcData.DisplayName;var location=GetComponent<NpcInteriorPresentationAdapter>();talk.Description=location!=null && location.IsInterior?CindarsHope.Localization.LocalizationService.Get("world.house."+location.InteriorHouseId):CindarsHope.Localization.LocalizationService.Display(_shopData.DisplayName);}
+            choices.Insert(Mathf.Min(2,choices.Count),new UiDialogueChoice(
+                L("Consultar o comércio de ","Browse the shop of ")+_npcData.DisplayName,"commerce"){Description=L("Ver as mercadorias deste atendente","View this merchant’s goods")});
+            var gift=choices.Find(choice=>choice.ChoiceId=="gift");
+            if(gift!=null)
+            {
+                gift.Label=L("Presentear · ","Give a gift · ")+_npcData.DisplayName;
+                gift.Description=L("Escolha um presente da mochila.","Choose a gift from your bag.");
+                gift.IsEnabled=GiftChoices().Count>0;
+                gift.DisabledReason=L("Leve um presente na mochila.","Bring a gift in your bag.");
+            }
+            var chain=QuestRuntimeBootstrap.PersonalRequests;
+            var active=PersonalRequest();
+            if(active!=null)
+            {
+                bool started=QuestRuntimeBootstrap.QuestService.HasQuestState(active.QuestId);
+                var request=new UiDialogueChoice((started?L("Concluir pedido ","Complete request "):L("Pedido pessoal ","Personal request "))+active.Step+"/3 · "+_npcData.DisplayName,"request");
+                string goal=active.ObjectiveKind switch {
+                    CindarsHope.Quests.NpcChains.NpcChainObjectiveKind.Deliver=>L("Entregue","Deliver"),
+                    CindarsHope.Quests.NpcChains.NpcChainObjectiveKind.Talk=>L("Converse","Talk"),
+                    CindarsHope.Quests.NpcChains.NpcChainObjectiveKind.Collect=>L("Colete","Collect"),
+                    CindarsHope.Quests.NpcChains.NpcChainObjectiveKind.Reach=>L("Visite","Visit"),
+                    CindarsHope.Quests.NpcChains.NpcChainObjectiveKind.Defeat=>L("Derrote","Defeat"),
+                    CindarsHope.Quests.NpcChains.NpcChainObjectiveKind.Harvest=>L("Colha","Harvest"),
+                    CindarsHope.Quests.NpcChains.NpcChainObjectiveKind.Plant=>L("Plante","Plant"),
+                    _=>L("Fabrique","Craft") };
+                request.Description=goal+" · "+active.Quantity+" × "+active.TargetId.Replace('_',' ');
+                request.IsEnabled=started?QuestRuntimeBootstrap.QuestService.CanTurnIn(active.QuestId):chain?.IsEligible(active.QuestId)==true;
+                request.DisabledReason=started?L("Objetivo pendente.","Objective pending."):L("Veja os requisitos no diário.","Check the requirements in your journal.");
+                choices.Add(request);
+            }
+            DialoguePresenter.ShowWithChoices(_npcData.OpeningLine, choices);
+        }
+
+        private static string L(string pt,string en)=>CindarsHope.Localization.LocalizationService.Text(pt,en);
+
+        private CindarsHope.Quests.NpcChains.NpcChainStepData PersonalRequest()
+        {
+            var service=QuestRuntimeBootstrap.QuestService;
+            if(service==null)return null;
+            foreach(var step in CindarsHope.Quests.NpcChains.NpcQuestChainCatalog.ForNpc(_npcData.NpcId))
+            {
+                var record=service.GetQuestState(step.QuestId);
+                if(record==null || record.State!=(int)CindarsHope.Quests.QuestStateStatus.Completed)return step;
+            }
+            return null;
+        }
+
+        private List<UiDialogueChoice> GiftChoices()
+        {
+            var gifts=new List<UiDialogueChoice>();
+            var added=new HashSet<string>();
+            if(_inventoryManager==null || Gifting.GiftGivingService.Instance==null)return gifts;
+            foreach(var slot in _inventoryManager.Slots)
+            {
+                if(slot==null || slot.IsEmpty || slot.IsEquipped || !Gifting.GiftTasteMatrixData.IsMappedGiftItem(slot.ItemId) ||
+                    !added.Add(slot.ItemId) || !_inventoryManager.TryGetItemData(slot.ItemId,out var item))continue;
+                gifts.Add(new UiDialogueChoice(CindarsHope.Localization.LocalizationService.Display(item.DisplayName)+" ×"+_inventoryManager.GetAmount(slot.ItemId),"give:"+slot.ItemId));
+            }
+            return gifts;
         }
 
         private bool IsBrumdar()
@@ -540,6 +607,19 @@ namespace CindarsHope.NPC
                 return;
             }
 
+            if(choice.ChoiceId!=null && choice.ChoiceId.StartsWith("give:",System.StringComparison.Ordinal))
+            {
+                string item=choice.ChoiceId.Substring(5);
+                if(GiftChoices().Exists(candidate=>candidate.ChoiceId==choice.ChoiceId))
+                {
+                    var result=Gifting.GiftGivingService.Instance.TryGiveGift(_npcData.NpcId,item);
+                    GameEventBus.Publish(new PlayerActionFeedbackEvent(result.Accepted?L("Presente entregue.","Gift given."):
+                        result.Outcome==Gifting.GiftGivingOutcome.RefusedDailyLimit?L("Limite de presentes de hoje atingido.","Today's gift limit has been reached."):L("Presente indisponível.","Gift unavailable.")));
+                }
+                ShowRootShopDialogue();
+                return;
+            }
+
             switch (choice.ChoiceId)
             {
                 case "talk":
@@ -553,6 +633,11 @@ namespace CindarsHope.NPC
                     {
                         ShowRootShopDialogue();
                     }
+                    break;
+
+                case "commerce":
+                    DialoguePresenter.Hide();
+                    ShowShopMenu();
                     break;
 
                 case "buy":
@@ -591,17 +676,27 @@ namespace CindarsHope.NPC
                     BeginCloseInteraction();
                     break;
 
+                case "request":
+                    var personal=PersonalRequest();
+                    if(personal!=null)
+                    {
+                        var service=QuestRuntimeBootstrap.QuestService;
+                        if(service.CanTurnIn(personal.QuestId))service.TurnIn(personal.QuestId);
+                        else QuestRuntimeBootstrap.PersonalRequests?.Offer(personal.QuestId);
+                    }
+                    ShowRootShopDialogue();
+                    break;
+
                 case "gift":
-                    // fable_72: ponto de entrada do ato de dar presente. O seletor de item Giftable do
-                    // inventário é UI diferida (sem seletor reusável no projeto; wiring/Play Mode
-                    // humano). Quando houver seletor, a seleção chama
-                    // GiftGivingService.Instance.TryGiveGift(npcId, itemId) (classifica gosto, aplica
-                    // delta via F26, consome 1 unidade, publica NpcGiftReactionEvent). Por ora, feedback
-                    // honesto por toast; fluxo coberto por testes EditMode.
-                    DialoguePresenter.Hide();
-                    GameEventBus.Publish(new PlayerActionFeedbackEvent(
-                        "Escolha um presente no inventario para oferecer. (Seletor em breve.)"));
-                    BeginCloseInteraction();
+                    var gifts=GiftChoices();
+                    gifts.Add(new UiDialogueChoice(L("Voltar","Back"),"back"));
+                    DialoguePresenter.OnChoiceSelected+=HandleRootShopChoice;
+                    DialoguePresenter.OnClose+=HandleTreeDialogueClosed;
+                    DialoguePresenter.ShowWithChoices(L("Escolha um presente na mochila.","Choose a gift from your bag."),gifts);
+                    break;
+
+                case "back":
+                    ShowRootShopDialogue();
                     break;
 
                 case "exit":
@@ -723,50 +818,8 @@ namespace CindarsHope.NPC
 
         private void ShowShopMenu()
         {
-            if (!_interaction.IsInteracting || _interaction.IsClosing || _shopMenuModal == null || !TryEnsureShopInitialized("ShowShopMenu"))
-            {
-                return;
-            }
-
-            ShopMenuPresenter.OnOptionSelected -= HandleShopMenuOption;
-            ShopMenuPresenter.OnOptionSelected += HandleShopMenuOption;
-            if (_buyPanel != null)
-            {
-                BuyPanelPort.OnBackPressed -= HandlePanelBack;
-                BuyPanelPort.OnBackPressed += HandlePanelBack;
-            }
-
-            if (_sellPanel != null)
-            {
-                SellPanelPort.OnBackPressed -= HandlePanelBack;
-                SellPanelPort.OnBackPressed += HandlePanelBack;
-            }
-            ShopMenuPresenter.Show();
-        }
-
-        private void HandleShopMenuOption(ShopMenuOption option)
-        {
-            ShopMenuPresenter.OnOptionSelected -= HandleShopMenuOption;
-            ShopMenuPresenter.Hide();
-
-            switch (option)
-            {
-                case ShopMenuOption.Buy:
-                    if (!_transactionFacade.TryOpenBuyPanel())
-                    {
-                        BeginCloseInteraction();
-                    }
-                    break;
-                case ShopMenuOption.Sell:
-                    if (!_transactionFacade.TryOpenSellPanel())
-                    {
-                        BeginCloseInteraction();
-                    }
-                    break;
-                case ShopMenuOption.Exit:
-                    BeginCloseInteraction();
-                    break;
-            }
+            if (!_interaction.IsInteracting || _interaction.IsClosing) return;
+            if (!_transactionFacade.TryOpenBuyPanel()) BeginCloseInteraction();
         }
 
         private bool RequiresPersistentBootstrapRebind()
@@ -806,8 +859,9 @@ namespace CindarsHope.NPC
         {
             if (IsThalindra())
                 ShowThalindraQuestShopDialogue();
-            else
-                ShowShopMenu();
+            else if (_npcData != null && _npcData.DialogueTree != null)
+                ShowRootShopDialogue();
+            else BeginCloseInteraction();
         }
 
         private void BeginCloseInteraction()
@@ -875,11 +929,6 @@ namespace CindarsHope.NPC
                 DialoguePresenter.OnClose -= HandleOpeningClosed;
                 DialoguePresenter.OnClose -= HandleClosingClosed;
                 DetachDialogueChoiceHandler();
-            }
-
-            if (_shopMenuModal != null)
-            {
-                ShopMenuPresenter.OnOptionSelected -= HandleShopMenuOption;
             }
 
             if (_buyPanel != null)

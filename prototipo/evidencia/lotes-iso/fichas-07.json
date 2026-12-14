@@ -1,0 +1,199 @@
+[
+  {
+    "id": "enemy_cinder_spitter",
+    "nome": "Cuspidor de Cinza",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_kite_ranged",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_cinder_shade_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cinder_shade_special",
+        "row": 5,
+        "kind": 12,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Cinder Spitter foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_spit (fagulha)  ·  Cusparada Tripla — 3 projéteis em leque + Burn 25%",
+    "desenho": "Besta de tamanho médio com mecanismo de ataque visual óbvio — a garganta inflada é o telegraf. Quadrúpede, placas de cinza endurecida cobrindo o dorso (armadura natural). A garganta infla visivelmente quando carrega o cuspe — de normal para duas vezes o tamanho, brilhando por dentro. A boca então abre e a cinza é disparada. Corpo compacto, pernas curtas, cauda curta.\n\nCores:\n- Corpo/placas: cinza-escuro #5A5048\n- Garganta (normal): cinza-mais-claro #787068\n- Garganta (carregando): laranja brilhante #D05010 expandida\n- Olhos: amarelo-brasa #D09010",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1617",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L260",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L219"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cinder_spitter.png",
+    "ref": 29
+  },
+  {
+    "id": "enemy_cindershard_wyrm",
+    "nome": "Cindershard Wyrm",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 97,
+    "familia": "wing",
+    "movimento": "movement_boss_arena_control",
+    "fatorDeMarcha": 0.860382,
+    "acoes": [
+      {
+        "id": "action_cindershard_wyrm_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cindershard_wyrm_special",
+        "row": 5,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "wyrmRoar",
+        "row": 6,
+        "kind": 9,
+        "element": "fire",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_draconic_void_wyrm_tail_swipe",
+        "row": 7,
+        "kind": 0,
+        "element": "physical",
+        "preparoBaseSeg": 0.65,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BossArenaControl + BossPhaseShift Narração: cria do Sangue da Ruptura — pequena demais para o céu, grande demais para a caverna. Por enquanto. O rugido dela é a primeira vez que o jogo diz a palavra \"dragão\" em voz alta.\nFases: F1 garras e cauda (arcos telegrafados); F2 (66%) Ember Breath em cone + voo curto (FloatingOrbit); F3 (33%) pousa exausta a cada 20s — CoreExposed por 4s.\nDefesas: fraca contra Ice; imune a Fire/Burn; o primeiro rugido aplica Fear (tell). Drops (first-kill): dragon ember scale (material de têmpera única) + receita do scroll Fire Wall.",
+    "ataque": "atk_claw + cauda  ·  F1 garras/cauda · F2 (66%) Sopro de Brasa atk_breath cone + voo curto · F3 (33%) pousa exausta, CoreExposed 4s",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L597",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L313"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cindershard_wyrm.png",
+    "ref": 30
+  },
+  {
+    "id": "enemy_clockwork_guard",
+    "nome": "Guarda de Corda",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_construct_sentry_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_construct_sentry_special",
+        "row": 5,
+        "kind": 2,
+        "element": "physical",
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Clockwork Guard foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slash (lâmina embutida)  ·  Rotina de Supressão — atk_flurry 3 golpes em ritmo mecânico exato",
+    "desenho": "Constructo humanoide de engrenagens. Corpo de metal antigo — não moderno, não steampunk chamativo, mas tecnologia arcana esquecida. Engrenagens visíveis nos ombros e joelhos. Passos mecânicos e lentos. Olhos são dois cristais azuis encaixados no elmo. Segura uma alabarda de metal envelhecido.\n\nCores:\n- Corpo: bronze-escuro #8A6030 / cobre oxidado #6A7040\n- Engrenagens expostas: cobre #9A6820\n- Cristais (olhos): azul-arcano #4080C0\n- Alabarda: metal escuro #505048",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1673",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L282",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L166"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/clockwork_guard.png",
+    "ref": 31
+  },
+  {
+    "id": "enemy_coldcult_preacher",
+    "nome": "Cold Cult Preacher",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_coldcult_preacher_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_coldcult_preacher_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_coldcult_preacher_special",
+        "row": 6,
+        "kind": 12,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Humanoid — Medium/Caster — CasterKeepAway — nova de frio + cântico de chill — silêncio — converte os perdidos à fome de Husinord; conjurador-líder do culto.",
+    "ataque": "atk_cast (frio)  ·  Canto de Husinord — TelegraphedAoE Chill + chama reforço",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L213",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L287"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/coldcult_preacher.png",
+    "ref": 32
+  }
+]

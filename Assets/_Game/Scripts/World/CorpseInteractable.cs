@@ -15,13 +15,14 @@ namespace CindarsHope.World
         private Corpse _corpse;
         private CorpseRecoveryManager _recoveryManager;
 
-        public string InteractionPrompt => "Press E to recover items";
+        public string InteractionPrompt => CindarsHope.Localization.LocalizationService.Text("Recuperar pertences","Recover belongings");
+        public void BindPresenter(MonoBehaviour presenter) => _uiController=presenter;
 
         public bool CanInteract(GameObject interactor)
         {
             return isActiveAndEnabled
                 && _corpse != null
-                && _corpse.Status == CorpseStatus.Active;
+                && (_corpse.Status == CorpseStatus.Active || _corpse.Status == CorpseStatus.PartiallyRecovered);
         }
 
         public void Initialize(Corpse corpse, CorpseRecoveryManager recoveryManager)
@@ -33,7 +34,7 @@ namespace CindarsHope.World
 
         public void Interact(GameObject interactor)
         {
-            if (_corpse == null || _corpse.Status != CorpseStatus.Active)
+            if (!CanInteract(interactor))
             {
                 return;
             }

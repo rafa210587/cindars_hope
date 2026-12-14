@@ -1,0 +1,180 @@
+[
+  {
+    "id": "enemy_cave_mite",
+    "nome": "Ácaro da Fenda",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_tiny",
+    "alturaPx": 25,
+    "familia": "crawler",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.9097920000000002,
+    "acoes": [
+      {
+        "id": "action_verdant_mite_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_verdant_mite_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Cave Mite foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_bite (veneno leve)  ·  Mordida Séptica — DebuffStrike Poison garantido 3s",
+    "desenho": "Inseto minúsculo que mal distingue-se individualmente — perigoso em grupos. Corpo oval achatado, marrom-cinzento, 6 patas curtas que se movem rapidamente. Cabeça quase inexistente — apenas mandíbulas apontadas para frente. Olhos compostos minúsculos com um único pixel branco de reflexo. O design inteiro tem que funcionar em 16×16 — priorize silhueta de inseto reconhecível.\n\nCores:\n- Corpo: cinza-pedra #5A5450 / marrom-escuro #3A2A20\n- Patas: marrom-claro #6A5040\n- Olhos: branco com 1 pixel #F0F0F0\nLeitura: swarm frágil.",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1108",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L81",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L196"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cave_mite.png",
+    "ref": 24
+  },
+  {
+    "id": "enemy_cave_mite_queen",
+    "nome": "Cave Mite Queen",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "crawler",
+    "movimento": "movement_boss_arena_control",
+    "fatorDeMarcha": 0.7698240000000002,
+    "acoes": [
+      {
+        "id": "action_cave_mite_queen_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cave_mite_queen_special",
+        "row": 5,
+        "kind": 9,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "miteBrood",
+        "row": 6,
+        "kind": 10,
+        "element": "poison",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BossArenaControl Narração: quando os ácaros somem dos níveis de cima, é porque a Rainha está com fome. O primeiro boss é uma mãe — o jogo inteiro vai rimar com isso mais tarde. Fases (modelo F05): F1 spawn de mites + investidas lentas; F2 (66%) Acid Spray em cone; F3 (33%) frenesi (+30% velocidade).\nDefesas: fraca contra Fire; imune a ConfusionLite. Janela: 2.5s após cada Acid Spray. Drops (first-kill): receita de cozinha + essência da banda garantida.",
+    "ataque": "atk_bite  ·  F1 Ninhada atk_summon mites + investidas · F2 (66%) Jato Ácido atk_breath toxic · F3 (33%) Frenesi atk_buff +30% vel",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L233",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L248"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cave_mite_queen.png",
+    "ref": 25
+  },
+  {
+    "id": "enemy_chromatic_hoardling",
+    "nome": "Chromatic Hoardling",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_treasure_idle_ambush",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_chromatic_hoardling_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_chromatic_hoardling_special",
+        "row": 5,
+        "kind": 6,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.45,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Aberration — Small/Ambush — TreasureIdleAmbush — bote de baú-mímico — qualquer (após revelado) — atrai os gananciosos; armadilha solitária junto a tesouro.",
+    "ataque": "atk_bite  ·  Bote-Mímico — atk_leap do idle + stagger",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L262",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L330"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/chromatic_hoardling.png",
+    "ref": 27
+  },
+  {
+    "id": "enemy_cinder_shade",
+    "nome": "Cinder Shade",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_hazard_lure",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_cinder_shade_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cinder_shade_special",
+        "row": 5,
+        "kind": 12,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: HazardLure 3.0 t/s Narração: o que sobra de quem dormiu perto da rocha quente demais. Não quer te matar — quer te apresentar ao fogo, como apresentaram a ele.\nAtaques: Ash Grasp (puxa o jogador 1 tile na direção do hazard mais próximo; tell 0.9s).\nDefesas: fraco contra Radiant e Silver; imune a Burn.\nComportamento: recua POR CIMA de hazards (flutua); manobra para pôr lava entre vocês.",
+    "ataque": "atk_claw (cinza)  ·  Agarrar de Cinzas — DebuffStrike que puxa 1 tile p/ hazard (delta pull)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L545",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L301"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cinder_shade.png",
+    "ref": 28
+  }
+]

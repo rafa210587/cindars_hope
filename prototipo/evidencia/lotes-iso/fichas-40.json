@@ -1,0 +1,190 @@
+[
+  {
+    "id": "enemy_veilkin_pyromancer",
+    "nome": "Veilkin Pyromancer",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_veilkin_pyromancer_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_pyromancer_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_pyromancer_special",
+        "row": 6,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CasterKeepAway 2.6 t/s Narração: entre os Veilkin, os que estudaram fogo dizem que apenas \"traduzem\" a caverna. A caverna, aqui, fala alto.\nAtaques: Flame Lance (linha, cast 1.0s); Fire Wall (parede de 3 tiles por 4s, cd 14s).\nDefesas: fraco contra interrupt e Ice.\nComportamento: corta rotas com paredes e recasta por trás delas.",
+    "ataque": "atk_cast (Lança de Chama, linha)  ·  Muralha de Fogo — hazard em linha 3 tiles/4s (delta hazard-zone)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L554",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L302"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/veilkin_pyromancer.png",
+    "ref": 166
+  },
+  {
+    "id": "enemy_veilkin_skirmisher",
+    "nome": "Veilkin Skirmisher",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_circle_strafe",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_veilkin_skirmisher_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_skirmisher_special",
+        "row": 5,
+        "kind": 7,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.35,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CircleStrafe 3.6 t/s Narração: elfos do Véu que seguiram os segredos fundo demais — e agora servem ao que encontraram. Lutam como quem dança uma lembrança.\nAtaques: Twin Blades (combo de 2); Veil Step (blink curto de 2 tiles, cd 7s).\nDefesas: fraco contra Light e Fire; resiste Shadow.\nComportamento: orbita e pica; blinka ao ser focado.",
+    "ataque": "atk_slash  ·  Passo do Véu — atk_blink 2 tiles ao ser focado",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L415",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L278"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/veilkin_skirmisher.png",
+    "ref": 167
+  },
+  {
+    "id": "enemy_veilkin_voidassassin",
+    "nome": "Veilkin Void-Assassin",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_phase_short_blink",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_veilkin_voidassassin_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_voidassassin_special",
+        "row": 5,
+        "kind": 7,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.35,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Humanoid — Medium/Chaser — PhaseShortBlink — backstab por blink — revelar/AoE — elite do Véu que bebeu o silêncio profundo; assassino que reposiciona, elite de pack.",
+    "ataque": "atk_slash  ·  Backstab do Silêncio — atk_blink + Silence 2s",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L279",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L349"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/veilkin_voidassassin.png",
+    "ref": 168
+  },
+  {
+    "id": "enemy_veilkin_witch",
+    "nome": "Veilkin Witch",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_veilkin_witch_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_witch_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_witch_special",
+        "row": 6,
+        "kind": 10,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CasterKeepAway + PhaseShortBlink Narração: uma estudiosa que parou de fazer perguntas porque começou a receber respostas. Suas cópias riem meio segundo atrasadas.\nAtaques: Shadow Volley (3 projéteis); Mirror Veil (2 cópias ilusórias de 1 HP, cd 15s); Hex (dano do jogador -15% por 4s).\nDefesas: frágil quando encontrada. Janela: 2.5s quando o Mirror Veil quebra.",
+    "ataque": "atk_cast  ·  S1 Véu Espelhado — atk_summon 2 cópias 1 HP (delta decoy) · S2 Hex — DebuffStrike Weakness -15% dano",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L475",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L291"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/veilkin_witch.png",
+    "ref": 169
+  }
+]

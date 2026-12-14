@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using System;
 using System.Collections.Generic;
 using CindarsHope.Gameplay.Input;
@@ -82,40 +83,26 @@ namespace CindarsHope.Farm
             }
         }
 
+        private Vector2 _scroll;
+
         internal void OnGUI(int plotIndex, FarmPlotState state)
         {
-            if (ActiveMenuPlot != _owner)
-            {
-                return;
-            }
+            if (ActiveMenuPlot != _owner) return;
+            CindarsHope.Core.FieldDialog.Draw(LocalizationService.Text($"Canteiro {plotIndex}", $"Plot {plotIndex}"),
+                LocalizationService.Text("DORNÉCIA  /  FAZENDA","DORNECIA  /  FARM"),
+                Mathf.Min(560, 220 + 47 * _menuActions.Count), ref _scroll, DrawActions, CloseMenu);
+        }
 
-            CindarsHope.Core.MenuGuiStyle.Apply();
-            var screenPosition = _owner.GetMenuScreenPositionInternal();
-            var width = 260f;
-            var height = Mathf.Clamp(70f + _menuActions.Count * 26f, 90f, 260f);
-            var rect = new Rect(screenPosition.x - width * 0.5f, screenPosition.y - height, width, height);
-            GUILayout.BeginArea(rect, GUI.skin.window);
-            GUILayout.Label($"Plot {plotIndex}: {state}");
-
-            if (_menuActions.Count == 0)
+        private void DrawActions()
+        {
+            for (int index=0; index<_menuActions.Count; index++)
             {
-                GUILayout.Label(string.IsNullOrWhiteSpace(_feedback) ? "Sem acao disponivel." : _feedback);
+                if (!CindarsHope.Core.FieldDialog.ActionRow(LocalizationService.Display(_menuActions[index].Label), index==_selectedMenuIndex)) continue;
+                _selectedMenuIndex=index;
+                ExecuteSelectedMenuAction();
+                break;
             }
-            else
-            {
-                for (var index = 0; index < _menuActions.Count; index++)
-                {
-                    GUILayout.Label(index == _selectedMenuIndex ? $"> {_menuActions[index].Label}" : $"  {_menuActions[index].Label}");
-                }
-            }
-
-            if (!string.IsNullOrWhiteSpace(_feedback))
-            {
-                GUILayout.Space(4f);
-                GUILayout.Label(_feedback);
-            }
-
-            GUILayout.EndArea();
+            if (!string.IsNullOrWhiteSpace(_feedback)) CindarsHope.Core.FieldDialog.Note(LocalizationService.Display(_feedback));
         }
 
         internal void OpenMenu(FarmPlotState state)

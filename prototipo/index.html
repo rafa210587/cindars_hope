@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151d19">
+  <title>Cindar’s Hope · Vaalara</title>
+  <script defer src="redesenho-criaturas.js"></script>
+<script defer src="bestia-frente.js"></script>
+<script defer src="bestia-norte.js"></script>
+<script defer src="movimento-arcanos.js"></script>
+<script defer src="movimento-bipedes.js"></script>
+<script defer src="movimento-feras.js"></script>
+<script defer src="bestiario-b.js"></script>
+  <script defer src="chefes-animados.js"></script><script defer src="criaturas-lote-b.js"></script>
+  <script defer src="bipedes-13.js"></script>
+  <script defer src="feras-13.js"></script>
+  <script defer src="misticos-13.js"></script>
+  <link rel="icon" href="referencias/icone.png" type="image/png">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="caderno.css">
+  <script defer src="idioma-catalogo.js"></script><script defer src="idioma.js"></script>
+  <script defer src="itens-vaalara.js"></script>
+  <script defer src="procedencia.js"></script><script defer src="bau-pilhas.js"></script>
+  <script defer src="oficio-visual.js"></script><script defer src="magias-visuais.js"></script><script defer src="golpes-corporais.js"></script><script defer src="aldeia-dados.js"></script><script defer src="rotinas-cidade.js"></script><script defer src="piloto-catalogo.js"></script><script defer src="equipamento-jogo.js"></script><script defer src="aventura-dados.js"></script>
+  <script defer src="mercador-caverna.js"></script><script defer src="interiores-programa.js"></script><script defer src="aldeia.js"></script><script defer src="galerias-fungicas.js"></script><script defer src="galerias-gelo.js"></script><script defer src="galerias-profundas.js"></script><script defer src="biomas-caverna.js"></script><script defer src="encontros-caverna.js"></script><script defer src="populacao-caverna.js"></script><script defer src="piso-caverna.js"></script><script defer src="escala-criaturas.js"></script><script defer src="criaturas-fichas.js"></script><script defer src="criaturas-lotes-iso.js"></script><script defer src="criaturas-isometricas.js"></script><script defer src="criaturas-animadas.js"></script><script defer src="matrizes-inimigos.js"></script><script defer src="taticas-inimigos.js"></script><script defer src="aventura.js"></script>
+  <script defer src="mochila.js"></script><script defer src="marcas.js"></script><script defer src="estado.js"></script><script defer src="mundo-dados.js"></script>
+  <script defer src="arcos-visuais.js"></script><script defer src="arqueiro-corpo.js"></script><script defer src="arsenal-visual.js"></script><script defer src="personagem-quadros.js"></script><script defer src="personagem-animado.js"></script>
+  <script defer src="piloto-tecnicas.js"></script><script defer src="piloto-corpo.js"></script><script defer src="piloto-elementos.js"></script><script defer src="piloto-arte.js"></script><script defer src="gestos-equipados.js"></script><script defer src="heroi-equipado.js"></script>
+  <script defer src="enderecos-cidade.js"></script><script defer src="avenidas-cidade.js"></script><script defer src="ambiente-animado.js"></script><script defer src="trajeto-atendentes.js"></script><script defer src="elenco-articulado.js"></script><script defer src="habitantes-animados.js"></script><script defer src="sobrevivencia-visual.js"></script><script defer src="poderes-visuais.js"></script><script defer src="combate-animado.js"></script>
+  <script defer src="fazenda-componentes-dados.js"></script><script defer src="fazenda-componentes.js"></script><script defer src="interiores-fazenda/coop.js"></script><script defer src="interiores-fazenda/barn.js"></script><script defer src="interiores-fazenda/cheese.js"></script><script defer src="interiores-fazenda/wine.js"></script><script defer src="interiores-fazenda.js"></script><script defer src="fazenda-visual.js"></script><script defer src="interiores-urbanos.js"></script><script defer src="barraca-festival.js"></script><script defer src="corpos-mundo.js"></script><script defer src="cidade-componentes-dados.js"></script><script defer src="passarela-mascara.js"></script><script defer src="cidade-silhuetas.js"></script><script defer src="cidade-bosques.js"></script><script defer src="cidade-canteiros-editaveis.js"></script><script defer src="cidade-detalhes-editaveis.js"></script><script defer src="cidade-ruas-editaveis.js"></script><script defer src="cidade-alpha.js"></script><script defer src="vento-cidade.js"></script><script defer src="cidade-componentes.js"></script><script defer src="arte-hd/manifesto.js?v=3"></script><script defer src="mundo.js"></script><script defer src="retratos.js"></script><script defer src="retratos-feicoes.js"></script>
+  <script defer src="visor-poderes.js"></script><script defer src="som.js"></script><script defer src="atlas-vaalara.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top" hidden>
+    <button class="brand" id="brand" aria-label="Voltar ao título"><span class="sigil" aria-hidden="true">✥</span> Cindar’s Hope</button>
+    <span class="header-rule"></span><span class="version">Protótipo jogável</span>
+    <nav><button id="jump">Ir direto para <span>↗</span></button><button id="journal">Anotações</button><button id="settings" aria-label="Menu e controles" title="Menu e controles">☰</button></nav>
+  </header>
+  <main id="title">
+    <div class="landscape" aria-hidden="true"><div class="title-vista"><i></i></div></div>
+    <div class="title-content">
+      <div class="eyebrow"><i></i> Vaalara <i></i></div>
+      <h1>Cindar’s<br><em>Hope</em></h1>
+      <nav class="title-actions" aria-label="Menu inicial">
+        <button class="primary" id="start">Iniciar campanha <span>→</span></button>
+        <small id="save-summary" hidden></small>
+        <button id="new-title" hidden>Nova campanha</button>
+        <label class="language-choice"><span>Idioma</span><select id="title-language" data-language-choice translate="no"><option value="pt-BR">Português</option><option value="en">English</option></select></label>
+        <button id="secondary">Escolher jornada de teste</button>
+        <button data-panel="animation">Comparar animações</button>
+        <button data-panel="controls">Controles</button>
+        <button data-panel="system">Som e tela</button>
+      </nav>
+    </div>
+    <div class="atlas-caption"><div><small>Dornécia</small><strong>Estrada para Cindar’s Hope</strong></div></div>
+  </main>
+  <main id="game" hidden>
+    <div id="stage">
+      <canvas id="world" tabindex="0" aria-label="Mundo explorável, use WASD ou setas para andar e E para interagir"></canvas>
+      <div class="world-head">
+        <div class="region"><small>Dornécia</small><strong id="place"></strong></div>
+        <button class="calendar glass" data-panel="calendar"><span id="date"></span><em id="time"></em></button>
+      </div>
+      <button id="quest-hud" data-panel="quests" class="glass" hidden><strong></strong><small></small></button>
+      <div id="tutorial" hidden><button id="dismiss" aria-label="Fechar dica">×</button><small>Primeiros passos</small><strong>Conheça sua fazenda</strong><p>Use WASD ou as setas para caminhar. Aproxime-se dos canteiros e pressione E para cultivar.</p></div>
+      <div class="world-foot"><div class="vitals glass"><small id="rank"></small><small id="saveWarning" role="alert" hidden></small><div id="meters"></div></div><div id="quickHud" class="glass" hidden></div>
+      <button id="interact" class="glass"><kbd>E</kbd><span id="near">Interagir</span></button></div>
+    </div>
+    <div id="touchStatus"></div>
+    <div id="touchDeck" aria-label="Controles por toque">
+      <div id="moveStick" role="group" aria-label="Direcional. Arraste para caminhar e solte para parar."><span></span></div>
+      <div id="touchActions">
+        <button data-touch-action="light">Atacar</button><button data-touch-action="magic">Magia</button>
+        <button data-touch-action="block" aria-label="Segure para defender de frente">Guarda</button><button data-touch-action="dodge" aria-label="Dash direcional">Dash</button>
+        <button data-panel="battle">Golpes</button>
+        <div id="touchSkills" role="group" aria-label="Habilidades equipadas" hidden></div>
+      </div>
+    </div>
+    <footer class="dock"><details id="dockMenus" open><summary>Menus do jogo</summary><div id="tools"></div></details><button id="testBack" hidden>Voltar à campanha ↩</button><button class="gold" data-panel="inventory">◈ <span id="gold"></span></button></footer>
+  </main>
+  <div id="shade" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <header><div><small id="panelTag"></small><h2 id="panelTitle"></h2></div><button id="close" class="cross" aria-label="Fechar">×</button></header>
+    <div id="panelBody"></div>
+  </section></div>
+  <output id="toast" aria-live="polite" hidden></output>
+  <noscript>Ative o JavaScript para jogar Cindar’s Hope.</noscript>
+</body></html>

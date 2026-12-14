@@ -1,0 +1,181 @@
+[
+  {
+    "id": "enemy_crystal_hound",
+    "nome": "Crystal Hound",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "beast",
+    "movimento": "movement_pack_leader",
+    "fatorDeMarcha": 0.9072000000000001,
+    "acoes": [
+      {
+        "id": "action_crystal_hound_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_crystal_hound_special",
+        "row": 5,
+        "kind": 4,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Beast — Medium/Chaser — PackLeader — bote de presa-de-gelo (lidera o bando) — contundente — caça em pares a serviço do culto; líder de pack de feras.",
+    "ataque": "atk_bite (presa-de-gelo, slow 1s)  ·  Uivo Cristalino — atk_buff do par (PackLeader)",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L207",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L285"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/crystal_hound.png",
+    "ref": 41
+  },
+  {
+    "id": "enemy_crystal_leaper",
+    "nome": "Saltador Cristalino",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "hover",
+    "movimento": "movement_leaper",
+    "fatorDeMarcha": 0.7047,
+    "acoes": [
+      {
+        "id": "action_crystal_hound_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_crystal_hound_special",
+        "row": 5,
+        "kind": 4,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Crystal Leaper foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw  ·  Bote Presa-de-Gelo — atk_leap + Chill 40%",
+    "desenho": "Criatura angular, quase geométrica. Corpo como um cristal que ganhou pernas — 4 pernas longas e pontiagudas saindo de um núcleo hexagonal. Quando está parado, parece uma formação cristalina do ambiente (camuflagem). Quando se move, revela a postura de ataque de salto.\n\nCores:\n- Corpo/cristal: azul-médio #6090C0 translúcido\n- Bordas: azul-escuro #2A5080\n- Núcleo: branco-azulado brilhante #C0E0FF\n- Pernas: azul-transparente apontado",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1433",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L229",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L200"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/crystal_leaper.png",
+    "ref": 42
+  },
+  {
+    "id": "enemy_cultist_zealot",
+    "nome": "Cultist Zealot",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_cultist_zealot_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cultist_zealot_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cultist_zealot_special",
+        "row": 6,
+        "kind": 4,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CasterKeepAway 2.6 t/s Narração: voz mansa, faca suja. O zelote não grita dogma — sussurra promessas, e a Pedra Negra sussurra de volta.\nAtaques: Blackstone Bolt (cast 0.9s; Corruption 10%); Dark Ward (escudo de 20 HP num aliado, cd 12s).\nDefesas: fraco contra interrupt; Radiant ×1.5.\nComportamento: sacrifica Shamblers para se curar (ritual com tell de 1.2s).",
+    "ataque": "atk_cast (Blackstone Bolt, Corruption 10%)  ·  Guarda Sombria — atk_buff escudo 20 HP num aliado (delta buff-aliado)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L450",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L282"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cultist_zealot.png",
+    "ref": 43
+  },
+  {
+    "id": "enemy_deep_angler",
+    "nome": "Deep Angler",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_hazard_lure",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_deep_angler_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_deep_angler_special",
+        "row": 5,
+        "kind": 6,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.45,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: HazardLure 2.4 t/s Narração: aquela luzinha dourada ao longe, idêntica a um baú? Pisca num ritmo ligeiramente errado. Quem percebe vive; quem corre, alimenta.\nAtaques: Bite devastador sobre quem cai na isca.\nDefesas: fraco contra AoE (revela a silhueta).\nComportamento: a \"luz\" imita loot a distância; recua mantendo a isca entre vocês.",
+    "ataque": "atk_bite (devastador)  ·  Isca Luminosa — a \"luz\" imita loot; quem chega leva o bote (atk_leap da emboscada; lure via HazardLure)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L786",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L344"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/deep_angler.png",
+    "ref": 44
+  }
+]

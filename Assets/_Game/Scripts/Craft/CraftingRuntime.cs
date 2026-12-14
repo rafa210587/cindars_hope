@@ -13,9 +13,9 @@ using UnityEngine;
 namespace CindarsHope.Craft
 {
     [DisallowMultipleComponent]
-    public sealed class CraftingRuntime : MonoBehaviour, ISalvageRecipeProvider
+    public sealed partial class CraftingRuntime : MonoBehaviour, ISalvageRecipeProvider
     {
-        private const string PocketStationId = "player_pocket";
+        public const string PocketStationId = "player_pocket";
 
         /// <summary>
         /// Static registry of active CraftingRuntime instances.
@@ -129,6 +129,80 @@ namespace CindarsHope.Craft
             _staminaManager = staminaManagerRef as StaminaManager;
         }
 
+        public IReadOnlyList<WorkshopLedgerEntry> WorkshopStations =>
+            _recipeDatabase?.WorkshopStations ?? Array.Empty<WorkshopLedgerEntry>();
+
+        public bool IsFarmWorkshop(CraftingStation station)
+        {
+            foreach(var entry in WorkshopStations)
+                if(entry.StationId==station?.StationInstanceId)return true;
+            return false;
+        }
+
+        public int UpgradePrice(CraftingStation station) =>
+            !IsFarmWorkshop(station) || station.StationLevel>=_recipeDatabase.MaxWorkshopLevel
+                ? 0 : station.StationLevel*_recipeDatabase.GoldPerLevel;
+        public string UpgradeMaterialId=>_recipeDatabase.UpgradeMaterialId;
+        public int UpgradeMaterialAmount=>_recipeDatabase.UpgradeMaterialAmount;
+
+        private bool _upgrading;
+        public bool HasResearch(CraftingStation station,RecipeDataSO recipe)
+        {
+            return IsFarmWorkshop(station) && station.StationType==WorkshopType.Workbench &&
+                recipe!=null && recipe.RequiredStationType==station.StationType && recipe.ResearchStationLevel>0 &&
+                recipe.ResearchGold>0 && !CindarsHope.Crafting.CraftingRecipeGate.IsRecipeUnlocked(recipe.RequiredRecipeUnlockId);
+        }
+
+        public bool TryStudyRecipe(CraftingStation station,RecipeDataSO recipe,PlayerManager wallet)
+        {
+            var unlocks=CindarsHope.Crafting.RecipeUnlockService.Active;
+            if(wallet==null || unlocks==null || !HasResearch(station,recipe) ||
+               station.StationLevel<recipe.ResearchStationLevel || !wallet.TryStageGoldMutation(-recipe.ResearchGold,out var token))return false;
+            if(unlocks.Unlock(recipe.RequiredRecipeUnlockId))
+            {
+                if(wallet.TryCommitGoldMutation(token))return true;
+                unlocks.Clear(recipe.RequiredRecipeUnlockId);
+            }
+            wallet.TryRollbackGoldMutation(token);
+            return false;
+        }
+
+        public bool TryUpgradeWorkshop(CraftingStation station,PlayerManager wallet)
+        {
+            int cost=UpgradePrice(station);
+            if(_upgrading || cost<=0 || wallet==null || _inventoryManager==null ||
+               !_inventoryManager.TryPrepareRemoval(UpgradeMaterialId,UpgradeMaterialAmount,out var materials))return false;
+            if(!wallet.TryStageGoldMutation(-cost,out var token))return false;
+            _upgrading=true;
+            bool removed=false,paid=false;
+            var levels=new Dictionary<CraftingStation,int>();
+            try
+            {
+                removed=_inventoryManager.TryCommitRemoval(materials,false);
+                if(!removed)return false;
+                int level=station.StationLevel+1;
+                foreach(var entry in WorkshopStations)
+                {
+                    var target=GetOrCreateStation(entry.StationId,entry.StationType);
+                    levels[target]=target.StationLevel;
+                    target.StationLevel=level;
+                }
+                paid=wallet.TryCommitGoldMutation(token);
+                if(paid)_inventoryManager.PublishCommittedInventoryChange(materials.ItemId,-materials.Quantity);
+                return paid;
+            }
+            finally
+            {
+                if(!paid)
+                {
+                    foreach(var previous in levels)previous.Key.StationLevel=previous.Value;
+                    if(removed)_inventoryManager.TryRestoreRemoval(materials,false);
+                    wallet.TryRollbackGoldMutation(token);
+                }
+                _upgrading=false;
+            }
+        }
+
         public CraftingStation GetOrCreateStation(string stationInstanceId, WorkshopType stationType)
         {
             if (!IsInitialized || string.IsNullOrWhiteSpace(stationInstanceId))
@@ -161,10 +235,7 @@ namespace CindarsHope.Craft
 
             foreach (var recipe in _recipeDatabase.All)
             {
-                if (recipe != null && recipe.RequiredStationType == stationType &&
-                    (recipe.IsUnlockedByDefault ||
-                     CindarsHope.Crafting.CraftingRecipeGate.IsRecipeUnlocked(
-                         recipe.RequiredRecipeUnlockId)))
+                if (recipe != null && recipe.AcceptsStation(stationType))
                 {
                     recipes.Add(recipe);
                 }
@@ -182,6 +253,12 @@ namespace CindarsHope.Craft
             LivingForgeCraftSelection livingForgeSelection,
             out string failureReason)
         {
+            return StartBatch(station,recipe,livingForgeSelection,1,out failureReason);
+        }
+
+        private bool StartBatch(CraftingStation station, RecipeDataSO recipe, LivingForgeCraftSelection livingForgeSelection,
+            int quantity, out string failureReason)
+        {
             if (station == null)
             {
                 failureReason = "Station is unavailable.";
@@ -190,10 +267,9 @@ namespace CindarsHope.Craft
 
             // fable_47 (follow-up 2): CraftTimeReduction derivada (F18) reduz a duração efetiva do
             // job. Fonte única exposta pelo PlayerVitalsApplier; multiplicador puro e testável.
-            var reduction = PlayerVitalsApplier.CraftTimeReductionSource?.Invoke() ?? 0f;
-            var craftTimeMultiplier = DerivedFollowupFormulas.CraftTimeMultiplier(reduction);
+            var craftTimeMultiplier = CraftTimeMultiplier();
 
-            int baseStaminaCost = recipe != null ? recipe.StaminaCost : 0;
+            int baseStaminaCost = recipe != null ? checked(recipe.StaminaCost * quantity) : 0;
             int staminaCost = WorkStaminaCostModifierProvider.PreviewCost(
                 WorkStaminaChannel.Crafting, baseStaminaCost,
                 transform.position.x, transform.position.y, station.StationInstanceId);
@@ -208,7 +284,7 @@ namespace CindarsHope.Craft
                 CraftedItemDurabilityProvider.CurrentBonus,
                 InitializeCraftedItemDurability, livingForgeSelection,
                 _craftingSkillState, livingForgeRank,
-                _craftingSkillState?.CurrentDayIndex ?? 1);
+                _craftingSkillState?.CurrentDayIndex ?? 1, quantity);
         }
 
         public bool TryCollect(CraftingStation station, out string failureReason)

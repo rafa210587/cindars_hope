@@ -1,0 +1,220 @@
+[
+  {
+    "id": "enemy_abyssal_riftstalker",
+    "nome": "Espreitador da Fenda Abissal",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_abyssal_lurker_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_abyssal_lurker_special",
+        "row": 5,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "riftPounce",
+        "row": 6,
+        "kind": 7,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "riftClaw",
+        "row": 7,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Abyssal Riftstalker foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw  ·  Bote do Rift — atk_blink + Bleed",
+    "desenho": "Silhueta: predador médio esguio, membros longos, corpo recortado do escuro.\nCores: negro-abissal, contorno roxo, olhos sem brilho.\nAnimações: esgueirar, abrir fenda, investir pela fenda (blink), corte.\nLeitura: caçador que teleporta pelo abismo.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L437",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L176"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/abyssal_riftstalker.png",
+    "ref": 11
+  },
+  {
+    "id": "enemy_abyssal_void_reaver",
+    "nome": "Ceifador do Vazio Abissal",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_abyssal_gatekeeper_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_abyssal_gatekeeper_special",
+        "row": 5,
+        "kind": 10,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "reaverPhaseRend",
+        "row": 6,
+        "kind": 11,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "reaverSlash",
+        "row": 7,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Abyssal Void Reaver foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slash (garra-foice)  ·  Rasgo de Fase — atk_charge (MultiHitCharge) + ConfusionLite 2s",
+    "desenho": "Silhueta: aberração grande e imponente, dois braços-lâmina de energia, fendas rasgando o tronco.\nCores: preto, roxo-vazio intenso, brasa fria azul nas feridas.\nAnimações: idle pesado, sweep duplo telegrafado, investida, vulnerável após combo.\nLeitura: elite bruiser — telegraph longo.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L443",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L177"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/abyssal_void_reaver.png",
+    "ref": 12
+  },
+  {
+    "id": "enemy_ash_crawler",
+    "nome": "Rastejante de Cinza",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "crawler",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.8748000000000001,
+    "acoes": [
+      {
+        "id": "action_ash_crawler_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ash_crawler_special",
+        "row": 5,
+        "kind": 11,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Ash Crawler foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (pinça)  ·  Investida em Chamas — atk_charge + Burn 25%",
+    "desenho": "Quadrúpede coberto de cinza — não como cor, como substância acumulada. O animal original (provavelmente um lagarto grande ou réptil) está completamente encoberto por camadas de cinza volcânica endurecida. A silhueta é irregular, empoeirada, quase indistinguível do chão de cinza quando parado. Deixa rastro escuro no chão. Quando abre a boca para atacar, a cinza racha e revela o vermelho-vivo interno.\n\nCores:\n- Exterior (cinza): cinza-quente #706860 com variações #807870\n- Interior/boca: vermelho-brasa #C03010\n- Rastro no chão: cinza-escuro #504840\n- Olhos: laranja mínimo visível #C06010",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1578",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L248",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L198"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ash_crawler.png",
+    "ref": 13
+  },
+  {
+    "id": "enemy_ashwing_matriarch",
+    "nome": "Ashwing Matriarch",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "wing",
+    "movimento": "movement_floating_orbit",
+    "fatorDeMarcha": 0.860382,
+    "acoes": [
+      {
+        "id": "action_ashwing_matriarch_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ashwing_matriarch_special",
+        "row": 5,
+        "kind": 6,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.45,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "ashStorm",
+        "row": 6,
+        "kind": 9,
+        "element": "ash",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: FloatingOrbit 3.4 t/s Narração: a senhora dos céus baixos da caverna. O ninho dela tem um ovo frio — e isso é uma história para outra hora (e outra quest).\nAtaques: Dive Talon (mergulho telegrafado); Ash Storm (cegueira leve 1s em área).\nDefesas: fraca contra Bow e charged enquanto voa baixo. Janela: 3s após o mergulho.",
+    "ataque": "atk_claw  ·  S1 Garra em Mergulho — atk_leap aéreo telegrafado (janela 3s pós-mergulho) · S2 Tempestade de Cinza — TelegraphedAoE cegueira 1s",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L581",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L311"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ashwing_matriarch.png",
+    "ref": 14
+  }
+]

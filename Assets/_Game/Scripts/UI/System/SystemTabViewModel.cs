@@ -53,7 +53,7 @@ namespace CindarsHope.UI.SystemTab
         public bool CanSave => true;
 
         /// <summary>Carregar habilitado apenas quando existe arquivo de save.</summary>
-        public bool CanLoad => _probe != null && _probe.HasSave;
+        public bool CanLoad => _probe != null && (_probe.HasSave || _probe.HasBackup);
 
         public SystemConfirmState ConfirmState { get; private set; } = SystemConfirmState.None;
 
@@ -137,6 +137,8 @@ namespace CindarsHope.UI.SystemTab
         }
 
         /// <summary>Texto da data do backup para a oferta de restauracao (CA-6).</summary>
+        public string BackupDateLabel => _probe?.BackupDateLabel ?? string.Empty;
+
         public string BackupOfferMessage()
         {
             var date = _probe != null ? _probe.BackupDateLabel : string.Empty;

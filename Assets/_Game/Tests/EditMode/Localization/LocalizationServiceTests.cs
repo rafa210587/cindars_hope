@@ -32,6 +32,71 @@ namespace CindarsHope.Tests.EditMode.Localization
             LocalizationStringTable.OverrideForTests(null);
         }
 
+        [Test]
+        public void LanguageChoice_ChangesKeyedAndAuthoredTextAndPersistsOutsideTheCampaign()
+        {
+            const string preference = "CindarsHope.Language";
+            var original = LocalizationService.Language;
+            bool hadPreference = UnityEngine.PlayerPrefs.HasKey(preference);
+            int changes = 0;
+            void Changed() => changes++;
+            LocalizationStringTable.OverrideForTests(null);
+            try
+            {
+                LocalizationService.SetLanguage("pt-BR");
+                LocalizationService.LanguageChanged += Changed;
+                LocalizationService.SetLanguage("en");
+                LocalizationService.SetLanguage("en");
+                Assert.That(changes, Is.EqualTo(1));
+                Assert.That(UnityEngine.PlayerPrefs.GetString(preference), Is.EqualTo("en"));
+                Assert.That(LocalizationService.Get("ui.pause.title"), Is.EqualTo("Game paused"));
+                Assert.That(LocalizationService.Display("Nível 7 · Vida"), Is.EqualTo("Level 7 · Health"));
+                Assert.That(LocalizationService.Display("Comprar 2 Minerios de Ferro (36 ouro)"), Is.EqualTo("Buy 2 iron ore (36 gold)"));
+                LocalizationService.SetLanguage("pt-BR");
+                Assert.That(LocalizationService.Display("QUEST OFFER"), Is.EqualTo("OFERTA DE MISSÃO"));
+                Assert.That(LocalizationService.Display("item_material_wood"), Is.EqualTo("item_material_wood"));
+            }
+            finally
+            {
+                LocalizationService.LanguageChanged -= Changed;
+                LocalizationService.SetLanguage(original);
+                if (!hadPreference) UnityEngine.PlayerPrefs.DeleteKey(preference);
+            }
+        }
+
+        [Test]
+        public void AuthoredNpcDialogue_HasEnglishForChoicesAndEveryLinePool()
+        {
+            var dictionary = UnityEngine.Resources.Load<UnityEngine.TextAsset>("VaalaraLegacyLocales");
+            Assert.That(dictionary, Is.Not.Null);
+            var sources = new HashSet<string>();
+            foreach (string row in dictionary.text.Split('\n'))
+            {
+                var cells = row.Split('\t');
+                if (cells.Length == 3 && cells[0] == "en" && cells[2].Trim().Length > 0)
+                    sources.Add(cells[1]);
+            }
+            var assets = UnityEditor.AssetDatabase.FindAssets("t:DialogueTreeSO", new[] { "Assets/_Game/Data/Dialogues" });
+            Assert.That(assets, Is.Not.Empty);
+            foreach (string guid in assets)
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+                var tree = UnityEditor.AssetDatabase.LoadAssetAtPath<CindarsHope.NPC.DialogueTreeSO>(path);
+                foreach (var node in tree.Nodes)
+                {
+                    void Check(string source)
+                    {
+                        if (!string.IsNullOrWhiteSpace(source))
+                            Assert.That(sources.Contains(source), Is.True, $"{path} / {node.NodeId}: {source}");
+                    }
+                    Check(node.Text);
+                    foreach (var choice in node.Choices) Check(choice.Label);
+                    foreach (var random in node.RandomLinePool) Check(random);
+                    foreach (var conditional in node.ConditionalLines) Check(conditional.Text);
+                }
+            }
+        }
+
         // CA-1 — lookup id -> string PT-BR works (Get/TryGet/Has for a present id).
         [Test]
         public void Get_PresentId_ReturnsStoredValue()

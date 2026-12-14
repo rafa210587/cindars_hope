@@ -203,6 +203,16 @@ namespace CindarsHope.NPC.Schedule
 
         public void RegisterRouteGraph(NpcTownRouteGraph graph) => _routeGraph = graph;
 
+        /// <summary>Currently registered actor for a live map observation.</summary>
+        public Transform RegisteredActor(string npcId)
+        {
+            foreach (var npc in _npcControllers)
+                if (npc != null && npc.NpcData != null && npc.NpcData.NpcId == npcId) return npc.transform;
+            foreach (var shop in _shopControllers)
+                if (shop != null && shop.NpcData != null && shop.NpcData.NpcId == npcId) return shop.transform;
+            return null;
+        }
+
         /// <summary>Register an NpcController for schedule management and seed its profile.</summary>
         public void RegisterNpcController(NpcController controller)
         {

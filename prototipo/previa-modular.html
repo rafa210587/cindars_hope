@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaalara · Oficina de cenários</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d1c;color:#f2e8cd;font:15px system-ui}main{max-width:1320px;margin:auto;padding:20px 3vw}
+header,nav,footer,.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}small{color:#e1b56b;letter-spacing:2px;font-size:11px;font-weight:700}h1{font:30px Georgia;margin:4px 0 14px}button,label{cursor:pointer;border:1px solid #476358;background:#203530;padding:9px 16px;color:inherit;border-radius:6px;font:inherit}button[aria-pressed=true]{background:#f2ce8c;color:#18251d;border-color:#f2ce8c}button:hover,label:hover{border-color:#e1b56b}
+canvas{display:block;width:100%;image-rendering:pixelated;border-radius:6px;background:#19261e}section{position:relative;margin:10px 0 14px}aside{position:absolute;bottom:12px;left:12px;background:#101d1ce6;border:1px solid #bcab7966;padding:7px 12px;border-radius:4px;color:#f3d597;font-size:13px}
+input{accent-color:#d4ae69;vertical-align:middle}p{color:#abc0b6;font-size:13px}label{font-size:14px;padding:7px 10px}footer{margin-top:8px}
+</style>
+<main><header><div><small>VAALARA &nbsp; / &nbsp; PRÉVIA ISOLADA</small><h1>Oficina de cenários</h1></div>
+<nav><button id="casa">Casa da fazenda</button><button id="cais">Cais de pesca</button><button id="cidade">Casa da cidade</button></nav></header>
+<section><canvas width="1200" height="534"></canvas><aside></aside></section>
+<footer><nav><button id="original">Original</button><button id="montagem">Montagem</button><button id="base">Sem as peças</button></nav><button id="reset">Restaurar montagem</button></footer>
+<p>Alterne os módulos para conferir as junções. A prévia usa o terreno do jogo e não grava alterações na campanha.</p>
+<div class="controls"></div></main>
+<script defer src="redesenho-criaturas.js"></script>
+<script defer src="bestia-frente.js"></script>
+<script defer src="bestia-norte.js"></script>
+<script defer src="movimento-arcanos.js"></script>
+<script defer src="movimento-bipedes.js"></script>
+<script defer src="movimento-feras.js"></script>
+<script defer src="bestiario-b.js"></script>
+<script defer src="chefes-animados.js"></script>
+<script defer src="criaturas-lote-b.js"></script>
+<script defer src="bipedes-13.js"></script>
+<script defer src="feras-13.js"></script>
+<script defer src="misticos-13.js"></script>
+<script defer src="idioma-catalogo.js"></script>
+<script defer src="idioma.js"></script>
+<script defer src="itens-vaalara.js"></script>
+<script defer src="procedencia.js"></script>
+<script defer src="bau-pilhas.js"></script>
+<script defer src="oficio-visual.js"></script>
+<script defer src="magias-visuais.js"></script>
+<script defer src="golpes-corporais.js"></script>
+<script defer src="aldeia-dados.js"></script>
+<script defer src="rotinas-cidade.js"></script>
+<script defer src="piloto-catalogo.js"></script>
+<script defer src="equipamento-jogo.js"></script>
+<script defer src="aventura-dados.js"></script>
+<script defer src="mercador-caverna.js"></script>
+<script defer src="interiores-programa.js"></script>
+<script defer src="aldeia.js"></script>
+<script defer src="galerias-fungicas.js"></script>
+<script defer src="galerias-gelo.js"></script>
+<script defer src="galerias-profundas.js"></script>
+<script defer src="biomas-caverna.js"></script>
+<script defer src="encontros-caverna.js"></script>
+<script defer src="populacao-caverna.js"></script>
+<script defer src="piso-caverna.js"></script>
+<script defer src="escala-criaturas.js"></script>
+<script defer src="criaturas-fichas.js"></script>
+<script defer src="criaturas-lotes-iso.js"></script>
+<script defer src="criaturas-isometricas.js"></script>
+<script defer src="criaturas-animadas.js"></script>
+<script defer src="matrizes-inimigos.js"></script>
+<script defer src="taticas-inimigos.js"></script>
+<script defer src="aventura.js"></script>
+<script defer src="mochila.js"></script>
+<script defer src="marcas.js"></script>
+<script defer src="estado.js"></script>
+<script defer src="mundo-dados.js"></script>
+<script defer src="arcos-visuais.js"></script>
+<script defer src="arqueiro-corpo.js"></script>
+<script defer src="arsenal-visual.js"></script>
+<script defer src="personagem-quadros.js"></script>
+<script defer src="personagem-animado.js"></script>
+<script defer src="piloto-tecnicas.js"></script>
+<script defer src="piloto-corpo.js"></script>
+<script defer src="piloto-elementos.js"></script>
+<script defer src="piloto-arte.js"></script>
+<script defer src="gestos-equipados.js"></script>
+<script defer src="heroi-equipado.js"></script>
+<script defer src="enderecos-cidade.js"></script>
+<script defer src="avenidas-cidade.js"></script>
+<script defer src="ambiente-animado.js"></script>
+<script defer src="trajeto-atendentes.js"></script>
+<script defer src="habitantes-animados.js"></script>
+<script defer src="sobrevivencia-visual.js"></script>
+<script defer src="poderes-visuais.js"></script>
+<script defer src="combate-animado.js"></script>
+<script defer src="fazenda-componentes-dados.js"></script>
+<script defer src="fazenda-componentes.js"></script>
+<script defer src="interiores-fazenda/coop.js"></script>
+<script defer src="interiores-fazenda/barn.js"></script>
+<script defer src="interiores-fazenda/cheese.js"></script>
+<script defer src="interiores-fazenda/wine.js"></script>
+<script defer src="interiores-fazenda.js"></script>
+<script defer src="fazenda-visual.js"></script>
+<script defer src="interiores-urbanos.js"></script>
+<script defer src="barraca-festival.js"></script>
+<script defer src="corpos-mundo.js"></script>
+<script defer src="cidade-componentes-dados.js"></script>
+<script defer src="passarela-mascara.js"></script>
+<script defer src="cidade-silhuetas.js"></script>
+<script defer src="cidade-bosques.js"></script>
+<script defer src="cidade-canteiros-editaveis.js"></script>
+<script defer src="cidade-detalhes-editaveis.js"></script>
+<script defer src="cidade-ruas-editaveis.js"></script>
+<script defer src="cidade-alpha.js"></script>
+<script defer src="vento-cidade.js"></script>
+<script defer src="cidade-componentes.js"></script>
+<script defer src="arte-hd/manifesto.js?v=3"></script>
+<script defer src="mundo.js"></script>
+<script defer src="retratos.js"></script>
+<script defer src="retratos-feicoes.js"></script>
+<script defer src="modulos-cenario.js"></script>
+<script defer src="previa-modular.js"></script></html>

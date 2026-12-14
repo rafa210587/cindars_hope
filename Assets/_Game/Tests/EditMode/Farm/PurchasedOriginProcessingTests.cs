@@ -54,15 +54,15 @@ namespace CindarsHope.Tests.EditMode.Farm
         {
             var inventory = new OriginInventory();
             inventory.Items.Add(ProcessingRecipeCatalog.ItemGoatMilkId,
-                ItemOriginLot.Purchased(2, 10));
+                ItemOriginLot.Purchased(1, 10));
             var model = new FarmProcessingStationModel();
             Assert.AreEqual(FarmProcessingStationModel.StartResult.Started,
                 model.StartJob(ProcessingRecipeCatalog.StationCheesePressId,
                     ProcessingRecipeCatalog.RecipeGoatCheeseId, 1, inventory));
             var saved = model.Capture();
             Assert.AreEqual(1, saved.Jobs[0].OriginSchemaVersion);
-            Assert.AreEqual(2, OriginInventory.Count(
-                ItemOriginLot.FromSaveData(saved.Jobs[0].InputOriginLots, 2)));
+            Assert.AreEqual(1, OriginInventory.Count(
+                ItemOriginLot.FromSaveData(saved.Jobs[0].InputOriginLots, 1)));
 
             var restored = new FarmProcessingStationModel();
             restored.Restore(saved);
@@ -78,7 +78,9 @@ namespace CindarsHope.Tests.EditMode.Farm
                 inventory).Success);
             var output = inventory.Items[ProcessingRecipeCatalog.ItemGoatCheeseId];
             Assert.AreEqual(ItemOriginKind.RestrictedDerived, output[0].Kind);
-            Assert.AreEqual(8, output[0].UnitResaleCapGold);
+            // One milk paid at 10g retains its 9g resale ceiling after processing.
+            Assert.AreEqual(9, output[0].UnitResaleCapGold);
+            Assert.Less(output[0].UnitResaleCapGold,output[0].UnitPaidBasisGold);
             Assert.AreEqual(10, output[0].UnitPaidBasisGold);
         }
 
@@ -87,7 +89,7 @@ namespace CindarsHope.Tests.EditMode.Farm
         {
             var inventory = new OriginInventory();
             inventory.Items.Add(ProcessingRecipeCatalog.ItemGoatMilkId,
-                ItemOriginLot.Purchased(2, 10));
+                ItemOriginLot.Purchased(1, 10));
             var model = new FarmProcessingStationModel();
             model.StartJob(ProcessingRecipeCatalog.StationCheesePressId,
                 ProcessingRecipeCatalog.RecipeGoatCheeseId, 1, inventory);

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "enemy_ninrorin_void_knight",
+    "nome": "Cavaleiro Ninrorin do Vazio",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_veilkin_voidknight_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_voidknight_special",
+        "row": 5,
+        "kind": 8,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "voidGreatsword",
+        "row": 4,
+        "kind": 8,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Ninrorin Void Knight foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cleave (montante-vazio serrilhado)  ·  Combo do Montante — atk_flurry 2 hits + Corruption garantido",
+    "desenho": "Silhueta: elfo cinzento em armadura completa lunar, espada longa de fenda, capa esfarrapada.\nCores: cinza-azulado, prata, roxo-vazio nas juntas da armadura.\nAnimações: avanço, corte amplo, combo de duas lâminas, recovery.\nLeitura: bruiser agressivo, fecha distância.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L397",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L141"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ninrorin_void_knight.png",
+    "ref": 0
+  },
+  {
+    "id": "enemy_veilkin_voidknight",
+    "nome": "Veilkin Void-Knight",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_circle_strafe",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_veilkin_voidknight_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_voidknight_special",
+        "row": 5,
+        "kind": 8,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "voidGreatsword",
+        "row": 4,
+        "kind": 8,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Humanoid — Large/Chaser — CircleStrafe — combo de montante-vazio — radiante — evolução final dos traidores do Véu; elite duelista.",
+    "ataque": "atk_cleave (montante-vazio)  ·  Combo do Montante — atk_flurry + Blackstone Stain",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L302",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L368"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/veilkin_voidknight.png",
+    "ref": 1
+  },
+  {
+    "id": "enemy_cold_cult_acolyte",
+    "nome": "Acólito do Frio",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_coldcult_preacher_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_coldcult_preacher_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_coldcult_preacher_special",
+        "row": 6,
+        "kind": 12,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Cold Cult Acolyte foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cast (raio de frio)  ·  Prece do Frio — atk_buff: cura 25% HP do aliado mais ferido em 4 tiles",
+    "desenho": "Humanoide que escolheu seguir algo no gelo. Encapuzado — capuz largo que esconde o rosto na maioria das poses (apenas o brilho dos olhos visível no escuro do capuz). Símbolos de frio gravados ou bordados nas vestes — padrões geométricos angulosos em azul sobre tecido cinza-escuro. Mãos azuladas visíveis — expostas ao frio por escolha, não por acidente. Quando conjura, padrões de gelo formam ao redor das mãos.\n\nCores:\n- Capuz e veste: cinza-escuro-frio #404858\n- Símbolos bordados: azul #6090C0\n- Mãos expostas: azulado #708090\n- Brilho dos olhos no capuz: azul-claro #A0C8E0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1498",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L226",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L158"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cold_cult_acolyte.png",
+    "ref": 2
+  },
+  {
+    "id": "enemy_corrupted_orc_champion",
+    "nome": "Corrupted Orc Champion",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_corrupted_orc_champion_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_corrupted_orc_champion_special",
+        "row": 6,
+        "kind": 3,
+        "element": "physical",
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: GroundChase 3.0 t/s Narração: um campeão que desceu atrás de glória e achou uma pedra que prometia mais. O brilho no peito dele pulsa no ritmo de um coração que já não manda em nada.\nAtaques: Blackstone Blade (Corruption 15%); Enraged Slam.\nDefesas: posture alta; fraco contra Radiant e Purify.\nComportamento: a pedra no peito BRILHA antes de cada slam (tell).",
+    "ataque": "atk_cleave (Lâmina de Pedra Negra, Corruption 15%)  ·  Slam Enraivecido — TelegraphedAoE; a pedra no peito brilha antes (tell)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L691",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L325"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/corrupted_orc_champion.png",
+    "ref": 3
+  }
+]

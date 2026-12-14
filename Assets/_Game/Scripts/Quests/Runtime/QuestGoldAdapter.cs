@@ -11,6 +11,7 @@ namespace CindarsHope.Quests.Runtime
     public class QuestGoldAdapter : IQuestGoldAccess
     {
         private readonly PlayerManager _playerManager;
+        private PlayerManager Current => _playerManager!=null?_playerManager:CindarsHope.Core.Bootstrap.GameBootstrap.Instance?.PlayerManager as PlayerManager;
 
         public QuestGoldAdapter(PlayerManager playerManager)
         {
@@ -19,12 +20,12 @@ namespace CindarsHope.Quests.Runtime
 
         public void AddGold(int amount)
         {
-            if (_playerManager == null)
+            if (Current == null)
             {
                 Debug.LogWarning("[QuestGoldAdapter] PlayerManager is null — gold reward not applied.");
                 return;
             }
-            _playerManager.AddGold(amount);
+            Current.AddGold(amount);
         }
     }
 }

@@ -1,0 +1,168 @@
+[
+  {
+    "id": "enemy_lava_bulwark",
+    "nome": "Baluarte de Lava",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.7128000000000001,
+    "acoes": [
+      {
+        "id": "action_forge_tyrant_vask_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_forge_tyrant_vask_special",
+        "row": 5,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Lava Bulwark foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slam (braços fundidos)  ·  Trilha de Magma — TelegraphedAoE que deixa poça de lava 4s no chão (hazard persistente — §5)",
+    "desenho": "Elemental de terra e lava — não tem forma humana definida, mas tem orientação (frente/costas determinadas pela posição da maior concentração de lava no corpo). Corpo largo e irregular de rocha negra basáltica. Fissuras largas no corpo por onde a lava interna é visível — laranja-vermelho brilhante intenso, principal fonte de iluminação deste inimigo. Não tem rosto no sentido humano, mas tem dois pontos de brilho mais intenso que funcionam como \"olhos\". Movimento lento mas cada passo faz o chão rachar ao redor.\n\nCores:\n- Rocha exterior: basalto negro #201810\n- Fissuras de lava: laranja-vermelho #D04010 / núcleo: amarelo #E09020\n- Respingo no chão: laranja que escurece para vermelho e depois preto",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1605",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L257",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L220"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/lava_bulwark.png",
+    "ref": 104
+  },
+  {
+    "id": "enemy_magma_slug",
+    "nome": "Magma Slug",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "soft",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.593892,
+    "acoes": [
+      {
+        "id": "action_magma_slug_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_magma_slug_special",
+        "row": 5,
+        "kind": 12,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Elemental — Large/Tank — TankSlowPush — trilha de magma (hazard) — água/gelo — pastador lento de fornalha que bloqueia caminhos; controlador de espaço.",
+    "ataque": "atk_slam (corpo)  ·  Trilha de Magma — hazard tile 8s por onde passa (delta hazard-zone)",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L227",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L305"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/magma_slug.png",
+    "ref": 105
+  },
+  {
+    "id": "enemy_meteor_ooze_king",
+    "nome": "Meteor Ooze King",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "soft",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.555984,
+    "acoes": [
+      {
+        "id": "action_meteor_ooze_king_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_meteor_ooze_king_special",
+        "row": 5,
+        "kind": 10,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "ataque": "atk_slam (gosma)  ·  S1 Fissão — atk_summon oozes menores · S2 Queda Meteórica — TelegraphedAoE grande",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L384"
+    ],
+    "ref": 106
+  },
+  {
+    "id": "enemy_mindbound_thrall",
+    "nome": "Mindbound Thrall",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_pack_flanker",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_mindbound_thrall_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mindbound_thrall_special",
+        "row": 5,
+        "kind": 8,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Humanoid — Medium/Chaser — PackFlanker — golpe-fantoche — radiante/purify — mortais escravizados pelo sussurro de Veyraath; flanqueador que depende do mestre (líder).",
+    "ataque": "atk_slash (golpe-fantoche)  ·  Convulsão do Sussurro — atk_flurry 2 hits erráticos",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L276",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L348"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/mindbound_thrall.png",
+    "ref": 107
+  }
+]

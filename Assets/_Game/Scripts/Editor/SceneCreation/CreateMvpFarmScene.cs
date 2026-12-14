@@ -163,6 +163,7 @@ namespace CindarsHope.Editor.SceneCreation
                     JsonUtility.ToJson(ambientReport, true));
             }
 
+            CindarsHope.Editor.Farm.PrototypeFarmSceneComposer.Apply(scene);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.Refresh();
@@ -966,8 +967,8 @@ namespace CindarsHope.Editor.SceneCreation
             // Solo aravel — CropField cobre o MIOLO central (x[-18,16] y[-15,16]).
             CreateFarmSceneZoneFromFootprint(parent.transform, "Zone_CropField", FarmSceneZoneType.CropField, "farm_zone_crop_field", FarmSceneSpatialContract.CropField, new Color(0.35f, 0.22f, 0.12f, 0.25f));
             // Bosque DENSO borda oeste (x[-32,-22] y[0,17]).
-            CreateFarmSceneZone(parent.transform, "Zone_ResourceTrees", FarmSceneZoneType.ResourceTrees, "farm_zone_resource_trees", new Vector3(-27f, 8.5f, 0f), new Vector2(10f, 17f), new Color(0.14f, 0.48f, 0.18f, 0.35f));
-            CreateFarmSceneZone(parent.transform, "Zone_ResourceRocks", FarmSceneZoneType.ResourceRocks, "farm_zone_resource_rocks", new Vector3(-31f, 6f, 0f), new Vector2(2f, 2f), new Color(0.42f, 0.42f, 0.42f, 0.55f));
+            CreateFarmSceneZone(parent.transform, "Zone_ResourceTrees", FarmSceneZoneType.ResourceTrees, "farm_zone_resource_trees", new Vector3(FarmLevel1LayoutContract.ResourceTreesX, FarmLevel1LayoutContract.ResourceTreesY, 0f), new Vector2(10f, 17f), new Color(0.14f, 0.48f, 0.18f, 0.35f));
+            CreateFarmSceneZone(parent.transform, "Zone_ResourceRocks", FarmSceneZoneType.ResourceRocks, "farm_zone_resource_rocks", new Vector3(FarmLevel1LayoutContract.ResourceRocksX, FarmLevel1LayoutContract.ResourceRocksY, 0f), new Vector2(2f, 2f), new Color(0.42f, 0.42f, 0.42f, 0.55f));
             // Forage cluster borda oeste (v7: 6 pontos em (-31,-4)(-29,-4)etc).
             CreateFarmSceneZone(parent.transform, "Zone_Forage", FarmSceneZoneType.Forage, "farm_zone_forage", new Vector3(-30f, -4f, 0f), new Vector2(4f, 6f), new Color(0.45f, 0.64f, 0.25f, 0.4f));
             // Lago SE v7 (x[5,31] y[-20,-6]).

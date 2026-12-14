@@ -1,0 +1,1865 @@
+fileFormatVersion: 2
+guid: cc50154a71258c74a89359f3571df4cf
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: macieira-noroeste
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1980
+        width: 63
+        height: 67
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9b0ec968a6ea214bac67e6dbd51e0c6
+      internalID: -857609441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macieira-nordeste
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1976
+        width: 62
+        height: 71
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d291761f40b32c4d8a04ad17eda10a8
+      internalID: -1080560408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macieira-oeste
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 1976
+        width: 69
+        height: 71
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3583201fbcc5d746a5313bfa53b09d6
+      internalID: -505643353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macieira-centro
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 1977
+        width: 63
+        height: 70
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aedc2a4378c9964fa694254aca98a0c
+      internalID: 1828569247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macieira-sudeste
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 1987
+        width: 53
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bebced50594bce4cb22cd153fbeb016
+      internalID: -341050892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: macieira-caminho-norte
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 1982
+        width: 68
+        height: 65
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61cb47cb0ff62cf4c9dd1484267092ac
+      internalID: 1153391200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pinheiro-leste
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 1935
+        width: 60
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cce5411bddd008842b55c5c3a48ec92c
+      internalID: 1421411961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pinheiro-oeste
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 1942
+        width: 61
+        height: 105
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 601f9c8d7ca774e43ad60677a9dbe1a7
+      internalID: 593545540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arbusto-pomar
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 2013
+        width: 41
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5, y: 0.029411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c164c01016cdfd4fbceba8963623f54
+      internalID: -284715450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flores-santuario
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 2022
+        width: 37
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c8c557dd2ebaed4d9e31cab29402992
+      internalID: 701667925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flores-pomar
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 2025
+        width: 28
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3ec78745571bba4d8d09252c4aca3ac
+      internalID: 967222063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flores-pasto
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 2022
+        width: 27
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca4c92ec858e0e54a87529a8a5b226e4
+      internalID: -1170334244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: flores-cerca
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 2024
+        width: 25
+        height: 23
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e70c39503cf467d4c82fa5b0d2c65d8e
+      internalID: -1794780636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pedra-pasto
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 2025
+        width: 33
+        height: 22
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bf53a51230b4ef479b59c0e90c5efa8
+      internalID: -1717293321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cogumelos-cerca
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 2032
+        width: 18
+        height: 15
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dd9707b924345245bec069b2073a326
+      internalID: 424266773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toco-fonte
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 2023
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14d54524dc17f4468b58f9c07a6a7c5
+      internalID: -16602664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toco-curral
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 2029
+        width: 17
+        height: 18
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 027396a44676dde4396272d9bbaad38e
+      internalID: 1504054528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barril-fonte
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 2027
+        width: 17
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef767cc7eb8bdf44781572e84dc119a2
+      internalID: -1787735897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barril-porteira
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 2028
+        width: 16
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb7b957abd58e754c853649f1854931a
+      internalID: -560622000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: toco-macieiras
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 2035
+        width: 15
+        height: 12
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70d605e7dc726774bb3e49319a4a3fa1
+      internalID: 723960904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barril-galinheiro
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 2030
+        width: 18
+        height: 17
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 226cd1ee778dd7645acbda0d4d3d200f
+      internalID: 716496648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: barril-celeiro
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 2027
+        width: 17
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f0240aff913ab14492141132c9b69f1
+      internalID: 737734872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocha-curva-curral
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 2017
+        width: 29
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2bdfa3a4e5c3b544876e1283e00df27
+      internalID: 915495600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pedra-musgo-curral
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 2027
+        width: 21
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 722679456f63a264293fc2575a2287ed
+      internalID: 1906103002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocha-beira-ponte
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 2028
+        width: 22
+        height: 19
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21052632}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55daabd7eeddc424b907321833ab6e61
+      internalID: -1334047173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rocha-junto-juncos
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 2026
+        width: 25
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04761905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 320442f8f89ca4c478f278ba9815a1c9
+      internalID: -1279996694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pinheiro-trilha-rio
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1835
+        width: 59
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8732da94cc016445a9aeb76b10fa3f9
+      internalID: -531053145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arvore-marco-estrada
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 1856
+        width: 40
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c7a9b00a4f7961408314751a4906447
+      internalID: 265810005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-0
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 1865
+        width: 23
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5, y: 0.073529415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44d2bb17c24cbf547afc140548c6be04
+      internalID: -13540777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-1
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 1821
+        width: 97
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5208b7351c308d4409cf217613cdd44d
+      internalID: 1759277761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-2
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1762
+        width: 139
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058479533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ece142e629b8b62418c7a0479533f5bb
+      internalID: 1345715400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-3
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 1800
+        width: 109
+        height: 133
+      alignment: 9
+      pivot: {x: 0.5, y: 0.082706764}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca19aea485d43e1448a6f86ea18d8806
+      internalID: -2095565366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-4
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1783
+        width: 113
+        height: 150
+      alignment: 9
+      pivot: {x: 0.5, y: 0.093333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0220abd40b924394c8db313861e6cd5f
+      internalID: -741236806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-5
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 1683
+        width: 236
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.196}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2a524b68951131499ed5282b7dfe8c4
+      internalID: -1567637102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-6
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 1805
+        width: 138
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c9dd1bdb4aaa2e478ee32f14fd1e9dc
+      internalID: -950602431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-7
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1637
+        width: 61
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.045454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f904d40f7e1762841a308790d448c20e
+      internalID: -1355558836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-8
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1645
+        width: 16
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02439fb5f103e8e42851c11a271ead2d
+      internalID: -1038590193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-9
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 1645
+        width: 16
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f951cd3af4fe5646a8a7f38b032b4ed
+      internalID: 963707039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-10
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1645
+        width: 16
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9798e9b7de3308842838516ac5dea9bb
+      internalID: 75415422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-11
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 1645
+        width: 16
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af498556bfa89b445bc3aba55422c033
+      internalID: -815884603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-12
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 1660
+        width: 4
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd6101ba87e1b014fa864d59912ffb07
+      internalID: 1963062937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-13
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 1660
+        width: 4
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 740c7541fa2851244a0b3bf9463cb669
+      internalID: 1939443428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-14
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 1660
+        width: 4
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f54a9f0a970f04a4db1a22ca9d18b8ab
+      internalID: -1746149814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-15
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 1660
+        width: 4
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53d702823469a064a9c8f1e8f8cebb4a
+      internalID: 898535839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-16
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 1660
+        width: 4
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84d319c54c2355c4f921d99cc2dcf510
+      internalID: 2025660971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-17
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1678
+        width: 26
+        height: 3
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 957bce2b4a3f4b14fbd30d6a931be3a6
+      internalID: -971039533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-18
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 1678
+        width: 26
+        height: 3
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2aa546c135c6a64d9fa987f9a9222b0
+      internalID: 2123732811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-19
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 1677
+        width: 28
+        height: 4
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a136e47b9f8bc34a97344b2c026ae32
+      internalID: 535089837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-20
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 1677
+        width: 28
+        height: 4
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e753680bf05faa42a1d218046e6afec
+      internalID: -885792280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-21
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 1668
+        width: 8
+        height: 13
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d9479862f957484a826ba9d863f49a4
+      internalID: -71531560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-22
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1668
+        width: 8
+        height: 13
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d26969bc555bbe4d83baf64d87a1804
+      internalID: 830793859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-23
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1666
+        width: 13
+        height: 15
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dffe5e5f3b481b24fbdc8e52d44e4612
+      internalID: 33059956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-24
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 1666
+        width: 13
+        height: 15
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b89067d09d6064986a856c6249450b
+      internalID: -584346418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-25
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 1634
+        width: 45
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04255319}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9427e3df457a1f54e95e486818ecafaa
+      internalID: 38796630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-26
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 1656
+        width: 66
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47c68a0a8737d2144bf8da84ca091e13
+      internalID: 530375380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-27
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 1624
+        width: 69
+        height: 57
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03508772}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bc8dc36477c02741b8ad5d49ef6712d
+      internalID: -1456399552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-28
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 1661
+        width: 59
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bbae066717ba1f4b836f725e9c4b7eb
+      internalID: 1846079512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-29
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 1654
+        width: 40
+        height: 27
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9361cd7748a4d3248ab25fa4683932dc
+      internalID: 478921095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-30
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 1644
+        width: 31
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d7057f368e8f28468ae9a402d8e6e19
+      internalID: 1586570071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-31
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 1651
+        width: 6
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd72ee6f79e45464fa1c842169fb3c1b
+      internalID: 18144947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-32
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 1661
+        width: 30
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09023438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eab42af9458515438f077f9d3650e80
+      internalID: 1130347555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-33
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 1661
+        width: 30
+        height: 20
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09023438}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce1e8f52d0038fb4db61a44df27d66a7
+      internalID: -185689553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: structure-34
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 1660
+        width: 30
+        height: 21
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0859375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d433e722750c1f439937c6f5060c8bb
+      internalID: 847240920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-floor-0
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 1493
+        width: 227
+        height: 188
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce845914ee703ba4f8c4df80e6ff93f3
+      internalID: 1799106255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 1438
+        width: 51
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e561907e0f60f74b87058e53d93aa09
+      internalID: 1101404818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 1455
+        width: 27
+        height: 36
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d12e6091fe970e949a7d5baf35a31265
+      internalID: -1349193832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-2
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 1450
+        width: 38
+        height: 41
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 351b04bb89cca5846b5880f106db64e8
+      internalID: -151978319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-3
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 1458
+        width: 51
+        height: 33
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f09cb39196baf1341ba46cef08dfcd16
+      internalID: -163980169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-4
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 1456
+        width: 27
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c46af34930fcc84093a1d0469b618c5
+      internalID: 532171647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-5
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 1462
+        width: 28
+        height: 29
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 516a975bda8332e469dee45e2cb1f468
+      internalID: 2114451216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-6
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 1468
+        width: 16
+        height: 23
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0fa920602cc6f8438a585e9fa1ba8ef
+      internalID: -2065436436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-7
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 1460
+        width: 48
+        height: 31
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a84221b27a64dac408a988b1ad5467cf
+      internalID: -1341503817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-8
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 1467
+        width: 16
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e953ac000c0cf834b93424005ffcc510
+      internalID: -1699615004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: home-piece-9
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 1463
+        width: 32
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a433e8c2cdac295489bab52359126562
+      internalID: -1248266989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glass-floor-0
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 1347
+        width: 141
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41f40c262a1b7a54d89c905c39b997d6
+      internalID: -1168095596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: glass-piece-0
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 1477
+        width: 12
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ece4dc8a2a9deb4c92d01d0f851d6cf
+      internalID: 2062583134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arbusto-pomar: -284715450
+      arvore-marco-estrada: 265810005
+      barril-celeiro: 737734872
+      barril-fonte: -1787735897
+      barril-galinheiro: 716496648
+      barril-porteira: -560622000
+      cogumelos-cerca: 424266773
+      flores-cerca: -1794780636
+      flores-pasto: -1170334244
+      flores-pomar: 967222063
+      flores-santuario: 701667925
+      glass-floor-0: -1168095596
+      glass-piece-0: 2062583134
+      home-floor-0: 1799106255
+      home-piece-0: 1101404818
+      home-piece-1: -1349193832
+      home-piece-2: -151978319
+      home-piece-3: -163980169
+      home-piece-4: 532171647
+      home-piece-5: 2114451216
+      home-piece-6: -2065436436
+      home-piece-7: -1341503817
+      home-piece-8: -1699615004
+      home-piece-9: -1248266989
+      macieira-caminho-norte: 1153391200
+      macieira-centro: 1828569247
+      macieira-nordeste: -1080560408
+      macieira-noroeste: -857609441
+      macieira-oeste: -505643353
+      macieira-sudeste: -341050892
+      pedra-musgo-curral: 1906103002
+      pedra-pasto: -1717293321
+      pinheiro-leste: 1421411961
+      pinheiro-oeste: 593545540
+      pinheiro-trilha-rio: -531053145
+      rocha-beira-ponte: -1334047173
+      rocha-curva-curral: 915495600
+      rocha-junto-juncos: -1279996694
+      structure-0: -13540777
+      structure-1: 1759277761
+      structure-10: 75415422
+      structure-11: -815884603
+      structure-12: 1963062937
+      structure-13: 1939443428
+      structure-14: -1746149814
+      structure-15: 898535839
+      structure-16: 2025660971
+      structure-17: -971039533
+      structure-18: 2123732811
+      structure-19: 535089837
+      structure-2: 1345715400
+      structure-20: -885792280
+      structure-21: -71531560
+      structure-22: 830793859
+      structure-23: 33059956
+      structure-24: -584346418
+      structure-25: 38796630
+      structure-26: 530375380
+      structure-27: -1456399552
+      structure-28: 1846079512
+      structure-29: 478921095
+      structure-3: -2095565366
+      structure-30: 1586570071
+      structure-31: 18144947
+      structure-32: 1130347555
+      structure-33: -185689553
+      structure-34: 847240920
+      structure-4: -741236806
+      structure-5: -1567637102
+      structure-6: -950602431
+      structure-7: -1355558836
+      structure-8: -1038590193
+      structure-9: 963707039
+      toco-curral: 1504054528
+      toco-fonte: -16602664
+      toco-macieiras: 723960904
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

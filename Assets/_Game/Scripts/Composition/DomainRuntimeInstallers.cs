@@ -208,13 +208,17 @@ namespace CindarsHope.Composition
     {
         public static void Install(Transform owner)
         {
+            if (!owner.TryGetComponent<CindarsHope.Localization.SceneLabelLocalization>(out _))
+                owner.gameObject.AddComponent<CindarsHope.Localization.SceneLabelLocalization>();
             CindarsHope.Narrative.IntroSequenceController.Install(owner);
+            CindarsHope.UI.Title.CampaignTitleView.Install(owner);
             CindarsHope.UI.Character.CharacterEquipmentPanelController.Install(owner);
             CindarsHope.UI.Death.DeathScreenCanvasController.Install(owner);
             CindarsHope.UI.HUD.GameplayHudBootstrap.Install(owner);
             CindarsHope.UI.InventoryPanelController.Install(owner);
             CindarsHope.UI.Quests.Runtime.QuestOfferPanelController.Install(owner);
             CindarsHope.UI.Quests.Runtime.QuestLogPanelController.Install(owner);
+            CindarsHope.UI.Runtime.VaalaraMapPanel.Install(owner);
             CindarsHope.UI.Skills.SkillTreeGameplayPanelController.Install(owner);
             CindarsHope.World.Scenes.SceneFadeOverlayBootstrap.Install(owner);
         }

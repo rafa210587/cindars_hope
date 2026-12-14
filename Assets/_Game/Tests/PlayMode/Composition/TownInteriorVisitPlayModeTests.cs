@@ -136,8 +136,8 @@ namespace CindarsHope.Tests.PlayMode.Composition
             {
                 if (scene.name != "TownScene") return;
                 installer = FindInScene<TownSceneRuntimeReferenceInstaller>(scene);
-                visits = FindInScene<TownInteriorVisitController>(scene);
-                entryThreshold = FindInScene<TownInteriorThreshold>(scene);
+                visits = FindPilotPart<TownInteriorVisitController>(scene, "RenkoInteriorPilot_DISABLED");
+                entryThreshold = FindPilotPart<TownInteriorThreshold>(scene, "RenkoInteriorEntryThreshold_DISABLED");
                 Assert.IsNotNull(installer, "TownScene needs its real runtime installer.");
                 Assert.IsNotNull(visits, "TownScene needs the disabled Renko pilot controller.");
                 Assert.IsNotNull(entryThreshold, "TownScene needs the disabled Renko physical entry threshold.");
@@ -169,8 +169,12 @@ namespace CindarsHope.Tests.PlayMode.Composition
                     Assert.Less(Vector2.Distance(camera.transform.position, new Vector2(4096f, 4096f)), .5f,
                         "Interior camera must snap to the room bounds before fade-in, not pan from Town.");
                 else
-                    Assert.Less(Vector2.Distance(camera.transform.position, player.transform.position), .02f,
-                        "Return camera must snap to the exterior Player before fade-in, not pan from the interior.");
+                {
+                    var viewport=gameplayCamera.WorldToViewportPoint(player.transform.position);
+                    Assert.That(viewport.x,Is.EqualTo(.5f).Within(.004f));
+                    Assert.That(viewport.y,Is.EqualTo(.46f).Within(.004f),
+                        "Return must restore the prototype street framing before fade-in.");
+                }
             };
             Action<TownInteriorPlayerPlacementCompletedEvent> placementCompleted = evt =>
             {
@@ -390,8 +394,8 @@ namespace CindarsHope.Tests.PlayMode.Composition
             {
                 if (scene.name != "TownScene") return;
                 installer = FindInScene<TownSceneRuntimeReferenceInstaller>(scene);
-                visits = FindInScene<TownInteriorVisitController>(scene);
-                entryThreshold = FindInScene<TownInteriorThreshold>(scene);
+                visits = FindPilotPart<TownInteriorVisitController>(scene, "RenkoInteriorPilot_DISABLED");
+                entryThreshold = FindPilotPart<TownInteriorThreshold>(scene, "RenkoInteriorEntryThreshold_DISABLED");
                 Assert.IsNotNull(installer, "TownScene needs its real runtime installer.");
                 Assert.IsNotNull(visits, "TownScene needs the real interior controller.");
                 Assert.IsNotNull(entryThreshold, "TownScene needs the Renko entry threshold.");
@@ -559,8 +563,8 @@ namespace CindarsHope.Tests.PlayMode.Composition
             {
                 if (scene.name != "TownScene") return;
                 installer = FindInScene<TownSceneRuntimeReferenceInstaller>(scene);
-                visits = FindInScene<TownInteriorVisitController>(scene);
-                entryThreshold = FindInScene<TownInteriorThreshold>(scene);
+                visits = FindPilotPart<TownInteriorVisitController>(scene, "RenkoInteriorPilot_DISABLED");
+                entryThreshold = FindPilotPart<TownInteriorThreshold>(scene, "RenkoInteriorEntryThreshold_DISABLED");
                 Assert.IsNotNull(installer); Assert.IsNotNull(visits); Assert.IsNotNull(entryThreshold);
                 SetPrivate(installer, "_enableInteriorPilot", true);
                 visits.gameObject.SetActive(true); visits.enabled = true;
@@ -764,8 +768,8 @@ namespace CindarsHope.Tests.PlayMode.Composition
             {
                 if (scene.name != "TownScene") return;
                 installer = FindInScene<TownSceneRuntimeReferenceInstaller>(scene);
-                visits = FindInScene<TownInteriorVisitController>(scene);
-                threshold = FindInScene<TownInteriorThreshold>(scene);
+                visits = FindPilotPart<TownInteriorVisitController>(scene, "RenkoInteriorPilot_DISABLED");
+                threshold = FindPilotPart<TownInteriorThreshold>(scene, "RenkoInteriorEntryThreshold_DISABLED");
                 save = GameBootstrap.Instance != null ? GameBootstrap.Instance.SaveManager as SaveManager : null;
                 if (save == null) save = FindInScene<SaveManager>(scene);
                 Assert.IsNotNull(installer);
@@ -1374,6 +1378,16 @@ namespace CindarsHope.Tests.PlayMode.Composition
         private static void SetPrivate(object target, string field, object value) =>
             target.GetType().GetField(field, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(target, value);
 
+        private static T FindPilotPart<T>(Scene scene, string name) where T : Component
+        {
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                if (root.name == "PrototypeTown") root.transform.Find("HouseVisits")?.gameObject.SetActive(false);
+                foreach (var part in root.GetComponentsInChildren<T>(true))
+                    if (part.name == name) return part;
+            }
+            return null;
+        }
         private static T FindInScene<T>(Scene scene) where T : Component
         {
             foreach (var root in scene.GetRootGameObjects())
@@ -1552,6 +1566,27 @@ namespace CindarsHope.Tests.PlayMode.Composition
         }
 
         // Adapter regression only: not evidence of a materialized room or save round-trip.
+        [UnityTest]
+        public IEnumerator Overlay_DirectSingleLoadReleasesDepartedHouse()
+        {
+            var root = new GameObject("Persistent town transition", typeof(CanvasGroup));
+            UnityEngine.Object.DontDestroyOnLoad(root);
+            var group = root.GetComponent<CanvasGroup>();
+            root.AddComponent<SceneFadeOverlayController>();
+            try
+            {
+                string token = Guid.NewGuid().ToString("N");
+                GameEventBus.Publish(new TownInteriorBlackoutRequestedEvent(token, 0f, 0f, .75f));
+                yield return null;
+                yield return null;
+                Assert.That(group.alpha, Is.GreaterThan(.99f));
+                yield return SceneManager.LoadSceneAsync("FarmScene", LoadSceneMode.Single);
+                yield return null;
+                Assert.That(group.alpha, Is.LessThan(.01f));
+            }
+            finally { UnityEngine.Object.Destroy(root); }
+        }
+
         [UnityTest]
         public IEnumerator Overlay_CancelKeepsBlack_RejectsLatePlacementAndSingleCompletion()
         {

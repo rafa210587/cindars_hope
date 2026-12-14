@@ -16,6 +16,7 @@ namespace CindarsHope.Farm.Processing
         public string RecipeId;
         public string OutputItemId;
         public int OutputQuantity;
+        public int InputQuantity;
         public int StartDay;
         public int FinishDay;
         public int State;

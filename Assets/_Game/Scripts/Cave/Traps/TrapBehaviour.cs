@@ -85,6 +85,11 @@ namespace CindarsHope.Cave.Traps
             {
                 _spriteRenderer.sprite = _biomeSprite;
             }
+            if (_state == TrapState.Armed && _definition != null && CindarsHope.Fonte.FonteRuntimeService.Instance?.TryConsumeTrapSeal() == true)
+            {
+                Disarm();
+                return;
+            }
             ApplyVisual();
         }
 

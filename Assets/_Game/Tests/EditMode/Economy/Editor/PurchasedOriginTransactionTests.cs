@@ -429,6 +429,73 @@ namespace CindarsHope.Tests.EditMode.Economy
         }
 
         [Test]
+        public void ShopSlotSale_QuotesExactStacksOfOneSkuAndCreditsOnce()
+        {
+            _item.MaxStack = 4;
+            Assert.That(_inventory.TryAddPurchasedItem(ItemId, 4, 12).Success, Is.True);
+            Assert.That(_inventory.TryAddItem(ItemId, 3).Success, Is.True);
+            var picked = new Dictionary<int,int> { [1] = 2, [0] = 1 };
+            Assert.That(_shop.TryQuoteSellSlots(_shopData.Id, picked, _inventory, out var quote), Is.True);
+            Assert.That(quote.Lines[0].PaidGold, Is.EqualTo(2));
+            Assert.That(quote.Lines[1].PaidGold, Is.EqualTo(ShopManager.CalculateSellPrice(_item, _shopData, 2)));
+            Assert.That(quote.Lines[0].RemainingAmount, Is.EqualTo(3));
+            Assert.That(quote.Lines[1].RemainingAmount, Is.EqualTo(1));
+            Assert.That(quote.LimitedAmount, Is.EqualTo(1));
+            int walletEvents = 0;
+            var receipts = new List<EconomyTransactionCompletedEvent>();
+            using (GameEventBus.Subscribe<GoldChangedEvent>(_ => walletEvents++))
+            using (GameEventBus.Subscribe<EconomyTransactionCompletedEvent>(e => receipts.Add(e)))
+                Assert.That(_shop.TryConfirmSellSlots(quote, _inventory, _player, 100), Is.True);
+            Assert.That(walletEvents, Is.EqualTo(1));
+            Assert.That(receipts.Count, Is.EqualTo(1));
+            Assert.That(receipts[0].ItemId, Is.EqualTo(ItemId));
+            Assert.That(receipts[0].Amount, Is.EqualTo(3));
+            Assert.That(receipts[0].GoldDelta, Is.EqualTo(quote.TotalGold));
+            Assert.That(_player.CurrentGold, Is.EqualTo(100 + quote.TotalGold));
+            Assert.That(_inventory.GetEligibleSlotAmount(0), Is.EqualTo(3));
+            Assert.That(_inventory.GetEligibleSlotAmount(1), Is.EqualTo(1));
+            Assert.That(_shop.TryConfirmSellSlots(quote, _inventory, _player), Is.False);
+        }
+
+        [Test]
+        public void ShopSlotSale_RejectsInvalidOriginProtectedEquippedAndExcessQuantity()
+        {
+            Assert.That(_inventory.TryAddItemWithLots(ItemId, 2, new[] { new ItemOriginLot(ItemOriginKind.Invalid, 1), new ItemOriginLot(ItemOriginKind.Earned, 1) }).Success, Is.True);
+            Assert.That(_inventory.GetEligibleSlotAmount(0), Is.EqualTo(1));
+            Assert.That(_shop.TryQuoteSellSlots(_shopData.Id, new Dictionary<int,int> { [0] = 2 }, _inventory, out _), Is.False);
+            Assert.That(_shop.TryQuoteSellSlots(_shopData.Id, new Dictionary<int,int> { [0] = 1, [8] = 1 }, _inventory, out _), Is.False);
+            var pick = new Dictionary<int,int> { [0] = 1 };
+            Assert.That(_shop.TryQuoteSellSlots(_shopData.Id, pick, _inventory, out _), Is.True);
+            _item.Category = ItemCategory.Quest;
+            Assert.That(_shop.TryQuoteSellSlots(_shopData.Id, pick, _inventory, out _), Is.False);
+            _item.Category = ItemCategory.Material;
+            _item.IsEquippable = true;
+            Assert.That(_inventory.MarkSlotEquipped(0, CindarsHope.Foundation.EquipmentSlot.RightHand), Is.True);
+            Assert.That(_shop.TryQuoteSellSlots(_shopData.Id, pick, _inventory, out _), Is.False);
+        }
+
+        [Test]
+        public void ShopSlotSale_InvalidatesOldBalancePricesInventoryAndOverflowWithoutPartialSale()
+        {
+            _item.MaxStack = 3;
+            Assert.That(_inventory.TryAddItem(ItemId, 5).Success, Is.True);
+            var quantities = new Dictionary<int,int> { [0] = 2, [1] = 1 };
+            Assert.That(_shop.TryQuoteSellSlots(_shopData.Id, quantities, _inventory, out var quote), Is.True);
+            Assert.That(_shop.TryConfirmSellSlots(quote, _inventory, _player, 99), Is.False);
+            _shopData.SellPriceMultiplier = 2f;
+            Assert.That(_shop.TryConfirmSellSlots(quote, _inventory, _player), Is.False);
+            Assert.That(_shop.TryQuoteSellSlots(_shopData.Id, quantities, _inventory, out quote), Is.True);
+            _player.SetGold(int.MaxValue);
+            Assert.That(_shop.TryConfirmSellSlots(quote, _inventory, _player), Is.False);
+            Assert.That(_inventory.GetAmount(ItemId), Is.EqualTo(5));
+            _player.SetGold(100);
+            Assert.That(_inventory.TryMoveOrMergeSlot(1, 5, out _), Is.True);
+            Assert.That(_shop.TryConfirmSellSlots(quote, _inventory, _player), Is.False);
+            Assert.That(_player.CurrentGold, Is.EqualTo(100));
+            Assert.That(_inventory.GetAmount(ItemId), Is.EqualTo(5));
+        }
+
+        [Test]
         public void ShopSell_CapsPurchasedAndPreservesEarnedPrice()
         {
             Assert.That(_shop.TryBuyItem(_shopData.Id, ItemId, 1,

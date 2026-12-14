@@ -1,0 +1,16 @@
+'use strict';
+const path=require('node:path'),fs=require('node:fs'),vm=require('node:vm');
+require('../arsenal-visual');
+module.exports=function palco(){
+  const draws=[];
+  const canvas={};
+  const paint=new Proxy({canvas,drawImage:(...args)=>draws.push(args)},{
+    get:(o,k)=>k in o?o[k]:()=>{}
+  });
+  canvas.getContext=()=>paint;
+  const env=vm.createContext({ArsenalVisual:globalThis.ArsenalVisual,document:{createElement:()=>canvas}});
+  for(const id of ['aldeia-dados','rotinas-cidade','piloto-catalogo','piloto-tecnicas','piloto-corpo','piloto-elementos','piloto-arte','elenco-articulado','habitantes-animados']){
+    vm.runInContext(fs.readFileSync(path.join(__dirname,'..',id+'.js'),'utf8'),env);
+  }
+  return {...env,draws,Piloto:vm.runInContext('Piloto',env),paint};
+};

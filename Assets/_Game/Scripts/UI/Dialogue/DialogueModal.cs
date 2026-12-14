@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using System;
 using System.Collections.Generic;
 using CindarsHope.Core;
@@ -31,6 +32,138 @@ namespace CindarsHope.UI.Dialogue
         public event Action OnClose;
         public event Action<DialogueChoice> OnChoiceSelected;
 
+        private Text _speaker, _details, _mood;
+        private Image _face, _stage, _stageShade, _bubble, _affinityTrack, _affinityFill;
+        // Cena de conversa: fundo do local, retrato com feição e fala em balão (paridade com o protótipo).
+        private const float StageHeight = 290f;
+        private static readonly Color SpeechInk = new Color32(43,36,26,255);
+        private static Image StageImage(Transform parent,string name)
+        {
+            var go=new GameObject(name,typeof(RectTransform),typeof(Image));
+            go.transform.SetParent(parent,false);
+            var image=go.GetComponent<Image>();image.raycastTarget=false;
+            return image;
+        }
+        private CindarsHope.UI.Npc.NpcInteractionPortraitHud _portraitHud;
+
+        private Text _title, _place;
+        private RectTransform _header;
+        private Button _close, _notes;
+        private bool _writing;
+        private int _choiceCount;
+        private Vector2 _panelSize;
+        private static string T(string pt,string en) => LocalizationService.Text(pt,en);
+        private static void Position(RectTransform rect,float x,float y,float w,float h)
+        {
+            rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(0,1);
+            rect.anchoredPosition=new Vector2(x,-y);
+            rect.sizeDelta=new Vector2(Mathf.Max(1,w),Mathf.Max(1,h));
+        }
+        private static Button Action(Transform parent,string name,UnityEngine.Events.UnityAction click)
+        {
+            var go=new GameObject(name,typeof(RectTransform),typeof(Image),typeof(Button));
+            go.transform.SetParent(parent,false);
+            var button=go.GetComponent<Button>();
+            button.targetGraphic=go.GetComponent<Image>();
+            VaalaraActionCard.Heading(go.transform,"Label","",16);
+            VaalaraActionCard.ButtonStyle(button);
+            button.onClick.AddListener(click);
+            return button;
+        }
+
+        private void LayoutDialogue(int count)
+        {
+            if (!(transform is RectTransform panel) || _dialogueText==null) return;
+            _choiceCount=count;
+            VaalaraActionCard.Fit(panel,760,113+StageHeight+12+71*Mathf.Max(1,count)+71,true);
+            var canvas=panel.GetComponentInParent<Canvas>();
+            panel.localScale=Vector3.one/Mathf.Max(.01f,canvas!=null?canvas.scaleFactor:1f);
+            _panelSize=panel.rect.size;
+            float w=_panelSize.x,h=_panelSize.y;
+            if (_speaker==null)
+            {
+                var header=new GameObject("Header",typeof(RectTransform),typeof(Image));
+                header.transform.SetParent(panel,false);
+                header.transform.SetAsFirstSibling();
+                _header=(RectTransform)header.transform;
+                VaalaraChrome.Header(header.GetComponent<Image>());
+                _title=VaalaraActionCard.Heading(_header,"Residents","",32);
+                _place=VaalaraActionCard.Heading(_header,"Region","",12);
+                _place.font=VaalaraType.Body;_place.fontStyle=FontStyle.Bold;_place.color=new Color32(237,200,119,255);
+                // A cena fica logo abaixo do cabeçalho; fala e escolhas, criadas antes, desenham por cima.
+                _stage=StageImage(panel,"TalkStage");
+                _stage.gameObject.AddComponent<RectMask2D>();
+                _stage.transform.SetSiblingIndex(header.transform.GetSiblingIndex()+1);
+                _stageShade=StageImage(_stage.transform,"StageShade");_stageShade.color=new Color32(9,17,14,210);
+                _face=StageImage(_stage.transform,"Portrait");_face.preserveAspect=true;
+                _bubble=StageImage(panel,"SpeechBubble");_bubble.color=new Color32(241,230,200,255);
+                _bubble.transform.SetSiblingIndex(_stage.transform.GetSiblingIndex()+1);
+                _speaker=VaalaraActionCard.Heading(panel,"Speaker","",24);
+                _speaker.horizontalOverflow=HorizontalWrapMode.Overflow;
+                _mood=VaalaraActionCard.Heading(panel,"Mood","",11);
+                _mood.font=VaalaraType.Body;_mood.fontStyle=FontStyle.Bold;
+                _affinityTrack=StageImage(panel,"AffinityTrack");_affinityTrack.color=new Color32(255,255,255,46);
+                _affinityFill=StageImage(_affinityTrack.transform,"AffinityFill");
+                _details=VaalaraActionCard.Heading(panel,"Role","",12);
+                _details.font=VaalaraType.Body;_details.color=new Color32(184,195,177,255);
+                _details.horizontalOverflow=HorizontalWrapMode.Wrap;_details.verticalOverflow=VerticalWrapMode.Truncate;
+                _close=Action(_header,"Close",Hide);
+                VaalaraChrome.Close((Image)_close.targetGraphic);
+                var closeText=_close.GetComponentInChildren<Text>();closeText.text="×";closeText.alignment=TextAnchor.MiddleCenter;
+                closeText.rectTransform.offsetMin=closeText.rectTransform.offsetMax=Vector2.zero;
+                _notes=Action(panel,"Notes",OpenNotes);
+            }
+            _title.text=T("Moradores","Residents");
+            var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            var save=GameBootstrap.Instance?.SaveManager as CindarsHope.Save.SaveManager;
+            bool journey=save?.IsInTestJourney==true;
+            _place.text=(journey?T("CÓPIA DE TESTE · ","TEST COPY · "):"VAALARA · ")+(save?.IsInsideTownInterior==true?T("Interior","Interior"):Runtime.Screens.VaalaraFieldNotes.SceneLabel(scene)).ToUpperInvariant();
+            _notes.GetComponentInChildren<Text>().text=T("Anotar esta situação","Note this situation");
+            Position(_header,0,0,w,99);Position(_place.rectTransform,24,16,w-110,22);Position(_title.rectTransform,24,40,w-110,42);
+            Position((RectTransform)_close.transform,w-69,29,44,44);
+            _speaker.text="";_details.text="";_mood.text="";_face.enabled=false;
+            _stage.sprite=null;_stage.color=new Color32(13,21,18,255);
+            const float top=113;
+            float stageW=w-48,stageH=Mathf.Clamp(h*.5f,200,StageHeight);
+            float faceW=Mathf.Min(250,stageW*.36f),x=24+faceW+12,col=Mathf.Max(120,stageW-faceW-28);
+            Position(_stage.rectTransform,24,top,stageW,stageH);
+            Position(_stageShade.rectTransform,faceW*.8f,0,stageW-faceW*.8f,stageH);
+            Position(_face.rectTransform,6,10,faceW,stageH-10);
+            Position(_speaker.rectTransform,x,top+16,col,34);
+            Position(_mood.rectTransform,x,top+54,104,18);
+            Position(_affinityTrack.rectTransform,x+108,top+59,Mathf.Max(20,col-108),8);
+            float bubbleTop=top+82,bubbleH=Mathf.Max(56,stageH-82-46);
+            Position(_bubble.rectTransform,x,bubbleTop,col,bubbleH);
+            Position(_details.rectTransform,x,top+stageH-40,col,32);
+            _portraitHud=panel.parent?.GetComponentInChildren<CindarsHope.UI.Npc.NpcInteractionPortraitHud>(true);
+            _portraitHud?.ShowInDialogue(_speaker,_details,_face,_stage,_mood,_affinityFill);
+            // Fala sem NPC (placas, avisos): sem cena, a fala ocupa a área inteira.
+            bool staged=_portraitHud!=null && _portraitHud.HasActiveNpc;
+            _stage.enabled=_stageShade.enabled=_bubble.enabled=_affinityTrack.enabled=_affinityFill.enabled=staged;
+            _dialogueText.font=VaalaraType.Body;_dialogueText.fontSize=16;_dialogueText.alignment=TextAnchor.UpperLeft;
+            _dialogueText.color=staged?SpeechInk:(Color)new Color32(238,231,214,255);
+            float split=top+stageH+12;
+            if(_speechScroll!=null)
+            {
+                if(staged)Position(_speechScroll.viewport,x+12,bubbleTop+10,col-24,bubbleH-20);
+                else Position(_speechScroll.viewport,24,top,stageW,stageH);
+            }
+            if(_choiceScroll!=null)Position(_choiceScroll.viewport,24,split,w-48,h-split-71);
+            if(_continueButton!=null)
+            {
+                Position((RectTransform)_continueButton.transform,24,split,w-48,Mathf.Min(64,h-split-71));
+                VaalaraActionCard.ButtonStyle(_continueButton);
+            }
+            Position((RectTransform)_notes.transform,24,h-69,w-48,44);
+            if(_choiceButtonPrefab!=null)VaalaraActionCard.ButtonStyle(_choiceButtonPrefab.GetComponent<Button>());
+        }
+
+        private void OpenNotes()
+        {
+            _writing=Runtime.Screens.VaalaraFieldNotes.OpenDialogueNote(()=>{_writing=false;if (_canvasGroup!=null){_canvasGroup.alpha=1;_canvasGroup.interactable=true;_canvasGroup.blocksRaycasts=true;}});
+            if(_writing && _canvasGroup!=null){_canvasGroup.alpha=0;_canvasGroup.interactable=false;_canvasGroup.blocksRaycasts=false;}
+        }
+
         private void OnEnable()
         {
             if (_continueButton != null)
@@ -41,6 +174,7 @@ namespace CindarsHope.UI.Dialogue
 
         private void OnDisable()
         {
+            _portraitHud?.ReleaseDialogue();
             if (_continueButton != null)
             {
                 _continueButton.onClick.RemoveListener(OnContinueClicked);
@@ -49,9 +183,10 @@ namespace CindarsHope.UI.Dialogue
 
         private void Update()
         {
-            if (!_isShowing)
+            if (!_isShowing || _writing)
                 return;
 
+            if (((RectTransform)transform).rect.size!=_panelSize) LayoutDialogue(_choiceCount);
             if (global::UnityEngine.Input.GetKeyDown(KeyCode.Escape)) { Hide(); return; }
             if (_speechScroll != null && global::UnityEngine.Input.GetKeyDown(KeyCode.PageDown))
                 _speechScroll.verticalNormalizedPosition = Mathf.Clamp01(_speechScroll.verticalNormalizedPosition - 0.25f);
@@ -106,7 +241,7 @@ namespace CindarsHope.UI.Dialogue
                 if (_speechScroll == null) _speechScroll = WrapScroll(_dialogueText.rectTransform, "SpeechScroll");
                 _dialogueText.horizontalOverflow = HorizontalWrapMode.Wrap;
                 _dialogueText.verticalOverflow = VerticalWrapMode.Overflow;
-                _dialogueText.text = dialogueText;
+                _dialogueText.text = LocalizationService.Display(dialogueText);
                 _dialogueText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,
                     Mathf.Max(_speechScroll.viewport.rect.height, _dialogueText.preferredHeight));
                 _speechScroll.verticalNormalizedPosition = 1f;
@@ -116,10 +251,13 @@ namespace CindarsHope.UI.Dialogue
             {
                 _choiceScroll = WrapScroll(content, "ChoiceScroll");
                 var layout = content.GetComponent<VerticalLayoutGroup>();
-                if (layout != null) { layout.childControlHeight = true; layout.childForceExpandHeight = false; }
+                if (layout != null) { layout.spacing=7; layout.childControlWidth=true; layout.childForceExpandWidth=true; layout.childControlHeight = true; layout.childForceExpandHeight = false; }
                 var fitter = content.GetComponent<ContentSizeFitter>() ?? content.gameObject.AddComponent<ContentSizeFitter>();
                 fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             }
+            LayoutDialogue(choices?.Count ?? 0);
+            if (_speechScroll!=null)
+                _dialogueText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,Mathf.Max(_speechScroll.viewport.rect.height,_dialogueText.preferredHeight));
             ClearChoices();
             if (choices != null && choices.Count > 0)
             {
@@ -144,6 +282,7 @@ namespace CindarsHope.UI.Dialogue
 
         public void Hide()
         {
+            _portraitHud?.ReleaseDialogue();
             if (_canvasGroup != null)
             {
                 _canvasGroup.alpha = 0f;
@@ -172,10 +311,21 @@ namespace CindarsHope.UI.Dialogue
                 if (button != null)
                 {
                     var label = button.GetComponentInChildren<Text>();
-                    label.text = choice.Label;
+                    button.interactable=choice.IsEnabled;
+                    label.text = LocalizationService.Display(choice.Label);
+                    string hint=choice.IsEnabled?choice.Description:choice.DisabledReason;
+                    if(!string.IsNullOrWhiteSpace(hint))
+                    {
+                        var detail=VaalaraActionCard.Heading(button.transform,"Description",LocalizationService.Display(hint),12);
+                        detail.font=VaalaraType.Body;
+                        detail.color=choice.IsEnabled?new Color32(186,199,176,255):new Color32(182,160,100,255);
+                        VaalaraActionCard.SetArea(detail.rectTransform,0,.09f,1,.5f,14);
+                        VaalaraActionCard.SetArea(label.rectTransform,0,.43f,1,.91f,14);
+                    }
+                    label.fontSize=15;
                     label.horizontalOverflow = HorizontalWrapMode.Wrap;
                     var layout = button.GetComponent<LayoutElement>() ?? button.gameObject.AddComponent<LayoutElement>();
-                    layout.minHeight = Mathf.Max(44f, label.preferredHeight + 16f);
+                    layout.minHeight = Mathf.Max(64f, label.preferredHeight + 16f);
                     _choiceButtons.Add(button);
 
                     var localChoice = choice;
@@ -249,7 +399,7 @@ namespace CindarsHope.UI.Dialogue
         {
             if (_selectedChoiceIndex >= 0 && _selectedChoiceIndex < _choiceButtons.Count)
             {
-                _choiceButtons[_selectedChoiceIndex].onClick.Invoke();
+                if (_choiceButtons[_selectedChoiceIndex].interactable) _choiceButtons[_selectedChoiceIndex].onClick.Invoke();
             }
         }
 
@@ -268,7 +418,7 @@ namespace CindarsHope.UI.Dialogue
                 var colors = _choiceButtons[i].colors;
                 if (i == _selectedChoiceIndex)
                 {
-                    colors.normalColor = Color.yellow;
+                    colors.normalColor = new Color(1.35f,1.35f,1.18f);
                 }
                 else
                 {

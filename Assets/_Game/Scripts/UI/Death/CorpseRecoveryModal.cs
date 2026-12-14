@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using CindarsHope.Core;
 using CindarsHope.Core.Events;
 using CindarsHope.Foundation;
@@ -50,6 +51,20 @@ namespace CindarsHope.UI.Death
             _corpse = corpse;
             _recoveryManager = recoveryManager;
 
+            if(transform is RectTransform panel && _corpseInfoText!=null)
+            {
+                VaalaraActionCard.Fit(panel,665,340,true);
+                var header=VaalaraActionCard.Heading(panel,"RecoveryTitle",LocalizationService.Text("Recuperação","Recovery"),30);
+                VaalaraActionCard.SetArea(header.rectTransform,0,.75f,1,.97f,22);
+                _corpseInfoText.font=VaalaraType.Body;_corpseInfoText.fontSize=17;
+                VaalaraActionCard.SetArea(_corpseInfoText.rectTransform,0,.42f,1,.73f,22);
+                if(_recoverButton!=null && _cancelButton!=null)
+                {
+                    VaalaraActionCard.SetArea((RectTransform)_recoverButton.transform,0,.22f,1,.38f,22);
+                    VaalaraActionCard.SetArea((RectTransform)_cancelButton.transform,0,.04f,1,.20f,22);
+                    VaalaraActionCard.ButtonStyle(_recoverButton);VaalaraActionCard.ButtonStyle(_cancelButton);
+                }
+            }
             UpdateUI();
         }
 
@@ -65,7 +80,7 @@ namespace CindarsHope.UI.Death
 
             if (_corpseInfoText != null)
             {
-                _corpseInfoText.text = $"Gold: {goldAmount}\nItems: {itemCount}";
+                _corpseInfoText.text = LocalizationService.Display($"Gold: {goldAmount}\nItems: {itemCount}");
             }
         }
 

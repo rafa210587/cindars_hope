@@ -1,3 +1,5 @@
+using CindarsHope.UI.Runtime.Screens;
+using CindarsHope.Localization;
 using System;
 using System.Collections.Generic;
 using CindarsHope.Core;
@@ -53,8 +55,9 @@ namespace CindarsHope.UI.Death
         // Canvas refs (built lazily, programmatic — WI-23 fallback, no prefab/scene).
         private Canvas _canvas;
         private GameObject _root;
+        private UnityEngine.EventSystems.EventSystem _input;
         private Text _titleText;
-        private Text _bodyText;
+        private Text _bodyText,_region;
         private Button _reviveButton;
         private Text _reviveLabel;
         private Button _respawnButton;
@@ -308,7 +311,7 @@ namespace CindarsHope.UI.Death
 
         private void Update()
         {
-            if (!_isShowing) return;
+            if (!_isShowing || _root==null || !_root.activeSelf) return;
 
             if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.RightArrow))
             {
@@ -350,12 +353,16 @@ namespace CindarsHope.UI.Death
 
             if (_titleText != null)
             {
-                _titleText.text = DeathScreenViewModel.DeathTitle;
+                _titleText.text = LocalizationService.Text("Recuperação","Recovery");
             }
 
             if (_bodyText != null)
             {
-                _bodyText.text = ComposeBodyText(_viewModel);
+                bool cave=_viewModel.Cause==DeathCause.Cave;
+                VaalaraActionCard.Fit((RectTransform)_bodyText.transform.parent,665,cave?535:375);
+                _region.text=VaalaraFieldNotes.SceneLabel(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name).ToUpperInvariant();
+                _bodyText.text = cave?LocalizationService.Display(ComposeBodyText(_viewModel)):
+                    LocalizationService.Text("Derrota · escolha seu retorno","Defeat · choose your return");
             }
 
             // O canvas e construido uma vez e reusado: refaz o estado do botao de revive a cada show
@@ -364,7 +371,15 @@ namespace CindarsHope.UI.Death
 
             if (_root != null)
             {
+                if (_input!=null)
+                    _input.gameObject.SetActive(UnityEngine.EventSystems.EventSystem.current==null || UnityEngine.EventSystems.EventSystem.current==_input);
                 _root.SetActive(true);
+                if(UnityEngine.EventSystems.EventSystem.current==null)
+                {
+                    var host=new GameObject("RecoveryEventSystem",typeof(UnityEngine.EventSystems.EventSystem),typeof(UnityEngine.EventSystems.StandaloneInputModule));
+                    host.transform.SetParent(_root.transform,false);
+                    _input=host.GetComponent<UnityEngine.EventSystems.EventSystem>();
+                }
             }
         }
 
@@ -376,7 +391,8 @@ namespace CindarsHope.UI.Death
 
             if (_reviveLabel != null)
             {
-                _reviveLabel.text = _viewModel.ReviveActionLabel;
+                _reviveLabel.text = LocalizationService.Text("Usar Lágrima da Deusa","Use Goddess Tear")+"\n"+
+                    (canRevive?LocalizationService.Text("Disponíveis: ","Available: ")+_viewModel.GoddessTearCount:LocalizationService.Text("Nenhuma lágrima disponível","No tear available"));
                 _reviveLabel.color = canRevive ? Color.white : new Color(0.6f, 0.6f, 0.6f, 1f);
             }
 
@@ -387,8 +403,8 @@ namespace CindarsHope.UI.Death
                 if (image != null)
                 {
                     image.color = canRevive
-                        ? new Color(0.2f, 0.3f, 0.2f, 1f)
-                        : new Color(0.15f, 0.15f, 0.15f, 1f);
+                        ? VaalaraActionCard.ActionColor
+                        : new Color32(44,54,46,255);
                 }
             }
         }
@@ -412,57 +428,68 @@ namespace CindarsHope.UI.Death
             _root.AddComponent<CanvasScaler>();
             _root.AddComponent<GraphicRaycaster>();
 
-            // Button.onClick exige EventSystem; o jogo usa IMGUI em varias telas entao pode estar ausente.
-            if (UnityEngine.EventSystems.EventSystem.current == null)
-            {
-                var esGo = new GameObject("EventSystem");
-                DontDestroyOnLoad(esGo);
-                esGo.AddComponent<UnityEngine.EventSystems.EventSystem>();
-                esGo.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
-                Debug.Log("[DeathScreen] EventSystem criado (ausente na cena).");
-            }
-
+            var shade=CreateChild(_root.transform,"Shade");
+            shade.AddComponent<Image>().color=new Color32(7,16,13,204);
+            StretchFull((RectTransform)shade.transform);
             var panel = CreateChild(_root.transform, "Panel");
             var panelImage = panel.AddComponent<Image>();
-            panelImage.color = new Color(0f, 0f, 0f, 0.85f);
-            StretchFull(panel.GetComponent<RectTransform>());
+            panelImage.color = VaalaraActionCard.Forest;
+            VaalaraActionCard.Fit((RectTransform)panel.transform,665,375);
+            var head=CreateChild(panel.transform,"DialogHeader");
+            var headerRect=(RectTransform)head.transform;
+            headerRect.anchorMin=new Vector2(0,1);headerRect.anchorMax=Vector2.one;
+            headerRect.pivot=new Vector2(.5f,1);headerRect.sizeDelta=new Vector2(0,98);
+            VaalaraChrome.Header(head.AddComponent<Image>());
+            var region=_region=VaalaraActionCard.Heading(head.transform,"Region","VAALARA",11);
+            region.font=VaalaraType.Body; region.fontStyle=FontStyle.Bold;
+            region.color=new Color32(237,200,119,255);
+            VaalaraActionCard.SetArea(region.rectTransform,0,.57f,1,.82f,25);
 
             // Titulo "Voce Morreu" em destaque no topo.
-            var titleGo = CreateChild(panel.transform, "Title");
+            var titleGo = CreateChild(head.transform, "Title");
             _titleText = titleGo.AddComponent<Text>();
-            _titleText.alignment = TextAnchor.MiddleCenter;
-            _titleText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _titleText.fontSize = 48;
-            _titleText.fontStyle = FontStyle.Bold;
-            _titleText.color = new Color(0.85f, 0.2f, 0.2f, 1f);
-            _titleText.text = DeathScreenViewModel.DeathTitle;
+            _titleText.alignment = TextAnchor.MiddleLeft;
+            _titleText.font = VaalaraType.Heading;
+            _titleText.fontSize = 32;
+            _titleText.fontStyle = FontStyle.Normal;
+            _titleText.color = new Color32(238,231,214,255);
+            _titleText.text = LocalizationService.Text("Recuperação","Recovery");
             var titleRect = titleGo.GetComponent<RectTransform>();
             titleRect.anchorMin = new Vector2(0.1f, 0.74f);
             titleRect.anchorMax = new Vector2(0.9f, 0.92f);
             titleRect.offsetMin = Vector2.zero;
             titleRect.offsetMax = Vector2.zero;
+            VaalaraActionCard.SetArea(titleRect,0,.14f,1,.58f,25);
 
             var bodyGo = CreateChild(panel.transform, "Body");
             _bodyText = bodyGo.AddComponent<Text>();
-            _bodyText.alignment = TextAnchor.MiddleCenter;
-            _bodyText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _bodyText.color = Color.white;
+            _bodyText.alignment = TextAnchor.UpperLeft;
+            _bodyText.font = VaalaraType.Body;
+            _bodyText.fontSize=16;
+            _bodyText.color = new Color32(210,216,200,255);
             var bodyRect = bodyGo.GetComponent<RectTransform>();
             bodyRect.anchorMin = new Vector2(0.1f, 0.40f);
             bodyRect.anchorMax = new Vector2(0.9f, 0.72f);
             bodyRect.offsetMin = Vector2.zero;
             bodyRect.offsetMax = Vector2.zero;
+            bodyRect.anchorMin=new Vector2(0,.59f);bodyRect.anchorMax=Vector2.one;bodyRect.offsetMin=new Vector2(25,0);bodyRect.offsetMax=new Vector2(-25,-117);
 
             // Botao 1: Usar Lagrima da Deusa (reviver aqui). Interatividade/label sao ajustados por
             // RefreshReviveButton a cada show (dependem da contagem).
             _reviveButton = CreateButton(panel.transform, "ReviveButton",
-                new Vector2(0.25f, 0.22f), new Vector2(0.75f, 0.32f),
+                new Vector2(0.037f,.42f), new Vector2(.963f,.59f),
                 "Usar Lagrima da Deusa (reviver aqui)", true, OnReviveWithTear, out _reviveLabel);
 
             // Botao 2: Respawnar na Fonte da Anya (sempre habilitado).
             _respawnButton = CreateButton(panel.transform, "RespawnButton",
-                new Vector2(0.25f, 0.08f), new Vector2(0.75f, 0.18f),
-                "Respawnar na Fonte da Anya", true, OnRespawnAtFountain, out _);
+                new Vector2(.037f,.229f), new Vector2(.963f,.399f),
+                LocalizationService.Text("Despertar na Fonte","Awaken at the Fountain"), true, OnRespawnAtFountain, out _);
+            CreateButton(panel.transform,"NotesButton",new Vector2(.037f,.062f),new Vector2(.963f,.182f),
+                LocalizationService.Text("Anotar esta situação","Note this situation"),true,()=>
+                {
+                    if(VaalaraFieldNotes.OpenRecoveryNote(()=>{if(_isShowing && _root!=null)_root.SetActive(true);}))
+                        _root.SetActive(false);
+                },out _);
         }
 
         private Button CreateButton(
@@ -472,8 +499,8 @@ namespace CindarsHope.UI.Death
             var go = CreateChild(parent, name);
             var image = go.AddComponent<Image>();
             image.color = interactable
-                ? new Color(0.2f, 0.2f, 0.3f, 1f)
-                : new Color(0.15f, 0.15f, 0.15f, 1f);
+                ? VaalaraActionCard.ActionColor
+                : new Color32(44,54,46,255);
 
             var rect = go.GetComponent<RectTransform>();
             rect.anchorMin = anchorMin;
@@ -482,6 +509,7 @@ namespace CindarsHope.UI.Death
             rect.offsetMax = Vector2.zero;
 
             var button = go.AddComponent<Button>();
+            button.targetGraphic=image;
             button.interactable = interactable;
             if (onClick != null)
             {
@@ -493,9 +521,10 @@ namespace CindarsHope.UI.Death
             labelText.alignment = TextAnchor.MiddleCenter;
             labelText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             labelText.color = interactable ? Color.white : new Color(0.6f, 0.6f, 0.6f, 1f);
-            labelText.text = label;
+            labelText.text = LocalizationService.Display(label);
             StretchFull(textGo.GetComponent<RectTransform>());
 
+            VaalaraActionCard.ButtonStyle(button);
             return button;
         }
 
@@ -522,13 +551,13 @@ namespace CindarsHope.UI.Death
 
             if (!enabled)
             {
-                image.color = new Color(0.15f, 0.15f, 0.15f, 1f);
+                image.color = new Color32(215,215,215,210);
                 return;
             }
 
             image.color = focused
-                ? new Color(0.35f, 0.35f, 0.5f, 1f)
-                : new Color(0.2f, 0.2f, 0.3f, 1f);
+                ? new Color(1.18f,1.18f,1.12f,1)
+                : Color.white;
         }
 
         private static GameObject CreateChild(Transform parent, string name)

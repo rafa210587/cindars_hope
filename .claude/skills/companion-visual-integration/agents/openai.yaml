@@ -1,0 +1,4 @@
+interface:
+  display_name: "NPCs e companheiros em cena"
+  short_description: "Valide identidade, seguimento e ações dos NPCs"
+  default_prompt: "Use $companion-visual-integration para testar o NPC ao seguir o herói e trocar de ação."

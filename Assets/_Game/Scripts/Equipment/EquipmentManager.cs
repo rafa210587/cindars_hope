@@ -193,6 +193,7 @@ namespace CindarsHope.Equipment
                 return;
             }
 
+            if(!string.IsNullOrEmpty(itemInstanceId) && (InvalidDedicatedSocket(slot,itemInstanceId) || ConflictsWithShield(slot,itemInstanceId)))return;
             InitializeWeaponDurabilityIfNeeded(itemInstanceId);
             _slots[slot] = itemInstanceId ?? string.Empty;
             RebuildAccessoryEffects();
@@ -201,12 +202,75 @@ namespace CindarsHope.Equipment
 
         public bool TryEquipSilently(EquipmentSlot slot, string itemInstanceId)
         {
-            if (slot == EquipmentSlot.None || string.IsNullOrWhiteSpace(itemInstanceId)
+            if (slot == EquipmentSlot.None || string.IsNullOrWhiteSpace(itemInstanceId) || InvalidDedicatedSocket(slot,itemInstanceId) || ConflictsWithShield(slot,itemInstanceId)
                 || !string.IsNullOrEmpty(GetEquippedItem(slot))
                 || CindarsHope.Skills.SkillTierEquipGate.IsEquipBlocked(itemInstanceId))
                 return false;
             InitializeWeaponDurabilityIfNeeded(itemInstanceId);
             _slots[slot] = itemInstanceId;
+            RebuildAccessoryEffects();
+            return true;
+        }
+
+        public VaalaraProtection CurrentProtection { get; private set; }
+
+        public static EquipmentSlot DedicatedSocket(ItemDataSO item)
+        {
+            if(item==null)return EquipmentSlot.None;
+            if(item.Category==ItemCategory.Ammo)return EquipmentSlot.Ammunition;
+            if(item.Category==ItemCategory.Shield)return EquipmentSlot.Shield;
+            if(item.SpellSource==SpellSourceType.EquippedItem && !string.IsNullOrEmpty(item.SpellId))return EquipmentSlot.Focus;
+            return EquipmentSlot.None;
+        }
+        private bool InvalidDedicatedSocket(EquipmentSlot target,string instance)
+        {
+            if(target!=EquipmentSlot.Focus && target!=EquipmentSlot.Shield && target!=EquipmentSlot.Ammunition)return false;
+            var catalog = _itemDatabase ?? GameBootstrap.Instance?.ItemDatabase as ItemDatabaseSO;
+            return catalog == null ||
+                !catalog.TryGetById(CindarsHope.Inventory.ItemInstanceIdUtility.GetItemId(instance),out var item) || DedicatedSocket(item)!=target;
+        }
+        private bool RequiresTwoHands(string instance)
+        {
+            var game = GameBootstrap.Instance;
+            return !string.IsNullOrEmpty(instance) && game?.ItemDatabase is ItemDatabaseSO items
+                && items.TryGetById(CindarsHope.Inventory.ItemInstanceIdUtility.GetItemId(instance), out var item)
+                && !string.IsNullOrEmpty(item.WeaponId) && game.WeaponDatabase != null
+                && game.WeaponDatabase.TryGetById(item.WeaponId, out var weapon) && weapon.RequiresTwoHands;
+        }
+
+        // Swapping from the sheet can stow the off-hand item in the same transaction.
+        // Silent corpse recovery/direct assignment never displace an unrelated item.
+        public EquipmentSlot DisplacedSlot(EquipmentSlot target, string candidate)
+        {
+            if (string.IsNullOrEmpty(candidate)) return EquipmentSlot.None;
+            if (target == EquipmentSlot.Shield && !string.IsNullOrEmpty(GetEquippedItem(EquipmentSlot.LeftHand)))
+                return EquipmentSlot.LeftHand;
+            if (!string.IsNullOrEmpty(GetEquippedItem(EquipmentSlot.Shield))
+                && (target == EquipmentSlot.LeftHand || (target == EquipmentSlot.RightHand && RequiresTwoHands(candidate))))
+                return EquipmentSlot.Shield;
+            return EquipmentSlot.None;
+        }
+
+        private bool ConflictsWithShield(EquipmentSlot target, string candidate) =>
+            DisplacedSlot(target, candidate) != EquipmentSlot.None
+            || (target == EquipmentSlot.Shield && RequiresTwoHands(GetEquippedItem(EquipmentSlot.RightHand)));
+
+        public bool CanReplace(EquipmentSlot slot, string candidate)
+        {
+            if (slot == EquipmentSlot.None || string.IsNullOrWhiteSpace(candidate) || InvalidDedicatedSocket(slot,candidate) || (slot == EquipmentSlot.Shield && RequiresTwoHands(GetEquippedItem(EquipmentSlot.RightHand)))
+                || CindarsHope.Skills.SkillTierEquipGate.IsEquipBlocked(candidate)) return false;
+            return AccessoryCatalog.ResolveFromInstanceId(candidate) == null
+                || AccessoryEffectRouter.CanEquip(candidate, slot, EnumerateAccessorySlots(), out _);
+        }
+
+        // Publish after the inventory binding has been updated, so save/event observers see both sides.
+        public bool TryReplaceSilently(EquipmentSlot slot, string expected, string candidate)
+        {
+            if (GetEquippedItem(slot) != expected || !CanReplace(slot, candidate)) return false;
+            var stow = DisplacedSlot(slot, candidate);
+            if (stow != EquipmentSlot.None) _slots.Remove(stow);
+            InitializeWeaponDurabilityIfNeeded(candidate);
+            _slots[slot] = candidate;
             RebuildAccessoryEffects();
             return true;
         }
@@ -283,6 +347,7 @@ namespace CindarsHope.Equipment
         // Ponto único chamado após qualquer mutação de slot (equip/unequip/restore).
         private void RebuildAccessoryEffects()
         {
+            CurrentProtection=VaalaraProtection.Read(GetEquippedItem);
             if (_accessoryRouter == null)
             {
                 _accessoryRouter = new AccessoryEffectRouter();

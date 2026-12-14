@@ -1,0 +1,181 @@
+[
+  {
+    "id": "enemy_bandit_scavenger",
+    "nome": "Bandit Scavenger",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_bandit_scavenger_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_bandit_scavenger_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Humanoid — Medium/Chaser — GroundChase — rajada desesperada de adaga — qualquer — gente quebrada que fugiu para baixo e saqueia recém-chegados; \"líder\" humano improvisado de packs Stone.",
+    "ataque": "atk_slash (arma improvisada)  ·  Chamar Capangas — atk_scream de reforço (RetreatAndCall como ação)",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L170",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L244"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/bandit_scavenger.png",
+    "ref": 15
+  },
+  {
+    "id": "enemy_blackroot_sprout",
+    "nome": "Broto Raiz-Negra",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_blackroot_sprout_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "toxic",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_blackroot_sprout_special",
+        "row": 5,
+        "kind": 12,
+        "element": "toxic",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Blackroot Sprout foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_whip (raiz)  ·  Raiz Prendedora — DebuffStrike Root 1.5s",
+    "desenho": "Planta agressiva que brota do chão da caverna. Não é um animal — é uma raiz consciente. Aparece como uma mão vegetal emergindo do solo, com 3-4 \"dedos\" de raiz retorcida e enegrecida. Seiva roxa-escura pinga das pontas. Folhas pequenas e escurecidas ao redor da base. Quando ataca, dispara agulhas ou tenta agarrar.\n\nCores:\n- Raiz: preto-marrom #2A1810 / luz: #3A2820\n- Seiva: roxo-escuro #601860\n- Folhas: verde-muito-escuro #1A3010\n- Agulha (projétil): marrom-escuro pontudo #4A2810\nLeitura: turret/guardião vegetal.",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1162",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L123",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L208"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/blackroot_sprout.png",
+    "ref": 16
+  },
+  {
+    "id": "enemy_blackstone_thrall",
+    "nome": "Blackstone Thrall",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_blackstone_thrall_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_blackstone_thrall_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "blackstoneBurst",
+        "row": 6,
+        "kind": 3,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: GroundChase 2.8 t/s Narração: mineiros que escutaram a pedra por tempo demais. Alguns ainda podem voltar — e essa possibilidade é a parte mais cruel do encontro.\nAtaques: Claw Frenzy; ao morrer perto de outros, explode em Corruption (reação em cadeia).\nDefesas: fraco contra Radiant; Purify o SALVA em vez de matar (vira aldeão resgatado — quest).\nComportamento: enxames lentos; a cadeia de explosões pune o AoE descuidado.",
+    "ataque": "atk_claw (Claw Frenzy)  ·  Estouro de Corrupção — morte volátil Corruption perto de outros",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L760",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L341"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/blackstone_thrall.png",
+    "ref": 17
+  },
+  {
+    "id": "enemy_burrow_matron",
+    "nome": "Burrow Matron",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "crawler",
+    "movimento": "movement_burrow_ambush",
+    "fatorDeMarcha": 0.822312,
+    "acoes": [
+      {
+        "id": "action_burrow_matron_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_burrow_matron_special",
+        "row": 5,
+        "kind": 5,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BurrowAmbush 2.2 t/s Narração: a matriarca das larvas. O chão ao redor dela é mentira: cede, racha e pare filhotes. Matá-la é a primeira vez que a caverna \"responde\".\nAtaques: Eruption (telegraph de 1.0s no chão); Brood Call (invoca 3 Pale Grubs, 1× ao chegar a 50% HP).\nDefesas: resiste Physical 25%; fraca contra Toxic e charged attacks.\nComportamento: alterna submersa↔superfície; fica vulnerável 2s após cada erupção.",
+    "ataque": "atk_slam  ·  S1 Erupção — atk_burrow tell 1.0s, vulnerável 2s se erra · S2 Chamado da Ninhada — atk_summon 3 Pale Grubs a 50% HP",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L213",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L246"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/burrow_matron.png",
+    "ref": 19
+  }
+]

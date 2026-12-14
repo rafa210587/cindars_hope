@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using CindarsHope.City.Services;
 using CindarsHope.Economy;
+using CindarsHope.Economy.Pricing;
+using CindarsHope.Inventory;
 using CindarsHope.Equipment;
 using CindarsHope.Farm.Shipping;
 using CindarsHope.Foundation;
@@ -51,7 +53,7 @@ namespace CindarsHope.Tests.EditMode.Skills
         [TestCase("amber", false, true, false)]
         [TestCase("surge", false, false, true)]
         [TestCase("combined", true, true, true)]
-        [Explicit("AC05: diagnóstico de arbitragem; reexecutar após aprovação da política de preços.")]
+        [Explicit("AC05: auditoria integral de liquidação de lotes comprados para todos os canais.")]
         public void ListedSellableItems_BuyFocusRanksCannotProfitAcrossOrdinaryResaleChannels(
             string scenario, bool finan, bool amber, bool surge)
         {
@@ -92,16 +94,17 @@ namespace CindarsHope.Tests.EditMode.Skills
                     // descontar custo hipotético do quote. ShopSell é o melhor destino de loja.
                     MarketSkillModifierProvider.MultiplierSource = direction =>
                         MarketSkillModifierProvider.Resolve(3, MarketSkillModifierProvider.SellVariantId, direction);
-                    int shopSell = shops.Max(destination => ShopManager.CalculateSellPrice(item, destination, quantity));
+                    Assert.That(entry.TryGetItemQuantity(quantity,out int units));
+                    int shopSell = shops.Max(destination => ShopManager.CalculateSellPrice(item, destination, units));
                     int sellAll = WorldEventHooks.ApplySellGold(
-                        AccessoryEffectRouter.ApplyGoldGain(item.BaseValue * quantity));
+                        AccessoryEffectRouter.ApplyGoldGain(item.BaseValue * units));
                     int sellPoint = ItemPriceResolver.ResolveSellingPrice(
-                        item.BaseValue, SellContext.Shipping) * quantity;
+                        item.BaseValue, SellContext.Shipping) * units;
                     int farmShipping = Mathf.RoundToInt(shipping.Resolve(new ShippingPriceInput
                     {
                         ItemId = item.Id, BaseValue = item.BaseValue, QualityTier = 0,
-                        ChannelMultiplier = 0.95f
-                    }) * quantity);
+                        ChannelMultiplier = 1f
+                    })) * units;
 
                     checkedQuotes++;
                     RecordProfit(violations, shop, entry, rank, quantity, scenario, cost,
@@ -211,6 +214,12 @@ namespace CindarsHope.Tests.EditMode.Skills
         private static void RecordProfit(List<string> violations, ShopDataSO shop, ShopItemEntry entry,
             int rank, int quantity, string scenario, int cost, string channel, int revenue)
         {
+            Assert.That(entry.TryGetItemQuantity(quantity,out int units));
+            Assert.That(OriginAwareSaleQuote.TryAllocateAggregateBonus(Enumerable.Repeat(1,units).ToArray(),revenue,out var prices));
+            var quote=OriginAwareSaleQuote.Calculate(ItemOriginLot.Purchased(units,cost),prices);
+            Assert.That(quote.Success);
+            Assert.That(quote.NormalGold,Is.EqualTo(revenue));
+            revenue=quote.FinalGold;
             if (revenue <= cost) return;
             violations.Add($"{shop.Id}/{entry.ItemId} override={entry.BuyPriceOverride} " +
                 $"R{rank} x{quantity} {scenario}/{channel}: buy={cost}, sell={revenue}, gain={revenue - cost}");

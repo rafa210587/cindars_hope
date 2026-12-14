@@ -20,6 +20,7 @@ namespace CindarsHope.Quests
         public List<string> PrerequisiteQuestIds { get; set; } = new List<string>();
         public List<string> BlockedByQuestIds { get; set; } = new List<string>();
         public string RepeatPolicy { get; set; }
+        public bool ConsumeCollectedItemsOnDelivery { get; set; }
         public bool Trackable { get; set; } = true;
         public string JournalVisibilityPolicyId { get; set; }
         public List<string> DebugTags { get; set; } = new List<string>();
@@ -32,6 +33,9 @@ namespace CindarsHope.Quests
         public bool IsHidden { get; set; }
 
         public bool CanExpire() => Category != QuestCategory.Main && ExpiryRuleIds.Count > 0;
+
+        public bool CanTrackAt(QuestStateStatus state) => Trackable &&
+            (state == QuestStateStatus.Active || state == QuestStateStatus.Waiting || state == QuestStateStatus.ReadyToComplete);
     }
 
     public class ObjectiveDefinition

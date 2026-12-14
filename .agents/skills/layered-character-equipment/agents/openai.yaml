@@ -1,0 +1,4 @@
+interface:
+  display_name: "Equipamentos em camadas"
+  short_description: "Vista personagens e sincronize mãos, armas e efeitos"
+  default_prompt: "Use $layered-character-equipment para adaptar roupas e acessórios de um companheiro."

@@ -345,17 +345,17 @@ namespace CindarsHope.Core.Bootstrap
 
             bool rightEmpty = string.IsNullOrEmpty(equipmentRuntime.GetEquippedItem(EquipmentSlot.RightHand));
             bool leftEmpty = string.IsNullOrEmpty(equipmentRuntime.GetEquippedItem(EquipmentSlot.LeftHand));
-            if (!rightEmpty || !leftEmpty)
+            if (!rightEmpty || !leftEmpty || !string.IsNullOrEmpty(equipmentRuntime.GetEquippedItem(EquipmentSlot.Ammunition)))
             {
                 return;
             }
 
-            // Arco numa mao, flecha na outra: BowArrowAttackService exige o arco na mao OPOSTA a municao.
+            // A nova campanha equipa o carregador dedicado. Saves existentes restauram seus slots originais.
             if (inventoryManager.HasItem(StarterBowItemId) && inventoryManager.HasItem(StarterArrowItemId))
             {
                 equipmentRuntime.EquipItem(EquipmentSlot.RightHand, StarterBowItemId);
-                equipmentRuntime.EquipItem(EquipmentSlot.LeftHand, StarterArrowItemId);
-                Debug.Log($"GameBootstrap: loadout inicial equipado (arco '{StarterBowItemId}' RightHand, flecha '{StarterArrowItemId}' LeftHand).", this);
+                equipmentRuntime.EquipItem(EquipmentSlot.Ammunition, StarterArrowItemId);
+                Debug.Log($"GameBootstrap: loadout inicial equipado (arco '{StarterBowItemId}' RightHand, flecha '{StarterArrowItemId}' Ammunition).", this);
             }
             else
             {

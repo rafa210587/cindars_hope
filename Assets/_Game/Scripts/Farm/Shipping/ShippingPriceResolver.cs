@@ -5,13 +5,11 @@ namespace CindarsHope.Farm.Shipping
         public string ItemId { get; set; }
         public float BaseValue { get; set; }
         public int QualityTier { get; set; } = 0;
-        public float ChannelMultiplier { get; set; } = 0.9f; // SellPoint: x0.90-x1.00
+        public float ChannelMultiplier { get; set; } = 1f;
     }
 
     public class ShippingPriceResolver
     {
-        // SellPoint channel multiplier — not final economy value, always less than shop specialized
-        private const float SellPointChannelMultiplier = 0.95f;
 
         public float Resolve(ShippingPriceInput input)
         {

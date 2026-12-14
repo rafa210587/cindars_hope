@@ -5,6 +5,6 @@ namespace CindarsHope.Craft
     /// </summary>
     public interface ICraftingStationModal
     {
-        void Open(CraftingStation station);
+        void Open(CraftingStation station, UnityEngine.Sprite stationArt = null);
     }
 }

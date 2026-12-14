@@ -1,0 +1,171 @@
+[
+  {
+    "id": "enemy_glacier_tick",
+    "nome": "Glacier Tick",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "crawler",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.8748000000000001,
+    "acoes": [
+      {
+        "id": "action_glacier_tick_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_glacier_tick_special",
+        "row": 5,
+        "kind": 12,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Insect — Small/Swarm — SwarmErratic — agarrar + dreno de frostbite — fogo — parasita de enxame da banda de gelo; fodder que cobre conjuradores.",
+    "ataque": "atk_bite (agarra)  ·  Dreno de Frostbite — DebuffStrike Chill + rouba stamina",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L219",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L289"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/glacier_tick.png",
+    "ref": 75
+  },
+  {
+    "id": "enemy_glassbone",
+    "nome": "Osso de Vidro",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_frostbound_revenant_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_frostbound_revenant_special",
+        "row": 5,
+        "kind": 12,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Glassbone foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (cacos)  ·  Estilhaçar — atk_nova de cristal, raio 2.0, Bleed 30%",
+    "desenho": "Esqueleto feito de cristal de gelo — não osso. Translúcido e brilhante. Pontas quebradas em vários lugares, criando extremidades pontiagudas. Levemente brilhante com luz azul-fria interna. Quando se move, estala como vidro quebrando. Design mais anguloso que um esqueleto comum.\n\nCores:\n- Corpo: translúcido-azulado #80B0E0 (simule com pontilhado claro/escuro)\n- Brilho interno: branco-azul #C0E0F8\n- Pontas quebradas: azul-escuro nas bordas #3060A0\n- Crack/fissuras: preto #101828",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1420",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L223",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L151"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/glassbone.png",
+    "ref": 76
+  },
+  {
+    "id": "enemy_glimmer_centipede",
+    "nome": "Glimmering Centipede",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_tiny",
+    "alturaPx": 25,
+    "familia": "crawler",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.9097920000000002,
+    "acoes": [
+      {
+        "id": "action_glimmer_centipede_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_glimmer_centipede_special",
+        "row": 5,
+        "kind": 12,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Insect — Tiny/Swarm — SwarmErratic — mordida bioluminescente (veneno leve) — fogo — caça por luz própria que atrai presas cegas; enxame de fundo, preenche packs de abertura.",
+    "ataque": "atk_bite  ·  Pulso Bioluminescente — atk_scream ConfusionLite 0.5s",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L161",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L241"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/glimmer_centipede.png",
+    "ref": 77
+  },
+  {
+    "id": "enemy_gloom_moth",
+    "nome": "Gloom Moth",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "wing",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.9153,
+    "acoes": [
+      {
+        "id": "action_gloom_moth_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gloom_moth_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: SwarmErratic 4.4 t/s Narração: mariposas da Lua Oculta. Dizem que o pó das asas apaga lembranças curtas — os mineiros usam isso de desculpa para muita coisa.\nAtaques: Dust Wing (contato; ConfusionLite 0.8s, 15%).\nDefesas: fracas contra Fire e Light.\nComportamento: orbitam tochas e a luz do jogador; enxame de 5-9.",
+    "ataque": "atk_claw (rasante)  ·  Asa de Pó — atk_scream ConfusionLite 0.8s",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L333",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L261"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gloom_moth.png",
+    "ref": 78
+  }
+]

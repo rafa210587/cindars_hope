@@ -44,7 +44,7 @@ namespace CindarsHope.Tests.EditMode.Farm
         private static FakeInventory CheeseReadyInventory()
         {
             var inv = new FakeInventory();
-            inv.Seed(ProcessingRecipeCatalog.ItemGoatMilkId, 2);
+            inv.Seed(ProcessingRecipeCatalog.ItemGoatMilkId, 1);
             return inv;
         }
 
@@ -61,7 +61,7 @@ namespace CindarsHope.Tests.EditMode.Farm
         {
             Assert.IsTrue(ProcessingRecipeCatalog.TryGetById(ProcessingRecipeCatalog.RecipeGoatCheeseId, out var cheese));
             Assert.AreEqual(ProcessingRecipeCatalog.ItemGoatMilkId, cheese.InputItemId);
-            Assert.AreEqual(2, cheese.InputQuantity);
+            Assert.AreEqual(1, cheese.InputQuantity);
             Assert.AreEqual(ProcessingRecipeCatalog.ItemGoatCheeseId, cheese.OutputItemId);
             Assert.AreEqual(1, cheese.OutputQuantity);
             Assert.AreEqual(1, cheese.ProcessingDays, "queijo = 1 dia");
@@ -73,6 +73,7 @@ namespace CindarsHope.Tests.EditMode.Farm
             Assert.IsTrue(ProcessingRecipeCatalog.TryGetById(ProcessingRecipeCatalog.RecipeValeWineId, out var wine));
             Assert.AreEqual(ProcessingRecipeCatalog.ItemGrapeId, wine.InputItemId);
             Assert.AreEqual(5, wine.InputQuantity);
+            Assert.AreEqual(3, wine.OutputQuantity);
             Assert.AreEqual(ProcessingRecipeCatalog.ItemValeWineId, wine.OutputItemId);
             Assert.AreEqual(2, wine.ProcessingDays, "vinho = 2 dias");
         }
@@ -155,11 +156,11 @@ namespace CindarsHope.Tests.EditMode.Farm
         {
             var model = new FarmProcessingStationModel();
             var inv = new FakeInventory();
-            inv.Seed(ProcessingRecipeCatalog.ItemGoatMilkId, 1); // precisa 2
+            // No milk available.
 
             var result = model.StartJob(ProcessingRecipeCatalog.StationCheesePressId, ProcessingRecipeCatalog.RecipeGoatCheeseId, currentDay: 1, inv);
             Assert.AreEqual(FarmProcessingStationModel.StartResult.MissingInput, result);
-            Assert.AreEqual(1, inv.Count(ProcessingRecipeCatalog.ItemGoatMilkId), "insumo NÃO consumido em falha de start");
+            Assert.AreEqual(0, inv.Count(ProcessingRecipeCatalog.ItemGoatMilkId), "insumo NÃO consumido em falha de start");
             Assert.IsFalse(model.HasActiveJob(ProcessingRecipeCatalog.StationCheesePressId));
         }
 
@@ -175,7 +176,7 @@ namespace CindarsHope.Tests.EditMode.Farm
             Assert.AreEqual(FarmProcessingStationModel.StartResult.StationBusy,
                 model.StartJob(ProcessingRecipeCatalog.StationCheesePressId, ProcessingRecipeCatalog.RecipeGoatCheeseId, 1, inv),
                 "estação ocupada recusa novo job");
-            Assert.AreEqual(2, inv.Count(ProcessingRecipeCatalog.ItemGoatMilkId), "2º start não consome");
+            Assert.AreEqual(3, inv.Count(ProcessingRecipeCatalog.ItemGoatMilkId), "2º start não consome");
         }
 
         [Test]

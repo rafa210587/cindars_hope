@@ -1,0 +1,210 @@
+[
+  {
+    "id": "enemy_gloomspine_lurker",
+    "nome": "Gloomspine Lurker",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "tendril",
+    "movimento": "movement_burrow_ambush",
+    "fatorDeMarcha": 0.6091200000000001,
+    "acoes": [
+      {
+        "id": "action_gloomspine_lurker_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gloomspine_lurker_special",
+        "row": 5,
+        "kind": 5,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Aberration — Large/Burrower — BurrowAmbush — arrasto de tentáculo + agarrar — radiante — emboscador paciente do teto; abre encontros de emboscada.",
+    "ataque": "atk_whip (tentáculo do teto)  ·  Descida e Arrasto — atk_burrow (variação teto) + grab",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L282",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L350"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gloomspine_lurker.png",
+    "ref": 79
+  },
+  {
+    "id": "enemy_gnome_gem_madcap",
+    "nome": "Gnomo de Gema Enlouquecido",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_gnome_tinkerer_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gnome_tinkerer_ranged",
+        "row": 5,
+        "kind": 1,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gnome_tinkerer_special",
+        "row": 6,
+        "kind": 10,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Gnome Gem Madcap foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (caco de gema)  ·  Estilhaço de Gema — atk_throw que fragmenta: AreaPulse 1.5 no impacto, Bleed 20%",
+    "desenho": "Gnomo pequeno que ficou obcecado com as gemas das ruínas. Um ou ambos os olhos estão substituídos por gemas coloridas (lupa ampliada ou gema encaixada diretamente na órbita). Cabelo em pé, bagunçado, com partículas de poeira de gema. Carrega múltiplas ferramentas apontadas para frente. Expressão de insanidade curiosa — não raiva, mas perigoso.\n\nCores:\n- Pele: marrom-claro #C09060\n- Cabelo: branco-caótico com partículas coloridas\n- Gema no olho: varia — vermelho #C02020, azul #2050C0, verde #20A040\n- Roupa: avental de couro com bolsos cheios #6A4020",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1686",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L285",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L132"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gnome_gem_madcap.png",
+    "ref": 80
+  },
+  {
+    "id": "enemy_gnome_tinkerer",
+    "nome": "Gnome Tinkerer",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_retreat_and_call",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_gnome_tinkerer_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gnome_tinkerer_ranged",
+        "row": 5,
+        "kind": 1,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gnome_tinkerer_special",
+        "row": 6,
+        "kind": 10,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: RetreatAndCall 3.2 t/s Narração: gnomos renegados convencidos de que Bromécia \"só precisava de manutenção\". O problema de consertar o que não se entende é que às vezes funciona.\nAtaques: Shock Prod; Deploy Turret (torreta de 30 HP, projétil 6 t/s, máx 1 ativa).\nDefesas: fraco contra rush; a torreta é fraca contra Lightning.\nComportamento: recua montando engenhocas; conserta constructs aliados (+10% HP/s).",
+    "ataque": "atk_throw (engenhoca)  ·  Montar Torreta — atk_summon torreta estática 30 HP (max 1)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L636",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L319"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gnome_tinkerer.png",
+    "ref": 81
+  },
+  {
+    "id": "enemy_gnome_wargolem",
+    "nome": "Gnome Wargolem",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.7128000000000001,
+    "acoes": [
+      {
+        "id": "action_gnome_wargolem_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gnome_wargolem_special",
+        "row": 5,
+        "kind": 1,
+        "element": "physical",
+        "projectiles": 3,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "wargolemSteam",
+        "row": 6,
+        "kind": 11,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "wargolemOverheat",
+        "row": 3,
+        "kind": 9,
+        "element": "lightning",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: TankSlowPush + ChargeLine Narração: a obra-prima dos Tinkerers: um golem de guerra com caldeira bromeciana. Funciona perfeitamente — esse é o problema.\nAtaques: Steam Charge; Cannon Volley (3 projéteis em arco).\nDefesas: blindagem máxima; superaquece a cada 25s = ShockOverloaded por 4s (janela).",
+    "ataque": "atk_slam  ·  S1 Investida a Vapor — atk_charge · S2 Salva de Canhão — 3 projéteis em arco; superaquece a cada 25s = ShockOverloaded 4s",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L700",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L332"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gnome_wargolem.png",
+    "ref": 82
+  }
+]

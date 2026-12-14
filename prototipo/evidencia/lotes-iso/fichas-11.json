@@ -1,0 +1,241 @@
+[
+  {
+    "id": "enemy_draconic_ashspitter",
+    "nome": "Espinhador Dracônico",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 43,
+    "familia": "beast",
+    "movimento": "movement_kite_ranged",
+    "fatorDeMarcha": 0.9072000000000001,
+    "acoes": [
+      {
+        "id": "action_sulfur_wyrmling_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_sulfur_wyrmling_ranged",
+        "row": 5,
+        "kind": 1,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_sulfur_wyrmling_special",
+        "row": 6,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_draconic_ashspitter_ember_cloud",
+        "row": 6,
+        "kind": 3,
+        "element": "fire",
+        "preparoBaseSeg": 0.6,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Draconic Ashspitter foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_spit (brasa)  ·  Sopro de Cinza — TelegraphedAoE fire no player + Burn 40%",
+    "desenho": "Dragão menor — não um dragão adulto, mas claramente da linhagem. Quadrúpede com asas pequenas dobradas (não voa). Garganta inflada e incandescente — prestes a cuspir cinzas. Escamas enegrecidas com bordas cinza-quente, como carvão. Olhos vermelhos com pupila vertical.\n\nCores:\n- Escamas: preto #1A1810 com bordas cinza-quente #706858\n- Garganta: laranja brilhante #E06010 quando carregando ataque\n- Olhos: vermelho-vivo #C02010\n- Cinza cuspida (projétil): cinza com brilho #808070",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L2110",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L186"
+    ],
+    "ref": 45
+  },
+  {
+    "id": "enemy_draconic_elder",
+    "nome": "Draconic Elder",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 123,
+    "familia": "wing",
+    "movimento": "movement_boss_phase_shift",
+    "fatorDeMarcha": 0.805464,
+    "acoes": [
+      {
+        "id": "action_draconic_elder_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_draconic_elder_special",
+        "row": 5,
+        "kind": 10,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "pounce",
+        "row": 6,
+        "kind": 6,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_draconic_void_wyrm_tail_swipe",
+        "row": 7,
+        "kind": 0,
+        "element": "physical",
+        "preparoBaseSeg": 0.65,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_draconic_elder_kin_elder_breath",
+        "row": 8,
+        "kind": 3,
+        "element": "fire",
+        "preparoBaseSeg": 0.8,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BossPhaseShift completo Narração: ele podia ter ido embora há séculos. Ficou. O Ancião do gate 100 não guarda o portão CONTRA você — guarda você contra o que tem atrás. Cada fase da luta é um aviso mais alto. *(Ele não é o segredo: é o carcereiro voluntário do 101.)*\nFases: F1 terra (garra/cauda/breath); F2 voo (FloatingOrbit + mergulhos); F3 pousa exausto em ciclos (CoreExposed 5s) + chama Wyrmlings.\nDefesas: fraco contra Ice nas asas e Radiant no peito. Drops (first-kill): elder scale set (peça de armadura final).",
+    "ataque": "atk_claw/cauda  ·  F1 terra (garra/cauda/atk_breath) · F2 Voo — rasantes atk_leap + sopros · F3 pousa exausto (CoreExposed 5s) + Chamar Ninhada atk_summon",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L938",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L374"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/draconic_elder.png",
+    "ref": 46
+  },
+  {
+    "id": "enemy_draconic_elder_kin",
+    "nome": "Ancião da Linhagem Dracônica",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 108,
+    "familia": "wing",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.805464,
+    "acoes": [
+      {
+        "id": "action_draconic_elder_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_draconic_elder_special",
+        "row": 5,
+        "kind": 10,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Draconic Elder Kin foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (garra ancestral, forte)  ·  Sopro Ancestral — atk_breath cone 3.5 elemental, dano alto",
+    "desenho": "Silhueta: dracônido grande e antigo, porte de patriarca, placas no peito, chifres longos.\nCores: escamas escuras com brilho roxo-mana, placas cinza-ferro, olhos âmbar-corrompido.\nAnimações: idle imponente, garra, sopro de energia corrompida (telegraph forte), recovery.\nLeitura: elite — janela após o sopro.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L481",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L187"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/draconic_elder_kin.png",
+    "ref": 47
+  },
+  {
+    "id": "enemy_draconic_guardian",
+    "nome": "Draconic Guardian",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 78,
+    "familia": "biped",
+    "movimento": "movement_boss_phase_shift",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_draconic_guardian_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_draconic_guardian_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "guardianThrust",
+        "row": 4,
+        "kind": 11,
+        "element": "physical",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "guardianBrood",
+        "row": 6,
+        "kind": 10,
+        "element": "fire",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "status_frenzy",
+        "row": 5,
+        "kind": 4,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BossPhaseShift Narração: meio-sangue da Ruptura criado para guardar — por quem, ele já não lembra. Lança, escudo e uma lealdade órfã apontada para baixo.\nFases: F1 lança+escudo (GuardBreak necessário); F2 alterna posturas ofensiva/defensiva (tells por cor); F3 invoca 2 Wyrmlings.\nDefesas: fraco contra Spear/Impale nas asas (WingExposed).",
+    "ataque": "atk_thrust (lança)  ·  F1 lança+escudo (pede GuardBreak) · F2 Troca de Postura atk_buff · F3 Chamar Ninhada — atk_summon 2 Wyrmlings",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L725",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L335"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/draconic_guardian.png",
+    "ref": 48
+  }
+]

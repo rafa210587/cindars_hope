@@ -1,0 +1,171 @@
+[
+  {
+    "id": "enemy_mushroom_puffball",
+    "nome": "Mushroom Puffball",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "crawler",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.8748000000000001,
+    "acoes": [
+      {
+        "id": "action_mushroom_puffball_melee",
+        "row": 4,
+        "kind": 9,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mushroom_puffball_special",
+        "row": 5,
+        "kind": 12,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: GuardStationary 0 t/s Narração: um cogumelo-bexiga plantado convenientemente perto de algo que você quer. A caverna tem senso de humor; ele é a piada de entrada.\nAtaques: Spore Cloud (telegraph de 1.0s — ele \"respira\" fundo; raio 1.5, Poison 25% por 3s, cd 6s).\nDefesas: fraco contra Fire (explode sem soltar a nuvem); qualquer ranged o trivializa.\nComportamento: estacionário; o posicionamento É o monstro.",
+    "ataque": "atk_nova toxic raio 1.5 (Spore Cloud, único golpe)  ·  Estouro Final — morte volátil toxic",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L175",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L237"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/mushroom_puffball.png",
+    "ref": 112
+  },
+  {
+    "id": "enemy_mycelial_warden",
+    "nome": "Mycelial Warden",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_protect_anchor",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_mycelial_warden_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mycelial_warden_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Plant — Large/Tank — ProtectAnchor — chicote de raiz + regen perto de esporos — fogo — guarda os leitos de esporo do Patriarca; tanque-âncora do pack fúngico.",
+    "ataque": "atk_whip (raiz, 2 tiles)  ·  Regeneração Micelial — atk_buff regen perto de esporos",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L184",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L263"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/mycelial_warden.png",
+    "ref": 113
+  },
+  {
+    "id": "enemy_mycobulwark",
+    "nome": "Baluarte Micélio",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_mycelial_warden_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mycelial_warden_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Mycobulwark foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_whip (chicote de raiz)  ·  Regeneração Micelial — atk_buff: regen 5% HP/s por 4s (lore: perto de esporos)",
+    "desenho": "Fungo vivo gigante com forma humanoide. O \"escudo\" é uma placa de fungo compacto crescendo do braço esquerdo. Corpo branco-sujo e esponjoso. Superfície irregular com texturas de fungo — não lisa. Pequenos cogumelos crescem nas costas e ombros. Quando ataca, solta aura de esporos amarelos.\n\nCores:\n- Corpo: branco-sujo #E0D8C8 / sombras: marrom-claro #A08060\n- Placa/escudo: cinza-fungo #8A8070\n- Cogumelos no corpo: carapaça marrom #6A4A30 / chapéu: várias cores (laranja, vermelho)\n- Esporos: amarelo-claro #E8E040 (partícula)",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1289",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L182",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L212"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/mycobulwark.png",
+    "ref": 114
+  },
+  {
+    "id": "enemy_night_haunt",
+    "nome": "Night Haunt",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_circle_strafe",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_night_haunt_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_night_haunt_special",
+        "row": 5,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CircleStrafe 3.4 t/s (parcialmente invisível) Narração: quando as tochas da sala apagam uma a uma, não é o vento. A Lua Oculta tem filhos que nunca viram o céu.\nAtaques: Dread Touch (Fear 1.2s, 30%) — fica visível por 1.5s ao atacar (a única janela).\nDefesas: fraco contra Radiant; luz de tocha o revela.\nComportamento: apaga tochas (tell sonoro); caça quem se isola.",
+    "ataque": "atk_claw (Toque de Pavor, Fear 1.2s)  ·  Apagar as Luzes — atk_scream Fear + extingue tochas próximas (delta ambiente)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L673",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L323"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/night_haunt.png",
+    "ref": 115
+  }
+]

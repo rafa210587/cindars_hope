@@ -1,0 +1,198 @@
+[
+  {
+    "id": "enemy_ninrorin_void_acolyte",
+    "nome": "Acólito Ninrorin do Vazio",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_nyx_shade_elemental_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_nyx_shade_elemental_special",
+        "row": 5,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "acolyteVoidLitany",
+        "row": 6,
+        "kind": 3,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "acolyteVoidBolt",
+        "row": 7,
+        "kind": 1,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Ninrorin Void Acolyte foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cast (bolt do vazio)  ·  Litania do Vazio — TelegraphedAoE arcane + Weakness 4s",
+    "desenho": "Silhueta: elfo cinzento esguio, manto ritual com capuz, mãos erguidas em conjuração.\nCores: cinza, azul-noite, energia negra-roxa nas mãos, olhos brancos sem íris.\nAnimações: cast windup (mãos/olhos brilham), release de bile do vazio, recuar.\nLeitura: caster — telegraph claro antes do projétil.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L403",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L142"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ninrorin_void_acolyte.png",
+    "ref": 120
+  },
+  {
+    "id": "enemy_ninrorin_void_sentinel",
+    "nome": "Sentinela Ninrorin do Vazio",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_sealed_observer_melee",
+        "row": 4,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_sealed_observer_special",
+        "row": 5,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Ninrorin Void Sentinel foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_thrust (lança rift)  ·  Muralha do Vazio — atk_bash com escudo rift-stone + 2s GuardHold",
+    "desenho": "Silhueta: elfo cinzento alto e imóvel, armadura ritual com lança e escudo de pedra-fenda.\nCores: cinza-pálido, prata fosca, fissura negra-roxa pulsando no peito.\nAnimações: idle de guarda, slam de escudo, estocada, baixar guarda (vulnerável).\nLeitura: tank/guardião — brecha quando o escudo desce.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L391",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L140"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ninrorin_void_sentinel.png",
+    "ref": 121
+  },
+  {
+    "id": "enemy_nyx_moth",
+    "nome": "Mariposa de Nyx",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "wing",
+    "movimento": "movement_kite_ranged",
+    "fatorDeMarcha": 0.9153,
+    "acoes": [
+      {
+        "id": "action_gloom_moth_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gloom_moth_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Nyx Moth foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (rasante de asa)  ·  Pó Lunar — TelegraphedAoE nuvem 2.0, Slow 40% + ConfusionLite",
+    "desenho": "Mariposa grande com asas abertas e padrão de \"olho\" nas asas (padrão real de mariposa). O \"olho\" nas asas é sinistro — olha para o jogador. Corpo delicado mas aura de perigo. À noite da caverna, emite pó que blinda a visão.\n\nCores:\n- Asas: azul-escuro #1A2050 com padrão prata #A0A8C0 e roxo #602870\n- Padrão de olho: azul-claro #6080C0 com pupila branca #E0E8F0\n- Corpo: azul-escuro, antenitenas longas e arqueadas",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1302",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L187",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L202"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/nyx_moth.png",
+    "ref": 122
+  },
+  {
+    "id": "enemy_nyx_shade_elemental",
+    "nome": "Nyx Shade",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_hazard_lure",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_nyx_shade_elemental_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_nyx_shade_elemental_special",
+        "row": 5,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "shadeGrasp",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Elemental — Medium/Control — HazardLure — agarrar de sombra (cegueira) — luz/radiante — sombra com vontade sob a lua oculta de Nyx; controlador que atrai para hazard.",
+    "ataque": "atk_claw (sombra)  ·  Agarrar de Sombra — DebuffStrike cegueira 2s (ConfusionLite forte)",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L288",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L352"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/nyx_shade_elemental.png",
+    "ref": 123
+  }
+]

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using CindarsHope.Localization;
 using System.Globalization;
 using System.Text;
 using CindarsHope.Inventory.Data;
@@ -8,30 +8,6 @@ namespace CindarsHope.UI.Shop
     public static class ItemDisplayNameFormatter
     {
         private const int MaximumRowNameLength = 22;
-
-        private static readonly Dictionary<string, string> Aliases = new Dictionary<string, string>
-        {
-            { "item_seed_wheat", "Semente de Trigo" },
-            { "item_seed_carrot", "Semente de Cenoura" },
-            { "item_seed_moonbean", "Semente de Feijão Lua" },
-            { "item_seed_sunpepper", "Semente de Pimenta Sol" },
-            { "item_crop_wheat", "Trigo" },
-            { "item_crop_carrot", "Cenoura" },
-            { "item_shop_weapon_sword_iron", "Espada de Ferro" },
-            { "item_weapon_training_sword", "Espada de Treino" },
-            { "item_shop_armor_leather", "Armadura de Couro" },
-            { "item_shop_tool_hoe_basic", "Enxada Básica" },
-            { "item_consumable_potion_hp_small", "Poção Pequena" },
-            { "item_consumable_food_bread", "Pão" },
-            { "item_consumable_repair_kit_basic", "Kit de Reparo Básico" },
-            { "item_consumable_repair_kit_standard", "Kit de Reparo" },
-            { "item_consumable_repair_kit_superior", "Kit de Reparo Superior" },
-            { "item_material_wood", "Madeira" },
-            { "item_material_iron_ore", "Minério de Ferro" },
-            { "item_material_stone", "Pedra" },
-            { "item_material_copper_ore", "Minério de Cobre" },
-            { "item_tool_fishing_rod_basic", "Cana Básica" },
-        };
 
         private static readonly string[] TechnicalPrefixes =
         {
@@ -57,17 +33,17 @@ namespace CindarsHope.UI.Shop
         {
             if (item == null)
             {
-                return "Item desconhecido";
+                return LocalizationService.Text("Item desconhecido", "Unknown item");
             }
 
-            if (Aliases.TryGetValue(item.Id ?? string.Empty, out var alias))
+            if (InventoryItemPresentation.TryName(item.Id, LocalizationService.IsEnglish, out var alias))
             {
                 return alias;
             }
 
             if (!string.IsNullOrWhiteSpace(item.DisplayName))
             {
-                return item.DisplayName.Trim();
+                return LocalizationService.Display(item.DisplayName.Trim());
             }
 
             var id = item.Id ?? string.Empty;
@@ -113,7 +89,7 @@ namespace CindarsHope.UI.Shop
             }
 
             var description = string.IsNullOrWhiteSpace(item.Description) ? "Sem descrição." : item.Description.Trim();
-            return $"{GetFullName(item)}\nCategoria: {item.Category}\nValor base: {item.BaseValue}g\n{description}";
+            return string.Format(LocalizationService.Text("{0}\nCategoria: {1}\nValor base: {2}g\n{3}", "{0}\nCategory: {1}\nBase value: {2}g\n{3}"), GetFullName(item), LocalizationService.Display(item.Category.ToString()), item.BaseValue, LocalizationService.Display(description));
         }
     }
 }

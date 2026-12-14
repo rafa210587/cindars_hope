@@ -1,0 +1,117 @@
+/* Caderno de viagem: lombo de madeira, marcadores de tecido e fichas de papel. */
+.char-dressing .char-paperdoll{grid-template-areas:"amulet core focus" "armor core cape" "right core left" "ring core ring2" "ammo core shield"}
+.char-paperdoll [data-slot=cape]{grid-area:cape}
+.char-paperdoll .char-progress canvas.char-portrait{background:none;transform:translate(-50%,-50%);width:100%;height:auto;top:42%}
+.gear-forge{margin:.35rem 0 .8rem;border:1px solid #987e52;background:#152729;min-width:0;border-radius:3px;color:#f6e8c8}
+.gear-forge>summary{padding:.7rem;background:#46382a;color:#ffe5ae;font:600 1rem Georgia,serif;cursor:pointer}
+.gear-forge>select{display:block;width:calc(100% - 1.2rem);margin:.6rem auto 0;min-height:42px}
+.gear-forge>select[hidden]{display:none}
+.forge-body{padding:.6rem;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.forge-head{display:grid;grid-template-columns:minmax(68px,28%) minmax(0,1fr);align-items:end;gap:.2rem .65rem}
+.forge-portrait{display:block;grid-row:1/3;width:100%;image-rendering:pixelated;background:radial-gradient(ellipse at center,#465b50,transparent 72%)}
+.forge-head span{align-self:start}
+.forge-head span{color:#efc472;font-size:.8rem}
+.forge-meter{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.forge-meter i{height:8px;background:#374c4e;border-radius:1px}
+.forge-meter .tempered{background:#efc472}
+.forge-meter .enchanted{background:#83d7ce}
+.forge-body small{display:block;font-size:.8rem;line-height:1.35;color:#c9d3c9}
+.forge-tabs,.forge-choices{display:grid;gap:4px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.forge-choices{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.forge-body button{border:1px solid #647878;padding:.45rem .25rem;color:#f3ebd8;background:#283e41;min-width:0;min-height:42px;font-size:.84rem;overflow-wrap:anywhere}
+.forge-body button:disabled{opacity:.72}
+.forge-body .forge-denied{color:#efb797}
+.forge-body .forge-choice{text-align:left;padding:.45rem .55rem}
+.forge-body .forge-choice[aria-pressed=true]{border-color:#efc472;background:#51432d}
+.forge-body .forge-tabs [aria-pressed=true],.forge-body .forge-confirm{background:#efd398;color:#252521;border-color:#efc472}
+.forge-body .forge-confirm{width:100%;padding:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.forge-body .forge-confirm small{color:inherit}
+.forge-receipt:empty{display:none}
+.forge-receipt p{font-size:.85rem;margin:0 0 .45rem}
+@media(max-width:380px){.forge-tabs{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:731px){
+  .char-dressing-options:has(.gear-forge){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);grid-template-rows:auto 1fr;align-items:start;column-gap:16px}
+  .char-dressing-options .gear-forge{grid-row:1/3}
+}
+#shade:is([data-panel=inventory],[data-panel=skills],[data-panel=character]) .dialog {
+  width:min(1040px,100%);min-width:0;
+  background:#182a2c;color:#f4ead3;border:3px double #af9264;border-radius:3px;
+  box-shadow:0 0 0 4px #453427,0 14px 45px #080e12b0;
+}
+#shade:is([data-panel=inventory],[data-panel=skills],[data-panel=character]) .dialog>header {
+  background:linear-gradient(100deg,#463325,#302c29);border-bottom:2px solid #b69a66;
+}
+.folio-tabs {display:flex;gap:4px;border-bottom:2px solid #aa9060;margin:0 0 .65rem;}
+.folio-tabs button {flex:1;min-width:0;min-height:42px;border:1px solid #657674;border-bottom:0;border-radius:4px 4px 0 0;background:#30464a;color:#f2ead7;font:600 1rem Georgia,serif;}
+.folio-tabs button[aria-current=page],.folio-invest {background:#e9d2a4;color:#302a20;border-color:#c7a670;}
+.folio-tabs button:focus-visible,.folio-invest:focus-visible {outline:3px solid #f2bf69;outline-offset:-3px;}
+.bag-workbench {display:grid;gap:.8rem;align-items:start;}
+.bag-slots,.bag-workbench .bag-detail {min-width:0;}
+.bag-slots .pack button {background:#283b3e;border:1px solid #677975;border-radius:2px;}
+.bag-slots .pack button.selected {box-shadow:inset 0 0 0 2px #edc77b;background:#424b40;}
+.bag-workbench .bag-detail,.skill-ledger .training-detail,.char-attributes {border:1px solid #9b855d;border-top:3px solid #d2b276;background:#203437;}
+.bag-detail-heading,.skill-ledger .skill-name,.char-attributes>.char-attr-head {
+  background:#e6d3ae;color:#302c25;margin:0 0 .6rem;padding:.5rem .65rem;border-bottom:2px solid #ae8c55;
+}
+.bag-detail-heading h3,.skill-ledger .skill-name h3,.skill-ledger .skill-name small,.char-attr-head>span {color:#302c25;}
+.char-attributes>.char-attr-head {cursor:pointer;}
+.char-readout .folio-invest {grid-column:1/-1;border:1px solid #b69b6d;min-height:40px;padding:4px 9px;border-radius:2px;font-weight:700;}
+@media(min-width:940px){
+  .bag-workbench:has(.bag-detail){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);}
+  .bag-slots .pack {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:480px){
+  .folio-tabs button{font-size:.91rem;}
+  .bag-workbench {gap:.4rem;}
+  .dialog .bag-slots .pack {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+  .dialog .bag-slots .pack button {
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"icon" "name";gap:4px;
+    justify-items:center;text-align:center;align-content:start;min-height:82px;padding:7px 3px;font-size:.77rem;
+  }
+  .bag-slots .pack button>small {display:none;}
+  .bag-slots .pack .bag-item-count {position:absolute;top:3px;right:4px;color:#ffe6a5;font-size:.7rem;}
+  .char-attributes .char-attr-row {grid-template-columns:minmax(0,1fr) auto 44px;}
+  .char-attributes .char-attr-plus {width:44px!important;height:44px!important;}
+  .char-attr-plus>span {text-align:center;}
+}
+
+/* A ficha abre no destino pedido e mantém as comparações legíveis em telas baixas. */
+.preparation {scroll-margin-top:8px;}
+.preparation label select {min-height:42px;}
+.skill-ledger .training-tabs button {min-width:0;}
+.skill-summary {line-height:1.45;}
+.skill-ledger .skill-requirements [data-met=false] {border-left:2px solid #d28d72;padding-left:.4rem;}
+.skill-ledger .training-detail>.action {width:100%;margin-top:.55rem;border:1px solid #b69b6d;background:#e9d2a4;color:#302a20;font-weight:700;}
+.bag-primary-actions {display:grid;gap:.4rem;margin:.45rem 0 .7rem;}
+.bag-primary-actions .action {min-height:44px;border:1px solid #b69b6d;background:#e9d2a4;color:#302a20;font-weight:700;}
+.equipment-displaced {padding:.4rem .55rem;border-left:3px solid #d6a86b;background:#3b3328;color:#f1d9ad;}
+.equipment-quick-stats {margin:.35rem 0 .65rem;}
+.equipment-quick-stats .stat-neutral {color:#c7d1bd;}
+.equipment-all-stats {margin:.5rem 0;border-top:1px solid #877958;padding-top:.35rem;}
+.equipment-all-stats>summary {cursor:pointer;min-height:40px;padding:.55rem .25rem;color:#f0d99d;text-decoration:underline;text-underline-offset:3px;}
+.comparison-return {min-height:42px;margin:.45rem 0;border:1px solid #9c875e;background:#30464a;color:#f4ead3;}
+.char-pair-result .char-comparison-metrics {margin:.35rem 0;}
+.char-dressing-options .equipment-compare {margin-top:.65rem;}
+
+@media(max-width:700px){
+  .skill-ledger .training-tabs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;overflow:visible;}
+  .skill-ledger .training-tabs button {flex-direction:column;gap:2px;padding:.3rem .1rem;font-size:.68rem;line-height:1.05;white-space:normal;}
+  .skill-ledger .training-tabs button span {overflow-wrap:anywhere;text-align:center;}
+  .skill-ledger .training-tabs .bag-icon {width:1.15rem;height:1.15rem;flex:none;}
+  .equipment-quick-stats {font-size:.8rem;}
+  .equipment-quick-stats th,.equipment-quick-stats td {padding:.25rem .2rem;}
+}
+
+@media (orientation:landscape) and (max-height:520px){
+  #shade:is([data-panel=inventory],[data-panel=character],[data-panel=skills]) .dialog {height:min(96dvh,560px);}
+  #shade:is([data-panel=inventory],[data-panel=character],[data-panel=skills]) #panelBody {min-height:0;overflow:auto;}
+  #shade[data-panel=inventory] .bag-workbench:has(.bag-detail) {grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:.5rem;}
+  #shade[data-panel=inventory] .bag-slots .pack {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+  #shade[data-panel=inventory] .bag-workbench .bag-detail {max-height:calc(96dvh - 130px);overflow:auto;}
+  #shade[data-panel=character] .char-gear.char-dressing {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;}
+  #shade[data-panel=character] .char-dressing-options {margin-top:0;}
+  #shade[data-panel=character] .char-paperdoll {grid-template-columns:minmax(55px,1fr) minmax(56px,.8fr) minmax(55px,1fr);}
+  #shade[data-panel=character] .char-dressing .char-readout {display:flex;}
+  #shade[data-panel=skills] .training-tabs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;}
+  #shade[data-panel=skills] .training-tabs button {flex-direction:column;gap:2px;padding:.25rem .1rem;font-size:.7rem;}
+}

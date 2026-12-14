@@ -14,7 +14,7 @@ namespace CindarsHope.UI.Runtime
     /// <see cref="MinimapRenderer"/> puro; esta View só:
     ///  - chama o renderer no máximo 4×/s (throttle por acumulador — CA-4, NÃO por frame);
     ///  - reusa um único buffer Color[] + uma Texture2D (sem alloc por update — risco de GC);
-    ///  - alterna visibilidade com a tecla M, respeitando o modal guard (sem mover o player com
+    ///  - alterna visibilidade com Shift+M, respeitando o modal guard (sem mover o player com
     ///    modal aberto; o minimapa é overlay não-modal — ui_rules Rule 1/7);
     ///  - é alimentado por uma <see cref="MinimapGridSource"/> injetada (sem GameObject.Find).
     ///
@@ -93,13 +93,13 @@ namespace CindarsHope.UI.Runtime
         }
 
         /// <summary>
-        /// M alterna o minimapa. Respeita o modal guard: enquanto um modal está aberto, M não
+        /// Shift+M alterna o minimapa. Respeita o modal guard: enquanto um modal está aberto, M não
         /// alterna o overlay (o painel único — incl. a aba Mapa — é a leitura modal naquele
         /// momento). Overlay não-modal nunca bloqueia movimento (ui_rules Rule 1).
         /// </summary>
         private void HandleToggleInput()
         {
-            if (!Input.GetKeyDown(KeyCode.M))
+            if (!Input.GetKeyDown(KeyCode.M) || !(Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
             {
                 return;
             }

@@ -1,0 +1,108 @@
+/* Uma pose para o mapa, a ficha e a forja. Nenhum cache visual entra no save. */
+globalThis.HeroiEquipado=(()=>{
+  const trails=new WeakMap(),equipped=new WeakMap();
+  let buffer;
+  function look(a,input){
+    const worn=a.worn||{},catalog=Mostruario.slots;
+    const weapon=input.id??a.right;
+    const model=catalog.weapons[weapon];
+    const shovel=weapon==='weapon_tool_shovel';
+    const armor=ForjaJogo.model(worn.armor);
+    const upgrade=ForjaJogo.read(a,weapon||'');
+    return {id:model?weapon:'weapon_sword_iron',empty:!model,shovel,carry:'hand',
+      dir:input.dir||'down',suit:armor?.style||'base',armorVariant:armor?.variant||0,dye:a.dye,
+      cloak:catalog.cape[worn.cape],pendant:ForjaJogo.model(worn.amulet),
+      shield:!!worn.shield&&!model?.two,shieldType:worn.shield?.includes('tower')?'tower':'round',
+      level:upgrade.level,element:upgrade.element,runes:upgrade.runes};
+  }
+  function motion(opt,input){
+    const {time=0,age=Infinity,charge,action,walking,distance=0}=input;
+    const bow=Piloto.profile(opt.id).family==='bow';
+    const gesture=GestosEquipados.sample(opt,input);
+    if(gesture!=null)return gesture;
+    const left=input.remaining??-Infinity;
+    opt.carry=left>0?'hand':'back';
+    let mode=walking?'walk':'idle',phase=walking?(distance/70)%1:(time/2.4)%1;
+    if(charge){
+      if(opt.empty){opt.action='idle';return 0;}
+      mode=bow?'aim':'heavy';
+      phase=bow?Math.min(.99,charge.age/.6):.44*Math.min(1,charge.age/.36);
+    }else if(input.guard||action==='guard'&&age<.28){
+      mode='guard';phase=Math.min(.53,age/1.12);
+    }else if(action==='dodge'&&age<.31){
+      mode='dodge';phase=age/.31;
+      if(input.before&&input.aim){
+        const turn=(Piloto.dirs.indexOf(input.aim)-Piloto.dirs.indexOf(input.before)+8)%8;
+        mode=['dodge','dodge','rightstep','backstep','backstep','backstep','leftstep','dodge'][turn];
+        opt.dir=mode==='dodge'?input.aim:input.before;
+      }
+    }else if(['sword','heavy','bow','released'].includes(action)){
+      const attack=bow?'shot':action==='sword'?'light':'heavy';
+      const span=input.recovery||Piloto.duration(attack,opt.id);
+      if(age<span){
+        if(opt.empty){opt.action='idle';return 0;}
+        mode=attack;
+        const start=action==='released'?(bow?Piloto.profile(opt.id).wind:.44):0;
+        phase=start+age/span*(1-start);
+        opt.dir=input.aim||opt.dir;
+      }
+    }
+    if((mode==='idle'||mode==='walk')&&!opt.empty){
+      if(left>0)opt.inHand=true;
+      else if(left>-.4){mode='store';phase=-left/.4;}
+    }
+    opt.action=mode;
+    const n=Piloto.frames(mode,opt.id);
+    return Math.max(0,Math.min(n-1,Math.floor(phase*n)));
+  }
+  function draw(ctx,base,x,y,height,a,input={}){
+    if(!a||!base||!base.width)return false;
+    const remaining=GestosEquipados.remaining(a);
+    if(input.dead&&a.corpse?.gear)a={...a,...a.corpse.gear};
+    input={...input,remaining};
+    const opt=look(a,input);if(!opt)return false;
+    if(input.world){
+      const last=equipped.get(ctx);
+      if(last?.owner!==a||last.weapon!==a.right){
+        equipped.set(ctx,{owner:a,weapon:a.right});
+        trails.delete(ctx);
+      }
+    }
+    const frame=motion(opt,input);if(frame==null)return false;
+    if(!buffer){
+      buffer=document.createElement('canvas');buffer.width=160;buffer.height=144;
+    }
+    const scale=height/66;
+    const [stepX,stepY]=Piloto.rootStep(opt,frame);
+    x+=stepX*scale;y+=stepY*scale;
+    if(!trails.has(ctx))trails.set(ctx,new Map());
+    Object.assign(opt,{sparkTime:input.time??0,trails:trails.get(ctx),worldX:x/scale,worldY:y/scale});
+    const c=buffer.getContext('2d');c.clearRect(0,0,160,144);
+    const side=a.left&&Mostruario.slots.weapons[a.left];
+    if(side&&!side.two&&!Mostruario.slots.weapons[opt.id]?.two&&!opt.shield){
+      const second=look(a,{...input,id:a.left});
+      Oficina.paint(c,base,{...opt,...second,action:'idle'},0,'secundaria');
+    }
+    Oficina.paint(c,base,opt,frame);
+    ctx.save();ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(buffer,x-80*scale,y-(104+(opt.lift||0))*scale,160*scale,144*scale);
+    ctx.restore();return true;
+  }
+  // A projeção do contato usa o mesmo quadro do corpo, inclusive na soltura carregada.
+  function geometry(ev,dir,phase,W,H){
+    const id=ev.art,model=Mostruario.slots.weapons[id];
+    if(!model)return;
+    const ranged=Piloto.profile(id).family==='bow';
+    const action=ranged?'shot':ev.kind==='heavy'?'heavy':'light',n=Piloto.frames(action,id);
+    const opt={id,dir,action,shield:ev.shield},frame=Math.min(n-1,Math.max(0,Math.floor(n*phase)));
+    const p=Piloto.pose(opt,frame),[stepX,stepY]=Piloto.rootStep(opt,frame);
+    const scale=(ev.actorHeight||42)/66;
+    const hand=p.limbs[1].hand;
+    const x=ev.x*W+(hand[0]+stepX)*scale,y=ev.y*H+(hand[1]+stepY)*scale;
+    const len=Piloto.weaponLength(model);
+    const [vx,vy]=ranged?[p.dx,p.dy*.55]:p.blade;
+    const angle=Math.atan2(vy,vx),reach=Math.hypot(vx,vy)*len*scale;
+    return {x,y,angle,reach,tipX:x+vx*len*scale,tipY:y+vy*len*scale};
+  }
+  return {draw,look,motion,geometry};
+})();

@@ -97,7 +97,7 @@ namespace CindarsHope.Quests.Runtime
             {
                 QuestId = questId,
                 State = (int)QuestStateStatus.Active,
-                Tracked = definition.Trackable,
+                Tracked = definition.Trackable && _saveSection.QuestStates.Count == 0,
                 Discovered = true,
                 StartedAtDay = 0,
                 KnownObjectiveIds = objectives.Select(o => o.ObjectiveId).ToList(),
@@ -122,6 +122,7 @@ namespace CindarsHope.Quests.Runtime
             CheckObjectiveProgress(questId);
 
             GameEventBus.Publish(new QuestAcceptedEvent(questId));
+            if (record.Tracked) GameEventBus.Publish(new QuestTrackingChangedEvent(questId));
             Debug.Log($"[QuestService] Quest accepted: {questId}");
             return true;
         }
@@ -135,6 +136,7 @@ namespace CindarsHope.Quests.Runtime
         {
             return _saveSection.QuestStates
                 .Where(q => (QuestStateStatus)q.State == QuestStateStatus.Active ||
+                            (QuestStateStatus)q.State == QuestStateStatus.Waiting ||
                             (QuestStateStatus)q.State == QuestStateStatus.ReadyToComplete)
                 .ToList();
         }
@@ -146,12 +148,46 @@ namespace CindarsHope.Quests.Runtime
                 .ToList();
         }
 
+        public QuestStateRecord GetTrackedQuest() => _saveSection.QuestStates.FirstOrDefault(record => record.Tracked);
+
+        public bool CanTrackQuest(string questId)
+        {
+            if (string.IsNullOrEmpty(questId) || !_registry.TryGetQuest(questId, out var definition)) return false;
+            var record = GetQuestState(questId);
+            return record != null && definition.CanTrackAt((QuestStateStatus)record.State);
+        }
+
+        public bool TrySetTrackedQuest(string questId)
+        {
+            if (questId != null && !CanTrackQuest(questId)) return false;
+            if (GetTrackedQuest()?.QuestId == questId) return true;
+            foreach (var record in _saveSection.QuestStates)
+                record.Tracked = record.QuestId == questId;
+            GameEventBus.Publish(new QuestTrackingChangedEvent(questId));
+            return true;
+        }
+
         public bool CanTurnIn(string questId)
         {
             var record = _saveSection.GetQuestState(questId);
             if (record == null) return false;
             var state = (QuestStateStatus)record.State;
-            return state == QuestStateStatus.ReadyToComplete || state == QuestStateStatus.Active && AllObjectivesComplete(record);
+            if(state!=QuestStateStatus.ReadyToComplete && (state!=QuestStateStatus.Active || !AllObjectivesComplete(record)))return false;
+            if(!_registry.TryGetQuest(questId,out var definition) || !definition.ConsumeCollectedItemsOnDelivery)return true;
+            if(_inventoryAccess is not IQuestDeliveryInventory delivery || _goldAccess==null)return false;
+            return DeliveryMaterials(questId).All(entry=>delivery.GetDeliverableCount(entry.Key)>=entry.Value);
+        }
+
+        private Dictionary<string,int> DeliveryMaterials(string questId)
+        {
+            var quantities = new Dictionary<string,int>();
+            foreach(var objective in _registry.GetObjectives(questId))
+            {
+                if(objective.ObjectiveType!=QuestObjectiveType.CollectItem)continue;
+                quantities.TryGetValue(objective.TargetId,out var already);
+                quantities[objective.TargetId]=already+objective.RequiredAmount;
+            }
+            return quantities;
         }
 
         /// <inheritdoc />
@@ -175,22 +211,22 @@ namespace CindarsHope.Quests.Runtime
             bool anyChanged = false;
             foreach (var obj in record.ObjectiveStates)
             {
-                if (obj.IsCompleted) continue;
+                if (obj.IsCompleted && !definition.ConsumeCollectedItemsOnDelivery) continue;
                 var def = objectives.FirstOrDefault(o => o.ObjectiveId == obj.ObjectiveId);
                 if (def == null) continue;
 
                 if (def.ObjectiveType == QuestObjectiveType.CollectItem)
                 {
-                    int count = _inventoryAccess?.GetItemCount(def.TargetId) ?? 0;
+                    int count = definition.ConsumeCollectedItemsOnDelivery && _inventoryAccess is IQuestDeliveryInventory delivery
+                        ? delivery.GetDeliverableCount(def.TargetId) : _inventoryAccess?.GetItemCount(def.TargetId) ?? 0;
                     int clampedCount = System.Math.Min(count, def.RequiredAmount);
                     if (clampedCount != obj.CurrentProgress)
                     {
                         obj.CurrentProgress = clampedCount;
                         anyChanged = true;
-                        if (clampedCount >= def.RequiredAmount)
-                        {
-                            obj.IsCompleted = true;
-                        }
+                        obj.IsCompleted = clampedCount >= def.RequiredAmount;
+                        if (!obj.IsCompleted && definition.ConsumeCollectedItemsOnDelivery)
+                            record.State = (int)QuestStateStatus.Active;
                         GameEventBus.Publish(new QuestObjectiveProgressedEvent(questId, obj.ObjectiveId, obj.CurrentProgress, obj.RequiredProgress));
                     }
                 }
@@ -241,6 +277,15 @@ namespace CindarsHope.Quests.Runtime
             if (!CanTurnIn(questId))
                 return QuestTurnInResult.Fail("Quest objectives not complete.");
 
+            System.Action publishDelivery = null;
+            if(definition.ConsumeCollectedItemsOnDelivery)
+            {
+                if(_inventoryAccess is not IQuestDeliveryInventory delivery || !delivery.TryCommitDelivery(DeliveryMaterials(questId),out publishDelivery))
+                    return QuestTurnInResult.Fail("Delivery materials are no longer available.");
+                // Reward callbacks may re-enter the quest service.
+                record.State = (int)QuestStateStatus.Completed;
+            }
+
             // Apply rewards idempotently (delegated — see QuestTurnInRewardGranter)
             var rewards = _registry.GetRewards(questId);
             var grantResult = _rewardGranter.Grant(questId, rewards, record);
@@ -248,6 +293,8 @@ namespace CindarsHope.Quests.Runtime
             // Mark quest complete
             record.State = (int)QuestStateStatus.Completed;
             record.CompletedAtDay = 0;
+            publishDelivery?.Invoke();
+            if (record.Tracked) TrySetTrackedQuest(null);
 
             GameEventBus.Publish(new QuestCompletedEvent(questId));
             GameEventBus.Publish(new QuestRewardClaimedEvent(questId, grantResult.GoldGiven, grantResult.ItemsGiven));
@@ -460,6 +507,15 @@ namespace CindarsHope.Quests.Runtime
                 }
             }
 
+            // Earlier versions marked every trackable quest on acceptance. Keep the first
+            // eligible bookmark in stable save order, after dynamic definitions have been restored.
+            string trackedId = null;
+            foreach (var record in _saveSection.QuestStates)
+            {
+                record.Tracked = record.Tracked && trackedId == null && CanTrackQuest(record.QuestId);
+                if (record.Tracked) trackedId = record.QuestId;
+            }
+            GameEventBus.Publish(new QuestTrackingChangedEvent(trackedId));
             Debug.Log($"[QuestService] Restored {_saveSection.QuestStates.Count} quest records from save data.");
         }
 

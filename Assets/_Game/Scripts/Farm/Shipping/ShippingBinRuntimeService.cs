@@ -1,15 +1,45 @@
 using System.Collections.Generic;
 using CindarsHope.Core;
 using CindarsHope.Core.Events;
+using CindarsHope.Economy;
 using CindarsHope.Inventory;
 using UnityEngine;
 
 namespace CindarsHope.Farm.Shipping
 {
+    public readonly struct ShippingManifestPreview
+    {
+        internal ShippingManifestPreview(ShippingBinRuntimeService bin, InventoryManager inventory,
+            string itemId, int quantity, int eligibleQuantity, int addedGold, int totalGold)
+        {
+            Bin = bin;
+            Inventory = inventory;
+            Revision = inventory.Revision;
+            ItemId = itemId;
+            Quantity = quantity;
+            EligibleQuantity = eligibleQuantity;
+            RemainingQuantity = inventory.GetAmount(itemId) - quantity;
+            AddedGold = addedGold;
+            TotalGold = totalGold;
+            PaymentDay = bin.CurrentDay + 1;
+        }
+
+        internal ShippingBinRuntimeService Bin { get; }
+        internal InventoryManager Inventory { get; }
+        internal long Revision { get; }
+        public string ItemId { get; }
+        public int Quantity { get; }
+        public int EligibleQuantity { get; }
+        public int RemainingQuantity { get; }
+        public int AddedGold { get; }
+        public int TotalGold { get; }
+        public int PaymentDay { get; }
+    }
+
     /// <summary>
     /// fable_54 — host runtime (padrao F15 / runtime-bootstrap) que da VIDA ao modulo orfao
     /// FarmShippingService. Dono da lista de envios pendentes. No DayStartedEvent processa o batch da
-    /// manha (ProcessDayBatch idempotente, canal 0.95 via ShippingPriceResolver), credita o ouro UMA
+    /// manha (ProcessDayBatch idempotente, cotação via ShippingPriceResolver), credita o ouro UMA
     /// vez via PlayerManager (ref de bootstrap) e publica EconomyTransactionCompletedEvent (feedback
     /// existente via ShippingSummaryService) + ShippingBatchProcessedEvent (resumo p/ HUD).
     ///
@@ -92,8 +122,94 @@ namespace CindarsHope.Farm.Shipping
         {
             if (inventory == null || quantity <= 0 || !inventory.TryPrepareRemoval(itemId,
                     quantity, out var selection)) return DepositResult.Fail("InventoryUnavailable");
+            return DepositSelection(inventory, selection, qualityTier, baseValue);
+        }
+
+        public bool TryReturnOne(InventoryManager inventory,string shippingEntryId)
+        {
+            var entry=_pendingEntries.Find(e=>e!=null && e.IsPending && e.ShippingEntryId==shippingEntryId);
+            if(entry==null || inventory==null || !ItemOriginLot.IsValid(entry.OriginLots,entry.Quantity))return false;
+            var before=entry.OriginLots;
+            var remaining=ItemOriginLot.CopyLots(before);
+            var restored=remaining[0].Copy(1);
+            if(--remaining[0].Quantity==0)remaining.RemoveAt(0);
+            int quote=0;
+            if(_service==null)BuildService();
+            if(remaining.Count>0 && !_service.TryQuote(entry.ItemId,entry.BaseValueSnapshot,entry.QualityTier,remaining,out quote))return false;
+            var bag=(CindarsHope.Foundation.IOriginInventoryRuntime)inventory;
+            if(!bag.TryStageOriginAddition(entry.ItemId,entry.ItemInstanceId,1,new[]{restored.ToSaveData()},out var addition))return false;
+            float oldPrice=entry.PricePreview;
+            entry.OriginLots=remaining;entry.PricePreview=quote;entry.Quantity--;
+            if(entry.Quantity==0)entry.State=ShippingEntryState.Cancelled;
+            if(bag.TryCommitOriginAddition(addition))return true;
+            entry.OriginLots=before;entry.PricePreview=oldPrice;entry.Quantity++;entry.State=ShippingEntryState.Pending;
+            bag.TryRollbackOriginAddition(addition);
+            return false;
+        }
+
+        public bool TryGetTomorrowTotal(out int totalGold)
+        {
+            var batch = TomorrowBatch();
+            totalGold = batch?.TotalGoldChecked ?? 0;
+            return batch != null && batch.State == ShippingBatchState.Pending;
+        }
+
+        private ShippingBatch TomorrowBatch()
+        {
+            if (_currentDay == int.MaxValue) return null;
             if (_service == null) BuildService();
-            var result = _service.Deposit(DefaultSellPointId, itemId, quantity, qualityTier,
+            // Building the batch reads the same pending entries and prices as the morning payment.
+            return _service.ProcessDayBatch(_currentDay + 1);
+        }
+
+        public bool TryPreviewFromInventory(InventoryManager inventory, string itemId, int quantity,
+            out ShippingManifestPreview preview)
+        {
+            return TryPrepareManifest(inventory, itemId, quantity, out preview, out _, out _);
+        }
+
+        private bool TryPrepareManifest(InventoryManager inventory, string itemId, int quantity,
+            out ShippingManifestPreview preview, out InventoryLotSelection selection, out float baseValue)
+        {
+            preview = default;
+            selection = null;
+            baseValue = 0f;
+            if (inventory == null || quantity <= 0 || !inventory.TryGetItemData(itemId, out var item)
+                || !SellableItemPolicy.IsSellableItem(item)
+                || !inventory.TryPrepareRemoval(itemId, quantity, out selection))
+                return false;
+
+            var batch = TomorrowBatch();
+            baseValue = item.BaseValue;
+            if (batch == null || batch.State != ShippingBatchState.Pending
+                || quantity > int.MaxValue - batch.ItemCount
+                || !_service.TryQuote(itemId, baseValue, 0, selection.CopyLots(), out var addedGold)
+                || addedGold > int.MaxValue - batch.TotalGoldChecked)
+                return false;
+
+            preview = new ShippingManifestPreview(this, inventory, itemId, quantity,
+                inventory.GetEligibleAmount(itemId), addedGold, batch.TotalGoldChecked + addedGold);
+            return true;
+        }
+
+        public DepositResult ConfirmPreview(InventoryManager inventory, in ShippingManifestPreview preview)
+        {
+            if (inventory == null || preview.Bin != this || preview.Inventory != inventory
+                || preview.Revision != inventory.Revision
+                || !TryPrepareManifest(inventory, preview.ItemId, preview.Quantity,
+                    out var current, out var selection, out var baseValue)
+                || current.PaymentDay != preview.PaymentDay || current.AddedGold != preview.AddedGold
+                || current.TotalGold != preview.TotalGold || current.RemainingQuantity != preview.RemainingQuantity)
+                return DepositResult.Fail("ManifestChanged");
+
+            return DepositSelection(inventory, selection, 0, baseValue);
+        }
+
+        private DepositResult DepositSelection(InventoryManager inventory, InventoryLotSelection selection,
+            int qualityTier, float baseValue)
+        {
+            if (_service == null) BuildService();
+            var result = _service.Deposit(DefaultSellPointId, selection.ItemId, selection.Quantity, qualityTier,
                 baseValue, _currentDay, selection.CopyLots());
             if (!result.Success) return result;
             if (!inventory.TryCommitRemoval(selection, false))
@@ -102,7 +218,7 @@ namespace CindarsHope.Farm.Shipping
                     throw new System.InvalidOperationException("Shipping deposit rollback failed.");
                 return DepositResult.Fail("InventoryChanged");
             }
-            inventory.PublishCommittedInventoryChange(itemId, -quantity);
+            inventory.PublishCommittedInventoryChange(selection.ItemId, -selection.Quantity);
             return result;
         }
 

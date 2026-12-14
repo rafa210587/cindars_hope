@@ -21,10 +21,18 @@ namespace CindarsHope.Tests.EditMode.Quests
     public class QuestSourcesTests
     {
         // ─── Stub adapters (no Unity refs) ──────────────────────────────────────────
-        private sealed class FakeInventory : IQuestInventoryAccess
+        private sealed class FakeInventory : IQuestInventoryAccess, IQuestDeliveryInventory
         {
             public readonly Dictionary<string, int> Items = new Dictionary<string, int>();
             public int GetItemCount(string itemId) => Items.TryGetValue(itemId, out var c) ? c : 0;
+            public int GetDeliverableCount(string id)=>GetItemCount(id);
+            public bool TryCommitDelivery(IReadOnlyDictionary<string,int> quantities,out System.Action publish)
+            {
+                publish=null;
+                foreach(var row in quantities)if(GetItemCount(row.Key)<row.Value)return false;
+                foreach(var row in quantities)Items[row.Key]-=row.Value;
+                return true;
+            }
             public bool TryAddItem(string itemId, int count) { Items[itemId] = GetItemCount(itemId) + count; return true; }
             public bool TryRemoveItems(string itemId, int count)
             {
@@ -60,6 +68,53 @@ namespace CindarsHope.Tests.EditMode.Quests
         }
 
         // ─── CA-1 Board rotation determinism ────────────────────────────────────────
+
+        [Test]
+        public void Journal_TrackingIsExclusiveAndSurvivesSaveLoad()
+        {
+            const string supplies = QuestRuntimeIds.SupplyQuestId;
+            const string tools = QuestRuntimeIds.ToolsQuestId;
+            var service = MakeService(out var section, out _, out _, out _);
+            Assert.IsTrue(service.AcceptQuest(supplies));
+            Assert.IsTrue(service.AcceptQuest(tools));
+            Assert.AreEqual(supplies, service.GetTrackedQuest().QuestId);
+            Assert.IsTrue(service.TrySetTrackedQuest(tools));
+            Assert.IsFalse(service.GetQuestState(supplies).Tracked);
+            Assert.IsFalse(service.TrySetTrackedQuest("unknown_quest"));
+            Assert.AreEqual(tools, service.GetTrackedQuest().QuestId);
+
+            var loaded = MakeService(out var loadedSection, out _, out _, out _);
+            loaded.RestoreFromSaveData(CaptureSection(section));
+            Assert.AreEqual(tools, loaded.GetTrackedQuest().QuestId);
+            Assert.IsTrue(loaded.TrySetTrackedQuest(null));
+            service.RestoreFromSaveData(CaptureSection(loadedSection));
+            Assert.IsNull(service.GetTrackedQuest());
+        }
+
+        [Test]
+        public void Journal_LegacyTrackingKeepsOnlyFirstEligibleBookmarkAndClearsOnTurnIn()
+        {
+            const string supplies = QuestRuntimeIds.SupplyQuestId;
+            const string tools = QuestRuntimeIds.ToolsQuestId;
+            var service = MakeService(out var section, out _, out _, out _);
+            service.AcceptQuest(supplies);
+            service.AcceptQuest(tools);
+            var save = CaptureSection(section);
+            save.QuestStates.ForEach(record => record.Tracked = true);
+            service.RestoreFromSaveData(save);
+            Assert.AreEqual(supplies, service.GetTrackedQuest().QuestId);
+            Assert.IsFalse(service.GetQuestState(tools).Tracked);
+
+            save.QuestStates[0].State = (int)QuestStateStatus.Completed;
+            service.RestoreFromSaveData(save);
+            Assert.AreEqual(tools, service.GetTrackedQuest().QuestId);
+            Assert.IsFalse(service.TrySetTrackedQuest(supplies));
+            foreach (var objective in service.GetQuestState(tools).ObjectiveStates)
+                service.MarkObjectiveComplete(tools, objective.ObjectiveId);
+            Assert.IsTrue(service.CanTrackQuest(tools));
+            service.TurnIn(tools);
+            Assert.IsNull(service.GetTrackedQuest());
+        }
 
         [Test]
         public void Board_SameDay_SameContracts()
@@ -375,10 +430,28 @@ namespace CindarsHope.Tests.EditMode.Quests
             inv.Items["item_material_stone"] = 2;
             service.OnInventoryChanged("item_material_wood");
             service.OnInventoryChanged("item_material_stone");
-            Assert.IsTrue(service.CanTurnIn(QuestRuntimeIds.SupplyQuestId));
-            var result = service.TurnIn(QuestRuntimeIds.SupplyQuestId);
-            Assert.IsTrue(result.Succeeded);
-            Assert.AreEqual(50, gold.Gold);
+            const string quest=QuestRuntimeIds.SupplyQuestId;
+            Assert.IsTrue(service.CanTurnIn(quest));
+            inv.Items["item_material_stone"] = 1;
+            Assert.IsFalse(service.CanTurnIn(quest),"Recheck the inventory even before its change event arrives.");
+            Assert.IsFalse(service.TurnIn(quest).Succeeded);
+            Assert.AreEqual(2,inv.Items["item_material_wood"]);
+            Assert.AreEqual(1,inv.Items["item_material_stone"]);
+            Assert.AreEqual(0,gold.Gold);
+            service.OnInventoryChanged("item_material_stone");
+            Assert.AreEqual((int)QuestStateStatus.Active,service.GetQuestState(quest).State);
+            inv.Items["item_material_stone"] = 2;
+            service.OnInventoryChanged("item_material_stone");
+            Assert.IsTrue(service.TurnIn(quest).Succeeded);
+            Assert.AreEqual(0,inv.Items["item_material_wood"]);
+            Assert.AreEqual(0,inv.Items["item_material_stone"]);
+            Assert.AreEqual(50,gold.Gold);
+            inv.Items["item_material_wood"]=2;
+            inv.Items["item_material_stone"]=2;
+            Assert.IsTrue(service.TurnIn(quest).WasAlreadyCompleted);
+            Assert.AreEqual(2,inv.Items["item_material_wood"]);
+            Assert.AreEqual(2,inv.Items["item_material_stone"]);
+            Assert.AreEqual(50,gold.Gold);
         }
 
         // ─── EMENDA F34-C: prerequisite gate (PREREQUISITE_UI_DEBT) ──────────────────

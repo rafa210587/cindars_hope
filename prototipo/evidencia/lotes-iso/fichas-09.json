@@ -1,0 +1,209 @@
+[
+  {
+    "id": "enemy_corrupted_lich_shard",
+    "nome": "Fragmento de Lich Corrompido",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "mantle",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_undead_lich_acolyte_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_undead_lich_acolyte_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_undead_lich_acolyte_special",
+        "row": 6,
+        "kind": 10,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "shardCallBones",
+        "row": 6,
+        "kind": 10,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_corrupted_lich_shard_void_shard",
+        "row": 5,
+        "kind": 1,
+        "element": "arcane",
+        "preparoBaseSeg": 0.4,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Corrupted Lich Shard foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cast (bolt sombrio)  ·  Chamado dos Ossos — atk_summon: 2× enemy_cracked_bone",
+    "desenho": "Fragmento de um Lich destruído — não o lich inteiro, mas um pedaço de sua essência que ganhou forma autônoma. Esqueleto parcial envolto em energia roxo-negra. Partes do corpo estão \"faltando\" — braço que se dissolve, perna que é pura energia. Crânio visível mas com rachaduras por onde a energia negra escapa.\n\nCores:\n- Osso: branco-amarelado #E0D8B0 com rachaduras pretas\n- Energia vazando: roxo-profundo #5010A0 / bordas: preto #1A0828\n- Olhos: roxo-brilhante #A040E0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L2098",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L156"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/corrupted_lich_shard.png",
+    "ref": 37
+  },
+  {
+    "id": "enemy_corrupted_vine_horror",
+    "nome": "Corrupted Vine Horror",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_protect_anchor",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_corrupted_vine_horror_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_corrupted_vine_horror_special",
+        "row": 5,
+        "kind": 12,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: ProtectAnchor 1.4 t/s Narração: uma planta que bebeu da pedra errada. As flores ainda abrem — na direção errada, para o lado de dentro.\nAtaques: Lash (alcance 3 tiles); Constrict (Root 1.5s).\nDefesas: fraco contra Fire e Axe; Purify abre CriticalWindow (a corrupção é a armadura).\nComportamento: ancorado a um núcleo menor de pedra negra (destrutível).",
+    "ataque": "atk_whip (Lash 3 tiles)  ·  Constrição — DebuffStrike Root 1.5s",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L563",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L303"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/corrupted_vine_horror.png",
+    "ref": 38
+  },
+  {
+    "id": "enemy_cracked_bone",
+    "nome": "Osso Rachado",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_undead_shambler_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_undead_shambler_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cracked_bone_bone_swing",
+        "row": 6,
+        "kind": 0,
+        "element": "physical",
+        "preparoBaseSeg": 0.45,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Cracked Bone foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slash (espada enferrujada)  ·  Rearticular — 1× por vida: ao \"morrer\", colapsa e se reergue com 25% HP após 2s (janela para o player destruir os ossos)",
+    "desenho": "Esqueleto incompleto e assimétrico — não é o esqueleto clássico bem montado, é o que sobra depois que algo foi desmontado e remontado errado. Um braço é maior que o outro. A postura é torta, curvada para um lado. Rachaduras visíveis nos ossos, especialmente no crânio. Nos olhos: brilho frio azul-esbranquiçado, não a chama típica do morto-vivo — mais fraco e instável. Quando morre, desmonta peça por peça.\n\nCores:\n- Osso: bege-envelhecido #D0C490 / sombras nas juntas: #8A7840\n- Rachaduras: preto #201810\n- Brilho dos olhos: azul-frio #80A0C0\nLeitura: morto-vivo direto.",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1234",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L117",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L150"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cracked_bone.png",
+    "ref": 39
+  },
+  {
+    "id": "enemy_cracked_golem_shard",
+    "nome": "Cracked Golem Shard",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "hover",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7047,
+    "acoes": [
+      {
+        "id": "action_cracked_golem_shard_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cracked_golem_shard_special",
+        "row": 5,
+        "kind": 9,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Construct — Small/Guard — GuardStationary — pancada lenta de pedra — relâmpago (imune a corrupção) — relíquia bromeciana partida que ainda guarda escombros; âncora estacionária perto de tesouro inicial.",
+    "ataque": "atk_slam (pancada lenta)  ·  Pulso de Escombros — atk_nova physical raio 1.5",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L173",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L245"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cracked_golem_shard.png",
+    "ref": 40
+  }
+]

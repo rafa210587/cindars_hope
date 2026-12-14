@@ -1,0 +1,40 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const E=require('../estado'),A=require('../aventura'),P=require('../piso-caverna'),V=require('../aldeia');
+require('../mochila');
+const {prepare,measure,read}=require('./raizes-r20.cjs');
+const raw=read();
+test('o agarrão do Broto imobiliza os pés, preserva a guarda e respeita o anel e a esquiva antecipada',()=>{
+  const [hit,ring,dodge]=['normal','anel','esquiva'].map(mode=>measure(E,A,P,raw,mode));
+  assert.equal(hit.speed,0);assert.equal(hit.rootLeft,1.5);assert.equal(hit.defense,'Guarda erguida.');
+  assert.match(hit.dodge,/Raízes/);assert.equal(hit.cost,0);
+  assert.equal(ring.damage,hit.damage);assert.equal(ring.speed,1);assert.equal(ring.rootLeft,0);
+  assert.equal(dodge.damage,0);assert.equal(dodge.rootLeft,0);
+});
+test('raízes permitem atacar, persistem na recarga e deixam uma janela de movimento entre agarrões',()=>{
+  const {s,a,e}=prepare(E,A,P,raw,'normal');
+  while(e.pending)A.tick(s,.025);
+  const until=a.rootUntil,open=a.rootRearmAt,attack=a.cooldowns.weapon||0;
+  A.act(s,'av:light');assert.ok(a.cooldowns.weapon>attack);
+  let encoded=raw;assert.ok(E.salvar(s,'teste',{getItem:()=>encoded,setItem:(_,v)=>encoded=v}));
+  const copy=E.carregar('teste',{getItem:()=>encoded});assert.equal(A.speed(copy),0);
+  const f=copy.adv.visited[copy.adv.run+'-1'],other=f.enemies.find(x=>x.type==='enemy_blackroot_sprout'&&x.id!==e.id);
+  other.sealed=false;Object.assign(other,{x:s.x+10/3072,y:s.y,next:open+5});
+  const grab=()=>{other.pending={id:'action_blackroot_sprout_special',form:12,at:copy.adv.clock,x:copy.x,y:copy.y,duration:.6};A.tick(copy,.025);};
+  grab();assert.equal(copy.adv.rootUntil,until);
+  while(copy.adv.clock<until+.02)A.tick(copy,.025);
+  grab();assert.ok(A.speed(copy)>0);assert.equal(copy.adv.rootUntil,until);
+  while(copy.adv.clock<open+.02)A.tick(copy,.025);
+  grab();assert.ok(copy.adv.rootUntil>open);
+});
+test('Savra vende o anel do catálogo com limite diário e os dois efeitos aparecem na comparação',()=>{
+  const id='item_acc_ring_rootguard',s=E.novo();
+  V.preview(s,'shops','shop_savra');s.gold=1000;s.hour=12;
+  const offer=()=>V.actions(s,'market').find(row=>row.offer?.item===id);
+  const row=offer();assert.ok(row,JSON.stringify(V.actions(s,'market').map(r=>r.label)));assert.equal(row.offer.price,450);
+  E.dispatch(s,row.id);assert.equal(s.bag[id],1);assert.equal(s.gold,550);assert.match(offer().disabled,/esgotado/i);
+  A.act(s,'av:wear2:'+id);assert.equal(s.adv.worn.ring2,id);
+  const stats=A.stats(s);
+  assert.equal(stats.find(r=>r.id==='root').value,100);
+  assert.equal(stats.find(r=>r.id==='chill').value,50);
+});

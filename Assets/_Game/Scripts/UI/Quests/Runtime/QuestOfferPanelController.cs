@@ -1,3 +1,7 @@
+using System.Linq;
+using CindarsHope.Localization;
+using CindarsHope.Quests.Save;
+using CindarsHope.UI.Runtime.Screens;
 using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
 using CindarsHope.Core.Events;
@@ -10,19 +14,7 @@ using UnityEngine;
 
 namespace CindarsHope.UI.Quests.Runtime
 {
-    /// <summary>
-    /// Headless IMGUI controller for the quest offer panel.
-    ///
-    /// WAVE_INTEGRATION_15 — Quest Giver + Quest Log Real
-    ///
-    /// Opens when QuestGiverInteractedEvent is received with Mode=Offer.
-    /// Shows quest title, description, objectives preview, reward preview.
-    /// [Accept] calls QuestService.AcceptQuest.
-    /// [Decline] closes the panel and returns focus.
-    ///
-    /// Canvas wiring: HUMAN_UNITY_ACTION_REQUIRED
-    /// Until Canvas is wired this controller uses IMGUI fallback.
-    /// </summary>
+    /// <summary>Shows a quest giver’s available entry in the playable journal.</summary>
     public class QuestOfferPanelController : MonoBehaviour
     {
         /// <summary>Static instance to avoid FindObjectOfType at runtime.</summary>
@@ -43,15 +35,10 @@ namespace CindarsHope.UI.Quests.Runtime
 
         private bool _isOpen;
         private string _pendingQuestId;
-        private string _giverNpcId;
-        private QuestGiverInteractionMode _mode;
 
-        // IMGUI display data (populated from QuestService/QuestRegistry)
-        private string _questTitle = "";
-        private string _questDescription = "";
-        private string _objectiveSummary = "";
-        private string _rewardSummary = "";
-
+        private QuestJournalView _view;
+        private string _selected;
+        private bool _archive;
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -64,6 +51,7 @@ namespace CindarsHope.UI.Quests.Runtime
 
         private void OnDestroy()
         {
+            _view?.Dispose();
             if (Instance == this) Instance = null;
         }
 
@@ -75,19 +63,21 @@ namespace CindarsHope.UI.Quests.Runtime
         private void OnDisable()
         {
             GameEventBus.Unsubscribe<QuestGiverInteractedEvent>(OnQuestGiverInteracted);
+            if(_isOpen)DeclineQuest();
         }
 
         private void OnQuestGiverInteracted(QuestGiverInteractedEvent evt)
         {
-            _giverNpcId = evt.NpcId;
             _pendingQuestId = evt.QuestId;
-            _mode = evt.Mode;
 
             if (evt.Mode == QuestGiverInteractionMode.Offer)
             {
-                PopulateFromQuest(evt.QuestId);
-                GameBootstrap.Instance?.ModalManager?.PushModal(ModalType.QuestOffer);
+                var modals=GameBootstrap.Instance?.ModalManager;
+                if(modals!=null&&!modals.PushModal(ModalType.QuestOffer))return;
                 _isOpen = true;
+                _selected=evt.QuestId;_archive=false;
+                _view??=new QuestJournalView(transform,id=>{_selected=id;Refresh();},archive=>{_archive=archive;_selected=archive?null:_pendingQuestId;Refresh();},()=>{},DeclineQuest);
+                _view.Show();Refresh();
             }
             else if (evt.Mode == QuestGiverInteractionMode.TurnIn)
             {
@@ -99,45 +89,27 @@ namespace CindarsHope.UI.Quests.Runtime
             }
         }
 
-        private void PopulateFromQuest(string questId)
+        private void Refresh()
         {
-            var registry = QuestRuntimeBootstrap.QuestRegistry;
-            if (registry == null || string.IsNullOrEmpty(questId))
+            var registry=QuestRuntimeBootstrap.QuestRegistry;
+            var service=QuestRuntimeBootstrap.QuestService;
+            if(registry==null || service==null)return;
+            var entries=service.GetActiveQuests().Where(r=>QuestJournalText.Visible(registry,r)).ToList();
+            var archive=service.GetCompletedQuests().Where(r=>QuestJournalText.Visible(registry,r)).ToList();
+            if(CanAccept(service,_pendingQuestId) && !entries.Any(r=>r.QuestId==_pendingQuestId)&& registry.TryGetQuest(_pendingQuestId,out _))
+                entries.Add(QuestJournalText.Offer(registry,_pendingQuestId,true));
+            foreach(var def in registry.GetAllQuests())
             {
-                _questTitle = "Quest não encontrada";
-                _questDescription = "";
-                _objectiveSummary = "";
-                _rewardSummary = "";
-                return;
+                if(def.IsHidden || def.PrerequisiteQuestIds==null || !def.PrerequisiteQuestIds.Contains(_pendingQuestId) ||
+                    entries.Any(r=>r.QuestId==def.QuestId) || service.HasQuestState(def.QuestId))continue;
+                entries.Add(QuestJournalText.Offer(registry,def.QuestId,service.ArePrerequisitesComplete(def.QuestId)));
             }
+            var shown=_archive?archive:entries;
+            var selected=shown.FirstOrDefault(e=>e.QuestId==_selected)??shown.FirstOrDefault();
+            _selected=selected?.QuestId;
+            bool available=selected!=null && selected.QuestId==_pendingQuestId && selected.State==(int)QuestStateStatus.Available && service.ArePrerequisitesComplete(_pendingQuestId);
+            _view.Render(registry,shown,selected,_archive,entries.Count,archive.Count,false,available?AcceptQuest:null);
 
-            if (!registry.TryGetQuest(questId, out var def))
-            {
-                _questTitle = $"Quest '{questId}' não registrada";
-                return;
-            }
-
-            _questTitle = def.DisplayName ?? def.QuestId;
-            _questDescription = def.Description ?? "";
-
-            var objLines = new System.Text.StringBuilder();
-            var questObjectives = registry.GetObjectives(questId);
-            foreach (var obj in questObjectives)
-                objLines.AppendLine($"• {obj.TargetId} (x{obj.RequiredAmount})");
-            _objectiveSummary = objLines.ToString();
-
-            var rewards = registry.GetRewards(questId);
-            var rewardLines = new System.Text.StringBuilder();
-            foreach (var r in rewards)
-            {
-                if (r.RewardType == QuestRewardType.Gold)
-                    rewardLines.AppendLine($"Ouro: {r.Quantity}");
-                else if (r.RewardType == QuestRewardType.Item)
-                    rewardLines.AppendLine($"Item: {r.TargetId} x{r.Quantity}");
-                else if (r.RewardType == QuestRewardType.QuestFlagGrant)
-                    rewardLines.AppendLine($"Flag: {r.GrantedFlagId}");
-            }
-            _rewardSummary = rewardLines.ToString();
         }
 
         private void HandleTurnIn(string questId)
@@ -158,6 +130,13 @@ namespace CindarsHope.UI.Quests.Runtime
                 Debug.LogWarning($"[QuestOfferPanelController] Turn-in FAILED: {result.FailureReason}");
         }
 
+        private static bool CanAccept(QuestService service,string id)
+        {
+            var record=service.GetQuestState(id);
+            return service.ArePrerequisitesComplete(id) && (record==null || (QuestStateStatus)record.State is
+                QuestStateStatus.Unknown or QuestStateStatus.Available or QuestStateStatus.Discovered or QuestStateStatus.Blocked);
+        }
+
         private void AcceptQuest()
         {
             if (string.IsNullOrEmpty(_pendingQuestId)) return;
@@ -169,47 +148,27 @@ namespace CindarsHope.UI.Quests.Runtime
                 return;
             }
 
+            if(!CanAccept(service,_pendingQuestId)) {Refresh();return;}
             bool accepted = service.AcceptQuest(_pendingQuestId);
             if (accepted)
                 Debug.Log($"[QuestOfferPanelController] Quest accepted: {_pendingQuestId}");
 
             GameBootstrap.Instance?.ModalManager?.TryPopModal(ModalType.QuestOffer, out _);
             _isOpen = false;
+            _view?.Hide();
         }
 
         private void DeclineQuest()
         {
             GameBootstrap.Instance?.ModalManager?.TryPopModal(ModalType.QuestOffer, out _);
             _isOpen = false;
+            _view?.Hide();
         }
 
-        // IMGUI fallback until Canvas is wired by human
-        private void OnGUI()
+        private void Update()
         {
-            if (!_isOpen) return;
-
-            CindarsHope.Core.MenuGuiStyle.Apply();
-            var rect = new Rect(Screen.width / 2f - 200, Screen.height / 2f - 220, 400, 440);
-            GUI.Box(rect, "QUEST OFFER");
-
-            float y = rect.y + 30;
-            GUI.Label(new Rect(rect.x + 10, y, 380, 30), _questTitle);
-            y += 35;
-            GUI.Label(new Rect(rect.x + 10, y, 380, 60), _questDescription);
-            y += 70;
-            GUI.Label(new Rect(rect.x + 10, y, 380, 20), "Objetivos:");
-            y += 22;
-            GUI.Label(new Rect(rect.x + 10, y, 380, 80), _objectiveSummary);
-            y += 90;
-            GUI.Label(new Rect(rect.x + 10, y, 380, 20), "Recompensas:");
-            y += 22;
-            GUI.Label(new Rect(rect.x + 10, y, 380, 60), _rewardSummary);
-            y += 70;
-
-            if (GUI.Button(new Rect(rect.x + 10, y, 180, 30), "Aceitar"))
-                AcceptQuest();
-            if (GUI.Button(new Rect(rect.x + 210, y, 180, 30), "Recusar"))
-                DeclineQuest();
+            if(_isOpen&&Input.GetKeyDown(KeyCode.Escape))DeclineQuest();
+            else if(_isOpen&&_view.LayoutChanged())Refresh();
         }
     }
 }

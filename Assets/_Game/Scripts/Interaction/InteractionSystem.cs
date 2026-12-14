@@ -103,7 +103,7 @@ namespace CindarsHope.Interaction
 
             PublishPromptIfChanged();
 
-            if (!Input.GetKeyDown(_interactKey))
+            if (!TouchGameplayInput.Pressed(TouchGameplayInput.Command.Interact) && !Input.GetKeyDown(_interactKey))
             {
                 return;
             }

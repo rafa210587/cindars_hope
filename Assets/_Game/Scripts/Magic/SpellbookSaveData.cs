@@ -12,6 +12,7 @@ namespace CindarsHope.Magic
     [Serializable]
     public class SpellbookSaveData
     {
+        public string PreparedSpellId;
         /// <summary>IDs das magias aprendidas permanentemente (ordem estável de save).</summary>
         public List<string> KnownSpellIds = new List<string>();
 

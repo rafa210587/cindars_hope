@@ -14,6 +14,9 @@ namespace CindarsHope.NPC
         private const string Oficina = "bg_oficina";
         private const string Beira = "bg_beira";
 
+        /// <summary>Fundo usado quando o NPC não tem local mapeado (ex.: Padre Corvus).</summary>
+        public const string FallbackBackground = Praca;
+
         private static readonly Dictionary<string, string> ByNpcId = new Dictionary<string, string>
         {
             { "npc_mara", Praca }, { "npc_alaric", Praca }, { "npc_velorin", Praca },

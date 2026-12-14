@@ -1,0 +1,207 @@
+[
+  {
+    "id": "enemy_verdant_mite",
+    "nome": "Verdant Mite",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_tiny",
+    "alturaPx": 25,
+    "familia": "crawler",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.9097920000000002,
+    "acoes": [
+      {
+        "id": "action_verdant_mite_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_verdant_mite_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: SwarmErratic 3.6 t/s Narração: um ácaro do tamanho de uma mão, de carapaça coberta de musgo — a mesma praga que rói os celeiros da vila, só que aqui ela tem irmãos. Os fazendeiros juram que eles escutam o farfalhar das sacas de trigo.\nAtaques: Bite (windup 0.3s, dano de contato).\nDefesas: fraco contra Fire e ataques de área; imune a Bleed (não tem sangue que preste).\nComportamento: enxames de 4-8; recua quando isolado; ignora o jogador parado por mais de 3s.",
+    "ataque": "atk_bite  ·  Frenesi do Enxame — atk_buff +speed quando 3+ vivos",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L127",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L232"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/verdant_mite.png",
+    "ref": 170
+  },
+  {
+    "id": "enemy_void_brood_larva",
+    "nome": "Void Brood Larva",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_tiny",
+    "alturaPx": 25,
+    "familia": "soft",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.6570720000000001,
+    "acoes": [
+      {
+        "id": "action_void_brood_larva_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_void_brood_larva_special",
+        "row": 5,
+        "kind": 4,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Aberration — Tiny/Swarm — SwarmErratic — mordida corrosiva (durability stress) — radiante — prole do ninho de Veyraath; enxame que desgasta equipamento, cobre emboscadas.",
+    "ataque": "atk_bite (corrosiva, DurabilityStress)  ·  Frenesi da Prole — atk_buff de enxame",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L273",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L347"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/void_brood_larva.png",
+    "ref": 171
+  },
+  {
+    "id": "enemy_void_herald",
+    "nome": "Void Herald",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "biped",
+    "movimento": "movement_boss_arena_control",
+    "fatorDeMarcha": 0.7128000000000001,
+    "acoes": [
+      {
+        "id": "action_void_herald_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_void_herald_special",
+        "row": 5,
+        "kind": 10,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "heraldLance",
+        "row": 4,
+        "kind": 2,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "heraldInversion",
+        "row": 6,
+        "kind": 9,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "heraldRift",
+        "row": 7,
+        "kind": 3,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BossArenaControl + BossPhaseShift Narração: o primeiro nome completo que o Vazio pronuncia no jogo. O Arauto não veio destruir — veio ANUNCIAR, e a mensagem é você quem entrega, sobrevivendo ou não.\nFases: F1 lanças do vazio + Husks; F2 (66%) inverte a arena (ConfusionLite zonal com telegraph claro); F3 (33%) abre fendas (cair = dano + reposição).\nDefesas: fraco contra Radiant e Purify. Drops (first-kill): scroll Purify maior + stabilized blackstone ×3.",
+    "ataque": "atk_thrust (lanças do vazio)  ·  F1 lanças + Husks atk_summon · F2 (66%) Inversão da Arena — ConfusionLite zonal · F3 (33%) Fendas — hazards de vazio",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L929",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L373"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/void_herald.png",
+    "ref": 172
+  },
+  {
+    "id": "enemy_void_husk",
+    "nome": "Void Husk",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_void_husk_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_void_husk_special",
+        "row": 5,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "huskPulse",
+        "row": 5,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: GroundChase 3.0 t/s Narração: o estágio final do Thrall: a pessoa acabou, sobrou o gesto. Andam em grupos porque a Pedra gosta de coros.\nAtaques: garras; Corruption por proximidade (10%/s adjacente).\nDefesas: fraco contra Radiant; aqui, Purify já não salva ninguém.",
+    "ataque": "atk_claw  ·  Pulso de Corrupção — atk_nova Corruption (a aura passiva 10%/s adjacente é delta à parte)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L869",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L361"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/void_husk.png",
+    "ref": 173
+  }
+]

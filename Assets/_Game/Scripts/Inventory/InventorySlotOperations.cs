@@ -15,7 +15,7 @@ namespace CindarsHope.Inventory
         {
             if (slots == null || string.IsNullOrWhiteSpace(itemId)) return 0;
             maxStack = Math.Max(1, maxStack);
-            var available = 0;
+            long available = 0;
             for (var index = 0; index < slots.Count; index++)
             {
                 var slot = slots[index];
@@ -25,7 +25,7 @@ namespace CindarsHope.Inventory
                     && slot.Amount < maxStack)
                     available += maxStack - slot.Amount;
             }
-            return available;
+            return (int)Math.Min(int.MaxValue, available);
         }
 
         public static InventoryAddResult TryAddItem(IReadOnlyList<InventorySlot> slots, string itemId,

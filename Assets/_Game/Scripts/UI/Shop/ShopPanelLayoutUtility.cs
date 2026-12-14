@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,6 +6,74 @@ namespace CindarsHope.UI.Shop
 {
     public static class ShopPanelLayoutUtility
     {
+        internal static Button Control(Transform parent,string name,Color plateColor,Color ink,out Text label,System.Action action)
+        {
+            var plate=MakePlate(parent,name,plateColor);
+            VaalaraChrome.Button(plate);
+            plate.raycastTarget=true;
+            var button=plate.gameObject.AddComponent<Button>(); button.targetGraphic=plate;
+            label=MakeLabel(plate.transform,"Label",16,ink);
+            label.alignment=TextAnchor.MiddleCenter;
+            Place(label.rectTransform,0,0,1,1);
+            button.onClick.AddListener(()=>action());
+            return button;
+        }
+
+        internal static ScrollRect Scroll(Transform parent,string name,bool rows)
+        {
+            var plate=MakePlate(parent,name,new Color32(16,29,24,255));
+            plate.raycastTarget=true;
+            plate.gameObject.AddComponent<RectMask2D>();
+            var scroll=plate.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport=plate.rectTransform; scroll.horizontal=false; scroll.movementType=ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity=36;
+            var content=(RectTransform)new GameObject("Content",typeof(RectTransform)).transform;
+            content.SetParent(plate.transform,false);
+            content.anchorMin=new Vector2(0,1);content.anchorMax=Vector2.one;content.pivot=new Vector2(.5f,1);
+            content.anchoredPosition=Vector2.zero;content.sizeDelta=new Vector2(-8,0);
+            scroll.content=content;
+            if(rows)
+            {
+                var group=content.gameObject.AddComponent<VerticalLayoutGroup>();
+                group.childControlWidth=true; group.childForceExpandWidth=true;
+                group.childControlHeight=false; group.childForceExpandHeight=false;group.spacing=5;group.padding=new RectOffset(2,2,5,5);
+                content.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize;
+            }
+            return scroll;
+        }
+
+        internal static Text MakeLabel(Transform parent,string name,int size,Color color)
+        {
+            var obj=new GameObject(name,typeof(RectTransform),typeof(Text));
+            obj.transform.SetParent(parent,false);
+            var text=obj.GetComponent<Text>();
+            text.font=CindarsHope.Core.VaalaraType.Body;
+            text.fontSize=size;
+            text.color=color;
+            text.alignment=TextAnchor.MiddleLeft;
+            text.raycastTarget=false;
+            return text;
+        }
+
+        internal static Image MakePlate(Transform parent,string name,Color color)
+        {
+            var obj=new GameObject(name,typeof(RectTransform),typeof(Image));
+            obj.transform.SetParent(parent,false);
+            var plate=obj.GetComponent<Image>();
+            plate.color=color;
+            plate.raycastTarget=false;
+            return plate;
+        }
+
+        internal static void Place(RectTransform rect,float left,float bottom,float right,float top)
+        {
+            if (rect == null) return;
+            rect.anchorMin = new Vector2(left,bottom);
+            rect.anchorMax = new Vector2(right,top);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+        }
+
         private const float MinPanelWidth = 720f;
         private const float MaxPanelWidth = 1100f;
         private const float WidthFraction = 0.75f;
@@ -87,11 +156,11 @@ namespace CindarsHope.UI.Shop
             rect.anchoredPosition = new Vector2(0f, 125f);
             rect.sizeDelta = new Vector2(-40f, 100f);
             var details = detailsObject.GetComponent<Text>();
-            details.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            details.font = CindarsHope.Core.VaalaraType.Body;
             details.fontSize = 14;
             details.alignment = TextAnchor.UpperLeft;
             details.color = Color.white;
-            details.text = "Selecione um item para ver detalhes.";
+            details.text = LocalizationService.Display("Selecione um item para ver detalhes.");
             return details;
         }
     }

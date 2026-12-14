@@ -20,6 +20,65 @@ namespace CindarsHope.Player
     [DisallowMultipleComponent]
     public class PlayerController : MonoBehaviour, IPlayerFacingSource
     {
+        private List<Vector2> _atlasPath;
+        private int _atlasStep;
+        private System.Action _atlasArrival;
+        private float _atlasStall;
+        private Vector2 _atlasPrevious;
+        public string AtlasRouteFailure {get;private set;}
+        public bool IsWalkingFromAtlas => _atlasPath!=null;
+
+        public bool WalkFromAtlas(Vector2 target, Rect bounds, float reach, System.Action onArrival,Collider2D destinationZone=null)
+        {
+            CancelAtlasWalk();
+            if(_rigidbody==null)return false;
+            AtlasRouteFailure=null;
+            _atlasPath=AtlasWalkPath.Find(_rigidbody,bounds,target,reach,destinationZone,out var nearest);
+            if(_atlasPath==null)
+            {
+                var mask=new ContactFilter2D{useTriggers=false};
+                var obstacles=new RaycastHit2D[12];
+                int count=Physics2D.Linecast(nearest,target,mask,obstacles);
+                string barrier="none";
+                for(int i=0;i<count;i++)
+                {
+                    if(obstacles[i].rigidbody==_rigidbody)continue;
+                    barrier=obstacles[i].collider.name;break;
+                }
+                AtlasRouteFailure=$"target {target}, approach {nearest}, first solid {barrier}, zone {destinationZone?.name}";
+                return false;
+            }
+            _atlasPrevious=_rigidbody.position;_atlasArrival=onArrival;
+            return true;
+        }
+
+        public void CancelAtlasWalk()
+        {
+            _atlasPath=null;_atlasStep=0;_atlasStall=0;_atlasArrival=null;
+        }
+
+        private Vector2 AtlasDirection()
+        {
+            var position=_rigidbody.position;
+            while(_atlasStep<_atlasPath.Count && Vector2.Distance(position,_atlasPath[_atlasStep])<.045f)_atlasStep++;
+            if(_atlasStep==_atlasPath.Count)
+            {
+                var arrived=_atlasArrival;CancelAtlasWalk();arrived?.Invoke();return Vector2.zero;
+            }
+            if(Vector2.Distance(position,_atlasPrevious)<.002f)_atlasStall+=Time.fixedDeltaTime;
+            else _atlasStall=0;
+            _atlasPrevious=position;
+            if(_atlasStall>1.25f)
+            {
+                CancelAtlasWalk();
+                GameEventBus.Publish(new PlayerActionFeedbackEvent(CindarsHope.Localization.LocalizationService.Text(
+                    "A passagem está ocupada.","The passage is occupied.")));
+                return Vector2.zero;
+            }
+            var delta=_atlasPath[_atlasStep]-position;
+            return Vector2.ClampMagnitude(delta/Mathf.Max(.001f,CurrentMoveSpeed*Time.fixedDeltaTime),1);
+        }
+
         private const float DefaultMoveSpeed = 5f;
         private const float StepEventDistance = 1f;
 
@@ -64,6 +123,7 @@ namespace CindarsHope.Player
 
         /// <summary>Velocidade base configurada (PlayerDataSO ou fallback) — referência do fator derivado.</summary>
         public float BaseMoveSpeed => GetMoveSpeed();
+        public float CurrentMoveSpeed => GetMoveSpeed() * Mathf.Max(0f, SpeedMultiplier) * GetHungerMoveSpeedModifier() * (CindarsHope.Equipment.EquipmentManager.Instance?.CurrentProtection.MovementFactor??1f);
         public CindarsHope.Core.Data.PlayerNeedsBalanceSO NeedsBalance => _playerNeedsBalance;
 
         /// <summary>
@@ -146,6 +206,7 @@ namespace CindarsHope.Player
 #if ENABLE_INPUT_SYSTEM
             _moveAction?.Disable();
 #endif
+            CancelAtlasWalk();
             MoveInput = Vector2.zero;
             GameEventBus.Unsubscribe<TownInteriorPlayerLockEvent>(OnTownInteriorPlayerLock);
             GameEventBus.Unsubscribe<TownInteriorPlayerPlacementRequestedEvent>(OnTownInteriorPlayerPlacementRequested);
@@ -169,7 +230,11 @@ namespace CindarsHope.Player
 
         private void Update()
         {
-            MoveInput = ReadMoveInput();
+            var manual=ReadMoveInput();
+            if(IsWalkingFromAtlas && (manual.sqrMagnitude>.0001f || MovementLocked || GameplayInputBlocker.IsBlocked ||
+                _townInteriorLockTokens.Count>0 || GameBootstrap.Instance?.ModalManager?.HasActiveModal==true ||
+                KeyReader.GetKeyDown(KeyCode.Escape)))CancelAtlasWalk();
+            if(!IsWalkingFromAtlas)MoveInput=manual;
             if (MoveInput.sqrMagnitude > 1f)
             {
                 MoveInput = MoveInput.normalized;
@@ -191,9 +256,13 @@ namespace CindarsHope.Player
 
             if (IsBeingDisplaced || _townInteriorLockTokens.Count > 0) return;
 
+            if(IsWalkingFromAtlas)
+            {
+                MoveInput=AtlasDirection();
+                if(MoveInput.sqrMagnitude>.01f)_lastFacingDirection=MoveInput.normalized;
+            }
             var previousPosition = _rigidbody.position;
-            var speed = GetMoveSpeed();
-            var movement = MoveInput * speed * Mathf.Max(0f, SpeedMultiplier) * GetHungerMoveSpeedModifier() * Time.fixedDeltaTime;
+            var movement = MoveInput * CurrentMoveSpeed * Time.fixedDeltaTime;
             var nextPosition = previousPosition + movement;
 
             _rigidbody.MovePosition(nextPosition);
@@ -218,6 +287,8 @@ namespace CindarsHope.Player
                 return Vector2.zero;
             }
 
+            if (TouchGameplayInput.Direction.sqrMagnitude > 0f)
+                return TouchGameplayInput.Direction;
 #if ENABLE_INPUT_SYSTEM
             if (_keyReader != null)
             {

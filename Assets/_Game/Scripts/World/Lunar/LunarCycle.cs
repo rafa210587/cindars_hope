@@ -15,7 +15,7 @@ namespace CindarsHope.World.Lunar
         {
             get
             {
-                return (LunarPhase)((AbsoluteDay - 1) % DaysPerLunarCycle / 3);
+                return (LunarPhase)(((AbsoluteDay - 1) % DaysPerLunarCycle) * 8 / DaysPerLunarCycle);
             }
         }
 
@@ -24,7 +24,8 @@ namespace CindarsHope.World.Lunar
             get
             {
                 int dayInCycle = (AbsoluteDay - 1) % DaysPerLunarCycle;
-                return (dayInCycle % 3) + 1;
+                int phaseStart = ((int)CurrentPhase * DaysPerLunarCycle + 7) / 8;
+                return dayInCycle - phaseStart + 1;
             }
         }
 

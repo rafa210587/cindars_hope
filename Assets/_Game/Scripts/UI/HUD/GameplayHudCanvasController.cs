@@ -14,7 +14,6 @@ namespace CindarsHope.UI.HUD
         private HudVisibilityController _visibilityController;
 
         private StatusBarsHudView _statusBars;
-        private QuestTrackerHudView _questTracker;
         private ActiveSkillSlotsHudView _skillSlots;
         private InteractionPromptHudView _interactionPrompt;
         private FeedbackToastHudView _feedbackToast;
@@ -62,9 +61,6 @@ namespace CindarsHope.UI.HUD
         {
             _statusBars = gameObject.AddComponent<StatusBarsHudView>();
             _statusBars.Initialize(_viewModel);
-
-            _questTracker = gameObject.AddComponent<QuestTrackerHudView>();
-            _questTracker.Initialize(_viewModel);
 
             _skillSlots = gameObject.AddComponent<ActiveSkillSlotsHudView>();
             _skillSlots.Initialize(_viewModel);

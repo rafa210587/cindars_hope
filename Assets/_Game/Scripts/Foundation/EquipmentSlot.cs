@@ -15,6 +15,10 @@ namespace CindarsHope.Foundation
         Boots,
         Ring1,
         Ring2,
-        Accessory
+        Accessory,
+        // Append only: the original numeric values are present in existing saves and item assets.
+        Focus = 10,
+        Shield = 11,
+        Ammunition = 12
     }
 }

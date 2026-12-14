@@ -138,6 +138,12 @@ namespace CindarsHope.UI.Runtime.Screens
             Rebind();
         }
 
+        public void SetFieldGuideFilter(BestiaryCodexProjection.CodexFilter filter)
+        {
+            _filter=filter;_selectedEntryIndex=-1;_activeFicha=null;
+            if(_isOpen)Rebind();
+        }
+
         /// <summary>Select a creature by id and build its ficha (the right panel). False if not visible.</summary>
         public bool SelectEntry(string enemyId)
         {

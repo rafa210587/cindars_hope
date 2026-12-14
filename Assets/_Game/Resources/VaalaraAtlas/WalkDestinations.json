@@ -1,0 +1,190 @@
+{
+  "farm": [
+    {
+      "id": "plots",
+      "pt": "Canteiros",
+      "en": "Garden plots",
+      "x": 625,
+      "y": 362,
+      "path": "FarmPlots"
+    },
+    {
+      "id": "animals",
+      "pt": "Criação de animais",
+      "en": "Animal husbandry",
+      "x": 497,
+      "y": 717,
+      "path": "FarmAnimalHousings/Coop_01"
+    },
+    {
+      "id": "water",
+      "pt": "Pesca",
+      "en": "Fishing",
+      "x": 994.5,
+      "y": 646,
+      "path": "FishingSpot"
+    },
+    {
+      "id": "farmhouse",
+      "pt": "Porta da casa",
+      "en": "Farmhouse door",
+      "x": 1006,
+      "y": 302,
+      "path": "FarmHouse/Door"
+    },
+    {
+      "id": "greenhouse",
+      "pt": "Entrada da estufa",
+      "en": "Greenhouse entrance",
+      "x": 1159,
+      "y": 318,
+      "path": ""
+    },
+    {
+      "id": "chest",
+      "pt": "Baú",
+      "en": "Chest",
+      "x": 1076,
+      "y": 244,
+      "path": "FarmHouse/FarmHouseChest"
+    },
+    {
+      "id": "workshop",
+      "pt": "Oficina",
+      "en": "Workshop",
+      "x": 960,
+      "y": 490,
+      "path": "CraftingStation_Workbench"
+    },
+    {
+      "id": "bed",
+      "pt": "Descanso",
+      "en": "Rest",
+      "x": 901,
+      "y": 263,
+      "path": "FarmHouse/Bed"
+    },
+    {
+      "id": "shipping",
+      "pt": "Caixa de remessas",
+      "en": "Shipping bin",
+      "x": 1168.5,
+      "y": 403,
+      "path": "ShippingBin_farm_shipping_bin_01"
+    },
+    {
+      "id": "forest",
+      "pt": "Bosque",
+      "en": "Grove",
+      "x": 412.5,
+      "y": 539,
+      "path": "FarmResourceInteractables/TreeResource_01"
+    },
+    {
+      "id": "buildings",
+      "pt": "Construções",
+      "en": "Buildings",
+      "x": 1117,
+      "y": 391,
+      "path": "FarmEvolutionBoard"
+    },
+    {
+      "id": "visitors",
+      "pt": "Visitas na fazenda",
+      "en": "Farm visitors",
+      "x": 930,
+      "y": 339,
+      "path": ""
+    },
+    {
+      "id": "farmLetter",
+      "pt": "Carta da fazenda",
+      "en": "Farm letter",
+      "x": 971,
+      "y": 259,
+      "path": "FarmHouse/BedLetter"
+    },
+    {
+      "id": "cheese",
+      "pt": "Queijaria",
+      "en": "Creamery",
+      "x": 790,
+      "y": 744,
+      "path": "FarmProcessing/Station_CheesePress"
+    },
+    {
+      "id": "wine",
+      "pt": "Vinícola",
+      "en": "Winery",
+      "x": 899,
+      "y": 741,
+      "path": "FarmProcessing/Station_WineBarrel"
+    }
+  ],
+  "town": [
+    {
+      "id": "market",
+      "pt": "Mercado",
+      "en": "Market",
+      "x": 0.278,
+      "y": 0.504,
+      "path": ""
+    },
+    {
+      "id": "tavern",
+      "pt": "Hospedaria",
+      "en": "Inn",
+      "x": 0.166,
+      "y": 0.48,
+      "path": ""
+    },
+    {
+      "id": "residents",
+      "pt": "Moradores",
+      "en": "Residents",
+      "x": 0.453,
+      "y": 0.437,
+      "path": ""
+    },
+    {
+      "id": "services",
+      "pt": "Serviços da cidade",
+      "en": "Town services",
+      "x": 0.756,
+      "y": 0.522,
+      "path": ""
+    },
+    {
+      "id": "quests",
+      "pt": "Missões",
+      "en": "Quests",
+      "x": 0.533,
+      "y": 0.552,
+      "path": ""
+    },
+    {
+      "id": "companions",
+      "pt": "Companheiros",
+      "en": "Companions",
+      "x": 0.307,
+      "y": 0.708,
+      "path": ""
+    },
+    {
+      "id": "shrine",
+      "pt": "Fonte de Anya",
+      "en": "Anya’s Fountain",
+      "x": 0.356,
+      "y": 0.301,
+      "path": ""
+    },
+    {
+      "id": "doors",
+      "pt": "Distritos e endereços",
+      "en": "Districts and addresses",
+      "x": 0.512,
+      "y": 0.648,
+      "path": ""
+    }
+  ]
+}

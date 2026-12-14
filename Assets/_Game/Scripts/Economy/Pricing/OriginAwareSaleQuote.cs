@@ -48,23 +48,8 @@ namespace CindarsHope.Economy.Pricing
                     var normal = finalNormalUnitGold[unitIndex++];
                     if (normal < 0) return default;
 
-                    var final = normal;
-                    if (lot.Kind == ItemOriginKind.Purchased
-                        || lot.Kind == ItemOriginKind.RestrictedDerived)
-                    {
-                        if (lot.UnitResaleCapGold < 0 || lot.UnitPaidBasisGold < 0)
-                            return default;
-                        if (lot.Kind == ItemOriginKind.Purchased
-                            && lot.UnitResaleCapGold != (lot.UnitPaidBasisGold > 0
-                                ? lot.UnitPaidBasisGold - 1 : 0))
-                            return default;
-                        final = normal < lot.UnitResaleCapGold ? normal : lot.UnitResaleCapGold;
-                        if (final < normal) limitedUnits++;
-                    }
-                    else if (lot.Kind != ItemOriginKind.Earned
-                        && lot.Kind != ItemOriginKind.LegacyUntracked)
-                        return default;
-
+                    if (!TryUnitPrice(lot, normal, out var final)) return default;
+                    if (final < normal) limitedUnits++;
                     normalTotal += normal;
                     finalTotal += final;
                     if (normalTotal > int.MaxValue || finalTotal > int.MaxValue)
@@ -74,6 +59,35 @@ namespace CindarsHope.Economy.Pricing
 
             if (unitIndex != finalNormalUnitGold.Count) return default;
             return new OriginAwareSaleQuote(true, (int)normalTotal, (int)finalTotal, limitedUnits);
+        }
+
+        // Shop prices round per unit, so a stack can be quoted in time proportional to
+        // its origin lots, even when a modded catalog allows very large stacks.
+        public static OriginAwareSaleQuote CalculateUniform(InventoryLotSelection selection, int normalUnitGold)
+        {
+            if (selection == null || normalUnitGold < 0) return default;
+            long total = (long)selection.Quantity * normalUnitGold;
+            if (total > int.MaxValue) return default;
+            long paid = 0;
+            int limited = 0;
+            foreach (var slice in selection.Slices)
+            {
+                if (!TryUnitPrice(slice.ToLot(), normalUnitGold, out var final)) return default;
+                paid += (long)final * slice.Quantity;
+                if (final < normalUnitGold) limited += slice.Quantity;
+            }
+            return new OriginAwareSaleQuote(true, (int)total, (int)paid, limited);
+        }
+
+        private static bool TryUnitPrice(ItemOriginLot lot, int normal, out int final)
+        {
+            final = normal;
+            if (lot.Kind == ItemOriginKind.Earned || lot.Kind == ItemOriginKind.LegacyUntracked) return true;
+            if (lot.Kind != ItemOriginKind.Purchased && lot.Kind != ItemOriginKind.RestrictedDerived) return false;
+            if (lot.UnitResaleCapGold < 0 || lot.UnitPaidBasisGold < 0) return false;
+            if (lot.Kind == ItemOriginKind.Purchased && lot.UnitResaleCapGold != System.Math.Max(0, lot.UnitPaidBasisGold - 1)) return false;
+            final = System.Math.Min(normal, lot.UnitResaleCapGold);
+            return true;
         }
 
         /// <summary>

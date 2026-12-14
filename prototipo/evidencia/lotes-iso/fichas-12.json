@@ -1,0 +1,238 @@
+[
+  {
+    "id": "enemy_draconic_void_wyrm",
+    "nome": "Wyrm do Vazio Dracônico",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 85,
+    "familia": "beast",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.8527680000000001,
+    "acoes": [
+      {
+        "id": "action_corrupt_pseudowyrm_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_corrupt_pseudowyrm_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_corrupt_pseudowyrm_special",
+        "row": 6,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "voidWyrmBreathBeam",
+        "row": 6,
+        "kind": 2,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Draconic Void Wyrm foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_bite  ·  Feixe de Sopro-Vazio — atk_cast beam range 6 + Corruption",
+    "desenho": "Ser dracônico longo e sinuoso, como uma serpente com asas atrofiadas e membros pequenos. O corpo é parcialmente translúcido — o interior é escuridão do vazio. Não tem cor natural — é como uma silhueta de dragão com a realidade parcialmente apagada dentro. Os olhos são os únicos elementos brilhantes — branco-violeta intenso.\n\nCores:\n- Silhueta exterior: roxo-muito-escuro #200830 com escamas sugeridas\n- Interior: vazio-preto translúcido (pixels pretos alternados — simule transparência)\n- Olhos: branco-violeta intenso #D0A0FF\n- Bordas do corpo: roxo levemente mais claro #4A1880 onde a luz bate",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L2123",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L188"
+    ],
+    "ref": 49
+  },
+  {
+    "id": "enemy_draconic_wyrmling",
+    "nome": "Draconic Wyrmling",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 55,
+    "familia": "wing",
+    "movimento": "movement_floating_orbit",
+    "fatorDeMarcha": 0.9153,
+    "acoes": [
+      {
+        "id": "action_draconic_wyrmling_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_draconic_wyrmling_special",
+        "row": 5,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "sparkBreath",
+        "row": 5,
+        "kind": 3,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: FloatingOrbit 3.2 t/s Narração: filhotes da Ruptura, raivosos como só os pequenos sabem ser. Onde há dois, há um ninho; onde há um ninho, há uma Matriarca ou coisa pior.\nAtaques: Spark Breath (cone curto); Tail Snap.\nDefesas: fraco contra Ice. Janela: 2s após o breath.",
+    "ataque": "atk_bite (Tail Snap)  ·  Sopro de Faísca — atk_breath cone curto (janela 2s depois)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L769",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L342"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/draconic_wyrmling.png",
+    "ref": 50
+  },
+  {
+    "id": "enemy_dread_choir",
+    "nome": "Dread Choir",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_floating_orbit",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_dread_choir_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_dread_choir_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_dread_choir_special",
+        "row": 6,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "doomVerse",
+        "row": 7,
+        "kind": 3,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: FloatingOrbit em formação Narração: três vozes que sobraram de um hino. Cantam a Litania ao contrário, e a harmonia deles é uma contagem regressiva.\nAtaques: em trio, Doom Verse (AoE Fear+Corruption, cast 2.0s); cada membro morto enfraquece o acorde (-33% de dano do grupo).\nDefesas: fraco contra Radiant; interrupt quebra o verso.",
+    "ataque": "atk_cast  ·  Verso da Perdição — TelegraphedAoE Fear + Corruption, cast 2.0s interrompível; trio: membro morto = -33% dano",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L904",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L365"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/dread_choir.png",
+    "ref": 51
+  },
+  {
+    "id": "enemy_dread_chorister",
+    "nome": "Dread Chorister",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_floating_orbit",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_dread_chorister_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_dread_chorister_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_dread_chorister_special",
+        "row": 6,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "dreadHymn",
+        "row": 6,
+        "kind": 3,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Undead — Medium/Caster — FloatingOrbit — hino do medo (oscila HUD) — radiante (resiste silêncio) — canta a litania de Veyraath; conjurador de apoio de packs do vazio.",
+    "ataque": "atk_cast  ·  Hino do Medo — atk_scream Fear + oscilação de HUD",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L307",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L370"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/dread_chorister.png",
+    "ref": 52
+  }
+]

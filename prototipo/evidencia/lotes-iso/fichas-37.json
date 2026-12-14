@@ -1,0 +1,181 @@
+[
+  {
+    "id": "enemy_spore_crawler",
+    "nome": "Spore Crawler",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "crawler",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.8748000000000001,
+    "acoes": [
+      {
+        "id": "action_spore_crawler_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_spore_crawler_special",
+        "row": 5,
+        "kind": 12,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: GroundChase 2.8 t/s Narração: um broto que escapou dos jardins de Thandra e azedou longe do sol. Anda como planta não deveria andar; morre como praga deveria morrer — espalhando-se.\nAtaques: Slam (0.5s); Spore Puff ao morrer (telegraph verde; Poison 10%, raio 1 tile).\nDefesas: fraco contra Fire e Axe; imune a Poison.\nComportamento: persegue em linha reta; a explosão póstuma pune o melee guloso.",
+    "ataque": "atk_slam  ·  Estouro Póstumo — explosão toxic ao morrer (reusa runner Volatile), Poison 10%",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L146",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L234"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/spore_crawler.png",
+    "ref": 153
+  },
+  {
+    "id": "enemy_spore_imp",
+    "nome": "Diabrete de Esporo",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_mushroom_puffball_melee",
+        "row": 4,
+        "kind": 9,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mushroom_puffball_special",
+        "row": 5,
+        "kind": 12,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Spore Imp foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_throw (esporo)  ·  Estouro Fúngico — TelegraphedAoE toxic + Poison 35%",
+    "desenho": "Diabrete pequeno que cresceu num ambiente de fungos e absorveu sua natureza. Corpo magro e anguloso, quase frágil. No topo da cabeça, um chapéu fúngico natural — não colocado, cresceu ali, parte do crânio. Braços finos com dedos longos. Quando conjura, uma nuvem de esporos amarelos sai das mãos e do chapéu. Expressão de diversão maliciosa. Pula mais do que corre.\n\nCores:\n- Pele: verde-pálido #80A060\n- Chapéu fúngico: lilás #9060A0 / manchas: amarelo-esporo #D0C040\n- Olhos: amarelo-brilhante #E0C020\n- Esporos (partícula): amarelo-claro #E8E060",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1314",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L152",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L211"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/spore_imp.png",
+    "ref": 154
+  },
+  {
+    "id": "enemy_starfall_remnant",
+    "nome": "Starfall Remnant",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "hover",
+    "movimento": "movement_floating_slow",
+    "fatorDeMarcha": 0.662418,
+    "acoes": [
+      {
+        "id": "action_starfall_remnant_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_starfall_remnant_ranged",
+        "row": 5,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_starfall_remnant_special",
+        "row": 6,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: FloatingSlow 1.8 t/s Narração: um pedaço VIVO do meteoro de Elyndor — de antes de Veyraath tocá-lo. É o que a Pedra Negra era quando ainda era só estrela. *(A peça central da revelação gradual da Q1.4.)*\nAtaques: Meteor Shard Rain (área telegrafada); Gravity Well (puxa, 1.5s).\nDefesas: combo Purify→ShockOverloaded é a fraqueza desenhada.",
+    "ataque": "atk_slam (gravitacional)  ·  S1 Chuva de Estilhaços Meteóricos — TelegraphedAoE múltiplas áreas · S2 Poço Gravitacional — pull contínuo 1.5s (delta pull)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L886",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L363"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/starfall_remnant.png",
+    "ref": 155
+  },
+  {
+    "id": "enemy_steam_golem_proto",
+    "nome": "Steam Golem Prototype",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_boss_arena_control",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_steam_golem_proto_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_steam_golem_proto_special",
+        "row": 5,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Construct — Large/Guard — BossArenaControl (primitivo) — jato de vapor + pancada — relâmpago — unidade de forja bromeciana defeituosa; guarda pesado de câmara.",
+    "ataque": "atk_slam  ·  Jato de Vapor — atk_breath heat cone",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L242",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L310"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/steam_golem_proto.png",
+    "ref": 156
+  }
+]

@@ -1,4 +1,4 @@
-﻿using CindarsHope.Combat.Magic;
+using CindarsHope.Combat.Magic;
 using CindarsHope.Combat.StatusEffect;
 using CindarsHope.Combat.Weapon;
 using CindarsHope.Core;
@@ -18,16 +18,44 @@ namespace CindarsHope.Combat
     {
         private static long s_nextMeleeActionToken;
 
-        private void AttackWithSlot(EquipmentSlot slot, string equippedItemId, AttackWeight weight = AttackWeight.Light)
+        private void UseTouchHand(bool magic)
         {
-            if (_attackCore.IsAttackBlockedByDodge())
+            bool TryHand(EquipmentSlot slot)
             {
-                CombatLog.Log($"CombatLog: PlayerAttackBlocked. Reason=Dodging, Slot={slot}", this);
-                return;
+                var item = _equipmentManager?.GetEquippedItem(slot);
+                var path = EquippedAttackPath(item, out _);
+                bool canUse = magic ? path == AttackPath.Spell || path == AttackPath.WandSpell
+                                    : path == AttackPath.Melee || path == AttackPath.Bow || path==AttackPath.BlockedBowHand;
+                if (!canUse) return false;
+                AttackWithSlot(slot, item);
+                return true;
             }
 
+            bool rightEmpty = string.IsNullOrEmpty(_equipmentManager?.GetEquippedItem(EquipmentSlot.RightHand));
+            bool leftEmpty = string.IsNullOrEmpty(_equipmentManager?.GetEquippedItem(EquipmentSlot.LeftHand));
+            if(magic)
+            {
+                string id=CindarsHope.Magic.PlayerSpellbook.Instance?.PreparedSpellId;
+                if(!string.IsNullOrEmpty(id) && _spellDatabase!=null && _spellDatabase.TryGetById(id,out var prepared))
+                {TryExecuteSpellAttack(EquipmentSlot.Focus,null,prepared);return;}
+            }
+            if(magic && !string.IsNullOrEmpty(_equipmentManager?.GetEquippedItem(EquipmentSlot.Focus)) && TryHand(EquipmentSlot.Focus))return;
+            if (!rightEmpty && TryHand(EquipmentSlot.RightHand)) return;
+            if (!leftEmpty && TryHand(EquipmentSlot.LeftHand)) return;
+            if (!magic && (rightEmpty || leftEmpty))
+            {
+                AttackWithSlot(rightEmpty ? EquipmentSlot.RightHand : EquipmentSlot.LeftHand, null);
+                return;
+            }
+            GameEventBus.Publish(new PlayerActionFeedbackEvent(magic
+                ? CindarsHope.Localization.LocalizationService.Text("Equipe uma magia para conjurar.", "Equip a spell to cast.")
+                : CindarsHope.Localization.LocalizationService.Text("Equipe uma arma para atacar.", "Equip a weapon to attack.")));
+        }
+
+        private AttackPath EquippedAttackPath(string equippedItemId, out ItemDataSO itemData)
+        {
             // Resolve ItemDataSO first to categorize the equipped item.
-            ItemDataSO itemData = null;
+            itemData = null;
             if (!string.IsNullOrEmpty(equippedItemId) && _itemDatabase != null)
                 _itemDatabase.TryGetById(ItemInstanceIdUtility.GetItemId(equippedItemId), out itemData);
 
@@ -42,18 +70,36 @@ namespace CindarsHope.Combat
                     wandCheck = LookupWeapon(itemData.WeaponId);
             }
 
-            var attackPath = _attackCore.ResolveAttackPath(itemData, bowCheck, wandCheck);
+            return _attackCore.ResolveAttackPath(itemData, bowCheck, wandCheck);
+        }
+
+        private void AttackWithSlot(EquipmentSlot slot, string equippedItemId, AttackWeight weight = AttackWeight.Light, float heldSeconds = -1f)
+        {
+            if (_attackCore.IsAttackBlockedByDodge())
+            {
+                CombatLog.Log($"CombatLog: PlayerAttackBlocked. Reason=Dodging, Slot={slot}", this);
+                return;
+            }
+            var attackPath = EquippedAttackPath(equippedItemId, out var itemData);
 
             switch (attackPath)
             {
                 case AttackPath.Bow:
-                    TryExecuteArrowAttack(slot, itemData);
+                    TryExecuteArrowAttack(slot, itemData, weight: weight, heldSeconds: heldSeconds);
                     return;
                 case AttackPath.Spell:
                 case AttackPath.WandSpell:
                     TryExecuteSpellAttack(slot, itemData);
                     return;
                 case AttackPath.BlockedBowHand:
+                    var loaded=_equipmentManager?.GetEquippedItem(EquipmentSlot.Ammunition);
+                    if(string.IsNullOrEmpty(loaded) && _inventoryManager!=null)
+                    {
+                        if(_inventoryManager.HasItem(ArrowBallisticsResolver.ArrowWoodId,1))loaded=ArrowBallisticsResolver.ArrowWoodId;
+                        else if(_inventoryManager.HasItem(ArrowBallisticsResolver.ArrowBasicId,1))loaded=ArrowBallisticsResolver.ArrowBasicId;
+                    }
+                    if(!string.IsNullOrEmpty(loaded) && _itemDatabase!=null && _itemDatabase.TryGetById(ItemInstanceIdUtility.GetItemId(loaded),out var arrow) && arrow.Category==ItemCategory.Ammo)
+                    {TryExecuteArrowAttack(EquipmentSlot.Ammunition,arrow,slot,weight,heldSeconds);return;}
                     CombatLog.Log($"CombatLog: PlayerAttackBlocked. Reason=BowHandPressed_UseArrowHand, Slot={slot}", this);
                     return;
                 case AttackPath.BlockedNonWeapon:
@@ -120,12 +166,12 @@ namespace CindarsHope.Combat
             GameEventBus.Publish(new PlayerOffensiveActionCommittedEvent(
                 weapon.Id, "Melee"));
             // fable_22: passa a instÃ¢ncia equipada para o ponto Ãºnico de tags (infusÃ£o de tÃªmpera).
-            ExecuteWeaponAttack(weapon, weight, equippedItemId, slot);
-            _attackCore.RecordAttack(slot, Time.time);
+            ExecuteWeaponAttack(weapon, weight, equippedItemId, slot, heldSeconds);
+            _attackCore.RecordAttack(slot, Time.time, cooldown * weapon.RecoveryMultiplier(weight));
         }
 
         // SPEC_07: Delegated to BowArrowAttackService
-        private void TryExecuteArrowAttack(EquipmentSlot ammoSlot, ItemDataSO ammoItemData)
+        private void TryExecuteArrowAttack(EquipmentSlot ammoSlot, ItemDataSO ammoItemData, EquipmentSlot bowHand=EquipmentSlot.None, AttackWeight weight=AttackWeight.Light, float heldSeconds=-1f)
         {
             if (_bowArrowService == null)
             {
@@ -133,18 +179,20 @@ namespace CindarsHope.Combat
                 return;
             }
             Vector2 direction = _playerController?.LastFacingDirection ?? Vector2.right;
-            float lastTime = _attackCore.GetLastAttackTime(ammoSlot);
-            var result = _bowArrowService.TryFire(ammoSlot, ammoItemData, lastTime, direction, transform.position);
+            var cooldownSlot=bowHand!=EquipmentSlot.None?bowHand:(ammoSlot==EquipmentSlot.LeftHand?EquipmentSlot.RightHand:EquipmentSlot.LeftHand);
+            if (!_attackCore.CanAttackSlot(cooldownSlot, Time.time, 0f)) return;
+            float lastTime = _attackCore.GetLastAttackTime(cooldownSlot);
+            var result = _bowArrowService.TryFire(ammoSlot, ammoItemData, lastTime, direction, transform.position,bowHand,weight,heldSeconds);
             if (result.Success)
             {
                 GameEventBus.Publish(new PlayerOffensiveActionCommittedEvent(
                     ammoItemData != null ? ammoItemData.Id : string.Empty, "Bow"));
-                _attackCore.RecordAttack(ammoSlot, Time.time);
+                _attackCore.RecordAttack(cooldownSlot, Time.time, result.RecoverySeconds);
             }
         }
 
         // SPEC_07: Delegated to SpellCastService
-        private void TryExecuteSpellAttack(EquipmentSlot slot, ItemDataSO itemData)
+        private void TryExecuteSpellAttack(EquipmentSlot slot, ItemDataSO itemData, SpellDataSO prepared = null)
         {
             if (_spellCastService == null)
             {
@@ -156,7 +204,7 @@ namespace CindarsHope.Combat
             // fable_08: valida/reserva (cooldown, mana, conhecimento). Em sucesso a rotina cuida da
             // janela de cast time + interrupt; cast 0s resolve imediatamente dentro do BeginCast.
             float lastTime = _attackCore.GetLastAttackTime(slot);
-            var begin = _spellCastService.TryBeginCast(slot, itemData, lastTime, direction, transform.position, out var plan);
+            var begin = _spellCastService.TryBeginCast(slot, itemData, lastTime, direction, transform.position, out var plan, prepared);
             if (!begin.Success || plan == null)
             {
                 return;
@@ -201,7 +249,7 @@ namespace CindarsHope.Combat
             WeaponDataSO weapon,
             AttackWeight weight = AttackWeight.Light,
             string equippedItemId = null,
-            EquipmentSlot slot = EquipmentSlot.RightHand)
+            EquipmentSlot slot = EquipmentSlot.RightHand, float heldSeconds = -1f)
         {
             Vector2 direction = _playerController?.LastFacingDirection ?? Vector2.right;
 
@@ -211,7 +259,7 @@ namespace CindarsHope.Combat
             }
             else
             {
-                ExecuteMeleeAttack(weapon, direction, weight, equippedItemId, slot);
+                ExecuteMeleeAttack(weapon, direction, weight, equippedItemId, slot, heldSeconds);
             }
 
             if (_equipmentManager != null)
@@ -255,9 +303,9 @@ namespace CindarsHope.Combat
             Vector2 direction,
             AttackWeight weight = AttackWeight.Light,
             string equippedItemId = null,
-            EquipmentSlot slot = EquipmentSlot.RightHand)
+            EquipmentSlot slot = EquipmentSlot.RightHand, float heldSeconds = -1f)
         {
-            Vector2 attackCenter = (Vector2)transform.position + direction * 0.5f;
+            Vector2 attackCenter = (Vector2)transform.position + (weapon.UsesVaalaraStrikeProfile ? Vector2.zero : direction * 0.5f);
             string actionToken = "melee:" + System.Threading.Interlocked.Increment(
                 ref s_nextMeleeActionToken).ToString(System.Globalization.CultureInfo.InvariantCulture);
             // spec_codex_13: ContactFilter2D (mask "Enemy" com fallback NoFilter) + buffer
@@ -288,7 +336,7 @@ namespace CindarsHope.Combat
                 if (_statsProvider != null)
                 {
                     // F03: inclui scaling por atributo da arma.
-                    finalDamage = _statsProvider.FinalMeleeDamage(weapon, slot, weight, guaranteedCrit, out isCrit);
+                    finalDamage = _statsProvider.FinalMeleeDamage(weapon, slot, weight, guaranteedCrit, out isCrit, heldSeconds);
                 }
 
                 var damageRequest = new DamageRequest(enemyHealth.EnemyId, finalDamage)

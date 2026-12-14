@@ -10,6 +10,7 @@ namespace CindarsHope.Quests.Runtime
     public sealed class QuestProgressionAdapter : IQuestProgressionAccess
     {
         private readonly PlayerProgressionManager _progressionManager;
+        private PlayerProgressionManager Current => _progressionManager!=null?_progressionManager:CindarsHope.Core.Bootstrap.GameBootstrap.Instance?.PlayerProgressionManager as PlayerProgressionManager;
 
         public QuestProgressionAdapter(PlayerProgressionManager progressionManager)
         {
@@ -18,22 +19,22 @@ namespace CindarsHope.Quests.Runtime
 
         public void AddXp(int amount)
         {
-            if (_progressionManager == null)
+            if (Current == null)
             {
                 Debug.LogWarning("[QuestProgressionAdapter] PlayerProgressionManager is null — XP reward not applied.");
                 return;
             }
-            _progressionManager.AddXp(amount);
+            Current.AddXp(amount);
         }
 
         public void GrantSkillPoints(int amount)
         {
-            if (_progressionManager == null)
+            if (Current == null)
             {
                 Debug.LogWarning("[QuestProgressionAdapter] PlayerProgressionManager is null — skill point not granted.");
                 return;
             }
-            _progressionManager.GrantSkillPoints(amount);
+            Current.GrantSkillPoints(amount);
         }
     }
 }

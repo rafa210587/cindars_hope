@@ -1,0 +1,199 @@
+[
+  {
+    "id": "enemy_undead_shambler",
+    "nome": "Undead Shambler",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_undead_shambler_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_undead_shambler_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: TankSlowPush 1.7 t/s Narração: mineiros que o frio guardou e algo pior devolveu. Andam para frente porque é a única direção que a morte lhes deixou.\nAtaques: Grasp (Root 0.5s, 20%).\nDefesas: fraco contra Fire, Silver e Radiant; imune a Poison, Bleed e Fear; Ice -50%.\nComportamento: nunca recua, nunca teme; levanta 1× ao chegar a 25% HP — a menos que tenha sido queimado.",
+    "ataque": "atk_claw  ·  Reerguer — levanta 1× a 25% HP salvo queimado (delta rise-once)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L397",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L276"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/undead_shambler.png",
+    "ref": 162
+  },
+  {
+    "id": "enemy_veilkin_blademaster",
+    "nome": "Veilkin Blademaster",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_circle_strafe",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_veilkin_blademaster_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_blademaster_special",
+        "row": 5,
+        "kind": 8,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "mirrorRiposte",
+        "row": 6,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "mirrorReturn",
+        "row": 7,
+        "kind": 1,
+        "element": "physical",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CircleStrafe 4.0 t/s + PhaseShortBlink Narração: o que acontece quando um povo de dançarinos dedica trezentos anos à esgrima e trinta ao desespero. A lâmina dele responde antes da pergunta.\nAtaques: Flurry (4 golpes); Mirror Parry (reflete 1 projétil, cd 9s).\nDefesas: fraco contra AoE e Stagger.\nComportamento: duelista — castiga padrões repetidos do jogador (mesmo golpe 3× = punição).",
+    "ataque": "atk_slash  ·  S1 Flurry — atk_flurry 4 golpes · S2 Aparar Espelhado — pune o mesmo golpe 3× seguidas (delta riposte)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L877",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L362"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/veilkin_blademaster.png",
+    "ref": 163
+  },
+  {
+    "id": "enemy_veilkin_iceblade",
+    "nome": "Veilkin Iceblade",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_circle_strafe",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_veilkin_iceblade_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_iceblade_special",
+        "row": 5,
+        "kind": 12,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Humanoid — Medium/Chaser — CircleStrafe — rapieira de geada com ripostes — fogo — duelistas do Véu a serviço do culto frio; flanqueador técnico.",
+    "ataque": "atk_slash (rapieira)  ·  Riposte de Geada — contra-ataque na janela pós-bloqueio (delta riposte)",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L210",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L286"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/veilkin_iceblade.png",
+    "ref": 164
+  },
+  {
+    "id": "enemy_veilkin_pyrecaller",
+    "nome": "Veilkin Pyrecaller",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_veilkin_pyrecaller_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_pyrecaller_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_pyrecaller_special",
+        "row": 6,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Humanoid — Medium/Caster — CasterKeepAway — bola de fogo + chuva de brasas — silêncio/água — culto do Véu de Kaand do fogo; conjurador- líder.",
+    "ataque": "atk_cast (bola de fogo)  ·  Chuva de Brasas — TelegraphedAoE fire cobrindo a retirada",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L239",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L309"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/veilkin_pyrecaller.png",
+    "ref": 165
+  }
+]

@@ -1,0 +1,181 @@
+[
+  {
+    "id": "enemy_orc_kaand_berserker",
+    "nome": "Berserker Orc de Kaand",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_orc_berserker_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_orc_berserker_special",
+        "row": 5,
+        "kind": 8,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Orc Kaand Berserker foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cleave (machadão)  ·  Turbilhão de Kaand — atk_flurry 3 machadadas com posture +",
+    "desenho": "Orc de guerra enorme, marcado pelo fogo. Pele com marcas vermelhas de guerra pintadas — não tatuagem, tinta de batalha. Usa arma pesada (machado de lâmina larga ou maça). Postura agressiva permanente — curvado para frente, pronto para investir. Chifres decorativos queimados presos ao capacete. Cicatrizes de queimadura visíveis.\n\nCores:\n- Pele: verde-médio #5A7A48 com marcas vermelhas #C02010\n- Cicatrizes: rosa-escuro #A06050\n- Arma: metal enegrecido #303028 com borda afiada cinza #808070\n- Chifres decorativos: marrom-queimado #4A2810",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1552",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L251",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L119"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/orc_kaand_berserker.png",
+    "ref": 129
+  },
+  {
+    "id": "enemy_orc_nyx_stalker",
+    "nome": "Espreitador Orc de Nyx",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_orc_grunt_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_orc_grunt_special",
+        "row": 5,
+        "kind": 9,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Orc Nyx Stalker foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slash (cutelo serrilhado)  ·  Manto de Nyx — atk_blink (some na sombra, reaparece flanqueando)",
+    "desenho": "Orc que fez pacto ou foi corrompido pela influência de Nyx. Pele cinza-esverdeada diferente dos orcs normais — mais fria, mais apagada. Capuz/manto escuro de couro e pele. Marcas azul-escuras no rosto e pescoço — não tatuagens intencionais, são marcas da influência de Nyx. Olhos escuros com íris que brilha levemente azul. Surge de sombras — idle quase não visível, revela-se ao atacar.\n\nCores:\n- Pele: cinza-esverdeado #506840\n- Marcas de Nyx: azul-escuro #203060\n- Olhos: brilho azul #4060A0\n- Manto: couro quase-preto #1A1810",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1352",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L177",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L121"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/orc_nyx_stalker.png",
+    "ref": 130
+  },
+  {
+    "id": "enemy_orc_warlord",
+    "nome": "Orc Warlord",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_charge_line",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_orc_warlord_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_orc_warlord_special",
+        "row": 5,
+        "kind": 11,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: ChargeLine + GroundChase Narração: o último tambor. O Warlord não comanda mais ninguém — sobrou só ele e a matemática simples da machadada.\nAtaques: Warlord Charge (atravessa colunas); Execute (dano DOBRADO se o jogador está abaixo de 30% HP — corra).\nDefesas: maciço. Janela: 3.5s quando a investida erra.",
+    "ataque": "atk_cleave  ·  S1 Investida do Senhor da Guerra — atk_charge que atravessa colunas (errar = janela 3.5s) · S2 Executar — dano dobrado se player <30% HP (delta execute)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L813",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L353"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/orc_warlord.png",
+    "ref": 131
+  },
+  {
+    "id": "enemy_packlord_ruvash",
+    "nome": "Packlord Ruvash",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_pack_leader",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_packlord_ruvash_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_packlord_ruvash_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "status_frenzy",
+        "row": 5,
+        "kind": 4,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: PackLeader 3.4 t/s Narração: o orc que unificou três bandos com um tambor e duas execuções. Ruvash não luta batalhas — administra cercos.\nAtaques: Twin Cleave; War Drum (buffa até 4 grunts).\nDefesas: sólido; covarde estratégico.\nComportamento: nunca luta sozinho; se o pack cai, recua para o gate.",
+    "ataque": "atk_cleave  ·  S1 Tambor de Ruvash — atk_buff até 4 grunts · S2 Recuar ao Portão — retreat + chama reforço",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L342",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L268"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/packlord_ruvash.png",
+    "ref": 132
+  }
+]

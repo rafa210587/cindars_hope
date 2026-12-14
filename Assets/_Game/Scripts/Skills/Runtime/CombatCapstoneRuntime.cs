@@ -50,6 +50,12 @@ namespace CindarsHope.Skills.Runtime
         private const float KanthorRankOneHealFraction = 0.02f;
         private const float KanthorRankTwoAndThreeHealFraction = 0.03f;
 
+        internal static float KanthorDamageAt(int rank) => KanthorDamage[RankIndex(rank)];
+        internal static float KaandDamageAt(int rank) => KaandDamage[RankIndex(rank)];
+        internal static float KaandCriticalAt(int rank) => KaandCriticalDamage[RankIndex(rank)];
+        internal static float KanthorKnockbackAt(int rank) => KanthorKnockback[RankIndex(rank)];
+        internal static float KanthorStunAt(int rank) => KanthorStun[RankIndex(rank)];
+
         private static readonly float[] KanthorDamage = { 0.10f, 0.12f, 0.15f };
         private static readonly float[] KanthorKnockback = { 0.15f, 0.20f, 0.25f };
         private static readonly float[] KanthorStun = { 0.12f, 0.16f, 0.20f };
@@ -90,11 +96,10 @@ namespace CindarsHope.Skills.Runtime
             get
             {
                 if (!_state.IsActive) return 1f;
-                int index = RankIndex(_state.ActiveRank);
                 if (string.Equals(_state.ActiveVariant, CombatCapstoneState.KanthorVariant, StringComparison.Ordinal))
-                    return 1f + KanthorDamage[index];
+                    return 1f + KanthorDamageAt(_state.ActiveRank);
                 if (string.Equals(_state.ActiveVariant, CombatCapstoneState.KaandVariant, StringComparison.Ordinal))
-                    return 1f + KaandDamage[index];
+                    return 1f + KaandDamageAt(_state.ActiveRank);
                 return 1f;
             }
         }
@@ -102,19 +107,19 @@ namespace CindarsHope.Skills.Runtime
         public float MeleeCriticalDamageBonus
             => _state.IsActive && string.Equals(_state.ActiveVariant, CombatCapstoneState.KaandVariant,
                    StringComparison.Ordinal)
-                ? KaandCriticalDamage[RankIndex(_state.ActiveRank)]
+                ? KaandCriticalAt(_state.ActiveRank)
                 : 0f;
 
         public float KnockbackReductionFraction
             => _state.IsActive && string.Equals(_state.ActiveVariant, CombatCapstoneState.KanthorVariant,
                    StringComparison.Ordinal)
-                ? KanthorKnockback[RankIndex(_state.ActiveRank)]
+                ? KanthorKnockbackAt(_state.ActiveRank)
                 : 0f;
 
         public float StunDurationReductionFraction
             => _state.IsActive && string.Equals(_state.ActiveVariant, CombatCapstoneState.KanthorVariant,
                    StringComparison.Ordinal)
-                ? KanthorStun[RankIndex(_state.ActiveRank)]
+                ? KanthorStunAt(_state.ActiveRank)
                 : 0f;
 
         public void Enable()

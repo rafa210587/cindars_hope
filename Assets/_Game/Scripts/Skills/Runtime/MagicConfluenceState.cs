@@ -15,6 +15,13 @@ namespace CindarsHope.Skills.Runtime
         public const float AnyaArmDurationSeconds = 10f;
         public const float SenyaArmDurationSeconds = 8f;
 
+        internal static float AnyaManaDiscountAt(int rank) => RankValue(rank, AnyaManaDiscountFractions);
+        internal static float AnyaBonusAt(int rank) => RankValue(rank, AnyaSpiritualOutputBonusFractions);
+        internal static float AnyaEchoAt(int rank) => RankValue(rank, AnyaStaminaEchoDurations);
+        internal static float SenyaDamageAt(int rank) => RankValue(rank, SenyaDirectDamageBonusFractions);
+        internal static float SenyaCriticalAt(int rank) => RankValue(rank, SenyaCriticalChanceBonusFractions);
+        internal static int SenyaManaAt(int rank) => RankValue(rank, SenyaManaSurchargePercents);
+
         private static readonly float[] AnyaManaDiscountFractions = { .30f, .40f, .50f };
         private static readonly float[] AnyaSpiritualOutputBonusFractions = { .20f, .28f, .35f };
         private static readonly float[] AnyaStaminaEchoDurations = { 1f, 2f, 4f };
@@ -54,21 +61,21 @@ namespace CindarsHope.Skills.Runtime
             _reservedActionToken = request.ActionToken;
             if (string.Equals(ArmedVariant, AnyaVariant, StringComparison.Ordinal))
             {
-                float discount = RankValue(rank, AnyaManaDiscountFractions);
+                float discount = AnyaManaDiscountAt(rank);
                 int finalCost = request.BaseManaCost <= 0 ? 0 :
                     (int)Math.Ceiling(request.BaseManaCost * (1f - discount));
-                float outputBonus = RankValue(rank, AnyaSpiritualOutputBonusFractions);
+                float outputBonus = AnyaBonusAt(rank);
                 int echo = (int)Math.Floor(finalCost * outputBonus);
-                float echoDuration = RankValue(rank, AnyaStaminaEchoDurations);
+                float echoDuration = AnyaEchoAt(rank);
                 return new SpellCastPreparation(request, finalCost, 1f, 0f,
                     1f + outputBonus, echo, echoDuration, true);
             }
 
-            int surchargePercent = RankValue(rank, SenyaManaSurchargePercents);
+            int surchargePercent = SenyaManaAt(rank);
             int surchargeMana = request.BaseManaCost <= 0 ? 0 :
                 (request.BaseManaCost * surchargePercent + 99) / 100;
-            float damageBonus = RankValue(rank, SenyaDirectDamageBonusFractions);
-            float critBonus = RankValue(rank, SenyaCriticalChanceBonusFractions);
+            float damageBonus = SenyaDamageAt(rank);
+            float critBonus = SenyaCriticalAt(rank);
             return new SpellCastPreparation(request, request.BaseManaCost + surchargeMana,
                 1f + damageBonus, critBonus, 1f, 0, 0f, true);
         }

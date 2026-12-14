@@ -18,6 +18,8 @@ namespace CindarsHope.Player
         private float _regenDelay = 1f;
         private float _regenTimer = 0f;
 
+        private float _fractionalSpent;
+        public float FractionalSpent => _fractionalSpent;
         public int CurrentStamina => _currentStamina;
         public int MaxStamina => _maxStamina;
         public float StaminaPercent => _maxStamina > 0 ? (float)_currentStamina / _maxStamina : 0f;
@@ -45,6 +47,7 @@ namespace CindarsHope.Player
         {
             _maxStamina = Mathf.Max(1, maxStamina);
             _currentStamina = Mathf.Clamp(startingStamina, 0, _maxStamina);
+            _fractionalSpent=0f;
             _regenRate = _playerNeedsBalance != null
                 ? Mathf.Max(0f, _playerNeedsBalance.BaseStaminaRegenRate)
                 : 15f;
@@ -64,7 +67,7 @@ namespace CindarsHope.Player
                 return;
 
             _regenTimer -= Time.deltaTime;
-            if (_regenTimer <= 0f && _currentStamina < _maxStamina)
+            if (_regenTimer <= 0f && (_currentStamina < _maxStamina || _fractionalSpent > 0f))
             {
                 float effectiveRegenRate = GetEffectiveRegenRate();
                 var player = PlayerController.ActiveInstance;
@@ -79,15 +82,21 @@ namespace CindarsHope.Player
             }
         }
 
-        public bool TrySpendStamina(int amount)
+        public void RestoreFraction(float value) => _fractionalSpent=_currentStamina>0?Mathf.Clamp(value,0f,.99999f):0f;
+        public bool TrySpendStamina(int amount) => TrySpendExactStamina(amount);
+
+        public bool TrySpendExactStamina(float amount)
         {
             if (amount <= 0)
                 return true;
 
-            if (_currentStamina < amount)
+            if (_currentStamina - _fractionalSpent + .00001f < amount)
                 return false;
 
-            _currentStamina -= amount;
+            float total=amount+_fractionalSpent;
+            int whole=Mathf.FloorToInt(total+.00001f);
+            _currentStamina-=whole;
+            _fractionalSpent=Mathf.Max(0f,total-whole);
             _regenTimer = _regenDelay;
             PublishStaminaChanged();
             return true;
@@ -98,6 +107,7 @@ namespace CindarsHope.Player
             if (amount <= 0)
                 return;
 
+            if(_currentStamina + amount - _fractionalSpent >= _maxStamina)_fractionalSpent=0f;
             _currentStamina = Mathf.Min(_currentStamina + amount, _maxStamina);
             PublishStaminaChanged();
         }
@@ -105,6 +115,7 @@ namespace CindarsHope.Player
         public void FullRecover()
         {
             _currentStamina = _maxStamina;
+            _fractionalSpent=0f;
             PublishStaminaChanged();
         }
 
@@ -147,7 +158,7 @@ namespace CindarsHope.Player
                 return _playerNeedsBalance.ZeroHungerRegenRate;
 
             float modifier = _playerNeedsBalance.GetStaminaRegenModifier(_hungerManager.CurrentHunger);
-            return _regenRate * modifier + Mathf.Max(0f, ExternalRegenBonus);
+            return (_regenRate * modifier + Mathf.Max(0f, ExternalRegenBonus)) * (CindarsHope.Equipment.EquipmentManager.Instance?.CurrentProtection.RegenFactor??1f);
         }
     }
 }

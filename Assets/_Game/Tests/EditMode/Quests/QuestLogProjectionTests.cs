@@ -64,6 +64,21 @@ namespace CindarsHope.Tests.EditMode.Quests
             Assert.IsTrue(vm.CanTrack);
         }
 
+        [TestCase(QuestStateStatus.ReadyToComplete, true, true)]
+        [TestCase(QuestStateStatus.Waiting, true, true)]
+        [TestCase(QuestStateStatus.Active, false, false)]
+        [TestCase(QuestStateStatus.Expired, true, false)]
+        public void Journal_EntryAndDetailRespectTrackingEligibility(QuestStateStatus status, bool trackable, bool expected)
+        {
+            var record = ActiveRecord();
+            record.State = (int)status;
+            var def = SideDef();
+            def.Trackable = trackable;
+            var policy = QuestVisibilityPolicy.Default();
+            Assert.AreEqual(expected, _service.ProjectEntry(record, def, policy).CanTrack);
+            Assert.AreEqual(expected, _service.ProjectDetail(record, def, policy).CanTrack);
+        }
+
         [Test]
         public void Projection_Completed_CannotTrack()
         {

@@ -89,6 +89,13 @@ namespace CindarsHope.UI.Runtime.Screens
             return result;
         }
 
+        public void Refresh(CalendarDayDetailModel model)
+        {
+            if(!_isOpen)return;
+            _model=model;
+            _focus.SetElements(BuildFocusOrder(model));
+        }
+
         /// <summary>
         /// Ordem de foco determinística (CA-3). Inclui só as seções com conteúdo + o botão fechar;
         /// reflete o spoiler gate (sem evento lunar conhecido → sem foco lunar).

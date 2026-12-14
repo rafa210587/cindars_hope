@@ -82,11 +82,13 @@ namespace CindarsHope.Core
         private void OnEnable()
         {
             GameEventBus.Subscribe<DayStartedEvent>(HandleDayStarted);
+            GameEventBus.Subscribe<CalendarWaitHourRequestedEvent>(HandleCalendarWait);
         }
 
         private void OnDisable()
         {
             GameEventBus.Unsubscribe<DayStartedEvent>(HandleDayStarted);
+            GameEventBus.Unsubscribe<CalendarWaitHourRequestedEvent>(HandleCalendarWait);
         }
 
         public void Initialize()
@@ -104,10 +106,16 @@ namespace CindarsHope.Core
                 Debug.LogWarning("GameTimeManager: TimeManager not assigned. GameTimeManager will not advance days.");
             }
 
-            _phaseTimer = 0f;
-            _currentPhase = GamePhaseChangedEvent.GamePhase.Day;
+            StartCampaignMorning();
             _isInitialized = true;
             Debug.Log("GameTimeManager initialized.");
+        }
+
+        public void StartCampaignMorning()
+        {
+            _currentPhase = GamePhaseChangedEvent.GamePhase.Day;
+            _phaseTimer = CurrentPhaseDurationSeconds / 6f; // 08:00, two hours after dawn.
+            _tickTimer = 0f;
         }
 
         public void Shutdown()
@@ -140,8 +148,39 @@ namespace CindarsHope.Core
             if (modalStateProvider != null && modalStateProvider.HasActiveModal)
                 return;
 
-            _phaseTimer += UnityEngine.Time.deltaTime;
-            _tickTimer += UnityEngine.Time.deltaTime;
+            TickClock(UnityEngine.Time.deltaTime);
+        }
+
+        private void HandleCalendarWait(CalendarWaitHourRequestedEvent _)
+        {
+            var modal=CindarsHope.Foundation.DomainManagerRegistry.Get<CindarsHope.Foundation.IModalStateProvider>() as CindarsHope.Foundation.IModalRuntime;
+            if(!_isInitialized || modal?.CurrentModal!=CindarsHope.Foundation.ModalType.FieldCalendar)return;
+
+            // One displayed hour can span two phases with different seconds per hour.
+            float hours=1;
+            while(hours>.00001f)
+            {
+                float duration=CurrentPhaseDurationSeconds;
+                if(duration<=0)return;
+                float untilBoundary=Mathf.Max(0,duration-_phaseTimer);
+                bool crosses=hours*(duration/12f)>=untilBoundary;
+                float seconds=crosses?untilBoundary:hours*(duration/12f);
+                hours=crosses?hours-seconds*12f/duration:0;
+                var phase=_currentPhase;
+                while(seconds>0)
+                {
+                    float step=Mathf.Min(TickIntervalSeconds,seconds);
+                    TickClock(step);
+                    seconds-=step;
+                }
+                if(crosses && phase==_currentPhase)TransitionPhase();
+            }
+        }
+
+        private void TickClock(float seconds)
+        {
+            _phaseTimer += seconds;
+            _tickTimer += seconds;
 
             if (_tickTimer >= TickIntervalSeconds)
             {
@@ -149,21 +188,7 @@ namespace CindarsHope.Core
                 GameEventBus.Publish(new GameTimeTickEvent(_phaseTimer, _timeManager != null ? _timeManager.CurrentDay : 1));
             }
 
-            float phaseDuration;
-            if (_timeBalance != null)
-            {
-                phaseDuration = _currentPhase == GamePhaseChangedEvent.GamePhase.Day
-                    ? _timeBalance.DayDurationSeconds
-                    : _timeBalance.NightDurationSeconds;
-            }
-            else
-            {
-                phaseDuration = _currentPhase == GamePhaseChangedEvent.GamePhase.Day
-                    ? DefaultDayDurationSeconds
-                    : DefaultNightDurationSeconds;
-            }
-
-            if (_phaseTimer >= phaseDuration)
+            if (_phaseTimer >= CurrentPhaseDurationSeconds)
             {
                 TransitionPhase();
             }

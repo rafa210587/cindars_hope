@@ -81,6 +81,7 @@ namespace CindarsHope.NPC
                 var buyPanel = _buyPanelProvider();
                 buyPanel.OnBackPressed -= _onPanelBack;
                 buyPanel.OnBackPressed += _onPanelBack;
+                if (buyPanel is IMarketTab tab) tab.BindTabSwitch(() => { buyPanel.Hide(); TryOpenSellPanel(); });
                 buyPanel.Show(shopId);
             }
             else
@@ -88,6 +89,7 @@ namespace CindarsHope.NPC
                 var sellPanel = _sellPanelProvider();
                 sellPanel.OnBackPressed -= _onPanelBack;
                 sellPanel.OnBackPressed += _onPanelBack;
+                if (sellPanel is IMarketTab tab) tab.BindTabSwitch(() => { sellPanel.Hide(); TryOpenBuyPanel(); });
                 sellPanel.Show(shopId);
             }
 

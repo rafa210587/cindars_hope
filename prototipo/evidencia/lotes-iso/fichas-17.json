@@ -1,0 +1,181 @@
+[
+  {
+    "id": "enemy_fungal_spreader",
+    "nome": "Fungal Spreader",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "tendril",
+    "movimento": "movement_floating_slow",
+    "fatorDeMarcha": 0.6480000000000001,
+    "acoes": [
+      {
+        "id": "action_fungal_spreader_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_fungal_spreader_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_fungal_spreader_special",
+        "row": 6,
+        "kind": 9,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: FloatingSlow 2.0 t/s Narração: um jardineiro do avesso: onde flutua, o chão deixa de ser seu aliado.\nAtaques: Spore Lash (0.6s); Mycel Field (zona de slow -25% por 4s, cd 9s, telegraph circular).\nDefesas: fraco contra Fire; imune a Poison.\nComportamento: zoneia rotas de fuga; evita fogo ativamente.",
+    "ataque": "atk_cast (esporo)  ·  Campo Micelial — zona de slow -25%/4s no chão (delta hazard-zone)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L325",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L260"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/fungal_spreader.png",
+    "ref": 71
+  },
+  {
+    "id": "enemy_fungal_tyrant_sprout",
+    "nome": "Fungal Tyrant Sprout",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_protect_anchor",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_fungal_tyrant_sprout_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_fungal_tyrant_sprout_special",
+        "row": 5,
+        "kind": 9,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: ProtectAnchor Narração: filho menor do Patriarca, ensaiando o trono num anel de cogumelos. A ambição é hereditária até entre fungos.\nAtaques: Root Wave (linha, Root 1s); Spore Bloom (raio 2, Poison).\nDefesas: fraco contra Fire. Janela: 3s após cada Root Wave.",
+    "ataque": "atk_whip  ·  S1 Onda de Raízes — TelegraphedAoE Root 1s (janela 3s depois) · S2 Florescer de Esporos — atk_nova toxic raio 2",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L351",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L269"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/fungal_tyrant_sprout.png",
+    "ref": 72
+  },
+  {
+    "id": "enemy_furnace_warden",
+    "nome": "Guardião da Fornalha",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_forge_tyrant_vask_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_forge_tyrant_vask_special",
+        "row": 5,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Furnace Warden foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slam (braços de ferro, arco amplo)  ·  Jato de Brasa — atk_breath fire cone 3.0 + Burn",
+    "desenho": "Constructo feito de metal de forja e rocha fundida. Forma humanoide mas massiva — parece uma fornalha que ganhou braços. O peito tem uma porta de forno real — metal enferrujado com luz laranja-brilhante saindo pelas frestas quando respira/ataca. Braços são enormes e terminam em punhos de rocha negra. Não tem cabeça visível — apenas uma grade na parte superior do \"tronco\" com brasa dentro.\n\nCores:\n- Corpo/metal: cinza-escuro #404038 / enferrujado #6A4020\n- Frestas de calor: laranja-vivo #E06010 brilhante\n- Rocha fundida: preto com veios laranja #C04010\n- Dentro da grade: vermelho-brasa #C02000",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1565",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L266",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L169"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/furnace_warden.png",
+    "ref": 73
+  },
+  {
+    "id": "enemy_glacier_maw",
+    "nome": "Glacier Maw",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_charge_line",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_glacier_maw_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_glacier_maw_special",
+        "row": 5,
+        "kind": 11,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: ChargeLine Narração: quatro toneladas de fome com geleira por pele. A investida dele redecora a sala.\nAtaques: Avalanche Charge (linha, tell 1.2s — derruba pilares de gelo que viram hazard); Bite.\nDefesas: blindado. Janela: 3s quando a investida acerta parede.",
+    "ataque": "atk_bite  ·  S1 Investida Avalanche — atk_charge tell 1.2s, derruba pilares-hazard; bater na parede = janela 3s · S2 Abocanhar — atk_bite reforçada",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L468",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L290"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/glacier_maw.png",
+    "ref": 74
+  }
+]

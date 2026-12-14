@@ -32,7 +32,7 @@ namespace CindarsHope.Player.Movement
         // Design direction: 0.45s-0.90s
         [SerializeField] private float _dodgeCooldown = 0.6f;
         // Design direction: 40 Stamina base
-        [SerializeField] private int _dodgeStaminaCost = 40;
+
 
         [SerializeField] private Rigidbody2D _rigidbody;
         [SerializeField] private Collider2D _collider;
@@ -103,8 +103,9 @@ namespace CindarsHope.Player.Movement
             var modifier = DirectionalMobilityModifierProvider.Resolve(
                 MobilityActionKind.DodgeCommit, direction.x, direction.y);
             float costMultiplier = DodgeCostModifierProvider.ResolveCurrent(modifier.CostMultiplier);
-            int effectiveCost = Mathf.CeilToInt(_dodgeStaminaCost * costMultiplier);
-            if (_staminaManager != null && !_staminaManager.TrySpendStamina(effectiveCost))
+            float discount=CindarsHope.Equipment.AccessoryEffectRouter.Active?.GetModifier(CindarsHope.Equipment.AccessoryEffectType.DashDodgeStaminaReductionPercent)??0f;
+            float effectiveCost = DodgeCostModifierProvider.StaminaCost(discount,costMultiplier);
+            if (_staminaManager != null && !_staminaManager.TrySpendExactStamina(effectiveCost))
             {
                 GameEventBus.Publish(new PlayerActionFeedbackEvent("Stamina insuficiente para dodge."));
                 return;

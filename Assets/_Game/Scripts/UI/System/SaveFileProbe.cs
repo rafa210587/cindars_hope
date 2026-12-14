@@ -19,7 +19,7 @@ namespace CindarsHope.UI.SystemTab
     /// </summary>
     public sealed class SaveFileProbe : ISaveFileProbe
     {
-        private const string BackupExtension = ".bak";
+        private const string BackupExtension = ".backup";
 
         private readonly Func<string> _savePathProvider;
 

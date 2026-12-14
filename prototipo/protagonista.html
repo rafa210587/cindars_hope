@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliê do protagonista · Cindar’s Hope</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7edd9;background:radial-gradient(ellipse at 32% 18%,#203837,#101e21 66%);font:15px system-ui;min-height:100vh}
+main{width:min(1190px,95%);margin:auto;padding:24px 0}header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}
+header{padding-bottom:18px}h1{font:normal clamp(26px,4vw,40px) Georgia;margin:5px 0}small,h2{font:bold 11px system-ui;letter-spacing:2px;color:#edbf76;text-transform:uppercase}h2{margin:0 0 10px}small span{font-size:17px}
+button,select{color:inherit;font:inherit;font-weight:550;background:#203535;border:1px solid #435851;border-radius:7px;padding:10px 13px;cursor:pointer;min-height:43px}
+button:hover,select:hover{border-color:#f7ce81}button[aria-pressed=true],#play{background:#edc27d;color:#312319;border-color:#ffe5ad;box-shadow:inset 0 -3px #a36b43}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}section,aside{background:#142727;border:1px solid #43564d;border-radius:14px;overflow:hidden}
+section{display:flex;flex-direction:column}.stage{display:flex;align-items:center;justify-content:center;position:relative;background:#172929;flex:1;min-height:310px}
+canvas{display:block;image-rendering:pixelated;width:100%;max-height:59vh;object-fit:contain}
+.player{padding:16px;background:#112222}.row>*{flex:auto}input{accent-color:#f0bf77;cursor:pointer;min-width:60px}#seek{width:100%;margin:15px 0}output{color:#ecd3a5;font-variant-numeric:tabular-nums}aside{padding:18px}aside div+ h2{margin-top:19px}aside .row{gap:6px}aside button{font-size:14px;padding:9px 10px}
+#dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#dirs button{font-size:19px;padding:4px}#dirs span{margin:auto;font-size:12px;color:#ddccb1}
+button:disabled{opacity:.42;cursor:default}.hint,footer{font-size:13px;color:#afc5b9}footer{padding:16px 0}.hint{margin:6px 0 0}#actions{display:grid;grid-template-columns:1fr 1fr}.sep{margin:16px 0;border-top:1px solid #354b43}
+@media(max-width:860px){.layout{grid-template-columns:1fr}main{padding:12px 0}.stage{min-height:0}canvas{max-height:44vh}header{padding-bottom:8px}.player,aside{padding:12px}.row{gap:5px}button,select{font-size:13px;padding:7px 9px}#actions{grid-template-columns:repeat(3,1fr)}#seek{margin:10px 0}aside div+h2{margin-top:12px}}
+aside select{width:100%;min-width:0;font-size:14px;padding:7px}aside label{font-size:12px;color:#ddceb1}aside .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}aside .row:empty{display:none}#dye button{padding:4px;border-radius:50%;min-height:30px;height:30px;width:30px;flex:none;border:2px solid #617269}#dye button[aria-pressed=true]{outline:2px solid #ffd385;outline-offset:2px;box-shadow:none}#dye{gap:12px;margin:12px 0}#effects{color:#f0cc86}#forge{padding:10px;border:1px solid #435851;border-radius:8px;margin-top:10px;background:#102120}#forge h2{margin:0 0 6px}#upgrade{font-size:13px;text-align:center}#elements{margin-top:6px}#elements button{padding:5px;font-size:13px;min-height:36px}#shield[hidden],#tower[hidden]{display:none}
+@media(min-width:861px){section{position:sticky;top:10px;align-self:start}.layout{grid-template-columns:minmax(0,1fr) 362px}#actions{grid-template-columns:repeat(3,1fr)}#actions button{font-size:13px;padding:5px}}
+@media(max-width:860px){section{position:sticky;top:0;z-index:2}canvas{max-height:30vh}.player{padding:6px 10px}#seek{margin:4px 0}}
+#meter{display:flex;gap:4px;margin:8px 0}#meter i{flex:1;height:7px;border-radius:2px}#runes,#elements{display:flex;flex-wrap:wrap;gap:4px}#runes button,#elements button,#clearForge{padding:5px 7px;min-height:34px;font-size:13px;flex:auto}#forge p{line-height:1.45}#runes{margin:6px 0}#forge summary{cursor:pointer;color:#edd3a8}#forge details{font-size:13px;margin-top:8px}
+</style>
+</head>
+<body><main>
+<header><div><small><span>✦</span> Cindar’s Hope &nbsp; / &nbsp; Estudo 06</small><h1>Ateliê do protagonista</h1></div>
+<div class="row"><select id="baseline" aria-label="Referência"><option value="previous">Piloto 5</option><option value="game">Jogo atual</option></select><button id="compare" aria-pressed="true">Antes e depois</button><button id="scale">Escala do jogo</button></div></header>
+<div class="layout"><section>
+<div class="stage"><canvas width="800" height="486" aria-label="Comparação animada do protagonista"></canvas></div>
+<div class="player">
+<div class="row"><strong id="name">Carregando…</strong><output id="count"></output></div>
+<input type="range" id="seek" min="0" max="15" value="0" aria-label="Quadro">
+<div class="row"><button id="prev" aria-label="Quadro anterior">◀</button><button id="play">Pausar</button><button id="next" aria-label="Próximo quadro">▶</button><select id="speed" aria-label="Velocidade"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option><option value="1.5">1,5×</option></select><button id="tour">Sequência</button></div>
+</div></section>
+<aside>
+<h2>01 · Vestuário</h2><div class="row" id="suits"></div>
+<div class="row" id="dye" aria-label="Cor do traje"></div>
+<label>Armaduras · 18<select id="armor"></select></label>
+<div class="pair"><label>Capas · 8<select id="cape"></select></label><label>Colares · 6<select id="neck"></select></label></div>
+<p class="hint" id="effects"></p>
+<div class="sep"></div>
+<h2>02 · Equipamento</h2><select aria-label="40 armas" id="weaponList"></select><div class="row" id="weapons"></div>
+<div class="row" style="margin-top:6px"><button id="shield">Redondo</button><button id="tower">Escudo de torre</button></div>
+<div id="carry" class="row" style="margin-top:6px" aria-label="Posição do arco"></div>
+<p class="hint" id="hint"></p>
+<div id="forge"><h2>Forja · simulação</h2>
+<select id="slot" aria-label="Peça a melhorar"></select>
+<div class="row" style="margin-top:6px"><button id="minus">−1</button><output id="upgrade"></output><button id="plus">+1</button></div>
+<div id="sparkLevels" class="row" style="margin:6px 0"><button data-level="0">+0</button><button data-level="3">+3</button><button data-level="6">+6</button><button data-level="9">+9</button><button data-level="10">+10</button></div><div id="meter" aria-hidden="true"></div>
+<p class="hint">Uma afinidade · custo em pontos</p><div class="row" id="elements"></div>
+<p class="hint">Runas combináveis · toque para retirar</p><div id="runes"></div>
+<button id="clearForge">Zerar peça</button>
+<details><summary>Como combinar</summary><p>Ouro indica reforços, verde indica afinidade e lilás indica runas. Cada peça tem dez pontos. Agilidade acelera os ataques e Eco deixa um rastro. Dano, cura e resistências são estimativas.</p></details>
+<p id="bonus" class="hint"></p></div>
+<p class="hint">✦ Peça proposta · Bônus simulados, sem alterar atributos da partida.</p>
+<div class="sep"></div>
+<h2>03 · Ação</h2><div class="row" id="actions"></div>
+<h2>04 · Para onde olha</h2><div id="dirs"></div>
+</aside></div>
+<footer><span>Espaço para pausar · ← → para avançar quadro a quadro</span><span>Laboratório visual · não altera sua partida</span></footer>
+</main>
+<script src="personagem-quadros.js"></script><script src="arcos-visuais.js"></script><script src="arsenal-visual.js"></script><script src="arqueiro-corpo.js"></script><script src="personagem-animado.js"></script>
+<script src="piloto-referencia.js"></script><script src="piloto-tecnicas.js"></script><script src="piloto-corpo.js"></script><script src="piloto-elementos.js"></script><script src="piloto-catalogo.js"></script><script src="piloto-arte.js"></script><script src="piloto-forja.js"></script><script src="piloto-painel.js"></script>
+</body></html>

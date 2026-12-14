@@ -49,7 +49,7 @@ namespace CindarsHope.EditorTools.Combat
             {
                 var path = AssetDatabase.GUIDToAssetPath(guid);
                 var weapon = AssetDatabase.LoadAssetAtPath<WeaponDataSO>(path);
-                if (weapon == null)
+                if (weapon == null || weapon.UsesVaalaraStrikeProfile)
                 {
                     continue;
                 }

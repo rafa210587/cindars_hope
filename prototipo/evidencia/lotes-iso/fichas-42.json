@@ -1,0 +1,207 @@
+[
+  {
+    "id": "enemy_void_spitter",
+    "nome": "Cuspidor do Vazio",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_kite_ranged",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_void_tendril_watcher_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_void_tendril_watcher_special",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "voidGlob",
+        "row": 6,
+        "kind": 1,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "corrosiveVolley",
+        "row": 7,
+        "kind": 1,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Void Spitter foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_spit (glóbulo do vazio)  ·  Salva Corrosiva — 3 cuspes em leque + DurabilityStress",
+    "desenho": "Silhueta: aberração baixa e inchada, boca vertical grande, glândulas que incham antes do cuspe.\nCores: roxo-escuro, preto, bile ácida violeta na garganta (brilha no windup).\nAnimações: idle pulsante, inflar garganta, cuspir projétil, recuar.\nLeitura: artilheiro estacionário.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L425",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L178"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/void_spitter.png",
+    "ref": 174
+  },
+  {
+    "id": "enemy_void_tendril_watcher",
+    "nome": "Void Tendril Watcher",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "tendril",
+    "movimento": "movement_protect_anchor",
+    "fatorDeMarcha": 0.5702400000000001,
+    "acoes": [
+      {
+        "id": "action_void_tendril_watcher_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_void_tendril_watcher_special",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Aberration — Huge/Control — ProtectAnchor — feixe-olho + campo de tentáculos — só radiante (purify falha) — fragmento do olhar de Veyraath; âncora-controlador de câmara.",
+    "ataque": "atk_whip (tentáculo)  ·  Feixe-Olho — atk_cast beam do olho central",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L296",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L366"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/void_tendril_watcher.png",
+    "ref": 175
+  },
+  {
+    "id": "enemy_void_tick",
+    "nome": "Carrapato do Vazio",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_tiny",
+    "alturaPx": 25,
+    "familia": "biped",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.8424,
+    "acoes": [
+      {
+        "id": "action_void_brood_larva_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_void_brood_larva_special",
+        "row": 5,
+        "kind": 4,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "voidLeech",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Void Tick foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_bite (mordida corrosiva)  ·  Sanguessuga do Vazio — DebuffStrike DurabilityStress + rouba 10 stamina",
+    "desenho": "Silhueta: parasita minúsculo, carapaça negra com fissura roxa no dorso, patas rápidas.\nCores: preto-vazio, veios roxos, brilho mínimo nos olhos.\nAnimações: correr, saltar e grudar, drenar, estourar ao morrer.\nLeitura: swarm frágil que adere.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L431",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L179"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/void_tick.png",
+    "ref": 176
+  },
+  {
+    "id": "enemy_whisper_of_veyraath",
+    "nome": "Whisper of Veyraath",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_whisper_of_veyraath_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_whisper_of_veyraath_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_whisper_of_veyraath_special",
+        "row": 6,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CasterKeepAway 2.8 t/s Narração: não é uma criatura — é um lugar onde o som desiste. O nome verdadeiro disso aparece em pedaços, run após run, e nenhum pedaço melhora a noite de sono. *(Lore da Pedra Negra revelada aos poucos — decisão Q1.4.)*\nAtaques: Unmaking Bolt (DurabilityStress 20%); Litany of Silence (cone, cast 1.3s — silencia skills por 2s).\nDefesas: fraco contra Radiant e interrupt.\nComportamento: ouvi-lo sussurrar por 10s acumulados aplica Fear automático — mate rápido ou afaste-se.",
+    "ataque": "atk_cast (Raio do Desfazer, DurabilityStress 20%)  ·  Litania do Silêncio — atk_scream silencia skills 2s (delta silence)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L802",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L346"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/whisper_of_veyraath.png",
+    "ref": 177
+  }
+]

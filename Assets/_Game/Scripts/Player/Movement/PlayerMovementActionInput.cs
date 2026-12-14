@@ -1,4 +1,5 @@
 using UnityEngine;
+using CindarsHope.Gameplay.Input;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -11,6 +12,7 @@ namespace CindarsHope.Player.Movement
     {
         public static bool WasDashPressed()
         {
+            if (TouchGameplayInput.Pressed(TouchGameplayInput.Command.Dash)) return true;
 #if ENABLE_INPUT_SYSTEM
             var kb = Keyboard.current;
             return kb != null && kb.spaceKey.wasPressedThisFrame;
@@ -21,6 +23,7 @@ namespace CindarsHope.Player.Movement
 
         public static bool IsBlockHeld()
         {
+            if (TouchGameplayInput.GuardHeld) return true;
 #if ENABLE_INPUT_SYSTEM
             var kb = Keyboard.current;
             return kb != null && kb.leftShiftKey.isPressed;
@@ -43,6 +46,7 @@ namespace CindarsHope.Player.Movement
 
         public static Vector2 GetMoveDirectionHeld()
         {
+            if (TouchGameplayInput.Direction.sqrMagnitude > 0f) return TouchGameplayInput.Direction;
             float x = 0f, y = 0f;
 #if ENABLE_INPUT_SYSTEM
             var kb = Keyboard.current;

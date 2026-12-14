@@ -173,7 +173,7 @@ namespace CindarsHope.Farm.Shipping
         public bool CancelDeposit(PendingShippingEntry entry)
             => entry != null && entry.IsPending && _pendingEntries.Remove(entry);
 
-        private bool TryQuote(string itemId, float baseValue, int qualityTier,
+        internal bool TryQuote(string itemId, float baseValue, int qualityTier,
             IReadOnlyList<ItemOriginLot> lots, out int gold)
         {
             gold = 0;
@@ -187,18 +187,18 @@ namespace CindarsHope.Farm.Shipping
             }
             if (!ItemOriginLot.IsValid(lots, (int)quantity)) return false;
             // Reject out-of-range raw values before the float resolver can lose integer range.
-            var rawBase = (double)baseValue * 0.95d;
+            var rawBase = (double)baseValue;
             if (qualityTier > 0) rawBase *= 1d + (double)qualityTier * 0.05d;
             if (double.IsNaN(rawBase) || double.IsInfinity(rawBase)
                 || rawBase < 0d || rawBase > int.MaxValue) return false;
             var raw = _priceResolver.Resolve(new ShippingPriceInput
             {
                 ItemId = itemId, BaseValue = baseValue,
-                QualityTier = qualityTier, ChannelMultiplier = 0.95f
+                QualityTier = qualityTier, ChannelMultiplier = 1f
             });
             if (float.IsNaN(raw) || float.IsInfinity(raw) || raw < 0f
                 || raw > int.MaxValue) return false;
-            var unitGold = (int)System.Math.Round(raw, System.MidpointRounding.ToEven);
+            var unitGold = (int)System.Math.Round(raw, System.MidpointRounding.AwayFromZero);
             var quote = OriginAwareSaleQuote.Calculate(lots,
                 new RepeatedUnitPrices((int)quantity, unitGold));
             if (!quote.Success) return false;

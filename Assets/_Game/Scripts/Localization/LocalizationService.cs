@@ -1,23 +1,40 @@
 namespace CindarsHope.Localization
 {
-    /// <summary>
-    /// Lightweight, pure id -> string resolution for quest/dialogue text authored from phase P4
-    /// onward (ADR-0012 — Localization via String Table from Phase P4).
-    ///
-    /// This formalizes the ad-hoc <c>def.DisplayNameKey ?? def.QuestId</c> fallback already practiced
-    /// in <see cref="CindarsHope.Quests.Log.QuestLogProjectionService"/> into a single tested service:
-    /// when a key is missing/null/absent, the id itself is returned (deterministic, visible fallback —
-    /// never an exception, never a surprise empty string).
-    ///
-    /// Constraints (ADR-0012): no localization framework, no runtime locale switch, no .po/.resx,
-    /// no save persistence. The service is static and pure — no MonoBehaviour, no Unity reference,
-    /// no GameObject.Find/FindObjectOfType, no GameEventBus channel (a lookup is a synchronous data
-    /// read, not gameplay communication). Resolution is deterministic, idempotent and reentrant.
-    /// </summary>
+    /// <summary>Selected language is a device preference shared across campaign slots.</summary>
     public static class LocalizationService
     {
+        private const string Preference = "CindarsHope.Language";
+        private static string _language;
+        public static string Language => _language ??= (UnityEngine.PlayerPrefs.GetString(Preference, LocalizationStringTable.DefaultLanguage) == "en" ? "en" : LocalizationStringTable.DefaultLanguage);
+        public static bool IsEnglish => Language == "en";
+        public static event System.Action LanguageChanged;
+
+        public static void SetLanguage(string language)
+        {
+            if (language != "en" && language != LocalizationStringTable.DefaultLanguage)
+                throw new System.ArgumentOutOfRangeException(nameof(language));
+            if (language == Language) return;
+            _language = language;
+            UnityEngine.PlayerPrefs.SetString(Preference, language);
+            UnityEngine.PlayerPrefs.Save();
+            LanguageChanged?.Invoke();
+        }
+
+        public static string Text(string portuguese, string english) => IsEnglish ? english : portuguese;
+
+        private static PresentationDictionary _english;
+        private static PresentationDictionary _portuguese;
+
+        public static string Display(string source)
+        {
+            var dictionary = IsEnglish
+                ? (_english ??= PresentationDictionary.Load("en"))
+                : (_portuguese ??= PresentationDictionary.Load("pt"));
+            return dictionary.Resolve(source);
+        }
+
         /// <summary>
-        /// Resolves <paramref name="id"/> to its PT-BR string.
+        /// Resolves <paramref name="id"/> in the selected language.
         /// - id present in the table  => the stored value.
         /// - id absent (non-empty)    => the id itself (deterministic, visible fallback).
         /// - id null or empty         => the argument is returned unchanged (null -> null, "" -> "").
@@ -27,7 +44,7 @@ namespace CindarsHope.Localization
         {
             if (string.IsNullOrEmpty(id))
             {
-                // Edge: preserve the argument exactly (deterministic, documented — CA-3).
+                // Edge: preserve the argument exactly (deterministic, documented â€” CA-3).
                 return id;
             }
 
@@ -36,7 +53,7 @@ namespace CindarsHope.Localization
                 return value;
             }
 
-            // Missing key => fall back to the id (parity with the legacy "?? QuestId" — CA-2).
+            // Missing key => fall back to the id (parity with the legacy "?? QuestId" â€” CA-2).
             return id;
         }
 

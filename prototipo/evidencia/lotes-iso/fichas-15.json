@@ -1,0 +1,182 @@
+[
+  {
+    "id": "enemy_emberroot_horror",
+    "nome": "Emberroot Horror",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "tendril",
+    "movimento": "movement_protect_anchor",
+    "fatorDeMarcha": 0.6091200000000001,
+    "acoes": [
+      {
+        "id": "action_emberroot_horror_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_emberroot_horror_special",
+        "row": 5,
+        "kind": 12,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Plant — Large/Control — ProtectAnchor — chicote de vinha flamejante — água — crescimento corrompido alimentado por lava + Pedra Negra; âncora de hazard.",
+    "ataque": "atk_whip (flamejante, 3 tiles)  ·  Vinha Ardente — DebuffStrike Root + Burn",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L236",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L308"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/emberroot_horror.png",
+    "ref": 63
+  },
+  {
+    "id": "enemy_forge_tyrant_vask",
+    "nome": "Forge-Tyrant Vask",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_forge_tyrant_vask_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_forge_tyrant_vask_special",
+        "row": 5,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: TankSlowPush + ChargeLine Narração: um Gravedelver que vendeu a forja ao fogo errado. O martelo dele ainda lembra de Khaz Baruk; o dono, não.\nAtaques: Molten Hammer (AoE 2 — errar aplica ArmorCracked NELE = janela); Forge Slam.\nDefesas: fortemente blindado; fraco contra Lightning e posture.",
+    "ataque": "atk_slam (Forge Slam)  ·  S1 Martelo Fundido — TelegraphedAoE raio 2; errar aplica ArmorCracked NELE · S2 Investida de Forja — atk_charge",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L589",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L312"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/forge_tyrant_vask.png",
+    "ref": 64
+  },
+  {
+    "id": "enemy_frost_gnawer",
+    "nome": "Roedor de Geada",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_frost_gnawer_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_frost_gnawer_special",
+        "row": 5,
+        "kind": 12,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Frost Gnawer foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_bite (gelo)  ·  Mastigada Congelante — DebuffStrike Chill 50% 3s",
+    "desenho": "Roedor grande — maior que um rato comum, menor que um castor. Pelo completamente congelado: mechas individuais de pelo são visíveis como agulhas de gelo, duras e pontiagudas. Dentes azulados — tingidos pelo frio permanente. Orelhas pequenas e enrijecidas. Mais rápido do que parece — o frio não o desacelera, faz parte dele. Deixa rastro de gelo fino no chão.\n\nCores:\n- Pelo congelado: branco-azulado #D0E0F0 com mechas-agulha mais escuras #A0B8D0\n- Dentes: azul-frio #70A0C0\n- Olhos: preto-brilhante #101820\n- Rastro de gelo: branco translúcido no chão",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1459",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L211",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L199"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/frost_gnawer.png",
+    "ref": 65
+  },
+  {
+    "id": "enemy_frost_wailer",
+    "nome": "Lamento Frio",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_frost_wisp_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_frost_wisp_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_frost_wisp_special",
+        "row": 6,
+        "kind": 9,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Frost Wailer foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (toque gélido, chill leve)  ·  Grito Gélido — atk_scream Chill/Slow 50% por 3s em raio 3.0",
+    "desenho": "Morto-vivo enregelado. Figura humanoide com pele apergaminhada e cinza-azulada. Boca permanentemente aberta num grito silencioso (ou nem tão silencioso). Vapor frio constante saindo da boca e do corpo. Olhos brancos completamente. Roupa congelada colada ao corpo como segunda pele de gelo. Braços estendidos para frente.\n\nCores:\n- Pele: cinza-azulado #7080A0 / partes mais mortas: #5A6890\n- Boca aberta: escuro interno #2A3050\n- Vapor: branco semi-transparente (partícula animada)\n- Olhos: branco #E0E8F0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1446",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L232",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L152"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/frost_wailer.png",
+    "ref": 66
+  }
+]

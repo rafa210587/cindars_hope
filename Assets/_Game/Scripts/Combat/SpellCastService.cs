@@ -154,11 +154,12 @@ namespace CindarsHope.Combat
             float lastAttackTime,
             Vector2 direction,
             Vector2 spawnPosition,
-            out SpellCastPlan plan)
+            out SpellCastPlan plan, SpellDataSO preparedSpell = null)
         {
             plan = null;
+            if(preparedSpell!=null && Spellbook?.CanCast(preparedSpell.Id)!=true)return AttackResult.CreateError("SpellNotKnown");
 
-            var spellData = _itemResolver?.ResolveEquippedSpell(itemData);
+            var spellData = preparedSpell ?? _itemResolver?.ResolveEquippedSpell(itemData);
             if (spellData == null)
             {
                 Debug.LogError($"CombatLog: PlayerAttackBlocked. Reason=SpellNotResolved, ItemId={itemData.Id}, SpellId='{itemData.SpellId}'");
@@ -167,7 +168,7 @@ namespace CindarsHope.Combat
 
             // fable_07: a magia do item equipado fica disponível como fonte EquippedItem ENQUANTO
             // equipada, sem adicionar a knownSpellIds (CA-3: cast por item equipado inalterado).
-            Spellbook?.SetEquipmentGrantedSpell(spellData.Id);
+            if(preparedSpell==null)Spellbook?.SetEquipmentGrantedSpell(spellData.Id);
 
             float cooldown = Mathf.Max(0.1f, spellData.CooldownSeconds);
             if (!CooldownHelper.IsCooldownExpired(lastAttackTime, cooldown))

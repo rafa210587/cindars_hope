@@ -1,0 +1,210 @@
+/* Espaço lógico usado pelos atores e pela navegação.
+   Os recortes guardam coordenadas na ilustração nativa, inclusive seu pé. */
+(() => {
+  'use strict';
+  const dados=globalThis.CidadeComponentesDados||(typeof require==='function'&&require('./cidade-componentes-dados.js'));
+  const sx=1536/1250,sy=1024/833,base='arte/cidade/';
+  if(!globalThis.NaturezaCidade&&typeof require==='function')require('./cidade-silhuetas.js');
+  const {setores}=dados;
+  const natureza=globalThis.NaturezaCidade;
+  const tiposNatureza=new Set(natureza.tipos);
+  if(typeof require==='function'){
+    require('./cidade-bosques.js');require('./cidade-canteiros-editaveis.js');require('./cidade-detalhes-editaveis.js');require('./cidade-ruas-editaveis.js');require('./cidade-alpha.js');
+  }
+  const antigas=[...dados.catalogo,...natureza.extras];
+  const origens=new Map();
+  const novas=[];
+  for(const [fonte,lista] of [['bosque-editavel',globalThis.BosquesEditaveis.pecas],
+                              ['canteiro-editavel',globalThis.CanteirosEditaveis.pecas],['rua-editavel',globalThis.RuasEditaveis.pecas]]){
+    for(const item of lista){novas.push({...item});origens.set(item.id,fonte);}
+  }
+  const grupos=new Set(novas.map(p=>p.grupo));
+  const detalhes=globalThis.DetalhesEditaveis;
+  const estruturas=new Map(detalhes.estruturas.map(c=>[c.id,c]));
+  for(const c of [...detalhes.estruturas,...detalhes.pecas])origens.set(c.id,'detalhe-editavel');
+  const catalogo=[...antigas.filter(c=>!grupos.has(c.id)).map(c=>estruturas.get(c.id)??{...c}),...novas,...detalhes.pecas];
+  const ajustes=new Map(),padroes=new Map();
+  const chaveLayout='componentes-cidade-v1';
+  let revisao=0;
+  function editavel(c){return !!c&&!estruturas.has(c.id)&&(origens.has(c.id)||tiposNatureza.has(c.tipo));}
+  for(const c of catalogo)if(editavel(c))padroes.set(c.id,{x:c.x,y:c.y,pe:c.pe,profundidade:c.profundidade});
+  const porId=new Map(catalogo.map(c=>[c.id,c]));
+  const quadros=new WeakMap();
+  function aplicar(id,v){
+    const c=porId.get(id),base=padroes.get(id);
+    if(!base)return false;
+    if(v&&(!Number.isInteger(v.x)||!Number.isInteger(v.y)))return false;
+    const x=v?Math.max(0,Math.min(1250-c.w,v.x)):base.x;
+    const y=v?Math.max(0,Math.min(833-c.h,v.y)):base.y;
+    c.x=x;c.y=y;
+    c.pe=base.pe<0?base.pe:base.pe+y-base.y;
+    if(base.profundidade!=null)c.profundidade=base.profundidade<0?base.profundidade:base.profundidade+y-base.y;
+    const removida=v?.removida===true;
+    if(removida||x!==base.x||y!==base.y)ajustes.set(id,{x,y,removida});
+    else ajustes.delete(id);
+    quadros.delete(c);revisao++;
+    return true;
+  }
+  for(const [id,v] of Object.entries(globalThis.Estado?.lerExtra(chaveLayout,{})||{}))aplicar(id,v);
+  function editar(id,v){
+    if(!aplicar(id,v))return false;
+    return globalThis.Estado?.salvarExtra(chaveLayout,Object.fromEntries(ajustes))??true;
+  }
+  const removida=id=>ajustes.get(id)?.removida===true;
+  function state(c){
+    let q=quadros.get(c);
+    if(!q){
+      q={l:c.x*sx,r:(c.x+c.w)*sx,t:c.y*sy,b:(c.y+c.h)*sy};
+      quadros.set(c,q);
+    }
+    return q;
+  }
+  function visivel(c,cam){
+    if(!cam)return true;
+    const q=state(c);
+    return q.r>=cam.left&&q.l<=cam.right&&q.b>=cam.top&&q.t<=cam.bottom;
+  }
+  const solosNovos=new Set(globalThis.RuasEditaveis.solos);
+  function terreno(ctx,cam,img,options={}){
+    for(const c of setores){
+      if(!visivel(c,cam)||options.ocultos?.has(c.id))continue;
+      const nome=solosNovos.has(c.id)?c.id.replace('terreno-','solo-rua-'):c.id;
+      const tex=img(base+nome+'.webp');if(!tex)continue;
+      // Borda no mesmo pixel físico entre setores, mesmo com câmera fracionária.
+      ctx.drawImage(tex,c.x*sx,c.y*sy,c.w*sx,c.h*sy);
+    }
+  }
+  // Alguns componentes têm pintura reconstruída atrás de um piso vizinho para
+  // permitir ocultá-lo no inspetor. No jogo esse piso pode desenhar primeiro.
+  // Retire do objeto de trás somente os pixels que a pintura atribuiu ao piso.
+  const apoios=new Set(antigas.filter(c=>c.tipo==='canteiro'||c.tipo==='ponte'||
+    c.tipo==='escada'||c.id==='ruina-do-santuario').map(c=>c.id));
+  const recortesDeJogo=new WeakMap();
+  function spriteSobreApoio(c,tex,escala){
+    const cached=recortesDeJogo.get(c);
+    if(cached?.tex===tex)return cached.tile;
+    const cruza=antigas.some(p=>apoios.has(p.id)&&c.pe<p.pe&&p.x<c.x+c.w&&
+      p.x+p.w>c.x&&p.y<c.y+c.h&&p.y+p.h>c.y);
+    let tile=null,brush;
+    if(cruza){
+      for(let y=c.y;y<c.y+c.h;y++){
+        const row=dados.linhas[y];let start=0;
+        for(let i=0;i<row.length&&start<c.x+c.w;i+=2){
+          const end=row[i],owner=antigas[row[i+1]];
+          if(end>c.x&&owner&&apoios.has(owner.id)&&c.pe<owner.pe){
+            if(!tile){
+              tile=document.createElement('canvas');tile.width=c.w*escala;tile.height=c.h*escala;
+              brush=tile.getContext('2d');const [,u,v]=c.atlas;
+              brush.drawImage(tex,u*escala,v*escala,tile.width,tile.height,0,0,tile.width,tile.height);
+            }
+            const left=Math.max(c.x,start),right=Math.min(c.x+c.w,end);
+            brush.clearRect((left-c.x)*escala,(y-c.y)*escala,(right-left)*escala,escala);
+          }
+          start=end;
+        }
+      }
+    }
+    recortesDeJogo.set(c,{tex,tile});return tile;
+  }
+  function atores(cam,img,options={}){
+    const out=[];
+    for(const c of catalogo){
+      if(!visivel(c,cam)||removida(c.id)||options.ocultos?.has(c.id)||options.ocultos?.has(c.pai))continue;
+      const planos=options.pessoas&&globalThis.PlanosBarreiras?.[c.id];
+      const pano=planos&&img(base+'barreiras.webp');
+      if(pano){
+        for(const [pe,x,y,w,h,u,v] of planos){
+          if(cam&&(x*sx>cam.right||(x+w)*sx<cam.left||y*sy>cam.bottom||(y+h)*sy<cam.top))continue;
+          out.push({key:c.id,componentId:c.id,componente:c,x:(x+w/2)*sx,y:pe*sy,depthY:pe*sy,height:h*sy,
+            draw(ctx){ctx.drawImage(pano,u,v,w,h,x*sx,y*sy,w*sx,h*sy);}});
+        }
+        continue;
+      }
+      const [page,u,v]=c.atlas;
+      const fachada=(c.tipo==='predio'||c.tipo==='porta')&&img(base+'fachadas-'+page+'.webp');
+      const familia=origens.get(c.id),natural=!familia&&tiposNatureza.has(c.tipo);
+      const tex=familia?img(base+familia+'-'+page+'.webp'):natural?img(base+'natureza-'+page+'.webp'):fachada||img(base+'pecas-'+page+'.webp');
+      const escala=natural||fachada?2:1;
+      if(!tex)continue;
+      const tile=options.pessoas&&!natural&&!familia?spriteSobreApoio(c,tex,escala):null;
+      out.push({key:c.id,componentId:c.id,componente:c,x:(c.x+c.w/2)*sx,y:c.pe*sy,depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,
+        draw(ctx){
+          if(tile)ctx.drawImage(tile,c.x*sx,c.y*sy,c.w*sx,c.h*sy);
+          else ctx.drawImage(tex,u*escala,v*escala,c.w*escala,c.h*escala,c.x*sx,c.y*sy,c.w*sx,c.h*sy);
+        }});
+    }
+    return out;
+  }
+  function original(x,y){
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>=1250||y<0||y>=833)return null;
+    const row=dados.linhas[Math.floor(y)];
+    let lo=0,hi=row.length/2;
+    while(lo<hi){
+      const mid=(lo+hi)>>1;
+      if(x<row[mid*2])hi=mid;else lo=mid+1;
+    }
+    let index=row[lo*2+1];
+    const changes=globalThis.SilhuetasEdificios[Math.floor(y)];
+    for(let i=0;changes&&i<changes.length;i+=3){
+      if(x<changes[i])break;
+      if(x<changes[i+1]){index=changes[i+2];break;}
+    }
+    if(index>=0)return antigas[index];
+    return setores.find(c=>x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h)||null;
+  }
+  const bits=new Map();
+  function opaco(c,x,y){
+    if(x<c.x||x>=c.x+c.w||y<c.y||y>=c.y+c.h)return false;
+    const key=globalThis.AlfaCidade.ids[c.id];
+    let bytes=bits.get(key);
+    if(!bytes){bytes=atob(globalThis.AlfaCidade.mascaras[key]);bits.set(key,bytes);}
+    const i=(Math.floor(y)-c.y)*c.w+Math.floor(x)-c.x;
+    return !!(bytes.charCodeAt(i>>3)&(1<<(i&7)));
+  }
+  // Os canteiros existentes preservam o traçado das vias. Só os suportes que
+  // foram editados passam a responder com a nova silhueta e posição.
+  const suportes=catalogo.filter(c=>c.apoio&&c.tipo!=='piso-canteiro');
+  let revSuportes=-1,ativos=[],antigos=[];
+  function apoioEditado(x,y){
+    if(revSuportes!==revisao){
+      const gruposAlterados=new Set(suportes.filter(c=>ajustes.has(c.id)).map(c=>c.grupo));
+      ativos=suportes.filter(c=>gruposAlterados.has(c.grupo)&&!removida(c.id));
+      antigos=dados.catalogo.filter(c=>gruposAlterados.has(c.id));
+      revSuportes=revisao;
+    }
+    if(ativos.some(c=>opaco(c,x,y)))return true;
+    if(antigos.some(c=>x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h))return false;
+    return undefined;
+  }
+  function at(x,y,ocultos,tempo){
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>=1250||y<0||y>=833)return null;
+    x=Math.floor(x);y=Math.floor(y);
+    let melhor=null,prof=-Infinity;
+    for(const c of catalogo){
+      if(x<c.x-3||x>=c.x+c.w+3||y<c.y||y>=c.y+c.h||removida(c.id)||ocultos?.has(c.id)||ocultos?.has(c.pai))continue;
+      const z=c.profundidade??c.pe;
+      if(z<prof)continue;
+      const dx=tempo==null?0:globalThis.VentoCidade?.deslocamento(c,tempo,y+.5)??0;
+      if(opaco(c,x+.5-dx,y)){melhor=c;prof=z;}
+    }
+    return melhor||setores.find(c=>!ocultos?.has(c.id)&&x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h)||null;
+  }
+  const passarela={id:'passarela-da-peixaria',tipo:'margem'};
+  function pintado(mask,x,y){
+    if(!mask)return false;
+    const row=mask.linhas[Math.floor(y)-mask.y],col=Math.floor(x)-mask.x;
+    for(let i=0;row&&i<row.length;i+=2)if(col>=row[i]&&col<row[i+1])return true;
+    return false;
+  }
+  function pecaNoMapa(x,y,ocultos,tempo){
+    const base=at(x,y,ocultos,tempo);
+    if(!base)return null;
+    if(!ocultos?.has('cais-do-moinho')&&pintado(globalThis.MascaraCaisPeixaria,x,y))return porId.get('cais-do-moinho');
+    const piso=base.tipo==='agua'||base.id==='cais-do-moinho'||!porId.has(base.id);
+    if(piso&&!ocultos?.has(passarela.id)&&pintado(globalThis.MascaraPassarela,x,y))return passarela;
+    return base;
+  }
+  const api={catalogo,setores,porId,terreno,atores,at,original,apoioEditado,pecaNoMapa,editar,editavel,removida,
+    alterada:id=>ajustes.has(id),get revisao(){return revisao;}};
+  globalThis.CidadeComponentes=api;if(typeof module!=='undefined')module.exports=api;
+})();

@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const folder=path.resolve(process.argv[2]||'prototipo/evidencia/pos-correcoes/campanha-45-r16');
+const json=f=>JSON.parse(fs.readFileSync(path.join(folder,f),'utf8'));
+const lines=f=>fs.readFileSync(path.join(folder,f),'utf8').trim().split(/\r?\n/).filter(Boolean).map(JSON.parse);
+const rollback=lines('transacoes.jsonl').filter(r=>r.kind==='rollback');
+const retained=r=>!rollback.some(b=>r.timestamp>b.sourceCheckpoint&&r.timestamp<b.timestamp);
+const events=lines('eventos.jsonl').filter(retained),guardian=lines('guardioes.jsonl').filter(retained);
+const find=action=>events.filter(row=>row.action===action);
+const reports=new Map();
+for(const row of guardian.filter(r=>r.species==='enemy_draconic_elder'&&r.floor===100)){
+ if(!reports.has(row.run))reports.set(row.run,{run:row.run,floor:row.floor,spawnObservedHP:row.hp,minHP:row.hp,phases:[],first:row.timestamp,kill:null});
+ const g=reports.get(row.run);g.minHP=Math.min(g.minHP,row.hp);if(!g.phases.includes(row.phase))g.phases.push(row.phase);if(row.hp===0)g.kill=row.timestamp;
+}
+const zones=find('Faixa de magia concluída').map(r=>({run:r.run,floor:r.floor,kills:r.kills,seconds:Math.round(r.gameSeconds*100)/100,hp:[r.start.life,r.life],mana:[r.start.mana,r.mana],potions:[r.start.potions,r.potions],weapon:r.start.weapon}));
+const panels=find('Equipamento mágico comparado').map(r=>({op:r.op,weapon:[r.before.weapon,r.after.weapon],armor:[r.before.worn.armor,r.after.worn.armor],amulet:[r.before.worn.amulet||null,r.after.worn.amulet||null],changes:Object.fromEntries(Object.keys(r.before.stats).filter(k=>r.before.stats[k]!==r.after.stats[k]).map(k=>[k,[r.before.stats[k],r.after.stats[k]]])),spellCosts:[r.before.prices,r.after.prices]}));
+const checkpoint=json('sessao.json'),final=JSON.parse(checkpoint.save),source=JSON.parse(fs.readFileSync(path.join(folder,'..','campanha-45-r15','partida-final.json'),'utf8'));
+const focus=['boss_vel_karaum','boss_cindrathel','boss_archivist_of_silence','enemy_draconic_elder'];
+const stairs=events.filter(r=>r.action==='Escada física na travessia de magia').map(({run,from,to,timestamp})=>({run,from,to,timestamp}));
+const bowShots=find('Soltura física do Disparo Carregado').map(r=>({run:r.run,floor:r.floor,hold:r.hold,consumed:r.consumed,seconds:r.drawn.clock-r.before.clock,reach:r.after.reach,feedback:r.after.hit}));
+const markProof=find('Presa marcada no combate orgânico').map(r=>({run:r.run,floor:r.floor,rank:r.rank,target:r.after.mark.map(m=>m.id),duration:r.after.mark.map(m=>m.expires-r.before.clock)}));
+const fought=lines('confrontos.jsonl').filter(retained).filter(r=>r.species==='enemy_draconic_elder');
+const finalCrops=find('Cuidado na lavoura de inverno').filter(x=>Number(x.grapesAfter)>Number(x.grapesBefore));
+const touches=events.filter(r=>r.run===43&&r.floor===100&&r.guardians?.some(g=>g.id==='enemy_draconic_elder')).filter(r=>r.action==='Ataque'||r.action==='Magia').map(r=>({timestamp:r.timestamp,kind:r.action,feedback:r.feedback,spell:r.spell,weapon:r.weapon})).filter(r=>/Draconic Elder|Ancião Dracônico|Ancião dracônico/i.test(r.feedback));
+const result={bow:{shots:bowShots,mark:markProof},elderMeasurements:fought,contactsWithElder:touches,season:{confirmedGrapeHarvests:finalCrops,festival:find('Missão da Vigília'),vigil:find('A chama da Vigília'),catches:find('Peixe da estação após a Vigília')},method:'Uma campanha no Chromium, com entradas de teclado, ponteiro e controles da interface. Os andares explorados e as tentativas são registrados por run. A comparação de equipamento na ficha preserva o personagem, os combates atravessam populações distintas.',source:'../campanha-45-r15/partida-final.json',current:{activeMs:checkpoint.activeMs,world:checkpoint.state.world,run:final.adv.run,floor:final.adv.floor,scene:final.scene,level:final.level,xp:final.xp,gold:final.gold},rollback,finalBossCredit:Object.fromEntries(focus.map(id=>[id,[source.adv.kills[id]||0,final.adv.kills[id]||0]])),guardian:[...reports.values()],explored:[...new Set(find('Início do trecho arcano').map(r=>r.floor))].sort((a,b)=>a-b),stairs,zones,training:find('Ponto investido na expedição'),skills:Object.fromEntries([...new Set(find('Atalho mágico executado').map(r=>r.id))].map(id=>[id,find('Atalho mágico executado').filter(r=>r.id===id).length])),fungal:{initialQueue:source.deliveries?.item_material_mycel_thread||0,sourceKills:source.adv.kills.enemy_fungal_spreader,endKills:final.adv.kills.enemy_fungal_spreader||0,claimed:find('Fio recebido do saque aguardando espaço'),made:find('Poção de mana fabricada'),used:find('Poção de mana de fabricação própria consumida')},equipment:{metal:find('Ferro retirado para equipamento de magia'),workshop:find('Ofício meteórico da expedição'),panels,finished:find('Conjunto de magia meteórica equipado').length},expedition:{manufactured:find('Lote de poções para o Ancião').filter(r=>r.after.mp>r.before.mp).length,repairs:find('Cajado meteórico reparado no balcão'),equipped:find('Preparo para o Ancião concluído'),potionsUsed:find('Mana alquímica usada diante do Ancião').filter(r=>r.after.mp===r.before.mp-1)},restored:events.at(-1)?.action==='Checkpoint reaberto, conferência integral'};
+fs.writeFileSync(path.join(folder,'expedicao-magica.json'),JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify({time:result.current.activeMs,zones,explored:result.explored,guardian:result.guardian.filter(g=>g.minHP<g.spawnObservedHP),crafted:result.expedition.manufactured,restored:result.restored}));

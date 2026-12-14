@@ -16,7 +16,7 @@ namespace CindarsHope.Editor
             if (!SessionState.GetBool(InitKey, false))
             {
                 SessionState.SetBool(InitKey, true);
-                GenerateDefaultItems();
+                EditorApplication.delayCall += GenerateDefaultItems;
             }
         }
 
@@ -40,19 +40,11 @@ namespace CindarsHope.Editor
 
         private static void CreateSeeds()
         {
-            var seeds = new[]
+            foreach (var seed in Items.CanonicalItemCatalog.BaseRows())
             {
-                ("item_seed_wheat", "Wheat Seed"),
-                ("item_seed_carrot", "Carrot Seed"),
-                ("item_seed_moonbean", "Moonbean Seed"),
-                ("item_seed_sunpepper", "Sunpepper Seed"),
-                ("item_seed_crystal_berry", "Crystal Berry Seed"),
-                ("item_seed_starroot", "Starroot Seed"),
-            };
-
-            foreach (var (id, name) in seeds)
-            {
-                CreateItemDataSO(id, name, ItemCategory.Seed, ConsumableSubtype.None, 1, 10, 0, true);
+                if (seed.Category != ItemCategory.Seed) continue;
+                CreateItemDataSO(seed.Id, seed.DisplayName, seed.Category, ConsumableSubtype.None,
+                    seed.MaxStack, seed.BaseValue, 0, seed.IsEquippable);
             }
         }
 
@@ -143,6 +135,8 @@ namespace CindarsHope.Editor
             bool isEquippable)
         {
             var path = $"{ItemsPath}{id}.asset";
+            // On startup the imported object may not yet be available although its asset exists.
+            if (System.IO.File.Exists(path)) return;
             var existing = AssetDatabase.LoadAssetAtPath<ItemDataSO>(path);
             if (existing != null)
                 return;
@@ -162,7 +156,8 @@ namespace CindarsHope.Editor
             asset.Category = category;
             asset.ConsumableSubtype = subtype;
             asset.MaxStack = maxStack;
-            asset.BaseValue = baseValue;
+            var canonical = System.Linq.Enumerable.FirstOrDefault(Items.CanonicalItemCatalog.BaseRows(), row => row.Id == id);
+            asset.BaseValue = canonical?.BaseValue ?? baseValue;
             asset.HungerRestore = hungerRestore;
             asset.IsEquippable = isEquippable;
 
@@ -172,6 +167,8 @@ namespace CindarsHope.Editor
         private static void CreateRepairKitDataSO(string id, string displayName, int durabilityRestore)
         {
             var path = $"{ItemsPath}{id}.asset";
+            // On startup the imported object may not yet be available although its asset exists.
+            if (System.IO.File.Exists(path)) return;
             var existing = AssetDatabase.LoadAssetAtPath<ItemDataSO>(path);
             if (existing != null)
                 return;

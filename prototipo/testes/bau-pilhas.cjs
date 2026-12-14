@@ -1,0 +1,45 @@
+'use strict';
+module.exports=async function({load,viewport,evaluate,click,press,stored,capture,until,assert,errors}){
+  const leather='item_material_leather',ore='item_material_iron_ore';
+  await viewport(1280,800);
+  await evaluate(`(()=>{const s=Estado.novo(),a='${leather}',b='${ore}',w='item_seed_wheat';s.intro=-1;s.tutorial=false;s.scene='farm';
+    s.village.farmHouseDoor=true;s.x=1044/1500;s.y=277/1000;
+    s.bag[a]=16;s.pack=[{id:a,n:6},{id:a,n:10},...Array(38).fill(null)];s.seedStacksMigrated=true;
+    s.village.chest={[b]:12,[w]:4};Procedencia.create(s);
+    const earned=Procedencia.plain('earned',7),paid=Procedencia.purchased(5,15);
+    s.origin.stores.chest[b]=[...earned,...paid];
+    s.village.chestStacks=[{id:b,n:7,rows:earned},{id:b,n:5,rows:paid},{id:w,n:4,rows:Procedencia.plain('earned',4)}];
+    Mochila.sync(s,true);Estado.salvar(s,'campanha');
+  })()`);await load();
+  async function open(language){
+    await evaluate(`(()=>{const x=document.querySelector('#title-language');x.value=${JSON.stringify(language)};x.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+    await click('#start');await until("!document.querySelector('#world').hidden");
+    await press('e','KeyE');await until("!document.querySelector('#shade').hidden&&!!document.querySelector('.chest-ledger')",140);
+  }
+  await open('pt-BR');const before=await stored('campanha');
+  const stack=(side,index)=>'[data-chest-side="'+side+'"][data-slot-index="'+index+'"]';
+  const input=(side,index,n)=>evaluate(`(()=>{const e=document.querySelector('${stack(side,index)} input');e.value='${n}';e.dispatchEvent(new Event('input'));})()`);
+  const select=async()=>{await input('bag',0,3);await input('bag',1,2);await input('chest',1,2);};
+  const physical=s=>[s.bag,s.pack,s.village.chest,s.village.chestStacks,s.origin];
+  await select();assert.deepEqual(physical(await stored('campanha')),physical(before));
+  await click('#chest-transfer-clear');assert.ok(await evaluate("document.querySelector('#chest-transfer-confirm').disabled"));
+  await select();await press('Escape','Escape');await press('e','KeyE');await until("!!document.querySelector('.chest-ledger')");
+  assert.deepEqual(physical(await stored('campanha')),physical(before));assert.ok(await evaluate("document.querySelector('#chest-transfer-confirm').disabled"));
+  await select();const projected=id=>evaluate(`[...document.querySelectorAll('[data-chest-preview="${id}"] td')].map(e=>e.textContent)`);
+  assert.deepEqual(await projected(leather),['16 → 11','0 → 5']);assert.deepEqual(await projected(ore),['0 → 2','12 → 10']);
+  await until("document.querySelector('#toast').hidden");await capture('bau-transferencia-desktop');
+  await viewport(412,840);await capture('bau-transferencia-retrato');
+  assert.ok(await evaluate("(()=>{const [a,b]=[...document.querySelectorAll('.chest-pocket')].map(e=>e.getBoundingClientRect());return a.left>=0&&a.right<=b.left&&b.right<=innerWidth;})()"));
+  await click('#chest-transfer-confirm');
+  const after=await stored('campanha');assert.equal(after.bag[leather],11);assert.equal(after.bag[ore],2);
+  assert.deepEqual(after.pack.slice(0,2),[{id:leather,n:3},{id:leather,n:8}]);assert.equal(after.village.chestStacks[1].rows[0].kind,'purchased');
+  assert.equal(after.origin.stores.bag[ore][0].kind,'purchased');assert.equal(after.village.chest[ore],10);assert.equal(after.village.chest[leather],5);
+  await click('#brand');await open('en');assert.ok(await evaluate("document.querySelector('#chest-transfer-confirm').textContent==='Confirm transfer'"));
+  await input('bag',0,1);
+  await evaluate("(()=>{const original=Aldeia.reviewChest;Aldeia.reviewChest=function(state,...args){globalThis.chestTestState=state;return original(state,...args);};})()");
+  await input('bag',0,2);
+  await evaluate(`(()=>{const s=chestTestState;const qty=s.pack[0].n;s.pack[0].n=s.pack[1].n;s.pack[1].n=qty;Procedencia.syncSlots(s,s.pack);})()`);
+  await click('#chest-transfer-confirm');const stale=await stored('campanha');
+  assert.ok(await evaluate("document.querySelector('#toast').textContent.includes('Contents changed')"));assert.deepEqual(stale.bag,after.bag);assert.deepEqual(stale.village.chest,after.village.chest);
+  assert.deepEqual(errors,[]);console.log('Baú da casa: interação física, duas direções, pilhas duplicadas, cancelar, confirmar, recarregar, obsolescência e PT/EN.');
+};

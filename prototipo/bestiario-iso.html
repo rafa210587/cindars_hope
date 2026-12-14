@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Bestiário • Cindar’s Hope</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#263936,#0d191b 65%);background-attachment:fixed;color:#faf0d7;font:15px system-ui,sans-serif;min-height:100vh;color-scheme:dark}
+main{max-width:1140px;margin:auto;padding:20px 22px 38px}
+header,nav,.bar,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{border-bottom:1px solid #526159;padding-bottom:14px}
+strong,small{color:#e6bb73;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1{font: bold clamp(26px,4vw,42px) Georgia,serif;margin:18px 0 6px}
+p{margin:0;color:#b0c6bb;font-size:14px}
+button,select{border:1px solid #526159;color:inherit;background:#172929;border-radius:7px;font:600 14px system-ui;padding:10px 13px;min-height:44px;cursor:pointer;max-width:100%}
+button:hover,select:hover,button.active{border-color:#edc07a;background-color:#294342}
+:focus-visible{outline:3px solid #ffcd7d}
+#next{background:#f0c680;color:#2b2117}
+nav{margin:16px 0;position:sticky;top:0;background:#132323;padding:6px;border-radius:10px;z-index:2}
+select{min-width:0;flex:1}
+#count{font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns:41% 1fr;gap:16px;margin-top:14px}
+#stage,.card{position:relative;border:1px solid #425851;border-radius:12px;overflow:hidden;background:#1d3131}
+#stage{background:radial-gradient(ellipse at center,#36504a,#152627 79%);display:flex;flex-direction:column;justify-content:center;align-items:center}
+#stage:before{content:"";position:absolute;inset:0;opacity:.19;background:repeating-linear-gradient(27deg,transparent 0 35px,#9dbca6 36px,transparent 37px),repeating-linear-gradient(-27deg,transparent 0 35px,#9dbca6 36px,transparent 37px);mask-image:linear-gradient(transparent 36%,black 76%,transparent)}
+canvas{display:block;image-rendering:pixelated;position:relative;max-width:100%;margin:auto}
+#hero{width:min(100%,380px);margin:0}
+#caption{font: bold 21px Georgia;color:#f7d19c;margin-bottom:14px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;align-content:start}
+.card{padding:0 4px 12px;font-size:14px;height:100%}
+.card canvas{width:144px}
+.card.active{box-shadow:inset 0 -3px #e5bc77}
+.controls{flex-wrap:wrap}
+.controls button{padding:8px 11px}
+#progress{width:87%;accent-color:#ebbb73;margin:0 0 18px}
+footer{margin-top:18px;line-height:1.6}
+#status{color:#fdcd88}
+@media(max-width:740px){
+main{padding:12px}header strong{font-size:10px}.layout{grid-template-columns:1fr;gap:10px}
+#hero{width:196px}.bar{gap:5px!important}.controls button,.controls select{padding:5px;font-size:12px;min-height:40px}#directions button{width:35px}#meta{font-size:12px;overflow-wrap:anywhere}#caption{margin-bottom:4px;font-size:18px}#cards{grid-template-columns:repeat(3,1fr);gap:6px}
+.card{font-size:12px;padding:0 2px 8px}#progress{margin-bottom:10px}nav{margin:12px 0}
+button,select{font-size:13px;padding:8px}nav,.controls{gap:4px}.controls button{padding:6px 9px}
+}
+@media(max-width:365px){#cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main>
+<header><strong>✦ Cindar’s Hope · Bestiário</strong><span id="count"></span></header>
+<nav><button id="prev">‹ Anterior</button><select id="species" aria-label="Escolher criatura"></select><button id="next">Próximo ›</button></nav>
+<h1 id="name" aria-live="polite"></h1><p id="meta"></p>
+<div class="bar" style="margin-top:14px;flex-wrap:wrap">
+<div class="controls" id="directions" aria-label="Direção">
+<button title="Costas à esquerda" aria-label="Costas à esquerda">↖</button><button title="Frente à esquerda" aria-label="Frente à esquerda">↙</button><button title="Frente à direita" aria-label="Frente à direita">↘</button><button title="Costas à direita" aria-label="Costas à direita">↗</button>
+</div>
+<div class="controls"><button id="play">Pausar</button><button id="step" title="Avançar um instante">Passo ›</button>
+<select id="speed" aria-label="Velocidade"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></div></div>
+<p id="status" role="status"></p>
+<div class="layout"><section id="stage"><canvas id="hero" width="136" height="128"></canvas><div id="caption"></div><input type="range" id="progress" aria-label="Posição na animação" min="0" max="999" value="0"></section><section id="cards" aria-label="Animações"></section></div>
+<footer><p>Toque em uma animação para ampliá-la. As setas do teclado trocam de criatura e a barra de espaço pausa. A marcha usa uma cadência de demonstração. Em combate, as passadas acompanham a distância percorrida.</p></footer>
+</main>
+<script src="aventura-dados.js"></script>
+<script src="escala-criaturas.js"></script>
+<script src="criaturas-fichas.js"></script>
+<script src="criaturas-lotes-iso.js"></script>
+<script src="criaturas-isometricas.js"></script>
+<script src="criaturas-animadas.js"></script>
+<script src="bestiario-iso.js"></script></html>

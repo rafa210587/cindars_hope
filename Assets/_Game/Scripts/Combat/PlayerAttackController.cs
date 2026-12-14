@@ -1,4 +1,4 @@
-﻿using CindarsHope.Combat.StatusEffect;
+using CindarsHope.Combat.StatusEffect;
 using CindarsHope.Combat.Weapon;
 using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
@@ -12,6 +12,7 @@ using CindarsHope.Inventory;
 using CindarsHope.Inventory.Data;
 using CindarsHope.Player;
 using CindarsHope.Player.InputRouting;
+using CindarsHope.Gameplay.Input;
 using CindarsHope.Skills.Runtime;
 using UnityEngine;
 
@@ -39,7 +40,7 @@ namespace CindarsHope.Combat
 
         [SerializeField] private float _knockbackForce = 2.5f;
         [SerializeField] private float _dodgeCooldownSeconds = 0.5f;
-        [SerializeField] private float _dodgeStaminaCost = 20f;
+
         [SerializeField] private float _dodgeDistance = 2f;
         [SerializeField] private float _dodgeDurationSeconds = 0.2f;
 
@@ -68,6 +69,7 @@ namespace CindarsHope.Combat
             set => _keyReader = value;
         }
         private PlayerCombatStatsProvider _statsProvider;
+        internal float? FlatSpellDamageBonus => _statsProvider?.Current.MagicAttackBonus;
         private RangedKitingRuntime _rangedKitingRuntime;
         private System.Func<int> _passiveDefenseSource;
         private SpriteRenderer _chargeTelegraphRenderer;
@@ -166,7 +168,7 @@ namespace CindarsHope.Combat
                 IsPassiveSlotBroken,
                 IsPassiveSlotShield,
                 IsPassiveSlotEmpty);
-            _passiveDefenseSource = () => _statsProvider != null ? _statsProvider.Current.Defense : 0;
+            _passiveDefenseSource = () => (_statsProvider?.Current.Defense??0)+(_equipmentManager?.CurrentProtection.Defense??0);
             PlayerDamageReceiver.DefenseSource = _passiveDefenseSource;
 
             // F03: scaling por atributo da arma.
@@ -229,16 +231,36 @@ namespace CindarsHope.Combat
         private void OnEnable()
         {
             GameEventBus.Subscribe<EquipmentSlotChangedEvent>(OnEquipmentSlotChanged);
+            GameEventBus.Subscribe<GameLoadedEvent>(OnSpellLoadoutRestored);
         }
 
         private void OnDisable()
         {
             GameEventBus.Unsubscribe<EquipmentSlotChangedEvent>(OnEquipmentSlotChanged);
+            GameEventBus.Unsubscribe<GameLoadedEvent>(OnSpellLoadoutRestored);
         }
 
         // SPEC 14A-FIX9: log every equip/unequip so we can see what the UI flow really stored.
+        private void OnSpellLoadoutRestored(GameLoadedEvent evt)=>SyncEquipmentSpells();
+        private void SyncEquipmentSpells()
+        {
+            var book=CindarsHope.Magic.PlayerSpellbook.Instance;
+            if(book==null || _itemResolver==null || _equipmentManager==null || _itemDatabase==null)return;
+            if (_spellCastService != null) _spellCastService.Spellbook = book;
+            book.ClearAllEquipmentGrants();
+            Add(EquipmentSlot.RightHand);Add(EquipmentSlot.LeftHand);Add(EquipmentSlot.Focus);
+            void Add(EquipmentSlot slot)
+            {
+                var id=_equipmentManager.GetEquippedItem(slot);
+                if(string.IsNullOrEmpty(id) || !_itemDatabase.TryGetById(ItemInstanceIdUtility.GetItemId(id),out var item) || string.IsNullOrEmpty(item.SpellId))return;
+                var spell=_itemResolver.ResolveEquippedSpell(item);
+                if(spell!=null)book.SetEquipmentGrantedSpell(spell.Id);
+            }
+        }
+
         private void OnEquipmentSlotChanged(EquipmentSlotChangedEvent evt)
         {
+            SyncEquipmentSpells();
             CombatLog.Log($"CombatLog: EquipmentSlotChanged. Slot={evt.Slot}, ItemInstanceId='{evt.ItemInstanceId ?? "<null>"}'", this);
         }
 
@@ -303,6 +325,7 @@ namespace CindarsHope.Combat
                 _spellCastService.PlayerManager = GameBootstrap.Instance?.PlayerManager as PlayerManager;
                 _spellCastService.StaminaManager = _staminaManager;
                 _spellCastService.Spellbook = CindarsHope.Magic.PlayerSpellbook.Instance;
+                SyncEquipmentSpells();
                 // fable_08 EMENDA 6.6-A: auto-target via QUERY de Physics2D (inimigos no raio),
                 // Consulta apenas colisores dentro do raio e devolve posicoes de EnemyHealth.
                 _spellCastService.EnemyPositionQuery = QueryEnemyPositions;
@@ -391,6 +414,7 @@ namespace CindarsHope.Combat
 
         private bool IsPassiveSlotShield(EquipmentSlot slot)
         {
+            if(slot==EquipmentSlot.LeftHand && !string.IsNullOrEmpty(_equipmentManager?.GetEquippedItem(EquipmentSlot.Shield)))return true;
             string itemId = _equipmentManager != null ? _equipmentManager.GetEquippedItem(slot) : null;
             return !string.IsNullOrEmpty(itemId)
                 && _itemDatabase != null
@@ -400,7 +424,7 @@ namespace CindarsHope.Combat
         }
 
         private bool IsPassiveSlotEmpty(EquipmentSlot slot)
-            => _equipmentManager == null || string.IsNullOrEmpty(_equipmentManager.GetEquippedItem(slot));
+            => _equipmentManager == null || (string.IsNullOrEmpty(_equipmentManager.GetEquippedItem(slot)) && (slot!=EquipmentSlot.LeftHand || string.IsNullOrEmpty(_equipmentManager.GetEquippedItem(EquipmentSlot.Shield))));
 
         private void Update()
         {
@@ -439,6 +463,8 @@ namespace CindarsHope.Combat
             }
 
             // F02: tap=light, hold=heavy, hold longo=charged (release no KeyUp).
+            if (TouchGameplayInput.Pressed(TouchGameplayInput.Command.Attack) || keyReader.GetKeyDown(KeyCode.X)) UseTouchHand(false);
+            if (TouchGameplayInput.Pressed(TouchGameplayInput.Command.Magic) || keyReader.GetKeyDown(KeyCode.G)) UseTouchHand(true);
             if (keyReader.GetKeyDown(KeyCode.Q))
             {
                 _leftCharge.Begin(Time.time);
@@ -448,8 +474,9 @@ namespace CindarsHope.Combat
 
             if (keyReader.GetKeyUp(KeyCode.Q) && _leftCharge.IsCharging)
             {
+                float heldSeconds = _leftCharge.HoldSeconds(Time.time);
                 var weight = _leftCharge.Release(Time.time);
-                TryAttackLeftHand(weight);
+                TryAttackLeftHand(weight, heldSeconds);
             }
 
             if (keyReader.GetKeyDown(KeyCode.E))
@@ -469,8 +496,9 @@ namespace CindarsHope.Combat
 
             if (keyReader.GetKeyUp(KeyCode.E) && _rightCharge.IsCharging)
             {
+                float heldSeconds = _rightCharge.HoldSeconds(Time.time);
                 var weight = _rightCharge.Release(Time.time);
-                TryAttackRightHand(weight);
+                TryAttackRightHand(weight, heldSeconds);
             }
 
             UpdateChargeTelegraph();
@@ -489,16 +517,16 @@ namespace CindarsHope.Combat
             UpdateDodgeState();
         }
 
-        private void TryAttackLeftHand(AttackWeight weight = AttackWeight.Light)
+        private void TryAttackLeftHand(AttackWeight weight = AttackWeight.Light, float heldSeconds = -1f)
         {
             var equippedItemId = _equipmentManager != null ? _equipmentManager.GetEquippedItem(EquipmentSlot.LeftHand) : null;
-            AttackWithSlot(EquipmentSlot.LeftHand, equippedItemId, weight);
+            AttackWithSlot(EquipmentSlot.LeftHand, equippedItemId, weight, heldSeconds);
         }
 
-        private void TryAttackRightHand(AttackWeight weight = AttackWeight.Light)
+        private void TryAttackRightHand(AttackWeight weight = AttackWeight.Light, float heldSeconds = -1f)
         {
             var equippedItemId = _equipmentManager != null ? _equipmentManager.GetEquippedItem(EquipmentSlot.RightHand) : null;
-            AttackWithSlot(EquipmentSlot.RightHand, equippedItemId, weight);
+            AttackWithSlot(EquipmentSlot.RightHand, equippedItemId, weight, heldSeconds);
         }
 
         // F02: telegraph simples de carga â€” tinta o sprite conforme o peso acumulado.
@@ -553,10 +581,12 @@ namespace CindarsHope.Combat
         {
             // Pass hasEnoughStamina=true here; actual stamina check (spend) happens below.
             // If stamina spend fails, BeginDodge is not called so dodge state is never set.
-            if (!_attackCore.CanDodge(Time.time, _dodgeCooldownSeconds, hasEnoughStamina: true))
+            if (!_attackCore.CanDodge(Time.time, _dodgeCooldownSeconds*(1+(_equipmentManager?.CurrentProtection.DodgePenalty??0f)), hasEnoughStamina: true))
                 return;
 
-            if (_staminaManager != null && !_staminaManager.TrySpendStamina((int)_dodgeStaminaCost))
+            float discount=_equipmentManager?.AccessoryRouter?.GetModifier(CindarsHope.Equipment.AccessoryEffectType.DashDodgeStaminaReductionPercent)??0f;
+            float dodgeCost=DodgeCostModifierProvider.StaminaCost(discount,DodgeCostModifierProvider.ResolveCurrent());
+            if (_staminaManager != null && !_staminaManager.TrySpendExactStamina(dodgeCost))
                 return;
 
             _attackCore.BeginDodge(Time.time, _dodgeDurationSeconds);
@@ -565,7 +595,7 @@ namespace CindarsHope.Combat
             if (direction.sqrMagnitude < 0.01f)
                 direction = _playerController?.LastFacingDirection ?? Vector2.right;
 
-            var nextPosition = (Vector2)transform.position + direction.normalized * _dodgeDistance;
+            var nextPosition = (Vector2)transform.position + direction.normalized * _dodgeDistance*(1-(_equipmentManager?.CurrentProtection.DodgePenalty??0f));
             if (_playerController != null)
             {
                 _playerController.GetComponent<Rigidbody2D>().MovePosition(nextPosition);

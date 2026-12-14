@@ -21,13 +21,18 @@ namespace CindarsHope.Economy
             if (!itemDatabase.TryGetById(itemId, out var itemData))
                 return false;
 
-            if (itemData == null || itemData.BaseValue <= 0)
+            return IsSellableItem(itemData);
+        }
+
+        public static bool IsSellableItem(ItemDataSO itemData)
+        {
+            if (itemData == null || string.IsNullOrWhiteSpace(itemData.Id) || itemData.BaseValue <= 0)
                 return false;
 
             if (IsKeyItem(itemData) || IsQuestItem(itemData))
                 return false;
 
-            if (IsEssentialTool(itemId))
+            if (IsEssentialTool(itemData.Id))
                 return false;
 
             return true;
@@ -43,7 +48,7 @@ namespace CindarsHope.Economy
             return itemData.Category == ItemCategory.Quest;
         }
 
-        private static bool IsEssentialTool(string itemId)
+        internal static bool IsEssentialTool(string itemId)
         {
             return itemId.Contains("tool_pickaxe") ||
                    itemId.Contains("tool_hoe") ||

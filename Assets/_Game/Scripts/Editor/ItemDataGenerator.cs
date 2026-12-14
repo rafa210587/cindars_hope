@@ -23,19 +23,11 @@ namespace CindarsHope.Editor
 
         private static void CreateSeeds()
         {
-            var seeds = new[]
+            foreach (var seed in Items.CanonicalItemCatalog.BaseRows())
             {
-                ("item_seed_wheat", "Wheat Seed", 5, 2, 2),
-                ("item_seed_carrot", "Carrot Seed", 8, 3, 3),
-                ("item_seed_moonbean", "Moonbean Seed", 18, 7, 4),
-                ("item_seed_sunpepper", "Sunpepper Seed", 24, 10, 4),
-                ("item_seed_crystal_berry", "Crystal Berry Seed", 45, 18, 5),
-                ("item_seed_starroot", "Starroot Seed", 75, 30, 6),
-            };
-
-            foreach (var (id, name, buyPrice, sellPrice, growthDays) in seeds)
-            {
-                CreateItemDataSO(id, name, ItemCategory.Seed, ConsumableSubtype.None, 1, buyPrice, 0, true);
+                if (seed.Category != ItemCategory.Seed) continue;
+                CreateItemDataSO(seed.Id, seed.DisplayName, seed.Category, ConsumableSubtype.None,
+                    seed.MaxStack, seed.BaseValue, 0, seed.IsEquippable);
             }
         }
 
@@ -43,17 +35,17 @@ namespace CindarsHope.Editor
         {
             var crops = new[]
             {
-                ("item_crop_wheat", "Wheat"),
-                ("item_crop_carrot", "Carrot"),
-                ("item_crop_moonbean", "Moonbean"),
-                ("item_crop_sunpepper", "Sunpepper"),
-                ("item_crop_crystal_berry", "Crystal Berry"),
-                ("item_crop_starroot", "Starroot"),
+                ("item_crop_wheat", "Wheat", 12),
+                ("item_crop_carrot", "Carrot", 14),
+                ("item_crop_moonbean", "Moonbean", 24),
+                ("item_crop_sunpepper", "Sunpepper", 30),
+                ("item_crop_crystal_berry", "Crystal Berry", 48),
+                ("item_crop_starroot", "Starroot", 38),
             };
 
-            foreach (var (id, name) in crops)
+            foreach (var (id, name, value) in crops)
             {
-                CreateItemDataSO(id, name, ItemCategory.Crop, ConsumableSubtype.None, 99, 0, 0, false);
+                CreateItemDataSO(id, name, ItemCategory.Crop, ConsumableSubtype.None, 99, value, 0, false);
             }
         }
 
@@ -61,8 +53,8 @@ namespace CindarsHope.Editor
         {
             var consumables = new[]
             {
-                ("item_consumable_potion_hp_small", "Small HP Potion", ConsumableSubtype.Potion, 99, 0, 10),
-                ("item_consumable_food_bread", "Bread", ConsumableSubtype.Food, 99, 0, 8),
+                ("item_consumable_potion_hp_small", "Small HP Potion", ConsumableSubtype.Potion, 99, 40, 10),
+                ("item_consumable_food_bread", "Bread", ConsumableSubtype.Food, 99, 20, 8),
                 ("item_consumable_food_carrot_stew", "Carrot Stew", ConsumableSubtype.Food, 99, 0, 6),
                 ("item_consumable_food_moonbean_soup", "Moonbean Soup", ConsumableSubtype.BuffFood, 99, 0, 15),
                 ("item_consumable_food_spicy_sunpepper", "Spicy Sunpepper", ConsumableSubtype.BuffFood, 99, 0, 20),
@@ -81,15 +73,15 @@ namespace CindarsHope.Editor
         {
             var materials = new[]
             {
-                ("item_material_wood", "Wood"),
-                ("item_material_stone", "Stone"),
-                ("item_material_copper_ore", "Copper Ore"),
-                ("item_material_iron_ore", "Iron Ore"),
+                ("item_material_wood", "Wood", 3),
+                ("item_material_stone", "Stone", 2),
+                ("item_material_copper_ore", "Copper Ore", 1),
+                ("item_material_iron_ore", "Iron Ore", 15),
             };
 
-            foreach (var (id, name) in materials)
+            foreach (var (id, name, value) in materials)
             {
-                CreateItemDataSO(id, name, ItemCategory.Material, ConsumableSubtype.None, 99, 0, 0, false);
+                CreateItemDataSO(id, name, ItemCategory.Material, ConsumableSubtype.None, 99, value, 0, false);
             }
         }
 

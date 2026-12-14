@@ -1,0 +1,182 @@
+[
+  {
+    "id": "enemy_runic_warbeast",
+    "nome": "Runic Warbeast",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "beast",
+    "movimento": "movement_charge_line",
+    "fatorDeMarcha": 0.8527680000000001,
+    "acoes": [
+      {
+        "id": "action_runic_warbeast_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_runic_warbeast_special",
+        "row": 5,
+        "kind": 11,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Beast — Large/Chaser — ChargeLine — investida rúnica de chifres — relâmpago — fera de guerra bromeciana domesticada que voltou ao selvagem; bruto de carga.",
+    "ataque": "atk_slam (chifres)  ·  Investida Rúnica — atk_charge 3 tiles + knockback forte",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L265",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L331"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/runic_warbeast.png",
+    "ref": 145
+  },
+  {
+    "id": "enemy_scorched_cultist",
+    "nome": "Cultista Chamuscado",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_cultist_zealot_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cultist_zealot_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cultist_zealot_special",
+        "row": 6,
+        "kind": 4,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Scorched Cultist foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cast (firebolt)  ·  Auto-Imolação — atk_nova fire raio 2.0 + Burn, custa 10% do próprio HP",
+    "desenho": "Humanoide que sobreviveu a algo que não deveria sobreviver, ou que está em processo de transformação por ritual de fogo. Pele queimada e apergaminhada — tom que vai de vermelho-escuro nas extremidades para marrom-acinzentado no centro do corpo. Manto rasgado, queimado nas bordas, com símbolo de fogo ainda visível mesmo com o tecido destruído. Olhos que brilham levemente em brasa — não é magia limpa, é possessão ou transformação incompleta.\n\nCores:\n- Pele queimada: vermelho-escuro #8A3020 / centro: #6A4030\n- Manto rasgado: preto-queimado #201810 com bordas chamuscadas #3A2010\n- Símbolo de fogo (no manto): laranja-apagado #A04810\n- Olhos: brasa #C04010",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1630",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L263",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L159"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/scorched_cultist.png",
+    "ref": 146
+  },
+  {
+    "id": "enemy_scrounger_king",
+    "nome": "Old Scrounger King",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_circle_strafe",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_scrounger_king_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_scrounger_king_special",
+        "row": 5,
+        "kind": 8,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CircleStrafe 3.8 t/s Narração: o goblin mais velho da caverna — esperto demais para morrer, ganancioso demais para subir. Senta num trono de tralha e negocia. Traí-lo é escolha; sobreviver à escolha é outra conversa. Ataques (se traído): Knife Flurry (3 hits); Smoke Bomb (blink de 3 tiles).\nDefesas: ágil; fraco contra AoE.\nComportamento: oferece a quest secreta scq_scrounger_bargain (QUEST_CATALOG §5); vira miniboss apenas se atacado.",
+    "ataque": "atk_slash  ·  S1 Rajada de Facas — atk_flurry 3 hits · S2 Bomba de Fumaça — TelegraphedAoE ConfusionLite + reposiciona (blink)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L222",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L247"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/scrounger_king.png",
+    "ref": 147
+  },
+  {
+    "id": "enemy_sealed_knight",
+    "nome": "Cavaleiro Selado",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_ruin_warden_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ruin_warden_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Sealed Knight foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slash (espada cerimonial)  ·  Julgamento Selado — atk_nova radiante raio 2.2 + Stun 0.8s",
+    "desenho": "Armadura completa antiga — ninguém sabe o que há dentro. O elmo é completamente fechado, sem viseira, sem abertura. No peito, um selo brilhante — ícone gravado em metal que pulsa com luz roxo-azulada. Parece um cavaleiro mas se move de forma ligeiramente errada — um pouco lento demais, um pouco firme demais. Espada de estilo arcaico, diferente das armas atuais.\n\nCores:\n- Armadura: metal antigo azul-aço #5060A0 / sombras: #303868\n- Selo no peito: roxo-azulado brilhante #7050E0\n- Espada: prata antiga #A0A8B0\n- Detalhe: filamentos dourados antigos nas juntas #C0A030",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1699",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L291",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L157"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/sealed_knight.png",
+    "ref": 148
+  }
+]

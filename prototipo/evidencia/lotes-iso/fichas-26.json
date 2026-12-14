@@ -1,0 +1,189 @@
+[
+  {
+    "id": "enemy_mirror_adept",
+    "nome": "Adepto do Espelho",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_phase_short_blink",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_mirror_golem_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mirror_golem_special",
+        "row": 5,
+        "kind": 9,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "images",
+        "row": 6,
+        "kind": 10,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mirror_adept_reflective_bolt",
+        "row": 7,
+        "kind": 2,
+        "element": "arcane",
+        "preparoBaseSeg": 0.65,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Mirror Adept foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cast (estilhaço de espelho, arcane)  ·  Imagem Espelhada — atk_summon: 2 cópias de 1 HP que imitam movimento",
+    "desenho": "Humanoide coberto de fragmentos de espelho em vez de armadura. Os fragmentos refletem o ambiente ao redor — a identidade visual mais difícil de ler intencionalmente. Manto claro de um lado, escuro do outro (como se dois estados fossem o mesmo personagem). Pose elegante, dedos longos. Quando conjura, os fragmentos vibram e projetam imagens falsas ao redor.\n\nCores:\n- Fragmentos (espelhos): prata #C0C8D0 com reflexo do fundo (cor varia por ângulo)\n- Manto claro: branco-sujo #E0D8C8\n- Manto escuro (outro lado): cinza-escuro #404048\n- Olhos: sem iris — espelho também #D0D8E0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1737",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L294",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L134"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/mirror_adept.png",
+    "ref": 108
+  },
+  {
+    "id": "enemy_mirror_golem",
+    "nome": "Mirror Golem",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_protect_anchor",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_mirror_golem_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mirror_golem_special",
+        "row": 5,
+        "kind": 9,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Construct — Large/Tank — ProtectAnchor — reflete projétil + empurrão — contundente — guarda os salões espelhados do Arquivo; tanque-âncora anti-ranged.",
+    "ataque": "atk_slam  ·  Reflexo Perfeito — reflete projéteis + empurrão (delta reflect)",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L253",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L327"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/mirror_golem.png",
+    "ref": 109
+  },
+  {
+    "id": "enemy_mirrorfin_shoal",
+    "nome": "Mirrorfin Shoal",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_tiny",
+    "alturaPx": 25,
+    "familia": "hover",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.732888,
+    "acoes": [
+      {
+        "id": "action_mirrorfin_shoal_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mirrorfin_shoal_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: SwarmErratic 4.8 t/s (apenas na água) Narração: peixes-espelho dos lagos gelados — bonitos até você sangrar.\nAtaques: Frenzy Nibble (stack leve de Bleed).\nDefesas: inofensivos fora d'água.\nComportamento: cardume de 6; atraídos por Bleed no jogador.",
+    "ataque": "atk_bite (Frenzy Nibble, Bleed leve)  ·  Frenesi por Sangue — atk_buff +speed se o alvo sangra",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L424",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L279"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/mirrorfin_shoal.png",
+    "ref": 110
+  },
+  {
+    "id": "enemy_mossling",
+    "nome": "Musguinho Errante",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_mushroom_puffball_melee",
+        "row": 4,
+        "kind": 9,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_mushroom_puffball_special",
+        "row": 5,
+        "kind": 12,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Mossling foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (tapa de musgo)  ·  Baforada de Esporos — atk_nova toxic raio 1.2, Poison 25%",
+    "desenho": "Bolota viva de musgo e fungo. Corpo quase esférico, mais largo que alto, com pernas curtas demais que mal sustentam o peso — cambaleia ao andar. Braços curtos terminam em \"mãos\" de raiz grossa. O corpo inteiro é coberto de musgo verde e fungos pequenos de diferentes tamanhos. Não tem rosto óbvio — dois pequenos orifícios que são os olhos, e uma fenda para a boca. Lento mas absorve golpes.\n\nCores:\n- Corpo: verde-musgo #4A6A30 / partes mais escuras: #3A4A20\n- Fungos no corpo: laranja #D06010, branco #E0D8C0, marrom #6A4020\n- Olhos: amarelo-esporo #C0A020 (dois orifícios pequenos)\nLeitura: resistente e lento.",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1222",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L111",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L210"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/mossling.png",
+    "ref": 111
+  }
+]

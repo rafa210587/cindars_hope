@@ -4,6 +4,8 @@ using CindarsHope.Cave.Generation;
 using CindarsHope.Combat;
 using CindarsHope.Core.Data;
 using CindarsHope.Enemy;
+using CindarsHope.Fonte;
+using CindarsHope.MainProgression.Runtime;
 using UnityEngine;
 
 namespace CindarsHope.Cave.Runtime
@@ -42,6 +44,11 @@ namespace CindarsHope.Cave.Runtime
             CleanupBoss();
 
             var bossGate = _bossGateRegistry.GetGateByLevel(generatedLevel.CaveLevel);
+            var fountain = FonteRuntimeService.Instance;
+            bool finalDragon = generatedLevel.CaveLevel == FonteRuntimeService.FountainFloor &&
+                fountain != null && fountain.EncounterRequested && !fountain.BranchDone;
+            bool ceremonial = finalDragon && fountain.Branch == IthryndorBranch.CeremonialPartial;
+            if (finalDragon) bossGate = UnityEngine.Resources.Load<CaveBossGateDataSO>("FonteIthryndor");
             if (bossGate == null)
             {
                 Debug.Log($"CaveBossSpawner: No boss gate for level {generatedLevel.CaveLevel}. Skipping boss spawn.", this);
@@ -84,15 +91,27 @@ namespace CindarsHope.Cave.Runtime
                 spriteRenderer.sprite = GetBuiltinSprite();
                 spriteRenderer.color = GetBossColor();
             }
+            if (finalDragon)
+            {
+                var sprite = UnityEngine.Resources.Load<Sprite>("EnemySprites/boss_ithryndor");
+                if (sprite != null) { spriteRenderer.sprite = sprite; spriteRenderer.color = Color.white; }
+            }
             spriteRenderer.sortingOrder = 0;
             spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
             spriteRenderer.sortingLayerName = CaveWorldSortingLayers.World;
 
             var bossScale = GetBossScale(bossEnemyData);
+            if (finalDragon && spriteRenderer.sprite != null)
+            {
+                var hero = playerTarget != null ? playerTarget.GetComponentInChildren<SpriteRenderer>() : null;
+                if (hero != null && hero.bounds.size.y > 0 && spriteRenderer.sprite.bounds.size.y > 0)
+                    bossScale = 1.5f * hero.bounds.size.y / spriteRenderer.sprite.bounds.size.y;
+            }
             _spawnedBoss.transform.localScale = Vector3.one * bossScale;
 
             var collider = _spawnedBoss.AddComponent<CircleCollider2D>();
-            collider.radius = 0.4f * bossScale;
+            // The source frames have a 14px footprint radius for a 63px tall guardian.
+            collider.radius = finalDragon && spriteRenderer.sprite != null ? spriteRenderer.sprite.bounds.size.y * (14f / 63f) : 0.4f * bossScale;
 
             var rigidbody = _spawnedBoss.AddComponent<Rigidbody2D>();
             rigidbody.gravityScale = 0;
@@ -109,8 +128,15 @@ namespace CindarsHope.Cave.Runtime
             var scaledBaseHpForScaling = caveLevelForScaling > 0
                 ? CaveBandScaling.ScaleHp(bossEnemyData.maxHp, caveLevelForScaling, bandMinLevelForScaling)
                 : bossEnemyData.maxHp;
+            if (finalDragon)
+            {
+                hpMult = 1;
+                scaledBaseHpForScaling = ceremonial ? 32 :
+                    Mathf.RoundToInt(Mathf.Max(Mathf.Sqrt(bossEnemyData.maxHp) * 3, bossEnemyData.maxHp * .11f) + (generatedLevel.CaveLevel - 1) * .5f);
+            }
             enemyHealth.ConfigureWithScaling(bossEnemyData, caveLevelForScaling, hpMult, scaledBaseHpForScaling, bandMinLevelForScaling);
 
+            if (finalDragon) fountain.BindEncounter(enemyHealth);
             _spawnedBoss.AddComponent<KnockbackController>();
             _spawnedBoss.AddComponent<HitFlashController>();
 
@@ -126,7 +152,7 @@ namespace CindarsHope.Cave.Runtime
             triggerChild.transform.localPosition = Vector3.zero;
 
             var triggerCollider = triggerChild.AddComponent<CircleCollider2D>();
-            triggerCollider.radius = 0.5f * bossScale;
+            triggerCollider.radius = finalDragon ? collider.radius * 1.15f : 0.5f * bossScale;
             triggerCollider.isTrigger = true;
 
             var contactDamage = triggerChild.AddComponent<EnemyContactDamage>();
@@ -146,7 +172,7 @@ namespace CindarsHope.Cave.Runtime
 
             // fable_05: attach data-driven phases when a profile exists for this boss. No profile =>
             // the boss keeps the EnemyChaseController-only behaviour wired above (anti-regression).
-            TryAttachBossPhaseController(bossEnemyData, generatedLevel, generatedRuntimeRoot, bossGridPos);
+            TryAttachBossPhaseController(bossEnemyData, generatedLevel, generatedRuntimeRoot, bossGridPos, finalDragon ? UnityEngine.Resources.Load<BossPhaseProfileSO>(ceremonial ? "FonteIthryndorDuel" : "FonteIthryndorPhases") : null);
 
             var strategy = "Unknown";
             var distToExit = Vector2Int.Distance(bossGridPos, generatedLevel.Exit);
@@ -342,14 +368,14 @@ namespace CindarsHope.Cave.Runtime
             EnemyDataSO bossEnemyData,
             CaveGeneratedLevel generatedLevel,
             GameObject generatedRuntimeRoot,
-            Vector2Int bossGridPos)
+            Vector2Int bossGridPos, BossPhaseProfileSO forcedProfile = null)
         {
-            if (_bossPhaseProfileRegistry == null || _spawnedBoss == null)
+            if (_spawnedBoss == null)
             {
                 return;
             }
 
-            var profile = _bossPhaseProfileRegistry.GetProfileForBoss(bossEnemyData.enemyId);
+            var profile = forcedProfile != null ? forcedProfile : _bossPhaseProfileRegistry?.GetProfileForBoss(bossEnemyData.enemyId);
             if (profile == null || !profile.HasPhases)
             {
                 return; // no profile for this boss -> simple behaviour (anti-regression)

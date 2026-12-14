@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using CindarsHope.Interaction;
 using UnityEngine;
 
@@ -30,32 +31,30 @@ namespace CindarsHope.World
             }
         }
 
+        private Vector2 _scroll;
+
+        private void Update()
+        {
+            if (_panelOpen && Input.GetKeyDown(KeyCode.Escape)) Close();
+        }
+
+        private void Close() => _panelOpen=false;
+
         private void OnGUI()
         {
-            if (!_panelOpen)
-            {
-                return;
-            }
+            if (!_panelOpen) return;
+            CindarsHope.Core.FieldDialog.Draw(LocalizationService.Text("Evoluções da fazenda","Farm improvements"),
+                LocalizationService.Text("DORNÉCIA  /  FAZENDA","DORNECIA  /  FARM"),350,ref _scroll,DrawPlans,Close);
+        }
 
-            // Painel stub IMGUI — sera substituido por UI real na spec de evolucoes.
-            var panelRect = new Rect(Screen.width * 0.5f - 200f, Screen.height * 0.5f - 150f, 400f, 300f);
-            GUI.Box(panelRect, "Quadro de Evolucoes da Fazenda");
-
-            GUILayout.BeginArea(new Rect(panelRect.x + 10f, panelRect.y + 30f, panelRect.width - 20f, panelRect.height - 60f));
-            GUILayout.Label("Evolucoes disponiveis (em desenvolvimento):");
-            GUILayout.Space(8f);
-            GUILayout.Label("  - Expandir bosque");
-            GUILayout.Label("  - Construir segundo celeiro");
-            GUILayout.Label("  - Desbloquear estufa avancada");
-            GUILayout.Label("  - Pomar de frutas (maça/cereja/pera/ameixa)");
-            GUILayout.Space(8f);
-            GUILayout.Label("[Compras disponiveis na spec de evolucao]");
-            GUILayout.EndArea();
-
-            if (GUI.Button(new Rect(panelRect.x + panelRect.width - 80f, panelRect.y + panelRect.height - 35f, 70f, 26f), "Fechar"))
-            {
-                _panelOpen = false;
-            }
+        private static void DrawPlans()
+        {
+            CindarsHope.Core.FieldDialog.Note(LocalizationService.Text("Projetos previstos para a fazenda","Planned farm improvements"));
+            GUILayout.Space(12);
+            CindarsHope.Core.FieldDialog.Note(LocalizationService.Text("Expansão do bosque","Grove expansion"));
+            CindarsHope.Core.FieldDialog.Note(LocalizationService.Text("Segundo celeiro","Second barn"));
+            CindarsHope.Core.FieldDialog.Note(LocalizationService.Text("Estufa avançada","Advanced greenhouse"));
+            CindarsHope.Core.FieldDialog.Note(LocalizationService.Text("Pomar de maçãs, cerejas, peras e ameixas","Apple, cherry, pear and plum orchard"));
         }
     }
 }

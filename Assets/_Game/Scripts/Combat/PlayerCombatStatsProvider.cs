@@ -39,13 +39,15 @@ namespace CindarsHope.Combat
             Func<int> baseAttackSource,
             Func<List<SkillPassiveModifier>> passivesSource,
             Func<Dictionary<EquipmentSlot, EquipmentDataSO>> equipmentSource = null,
-            Func<float> critRoll = null)
+            Func<float> critRoll = null,
+            bool subscribeToEvents = true)
         {
             _baseAttackSource = baseAttackSource ?? (() => 0);
             _passivesSource = passivesSource ?? (() => null);
             _equipmentSource = equipmentSource ?? (() => null);
             _critRoll = critRoll ?? UnityGameplayRandomSource.Shared.NextFloat;
 
+            if (!subscribeToEvents) return;
             GameEventBus.Subscribe<EquipmentSlotChangedEvent>(OnInvalidatingEvent);
             GameEventBus.Subscribe<SkillDerivedStatsChangedEvent>(OnInvalidatingEvent);
             _subscribed = true;
@@ -75,6 +77,18 @@ namespace CindarsHope.Combat
 
                 return _cached;
             }
+        }
+
+        private static float FoodOutputMultiplier()
+        {
+            var effects=CindarsHope.Player.StatusEffectManager.Instance;
+            if(effects==null || effects.ActiveEffects.Count==0)return 1f;
+            var items=CindarsHope.Core.Bootstrap.GameBootstrap.Instance?.ItemDatabase as CindarsHope.Inventory.Data.ItemDatabaseSO;
+            if(items==null)return 1f;
+            float bonus=0;
+            foreach(var entry in effects.ActiveEffects)
+                if(entry.Value.IsActive && items.TryGetById(entry.Key,out var food))bonus+=food.DamageOutputBonus;
+            return 1f+bonus;
         }
 
         public float CritChance => BaseCritChance;
@@ -136,7 +150,8 @@ namespace CindarsHope.Combat
         public int FinalDamage(Weapon.WeaponDataSO weapon, AttackWeight weight, bool guaranteedCrit, out bool isCrit)
         {
             var baseDamage = (weapon != null ? weapon.BaseDamage : 0) + WeaponScalingBonus(weapon);
-            return FinalDamage(baseDamage, weight, guaranteedCrit, out isCrit);
+            if (weapon == null) return FinalDamage(baseDamage, weight, guaranteedCrit, out isCrit);
+            return ApplyCritical((baseDamage + Mathf.Max(0, Current.Attack)) * weapon.StrikeMultiplier(weight), guaranteedCrit, out isCrit);
         }
 
         public int FinalMeleeDamage(
@@ -144,13 +159,15 @@ namespace CindarsHope.Combat
             EquipmentSlot slot,
             AttackWeight weight,
             bool guaranteedCrit,
-            out bool isCrit)
+            out bool isCrit, float heldSeconds = -1f)
         {
             var equipment = Snapshot(slot);
             float attack = Mathf.Max(0, Current.Attack)
                 + PassiveCombatModifierAdapter.MeleeAttackFlat(Current.MeleeAttackBonus, equipment);
             float baseDamage = (weapon != null ? weapon.BaseDamage : 0) + WeaponScalingBonus(weapon) + attack;
-            float weighted = baseDamage * AttackChargeRules.DamageMultiplier(weight);
+            if (weapon != null && weapon.UsesVaalaraStrikeProfile && equipment.OffHand != null && !equipment.OffHandBroken)
+                baseDamage += Mathf.Max(1, Mathf.FloorToInt(equipment.OffHand.BaseDamage * .2f + .5f));
+            float weighted = baseDamage * (weapon != null ? weapon.StrikeMultiplier(weight,heldSeconds) : AttackChargeRules.DamageMultiplier(weight));
             weighted *= PassiveCombatModifierAdapter.TwoHandedDamageMultiplier(Current.TwoHandedDamageBonus, equipment);
             weighted *= CombatCapstoneModifierProvider.ResolveDirectMeleeDamageMultiplier();
             return ApplyCritical(weighted, guaranteedCrit, out isCrit,
@@ -173,7 +190,7 @@ namespace CindarsHope.Combat
             bool guaranteedCrit,
             float criticalChanceBonus,
             float criticalDamageBonus,
-            out bool isCrit)
+            out bool isCrit, AttackWeight weight = AttackWeight.Light, float heldSeconds = -1f)
         {
             var equipment = Snapshot(bowSlot);
             float damage = (weapon != null ? weapon.BaseDamage : 0)
@@ -181,7 +198,9 @@ namespace CindarsHope.Combat
                 + arrowDamage
                 + Mathf.Max(0, Current.Attack)
                 + PassiveCombatModifierAdapter.BowFlat(Current.BowDamageBonus, equipment);
-            return ApplyCritical(damage, guaranteedCrit, out isCrit,
+            if (weapon != null && weapon.UsesVaalaraStrikeProfile && equipment.OffHand != null && !equipment.OffHandBroken)
+                damage += Mathf.Max(1, Mathf.FloorToInt(equipment.OffHand.BaseDamage * .2f + .5f));
+            return ApplyCritical(damage * (weapon != null ? weapon.StrikeMultiplier(weight,heldSeconds) : 1f), guaranteedCrit, out isCrit,
                 criticalDamageBonus, criticalChanceBonus);
         }
 
@@ -321,6 +340,7 @@ namespace CindarsHope.Combat
         {
             isCrit = guaranteedCrit || _critRoll() <
                 Mathf.Clamp01(CritChance + Mathf.Max(0f, criticalChanceBonus));
+            damage *= FoodOutputMultiplier();
             float final = isCrit ? damage * (CritMultiplier + Mathf.Max(0f, criticalDamageBonus)) : damage;
             return Mathf.Max(1, (int)Math.Round(final, MidpointRounding.AwayFromZero));
         }

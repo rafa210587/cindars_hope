@@ -21,7 +21,7 @@ namespace CindarsHope.Inventory
     /// <summary>Owns inventory state and adapts catalogs, bootstrap and gameplay events.</summary>
     /// <remarks>Add/remove and split/move delegate to InventorySlotOperations; these mutations rebuild totals before publishing.</remarks>
     [DisallowMultipleComponent]
-    public class InventoryManager : MonoBehaviour, IInventoryTransactionPort, IInventoryRuntime,
+    public partial class InventoryManager : MonoBehaviour, IInventoryTransactionPort, IInventoryRuntime,
         IOriginInventoryRuntime, IGameBootstrapRuntimeService
     {
         public const int DefaultCapacity = 40;
@@ -35,6 +35,7 @@ namespace CindarsHope.Inventory
 
         public bool IsInitialized { get; private set; }
         public bool HasItemDatabase => _itemDatabase != null;
+        private bool _usesCampaignLoadout;
         public int Capacity => _slots.Count;
         public IReadOnlyDictionary<string, int> Items => _items;
         public IReadOnlyList<InventorySlot> Slots => _slots;
@@ -155,6 +156,8 @@ namespace CindarsHope.Inventory
 
         public void EnsureStarterItemsPresent(IStartingItemsSource playerData, ItemDatabaseSO itemDatabase, string reason)
         {
+            // A real campaign owns its inventory, including intentionally empty or sold-out stacks.
+            if (_usesCampaignLoadout) return;
             Initialize(itemDatabase);
             CindarsHope.DebugTools.CombatLog.Log($"CombatLog: StarterInventoryCheckStarted. Reason={reason}.", this);
 
@@ -195,14 +198,14 @@ namespace CindarsHope.Inventory
                     skipped.Add($"{startingItem.Item.Id}:not-in-itemdatabase");
                     continue;
                 }
-                if (GetAmount(startingItem.Item.Id) >= startingItem.Amount)
+                int currentlyHave = (int)System.Math.Min(int.MaxValue, (long)GetAmount(startingItem.Item.Id) + ChestTransferPreview.Amount(_houseChest, startingItem.Item.Id));
+                if (currentlyHave >= startingItem.Amount)
                 {
                     skipped.Add($"{startingItem.Item.Id}:already-have-{GetAmount(startingItem.Item.Id)}");
                     continue;
                 }
 
                 int desired = startingItem.Amount;
-                int currentlyHave = GetAmount(startingItem.Item.Id);
                 int toAdd = desired - currentlyHave;
                 if (toAdd <= 0) { skipped.Add($"{startingItem.Item.Id}:nothing-to-add"); continue; }
                 if (AddItem(startingItem.Item.Id, toAdd)) added.Add($"{startingItem.Item.Id}x{toAdd}");
@@ -240,6 +243,8 @@ namespace CindarsHope.Inventory
                 return;
             }
 
+            _houseChest.Clear();
+            HouseChestRevision++;
             Clear();
             IsInitialized = false;
         }
@@ -340,6 +345,7 @@ namespace CindarsHope.Inventory
             var saveData = new InventorySaveData
             {
                 Capacity = Capacity,
+                UsesCampaignLoadout = _usesCampaignLoadout,
                 NextItemInstanceSequence = System.Math.Max(1, _nextItemInstanceSequence),
                 OriginSchemaVersion = 1
             };
@@ -351,17 +357,10 @@ namespace CindarsHope.Inventory
                     continue;
                 }
 
-                saveData.Slots.Add(new InventorySlotSaveData
-                {
-                    SlotIndex = slot.SlotIndex,
-                    ItemId = slot.ItemId,
-                    ItemInstanceId = slot.ItemInstanceId,
-                    Amount = slot.Amount,
-                    IsEquipped = slot.IsEquipped,
-                    EquipmentBindingId = slot.EquipmentBindingId,
-                    OriginLots = CaptureLots(slot)
-                });
+                saveData.Slots.Add(CaptureSlot(slot));
             }
+
+            foreach (var slot in _houseChest) saveData.HouseChestSlots.Add(CaptureSlot(slot));
 
             foreach (var item in _items)
             {
@@ -378,6 +377,15 @@ namespace CindarsHope.Inventory
             }
 
             return saveData;
+        }
+
+        private static InventorySlotSaveData CaptureSlot(InventorySlot slot)
+        {
+            return new InventorySlotSaveData {
+                SlotIndex = slot.SlotIndex, ItemId = slot.ItemId, ItemInstanceId = slot.ItemInstanceId,
+                Amount = slot.Amount, IsEquipped = slot.IsEquipped, EquipmentBindingId = slot.EquipmentBindingId,
+                OriginLots = CaptureLots(slot)
+            };
         }
 
         private static List<ItemOriginLotSaveData> CaptureLots(InventorySlot slot)
@@ -399,6 +407,7 @@ namespace CindarsHope.Inventory
             reason = string.Empty;
             if (requireOriginSchema && (saveData == null || saveData.OriginSchemaVersion != 1))
             { reason = "Origin-enabled inventory is missing its schema marker."; return false; }
+            if (!ValidateHouseChest(saveData, out var usedInstanceIds, out reason)) return false;
             if (saveData == null || saveData.OriginSchemaVersion != 1) return true;
             if (saveData.Slots == null || saveData.Slots.Count == 0)
             {
@@ -407,7 +416,6 @@ namespace CindarsHope.Inventory
                 return true;
             }
             var usedSlots = new HashSet<int>();
-            var usedInstanceIds = new HashSet<string>(System.StringComparer.Ordinal);
             foreach (var savedSlot in saveData.Slots)
             {
                 if (savedSlot == null || savedSlot.SlotIndex < 0 || savedSlot.SlotIndex >= MaxCapacity
@@ -430,6 +438,8 @@ namespace CindarsHope.Inventory
                 Debug.LogWarning($"InventoryManager rejected inventory restore: {reason}", this);
                 return;
             }
+            _usesCampaignLoadout=saveData?.UsesCampaignLoadout??false;
+            RestoreHouseChest(saveData);
             Clear(false);
 
             if (saveData == null)
@@ -439,6 +449,7 @@ namespace CindarsHope.Inventory
             }
 
             _nextItemInstanceSequence = System.Math.Max(1, saveData.NextItemInstanceSequence);
+            foreach (var slot in _houseChest) AdvanceItemInstanceSequencePast(slot.ItemInstanceId);
             var capacity = saveData.Capacity > 0 ? saveData.Capacity : DefaultCapacity;
             EnsureCapacity(capacity);
 
@@ -470,6 +481,20 @@ namespace CindarsHope.Inventory
 
             EnsureCapacity(DefaultCapacity);
             return InventorySlotOperations.GetAvailableCapacityFor(_slots, itemId, itemData.MaxStack) >= amount;
+        }
+
+        internal bool CanAddAfterRemoval(InventoryLotBatchSelection batch, string itemId, int amount)
+        {
+            if (batch == null || batch.Revision != Revision || !TryGetItemData(itemId,out var item) || amount<=0) return false;
+            var projected=SnapshotSlots();
+            foreach (var selection in batch.Selections)
+                foreach (var slice in selection.Slices)
+                {
+                    var slot=projected[slice.SlotIndex];
+                    slot.Amount-=slice.Quantity;
+                    if (slot.Amount==0) slot.Clear();
+                }
+            return InventorySlotOperations.GetAvailableCapacityFor(projected,itemId,item.MaxStack)>=amount;
         }
 
         public InventoryAddResult TryAddItem(string itemId, int amount)
@@ -533,10 +558,15 @@ namespace CindarsHope.Inventory
 
         private bool SlotsMatch(IReadOnlyList<InventorySlot> expected)
         {
-            if (expected == null || expected.Count != _slots.Count) return false;
-            for (var index = 0; index < _slots.Count; index++)
+            return SlotsMatch(_slots, expected);
+        }
+
+        private static bool SlotsMatch(IReadOnlyList<InventorySlot> slots, IReadOnlyList<InventorySlot> expected)
+        {
+            if (expected == null || expected.Count != slots.Count) return false;
+            for (var index = 0; index < slots.Count; index++)
             {
-                var actual = _slots[index];
+                var actual = slots[index];
                 var other = expected[index];
                 if (actual.ItemId != other.ItemId || actual.ItemInstanceId != other.ItemInstanceId
                     || actual.Amount != other.Amount || actual.IsEquipped != other.IsEquipped
@@ -630,6 +660,8 @@ namespace CindarsHope.Inventory
                 return new InventoryAddResult(false, itemId, 1, 0);
             }
 
+            if (_houseChest.Exists(slot => !slot.IsEmpty && slot.ItemInstanceId == itemInstanceId))
+                return new InventoryAddResult(false, itemId, 1, 0);
             EnsureCapacity(DefaultCapacity);
             for (var index = 0; index < _slots.Count; index++)
             {
@@ -656,6 +688,36 @@ namespace CindarsHope.Inventory
             _revision++;
             if (publishEvent) PublishCommittedInventoryChange(itemId, 1);
             return new InventoryAddResult(true, itemId, 1, 1);
+        }
+
+        internal bool TryAddUniqueOutputBatch(string itemId, int amount, System.Func<int,string> instanceAt, IReadOnlyList<ItemOriginLot> lots)
+        {
+            if (amount <= 0 || amount > Capacity || !TryGetItemData(itemId,out var item) || item.MaxStack!=1
+                || !ItemOriginLot.IsValid(lots,amount)) return false;
+            var free = _slots.FindAll(slot => slot.IsEmpty);
+            if (free.Count<amount) return false;
+            var occupied = new HashSet<string>(System.StringComparer.Ordinal);
+            foreach (var slot in _slots) if (!slot.IsEmpty) occupied.Add(slot.ItemInstanceId);
+            foreach (var slot in _houseChest) if (!slot.IsEmpty) occupied.Add(slot.ItemInstanceId);
+            var ids = new string[amount];
+            for (int i=0;i<amount;i++)
+            {
+                ids[i]=instanceAt(i);
+                if (!ItemInstanceIdUtility.IsForItem(itemId,ids[i]) || !occupied.Add(ids[i])) return false;
+            }
+            var remaining=ItemOriginLot.CopyLots(lots);
+            for (int i=0;i<amount;i++)
+            {
+                var slot=free[i];
+                slot.ItemId=itemId;
+                slot.ItemInstanceId=ids[i];
+                slot.Amount=1;
+                InventorySlotOperations.TransferLots(remaining,slot.OriginLots,1);
+                AdvanceItemInstanceSequencePast(ids[i]);
+            }
+            RebuildAggregate();
+            _revision++;
+            return true;
         }
 
         bool IOriginInventoryRuntime.TryAddItemWithOriginLots(string itemId, string itemInstanceId,
@@ -771,11 +833,26 @@ namespace CindarsHope.Inventory
             return count > int.MaxValue ? int.MaxValue : (int)count;
         }
 
+        public int GetEligibleSlotAmount(int slotIndex)
+        {
+            if (!TryGetSlot(slotIndex, out var slot) || slot.IsEmpty || slot.IsEquipped) return 0;
+            InventorySlotOperations.EnsureLots(slot);
+            int amount = 0;
+            foreach (var lot in slot.OriginLots)
+                if (lot.Kind != ItemOriginKind.Invalid) amount += lot.Quantity;
+            return amount;
+        }
+
         public bool TryPrepareRemoval(string itemId, int amount, out InventoryLotSelection selection)
         {
+            return PrepareSaleRemoval(itemId, amount, -1, out selection);
+        }
+
+        private bool PrepareSaleRemoval(string itemId, int amount, int exactSlot, out InventoryLotSelection selection)
+        {
             selection = null;
-            if (string.IsNullOrWhiteSpace(itemId) || amount <= 0 || GetEligibleAmount(itemId) < amount)
-                return false;
+            int eligible = exactSlot >= 0 ? GetEligibleSlotAmount(exactSlot) : GetEligibleAmount(itemId);
+            if (string.IsNullOrWhiteSpace(itemId) || amount <= 0 || amount > eligible) return false;
 
             var slices = new List<InventoryLotSlice>();
             var remaining = amount;
@@ -783,7 +860,7 @@ namespace CindarsHope.Inventory
                 ItemOriginKind.Purchased, ItemOriginKind.RestrictedDerived };
             foreach (var kind in priorities)
             {
-                for (var slotIndex = 0; slotIndex < _slots.Count && remaining > 0; slotIndex++)
+                for (var slotIndex = exactSlot >= 0 ? exactSlot : 0; slotIndex < (exactSlot >= 0 ? exactSlot + 1 : _slots.Count) && remaining > 0; slotIndex++)
                 {
                     var slot = _slots[slotIndex];
                     if (slot == null || slot.IsEmpty || slot.ItemId != itemId || slot.IsEquipped) continue;
@@ -807,6 +884,46 @@ namespace CindarsHope.Inventory
                 if (!found) snapshots.Add(CloneSlot(_slots[slice.SlotIndex]));
             }
             selection = new InventoryLotSelection(itemId, amount, _revision, slices, snapshots);
+            return true;
+        }
+
+        public bool TryPrepareSlotSaleBatch(IReadOnlyDictionary<int, int> quantities,
+            out InventoryLotBatchSelection batch, out List<InventoryLotSelection> lines)
+        {
+            batch = null;
+            lines = null;
+            if (quantities == null || quantities.Count == 0) return false;
+            var indices = new List<int>(quantities.Keys);
+            indices.Sort();
+            var selected = new List<InventoryLotSelection>(indices.Count);
+            var byItem = new SortedDictionary<string, List<InventoryLotSelection>>(System.StringComparer.Ordinal);
+            foreach (int index in indices)
+            {
+                if (!TryGetSlot(index, out var slot) || slot.IsEmpty
+                    || !PrepareSaleRemoval(slot.ItemId, quantities[index], index, out var line)) return false;
+                selected.Add(line);
+                if (!byItem.TryGetValue(line.ItemId, out var group))
+                    byItem.Add(line.ItemId, group = new List<InventoryLotSelection>());
+                group.Add(line);
+            }
+
+            var grouped = new List<InventoryLotSelection>(byItem.Count);
+            foreach (var entry in byItem)
+            {
+                long amount = 0;
+                var slices = new List<InventoryLotSlice>();
+                var snapshots = new List<InventorySlot>();
+                foreach (var line in entry.Value)
+                {
+                    amount += line.Quantity;
+                    if (amount > int.MaxValue) return false;
+                    slices.AddRange(line.Slices);
+                    snapshots.AddRange(line.SlotSnapshots);
+                }
+                grouped.Add(new InventoryLotSelection(entry.Key, (int)amount, _revision, slices, snapshots));
+            }
+            lines = selected;
+            batch = new InventoryLotBatchSelection(_revision, grouped);
             return true;
         }
 
@@ -950,7 +1067,7 @@ namespace CindarsHope.Inventory
             return copy;
         }
 
-        private static void CopySlot(InventorySlot source, InventorySlot target)
+        internal static void CopySlot(InventorySlot source, InventorySlot target)
         {
             target.ItemId = source.ItemId; target.ItemInstanceId = source.ItemInstanceId;
             target.Amount = source.Amount; target.IsEquipped = source.IsEquipped;
@@ -1118,6 +1235,40 @@ namespace CindarsHope.Inventory
             slot.IsEquipped = true;
             slot.EquipmentBindingId = string.IsNullOrWhiteSpace(equipmentBindingId) ? "equipment" : equipmentBindingId;
             _revision++;
+            return true;
+        }
+
+        // Some campaign and legacy loadouts keep an item only in its equipment socket.
+        // Stage only those items before a swap. Bound inventory stacks already own their copy.
+        public bool TryReturnUnboundEquipment(IReadOnlyList<string> instances, out InventoryAdditionToken rollback,
+            out List<string> granted)
+        {
+            rollback=null;
+            granted=new List<string>();
+            List<InventorySlot> before=null;
+            var sequence=_nextItemInstanceSequence;
+            foreach (var instance in instances)
+            {
+                var id=ItemInstanceIdUtility.GetItemId(instance);
+                if (string.IsNullOrEmpty(id) || !TryGetItemData(id,out var definition)) continue;
+                bool unique=ItemInstanceIdUtility.IsForItem(id,instance);
+                bool alreadyOwned=_slots.Exists(slot=>slot!=null && !slot.IsEmpty &&
+                    (unique?slot.ItemInstanceId==instance:slot.IsEquipped && slot.ItemId==id));
+                if (alreadyOwned) continue;
+                before??=SnapshotSlots();
+                var origins=new[] { new ItemOriginLot(ItemOriginKind.Earned,1) };
+                var result=unique?TryAddItemInstanceWithLots(id,instance,origins,false):TryAddItemWithLots(id,1,origins,false);
+                if(!result.Success)
+                {
+                    if(granted.Count>0)
+                        TryRollbackAddition(new InventoryAdditionToken(this,id,granted.Count,_revision,sequence,before,SnapshotSlots()));
+                    granted.Clear();
+                    return false;
+                }
+                granted.Add(id);
+            }
+            if(granted.Count>0)
+                rollback=new InventoryAdditionToken(this,granted[0],granted.Count,_revision,sequence,before,SnapshotSlots());
             return true;
         }
 

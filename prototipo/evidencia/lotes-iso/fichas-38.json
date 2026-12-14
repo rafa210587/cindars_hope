@@ -1,0 +1,201 @@
+[
+  {
+    "id": "enemy_stone_burrower",
+    "nome": "Stone Burrower",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "beast",
+    "movimento": "movement_burrow_ambush",
+    "fatorDeMarcha": 0.9072000000000001,
+    "acoes": [
+      {
+        "id": "action_stone_burrower_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_stone_burrower_special",
+        "row": 5,
+        "kind": 5,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Beast — Small/Burrower — BurrowAmbush — investida vertical surpresa — golpe contundente — embosca em gargalos de pedra; isca/ abre-pack que pune avanço descuidado.",
+    "ataque": "atk_bite  ·  Investida Vertical — atk_burrow tell 0.5s",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L164",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L242"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/stone_burrower.png",
+    "ref": 157
+  },
+  {
+    "id": "enemy_stone_rat",
+    "nome": "Rato de Basalto",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_stone_rat_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_stone_rat_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Stone Rat foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_bite  ·  Roída Mineral — DebuffStrike DurabilityStress (rói o equipamento)",
+    "desenho": "Rato grande, não domesticável, claramente perigoso. Corpo baixo e alongado. O dorso é coberto por pequenas placas de pedra basalto fundidas com a pele — como uma armadura natural. Focinho pontudo e preto. Rabo grosso e comprido. Olhos âmbar refletem luz.\n\nCores:\n- Dorso/placas: cinza-basalto #6A6860 / linhas de separação: preto #2A2822\n- Pelo do ventre/rosto: marrom-escuro #4A3020\n- Focinho: preto #201810\n- Olhos: âmbar #D49020\nLeitura: perseguidor simples.",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1122",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L87",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L197"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/stone_rat.png",
+    "ref": 158
+  },
+  {
+    "id": "enemy_sulfur_wyrmling",
+    "nome": "Sulfur Wyrmling",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 53,
+    "familia": "beast",
+    "movimento": "movement_kite_ranged",
+    "fatorDeMarcha": 0.9072000000000001,
+    "acoes": [
+      {
+        "id": "action_sulfur_wyrmling_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_sulfur_wyrmling_ranged",
+        "row": 5,
+        "kind": 1,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_sulfur_wyrmling_special",
+        "row": 6,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Dragon — Medium/Ranged — KiteRanged — cone de sopro sulfúrico — gelo/água — ninhada menor do Cindershard; atirador que mantém distância, líder de mini-ninho.",
+    "ataque": "atk_spit  ·  Cone Sulfúrico — atk_breath Poison + Burn",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L233",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L307"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/sulfur_wyrmling.png",
+    "ref": 159
+  },
+  {
+    "id": "enemy_undead_lich_acolyte",
+    "nome": "Lich Acolyte",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_undead_lich_acolyte_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_undead_lich_acolyte_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_undead_lich_acolyte_special",
+        "row": 6,
+        "kind": 10,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "lichRaiseBones",
+        "row": 6,
+        "kind": 10,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: CasterKeepAway + invocações Narração: ainda não é um lich — é um estagiário da eternidade. O filactério dele é pequeno, malfeito e escondido na sala, como tudo que é feito com pressa e medo.\nAtaques: Soul Bolt; Raise Bones (3 Shamblers, cd 20s); Death Ward (nega 1 golpe fatal, 1×).\nDefesas: fraco contra Radiant, Silver e Fire; destruir o filactério menor remove o Ward.",
+    "ataque": "atk_cast  ·  S1 Erguer Ossos — atk_summon 3 Shamblers · S2 Guarda da Morte — atk_buff nega 1 golpe fatal 1×",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L708",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L333"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/undead_lich_acolyte.png",
+    "ref": 161
+  }
+]

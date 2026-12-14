@@ -1,0 +1,4 @@
+interface:
+  display_name: "Movimento isométrico de personagens"
+  short_description: "Ajuste anatomia, passos e gestos nas oito direções"
+  default_prompt: "Use $isometric-character-motion para revisar a pose e o movimento de um NPC do protótipo."

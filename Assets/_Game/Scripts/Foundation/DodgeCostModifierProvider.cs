@@ -6,6 +6,9 @@ namespace CindarsHope.Foundation
     /// <summary>Pure composition for Dodge Training and directional action modifiers.</summary>
     public static class DodgeCostModifierProvider
     {
+        public const float BaseStaminaCost = 6f;
+        public static float StaminaCost(float accessoryDiscount, float trainedMultiplier) =>
+            Math.Max(1f,BaseStaminaCost * (1f-accessoryDiscount) * trainedMultiplier);
         public const string DodgeTrainingNodeId = "melee_dodge_training";
         public const float MinimumMultiplier = 0.5f;
         public static Func<float> TrainingReductionSource;

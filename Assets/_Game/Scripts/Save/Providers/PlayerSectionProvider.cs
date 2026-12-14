@@ -63,6 +63,7 @@ namespace CindarsHope.Save.Providers
                 HungerFractionalDrainAccumulator = _hungerManager != null
                     ? _hungerManager.FractionalDrainAccumulator
                     : 0f,
+                MapWaypoint = VaalaraMapWaypoint.Current,
                 PlayerPosition = playerPosition
             };
 
@@ -85,6 +86,7 @@ namespace CindarsHope.Save.Providers
         public void Restore(object sectionData)
         {
             var data = sectionData as PlayerSaveData;
+            VaalaraMapWaypoint.Restore(data?.MapWaypoint);
 
             if (_playerManager != null)
             {

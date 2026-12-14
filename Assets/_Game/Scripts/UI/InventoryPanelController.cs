@@ -1,3 +1,4 @@
+using static CindarsHope.UI.VaalaraPanelStyle;
 using System;
 using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
@@ -14,7 +15,7 @@ using UnityEngine;
 namespace CindarsHope.UI
 {
     [DisallowMultipleComponent]
-    public class InventoryPanelController : MonoBehaviour
+    public partial class InventoryPanelController : MonoBehaviour
     {
         private enum PanelMode
         {
@@ -22,7 +23,8 @@ namespace CindarsHope.UI
             Actions,
             DestroyConfirm,
             MoveMergeDestination,
-            EquipmentSelection
+            EquipmentSelection,
+            EquipmentReview
         }
 
         private static InventoryPanelController _instance;
@@ -86,6 +88,7 @@ namespace CindarsHope.UI
 
         private void Update()
         {
+            if(_gearNotebook)return;
             ResolveInventoryManager();
 
             if (!GameplayInputRouter.IsActive && global::UnityEngine.Input.GetKeyDown(KeyCode.I))
@@ -104,6 +107,8 @@ namespace CindarsHope.UI
                 return;
             }
 
+            if (_gearTab && _mode == PanelMode.Slots) return;
+            if ((_mode == PanelMode.EquipmentSelection || _mode == PanelMode.Actions || _mode == PanelMode.Slots) && TryFocusGridWithArrows()) return;
             switch (_mode)
             {
                 case PanelMode.Slots:
@@ -118,6 +123,9 @@ namespace CindarsHope.UI
                 case PanelMode.MoveMergeDestination:
                     UpdateMoveMergeDestinationNavigation();
                     break;
+                case PanelMode.EquipmentReview:
+                    UpdateEquipmentReview();
+                    break;
                 case PanelMode.EquipmentSelection:
                     UpdateEquipmentSelectionNavigation();
                     break;
@@ -131,81 +139,18 @@ namespace CindarsHope.UI
 
         private void OnModalCloseRequested(ModalCloseRequestedEvent evt)
         {
-            if (!evt.Targets(ModalType.Inventory)) return;
+            if (_gearNotebook || !evt.Targets(ModalType.Inventory)) return;
             if (_isOpen) CloseOrBack();
-        }
-
-        private void OnGUI()
-        {
-            if (!_isOpen)
-            {
-                return;
-            }
-
-            CindarsHope.Core.MenuGuiStyle.Apply();
-            ResolveInventoryManager();
-            ResolveEquipmentManager();
-            var width = Mathf.Min(620f, Screen.width - 32f);
-            var height = Mathf.Min(520f, Screen.height - 32f);
-            var rect = new Rect((Screen.width - width) * 0.5f, (Screen.height - height) * 0.5f, width, height);
-
-            GUILayout.BeginArea(rect, GUI.skin.window);
-            var title = _mode == PanelMode.EquipmentSelection
-                ? $"Selecionar para {_targetEquipmentSlot} ({GetFilledSlotCount()}/{GetCapacity()})"
-                : _mode == PanelMode.MoveMergeDestination
-                    ? "Selecione o slot de destino"
-                : $"Inventory ({GetFilledSlotCount()}/{GetCapacity()})";
-            GUILayout.Label(title);
-            DrawSlots();
-            DrawSelectedDetails();
-
-            if (_mode == PanelMode.DestroyConfirm)
-            {
-                DrawDestroyConfirmation();
-            }
-            else if (_mode == PanelMode.MoveMergeDestination)
-            {
-                GUILayout.Space(8f);
-                GUILayout.Label("Selecione o slot de destino (Esc cancela).");
-            }
-
-            if (!string.IsNullOrWhiteSpace(_message))
-            {
-                GUILayout.Space(6f);
-                GUILayout.Label(_message);
-            }
-
-            if (_mode != PanelMode.Actions && GUILayout.Button(_mode == PanelMode.EquipmentSelection || _mode == PanelMode.MoveMergeDestination ? "Cancelar (Esc)" : "Fechar"))
-            {
-                if (_mode == PanelMode.EquipmentSelection)
-                {
-                    CompleteEquipmentSelection(false, "Selecao cancelada.");
-                }
-                else if (_mode == PanelMode.MoveMergeDestination)
-                {
-                    CloseOrBack();
-                }
-                else
-                {
-                    ClosePanel();
-                }
-            }
-
-            GUILayout.EndArea();
-
-            if (_mode == PanelMode.Actions)
-            {
-                DrawActions(new Rect(rect.x + (rect.width - 240f) * 0.5f, rect.y + 70f, 240f, 290f));
-            }
         }
 
         private void Toggle()
         {
             if (_isOpen)
             {
+                if (_mode == PanelMode.EquipmentReview) { CancelEquipmentReview(); return; }
                 if (_mode == PanelMode.EquipmentSelection)
                 {
-                    CompleteEquipmentSelection(false, "Selecao cancelada.");
+                    CompleteEquipmentSelection(false, T("Seleção cancelada.", "Selection cancelled."));
                     return;
                 }
 
@@ -255,10 +200,16 @@ namespace CindarsHope.UI
                 return false;
             }
 
+            _fromSheetSelector = false;
+            _reviewChanged = false;
+            _characterPage = 0;
             _targetEquipmentSlot = targetSlot;
             _onEquipmentSelectionClosed = onClosed;
+            PinEquipped(targetSlot);
             _selectedSlotIndex = FindFirstCompatibleSlotIndex(targetSlot);
-            _message = "Escolha um item compativel ou pressione Esc para voltar.";
+            _message = IsCompatibleSlot(_selectedSlotIndex, targetSlot)
+                ? T("Escolha uma peça para comparar.", "Choose equipment to compare.")
+                : T("Nenhuma peça disponível para este espaço.", "No available equipment for this slot.");
             _mode = PanelMode.EquipmentSelection;
             _isOpen = true;
             return true;
@@ -266,9 +217,12 @@ namespace CindarsHope.UI
 
         private void CloseOrBack()
         {
+            if (_gearChoicesOpen) { _gearChoicesOpen = false; return; }
+            if (_quickbarPicker) { _quickbarPicker = false; return; }
+            if (_mode == PanelMode.EquipmentReview) { CancelEquipmentReview(); return; }
             if (_mode == PanelMode.EquipmentSelection)
             {
-                CompleteEquipmentSelection(false, "Selecao cancelada.");
+                CompleteEquipmentSelection(false, T("Seleção cancelada.", "Selection cancelled."));
                 return;
             }
 
@@ -293,6 +247,7 @@ namespace CindarsHope.UI
 
         private void UpdateSlotNavigation()
         {
+            int previousSlot = _selectedSlotIndex;
             var capacity = GetCapacity();
             if (capacity <= 0)
             {
@@ -301,25 +256,27 @@ namespace CindarsHope.UI
 
             if (global::UnityEngine.Input.GetKeyDown(KeyCode.A))
             {
-                _selectedSlotIndex = Mathf.Max(0, _selectedSlotIndex - 1);
+                _selectedSlotIndex = NavigateVisibleSlots(-1);
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.D))
             {
-                _selectedSlotIndex = Mathf.Min(capacity - 1, _selectedSlotIndex + 1);
+                _selectedSlotIndex = NavigateVisibleSlots(1);
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.W))
             {
-                _selectedSlotIndex = Mathf.Max(0, _selectedSlotIndex - 6);
+                _selectedSlotIndex = NavigateVisibleSlots(-GridColumns);
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.S))
             {
-                _selectedSlotIndex = Mathf.Min(capacity - 1, _selectedSlotIndex + 6);
+                _selectedSlotIndex = NavigateVisibleSlots(GridColumns);
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
             {
-                _mode = PanelMode.Actions;
-                _selectedActionIndex = FindFirstEnabledActionIndex();
+                if (_liveRows != null && _liveIndex == _selectedSlotIndex)
+                    ReviewEquipment(_liveIndex, _comparisonSlot);
+                else ActivateBagCell(_selectedSlotIndex);
             }
+            if (_pinTarget != EquipmentSlot.None && _selectedSlotIndex != previousSlot) FocusComparison(_selectedSlotIndex);
         }
 
         private void UpdateActionNavigation()
@@ -338,21 +295,68 @@ namespace CindarsHope.UI
             }
         }
 
-        private void UpdateDestroyConfirmation()
-        {
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
-            {
-                if (_inventoryManager != null && _inventoryManager.DestroySlot(_selectedSlotIndex))
-                {
-                    _message = "Item destroyed.";
-                }
+        private int _discardSlot;
+        private int _discardAmount;
+        private int _discardRemaining;
+        private string _discardItem;
+        private string _discardInstance;
+        private long _discardRevision;
+        private bool _discardFocused;
 
-                _mode = PanelMode.Slots;
-            }
+        private bool CanDiscard(InventorySlot slot)
+        {
+            return slot != null && !slot.IsEmpty && !slot.IsEquipped
+                && _inventoryManager.TryGetItemData(slot.ItemId, out var item)
+                && !CindarsHope.Economy.SellableItemPolicy.IsEssentialTool(slot.ItemId)
+                && !CindarsHope.Loot.ProtectedItemIds.IsProtected(slot.ItemId)
+                && item.Category != CindarsHope.Inventory.Data.ItemCategory.Quest
+                && item.Category != CindarsHope.Inventory.Data.ItemCategory.KeyItem;
         }
 
+        private void ReviewDiscard()
+        {
+            if (!_inventoryManager.TryGetSlot(_selectedSlotIndex, out var slot) || !CanDiscard(slot)) return;
+            _discardSlot = _selectedSlotIndex;
+            _discardAmount = slot.Amount;
+            _discardRemaining = _inventoryManager.GetAmount(slot.ItemId) - slot.Amount;
+            _discardItem = slot.ItemId;
+            _discardInstance = slot.ItemInstanceId;
+            _discardRevision = _inventoryManager.Revision;
+            _discardFocused = false;
+            _mode = PanelMode.DestroyConfirm;
+            _message = string.Empty;
+        }
+
+        private void ConfirmDiscard()
+        {
+            if (_mode != PanelMode.DestroyConfirm) return;
+            _mode = PanelMode.Slots;
+            if (_inventoryManager.Revision != _discardRevision
+                || !_inventoryManager.TryGetSlot(_discardSlot, out var slot) || !CanDiscard(slot)
+                || slot.ItemId != _discardItem || slot.ItemInstanceId != _discardInstance || slot.Amount != _discardAmount)
+            {
+                _message = T("A pilha mudou. Revise o espaço novamente.", "Stack changed. Review the slot again.");
+                return;
+            }
+            if (_inventoryManager.DestroySlot(_discardSlot))
+                _message = T("Pilha descartada.", "Stack discarded.");
+        }
+
+        private void UpdateDestroyConfirmation()
+        {
+            if (global::UnityEngine.Input.GetKeyDown(KeyCode.A) || global::UnityEngine.Input.GetKeyDown(KeyCode.LeftArrow))
+                _discardFocused = false;
+            if (global::UnityEngine.Input.GetKeyDown(KeyCode.D) || global::UnityEngine.Input.GetKeyDown(KeyCode.RightArrow))
+                _discardFocused = true;
+            if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
+            {
+                if (_discardFocused) ConfirmDiscard();
+                else CloseOrBack();
+            }
+        }
         private void UpdateEquipmentSelectionNavigation()
         {
+            int previousSlot = _selectedSlotIndex;
             if (global::UnityEngine.Input.GetKeyDown(KeyCode.A))
             {
                 MoveSelectionToCompatible(-1);
@@ -363,16 +367,18 @@ namespace CindarsHope.UI
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.W))
             {
-                MoveSelectionToCompatible(-6);
+                MoveSelectionToCompatible(-GridColumns);
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.S))
             {
-                MoveSelectionToCompatible(6);
+                MoveSelectionToCompatible(GridColumns);
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
             {
                 SelectEquipmentSlot(_selectedSlotIndex);
+                return;
             }
+            if (_selectedSlotIndex != previousSlot) FocusComparison(_selectedSlotIndex);
         }
 
         private void UpdateMoveMergeDestinationNavigation()
@@ -393,11 +399,11 @@ namespace CindarsHope.UI
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.W))
             {
-                _selectedSlotIndex = Mathf.Max(0, _selectedSlotIndex - 6);
+                _selectedSlotIndex = Mathf.Max(0, _selectedSlotIndex - GridColumns);
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.S))
             {
-                _selectedSlotIndex = Mathf.Min(capacity - 1, _selectedSlotIndex + 6);
+                _selectedSlotIndex = Mathf.Min(capacity - 1, _selectedSlotIndex + GridColumns);
             }
             else if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
             {
@@ -423,13 +429,13 @@ namespace CindarsHope.UI
                     break;
                 case "Equip":
                     ExecuteEquipOrUnequip(slot);
-                    _mode = PanelMode.Slots;
+                    if (_mode != PanelMode.EquipmentReview) _mode = PanelMode.Slots;
                     break;
                 case "Drop":
                     ExecuteDrop();
                     break;
                 case "Destroy":
-                    _mode = PanelMode.DestroyConfirm;
+                    ReviewDiscard();
                     break;
                 case "Salvage":
                     ExecuteSalvage();
@@ -525,117 +531,25 @@ namespace CindarsHope.UI
             _mode = PanelMode.Slots;
         }
 
-        private void DrawSlots()
+        internal static string EquipmentLabel(string id)
         {
-            if (_inventoryManager == null)
+            switch ((id ?? "").Replace("equipment-slot:", "").ToLowerInvariant())
             {
-                GUILayout.Label("InventoryManager not available.");
-                return;
-            }
-
-            // 5 colunas (botoes mais largos) com fonte menor + wordWrap para os nomes caberem/lerem.
-            const int columns = 5;
-            var capacity = GetCapacity();
-            var rows = Mathf.CeilToInt(capacity / (float)columns);
-            var slotStyle = GetSlotButtonStyle();
-            for (var row = 0; row < rows; row++)
-            {
-                GUILayout.BeginHorizontal();
-                for (var column = 0; column < columns; column++)
-                {
-                    var slotIndex = row * columns + column;
-                    if (slotIndex >= capacity)
-                    {
-                        continue;
-                    }
-
-                    _inventoryManager.TryGetSlot(slotIndex, out var slot);
-                    var label = FormatSlotLabel(slot);
-                    var previousColor = GUI.color;
-                    var previousEnabled = GUI.enabled;
-                    var selectable = _mode == PanelMode.Slots
-                        || _mode == PanelMode.MoveMergeDestination
-                        || (_mode == PanelMode.EquipmentSelection && IsCompatibleSlot(slotIndex, _targetEquipmentSlot));
-                    if (slotIndex == _selectedSlotIndex)
-                    {
-                        GUI.color = Color.yellow;
-                    }
-
-                    GUI.enabled = selectable;
-                    if (GUILayout.Button(label, slotStyle, GUILayout.Width(112f), GUILayout.Height(52f)))
-                    {
-                        _selectedSlotIndex = slotIndex;
-                        if (_mode == PanelMode.EquipmentSelection)
-                        {
-                            SelectEquipmentSlot(slotIndex);
-                        }
-                        else if (_mode == PanelMode.MoveMergeDestination)
-                        {
-                            ExecuteMoveMergeToSelectedSlot();
-                        }
-                        else
-                        {
-                            _mode = PanelMode.Actions;
-                        }
-                    }
-                    GUI.enabled = previousEnabled;
-                    GUI.color = previousColor;
-                }
-
-                GUILayout.EndHorizontal();
+                case "righthand": return T("Mão direita", "Right hand");
+                case "lefthand": return T("Mão esquerda", "Left hand");
+                case "head": return T("Cabeça", "Head");
+                case "chest": return T("Armadura", "Armor");
+                case "focus": return T("Foco", "Focus");
+                case "shield": return T("Escudo", "Shield");
+                case "ammunition": return T("Munição", "Ammunition");
+                case "accessory": return T("Amuleto", "Amulet");
+                case "legs": return T("Pernas", "Legs");
+                case "boots": return T("Pés", "Feet");
+                case "ring1": return T("Anel 1", "Ring 1");
+                case "ring2": return T("Anel 2", "Ring 2");
+                default: return T("Acessório", "Accessory");
             }
         }
-
-        private void DrawSelectedDetails()
-        {
-            GUILayout.Space(8f);
-            if (_inventoryManager == null || !_inventoryManager.TryGetSlot(_selectedSlotIndex, out var slot) || slot.IsEmpty)
-            {
-                GUILayout.Label("Selected: empty");
-                return;
-            }
-
-            var equipped = slot.IsEquipped ? $" [{EquipmentLabel(slot.EquipmentBindingId)}]" : string.Empty;
-            GUILayout.Label($"{CindarsHope.Localization.LocalizationService.Get("ui.inventory.selected")}: {ResolveDisplayName(slot.ItemId)} ×{slot.Amount}{equipped}");
-            if (_mode == PanelMode.MoveMergeDestination)
-            {
-                GUILayout.Label($"Origem: slot {_moveMergeSourceSlotIndex + 1}; destino: slot {_selectedSlotIndex + 1}.");
-            }
-            if (_mode == PanelMode.EquipmentSelection && !IsCompatibleSlot(_selectedSlotIndex, _targetEquipmentSlot))
-            {
-                GUILayout.Label($"Incompativel com {_targetEquipmentSlot}.");
-            }
-        }
-
-        private void DrawActions(Rect rect)
-        {
-            GUILayout.BeginArea(rect, GUI.skin.window);
-            GUILayout.Label("Acoes do item");
-            GUILayout.BeginVertical(GUI.skin.box);
-            for (var index = 0; index < _actions.Length; index++)
-            {
-                var isEnabled = IsActionEnabled(index);
-                var label = _actions[index] == "Use"
-                    ? (isEnabled ? "Usar" : "Usar (indisponivel)")
-                    : _actions[index] == "Equip" ? GetEquipActionLabel() : CindarsHope.Localization.LocalizationService.Get("ui.inventory.action_" + _actions[index].ToLowerInvariant());
-                var previousEnabled = GUI.enabled;
-                GUI.enabled = isEnabled;
-                if (GUILayout.Button(index == _selectedActionIndex ? $"> {label}" : label))
-                {
-                    _selectedActionIndex = index;
-                    ExecuteSelectedAction();
-                }
-                GUI.enabled = previousEnabled;
-            }
-
-            GUILayout.EndVertical();
-            if (!CanUseSelectedItem()) GUILayout.Label(CindarsHope.Localization.LocalizationService.Get("ui.inventory.use_unavailable"));
-            GUILayout.Label("Esc: voltar ao inventario");
-            GUILayout.EndArea();
-        }
-
-        private static string EquipmentLabel(string id)
-            => CindarsHope.Localization.LocalizationService.Get("ui.equipment.slot_" + id.ToLowerInvariant());
 
         private int FindFirstEnabledActionIndex()
         {
@@ -672,6 +586,7 @@ namespace CindarsHope.UI
         private bool IsActionEnabled(int actionIndex)
         {
             if (actionIndex < 0 || actionIndex >= _actions.Length) return false;
+            if (_actions[actionIndex] == "Destroy") return _inventoryManager != null && _inventoryManager.TryGetSlot(_selectedSlotIndex, out var discard) && CanDiscard(discard);
             if (_actions[actionIndex] == "Use") return CanUseSelectedItem();
             if (_actions[actionIndex] == "Equip")
                 return _inventoryManager != null && _inventoryManager.TryGetSlot(_selectedSlotIndex, out var slot)
@@ -704,15 +619,6 @@ namespace CindarsHope.UI
             itemId = slot.ItemId;
             amount = slot.Amount;
             return true;
-        }
-
-        private void DrawDestroyConfirmation()
-        {
-            GUILayout.Space(8f);
-            GUILayout.BeginVertical(GUI.skin.box);
-            GUILayout.Label("Destroy selected stack?");
-            GUILayout.Label("Enter/E: confirm, Esc: cancel");
-            GUILayout.EndVertical();
         }
 
         private void ResolveInventoryManager()
@@ -770,7 +676,13 @@ namespace CindarsHope.UI
 
         private void ClosePanel()
         {
+            _quickbarPicker = false;
+            _gearTab = false;
             _isOpen = false;
+            _onEquipmentSelectionClosed = null;
+            _targetEquipmentSlot = EquipmentSlot.None;
+            _preview = null;
+            ClearPin();
             _modalManager?.TryPopModal(ModalType.Inventory, out _);
         }
 
@@ -819,13 +731,11 @@ namespace CindarsHope.UI
 
             if (slot.IsEquipped)
             {
-                var currentSlot = EquipmentSlotRules.ResolveEquipmentSlot(item);
-                if (currentSlot != EquipmentSlot.None)
-                {
-                    _equipmentManager.UnequipSlot(currentSlot);
-                }
-                _inventoryManager.ClearEquippedBindingAtSlot(_selectedSlotIndex);
-                _message = "Item desequipado.";
+                var binding = (slot.EquipmentBindingId ?? "").Replace("equipment-slot:", "");
+                if (!System.Enum.TryParse(binding, out EquipmentSlot currentSlot))
+                    currentSlot = EquipmentSlotRules.ResolveEquipmentSlot(item);
+                if (_equipmentManager.GetEquippedItem(currentSlot) == slot.EffectiveItemInstanceId)
+                    ReviewEquipment(-1, currentSlot);
                 return;
             }
 
@@ -836,47 +746,12 @@ namespace CindarsHope.UI
                 return;
             }
 
-            ReplaceEquippedItem(equipmentSlot, _selectedSlotIndex, slot);
-            _message = _inventoryManager.MarkSlotEquipped(_selectedSlotIndex, equipmentSlot)
-                ? $"Item equipado em {equipmentSlot}."
-                : "Não foi possível equipar o item.";
+            ReviewEquipment(_selectedSlotIndex, equipmentSlot);
         }
 
         private void SelectEquipmentSlot(int slotIndex)
         {
-            if (_inventoryManager == null
-                || !_inventoryManager.TryGetSlot(slotIndex, out var slot)
-                || slot.IsEmpty
-                || !IsCompatibleSlot(slotIndex, _targetEquipmentSlot))
-            {
-                _message = $"Item incompativel com {_targetEquipmentSlot}.";
-                return;
-            }
-
-            ReplaceEquippedItem(_targetEquipmentSlot, slotIndex, slot);
-            if (!_inventoryManager.MarkSlotEquipped(slotIndex, _targetEquipmentSlot))
-            {
-                _message = "Nao foi possivel marcar o item equipado.";
-                return;
-            }
-
-            CompleteEquipmentSelection(true, $"{ResolveDisplayName(slot.ItemId)} — {EquipmentLabel(_targetEquipmentSlot.ToString())}.");
-        }
-
-        private void ReplaceEquippedItem(EquipmentSlot equipmentSlot, int slotIndex, InventorySlot slot)
-        {
-            var previousItemId = _equipmentManager.GetEquippedItem(equipmentSlot);
-            if (!string.IsNullOrWhiteSpace(previousItemId))
-            {
-                _inventoryManager.ClearEquippedBinding(equipmentSlot, previousItemId);
-            }
-
-            if (slot.IsEquipped)
-            {
-                _inventoryManager.ClearEquippedBindingAtSlot(slotIndex);
-            }
-
-            _equipmentManager.EquipItem(equipmentSlot, slot.EffectiveItemInstanceId);
+            ReviewEquipment(slotIndex, _targetEquipmentSlot);
         }
 
         private bool IsCompatibleSlot(int slotIndex, EquipmentSlot equipmentSlot)
@@ -886,6 +761,8 @@ namespace CindarsHope.UI
                 && slot != null
                 && !slot.IsEmpty
                 && _inventoryManager.TryGetItemData(slot.ItemId, out var item)
+                && !slot.IsEquipped
+                && _equipmentManager != null && _equipmentManager.CanReplace(equipmentSlot, slot.EffectiveItemInstanceId)
                 && item != null
                 && EquipmentSlotRules.IsCompatibleWithEquipmentSlot(item, equipmentSlot);
         }
@@ -918,6 +795,12 @@ namespace CindarsHope.UI
                 if (IsCompatibleSlot(candidate, _targetEquipmentSlot))
                 {
                     _selectedSlotIndex = candidate;
+                    if (_onEquipmentSelectionClosed != null)
+                    {
+                        int preceding=0;
+                        for (int i=0;i<candidate;i++) if (IsCompatibleSlot(i,_targetEquipmentSlot)) preceding++;
+                        _characterPage=preceding/CandidatesPerPage;
+                    }
                     return;
                 }
             }
@@ -932,56 +815,5 @@ namespace CindarsHope.UI
             callback?.Invoke(selected, message);
         }
 
-        private string FormatSlotLabel(InventorySlot slot)
-        {
-            if (slot == null || slot.IsEmpty)
-            {
-                return "-";
-            }
-
-            // Nome legivel (wordWrap no estilo cuida de quebrar) + quantidade em linha propria.
-            return $"{ResolveDisplayName(slot.ItemId)}\nx{slot.Amount}";
-        }
-
-        // Estilo dos botoes de slot: fonte menor + wordWrap para nomes longos caberem e serem
-        // legiveis (sem cortar "Espada de Ferro" / "Crystal Berry Seed"). Cacheado; construido
-        // dentro do OnGUI (GUI.skin so e valido durante OnGUI).
-        private GUIStyle _slotButtonStyle;
-        private GUIStyle GetSlotButtonStyle()
-        {
-            if (_slotButtonStyle == null)
-            {
-                _slotButtonStyle = new GUIStyle(GUI.skin.button)
-                {
-                    wordWrap = true,
-                    fontSize = 12,
-                    alignment = TextAnchor.MiddleCenter,
-                    padding = new RectOffset(3, 3, 2, 2)
-                };
-            }
-
-            return _slotButtonStyle;
-        }
-
-        // Nome legivel do item (DisplayName do ItemDataSO) em vez do Id "tipo variavel". Fallback ao
-        // Id se o item nao resolver (asset ausente / DB nao injetada) para nunca mostrar vazio.
-        private string ResolveDisplayName(string itemId)
-        {
-            if (string.IsNullOrEmpty(itemId))
-            {
-                return "-";
-            }
-
-            if (_inventoryManager != null
-                && _inventoryManager.TryGetItemData(itemId, out var item)
-                && item != null
-                && !string.IsNullOrWhiteSpace(item.DisplayName))
-            {
-                return item.DisplayName;
-            }
-
-            return itemId;
-        }
     }
-
 }

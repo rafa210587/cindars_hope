@@ -14,6 +14,21 @@ namespace CindarsHope.Combat.Weapon
         public Sprite Icon;
         public WeaponType Type;
         public DamageType DamageType = DamageType.Physical;
+        public bool UsesVaalaraStrikeProfile;
+        public const int PixelsPerTile = 32;
+        public float StrikeMultiplier(AttackWeight weight, float heldSeconds = -1f)
+        {
+            if (!UsesVaalaraStrikeProfile) return AttackChargeRules.DamageMultiplier(weight);
+            return weight switch
+            {
+                AttackWeight.Heavy => 1.75f,
+                AttackWeight.ChargedShort => 1.75f + 1.25f * Mathf.Clamp01(heldSeconds < 0f ? AttackChargeRules.ChargedThresholdSeconds : heldSeconds),
+                AttackWeight.ChargedLong => 3f,
+                _ => 1f
+            };
+        }
+        public float RecoveryMultiplier(AttackWeight weight) =>
+            UsesVaalaraStrikeProfile && weight != AttackWeight.Light ? .75f / .32f : 1f;
         public int BaseDamage;
         public float BaseCooldownSeconds = 0.5f;
         public float StaminaCost = 10f;

@@ -9,6 +9,18 @@ namespace CindarsHope.Core.Events
     /// Rule: no GameObject/MonoBehaviour/SO refs in event structs (event-bus-only-gameplay-communication rule).
     /// </summary>
 
+    public readonly struct QuestTrackingRequestedEvent
+    {
+        public string QuestId { get; }
+        public QuestTrackingRequestedEvent(string questId) => QuestId = questId;
+    }
+
+    public readonly struct QuestTrackingChangedEvent
+    {
+        public string QuestId { get; }
+        public QuestTrackingChangedEvent(string questId) => QuestId = questId;
+    }
+
     public readonly struct QuestAcceptedEvent
     {
         public string QuestId { get; }

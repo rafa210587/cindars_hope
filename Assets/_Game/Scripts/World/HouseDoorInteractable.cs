@@ -31,13 +31,16 @@ namespace CindarsHope.World
         private float _frameElapsed;
         private bool _targetOpen;
         private bool _animating;
+        private System.Func<bool> _enterVisit;
+        public void BindVisit(System.Func<bool> enter)=>_enterVisit=enter;
 
         private bool HasPresentation => _leafRenderer != null &&
             _closedToOpenFrames != null && _closedToOpenFrames.Length >= 2;
         public bool IsOpen => _isOpen;
         public bool IsAnimating => _animating;
         public Collider2D PhysicalBlocker => _blocker;
-        public string InteractionPrompt => (_animating ? _targetOpen : _isOpen) ? "Fechar porta" : "Abrir porta";
+        public string InteractionPrompt => _isOpen && !_animating && _enterVisit!=null?
+            Localization.LocalizationService.Text("Entrar","Enter"):(_animating ? _targetOpen : _isOpen) ? Localization.LocalizationService.Text("Fechar porta","Close door") : Localization.LocalizationService.Text("Abrir porta","Open door");
         public bool CanInteract(GameObject interactor) => interactor != null;
 
         private void OnEnable() => ApplyImmediate(_isOpen);
@@ -53,6 +56,13 @@ namespace CindarsHope.World
         public void Interact(GameObject interactor)
         {
             if (interactor == null) return;
+            if(_isOpen && !_animating && _enterVisit!=null && interactor.CompareTag("Player"))
+            {
+                if(_accessPolicy!=null && !_accessPolicy.CanOpen(out var refusal))
+                    GameEventBus.Publish(new PlayerActionFeedbackEvent(refusal));
+                else _enterVisit();
+                return;
+            }
             var open = !(_animating ? _targetOpen : _isOpen);
             if (open && !IsInteriorActor(interactor) && _accessPolicy != null &&
                 !_accessPolicy.CanOpen(out var reason))
@@ -64,7 +74,7 @@ namespace CindarsHope.World
             // A manual choice supersedes the NPC's pending automatic close.
             _autoOpened = false;
             _autoCloseTimer = 0f;
-            GameEventBus.Publish(new PlayerActionFeedbackEvent(open ? "Porta aberta" : "Porta fechada"));
+            GameEventBus.Publish(new PlayerActionFeedbackEvent(open ? Localization.LocalizationService.Text("Porta aberta","Door open") : Localization.LocalizationService.Text("Porta fechada","Door closed")));
             // A closed shop permits exit, then closes safely after the occupant clears the vane.
             if (open && _accessPolicy != null && !_accessPolicy.CanOpen(out _))
             {
@@ -240,6 +250,7 @@ namespace CindarsHope.World
                 throw new System.ArgumentException("Door presentation requires a renderer, box blocker, frames and positive timing.");
             foreach (var frame in closedToOpenFrames)
                 if (frame == null) throw new System.ArgumentException("Door presentation frames cannot be null.");
+            if (_leafRenderer != null && _leafRenderer != renderer) _leafRenderer.enabled = false;
             _leafRenderer = renderer;
             _closedToOpenFrames = closedToOpenFrames;
             _secondsPerFrame = secondsPerFrame;

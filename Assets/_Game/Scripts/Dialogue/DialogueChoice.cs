@@ -23,6 +23,7 @@ namespace CindarsHope.Dialogue
         }
 
         public string Label { get; set; }
+        public string Description { get; set; }
         public string ChoiceId { get; set; }
         public ChoiceActionType ActionType { get; set; } = ChoiceActionType.Neutral;
         public string TargetId { get; set; }

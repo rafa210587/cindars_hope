@@ -119,6 +119,7 @@ namespace CindarsHope.Save
         public float HungerFractionalDrainAccumulator;
         public int CurrentMana;
         public int MaxMana;
+        public MapWaypointSaveData MapWaypoint;
         public Vector2 PlayerPosition;
         public float Fatigue;
     }
@@ -127,6 +128,17 @@ namespace CindarsHope.Save
     [Serializable]
     public class FonteSaveData
     {
+        public CindarsHope.World.Altars.GodMarkSaveData Marks;
+        public string PaidRecoveryCorpseId;
+        public int LastEpilogueDay;
+        public int IthryndorHp;
+        public int FountainSealBarrier;
+        public bool IthryndorEncounterRequested;
+        public bool IthryndorBranchDone;
+        public bool SealNextTrap;
+        public int FonteCorruption;
+        public int ExposureRemaining;
+        public string ExposureFloor;
         public int FonteState;
         public List<int> UnlockedFunctions = new List<int>();
         public bool LivingWaterUnlocked;
@@ -159,6 +171,7 @@ namespace CindarsHope.Save
     public class StaminaSaveData
     {
         public int CurrentStamina;
+        public float FractionalStaminaSpent;
         public int MaxStamina;
     }
 

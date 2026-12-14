@@ -1,0 +1,154 @@
+{
+ "residents": [
+  {
+   "id": "npc_alaric",
+   "pt": "Vigia a entrada e confere quem passa.",
+   "en": "Watch the entrance and check who passes."
+  },
+  {
+   "id": "npc_brumdar",
+   "pt": "Confere o fio das ferramentas antes de entregá-las.",
+   "en": "Check the tool wire before you hand it over."
+  },
+  {
+   "id": "npc_corvus",
+   "pt": "Ouve quem chegou para uma consulta.",
+   "en": "Listen to who's here for an appointment."
+  },
+  {
+   "id": "npc_dagna",
+   "pt": "Compara a cor e o grão das amostras de pedra.",
+   "en": "Compares the color and grain of the stone samples."
+  },
+  {
+   "id": "npc_eiran",
+   "pt": "Espera o gato se aproximar antes de voltar a andar.",
+   "en": "Wait for the cat to get close before he walks again."
+  },
+  {
+   "id": "npc_gruta",
+   "pt": "Serve uma porção quente a quem chega.",
+   "en": "It's a hot portion to those who come."
+  },
+  {
+   "id": "npc_gurd",
+   "pt": "Verifica quais suportes precisam de reforço.",
+   "en": "Check which supports need backup."
+  },
+  {
+   "id": "npc_hess",
+   "pt": "Testa a flexibilidade de uma pele já curtida.",
+   "en": "Test the flexibility of a skin that is already tanned."
+  },
+  {
+   "id": "npc_hund",
+   "pt": "Para para ouvir antes de prosseguir a ronda.",
+   "en": "To listen before proceeding round."
+  },
+  {
+   "id": "npc_liora",
+   "pt": "Experimenta uma melodia e escuta seu eco.",
+   "en": "Try a melody and listen to its echo."
+  },
+  {
+   "id": "npc_maelor",
+   "pt": "Espera o movimento passar antes de seguir uma pista.",
+   "en": "Wait till the movement passes before following a lead."
+  },
+  {
+   "id": "npc_mara",
+   "pt": "Confere nomes e propriedades antes de assinar.",
+   "en": "Check names and properties before signing."
+  },
+  {
+   "id": "npc_mella",
+   "pt": "Separa um pão para quem ainda não comeu.",
+   "en": "Separate a loaf of bread for those who haven't eaten yet."
+  },
+  {
+   "id": "npc_mirela",
+   "pt": "Mede a costura no ponto que suporta mais peso.",
+   "en": "It measures the seam at the point that supports the most weight."
+  },
+  {
+   "id": "npc_nimble",
+   "pt": "Confere as medidas antes de aceitar a encomenda.",
+   "en": "Check the measures before accepting the order."
+  },
+  {
+   "id": "npc_orlan",
+   "pt": "Confere as chaves com o livro de hóspedes.",
+   "en": "Check the keys with the guest book."
+  },
+  {
+   "id": "npc_ozzra",
+   "pt": "Compara a cor das misturas antes de oferecê-las.",
+   "en": "Compare the color of the mixtures before offering them."
+  },
+  {
+   "id": "npc_pip",
+   "pt": "Leva a próxima carta sem perder de vista a saída.",
+   "en": "Take the next card without losing sight of the exit."
+  },
+  {
+   "id": "npc_renko",
+   "pt": "Avalia a oferta antes de dizer o preço.",
+   "en": "You can evaluate the offer before you say the price."
+  },
+  {
+   "id": "npc_sael",
+   "pt": "Observa a corrente e deixa a linha assentar.",
+   "en": "Watch the current and let the line settle."
+  },
+  {
+   "id": "npc_savra",
+   "pt": "Distingue a erva medicinal da variedade irritante.",
+   "en": "It distinguishes the medicinal herb from the irritant variety."
+  },
+  {
+   "id": "npc_sylveth",
+   "pt": "Testa a umidade da terra antes de mexer nas mudas.",
+   "en": "Test the moisture of the earth before you touch the seedlings."
+  },
+  {
+   "id": "npc_thalindra",
+   "pt": "Compara o relato da criatura com as fichas do arquivo.",
+   "en": "Compare the creature's report to the file files."
+  },
+  {
+   "id": "npc_tibbet",
+   "pt": "Cuida das velas e limpa o caminho das sepulturas.",
+   "en": "Take care of the candles and clear the way of the graves."
+  },
+  {
+   "id": "npc_tovin",
+   "pt": "Verifica assinatura e selo antes de liberar a licença.",
+   "en": "Check signature and seal before releasing the license."
+  },
+  {
+   "id": "npc_vaalara_wanderer_01",
+   "pt": "Estuda o caminho por onde chegaram os viajantes.",
+   "en": "He studies the way the travelers arrived."
+  },
+  {
+   "id": "npc_nymiriano",
+   "pt": "Escuta a água junto ao altar.",
+   "en": "Listen to the water by the altar."
+  },
+  {
+   "id": "npc_velorin",
+   "pt": "Escuta as demandas dos moradores antes do conselho.",
+   "en": "Listen to the demands of the residents before the council."
+  },
+  {
+   "id": "npc_yael",
+   "pt": "Espera uma abertura discreta antes de negociar.",
+   "en": "Wait for a discreet opening before you negotiate."
+  },
+  {
+   "id": "npc_zrix",
+   "pt": "Confere sinais de passagem antes de escolher o caminho.",
+   "en": "It checks signs of passage before choosing the path."
+  }
+ ]
+}

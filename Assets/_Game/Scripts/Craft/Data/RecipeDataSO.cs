@@ -29,6 +29,13 @@ namespace CindarsHope.Craft.Data
         // Vazio = sem gating de unlock (receitas atuais inalteradas). Quando preenchido, o craft só é aceito
         // se RecipeUnlockService.IsUnlocked(este slug) for true — receitas de tier alto começam bloqueadas.
         public string RequiredRecipeUnlockId;
+        public int ResearchStationLevel;
+        public int ResearchGold;
+        public bool AvailableAtAnyWorkshop;
+        public string ProcessingStationId;
+
+        public bool AcceptsStation(WorkshopType station) => station==RequiredStationType ||
+            (AvailableAtAnyWorkshop && station!=WorkshopType.None);
 
         public WorkshopType WorkshopType
         {

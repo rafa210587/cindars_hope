@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using CindarsHope.City.Services;
 using CindarsHope.Core;
 using CindarsHope.Core.Data;
 using CindarsHope.Core.Events;
@@ -37,8 +38,7 @@ namespace CindarsHope.Tests.EditMode.Farm
             if (_item != null) Object.DestroyImmediate(_item);
         }
 
-        [Test]
-        public void DepositFromInventory_TransfersExactLotsAndLeavesInvalidUnit()
+        private InventoryManager CreateInventoryWithBread()
         {
             _item = ScriptableObject.CreateInstance<ItemDataSO>();
             _item.Id = "item_bread";
@@ -52,6 +52,13 @@ namespace CindarsHope.Tests.EditMode.Farm
                 .Invoke(_database, null);
             var inventory = _host.AddComponent<InventoryManager>();
             inventory.Initialize(_database);
+            return inventory;
+        }
+
+        [Test]
+        public void DepositFromInventory_TransfersExactLotsAndLeavesInvalidUnit()
+        {
+            var inventory = CreateInventoryWithBread();
             var lots = ItemOriginLot.Purchased(3, 17);
             lots.Add(new ItemOriginLot(ItemOriginKind.Invalid, 1));
             Assert.That(inventory.TryAddItemWithLots("item_bread", 4, lots).Success, Is.True);
@@ -65,6 +72,95 @@ namespace CindarsHope.Tests.EditMode.Farm
             Assert.That(result.CreatedEntry.OriginLots[0].UnitPaidBasisGold, Is.EqualTo(5));
             Assert.That(result.CreatedEntry.OriginLots[1].UnitPaidBasisGold, Is.EqualTo(6));
             Assert.That(result.CreatedEntry.PricePreview, Is.EqualTo(14f));
+        }
+
+        [Test]
+        public void Manifest_PartialShipmentQuotesActualPendingAndPaysOnce()
+        {
+            var inventory = CreateInventoryWithBread();
+            var lots = new List<ItemOriginLot> { new ItemOriginLot(ItemOriginKind.Earned, 1) };
+            lots.AddRange(ItemOriginLot.Purchased(3, 17));
+            lots.Add(new ItemOriginLot(ItemOriginKind.Invalid, 1));
+            Assert.That(inventory.TryAddItemWithLots(_item.Id, 5, lots).Success, Is.True);
+            var originalRegistry = CityServiceAccess.OwnsServiceQuery;
+            CityServiceAccess.OwnsServiceQuery = _ => true;
+            try
+            {
+                _player.SetGold(0);
+                Assert.That(_shipping.Deposit(_item.Id, 2, 0, 20f).Success, Is.True);
+                Assert.That(_shipping.TryGetTomorrowTotal(out var pending), Is.True);
+                Assert.That(pending, Is.EqualTo(42));
+                Assert.That(_shipping.TryPreviewFromInventory(inventory, _item.Id, 5, out _), Is.False);
+                Assert.That(_shipping.TryPreviewFromInventory(inventory, _item.Id, 2, out var preview), Is.True);
+                Assert.That(preview.PaymentDay, Is.EqualTo(2));
+                Assert.That(preview.EligibleQuantity, Is.EqualTo(4));
+                Assert.That(preview.RemainingQuantity, Is.EqualTo(3)); // includes the retained invalid unit
+                Assert.That(preview.AddedGold, Is.EqualTo(25)); // earned 21 + one purchased unit capped at 4
+                Assert.That(preview.TotalGold, Is.EqualTo(67));
+                Assert.That(_shipping.PendingEntries.Count, Is.EqualTo(1));
+                Assert.That(inventory.GetAmount(_item.Id), Is.EqualTo(5));
+                Assert.That(_shipping.ConfirmPreview(inventory, preview).Success, Is.True);
+                Assert.That(_shipping.ConfirmPreview(inventory, preview).Success, Is.False);
+                Assert.That(inventory.GetAmount(_item.Id), Is.EqualTo(3));
+                Assert.That(_player.CurrentGold, Is.Zero);
+                _shipping.ProcessOvernight(1, _player);
+                Assert.That(_player.CurrentGold, Is.Zero);
+                _shipping.ProcessOvernight(2, _player);
+                _shipping.ProcessOvernight(2, _player);
+                Assert.That(_player.CurrentGold, Is.EqualTo(preview.TotalGold));
+                Assert.That(_shipping.TryGetTomorrowTotal(out var afterPayment), Is.True);
+                Assert.That(afterPayment, Is.Zero);
+            }
+            finally { CityServiceAccess.OwnsServiceQuery = originalRegistry; }
+        }
+
+        [Test]
+        public void ReturnPackedUnit_PreservesPurchasedLotAndReducesNextPayment()
+        {
+            var inventory=CreateInventoryWithBread();
+            Assert.That(inventory.TryAddItemWithLots(_item.Id,2,ItemOriginLot.Purchased(2,10)).Success);
+            Assert.That(_shipping.TryPreviewFromInventory(inventory,_item.Id,2,out var quote));
+            var deposit=_shipping.ConfirmPreview(inventory,quote);
+            Assert.That(deposit.Success);
+            var key=deposit.CreatedEntry.ShippingEntryId;
+            Assert.That(_shipping.TryReturnOne(inventory,key));
+            Assert.That(deposit.CreatedEntry.Quantity,Is.EqualTo(1));
+            Assert.That(_shipping.TryGetTomorrowTotal(out int partial));
+            Assert.That(partial*2,Is.EqualTo(quote.AddedGold));
+            Assert.That(_shipping.TryReturnOne(inventory,key));
+            Assert.That(_shipping.TryReturnOne(inventory,key),Is.False);
+            Assert.That(inventory.GetAmount(_item.Id),Is.EqualTo(2));
+            Assert.That(_shipping.TryPreviewFromInventory(inventory,_item.Id,2,out var again));
+            Assert.That(again.AddedGold,Is.EqualTo(quote.AddedGold));
+        }
+
+        [Test]
+        public void Manifest_RefusesChangedTotalOrChangedInventoryWithoutTransfer()
+        {
+            var inventory = CreateInventoryWithBread();
+            Assert.That(inventory.TryAddItem(_item.Id, 4).Success, Is.True);
+            Assert.That(_shipping.TryPreviewFromInventory(inventory, _item.Id, 2, out var preview), Is.True);
+            Assert.That(_shipping.Deposit(_item.Id, 1, 0, 20f).Success, Is.True);
+            Assert.That(_shipping.ConfirmPreview(inventory, preview).Success, Is.False);
+            Assert.That(inventory.GetAmount(_item.Id), Is.EqualTo(4));
+            Assert.That(_shipping.TryPreviewFromInventory(inventory, _item.Id, 2, out preview), Is.True);
+            Assert.That(inventory.TryAddItem(_item.Id, 1).Success, Is.True);
+            Assert.That(_shipping.ConfirmPreview(inventory, preview).Success, Is.False);
+            Assert.That(inventory.GetAmount(_item.Id), Is.EqualTo(5));
+            Assert.That(_shipping.PendingEntries.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Manifest_RejectsProtectedItemsAndInvalidQuantities()
+        {
+            var inventory = CreateInventoryWithBread();
+            Assert.That(inventory.TryAddItem(_item.Id, 4).Success, Is.True);
+            Assert.That(_shipping.TryPreviewFromInventory(inventory, _item.Id, 0, out _), Is.False);
+            Assert.That(_shipping.TryPreviewFromInventory(inventory, _item.Id, 5, out _), Is.False);
+            _item.Category = ItemCategory.Quest;
+            Assert.That(_shipping.TryPreviewFromInventory(inventory, _item.Id, 1, out _), Is.False);
+            Assert.That(inventory.GetAmount(_item.Id), Is.EqualTo(4));
+            Assert.That(_shipping.PendingEntries, Is.Empty);
         }
 
         [Test]

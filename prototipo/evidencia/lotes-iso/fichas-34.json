@@ -1,0 +1,191 @@
+[
+  {
+    "id": "enemy_rotcap_cluster",
+    "nome": "Rotcap Cluster",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "tendril",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.6480000000000001,
+    "acoes": [
+      {
+        "id": "action_rotcap_cluster_melee",
+        "row": 4,
+        "kind": 9,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_rotcap_cluster_special",
+        "row": 5,
+        "kind": 12,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Plant — Small/Control — GuardStationary — estouro de esporos (nuvem de veneno) — fogo — colônia que toma corredores; hazard estacionário que cobre packs fúngicos.",
+    "ataque": "atk_nova toxic raio 1.5  ·  Estouro Final — morte volátil toxic",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L181",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L262"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/rotcap_cluster.png",
+    "ref": 141
+  },
+  {
+    "id": "enemy_ruin_warden",
+    "nome": "Ruin Warden",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_protect_anchor",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_ruin_warden_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ruin_warden_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: ProtectAnchor 1.8 t/s Narração: maior, mais antigo e mais teimoso que a Sentry. Guarda portas que não levam mais a lugar nenhum — ou que ainda levam, o que explicaria o zelo.\nAtaques: Sweep (180°); Anchor Pulse (puxa intrusos 2 tiles na direção do núcleo).\nDefesas: como a Sentry; o núcleo fica nas COSTAS (flanqueio é a resposta).\nComportamento: nunca abandona a âncora; desativa se o núcleo da sala receber Purify.",
+    "ataque": "atk_slam (Varredura 180°)  ·  Pulso da Âncora — puxa o player 2 tiles (delta pull)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L682",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L324"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ruin_warden.png",
+    "ref": 142
+  },
+  {
+    "id": "enemy_rune_sentry_mk2",
+    "nome": "Rune Sentry Mk.II",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_rune_sentry_mk2_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_rune_sentry_mk2_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_rune_sentry_mk2_special",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Construct — Medium/Ranged — GuardStationary — varredura de feixe rúnico — relâmpago/EMP — sentinela de Elyndor que nunca soube que o império caiu; torre de fogo de cobertura.",
+    "ataque": "atk_cast (burst pós-scan 3s)  ·  Varredura Rúnica — atk_cast beam em linha",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L250",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L326"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/rune_sentry_mk2.png",
+    "ref": 143
+  },
+  {
+    "id": "enemy_rune_shard",
+    "nome": "Lasca Rúnica",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "hover",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.7047,
+    "acoes": [
+      {
+        "id": "action_rune_sentry_mk2_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_rune_sentry_mk2_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_rune_sentry_mk2_special",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Rune Shard foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cast (feixe rúnico)  ·  Sobrecarga Rúnica — atk_nova lightning raio 2.5",
+    "desenho": "Fragmento de pedra/cristal que flutua e orbita. Forma irregular — não é um cubo nem uma esfera, é literalmente um pedaço de algo maior que quebrou. Runa gravada em uma das faces, brilhando com luz arcana azul-roxo. Múltiplas lascas geralmente aparecem juntas orbitando um ponto. Idle: giro lento. Ataque: disparo em linha reta a alta velocidade.\n\nCores:\n- Pedra: cinza-médio #7A7888\n- Runa brilhante: azul-roxo #6050C0\n- Brilho ao redor: halo roxo suave",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1712",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L279",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L168"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/rune_shard.png",
+    "ref": 144
+  }
+]

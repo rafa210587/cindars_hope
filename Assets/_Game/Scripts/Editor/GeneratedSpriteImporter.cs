@@ -40,6 +40,10 @@ namespace CindarsHope.Editor
         {
             var p = assetPath.Replace('\\', '/');
             if (!p.StartsWith(Root) && !p.StartsWith(ResourcesRoot) && !p.StartsWith(PlayerSpritesRoot)) return;
+            // The farm composition owns its registered atlas rectangles, pivots and physical pixel scale.
+            if(p.StartsWith(Root+"PrototypeFarm/",System.StringComparison.Ordinal) ||
+                p.StartsWith("Assets/_Game/Art/Generated/World/PrototypeTown/",System.StringComparison.Ordinal) ||
+                p.StartsWith("Assets/_Game/Art/Generated/World/PrototypeTownInteriors/",System.StringComparison.Ordinal))return;
 
             var imp = (TextureImporter)assetImporter;
             imp.textureType = TextureImporterType.Sprite;

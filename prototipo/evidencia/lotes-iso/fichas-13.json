@@ -1,0 +1,200 @@
+[
+  {
+    "id": "enemy_drow_arcane_adept",
+    "nome": "Drow Conjurador Lunar",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "mantle",
+    "movimento": "movement_caster_keep_away",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_veilkin_witch_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_witch_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_witch_special",
+        "row": 6,
+        "kind": 10,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Drow Arcane Adept foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cast (projétil lunar, windup lento e forte)  ·  Salva Lunar — 3 projéteis em leque (ComboHits ranged)",
+    "desenho": "Drow caster — menos atlético que o guerreiro, mais elegante. Manto azul-prateado-escuro que flui. Segura um foco mágico — cristal ou orbe que brilha com luz lunar fria. Mãos rodeadas de energia azul-prata quando conjura. Postura ereta, quase arrogante.\n\nCores:\n- Manto: azul-muito-escuro #101828 / detalhes: prata #A0A8C0\n- Energia mágica: azul-lunar #6090D0 com brilho #B0D0F0\n- Foco/cristal: branco-azulado pulsante #C0D8F0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1836",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L128"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/drow_arcane_adept.png",
+    "ref": 53
+  },
+  {
+    "id": "enemy_drow_shadow_warden",
+    "nome": "Guardião das Sombras Drow",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_veilkin_voidknight_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_veilkin_voidknight_special",
+        "row": 5,
+        "kind": 8,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "wardenBash",
+        "row": 6,
+        "kind": 0,
+        "element": "physical",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "wardenCleave",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Drow Shadow Warden foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cleave (mace espiculada)  ·  Encontrão do Véu — atk_bash knockback 3 tiles + Stun 0.5s",
+    "desenho": "Silhueta: drow robusto e blindado (mais pesado que a Lâmina Sombria), escudo escuro e maça/lâmina.\nCores: pele cinza-violácea, cabelo branco, prata-escuro, manto negro, olhos vermelhos.\nAnimações: postura de guarda, bash de escudo, golpe pesado, cobrir aliado.\nLeitura: defensor de linha — protege casters atrás.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L459",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L129"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/drow_shadow_warden.png",
+    "ref": 54
+  },
+  {
+    "id": "enemy_duergar_frostdelver",
+    "nome": "Escavador Duergar do Gelo",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_gravedelver_warder_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_warder_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Duergar Frostdelver foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cleave (picareta pesada)  ·  Crescer da Pedra — atk_buff: +25% escala visual e +50% dano por 6s",
+    "desenho": "Anão subterrâneo — parente distante dos anões da superfície, mas sem a cultura deles. Corpo robusto e baixo, pele cinza-azulada fria. Barba longa com gelo preso nela — mechas congeladas formando picos. Usa picareta pesada como arma e ferramenta. Armadura de placas laminadas de pedra e gelo fundidos.\n\nCores:\n- Pele: cinza-azulado #7080A0 / luz: #90A0C0\n- Barba: branco-gelo #D0E0F0 com pontas azuladas #80A0D0\n- Armadura: pedra escura #404858 com gelo #8AAAC0\n- Picareta: metal frio #607080",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1407",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L214",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L130"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/duergar_frostdelver.png",
+    "ref": 56
+  },
+  {
+    "id": "enemy_duergar_shieldbreaker",
+    "nome": "Quebra-Escudo Duergar",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_gravedelver_warder_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_warder_special",
+        "row": 5,
+        "kind": 4,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Duergar Shieldbreaker foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slam (marreta)  ·  Quebra-Guarda — DebuffStrike: dano de postura dobrado, quebra Block do player (interage com F27)",
+    "desenho": "Variante especializada do Duergar, maior e mais brutal. Escudo rachado — o seu próprio — carregado no braço esquerdo, não como defesa mas como arma (golpeia com a borda quebrada). Martelo curto mas pesado na direita. Silhueta mais larga que o Escavador, postura defensiva mesmo avançando. Barba menor, mais prática. Armadura com amassados — resultado de batalhas contra outros escudos.\n\nCores:\n- Pele: cinza-azulado frio #6070A0\n- Escudo rachado: metal escuro #404858 com rachaduras #202830\n- Martelo: ferro escuro #505860\n- Armadura: pedra-gelo fria #5060A0",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1472",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L217",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L131"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/duergar_shieldbreaker.png",
+    "ref": 57
+  }
+]

@@ -1,0 +1,174 @@
+/* Coordenadas em pixels da pintura de Cindar’s Hope (1250 × 833).
+   Cada endereço usa a mesma folha para desenho, interação e retorno à rua. */
+(() => {
+  'use strict';
+  const rows = [
+    // endereço, nome, folha (x,y,largura,altura), calçada (y), porta de anexo
+    ['Temple','Templo',390,174,20,40,227],
+    ['Chamber','Câmara',857,187,24,37,236],
+    ['Registry','Registro',808,188,14,29,226,true],
+    ['Archive','Arquivo',316,180,14,29,218,true],
+    ['Inn','Pousada',181,344,17,28,381],
+    ['CarvalhoTorto','Carvalho Torto',144,338,15,29,378,true],
+    ['Blacksmith','Ferraria',1096,347,18,32,392],
+    ['AlchemyLab','Alquimia',839,381,16,30,425],
+    ['MarketHall','Mercado',335,301,13,23,336],
+    ['Bakery','Padaria',444,344,14,31,383,true],
+    ['Pip','Casa de Pip',465,541,13,26,578],
+    ['Tovin','Casa de Tovin',569,547,13,24,582],
+    ['Manor','Solar',732,524,15,26,570],
+    ['Dagna','Casa de Dagna',907,545,13,24,586],
+    ['Tannery','Curtume',991,507,14,26,546,true],
+    ['AnimalYard','Curral',1104,528,15,26,566,true],
+    ['Fishery','Peixaria',229,537,15,23,568],
+    ['Workshop','Oficina',984,347,14,31,389,true],
+    ['Residential_1','Residência I',721,637,15,26,673],
+    ['Residential_2','Residência II',922,650,13,26,691],
+    ['Residential_3','Residência III',855,537,14,27,578,true],
+    ['Residential_4','Residência IV',697,521,14,27,561,true],
+    ['Prison','Prisão',921,188,14,29,226,true],
+    ['GateKeeper','Posto da guarda',633,704,18,25,741]
+  ];
+  // O marco fica na calçada original. A folha cresce para cima a partir da soleira.
+  const entries = rows.map(([id,label,x,y,w,h,sidewalk,inset])=>{
+    const original=id==='Fishery';
+    const passageHeight=original?h:Math.max(h,37),passageWidth=original?w:Math.max(w,Math.round(w*passageHeight/h),19);
+    return {id,label,x:(x+w/2)/1250,y:sidewalk/833,inset:!!inset,
+      leaf:[x+(w-passageWidth)/2,y+h-passageHeight,passageWidth,passageHeight],
+      source:inset?[181,344,17,28]:[x,y,w,h]};
+  });
+  const byId=Object.fromEntries(entries.map(e=>[e.id,e]));
+  // Apenas a alvenaria no nível dos pés é sólida. Beirais ficam no passe visual.
+  const bases=[
+    [299,163,484,209],[790,168,946,218],[112,315,212,366],[311,308,352,326],
+    // Paredes das oficinas novas: o forno e a estufa ocupam as alas laterais.
+    [398,345,492,375],[795,365,904,413],[970,334,1005,378],[1050,333,1145,378],
+    [443,520,494,564],[544,525,608,569],[682,502,766,547],[842,526,934,565],
+    [978,494,1026,531],[1074,511,1134,553],[224,508,273,562],[692,611,756,660],
+    [902,625,959,674],
+    // Fundos das duas jardineiras de Dagna. O caminho passa diante das bordas.
+    [894,578,901,582],[924,578,931,582]
+  ];
+  // A cerca fecha a horta a oeste. O acesso dos fundos contorna pelo poço a leste.
+  const shop=byId.Residential_2;
+  const alley=[[shop.x,shop.y],...[[930,690],[950,690],[965,687],[981,682],[994,675],[1009,666],
+    [1013,651],[1008,637],[996,621],[987,606],[986,594],[977,588],[960,585],[938,584]]
+    .map(([x,y])=>[x/1250,y/833])];
+  const pathBehindRenko=[...alley,...alley.slice(1,-1).reverse()];
+  const fence=[[850,604],[870,601],[920,602],[958,597],[976,611],[990,632],[1001,653],[996,668],
+    [981,675],[949,683],[944,673],[915,673],[914,688],[889,681],[854,668]];
+  function insideShopFence(x,y){
+    if(x<850||x>1001||y<593||y>688)return false;
+    let inside=false;
+    for(let i=0,j=fence.length-1;i<fence.length;j=i++){
+      const [ax,ay]=fence[i],[bx,by]=fence[j];
+      if((ay>y)!==(by>y)&&x<ax+(bx-ax)*(y-ay)/(by-ay))inside=!inside;
+    }
+    return inside;
+  }
+  // A posição no chão acompanha os caixotes e os pés dos postes; o toldo se projeta sobre a rua.
+  const stallFootprints={
+    azul:[[264,374],[305,361],[311,366],[311,380],[281,392],[264,385]],
+    verde:[[337,385],[377,374],[388,380],[388,397],[368,406],[349,410],[334,404]],
+    vermelha:[[226,419],[248,410],[272,418],[273,435],[249,442],[225,433]],
+    dupla:[[346,439],[394,422],[410,424],[422,418],[423,433],[403,445],[370,459],[346,452]]
+  };
+  const stalls=Object.values(stallFootprints);
+  const flowerBed=[[304,464],[309,451],[322,447],[340,444],[352,448],[363,459],[362,469],[334,471],[315,469]];
+  // Mercadoria apoiada no chão, além da borda do balcão vermelho.
+  const marketCrate=[[264,435],[271,431],[280,434],[281,440],[274,445],[265,442]];
+  const marketBaskets=[[277,425],[283,422],[288,423],[289,427],[287,431],[282,433],[277,431]];
+  const blueBarrel=[[305,389],[311,388],[313,389],[312,392],[309,394],[305,393]];
+  const displayBases=[...stalls,marketCrate,marketBaskets,blueBarrel,flowerBed];
+  const stallBounds=displayBases.map(poly=>[Math.min(...poly.map(p=>p[0])),Math.min(...poly.map(p=>p[1])),
+    Math.max(...poly.map(p=>p[0])),Math.max(...poly.map(p=>p[1]))]);
+  function soleHitsStall(x,y,rx,ry){
+    return displayBases.some((poly,index)=>{
+      const [l,t,r,b]=stallBounds[index];
+      if(x<l-rx||x>r+rx||y<t-ry||y>b+ry)return false;
+      let inside=false;
+      for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+        const [ax,ay]=poly[j],[bx,by]=poly[i];
+        if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;
+        const dx=(bx-ax)/rx,dy=(by-ay)/ry,vx=(x-ax)/rx,vy=(y-ay)/ry;
+        const u=Math.max(0,Math.min(1,(vx*dx+vy*dy)/(dx*dx+dy*dy)));
+        if((vx-u*dx)**2+(vy-u*dy)**2<1)return true;
+      }
+      return inside;
+    });
+  }
+  const marketLanes=[
+    [[342,336],[321,348],[319,369],[319,385],[308,399],[309,426],[309,445]],
+    [[319,385],[330,395],[333,408],[346,415],[373,415],[397,404]],
+    [[308,399],[286,395],[273,394],[251,394],[234,389]],
+    [[309,445],[309,426],[331,415],[346,415]],
+    [[319,369],[330,361],[352,361],[386,372]],
+    [[341,348],[338,367],[337,384],[331,402],[322,422],[313,443]]
+  ].map(chain=>chain.map(([x,y])=>[x/1250,y/833]));
+  function supportedBy(outline,x,y,rx,ry){
+    function inside(px,py){
+      let hit=false;
+      for(let i=0,j=outline.length-1;i<outline.length;j=i++){
+        const [a,b]=outline[i],[c,d]=outline[j];
+        if((b>py)!==(d>py)&&px<a+(c-a)*(py-b)/(d-b))hit=!hit;
+      }
+      return hit;
+    }
+    return inside(x-rx,y)&&inside(x+rx,y)&&inside(x,y-ry)&&inside(x,y+ry);
+  }
+  // Degraus na margem norte desembocam no braço superior do cais de trabalho.
+  const fishBridge={
+    access:[[260,450],[248,452],[235,456],[221,462],[207,469],[193,476],
+      [183,483],[175,490],[178,500],[181,511],[186,522],[188,533],[191,547],
+      [196,554],[207,560],[216,568],[226,574],[236.5,574],[236.5,568]],
+    degraus:[[267,447],[245,448],[231,451],[218,456],[202,464],[188,471],
+      [177,478],[167,486],[165,494],[170,503],[172,514],[177,524],[179,534],
+      [174,546],[172,553],[189,556],[197,546],[200,536],[198,525],[193,515],
+      [189,505],[185,495],[185,490],[190,484],[199,479],[213,472],[225,466],
+      [240,460],[256,457],[269,454]],
+    // Nesta margem os pés precisam de madeira ou pedra mesmo que uma rota
+    // ampla da feira passe perto. A boca da escada se sobrepõe à rua.
+    margem:[[110,480],[207,448],[229,441],[246,446],[255,455],[245,483],
+      [224,518],[226,535],[279,561],[281,604],[271,639],[116,639]],
+    postes:[[132,569],[149,580],[168,591],[188,602],[207,612],[225,622],[241,618],[257,613],
+      [149,559],[168,552],[184,546],[200,539]],
+    naMargem(x,y){return x>=110&&x<=281&&y>=441&&y<=639&&supportedBy(this.margem,x,y,0,0);},
+    obstaculo(x,y,rx,ry){
+      const toca=(cx,cy,a,b)=>((x-cx)/(rx+a))**2+((y-cy)/(ry+b))**2<1;
+      return this.postes.some(([cx,cy])=>toca(cx,cy,1.8,1.2))||
+        toca(215,614,3,1.8)||toca(244,611,3.6,1.4);
+    },
+    // O piso acompanha a parede da peixaria e a borda elevada sobre o canal da roda.
+    dockOutline:[[130,566],[166,550],[198,538],[202,540],[204,547],[219,554],
+      [238,562],[246,566],[261,574],[270,568],[270,572],[236,601],[236,604],
+      [248,606],[261,608],[261,617],[227,628],[196,612],[169,596],[148,583],[130,575]],
+    onDock(x,y,rx,ry){return supportedBy(this.dockOutline,x,y,rx,ry);},
+    supports(x,y,rx,ry){
+      return x>=164&&x<=269&&y>=447&&y<=556&&supportedBy(this.degraus,x,y,rx,ry);
+    }
+  };
+  // Calçada transversal em frente à alquimia, desembocando na rua das oficinas.
+  const workshopSections=[[786,417,435],[800,425,445],[815,431,448],
+    [836,433,450],[875,434,450],[904,431,449],[916,429,447],[937,431,449]];
+  const workshopStreet=[];
+  for(let i=1;i<workshopSections.length;i++){
+    const [a,...start]=workshopSections[i-1],[b,...end]=workshopSections[i];
+    for(let x=a;x<=b;x++)workshopStreet[x]=start.map((v,k)=>Math.round(v+(end[k]-v)*(x-a)/(b-a)));
+  }
+  function onWorkshopStreet(x,y,ry){
+    const row=workshopStreet[Math.round(x)];
+    return !!row&&y>=row[0]+ry&&y<=row[1]-ry;
+  }
+  function workshopCurb(x,y,ry){
+    const row=workshopStreet[Math.round(x)];
+    if(!row)return false;
+    const [top,bottom]=row;
+    if(x>=814&&x<=908&&y>bottom-ry&&y<bottom+8)return true;
+    const garden=(x>=815&&x<=831)||(x>=862&&x<=896);
+    return garden&&y>top-5&&y<top+ry;
+  }
+  const feira={x:.278,y:.504};
+  const api={feira,workshopStreet,onWorkshopStreet,workshopCurb,fishBridge,entries,byId,bases,stalls,soleHitsStall,marketLanes,pathBehindRenko,insideShopFence};
+  globalThis.EnderecosCidade=api;
+  if(typeof module!=='undefined')module.exports=api;
+})();

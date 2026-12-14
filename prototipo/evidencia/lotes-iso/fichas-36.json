@@ -1,0 +1,170 @@
+[
+  {
+    "id": "enemy_sealed_observer",
+    "nome": "Sealed Observer",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "hover",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.662418,
+    "acoes": [
+      {
+        "id": "action_sealed_observer_melee",
+        "row": 4,
+        "kind": 12,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_sealed_observer_special",
+        "row": 5,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Construct — Large/Guard — GuardStationary — pulso de julgamento (sentinela Nymiriana não-corrompida; pode poupar) — imune a corrupção — vigia feito por Anya que ainda mantém o posto; guarda neutro/condicional.",
+    "ataque": "atk_bash (empurrão de aviso; NÃO-agressivo por padrão)  ·  Pulso de Julgamento — atk_nova condicional (só se agredido/item corrupto)",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L304",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L369"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/sealed_observer.png",
+    "ref": 149
+  },
+  {
+    "id": "enemy_shadow_sentinel",
+    "nome": "Sentinela das Sombras",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_silence_warden_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_silence_warden_special",
+        "row": 5,
+        "kind": 9,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Shadow Sentinel foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (sombra)  ·  Feixe-Olho — atk_cast perfurante de longo alcance (range 7)",
+    "desenho": "Silhueta: guardião alto de sombra sólida, núcleo escuro exposto no peito.\nCores: preto-fosco, cinza-sombra, núcleo roxo-frio.\nAnimações: idle imóvel, despertar, sweep amplo, núcleo abre (vulnerável).\nLeitura: tank — só vulnerável com o núcleo exposto.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L449",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L170"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/shadow_sentinel.png",
+    "ref": 150
+  },
+  {
+    "id": "enemy_silence_warden",
+    "nome": "Silence Warden",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_protect_anchor",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_silence_warden_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_silence_warden_special",
+        "row": 5,
+        "kind": 9,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: ProtectAnchor 2.0 t/s Narração: um construct NYMIRIANO — não corrompido, apenas fiel. As runas tribais no peito dele acendem diante de Água Viva, e por um momento a caverna inteira parece... aliviada.\nAtaques: Judgement Sweep; Sealing Pulse (silencia magia 2.5s).\nDefesas: fraco contra Lightning.\nComportamento: para de atacar se o jogador carrega Água Viva (quest secreta scq_warden_offering; liga o Ato 3 e o NPC nymiriano).",
+    "ataque": "atk_slam (Varredura do Julgamento)  ·  Pulso Selante — atk_nova que silencia 2.5s (delta silence); para de atacar se o player carrega Água Viva",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L894",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L364"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/silence_warden.png",
+    "ref": 151
+  },
+  {
+    "id": "enemy_spore_amalgam",
+    "nome": "Spore Amalgam",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "tendril",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.6480000000000001,
+    "acoes": [
+      {
+        "id": "action_spore_amalgam_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_spore_amalgam_special",
+        "row": 5,
+        "kind": 12,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Aberration — Medium/Tank — TankSlowPush — engolfar + lentidão — fogo/radiante — fusão sem mente de coisas mortas que transbordou; bruto de pressão em packs fúngicos densos.",
+    "ataque": "atk_slam (engolfar)  ·  Engolfo — DebuffStrike Slow",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L196",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L267"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/spore_amalgam.png",
+    "ref": 152
+  }
+]

@@ -4,7 +4,7 @@ namespace CindarsHope.Farm.Processing
 {
     /// <summary>
     /// fable_55 — catálogo canônico (em código, v1) das 2 receitas de processamento físico da
-    /// fazenda. Números do ITEM_CATALOG §5: goat_milk ×2 → goat_cheese (1 dia) na queijaria;
+    /// fazenda. Números do ITEM_CATALOG §5: goat_milk ×1 → goat_cheese (1 dia) na queijaria;
     /// grape ×5 → vale_wine (2 dias) no barril. IDs de item confirmados no CanonicalItemCatalog
     /// (F32): item_animal_goat_milk, item_consumable_food_goat_cheese, item_crop_brigandini_grape,
     /// item_consumable_food_vale_wine.
@@ -50,13 +50,13 @@ namespace CindarsHope.Farm.Processing
             {
                 new ProcessingRecipe(
                     RecipeGoatCheeseId, StationCheesePressId,
-                    ItemGoatMilkId, 2,
+                    ItemGoatMilkId, 1,
                     ItemGoatCheeseId, 1,
                     1),
                 new ProcessingRecipe(
                     RecipeValeWineId, StationWineBarrelId,
                     ItemGrapeId, 5,
-                    ItemValeWineId, 1,
+                    ItemValeWineId, 3,
                     2),
             };
         }

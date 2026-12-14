@@ -10,7 +10,7 @@ using UnityEngine;
 namespace CindarsHope.Skills
 {
     [DisallowMultipleComponent]
-    public class SkillTreeManager : MonoBehaviour, ISkillTreeRuntime
+    public partial class SkillTreeManager : MonoBehaviour, ISkillTreeRuntime
     {
         private const string RuntimeCatalogResourcePath = "Skills/SkillRuntimeCatalogRegistry";
         // arch: Core|Skills (spec_arch_core_skills_cycle_reduction_v34) — self-registro estatico

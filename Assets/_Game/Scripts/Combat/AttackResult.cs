@@ -2,15 +2,16 @@ namespace CindarsHope.Combat
 {
     public class AttackResult
     {
+        public float RecoverySeconds { get; private set; }
         public bool Success { get; private set; }
         public string ErrorCode { get; private set; }
         public string Message { get; private set; }
 
         private AttackResult() { }
 
-        public static AttackResult CreateSuccess()
+        public static AttackResult CreateSuccess(float recoverySeconds = 0f)
         {
-            return new AttackResult { Success = true };
+            return new AttackResult { Success = true, RecoverySeconds = recoverySeconds };
         }
 
         public static AttackResult CreateError(string errorCode, string message = null)

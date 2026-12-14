@@ -1,0 +1,190 @@
+[
+  {
+    "id": "enemy_goblin_urudakh_trapper",
+    "nome": "Armeiro Uru'dakh",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_goblin_shredder_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_goblin_shredder_special",
+        "row": 5,
+        "kind": 8,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Goblin Urudakh Trapper foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_throw (dardo)  ·  Armadilha de Raiz — DebuffStrike ranged, aplica Root 1.5s",
+    "desenho": "Goblin mais inteligente que o Grash'naar. Usa máscara parcial de couro cobrindo metade do rosto. Nas costas, uma estrutura de armadilhas — arminhas de metal pequenas visíveis como silhueta na costas. Mais robusto que o saqueador. Tom de pele mais escuro, marcas de guerra pintadas.\n\nCores:\n- Pele: verde-escuro #5A7A48\n- Máscara: couro preto #2A1A10\n- Armadilhas (metal): cinza-azulado #607080\n- Marcas de guerra: vermelho #A02010",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1263",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L167",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L117"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/goblin_urudakh_trapper.png",
+    "ref": 88
+  },
+  {
+    "id": "enemy_goblin_warchief",
+    "nome": "Goblin Warchief",
+    "chefe": false,
+    "mini": true,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_pack_leader",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_goblin_warchief_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_goblin_warchief_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: PackLeader 3.6 t/s Narração: a prova de que os goblins têm civilização: este unificou a banda com tática, mérito — e um ritual de duelo que ele honra mais que a própria vida. *(Liga com o goblin visitante da fazenda — decisão Q1.1.)*\nAtaques: Command Volley (o pack atira em uníssono); Duel Challenge (1v1 ritual — o pack PARA de atacar se o desafio for aceito).\nDefesas: elite com pack de 6.\nComportamento: aceitar e VENCER o duelo sem que o pack morra rende a quest secreta scq_goblin_truce (banda neutra por 1 run).",
+    "ataque": "atk_slash  ·  S1 Salva Comandada — pack atira em volley · S2 Desafio de Duelo — ritual 1v1 (liga à quest scq_goblin_truce)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L822",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L354"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/goblin_warchief.png",
+    "ref": 89
+  },
+  {
+    "id": "enemy_gravedelver_artificer_lord",
+    "nome": "Gravedelver Artificer Lord",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_boss_arena_control",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_gravedelver_artificer_lord_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_artificer_lord_special",
+        "row": 5,
+        "kind": 10,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "artificerOverload",
+        "row": 6,
+        "kind": 3,
+        "element": "lightning",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BossArenaControl Narração: o senhor dos exilados, vestindo uma exo-forja que Khaz Baruk teria orgulho de banir. Ele não serve ao culto — *cobra* dele, e o aluguel é o portão.\nFases: F1 martelo + 2 torretas; F2 (66%) exo-armadura a vapor (posture ×2, mais lento); F3 (33%) sobrecarga — a arena se eletrifica em faixas e a exo entra em ShockOverloaded por ciclo (janela).\nDefesas: fraco contra Lightning. Drops (first-kill): receita Mithril Work.",
+    "ataque": "atk_slam (martelo)  ·  F1 Torretas atk_summon ×2 · F2 (66%) Exo-Armadura a Vapor atk_buff · F3 (33%) Sobrecarga — arena eletrificada por zonas",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L716",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L334"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gravedelver_artificer_lord.png",
+    "ref": 90
+  },
+  {
+    "id": "enemy_gravedelver_crossbowman",
+    "nome": "Gravedelver Crossbowman",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_kite_ranged",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_gravedelver_crossbowman_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_crossbowman_ranged",
+        "row": 5,
+        "kind": 1,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_gravedelver_crossbowman_special",
+        "row": 6,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: KiteRanged 2.6 t/s Narração: anões-fundos exilados de Khaz Baruk que venderam a mira a quem pagasse — hoje, ao culto. A disciplina deles sobreviveu à honra.\nAtaques: Heavy Bolt (recarga 1.0s, projétil 7 t/s, posture +30%).\nDefesas: bem blindado (DEF 3); fraco contra Lightning e flanqueio.\nComportamento: linha de tiro disciplinada; recarrega atrás de cobertura.",
+    "ataque": "atk_bow (besta)  ·  Virote Pesado — projétil forte, posture +30%, recarga atrás de cobertura",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L316",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L259"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/gravedelver_crossbowman.png",
+    "ref": 91
+  }
+]

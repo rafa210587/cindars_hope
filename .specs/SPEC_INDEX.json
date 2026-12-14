@@ -55,6 +55,17 @@
     "path": ".specs/a_implementar/fable/fable_85_spec_player_heavy_archetype_art_integration.md"
   },
   {
+    "id": "spec_bau_pilhas_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Baú da casa de Vaalara",
+    "path": ".specs/a_implementar/spec_bau_pilhas_vaalara_v1.md"
+  },
+  {
     "id": "spec_cave_biome_art_profiles_runtime",
     "bucket": "Fila",
     "status": "A implementar",
@@ -130,6 +141,17 @@
     "domain": "Cross-cutting (Farm, Quests, UI, World, City, Loot, Core, Save, Cave)",
     "title": "SPEC — Remoção de Código Morto (Lote 2: 15 arquivos + 4 eventos)",
     "path": ".specs/a_implementar/spec_codex_12_dead_code_removal_batch2.md"
+  },
+  {
+    "id": "spec_diario_missoes_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Diário de missões de Vaalara",
+    "path": ".specs/a_implementar/spec_diario_missoes_vaalara_v1.md"
   },
   {
     "id": "spec_enemy_attack_kits_v1",
@@ -363,6 +385,28 @@
     "path": ".specs/a_implementar/spec_farmer_animation_visual_revision_v1.md"
   },
   {
+    "id": "spec_ficha_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Ficha de personagem de Vaalara",
+    "path": ".specs/a_implementar/spec_ficha_vaalara_v1.md"
+  },
+  {
+    "id": "spec_habilidades_previa_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Habilidades de Vaalara",
+    "path": ".specs/a_implementar/spec_habilidades_previa_vaalara_v1.md"
+  },
+  {
     "id": "spec_inventory_operations_and_action_readiness_v1",
     "bucket": "Fila",
     "status": "CODE_COMPLETE",
@@ -372,6 +416,61 @@
     "domain": "",
     "title": "SPEC — Operações de slots e prontidão das ações de inventário",
     "path": ".specs/a_implementar/spec_inventory_operations_and_action_readiness_v1.md"
+  },
+  {
+    "id": "spec_manifesto_remessas_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Manifesto de remessas de Vaalara",
+    "path": ".specs/a_implementar/spec_manifesto_remessas_vaalara_v1.md"
+  },
+  {
+    "id": "spec_mapa_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Mapa de Vaalara",
+    "path": ".specs/a_implementar/spec_mapa_vaalara_v1.md"
+  },
+  {
+    "id": "spec_mochila_bilingue_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Mochila de Vaalara e idioma do jogo",
+    "path": ".specs/a_implementar/spec_mochila_bilingue_vaalara_v1.md"
+  },
+  {
+    "id": "spec_oficina_receitas_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Oficina de Vaalara",
+    "path": ".specs/a_implementar/spec_oficina_receitas_vaalara_v1.md"
+  },
+  {
+    "id": "spec_paridade_telas_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Paridade de interface com o protótipo de Vaalara",
+    "path": ".specs/a_implementar/spec_paridade_telas_vaalara_v1.md"
   },
   {
     "id": "spec_playtest_cave_render_artifacts_v1",
@@ -504,6 +603,17 @@
     "domain": "Harness / Art workflows",
     "title": "Harness progressivo e workflows de arte",
     "path": ".specs/a_implementar/spec_progressive_harness_visual_workflows_v1.md"
+  },
+  {
+    "id": "spec_prototipo_navegador_integral_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Cindar’s Hope jogável no navegador",
+    "path": ".specs/a_implementar/spec_prototipo_navegador_integral_v1.md"
   },
   {
     "id": "spec_semantic_navigation_pilot_v1",
@@ -944,6 +1054,17 @@
     "domain": "",
     "title": "SPEC — Resultados confiáveis de validação e testes úteis",
     "path": ".specs/a_implementar/spec_validation_outcomes_and_test_cleanup_v1.md"
+  },
+  {
+    "id": "spec_venda_pilhas_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Venda por pilha na loja de Vaalara",
+    "path": ".specs/a_implementar/spec_venda_pilhas_vaalara_v1.md"
   },
   {
     "id": "spec_village_orders_board",

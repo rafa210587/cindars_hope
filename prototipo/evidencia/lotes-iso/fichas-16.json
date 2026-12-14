@@ -1,0 +1,190 @@
+[
+  {
+    "id": "enemy_frost_wisp",
+    "nome": "Frost Wisp",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "hover",
+    "movimento": "movement_floating_slow",
+    "fatorDeMarcha": 0.7047,
+    "acoes": [
+      {
+        "id": "action_frost_wisp_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_frost_wisp_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_frost_wisp_special",
+        "row": 6,
+        "kind": 9,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: FloatingSlow 2.2 t/s Narração: um suspiro do gelo que ganhou opinião. Onde flutua, a stamina morre primeiro.\nAtaques: Chill Touch (Chill 1.5s, 30%); aura fria (stamina regen -20% num raio de 2 tiles).\nDefesas: fraco contra Fire ×2; imune a Ice e Chill.\nComportamento: atravessa paredes finas; persegue o jogador com MENOS stamina.",
+    "ataque": "atk_cast (Toque Gélido, Chill 1.5s)  ·  Véu de Frio — atk_nova chill pequena",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L407",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L277"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/frost_wisp.png",
+    "ref": 67
+  },
+  {
+    "id": "enemy_frostbound_revenant",
+    "nome": "Frostbound Revenant",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_frostbound_revenant_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_frostbound_revenant_special",
+        "row": 5,
+        "kind": 12,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Undead — Large/Tank — TankSlowPush — talho congelado, ergue-se uma vez — fogo/radiante — mineiros congelados em pleno labor que nunca param; tanque que regressa, núcleo de packs mortos.",
+    "ataque": "atk_cleave (talho congelado)  ·  Reerguer Gélido — levanta 1× a 50% HP salvo fire/radiant (delta rise-once)",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L216",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L288"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/frostbound_revenant.png",
+    "ref": 68
+  },
+  {
+    "id": "enemy_frostshard_wisp",
+    "nome": "Frostshard Wisp",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_tiny",
+    "alturaPx": 25,
+    "familia": "hover",
+    "movimento": "movement_floating_orbit",
+    "fatorDeMarcha": 0.732888,
+    "acoes": [
+      {
+        "id": "action_frostshard_wisp_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_frostshard_wisp_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_frostshard_wisp_special",
+        "row": 6,
+        "kind": 12,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Elemental — Tiny/Caster — FloatingOrbit — raio de frio (dreno de stamina) — fogo — estilhaços da vontade do Rimelock; orbitador de apoio que pune stamina.",
+    "ataque": "atk_cast (raio de frio)  ·  Dreno Congelante — DebuffStrike Chill + dreno de stamina",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L204",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L284"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/frostshard_wisp.png",
+    "ref": 69
+  },
+  {
+    "id": "enemy_fungal_patriarch",
+    "nome": "Fungal Patriarch",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "biped",
+    "movimento": "movement_boss_arena_control",
+    "fatorDeMarcha": 0.7128000000000001,
+    "acoes": [
+      {
+        "id": "action_fungal_patriarch_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_fungal_patriarch_special",
+        "row": 5,
+        "kind": 10,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BossArenaControl + ProtectAnchor Narração: o coração velho da banda. O Patriarca não odeia o jogador — apenas o digere com paciência, como digeriu todos os outros.\nFases: F1 chicotadas + spawns; F2 (66%) Mycel Maze (corredores de slow na arena); F3 (33%) Burst Bloom contínuo, com núcleo exposto 4s por ciclo.\nDefesas: fraco contra Fire (queimar o anel abre CoreExposed). Drops (first-kill): receita rara + essence_toxic ×3.",
+    "ataque": "atk_whip  ·  F1 Brotos atk_summon · F2 (66%) Labirinto Micelial — zonas de slow no chão · F3 (33%) Florescer Explosivo — atk_nova grande, núcleo exposto 4s/ciclo",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L359",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L270"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/fungal_patriarch.png",
+    "ref": 70
+  }
+]

@@ -1,0 +1,25 @@
+'use strict';
+module.exports=async function({load,viewport,evaluate,click,press,stored,capture,until,assert,errors}){
+  const copper='item_material_copper_ore',water='item_material_water',id='recipe_irrigator_charges',card='[data-recipe-id="'+id+'"]';
+  await viewport(1280,800);
+  await evaluate(`(()=>{const s=Estado.novo();s.tutorial=false;s.intro=-1;s.x=.705;s.y=.493;s.scene='farm';s.village.station=1;s.bag['${copper}']=5;s.bag['${water}']=2;Mochila.sync(s,true);Estado.salvar(s,'campanha')})()`);
+  await load();await click('#start');
+  const enter=async()=>{await press('e','KeyE');await until("!!document.querySelector('.craft-book')",120);};
+  await enter();await click(card);
+  const quantity=n=>evaluate(`(()=>{const x=document.querySelector('#craft-batches');x.value='${n}';x.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  const values=id=>evaluate(`[...document.querySelectorAll('[data-ingredient="${id}"] td')].map(x=>Number(x.textContent))`);
+  const before=await stored('campanha');await quantity(4);assert.deepEqual(await values(water),[2,4,2,0]);assert.deepEqual(await values(copper),[5,4,0,1]);assert.ok(await evaluate("document.querySelector('#craft-confirm').disabled"));
+  await until("document.querySelector('#toast').hidden");await capture('oficina-receita-falta-desktop');
+  await quantity(2);assert.ok(await evaluate("new Promise(resolve=>{const e=document.querySelector('#craft-batches');e.focus();setTimeout(()=>resolve(e.isConnected&&document.activeElement===e&&e.value==='2'&&document.querySelector('[data-recipe-id][aria-current=true]')?.dataset.recipeId==='recipe_irrigator_charges'),650)})"));assert.deepEqual(await values(water),[2,2,0,0]);assert.deepEqual(await values(copper),[5,2,0,3]);
+  assert.equal(await evaluate("document.querySelector('.craft-facts dd').textContent"),'×4');await capture('oficina-receita-desktop');await viewport(412,840);await capture('oficina-receita-retrato');
+  await quantity(4);await capture('oficina-receita-falta-retrato');await click('#craft-clear');
+  const cancelled=await stored('campanha');assert.deepEqual(cancelled.bag,before.bag);assert.deepEqual(cancelled.village.jobs,before.village.jobs);
+  await click(card);await quantity(2);await click('#craft-confirm');const after=await stored('campanha');
+  assert.equal(after.bag[copper],3);assert.equal(after.bag[water],undefined);assert.equal(after.village.jobs.length,1);assert.equal(after.village.jobs[0].qty,4);
+  assert.equal(after.bag[after.village.jobs[0].output]||0,before.bag[after.village.jobs[0].output]||0);
+  await click('#brand');await evaluate("(()=>{const x=document.querySelector('#title-language');x.value='en';x.dispatchEvent(new Event('change',{bubbles:true}));})()");await load();await click('#start');await enter();await click(card);
+  assert.equal(await evaluate("document.querySelector('#craft-confirm').textContent"),'Confirm crafting');assert.ok(await evaluate("document.querySelector('#craft-confirm').disabled"));
+  const collect=await evaluate("(()=>{const b=document.querySelector('.craft-book>.action');return b?.innerText||'';})()");assert.ok(collect,collect);
+  await click('.craft-book>.action');const collected=await stored('campanha');assert.equal(collected.village.jobs.length,0);assert.equal(collected.bag[after.village.jobs[0].output],(before.bag[after.village.jobs[0].output]||0)+4);
+  assert.deepEqual(errors,[]);console.log('Oficina: bancada física, lote 2 → 4 produtos, déficit distinto por material, cancelar, fabricar e recolher após recarga PT/EN.');
+};

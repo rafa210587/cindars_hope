@@ -16,14 +16,16 @@ namespace CindarsHope.Craft.Events
     /// </summary>
     public readonly struct OpenCraftingStationRequestedEvent
     {
-        public OpenCraftingStationRequestedEvent(string stationInstanceId, WorkshopType workshopType)
+        public OpenCraftingStationRequestedEvent(string stationInstanceId, WorkshopType workshopType, UnityEngine.Sprite stationArt = null)
         {
             StationInstanceId = stationInstanceId;
             WorkshopType = workshopType;
+            StationArt = stationArt;
         }
 
         public string StationInstanceId { get; }
         public WorkshopType WorkshopType { get; }
+        public UnityEngine.Sprite StationArt { get; }
     }
 
     public readonly struct CraftingStationOpenedEvent

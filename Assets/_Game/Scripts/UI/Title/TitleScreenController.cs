@@ -50,6 +50,8 @@ namespace CindarsHope.UI.Title
         public void StartNewGame()
         {
             _resetService.ResetAll();
+            CampaignStartingLoadout.Apply(GameBootstrap.Instance);
+            GameBootstrap.Instance?.GameTimeManager?.StartCampaignMorning();
             LoadInitialScene();
             // fable_63 — a intro narrativa ESCUTA este evento (a F56 segue dona do reset; sem
             // caminho duplicado). Publicado depois do reset+load da cena inicial.

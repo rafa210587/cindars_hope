@@ -55,7 +55,7 @@ namespace CindarsHope.Craft
 
         public CraftingJob(string stationInstanceId, RecipeDataSO recipe, float craftTimeMultiplier,
             string outputInstanceId, int outputDurabilityMax, string outputItemId,
-            string livingForgeReservationToken, int livingForgeDayIndex, int livingForgeChoice)
+            string livingForgeReservationToken, int livingForgeDayIndex, int livingForgeChoice, int quantity = 1)
         {
             JobId = Guid.NewGuid().ToString();
             StationInstanceId = stationInstanceId;
@@ -64,7 +64,7 @@ namespace CindarsHope.Craft
             OutputItemId = string.IsNullOrWhiteSpace(outputItemId)
                 ? recipe.OutputItemId
                 : outputItemId;
-            OutputAmount = recipe.OutputAmount;
+            OutputAmount = checked(recipe.OutputAmount * quantity);
             OutputInstanceId = outputInstanceId ?? string.Empty;
             OutputDurabilityMax = Math.Max(0, outputDurabilityMax);
             LivingForgeReservationToken = livingForgeReservationToken ?? string.Empty;
@@ -73,7 +73,7 @@ namespace CindarsHope.Craft
             IngredientsConsumed = CaptureIngredients(recipe.Ingredients);
             OutputOriginLots = new List<ItemOriginLot>();
             Status = CraftingJobStatus.InProgress;
-            RemainingSeconds = UnityEngine.Mathf.Max(0f, recipe.CraftTimeSeconds * craftTimeMultiplier);
+            RemainingSeconds = UnityEngine.Mathf.Max(0f, recipe.CraftTimeSeconds * craftTimeMultiplier * quantity);
         }
 
         public CraftingJob(CraftingJobSaveData saveData, RecipeDataSO recipe)

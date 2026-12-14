@@ -43,13 +43,13 @@ namespace CindarsHope.Tests.EditMode.UI
         }
 
         [Test]
-        public void ResolveEquipmentSlot_ExplicitAllowedSlots_PrefersLeftHandWhenPresent()
+        public void ResolveEquipmentSlot_AmmunitionWithLegacyHandFlags_PrefersDedicatedSocket()
         {
             var item = MakeItem(ItemCategory.Ammo, allowedSlots: new[] { EquipmentSlot.RightHand, EquipmentSlot.LeftHand });
 
             var result = EquipmentSlotRules.ResolveEquipmentSlot(item);
 
-            Assert.AreEqual(EquipmentSlot.LeftHand, result);
+            Assert.AreEqual(EquipmentSlot.Ammunition, result);
         }
 
         [Test]
@@ -73,13 +73,13 @@ namespace CindarsHope.Tests.EditMode.UI
         }
 
         [Test]
-        public void ResolveEquipmentSlot_Ammo_ResolvesLeftHand()
+        public void ResolveEquipmentSlot_Ammo_ResolvesAmmunition()
         {
             var item = MakeItem(ItemCategory.Ammo);
 
             var result = EquipmentSlotRules.ResolveEquipmentSlot(item);
 
-            Assert.AreEqual(EquipmentSlot.LeftHand, result);
+            Assert.AreEqual(EquipmentSlot.Ammunition, result);
         }
 
         [Test]

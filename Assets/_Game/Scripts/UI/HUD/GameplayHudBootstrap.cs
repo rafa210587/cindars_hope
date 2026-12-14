@@ -33,6 +33,7 @@ namespace CindarsHope.UI.HUD
             Object.DontDestroyOnLoad(overlayGo);
             var overlay = overlayGo.AddComponent<GameplayHudTextOverlay>();
             overlay.Build();
+            overlayGo.AddComponent<CindarsHope.UI.Death.CorpseRecoveryUIController>();
 
             Debug.Log("[GameplayHudBootstrap] GameplayHudCanvas created via composition root Install.");
         }

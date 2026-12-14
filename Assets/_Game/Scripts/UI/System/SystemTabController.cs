@@ -74,8 +74,8 @@ namespace CindarsHope.UI.SystemTab
                 return false;
             }
 
-            _modalManager?.PushModal(ModalType.SystemConfirm);
-            return true;
+            if(_modalManager!=null && _modalManager.PushModal(ModalType.SystemConfirm))return true;
+            _viewModel.CancelConfirm();return false;
         }
 
         /// <summary>
@@ -89,7 +89,8 @@ namespace CindarsHope.UI.SystemTab
                 return SystemLoadOutcome.NoOp;
             }
 
-            var loadOk = _saveManager != null && _saveManager.LoadGame();
+            if(_viewModel.ConfirmState!=SystemConfirmState.ConfirmLoad)return SystemLoadOutcome.NoOp;
+            var loadOk = _saveManager != null && _saveManager.LoadForConfirmation();
             _probe.LastLoadFailed = !loadOk;
 
             var outcome = _viewModel.ConfirmLoad();
@@ -110,10 +111,12 @@ namespace CindarsHope.UI.SystemTab
                 return SystemLoadOutcome.NoOp;
             }
 
-            // O reload a partir do backup usa o mesmo caminho publico; quando o SaveManager
-            // expuser a restauracao do .bak, esta chamada a aciona. Por ora reexecuta LoadGame
-            // (o backup ja foi promovido pelo SaveManager quando implementado).
-            _saveManager?.LoadGame();
+            if(_viewModel.ConfirmState!=SystemConfirmState.OfferBackupRestore)return SystemLoadOutcome.NoOp;
+            if(_saveManager==null || !_saveManager.RestoreBackupForConfirmation())
+            {
+                CancelConfirm();
+                return SystemLoadOutcome.LoadFailedNoBackup;
+            }
             var outcome = _viewModel.ConfirmBackupRestore();
             _modalManager?.TryPopIfCurrent(ModalType.SystemConfirm);
             return outcome;

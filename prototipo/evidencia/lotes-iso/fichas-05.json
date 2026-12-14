@@ -1,0 +1,170 @@
+[
+  {
+    "id": "enemy_burrowing_maggot",
+    "nome": "Burrowing Maggot",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "soft",
+    "movimento": "movement_burrow_ambush",
+    "fatorDeMarcha": 0.6318,
+    "acoes": [
+      {
+        "id": "action_burrowing_maggot_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_burrowing_maggot_special",
+        "row": 5,
+        "kind": 5,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BurrowAmbush 2.0 t/s Narração: prima crescida da larva pálida, com mandíbulas que já entenderam para que servem.\nAtaques: Undermine (erupção sob o alvo, telegraph 0.9s).\nDefesas: fraca enquanto emersa.\nComportamento: só emerge sob o jogador; erra = 2s de vulnerabilidade.",
+    "ataque": "atk_bite  ·  Solapar (Undermine) — atk_burrow; errar = 2s vulnerável",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L272",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L254"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/burrowing_maggot.png",
+    "ref": 20
+  },
+  {
+    "id": "enemy_cave_bat",
+    "nome": "Morcego de Fenda",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "wing",
+    "movimento": "movement_kite_ranged",
+    "fatorDeMarcha": 0.9153,
+    "acoes": [
+      {
+        "id": "action_roost_cave_bat_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_roost_cave_bat_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Cave Bat foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_bite (rasante)  ·  Guincho Desorientante — atk_scream ConfusionLite 2s raio 2.0",
+    "desenho": "Morcego pequeno mas ágil. Asas proporcionalmente grandes para o corpo (são o que define a silhueta — o corpo é mínimo). Orelhas bem grandes e pontiagudas. Dentes de vampiro visíveis em 2 pixels. Cor escura com bordas azuladas para distinguir das trevas.\n\nCores:\n- Asas: roxo-escuro #3A2850 com bordas azuladas #4A3870\n- Corpo: preto #201820\n- Olhos: vermelho #C02020 (2 pixels)\n- Dentes: branco #E0E0D8\nLeitura: evasivo/fraco, incomoda em grupo.",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1135",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L93",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L195"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cave_bat.png",
+    "ref": 21
+  },
+  {
+    "id": "enemy_cave_burrower_elite",
+    "nome": "Cave Burrower Elite",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "crawler",
+    "movimento": "movement_burrow_ambush",
+    "fatorDeMarcha": 0.822312,
+    "acoes": [
+      {
+        "id": "action_cave_burrower_elite_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cave_burrower_elite_special",
+        "row": 5,
+        "kind": 5,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BurrowAmbush 2.6 t/s Narração: a Matron era o ensaio; este é o concerto. Emerge com o magma atrás.\nAtaques: erupção + Magma Wake (rastro de lava por 2s ao emergir).\nDefesas: blindado. Janela: 2.5s pós-erupção.",
+    "ataque": "atk_bite  ·  Erupção Magmática — atk_burrow + rastro de lava 2s (delta hazard-zone)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L538",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L300"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cave_burrower_elite.png",
+    "ref": 22
+  },
+  {
+    "id": "enemy_cave_leaper",
+    "nome": "Cave Leaper",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "beast",
+    "movimento": "movement_leaper",
+    "fatorDeMarcha": 0.9072000000000001,
+    "acoes": [
+      {
+        "id": "action_cave_leaper_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_cave_leaper_special",
+        "row": 5,
+        "kind": 6,
+        "element": "physical",
+        "preparoBaseSeg": 0.45,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: Leaper (burst) Narração: músculo e fome em forma de gato sem pelo. Caça do teto, das paredes e da sua distração.\nAtaques: Pounce (windup 0.7s, salto de 4 tiles; errar = 1.5s de recovery vulnerável).\nDefesas: fraco contra ranged enquanto salta.\nComportamento: salta de superfícies; SEMPRE reposiciona após cada bote.",
+    "ataque": "atk_claw  ·  Bote (Pounce) — atk_leap 4 tiles; errar = 1.5s vulnerável",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L307",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L258"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/cave_leaper.png",
+    "ref": 23
+  }
+]

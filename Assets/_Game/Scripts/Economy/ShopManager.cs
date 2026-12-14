@@ -15,7 +15,7 @@ using UnityEngine;
 namespace CindarsHope.Economy
 {
     [DisallowMultipleComponent]
-    public sealed class ShopManager : MonoBehaviour, IGameBootstrapRuntimeService, IShopStockRuntime
+    public sealed partial class ShopManager : MonoBehaviour, IGameBootstrapRuntimeService, IShopStockRuntime
     {
         // arch: Core|Economy (spec_arch_core_economy_cycle_reduction_v33) — self-registro estatico,
         // molde Audio/AudioManager.cs (ja usado em Core|Enemy e Core|Craft); GameBootstrap nao segura
@@ -201,6 +201,8 @@ namespace CindarsHope.Economy
                 return PublishFailure("ShopBuy", itemId, amount, $"Compra falhou: item '{itemId}' invalido.");
             }
 
+            if(!IsOfferAvailable(entry,inventoryManager) || !entry.TryGetItemQuantity(amount,out int delivered))
+                return PublishFailure("ShopBuy",itemId,amount,"Oferta indisponível.");
             if (entry.IsFiniteStock && session.GetItemStock(itemId) < amount)
             {
                 return PublishFailure("ShopBuy", itemId, amount, $"Compra falhou: estoque insuficiente de '{itemId}'.");
@@ -216,7 +218,7 @@ namespace CindarsHope.Economy
                 inventoryManager,
                 playerManager,
                 itemId,
-                amount,
+                delivered,
                 totalCost,
                 entry.IsFiniteStock ? new ShopPurchaseStockAdapter(session, shopId, itemId, amount) : null);
             if (!transaction.Success)
@@ -238,8 +240,8 @@ namespace CindarsHope.Economy
                 return PublishFailure("ShopBuy", itemId, amount, failure);
             }
 
-            var message = $"Comprou '{itemId}' x{amount} por {totalCost}g.";
-            GameEventBus.Publish(new EconomyTransactionCompletedEvent(true, "ShopBuy", itemId, amount, -totalCost, message));
+            var message = $"Comprou '{itemId}' x{delivered} por {totalCost}g.";
+            GameEventBus.Publish(new EconomyTransactionCompletedEvent(true, "ShopBuy", itemId, delivered, -totalCost, message));
             return ShopTransactionResult.Succeeded(-totalCost, message);
         }
 
@@ -383,10 +385,31 @@ namespace CindarsHope.Economy
             return result.Success ? result.TotalPrice : 0;
         }
 
+        public static bool IsOfferAvailable(ShopItemEntry entry,InventoryManager inventory)
+        {
+            if(entry==null)return false;
+            if(!string.IsNullOrEmpty(entry.RequiredCompletedQuest))
+            {
+                var quest=CindarsHope.Quests.Runtime.QuestRuntimeBootstrap.QuestService?.GetQuestState(entry.RequiredCompletedQuest);
+                if(quest==null || (CindarsHope.Quests.QuestStateStatus)quest.State!=CindarsHope.Quests.QuestStateStatus.Completed)return false;
+            }
+            if(!entry.ArmoryOffer || inventory==null)return true;
+            if(inventory.HasItem(entry.ItemId,1))return false;
+            var equipment=CindarsHope.Equipment.EquipmentManager.Instance;
+            if(equipment!=null && (equipment.GetEquippedItem(EquipmentSlot.RightHand)==entry.ItemId ||
+                                   equipment.GetEquippedItem(EquipmentSlot.LeftHand)==entry.ItemId))return false;
+            for(int i=0;i<inventory.HouseChestCapacity;i++)
+                if(inventory.TryGetHouseChestSlot(i,out var slot)&&slot.ItemId==entry.ItemId)return false;
+            return true;
+        }
+
         public static int CalculateBuyPrice(ItemDataSO itemData, ShopItemEntry entry, ShopDataSO shopData, int amount = 1)
         {
             if (itemData == null || entry == null || itemData.BaseValue <= 0 || amount <= 0)
                 return 0;
+            if (!entry.TryGetItemQuantity(amount,out _)) return 0;
+            long lotBase=(long)itemData.BaseValue*entry.LotSize;
+            if(entry.BuyPriceOverride<=0 && lotBase>int.MaxValue)return 0;
             var profile = PricingProfile.Default();
             bool hasOverride = entry.BuyPriceOverride > 0;
             profile.ChannelSellMultipliers[PriceChannel.ShopSellToPlayer] = hasOverride
@@ -397,7 +420,7 @@ namespace CindarsHope.Economy
             {
                 ItemId = itemData.Id,
                 Category = itemData.Category,
-                BaseValue = hasOverride ? entry.BuyPriceOverride : itemData.BaseValue,
+                BaseValue = hasOverride ? entry.BuyPriceOverride : (int)lotBase,
                 Quantity = amount,
                 Channel = PriceChannel.ShopSellToPlayer
             });
@@ -487,7 +510,7 @@ namespace CindarsHope.Economy
             {
                 if (entry != null && !string.IsNullOrWhiteSpace(entry.ItemId))
                 {
-                    _itemStock[entry.ItemId] = 0;
+                    _itemStock[entry.ItemId] = entry.ArmoryOffer ? Mathf.Max(0,entry.BaseDailyStock) : 0;
                 }
             }
         }
@@ -533,7 +556,7 @@ namespace CindarsHope.Economy
             _lastRestockDay = currentDay;
             foreach (var entry in ShopData.Items ?? new ShopItemEntry[0])
             {
-                if (entry != null && !string.IsNullOrWhiteSpace(entry.ItemId))
+                if (entry != null && !string.IsNullOrWhiteSpace(entry.ItemId) && (!entry.ArmoryOffer || !_itemStock.ContainsKey(entry.ItemId)))
                 {
                     _itemStock[entry.ItemId] = Mathf.Max(0, entry.BaseDailyStock);
                 }

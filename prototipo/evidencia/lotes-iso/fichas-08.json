@@ -1,0 +1,199 @@
+[
+  {
+    "id": "enemy_construct_sentry",
+    "nome": "Construct Sentry",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_construct_sentry_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_construct_sentry_special",
+        "row": 5,
+        "kind": 2,
+        "element": "physical",
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: GuardStationary → GroundPatrol 2.2 t/s Narração: a sentinela não sabe que o império caiu. O feixe do olho dela varre o corredor há setecentos anos, e a sua silhueta é apenas a próxima irregularidade no relatório.\nAtaques: Piston Jab; Overcharge Beam (linha, tell 1.2s).\nDefesas: fraco contra Hammer e Lightning (ShockOverloaded = janela 3s); imune a Poison, Bleed e Fear; posture ×2.\nComportamento: patrulha rota fixa; ativa ao cruzar o feixe.",
+    "ataque": "atk_slam  ·  Feixe Sobrecarregado — atk_cast beam em linha, tell 1.2s",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L663",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L322"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/construct_sentry.png",
+    "ref": 33
+  },
+  {
+    "id": "enemy_corrupt_pseudowyrm",
+    "nome": "Corrupted Pseudo-Wyrm",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 69,
+    "familia": "mantle",
+    "movimento": "movement_floating_orbit",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_corrupt_pseudowyrm_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_corrupt_pseudowyrm_ranged",
+        "row": 5,
+        "kind": 2,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_corrupt_pseudowyrm_special",
+        "row": 6,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Dragon — Medium/Caster — FloatingOrbit — feixe de sopro-vazio — purify — prole draconica deformada por Pedra Negra; orbitador conjurador.",
+    "ataque": "atk_cast (feixe-vazio, Blackstone Stain)  ·  Sopro-Vazio Contínuo — atk_breath beam",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L285",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L351"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/corrupt_pseudowyrm.png",
+    "ref": 34
+  },
+  {
+    "id": "enemy_corrupted_bone_knight",
+    "nome": "Cavaleiro de Osso Corrompido",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 53,
+    "familia": "biped",
+    "movimento": "movement_guard_stationary",
+    "fatorDeMarcha": 0.7614,
+    "acoes": [
+      {
+        "id": "action_corrupted_bone_knight_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_corrupted_bone_knight_special",
+        "row": 5,
+        "kind": 9,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "corruptedCleave",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Corrupted Bone Knight foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_cleave (espadão negro)  ·  Talho Corrompido — TelegraphedAoE em arco frontal amplo + Corruption",
+    "desenho": "Silhueta: morto-vivo blindado, armadura rachada sobre ossos, postura pesada.\nCores: osso gasto, metal escuro, veios pretos de Pedra Negra, olhos roxos.\nAnimações: arrastar, estocada lenta, golpe duplo, desmontar ao morrer.\nLeitura: bruiser lento e resistente.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L469",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L155"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/corrupted_bone_knight.png",
+    "ref": 35
+  },
+  {
+    "id": "enemy_corrupted_draconic_spawn",
+    "nome": "Cria Dracônica Corrompida",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_large",
+    "alturaPx": 62,
+    "familia": "wing",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.860382,
+    "acoes": [
+      {
+        "id": "action_draconic_wyrmling_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_draconic_wyrmling_special",
+        "row": 5,
+        "kind": 9,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "toxicBroodBreath",
+        "row": 5,
+        "kind": 9,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Corrupted Draconic Spawn foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_bite  ·  Mini-Sopro Corrompido — atk_breath cone 2.0 toxic",
+    "desenho": "Silhueta: filhote de dragão deformado, escamas negro-roxas, asas rasgadas.\nCores: negro-roxo opaco, baba/veios de Pedra Negra, brasa roxa na garganta.\nAnimações: voo baixo, mergulho, mordida, lufada corrompida.\nLeitura: ágil, ataca em mergulho.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L475",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L185"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/corrupted_draconic_spawn.png",
+    "ref": 36
+  }
+]

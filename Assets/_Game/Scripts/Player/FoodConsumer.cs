@@ -89,7 +89,7 @@ namespace CindarsHope.Player
                 {
                     foreach (var effectId in itemData.StatusEffectIds)
                     {
-                        statusManager.TryAddEffect(effectId, itemData.BuffDurationSeconds);
+                        statusManager.TryAddEffect(effectId, itemData.StatusDuration((GameBootstrap.Instance?.GameTimeManager?.CurrentPhaseDurationSeconds ?? 1200f) / 12f));
                     }
                 }
 

@@ -23,6 +23,8 @@ namespace CindarsHope.Combat
         private float _dodgeEndTime = float.MinValue;
         private bool _isDodging;
 
+        private float _leftReadyAt = float.MinValue;
+        private float _rightReadyAt = float.MinValue;
         // --- Attack cooldown per slot ---
         private float _lastLeftHandAttackTime = float.MinValue;
         private float _lastRightHandAttackTime = float.MinValue;
@@ -75,6 +77,8 @@ namespace CindarsHope.Combat
         /// <param name="cooldownSeconds">Cooldown calculado para este ataque.</param>
         public bool CanAttackSlot(Foundation.EquipmentSlot slot, float currentTime, float cooldownSeconds)
         {
+            float readyAt = slot == Foundation.EquipmentSlot.LeftHand ? _leftReadyAt : _rightReadyAt;
+            if (readyAt != float.MinValue) return currentTime >= readyAt;
             float lastTime = GetLastAttackTime(slot);
             return currentTime >= lastTime + cooldownSeconds;
         }
@@ -90,8 +94,11 @@ namespace CindarsHope.Combat
         /// <summary>Registra o momento do ultimo ataque para um slot.</summary>
         /// <param name="slot">LeftHand ou RightHand.</param>
         /// <param name="currentTime">Tempo atual (Time.time).</param>
-        public void RecordAttack(Foundation.EquipmentSlot slot, float currentTime)
+        public void RecordAttack(Foundation.EquipmentSlot slot, float currentTime, float recoverySeconds = -1f)
         {
+            float readyAt = recoverySeconds >= 0f ? currentTime + recoverySeconds : float.MinValue;
+            if (slot == Foundation.EquipmentSlot.LeftHand) _leftReadyAt = readyAt;
+            else _rightReadyAt = readyAt;
             if (slot == Foundation.EquipmentSlot.LeftHand)
                 _lastLeftHandAttackTime = currentTime;
             else
@@ -120,7 +127,7 @@ namespace CindarsHope.Combat
             if (itemData.Category == ItemCategory.Weapon
                 && !string.IsNullOrEmpty(itemData.SpellId)
                 && wandCheck != null
-                && wandCheck.Type == WeaponType.Wand)
+                && wandCheck.Type == WeaponType.Wand && !wandCheck.UsesVaalaraStrikeProfile)
             {
                 return AttackPath.WandSpell;
             }

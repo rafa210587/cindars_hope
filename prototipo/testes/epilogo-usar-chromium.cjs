@@ -1,0 +1,26 @@
+'use strict';
+const fs=require('node:fs');
+module.exports=async function({load,evaluate,click,label,press,until,viewport,assert,errors}){
+ const stored="JSON.parse(localStorage.getItem('cindars-hope.web.v1.teste'))";
+ const get=()=>evaluate(`(()=>{const s=${stored};return {scene:s.scene,level:s.level,hp:s.hp,day:s.day,alloy:s.bag.item_material_bromecian_alloy||0,ending:s.adv.ending,corruption:s.adv.corruption,remaining:s.adv.fonteExposure?.remaining||0}})()`);
+ const openMap=()=>press('m','KeyM');
+ const resume=async()=>{await click('#secondary');await label('Retomar a última cópia de teste');};
+ await viewport(412,850);
+ await evaluate(`(()=>{const s=Estado.novo();Aventura.preset(s,'av-end');s.scene='cave';s.adv.floor=1;
+   Aventura.view(s);const f=s.adv.visited[s.adv.run+'-1'];f.enemies.forEach(e=>e.sealed=true);f.trap=false;
+   s.scene='town';s.hp=100;s.adv.barrier=0;s.adv.corruption=0;
+   if(!Estado.salvar(s,'teste'))throw Error('fixture não salva');})()`);
+ await resume();await openMap();await label('Fonte de Anya');
+ await until("document.querySelector('#shade').dataset.panel==='shrine'");
+ await label('Usar a Fonte');await label('Confirmar · Usar');
+ const before=await get();await label('Explorar o filão bromeciano');const benefit=await get();
+ assert.equal(benefit.alloy,before.alloy+1);assert.equal(benefit.corruption,1);
+ await click('#close');await openMap();await label('Fazenda');await until(stored+".scene==='farm'");
+ await openMap();await label('Caverna');await until(stored+".scene==='cave'");
+ const entered=await get();assert.equal(entered.remaining,2);
+ await until(stored+".hp===98 && !"+stored+".adv.fonteExposure",400);
+ const after=await get();await load();await resume();const restored=await get();
+ assert.deepEqual([restored.hp,restored.remaining,restored.scene],[98,0,'cave']);
+ assert.deepEqual(errors,[]);
+ fs.writeFileSync('prototipo/evidencia/pos-correcoes/campanha-45-r14/usar-chromium.json',JSON.stringify({width:412,height:850,source:'Botões da Fonte, mapa da cidade, Fazenda e entrada na caverna no Chromium; adversários e armadilha isolados.',before,benefit,entered,after,restored},null,2)+'\n');
+};

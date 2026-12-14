@@ -1,0 +1,401 @@
+alihana_score	Partitura de Alihana	Alihana’s Score
+clan_work_glove	Luva de trabalho do clã	Clan Work Glove
+equipment_amulet_fire	Amuleto de fogo	Fire Amulet
+equipment_armor_cloth	Armadura de tecido	Cloth Armor
+equipment_armor_iron	Armadura de ferro	Iron Armor
+equipment_armor_leather	Armadura de couro	Leather Armor
+equipment_ring_strength	Anel da força	Ring of Strength
+equipment_weapon_spear_wood	Lança de madeira	Wooden Spear
+equipment_weapon_staff_oak	Cajado de carvalho	Oak Staff
+equipment_weapon_sword_iron	Espada de ferro	Iron Sword
+fertilizer_improved	Adubo melhorado	Improved Fertilizer
+fertilizer_simple	Adubo simples	Basic Fertilizer
+greenscale_vial	Frasco de Escamas Verdes	Greenscale Vial
+item_acc_amulet_anya	Amuleto de Anya	Amulet of Anya
+item_acc_amulet_kanthor	Amuleto de Kanthor	Amulet of Kanthor
+item_acc_amulet_nyx	Amuleto de Nyx	Amulet of Nyx
+item_acc_amulet_senya	Amuleto de Senya	Amulet of Senya
+item_acc_charm_stoneheart	Talismã do coração de pedra	Stoneheart Charm
+item_acc_charm_thandra	Talismã de Thandra	Charm of Thandra
+item_acc_ring_alihana	Anel de Alihana	Ring of Alihana
+item_acc_ring_emberward	Anel de proteção das brasas	Emberward Ring
+item_acc_ring_finan	Anel de Finan	Ring of Finan
+item_acc_ring_rootguard	Anel guardião das raízes	Rootguard Ring
+item_acc_ring_swiftcurrent	Anel da correnteza	Swiftcurrent Ring
+item_acc_ring_thoren	Anel de Thoren	Ring of Thoren
+item_accessory_scrounger_ring	Anel do catador	Scrounger’s Ring
+item_accessory_warchief_crest	Brasão do chefe de guerra	Warchief’s Crest
+item_accessory_wyrmling_charm	Talismã de dragonete	Wyrmling Charm
+item_agua_viva	Água viva	Living Water
+item_ammo_arrow_basic	Flecha básica	Basic Arrow
+item_ammo_arrow_fire	Flecha de fogo	Fire Arrow
+item_ammo_arrow_frost	Flecha de gelo	Frost Arrow
+item_ammo_arrow_iron	Flecha de ferro	Iron Arrow
+item_ammo_arrow_silver	Flecha de prata	Silver Arrow
+item_ammo_arrow_steel	Flecha de aço	Steel Arrow
+item_ammo_arrow_wood	Flecha de madeira	Wooden Arrow
+item_animal_chicken_chick	Pintinho	Chick
+item_animal_cow_calf	Bezerro	Calf
+item_animal_cow_milk	Leite de vaca	Cow’s Milk
+item_animal_cow_milk_gold	Leite de vaca (ouro)	Cow’s Milk (Gold)
+item_animal_cow_milk_premium	Leite de vaca (premium)	Cow’s Milk (Premium)
+item_animal_cow_milk_silver	Leite de vaca (prata)	Cow’s Milk (Silver)
+item_animal_egg	Ovo	Egg
+item_animal_egg_gold	Ovo (ouro)	Egg (Gold)
+item_animal_egg_premium	Ovo (premium)	Egg (Premium)
+item_animal_egg_silver	Ovo (prata)	Egg (Silver)
+item_animal_feed	Ração	Animal Feed
+item_animal_goat_kid	Cabrito	Young Goat
+item_animal_goat_milk	Leite de cabra	Goat’s Milk
+item_animal_goat_milk_gold	Leite de cabra (ouro)	Goat’s Milk (Gold)
+item_animal_goat_milk_premium	Leite de cabra (premium)	Goat’s Milk (Premium)
+item_animal_goat_milk_silver	Leite de cabra (prata)	Goat’s Milk (Silver)
+item_animal_sheep_lamb	Cordeiro	Lamb
+item_animal_wool	Lã	Wool
+item_animal_wool_gold	Lã (ouro)	Wool (Gold)
+item_animal_wool_premium	Lã (premium)	Wool (Premium)
+item_animal_wool_silver	Lã (prata)	Wool (Silver)
+item_armor_heavy_blackstone	Armadura pesada de pedra negra	Heavy Blackstone Armor
+item_armor_heavy_blackstone_living_forge_q1	Armadura pesada de pedra negra · Forja Viva I	Heavy Blackstone Armor · Living Forge I
+item_armor_heavy_blackstone_living_forge_q2	Armadura pesada de pedra negra · Forja Viva II	Heavy Blackstone Armor · Living Forge II
+item_armor_heavy_steel	Armadura pesada de aço	Heavy Steel Armor
+item_armor_light_leather	Armadura leve de couro	Light Leather Armor
+item_armor_light_mithril	Armadura leve de mithril	Light Mithril Armor
+item_armor_light_mithril_living_forge_q1	Armadura leve de mithril · Forja Viva I	Light Mithril Armor · Living Forge I
+item_armor_light_mithril_living_forge_q2	Armadura leve de mithril · Forja Viva II	Light Mithril Armor · Living Forge II
+item_armor_light_studded	Armadura leve de couro cravejado	Studded Leather Armor
+item_armor_medium_bromecian	Armadura média de liga bromeciana	Medium Bromecian Armor
+item_armor_medium_bromecian_living_forge_q1	Armadura média de liga bromeciana · Forja Viva I	Medium Bromecian Armor · Living Forge I
+item_armor_medium_bromecian_living_forge_q2	Armadura média de liga bromeciana · Forja Viva II	Medium Bromecian Armor · Living Forge II
+item_armor_medium_iron	Armadura média de ferro	Medium Iron Armor
+item_armor_medium_steel	Armadura média de aço	Medium Steel Armor
+item_armor_robe_arcane	Manto arcano	Arcane Robe
+item_armor_robe_meteoric	Veste de ferro meteórico	Meteoric Robe
+item_armor_robe_meteoric_living_forge_q1	Veste de ferro meteórico · Forja Viva I	Meteoric Robe · Living Forge I
+item_armor_robe_meteoric_living_forge_q2	Veste de ferro meteórico · Forja Viva II	Meteoric Robe · Living Forge II
+item_blackstone_corrupted_shard	Lasca corrompida de pedra negra	Corrupted Blackstone Shard
+item_consumable_agua_viva	Água viva	Living Water
+item_consumable_bomb_fire	Bomba de fogo	Fire Bomb
+item_consumable_bomb_frost	Bomba de gelo	Frost Bomb
+item_consumable_bomb_physical	Bomba de impacto	Impact Bomb
+item_consumable_bomb_shock	Bomba de choque	Shock Bomb
+item_consumable_bomb_toxic	Bomba tóxica	Toxic Bomb
+item_consumable_camp_supply	Provisão de acampamento	Camp Supply
+item_consumable_field_dressing	Curativo de emergência	Field Dressing
+item_consumable_food_bread	Pão	Bread
+item_consumable_food_bread_living_forge_potency	Pão · Forja Viva +8%	Bread · Living Forge +8%
+item_consumable_food_bread_living_forge_q1	Pão · Forja Viva I	Bread · Living Forge I
+item_consumable_food_bread_living_forge_q2	Pão · Forja Viva II	Bread · Living Forge II
+item_consumable_food_bread_living_forge_q2_potency	Pão · Forja Viva II · +8%	Bread · Living Forge II · +8%
+item_consumable_food_carrot_stew	Ensopado de cenoura	Carrot Stew
+item_consumable_food_crystal_jam	Geleia de baga de cristal	Crystal Berry Jam
+item_consumable_food_egg_breakfast	Café da manhã com ovos	Egg Breakfast
+item_consumable_food_festival_cake	Bolo do festival	Festival Cake
+item_consumable_food_goat_cheese	Queijo de cabra	Goat Cheese
+item_consumable_food_grape_juice	Suco de uva	Grape Juice
+item_consumable_food_grilled_fish	Peixe grelhado	Grilled Fish
+item_consumable_food_hearty_omelette	Omelete reforçada	Hearty Omelette
+item_consumable_food_miners_ration	Refeição de mineiro	Miner’s Ration
+item_consumable_food_mirrorfin_sashimi	Sashimi de barbatana-espelho	Mirrorfin Sashimi
+item_consumable_food_moonbean_soup	Sopa de feijão-lua	Moonbean Soup
+item_consumable_food_pepper_feast	Banquete de pimentas	Pepper Feast
+item_consumable_food_pumpkin_soup	Sopa de abóbora	Pumpkin Soup
+item_consumable_food_shadow_salad	Salada de raiz sombria	Shadowroot Salad
+item_consumable_food_spicy_sunpepper	Pimenta solar picante	Spicy Sunpepper
+item_consumable_food_starroot_pie	Torta de raiz estelar	Starroot Pie
+item_consumable_food_tear_tonic	Tônico de lágrima	Tear Tonic
+item_consumable_food_thandra_loaf	Pão de Thandra	Thandra Loaf
+item_consumable_food_vale_wine	Vinho do vale	Vale Wine
+item_consumable_improvised_lure	Isca improvisada	Improvised Lure
+item_consumable_irrigator_charge	Carga de irrigador	Irrigator Charge
+item_consumable_oil_fire	Óleo de fogo	Fire Oil
+item_consumable_oil_frost	Óleo de gelo	Frost Oil
+item_consumable_oil_poison	Óleo venenoso	Poison Oil
+item_consumable_oil_shock	Óleo de choque	Shock Oil
+item_consumable_potion_antidote	Antídoto	Antidote
+item_consumable_potion_fire_resist	Poção de resistência ao fogo	Fire Resistance Potion
+item_consumable_potion_hp_large	Poção grande de vida	Large Health Potion
+item_consumable_potion_hp_medium	Poção média de vida	Medium Health Potion
+item_consumable_potion_hp_small	Poção pequena de vida	Small Health Potion
+item_consumable_potion_ice_resist	Poção de resistência ao gelo	Ice Resistance Potion
+item_consumable_potion_mp_medium	Poção média de mana	Medium Mana Potion
+item_consumable_potion_mp_small	Poção pequena de mana	Small Mana Potion
+item_consumable_potion_stamina_draught	Tônico de vigor	Stamina Draught
+item_consumable_repair_kit_basic	Kit de reparo simples	Basic Repair Kit
+item_consumable_repair_kit_standard	Kit de reparo reforçado	Standard Repair Kit
+item_consumable_repair_kit_superior	Kit de reparo superior	Superior Repair Kit
+item_consumable_scroll_cast_barrier	Pergaminho de barreira	Barrier Scroll
+item_consumable_scroll_cast_fireburst	Pergaminho de explosão ígnea	Fireburst Scroll
+item_consumable_scroll_identify	Pergaminho de identificação	Scroll of Identification
+item_consumable_scroll_learn_fire_spark	Pergaminho de estudo da faísca de fogo	Fire Spark Study Scroll
+item_consumable_scroll_learn_minor_heal	Pergaminho de estudo da cura menor	Minor Healing Study Scroll
+item_crop_alihana_tear	Lágrima de Alihana	Alihana’s Tear
+item_crop_alihana_tear_gold	Lágrima de Alihana (ouro)	Alihana’s Tear (Gold)
+item_crop_alihana_tear_silver	Lágrima de Alihana (prata)	Alihana’s Tear (Silver)
+item_crop_brigandini_grape	Uva Brigandini	Brigandini Grape
+item_crop_brigandini_grape_gold	Uva Brigandini (ouro)	Brigandini Grape (Gold)
+item_crop_brigandini_grape_silver	Uva Brigandini (prata)	Brigandini Grape (Silver)
+item_crop_carrot	Cenoura	Carrot
+item_crop_carrot_gold	Cenoura (ouro)	Carrot (Gold)
+item_crop_carrot_silver	Cenoura (prata)	Carrot (Silver)
+item_crop_crystal_berry	Baga de cristal	Crystal Berry
+item_crop_crystal_berry_gold	Baga de cristal (ouro)	Crystal Berry (Gold)
+item_crop_crystal_berry_silver	Baga de cristal (prata)	Crystal Berry (Silver)
+item_crop_moonbean	Feijão-lua	Moonbean
+item_crop_moonbean_gold	Feijão-lua (ouro)	Moonbean (Gold)
+item_crop_moonbean_silver	Feijão-lua (prata)	Moonbean (Silver)
+item_crop_senya_pepper	Pimenta de Senya	Senya Pepper
+item_crop_senya_pepper_gold	Pimenta de Senya (ouro)	Senya Pepper (Gold)
+item_crop_senya_pepper_silver	Pimenta de Senya (prata)	Senya Pepper (Silver)
+item_crop_shadowroot	Raiz sombria	Shadowroot
+item_crop_shadowroot_gold	Raiz sombria (ouro)	Shadowroot (Gold)
+item_crop_shadowroot_silver	Raiz sombria (prata)	Shadowroot (Silver)
+item_crop_starroot	Raiz estelar	Starroot
+item_crop_starroot_gold	Raiz estelar (ouro)	Starroot (Gold)
+item_crop_starroot_silver	Raiz estelar (prata)	Starroot (Silver)
+item_crop_sunpepper	Pimenta solar	Sunpepper
+item_crop_sunpepper_gold	Pimenta solar (ouro)	Sunpepper (Gold)
+item_crop_sunpepper_silver	Pimenta solar (prata)	Sunpepper (Silver)
+item_crop_thandra_wheat	Trigo de Thandra	Thandra Wheat
+item_crop_thandra_wheat_gold	Trigo de Thandra (ouro)	Thandra Wheat (Gold)
+item_crop_thandra_wheat_silver	Trigo de Thandra (prata)	Thandra Wheat (Silver)
+item_crop_vale_pumpkin	Abóbora do vale	Vale Pumpkin
+item_crop_vale_pumpkin_gold	Abóbora do vale (ouro)	Vale Pumpkin (Gold)
+item_crop_vale_pumpkin_silver	Abóbora do vale (prata)	Vale Pumpkin (Silver)
+item_crop_wheat	Trigo	Wheat
+item_crop_wheat_gold	Trigo (ouro)	Wheat (Gold)
+item_crop_wheat_silver	Trigo (prata)	Wheat (Silver)
+item_dish_caravan_stew	Ensopado da caravana	Caravan Stew
+item_dish_champion_roast	Assado do campeão	Champion’s Roast
+item_dish_harvest_feast	Banquete da colheita	Harvest Feast
+item_dish_moon_cake	Bolo da lua	Moon Cake
+item_dish_newyear_cake	Bolo de ano-novo	New Year’s Cake
+item_dish_planting_pie	Torta do plantio	Planting Pie
+item_dish_veil_bread	Pão dos véus	Veil Bread
+item_dish_vigil_soup	Sopa da vigília	Vigil Soup
+item_essence_arcane	Essência arcana	Arcane Essence
+item_essence_fire	Essência de fogo	Fire Essence
+item_essence_ice	Essência de gelo	Ice Essence
+item_essence_lightning	Essência de relâmpago	Lightning Essence
+item_essence_toxic	Essência tóxica	Toxic Essence
+item_essence_void	Essência do vazio	Void Essence
+item_festival_cake	Bolo do festival	Festival Cake
+item_fish_amber_trout	Truta de âmbar	Amber Trout
+item_fish_cave_eel	Enguia de caverna	Cave Eel
+item_fish_common	Peixe comum	Common Fish
+item_fish_emberfish	Peixe-brasa	Emberfish
+item_fish_frostfin	Barbatana glacial	Frostfin
+item_fish_mirrorfin	Barbatana-espelho	Mirrorfin
+item_fish_pale	Peixe pálido	Pale Fish
+item_fish_river_perch	Perca de rio	River Perch
+item_fish_ruin_lamprey	Lampreia das ruínas	Ruin Lamprey
+item_fish_sun_bass	Robalo solar	Sun Bass
+item_fish_void_angler	Tamboril do vazio	Void Angler
+item_fruit_wild_grape	Uva silvestre	Wild Grape
+item_fruto_mana	Fruto de mana	Mana Fruit
+item_gift_candle	Vela da vigília	Vigil Candle
+item_gift_corn_doll	Boneca de palha de milho	Cornhusk Doll
+item_gift_lucky_coin	Moeda da sorte	Lucky Coin
+item_gift_moon_charm	Pingente lunar	Moon Charm
+item_gift_seed_pouch	Bolsa de sementes	Seed Pouch
+item_gift_trinket	Lembrança da caravana	Caravan Keepsake
+item_gift_veil_mask	Máscara dos véus	Veil Mask
+item_gift_wooden_medal	Medalha de madeira	Wooden Medal
+item_goddess_tear	Lágrima da Deusa	Goddess’s Tear
+item_key_contract_farm_registry	Contrato de registro da fazenda	Farm Registration Contract
+item_key_lot_deed_east	Escritura do lote leste	East Lot Deed
+item_key_lot_deed_north	Escritura do lote norte	North Lot Deed
+item_key_lot_deed_west	Escritura do lote oeste	West Lot Deed
+item_key_market_license	Licença de mercado	Market License
+item_key_nymirian_engraving	Gravura nymiriana	Nymirian Engraving
+item_key_orc_warbanner	Estandarte de guerra orc	Orc War Banner
+item_key_warchief_crest	Brasão do chefe de guerra	Warchief’s Crest
+item_magic_bell_of_warding	Sino de proteção	Bell of Warding
+item_magic_candle_of_the_depths	Vela das profundezas	Candle of the Depths
+item_magic_hourglass_of_dawn	Ampulheta da alvorada	Hourglass of Dawn
+item_magic_lantern_of_true_sight	Lanterna da visão verdadeira	Lantern of True Sight
+item_magic_mirror_of_return	Espelho do retorno	Mirror of Return
+item_magic_pendant_of_echoes	Pingente dos ecos	Pendant of Echoes
+item_magic_pouch_of_holding	Bolsa de expansão	Pouch of Holding
+item_magic_whetstone_eternal	Pedra de amolar eterna	Eternal Whetstone
+item_material_abyssal_fang	Presa abissal	Abyssal Fang
+item_material_arcane_crystal	Cristal arcano	Arcane Crystal
+item_material_bromecian_alloy	Liga bromeciana	Bromecian Alloy
+item_material_chitin	Quitina	Chitin
+item_material_chitin_plate	Placa de quitina	Chitin Plate
+item_material_cloth	Tecido	Cloth
+item_material_copper_ore	Minério de cobre	Copper Ore
+item_material_ember_fang	Presa de brasa	Ember Fang
+item_material_fiber	Fibra	Fiber
+item_material_frost_core	Núcleo glacial	Frost Core
+item_material_gears	Engrenagens	Gears
+item_material_glowcap	Cogumelo luminoso	Glowcap
+item_material_grub_meat	Carne de larva	Grub Meat
+item_material_hide	Pele crua	Hide
+item_material_iron	Ferro	Iron
+item_material_iron_bar	Barra de ferro	Iron Bar
+item_material_iron_ore	Minério de ferro	Iron Ore
+item_material_leather	Couro	Leather
+item_material_lurker_eye	Olho de espreitador	Lurker Eye
+item_material_magma_chitin	Quitina de magma	Magma Chitin
+item_material_mithril_ore	Minério de mithril	Mithril Ore
+item_material_mycel_heart	Coração de micélio	Mycelium Heart
+item_material_mycel_thread	Fio de micélio	Mycelium Thread
+item_material_night_essence	Essência da noite	Night Essence
+item_material_phantom_essence	Essência espectral	Phantom Essence
+item_material_processed_wood	Madeira beneficiada	Processed Wood
+item_material_rot_gland	Glândula putrefata	Rot Gland
+item_material_shade_ash	Cinza de sombra	Shade Ash
+item_material_silver_ore	Minério de prata	Silver Ore
+item_material_sinew	Tendão	Sinew
+item_material_spark_dust	Pó de faísca	Spark Dust
+item_material_spores	Esporos	Spores
+item_material_stabilized_blackstone	Pedra negra estabilizada	Stabilized Blackstone
+item_material_star_iron	Ferro estelar	Star Iron
+item_material_stone	Pedra	Stone
+item_material_turret_core	Núcleo de torreta	Turret Core
+item_material_void_ichor	Icor do vazio	Void Ichor
+item_material_warden_core	Núcleo de guardião	Warden Core
+item_material_water	Água	Water
+item_material_wheat	Trigo	Wheat
+item_material_white_pelt	Pele branca	White Pelt
+item_material_wood	Madeira	Wood
+item_material_wyrmling_scale	Escama de dragonete	Wyrmling Scale
+item_nothing	Nada	Nothing
+item_processed_wood	Madeira beneficiada	Processed Wood
+item_quest_glacier_hide	Pele glacial	Glacier Hide
+item_quest_ledger_page	Página do livro-razão	Ledger Page
+item_quest_litany_verse	Verso da Litania	Litany Verse
+item_quest_nymirian_engraving	Gravura nymiriana	Nymirian Engraving
+item_relic_alihana	Relíquia de Alihana	Relic of Alihana
+item_relic_anya	Relíquia de Anya	Relic of Anya
+item_relic_kaand	Relíquia de Kaand	Relic of Kaand
+item_relic_kanthor	Relíquia de Kanthor	Relic of Kanthor
+item_seed_alihana_tear	Semente de lágrima de Alihana	Alihana’s Tear Seed
+item_seed_brigandini_grape	Semente de uva Brigandini	Brigandini Grape Seed
+item_seed_carrot	Semente de cenoura	Carrot Seed
+item_seed_crystal_berry	Semente de baga de cristal	Crystal Berry Seed
+item_seed_moonbean	Semente de feijão-lua	Moonbean Seed
+item_seed_senya_pepper	Semente de pimenta de Senya	Senya Pepper Seed
+item_seed_shadowroot	Semente de raiz sombria	Shadowroot Seed
+item_seed_starroot	Semente de raiz estelar	Starroot Seed
+item_seed_sunpepper	Semente de pimenta solar	Sunpepper Seed
+item_seed_thandra_wheat	Semente de trigo de Thandra	Thandra Wheat Seed
+item_seed_vale_pumpkin	Semente de abóbora do vale	Vale Pumpkin Seed
+item_seed_wheat	Semente de trigo	Wheat Seed
+item_shield_bromecian_kite	Escudo amendoado de liga bromeciana	Bromecian Kite Shield
+item_shield_bromecian_kite_living_forge_q1	Escudo amendoado de liga bromeciana · Forja Viva I	Bromecian Kite Shield · Living Forge I
+item_shield_bromecian_kite_living_forge_q2	Escudo amendoado de liga bromeciana · Forja Viva II	Bromecian Kite Shield · Living Forge II
+item_shield_buckler	Broquel	Buckler
+item_shield_round_iron	Escudo redondo de ferro	Round Iron Shield
+item_shield_tower_steel	Escudo-torre de aço	Steel Tower Shield
+item_shop_armor_leather	Armadura de couro	Leather Armor
+item_shop_tool_hoe_basic	Enxada básica	Basic Hoe
+item_shop_tool_watering_can_basic	Regador básico	Basic Watering Can
+item_shop_weapon_sword_iron	Espada de ferro	Iron Sword
+item_shop_weapon_sword_iron_living_forge_q1	Espada de ferro · Forja Viva I	Iron Sword · Living Forge I
+item_shop_weapon_sword_iron_living_forge_q2	Espada de ferro · Forja Viva II	Iron Sword · Living Forge II
+item_spell_fireball_test	Pergaminho de bola de fogo	Fireball Scroll
+item_tool_bucket	Balde	Bucket
+item_tool_fishing_rod_basic	Vara de pesca básica	Basic Fishing Rod
+item_tool_lantern	Lanterna	Lantern
+item_tool_pickaxe_iron	Picareta de ferro	Iron Pickaxe
+item_tool_pickaxe_steel	Picareta de aço	Steel Pickaxe
+item_unidentified_trinket	Adorno não identificado	Unidentified Trinket
+item_veil_that_does_not_exist	Véu dos ausentes	Veil of the Absent
+item_weapon_axe_blackstone	Machado de pedra negra	Blackstone Axe
+item_weapon_axe_blackstone_living_forge_q1	Machado de pedra negra · Forja Viva I	Blackstone Axe · Living Forge I
+item_weapon_axe_blackstone_living_forge_q2	Machado de pedra negra · Forja Viva II	Blackstone Axe · Living Forge II
+item_weapon_axe_iron	Machado de ferro	Iron Axe
+item_weapon_axe_steel	Machado de aço	Steel Axe
+item_weapon_bow_basic	Arco básico	Basic Bow
+item_weapon_bow_meteoric	Arco de ferro meteórico	Meteoric Bow
+item_weapon_bow_meteoric_living_forge_q1	Arco de ferro meteórico · Forja Viva I	Meteoric Bow · Living Forge I
+item_weapon_bow_meteoric_living_forge_q2	Arco de ferro meteórico · Forja Viva II	Meteoric Bow · Living Forge II
+item_weapon_bow_steel	Arco de aço	Steel Bow
+item_weapon_bow_wood	Arco de madeira	Wooden Bow
+item_weapon_dagger_copper	Adaga de cobre	Copper Dagger
+item_weapon_dagger_mithril	Adaga de mithril	Mithril Dagger
+item_weapon_dagger_mithril_living_forge_q1	Adaga de mithril · Forja Viva I	Mithril Dagger · Living Forge I
+item_weapon_dagger_mithril_living_forge_q2	Adaga de mithril · Forja Viva II	Mithril Dagger · Living Forge II
+item_weapon_dagger_steel	Adaga de aço	Steel Dagger
+item_weapon_hammer_bromecian	Martelo de liga bromeciana	Bromecian Hammer
+item_weapon_hammer_bromecian_living_forge_q1	Martelo de liga bromeciana · Forja Viva I	Bromecian Hammer · Living Forge I
+item_weapon_hammer_bromecian_living_forge_q2	Martelo de liga bromeciana · Forja Viva II	Bromecian Hammer · Living Forge II
+item_weapon_hammer_iron	Martelo de ferro	Iron Hammer
+item_weapon_hammer_steel	Martelo de aço	Steel Hammer
+item_weapon_spear_bromecian	Lança de liga bromeciana	Bromecian Spear
+item_weapon_spear_bromecian_living_forge_q1	Lança de liga bromeciana · Forja Viva I	Bromecian Spear · Living Forge I
+item_weapon_spear_bromecian_living_forge_q2	Lança de liga bromeciana · Forja Viva II	Bromecian Spear · Living Forge II
+item_weapon_spear_iron	Lança de ferro	Iron Spear
+item_weapon_spear_steel	Lança de aço	Steel Spear
+item_weapon_staff_apprentice	Cajado de aprendiz	Apprentice Staff
+item_weapon_staff_meteoric	Cajado de ferro meteórico	Meteoric Staff
+item_weapon_staff_meteoric_living_forge_q1	Cajado de ferro meteórico · Forja Viva I	Meteoric Staff · Living Forge I
+item_weapon_staff_meteoric_living_forge_q2	Cajado de ferro meteórico · Forja Viva II	Meteoric Staff · Living Forge II
+item_weapon_staff_oak	Cajado de carvalho	Oak Staff
+item_weapon_sword_blackstone	Espada de pedra negra	Blackstone Sword
+item_weapon_sword_blackstone_living_forge_q1	Espada de pedra negra · Forja Viva I	Blackstone Sword · Living Forge I
+item_weapon_sword_blackstone_living_forge_q2	Espada de pedra negra · Forja Viva II	Blackstone Sword · Living Forge II
+item_weapon_sword_iron	Espada de ferro	Iron Sword
+item_weapon_sword_meteoric	Espada de ferro meteórico	Meteoric Sword
+item_weapon_sword_meteoric_living_forge_q1	Espada de ferro meteórico · Forja Viva I	Meteoric Sword · Living Forge I
+item_weapon_sword_meteoric_living_forge_q2	Espada de ferro meteórico · Forja Viva II	Meteoric Sword · Living Forge II
+item_weapon_sword_mithril	Espada de mithril	Mithril Sword
+item_weapon_sword_mithril_living_forge_q1	Espada de mithril · Forja Viva I	Mithril Sword · Living Forge I
+item_weapon_sword_mithril_living_forge_q2	Espada de mithril · Forja Viva II	Mithril Sword · Living Forge II
+item_weapon_sword_silver	Espada de prata	Silver Sword
+item_weapon_sword_steel	Espada de aço	Steel Sword
+item_weapon_tool_shovel	Pá	Shovel
+item_weapon_wand_fire	Varinha de fogo	Fire Wand
+item_weapon_wand_frost	Varinha de gelo	Frost Wand
+item_weapon_wand_simple	Varinha simples	Simple Wand
+item_wood	Madeira	Wood
+luandil_lens	Lente de Luandil	Luandil’s Lens
+merithus_seal	Selo de Merithus	Seal of Merithus
+nightmarket_rarity	Insígnia do mercado noturno	Night Market Insignia
+nimble_pocket_level	Nível de bolha de Nimble	Nimble’s Pocket Level
+ore_copper	Minério de cobre	Copper Ore
+patrol_shield	Escudo da patrulha	Patrol Shield
+pip_patched_backpack	Mochila remendada de Pip	Pip’s Patched Backpack
+renko_rare_stock_item	Ficha de estoque raro	Rare Stock Token
+reserved_room_key	Chave do quarto reservado	Reserved Room Key
+scroll_cast_heal_minor	Pergaminho de conjuração de cura menor	Minor Healing Scroll
+scroll_learn_arcane_projectile	Pergaminho de estudo do projétil arcano	Arcane Projectile Study Scroll
+scroll_learn_fire_spark	Pergaminho de estudo da faísca de fogo	Fire Spark Study Scroll
+scroll_learn_spell_arcane_barrier	Pergaminho de estudo da barreira arcana	Arcane Barrier Study Scroll
+scroll_learn_spell_flame_cone	Pergaminho de estudo do cone de chamas	Flame Cone Study Scroll
+scroll_learn_spell_ice_nova	Pergaminho de estudo da nova de gelo	Ice Nova Study Scroll
+scroll_learn_spell_minor_heal	Pergaminho de estudo da cura menor	Minor Healing Study Scroll
+tome_ice_studies	Tomo de estudos do gelo	Tome of Ice Studies
+wand_spark	Varinha de faíscas	Spark Wand
+weapon_axe_blackstone	Machado de pedra negra	Blackstone Axe
+weapon_axe_iron	Machado de ferro	Iron Axe
+weapon_axe_steel	Machado de aço	Steel Axe
+weapon_bow_basic	Arco básico	Basic Bow
+weapon_bow_meteoric	Arco de ferro meteórico	Meteoric Bow
+weapon_bow_steel	Arco de aço	Steel Bow
+weapon_bow_wood	Arco de madeira	Wooden Bow
+weapon_dagger_copper	Adaga de cobre	Copper Dagger
+weapon_dagger_mithril	Adaga de mithril	Mithril Dagger
+weapon_dagger_steel	Adaga de aço	Steel Dagger
+weapon_hammer_bromecian	Martelo de liga bromeciana	Bromecian Hammer
+weapon_hammer_iron	Martelo de ferro	Iron Hammer
+weapon_hammer_steel	Martelo de aço	Steel Hammer
+weapon_spear_bromecian	Lança de liga bromeciana	Bromecian Spear
+weapon_spear_iron	Lança de ferro	Iron Spear
+weapon_spear_steel	Lança de aço	Steel Spear
+weapon_spear_wood	Lança de madeira	Wooden Spear
+weapon_staff_apprentice	Cajado de aprendiz	Apprentice Staff
+weapon_staff_meteoric	Cajado de ferro meteórico	Meteoric Staff
+weapon_staff_oak	Cajado de carvalho	Oak Staff
+weapon_sword_blackstone	Espada de pedra negra	Blackstone Sword
+weapon_sword_iron	Espada de ferro	Iron Sword
+weapon_sword_meteoric	Espada de ferro meteórico	Meteoric Sword
+weapon_sword_mithril	Espada de mithril	Mithril Sword
+weapon_sword_silver	Espada de prata	Silver Sword
+weapon_sword_steel	Espada de aço	Steel Sword
+weapon_tool_shovel	Pá	Shovel
+weapon_wand_fire	Varinha de fogo	Fire Wand
+weapon_wand_frost	Varinha de gelo	Frost Wand
+weapon_wand_simple	Varinha simples	Simple Wand

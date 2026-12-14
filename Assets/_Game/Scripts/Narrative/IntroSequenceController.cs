@@ -5,6 +5,8 @@ using CindarsHope.Foundation;
 using CindarsHope.Gameplay.Narrative;
 using CindarsHope.UI.Modal;
 using UnityEngine;
+using CindarsHope.UI.Title;
+using CindarsHope.Localization;
 
 namespace CindarsHope.Narrative
 {
@@ -76,7 +78,7 @@ namespace CindarsHope.Narrative
         // desde que a flag IntroSeen ainda nao esteja selada para este save.
         private void OnGameLoaded(GameLoadedEvent evt)
         {
-            if (evt.WasSuccessful) return; // save carregado com sucesso => nao e jogo novo
+            if (evt.WasSuccessful || CampaignTitleView.Instance?.IsOpen==true) return; // save carregado com sucesso => nao e jogo novo
             TryStartIntro();
         }
 
@@ -143,22 +145,28 @@ namespace CindarsHope.Narrative
 
         private void OnGUI()
         {
-            if (!_isOpen || _model == null) return;
-            CindarsHope.Core.MenuGuiStyle.Apply();
-            var screen = _model.Current;
-            if (screen == null) return;
-
-            var rect = new Rect(Screen.width / 2f - 300, Screen.height / 2f - 120, 600, 240);
-            GUI.Box(rect, "Cindar's Hope");
-
-            GUI.Label(new Rect(rect.x + 16, rect.y + 34, rect.width - 32, 130), screen.Text);
-
-            string nav = _model.IsOnLastScreen ? "[E/Enter] Comecar    [Esc] Pular" : "[E/Enter] Continuar    [Esc] Pular";
-            GUI.Label(new Rect(rect.x + 16, rect.y + rect.height - 56, rect.width - 32, 20),
-                $"Tela {_model.CurrentIndex + 1}/{_model.ScreenCount}");
-            GUI.Label(new Rect(rect.x + 16, rect.y + rect.height - 34, rect.width - 32, 20), nav);
+            if (!_isOpen || _model?.Current == null) return;
+            int depth=GUI.depth; GUI.depth=-29000;
+            try
+            {
+                float width=Mathf.Min(665,Screen.width-16);
+                var page=CampaignMenuGui.Sheet(width,Mathf.Min(366,Screen.height-12),
+                    LocalizationService.Text("FAZENDA","FARM"),LocalizationService.Text("A chegada","The arrival"));
+                if(CampaignMenuGui.Action(new Rect(page.xMax-69,page.y+29,44,44),"×"))
+                { _model.Skip(); Finish(); return; }
+                CampaignMenuGui.Label(new Rect(page.x+25,page.y+114,width-44,page.height-218),
+                    LocalizationService.Get("narrative."+_model.Current.ScreenId),24,CampaignMenuGui.Ink,true);
+                float actionWidth=width-48;
+                string advance=_model.IsOnLastScreen?LocalizationService.Text("Chegar à fazenda","Arrive at the farm"):
+                    LocalizationService.Text("Continuar","Continue");
+                if(CampaignMenuGui.Action(new Rect(page.x+24,page.yMax-115,actionWidth,44),advance))
+                { _model.Advance(); if(_model.Finished) Finish(); }
+                else if(CampaignMenuGui.Action(new Rect(page.x+24,page.yMax-64,actionWidth,44),
+                        LocalizationService.Text("Pular introdução","Skip introduction")))
+                { _model.Skip();Finish(); }
+            }
+            finally { GUI.depth=depth; }
         }
-
         /// <summary>Exposto para testes/diagnostico (evita Find).</summary>
         public bool IsOpen => _isOpen;
     }

@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('node:fs');
+module.exports=async function({evaluate,click,label,press,until,viewport,assert,errors,sleep}){
+  await viewport(412,850);
+  await evaluate(`(()=>{const s=Estado.novo();Aventura.preview(s,'nodes','ranged_capstone_eagle_focus');const a=s.adv;
+    s.scene='cave';a.floor=1;a.slots=['skill_ranged_marked_prey','skill_ranged_charged_shot',null,null];
+    a.ranks.ranged_marked_prey=3;a.ranks.ranged_charged_shot=1;
+    a.right='weapon_bow_basic';a.durability[a.right]=80;s.bag.item_ammo_arrow_wood=15;
+    const f=a.visited[a.run+'-1'],W=1536*PisoCaverna.escala,H=1024*PisoCaverna.escala;
+    const spot=f.terrain.mine.rail.map(([x,y])=>({x:x/W,y:y/H})).find(p=>PisoCaverna.clear(p.x,p.y,f.nodes)&&PisoCaverna.clear(p.x+.018,p.y,f.nodes)&&Aventura.sight(s,p,{x:p.x+.018,y:p.y}));
+    if(!spot)throw Error('sem posição adequada');Object.assign(s,spot);
+    f.enemies=['perto','longe'].map((id,i)=>({id,type:'enemy_kobold_sentry',hp:1000,maxHp:1000,x:s.x+.009*(i+1),y:s.y,next:a.clock+1000,phase:1}));f.trap=false;a.target='longe';
+    if(!Estado.salvar(s,'teste'))throw Error('save de controle');})()`);
+  await click('#secondary');await label('Retomar a última cópia de teste');
+  const read=()=>evaluate(`(()=>{const s=Estado.carregar('teste'),a=s.adv;return {held:!!a.chargingSkill,arrows:s.bag.item_ammo_arrow_wood,energy:s.energy,clock:a.clock,selected:a.target,marks:a.visited[a.run+'-1'].enemies.filter(e=>e.markedUntil>a.clock).map(e=>e.id),cooldown:a.cooldowns.skill_ranged_charged_shot||0}})()`);
+  const initial=await read();await press('1','Digit1');const marked=await read();assert.deepEqual(marked.marks,['perto']);assert.equal(marked.selected,'longe');
+  await press('2','Digit2');const held=await read();assert.ok(held.held);await sleep(1500);
+  await press('2','Digit2');const released=await read();assert.equal(released.arrows,initial.arrows-1);assert.ok(!released.held&&released.cooldown>released.clock);assert.ok(held.energy-released.energy>=22);
+  assert.deepEqual(errors,[]);fs.writeFileSync('prototipo/evidencia/pos-correcoes/campanha-45-r16/arco-chromium.json',JSON.stringify({viewport:[412,850],initial,marked,held,released},null,2)+'\n');
+};

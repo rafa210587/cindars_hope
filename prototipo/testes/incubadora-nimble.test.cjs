@@ -1,0 +1,26 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+require('../mundo-dados.js');
+const world=require('../mundo.js'),village=require('../aldeia.js'),adventure=require('../aventura.js'),state=require('../estado.js');
+test('um ovo por campanha exige um ninho no andar visitado e a bancada na oficina, inclusive após retomar',()=>{
+  let s=state.novo();adventure.preview(s,'enemies','enemy_ashwing_matriarch');
+  const floor=s.adv.visited[s.adv.run+'-'+s.adv.floor],matriarch=floor.enemies[0];
+  const nest=village.ashwingNest(s),key=nest.id;
+  s.adv.seen[matriarch.type]=true;s.x=nest.x;s.y=nest.y;
+  floor.enemies=[];state.dispatch(s,'v:battle:egg');assert.ok(!s.village.flags.coldEgg);
+  floor.enemies=[matriarch];s.x=nest.x+.15;
+  state.dispatch(s,'v:caveChest:egg');assert.ok(!s.village.flags.coldEgg);
+  s.x=nest.x;assert.equal(adventure.view(s).sites.find(p=>p.ashwingNest).id,key);
+  state.dispatch(s,'v:caveChest:egg');assert.ok(s.village.flags.coldEgg);
+  assert.ok(!village.actions(s,'caveChest').some(row=>row.id.endsWith(':egg')));
+  s.scene='interior';s.house='House_Inn';state.dispatch(s,'v:services:egg');state.dispatch(s,'v:workshop:egg');assert.ok(s.village.flags.coldEgg);
+  s.house='House_Workshop';const spots=world.interiorSpots(s),counter=spots.find(p=>p.counter);
+  s.x=counter.x;s.y=counter.y;state.dispatch(s,'v:workshop:egg');assert.ok(s.village.flags.coldEgg);
+  const station=spots.find(p=>p.furniture==='Station_Carpentry');s.x=station.x;s.y=station.y;s.village.chosen='npc_renko';s.village.activeCounter=null;
+  state.dispatch(s,'v:workshop:egg');assert.equal(s.village.eggDay,s.day);assert.equal(s.village.flags.coldEgg,false);
+  const data=new Map(),disk={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+  assert.ok(state.salvar(s,'teste',disk));s=state.carregar('teste',disk);
+  s.scene='farm';for(let i=0;i<6;i++)state.dispatch(s,'v:bed:sleep');
+  assert.ok(!s.village.flags.dragon_egg_hatched);state.dispatch(s,'v:bed:sleep');assert.ok(s.village.flags.dragon_egg_hatched);
+  s.scene='cave';s.x=nest.x;s.y=nest.y;state.dispatch(s,'v:caveChest:egg');assert.ok(!s.village.flags.coldEgg);
+});

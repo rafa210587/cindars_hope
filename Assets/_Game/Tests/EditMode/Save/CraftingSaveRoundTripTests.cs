@@ -120,7 +120,8 @@ namespace CindarsHope.Tests.EditMode.Save
                 .SetValue(manager, _host.GetComponent<InventoryManager>());
             var args = new object[] { path, false, null, null };
             var method = typeof(SaveManager).GetMethod("TryReadSaveWithMigration", BindingFlags.Instance | BindingFlags.NonPublic);
-            Assert.That(method.Invoke(manager, args), Is.True, args[3]?.ToString());
+            var valid = method.Invoke(manager, args);
+            Assert.That(valid, Is.True, (args[3] as CindarsHope.Save.Migrations.SaveMigrationResult)?.ErrorMessage);
             Assert.That(((GameSaveData)args[2]).Crafting.Stations[0].Job, Is.Null);
             Assert.That(File.ReadAllText(path), Is.EqualTo(original));
         }

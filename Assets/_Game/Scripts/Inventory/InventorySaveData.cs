@@ -12,9 +12,13 @@ namespace CindarsHope.Inventory
     public class InventorySaveData
     {
         public int Capacity;
+        public bool UsesCampaignLoadout;
         public long NextItemInstanceSequence = 1;
         public int OriginSchemaVersion;
         public List<InventorySlotSaveData> Slots = new List<InventorySlotSaveData>();
+        // Physical chest slots, including empty positions between occupied slots.
+        // Older saves omit this optional field and restore an empty house chest.
+        public List<InventorySlotSaveData> HouseChestSlots = new List<InventorySlotSaveData>();
         public List<InventoryItemSaveData> Items = new List<InventoryItemSaveData>();
     }
 

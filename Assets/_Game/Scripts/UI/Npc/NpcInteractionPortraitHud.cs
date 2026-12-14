@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using CindarsHope.Core;
 using CindarsHope.Core.Events;
 using CindarsHope.NPC;
@@ -48,6 +49,77 @@ namespace CindarsHope.UI.Npc
         private NpcExpression _overrideExpression;
         private int _currentOpinion;
 
+        private Text _inlineName, _inlineDetails, _inlineMood;
+        private Image _inlineFace, _inlineBackground, _inlineAffinity;
+        private Sprite _backgroundSprite;
+        private NpcExpression _currentExpression = NpcExpression.Neutral;
+        private float _currentAffinity = .5f;
+
+        /// <summary>
+        /// Empresta ao diálogo a cena de conversa: fundo do local, retrato com a feição atual,
+        /// rótulo da feição e barra de afinidade. Os campos opcionais podem ser nulos.
+        /// </summary>
+        internal void ShowInDialogue(Text speaker, Text details, Image face,
+            Image background = null, Text mood = null, Image affinity = null)
+        {
+            _inlineName=speaker; _inlineDetails=details; _inlineFace=face;
+            _inlineBackground=background; _inlineMood=mood; _inlineAffinity=affinity;
+            RefreshInline();
+        }
+
+        /// <summary>Há uma conversa com NPC em andamento para alimentar a cena.</summary>
+        internal bool HasActiveNpc => !string.IsNullOrEmpty(_activeNpcId);
+
+        internal void ReleaseDialogue()
+        {
+            _inlineName=null; _inlineDetails=null; _inlineFace=null;
+            _inlineBackground=null; _inlineMood=null; _inlineAffinity=null;
+            if (!string.IsNullOrEmpty(_activeNpcId)) ShowPanel();
+        }
+
+        [System.Serializable] private sealed class Activity { public string id,pt,en; }
+        [System.Serializable] private sealed class Activities { public Activity[] residents; }
+        private static Activities _activities;
+
+        private void RefreshInline()
+        {
+            if (_inlineName==null || string.IsNullOrEmpty(_activeNpcId)) return;
+            _inlineName.text=_nameText!=null?_nameText.text:_activeNpcId;
+            var friendship=CindarsHope.NPC.Friendship.FriendshipService.Instance;
+            string bond=friendship==null?"":LocalizationService.Text("Amizade nível ","Friendship level ")+friendship.GetLevel(_activeNpcId)+
+                " · "+friendship.GetPoints(_activeNpcId)+LocalizationService.Text(" pontos"," points");
+            if(_activities==null && Resources.Load<TextAsset>("ResidentActivities") is TextAsset source)
+                _activities=JsonUtility.FromJson<Activities>(source.text);
+            var activity=_activities?.residents==null?null:System.Array.Find(_activities.residents,row=>row.id==_activeNpcId);
+            string doing=activity!=null && !_hasExpressionOverride?LocalizationService.Text(activity.pt,activity.en):_expressionCaption?.text;
+            if(_inlineDetails!=null)
+                _inlineDetails.text=string.IsNullOrEmpty(bond)?doing:string.IsNullOrEmpty(doing)?bond:bond+"  ·  "+doing;
+            if(_inlineFace!=null)
+            {
+                _inlineFace.sprite=_portrait!=null?_portrait.sprite:null;
+                _inlineFace.color=Color.white;
+                _inlineFace.enabled=_inlineFace.sprite!=null;
+            }
+            if(_inlineBackground!=null)
+            {
+                _inlineBackground.sprite=_backgroundSprite;
+                _inlineBackground.color=_backgroundSprite!=null?Color.white:new Color32(13,21,18,255);
+            }
+            if(_inlineMood!=null)
+            {
+                _inlineMood.text=LocalizationService.Display(NpcExpressionResolver.LabelPtBr(_currentExpression)).ToUpperInvariant();
+                _inlineMood.color=MoodColorFor(_currentExpression);
+            }
+            if(_inlineAffinity!=null)
+            {
+                var rect=_inlineAffinity.rectTransform;
+                rect.anchorMin=Vector2.zero;rect.anchorMax=new Vector2(Mathf.Clamp01(_currentAffinity),1);
+                rect.offsetMin=rect.offsetMax=Vector2.zero;
+                _inlineAffinity.color=BarColorFor(_currentAffinity);
+            }
+            if (_panel!=null) _panel.alpha=0;
+        }
+
         private void OnEnable()
         {
             GameEventBus.Subscribe<NpcInteractionStartedEvent>(OnInteractionStarted);
@@ -76,10 +148,12 @@ namespace CindarsHope.UI.Npc
             _hasExpressionOverride = false;
             NpcVisualRegistry.TryGet(evt.NpcId, out _activeNpcData);
 
+            // Sem fundo mapeado (ex.: Padre Corvus), a cena usa o da praça.
+            var bgName = NpcPortraitBackgroundCatalog.BackgroundFor(evt.NpcId) ?? NpcPortraitBackgroundCatalog.FallbackBackground;
+            var bgSprite = Resources.Load<Sprite>("NpcPortraitBackgrounds/" + bgName);
+            _backgroundSprite = bgSprite;
             if (_portraitBackground != null)
             {
-                var bgName = NpcPortraitBackgroundCatalog.BackgroundFor(evt.NpcId);
-                var bgSprite = string.IsNullOrEmpty(bgName) ? null : Resources.Load<Sprite>("NpcPortraitBackgrounds/" + bgName);
                 _portraitBackground.sprite = bgSprite;
                 _portraitBackground.preserveAspect = false;
                 _portraitBackground.enabled = bgSprite != null;
@@ -95,13 +169,14 @@ namespace CindarsHope.UI.Npc
                 if (!string.IsNullOrEmpty(entry.Role)) role = entry.Role;
             }
 
-            if (_nameText != null) _nameText.text = displayName;
-            if (_raceText != null) _raceText.text = race;
-            if (_roleText != null) _roleText.text = role;
+            if (_nameText != null) _nameText.text = LocalizationService.Display(displayName);
+            if (_raceText != null) _raceText.text = LocalizationService.Display(race);
+            if (_roleText != null) _roleText.text = LocalizationService.Display(role);
 
             int opinion = FriendshipService.Instance != null ? FriendshipService.Instance.GetOpinion(evt.NpcId) : 0;
             ApplyOpinionVisuals(opinion);
             ShowPanel();
+            RefreshInline();
         }
 
         private void OnInteractionEnded(NpcInteractionEndedEvent evt)
@@ -137,10 +212,12 @@ namespace CindarsHope.UI.Npc
         {
             _currentOpinion = opinion;
             var expression = _hasExpressionOverride ? _overrideExpression : NpcExpressionResolver.Resolve(opinion);
+            _currentExpression = expression;
 
             if (_portrait != null)
             {
-                var portraitSprite = _activeNpcData != null ? _activeNpcData.GetPortrait(expression) : null;
+                // Sem retrato pintado, o sprite de corpo do NPC ocupa o lugar do busto.
+                var portraitSprite = _activeNpcData != null ? _activeNpcData.GetPortrait(expression) ?? _activeNpcData.BodySprite : null;
                 if (portraitSprite != null)
                 {
                     _portrait.sprite = portraitSprite;
@@ -149,24 +226,28 @@ namespace CindarsHope.UI.Npc
                 }
                 else
                 {
-                    // Sem retrato atribuido ainda: mantem o placeholder tintado por feicao.
+                    // Sem retrato atribuido ainda: mantem o placeholder tintado por feicao
+                    // e descarta o rosto do NPC anterior.
+                    _portrait.sprite = null;
                     _portrait.color = TintFor(expression);
                 }
             }
 
             if (_expressionCaption != null)
             {
-                _expressionCaption.text = NpcExpressionResolver.LabelPtBr(expression);
+                _expressionCaption.text = LocalizationService.Display(NpcExpressionResolver.LabelPtBr(expression));
             }
 
             // t: -100 → 0, 0 → 0.5, +100 → 1.
             float t = Mathf.Clamp01((opinion - FriendshipState.OpinionMin) /
                                     (float)(FriendshipState.OpinionMax - FriendshipState.OpinionMin));
+            _currentAffinity = t;
             if (_affinityFill != null)
             {
                 _affinityFill.fillAmount = t;
                 _affinityFill.color = BarColorFor(t);
             }
+            RefreshInline();
         }
 
         private static Color TintFor(NpcExpression expression)
@@ -181,11 +262,31 @@ namespace CindarsHope.UI.Npc
             }
         }
 
+        // Cor do rótulo de feição na cena de conversa.
+        private static Color MoodColorFor(NpcExpression expression)
+        {
+            switch (expression)
+            {
+                case NpcExpression.Hatred: return new Color32(239,127,108,255);
+                case NpcExpression.Disdain: return new Color32(217,181,107,255);
+                case NpcExpression.Happiness: return new Color32(169,217,143,255);
+                case NpcExpression.Love: return new Color32(242,167,192,255);
+                default: return new Color32(201,207,191,255);
+            }
+        }
+
         private static Color BarColorFor(float t)
         {
             return t < 0.5f
                 ? Color.Lerp(BarRed, BarYellow, t * 2f)
                 : Color.Lerp(BarYellow, BarGreen, (t - 0.5f) * 2f);
+        }
+
+        private void LateUpdate()
+        {
+            if (_panel==null || string.IsNullOrEmpty(_activeNpcId))return;
+            var modal=CindarsHope.Core.Bootstrap.GameBootstrap.Instance?.ModalManager;
+            _panel.alpha=_inlineName==null && (modal==null || modal.CurrentModal==CindarsHope.Foundation.ModalType.None)?1:0;
         }
 
         private void ShowPanel()

@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
 using CindarsHope.Core.Events;
@@ -66,7 +67,7 @@ namespace CindarsHope.UI.Locations
             int cost = skillMgr.GetRespecCost();
 
             if (_respecCostText != null)
-                _respecCostText.text = cost == 0 ? "Respec Gratuito" : $"Respec: {cost}g";
+                _respecCostText.text = LocalizationService.Display(cost == 0 ? "Respec Gratuito" : $"Respec: {cost}g");
         }
 
         private void OnReturnToCaveClicked()

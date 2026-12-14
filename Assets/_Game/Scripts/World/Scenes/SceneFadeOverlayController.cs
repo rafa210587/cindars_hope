@@ -24,6 +24,7 @@ namespace CindarsHope.World.Scenes
         private Coroutine _activeCoroutine;
         private Coroutine _loadingHintCoroutine;
         private string _townInteriorOperationId;
+        private Scene _townInteriorOwnerScene;
         private float _townInteriorFadeInSeconds;
         private bool _townInteriorCancelled;
         private bool _townInteriorRecoveryVisible;
@@ -84,10 +85,18 @@ namespace CindarsHope.World.Scenes
         // cena destino carrega, o fade-to-black em espera faz o fade-in sem aguardar o timeout.
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (mode == LoadSceneMode.Single && string.IsNullOrEmpty(_townInteriorOperationId))
+            if (mode != LoadSceneMode.Single) return;
+            if (!string.IsNullOrEmpty(_townInteriorOperationId) &&
+                (scene != _townInteriorOwnerScene || scene.name != SceneNames.Town))
             {
-                _destinationLoaded = true;
+                // A new campaign or journey can replace Town directly, without a portal event.
+                // The unloaded house can no longer finish a placement or answer a retry.
+                StopActiveCoroutine();
+                ClearTownInteriorMode();
+                if (_overlay != null) _overlay.alpha = 0f;
+                SetRaycasterEnabled(false);
             }
+            _destinationLoaded = true;
         }
 
         private void OnTransitionCompleted(SceneTransitionCompletedEvent _)
@@ -127,6 +136,7 @@ namespace CindarsHope.World.Scenes
             StopActiveCoroutine();
             _destinationLoaded = false;
             _townInteriorOperationId = evt.OperationId;
+            _townInteriorOwnerScene = SceneManager.GetActiveScene();
             _townInteriorFadeInSeconds = evt.FadeInSeconds;
             _townInteriorCancelled = false;
             HideRecoveryUi();

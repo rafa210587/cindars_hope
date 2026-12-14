@@ -1,0 +1,32 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const M=require('../mochila'),V=require('../aldeia'),E=require('../estado'),P=require('../procedencia');
+const eye='item_material_lurker_eye',key='item_key_nymirian_engraving';
+const row=(s,op,id)=>V.actions(s,'chest').find(x=>x.id==='v:chest:'+op+':'+id);
+const order=(r,n)=>[r.id,n,r.transfer.token].join(':');
+test('baú transfere quantidade ou tudo sem multiplicar lotes, inclusive após reabrir',()=>{
+  let s=E.novo();s.bag={};s.pack=Array(40).fill(null);P.create(s);
+  P.give(s,'bag',eye,P.purchased(150,750));s.bag[eye]=153;M.sync(s);
+  const first=row(s,'put',eye);for(const n of [0,-1,1.5,154,'Infinity'])E.dispatch(s,order(first,n));
+  assert.equal(s.bag[eye],153);E.dispatch(s,order(first,100));assert.equal(s.bag[eye],53);
+  assert.match(E.dispatch(s,order(first,50)),/mudou/);E.dispatch(s,order(row(s,'put',eye),53));
+  assert.equal(s.bag[eye],undefined);assert.equal(s.village.chest[eye],153);
+  s=JSON.parse(JSON.stringify(s));assert.ok(P.restore(s));
+  assert.equal(P.quote(s,'chest',eye,153,50).total,750);
+  E.dispatch(s,order(row(s,'take',eye),152));E.dispatch(s,row(s,'take',eye).id);
+  assert.equal(s.bag[eye],153);assert.equal(s.village.chest[eye],undefined);assert.equal(P.quote(s,'bag',eye,153,50).total,750);
+  s.bag[key]=1;E.dispatch(s,'v:chest:put:'+key);assert.equal(s.village.chest[key],1);
+});
+test('espaço do baú e da mochila é reavaliado antes do lote, sem retirada parcial nem Entregas',()=>{
+  const s=E.novo();s.bag={[eye]:1};s.pack=Array(40).fill(null);M.sync(s);
+  const limit=globalThis.AldeiaDados.items[eye].stack;s.village.chest={[eye]:10};
+  const r=row(s,'take',eye);s.bag[eye]=limit-2;
+  const others=Object.keys(AldeiaDados.items).filter(id=>id!==eye).slice(0,39);
+  for(const id of others)s.bag[id]=1;M.sync(s);
+  assert.match(E.dispatch(s,order(r,9)),/mudou/);
+  const fresh=row(s,'take',eye);assert.equal(fresh.transfer.room,2);
+  assert.match(E.dispatch(s,order(fresh,3)),/sem espaço/);assert.equal(s.bag[eye],limit-2);assert.equal(s.village.chest[eye],10);assert.equal(s.deliveries?.[eye],undefined);
+  E.dispatch(s,order(fresh,2));assert.equal(s.bag[eye],limit);assert.equal(s.village.chest[eye],8);
+  s.village.chest=Object.fromEntries(others.slice(0,24).map(id=>[id,1]));
+  assert.match(E.dispatch(s,'v:chest:put:'+eye),/Sem espaço/);assert.equal(s.village.chest[eye],undefined);
+});

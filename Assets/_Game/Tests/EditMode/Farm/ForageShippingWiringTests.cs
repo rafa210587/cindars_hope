@@ -195,15 +195,15 @@ namespace CindarsHope.Tests.EditMode.Farm
         }
 
         [Test]
-        public void Shipping_Overnight_CreditsOnce_Channel095()
+        public void Shipping_Overnight_CreditsQuotedBaseValueOnce()
         {
             var (service, _) = BuildShipping();
-            // BaseValue 100, canal 0.95 => 95 por unidade; qty 1.
+            // BaseValue 100, valor integral => 100 por unidade; qty 1.
             service.Deposit("bin", "item_crop_carrot", 1, 0, 100f, 1);
             var batch = service.ProcessDayBatch(2);
             Assert.AreEqual(ShippingBatchState.Pending, batch.State);
             Assert.AreEqual(1, batch.Entries.Count);
-            Assert.AreEqual(95f, batch.TotalGold, 0.01f);
+            Assert.AreEqual(100f, batch.TotalGold, 0.01f);
         }
 
         [Test]
@@ -276,7 +276,7 @@ namespace CindarsHope.Tests.EditMode.Farm
 
             var correctMorning = loadedSvc.ProcessDayBatch(8);
             Assert.AreEqual(1, correctMorning.Entries.Count);
-            Assert.AreEqual(95f, correctMorning.TotalGold, 0.01f);
+            Assert.AreEqual(100f, correctMorning.TotalGold, 0.01f);
             Assert.IsTrue(loadedSvc.TryCommitBatch(correctMorning));
 
             var replay = loadedSvc.ProcessDayBatch(8);

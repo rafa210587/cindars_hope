@@ -3,6 +3,7 @@
     "rootNamespace": "CindarsHope.Tests.PlayMode.Composition",
     "references": [
         "CindarsHope.Foundation",
+        "CindarsHope.Gameplay",
         "CindarsHope.Runtime"
     ],
     "includePlatforms": [],

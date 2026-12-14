@@ -2,6 +2,8 @@ using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
 using CindarsHope.Core.Events;
 using CindarsHope.MainProgression;
+using CindarsHope.World.Altars;
+using System.Linq;
 using UnityEngine;
 
 namespace CindarsHope.Fonte
@@ -12,7 +14,7 @@ namespace CindarsHope.Fonte
     /// 1×/dia gated pelo FonteFunctionUnlockService. F10 chamará IntegrateFragment.
     /// </summary>
     [DisallowMultipleComponent]
-    public class FonteRuntimeService : MonoBehaviour
+    public partial class FonteRuntimeService : MonoBehaviour
     {
         public const string LivingWaterItemId = "item_consumable_agua_viva";
 
@@ -24,13 +26,34 @@ namespace CindarsHope.Fonte
         private MainProgressionSection _progression = new MainProgressionSection();
         private int _lastGrantDay = -1;
         private int _currentDay = 1;
+        private readonly GodMarkService _marks=new GodMarkService();
+        public GodMarkService Marks=>_marks;
+        public string PaidRecoveryCorpseId { get; private set; }
+        public void RestorePaidRecovery(string id)=>PaidRecoveryCorpseId=id;
+        public int RecoveryFee(Player.Death.Corpse corpse)=>corpse?.CorpseId==PaidRecoveryCorpseId?0:
+            City.Services.CityServiceRuntimeBootstrap.FlagService?.IsSet("service_unlock_zrix_rescue_discount")==true?30:50;
+        public bool RecoverBelongings()
+        {
+            var boot=GameBootstrap.Instance;
+            if(!(boot?.CorpseRecoveryManager is Player.Death.CorpseRecoveryManager manager)||!manager.HasActiveCorpse||
+                !(boot.PlayerManager is Player.PlayerManager wallet))return false;
+            var corpse=manager.ActiveCorpse;int fee=RecoveryFee(corpse),gold=corpse.GoldAmount,items=corpse.GetTotalRecoverableItems();
+            if((long)wallet.CurrentGold+gold<fee || (gold>0&&!wallet.CanCreditGoldChecked(gold)))return false;
+            manager.RecoverCorpse();
+            if(gold==corpse.GoldAmount && items==corpse.GetTotalRecoverableItems() && manager.HasActiveCorpse)return false;
+            if(fee>0&&!wallet.TrySpendGold(fee))return false;
+            PaidRecoveryCorpseId=corpse.CorpseId;return true;
+        }
+        private static Inventory.InventoryManager Inventory=>GameBootstrap.Instance?.InventoryManager as Inventory.InventoryManager;
+        private static string Crop()=>Inventory?.Slots.FirstOrDefault(s=>s!=null&&!s.IsEmpty&&s.ItemId.StartsWith("item_crop_",System.StringComparison.Ordinal))?.ItemId;
+        private static bool OfferCrop(){var id=Crop();return id!=null && Inventory.RemoveItem(id,1);}
 
         public static FonteRuntimeService Instance => _instance;
 
         public FonteAnyaSection Section => _section;
         public MainProgressionSection Progression => _progression;
         public int LastGrantDay => _lastGrantDay;
-        public int CurrentDay => _currentDay;
+        public int CurrentDay => GameBootstrap.Instance?.GameTimeManager?.CurrentDay??_currentDay;
 
         public static bool CanGrantToday(int lastGrantDay, int today)
         {
@@ -40,7 +63,7 @@ namespace CindarsHope.Fonte
         /// <summary>Integra um fragmento (chamado por reward de quest — F10) e destrava funções.</summary>
         public bool IntegrateFragment(MainFragmentType fragmentType)
         {
-            var result = _progressionService.TryIntegrateFragment(_progression, fragmentType, _currentDay, false);
+            var result = _progressionService.TryIntegrateFragment(_progression, fragmentType, CurrentDay, false);
             if (!result.Success)
             {
                 Debug.LogWarning($"FonteRuntimeService: fragmento {fragmentType} recusado ({result.FailureReason}).");
@@ -72,9 +95,13 @@ namespace CindarsHope.Fonte
         }
 
         /// <summary>Coleta 1 frasco de Água Viva (1×/dia, consome carga). Idempotente por dia.</summary>
-        public FonteUseResult TryCollectLivingWater()
+        public FonteUseResult TryCollectLivingWater() => UseLivingWater(true);
+        public FonteUseResult TryDrinkLivingWater() => UseLivingWater(false);
+
+        private FonteUseResult UseLivingWater(bool bottle)
         {
-            if (!CanGrantToday(_lastGrantDay, _currentDay))
+            int today=CurrentDay;
+            if (!CanGrantToday(_lastGrantDay, today))
             {
                 return FonteUseResult.Fail("ALREADY_GRANTED_TODAY");
             }
@@ -82,7 +109,7 @@ namespace CindarsHope.Fonte
             var result = _unlockService.EvaluateUseRequest(_section, new FonteUseRequest
             {
                 RequestedFunction = FonteFunction.LimitedLivingWater,
-                CurrentDay = _currentDay,
+                CurrentDay = today,
                 AvailableLivingWaterCharges = _section.LivingWater.CurrentCharges
             });
 
@@ -93,31 +120,45 @@ namespace CindarsHope.Fonte
 
             // arch: quebra do par mutuo Core|Inventory (2026-07-15) — cast local para o tipo concreto
             // (GameBootstrap.InventoryManager agora retorna a porta IInventoryRuntime).
-            var inventory = GameBootstrap.Instance != null ? GameBootstrap.Instance.InventoryManager as CindarsHope.Inventory.InventoryManager : null;
-            if (inventory == null || !inventory.AddItem(LivingWaterItemId, 1))
+            var boot=GameBootstrap.Instance;
+            var inventory=Inventory;
+            var player=boot?.PlayerManager as Player.PlayerManager;
+            var stamina=boot?.StaminaManager as Player.StaminaManager;
+            var mana=boot?.ManaManager as Player.ManaManager;
+            if(!bottle && (player==null || stamina==null || mana==null))return FonteUseResult.Fail("PLAYER_UNAVAILABLE");
+            int previousDay=_lastGrantDay;
+            _lastGrantDay=today;
+            _section.LivingWater.CurrentCharges-=result.LivingWaterChargesConsumed;
+            if (bottle && (inventory == null || !inventory.AddItem(LivingWaterItemId, 1)))
             {
+                _lastGrantDay=previousDay;
+                _section.LivingWater.CurrentCharges+=result.LivingWaterChargesConsumed;
                 return FonteUseResult.Fail("INVENTORY_UNAVAILABLE_OR_FULL");
             }
+            if (!bottle)
+            {
+                player.RestoreHP(player.MaxHP);stamina.AddStamina(stamina.MaxStamina);mana.RestoreMana(mana.MaxMana);
+            }
 
-            _section.LivingWater.CurrentCharges -= result.LivingWaterChargesConsumed;
-            _lastGrantDay = _currentDay;
             _section.LastUseRecords.Add(new FonteUseRecord
             {
                 Function = FonteFunction.LimitedLivingWater,
-                UsedAtDay = _currentDay
+                UsedAtDay = today
             });
 
             // fable_37 (CA pico): ponto ÚNICO nomeado do bônus de Água Viva por pico de Lua Pálida (F17).
             // Lê WorldEventHooks (resolução do dia); sem pico de Pálida => 0 (neutro). A Fonte não conhece
             // o WorldEventService. O bônus não consome cargas (é dádiva do pico) e respeita o inventário.
             var extraAguaViva = World.Events.WorldEventHooks.GetExtraAguaViva();
-            if (extraAguaViva > 0 && inventory.AddItem(LivingWaterItemId, extraAguaViva))
+            if (bottle && extraAguaViva > 0 && inventory.AddItem(LivingWaterItemId, extraAguaViva))
             {
                 GameEventBus.Publish(new PlayerActionFeedbackEvent(
                     $"A Lua Pálida abençoa a Fonte: +{extraAguaViva} Água Viva."));
             }
 
-            GameEventBus.Publish(new PlayerActionFeedbackEvent("Voce recolheu um frasco de Agua Viva."));
+            GameEventBus.Publish(new PlayerActionFeedbackEvent(bottle
+                ?Localization.LocalizationService.Text("Você recolheu um frasco de água viva.","You filled a bottle of living water.")
+                :Localization.LocalizationService.Text("A água viva restaurou seus vitais.","Living water restored your vitals.")));
             return result;
         }
 
@@ -187,12 +228,21 @@ namespace CindarsHope.Fonte
 
         private void OnEnable()
         {
+            if(_instance!=this)return;
+            GodMarkRuntime.Activate(_marks,new DelegateGodMarkWorldContext{
+                DayNumberSource=()=>CurrentDay,
+                IsNightSource=()=>GameBootstrap.Instance?.GameTimeManager?.CurrentPhase==GamePhaseChangedEvent.GamePhase.Night,
+                IsAlihanaLunarPeakSource=()=>CurrentDay%28==7 && GameBootstrap.Instance?.GameTimeManager?.CurrentPhase==GamePhaseChangedEvent.GamePhase.Night,
+                HasCropOfferingSource=()=>Crop()!=null,ConsumeCropOfferingSource=OfferCrop});
             GameEventBus.Subscribe<DayStartedEvent>(OnDayStarted);
+            SubscribeEpilogue();
         }
 
         private void OnDisable()
         {
+            if(ReferenceEquals(GodMarkRuntime.Service,_marks))GodMarkRuntime.Deactivate();
             GameEventBus.Unsubscribe<DayStartedEvent>(OnDayStarted);
+            UnsubscribeEpilogue();
         }
 
         private void OnDestroy()

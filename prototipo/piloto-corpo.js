@@ -1,0 +1,344 @@
+/* Estudo isolado. Coordenadas locais em pixels, origem entre as solas.
+   A profundidade é projetada só após resolver cada articulação. */
+const Piloto = (() => {
+  const dirs=['right','downright','down','downleft','left','upleft','up','upright'];
+  const tau=2*Math.PI, {sin,cos,round,abs}=Math;
+  const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>(x=clamp(x),x*x*(3-2*x));
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const track=(keys,t)=>{
+    for(let i=1;i<keys.length;i++){
+      const [a,x]=keys[i-1],[b,y]=keys[i];
+      if(t<=b)return mix(x,y,ease((t-a)/(b-a)));
+    }
+    return keys.at(-1)[1];
+  };
+  const actions={
+    idle:['Repouso',12,2.4], walk:['Caminhar',20,.8], draw:['Sacar',16,.4],
+    light:['Corte leve',24,.48], heavy:['Corte pesado',44,1.1],
+    guard:['Defender',32,1.12], dodge:['Esquiva frontal',16,.31],
+    backstep:['Recuar',16,.31],leftstep:['Esquiva à esquerda',16,.31],rightstep:['Esquiva à direita',16,.31],
+    shot:['Disparar',26,.58], aim:['Mirar',20,1.2], store:['Guardar',16,.4]
+  };
+  const profile=id=>Tecnica.family(id)==='crossbow'?{family:'bow',wind:.32,recover:1.32}:ArsenalVisual.weapon(id);
+  const frames=(action,id)=>action==='shot'&&Tecnica.family(id)==='crossbow'?44:actions[action][1];
+  function duration(action,id){
+    const w=profile(id);
+    const base=action==='shot'?w.recover:['light','heavy'].includes(action)?Tecnica.moves[Tecnica.family(id)][action==='light'?2:3]:actions[action][2];
+    return ['light','heavy','shot'].includes(action)&&Mostruario.read(id).runes?.includes('swift')?base/1.12:base;
+  }
+  const evasions={dodge:[1,0],backstep:[-1,0],leftstep:[0,-1],rightstep:[0,1]};
+  // Dois segmentos de comprimento fixo em coordenadas locais, antes da projeção.
+  function solveArm(origin,target,pole){
+    const sub=(v,w)=>v.map((x,i)=>x-w[i]),dot=(v,w)=>v.reduce((sum,x,i)=>sum+x*w[i],0);
+    const along=(v,w,d)=>v.map((x,i)=>x+w[i]*d);
+    const diff=sub(target,origin),len=Math.hypot(...diff)||.001;
+    const axis=diff.map(x=>x/len),reach=Math.min(len,19.98);
+    const offset=along(pole,axis,-dot(axis,pole));
+    const bend=Math.sqrt(100-reach*reach/4)/(Math.hypot(...offset)||1);
+    return [along(origin,axis,reach),along(along(origin,axis,reach/2),offset,bend)];
+  }
+  // A mão dominante precisa caber no alcance de ambos os ombros,
+  // descontando a distância entre as duas empunhaduras no eixo da peça.
+  function sharedGrip(sockets,target,offset){
+    const centers=[sockets[1],sockets[0].map((v,k)=>v-offset[k])];
+    let root=target;
+    for(let i=0;i<14;i++)for(const center of centers){
+      const delta=root.map((v,k)=>v-center[k]),len=Math.hypot(...delta);
+      if(len>19.7)root=center.map((v,k)=>v+delta[k]*19.7/len);
+    }
+    return [root.map((v,k)=>v+offset[k]),root];
+  }
+  // A passada desloca o desenho inteiro depois de compor o atlas. A ponta não
+  // fica limitada pelos 80 pixels disponíveis de cada lado do centro do quadro.
+  function thrust(heavy,t){
+    return track(heavy?[[0,0],[.42,0],[.64,1],[.72,1],[.9,.18],[1,0]]:
+      [[0,0],[.21,0],[.46,1],[.55,1],[.84,.13],[1,0]],t);
+  }
+  function rootStep({id,dir,action},frame){
+    if((action!=='light'&&action!=='heavy')||Tecnica.family(id)!=='spear')return [0,0];
+    const a=dirs.indexOf(dir)*tau/8,heavy=action==='heavy';
+    const stride=Mostruario.slots.weapons[id]?.two?22:18;
+    const phase=thrust(heavy,frame/(frames(action,id)-1));
+    // O eixo vertical ainda perde 13% da haste e parte do avanço dos braços
+    // na projeção. A passada precisa cobrir essa diferença perto do contato.
+    return [stride*cos(a)*phase,(stride+13)*sin(a)*phase];
+  }
+  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance},frame){
+    const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
+    const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
+    const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
+    const heavy=action==='heavy',cut=heavy||action==='light',guard=action==='guard',dodge=!!evasions[action];
+    const [forward,lateral]=evasions[action]||[0,0];
+    const w=profile(id),bow=w.family==='bow',aim=action==='aim',shot=action==='shot';
+    const family=Tecnica.family(id),two=Mostruario.slots.weapons[id]?.two;
+    const dual=family==='dagger',great=family==='great';
+    if(two)shield=false;
+    const overhead=family==='sword'&&(dy<-.5||dy>.5&&abs(dx)>.5)&&cut;
+    const highGuard=family==='sword'&&dy<-.5&&inHand&&(walk||idle)&&!g;
+    const move=cut?Tecnica.sample(family,heavy,t):null;
+    const cross=family==='crossbow',bolt=cross&&(shot||aim);
+    const kick=cross&&shot?track([[0,0],[.32,0],[.38,1],[.51,0]],t):0;
+    const shoulderAim=aim?1:bolt?track([[0,0],[.21,1],[.4,1],[.56,0],[.91,0],[1,0]],t):0;
+    const reload=cross&&shot?track([[0,0],[.48,0],[.61,1],[.82,1],[1,0]],t):0;
+    const change=action==='draw'||action==='store',draw=action==='store'?1-t:t;
+    const pickup=bow&&change,handCarry=bow&&carry==='hand'&&!change&&!aim&&!shot;
+    const gripPhase=pickup?ease((draw-.267)/.733):0;
+    const step=walk?.68*cos(phase-.24):0,breath=idle||aim?sin(phase):0;
+    // Golpe pesado tem uma sustentação de cerca de 0,24 s, depois acelera na descida.
+    const anticipation=heavy?track([[0,0],[.25,1],[.47,.97],[.645,0]],t):
+      cut?track([[0,0],[.21,1],[.47,0]],t):0;
+    const hit=heavy?track([[0,0],[.47,0],[.65,1],[.73,1.04],[1,0]],t):
+      cut?track([[0,0],[.21,0],[.45,1],[.61,.96],[1,0]],t):0;
+    const arc=heavy?track([[0,.52],[.25,.84],[.47,.79],[.65,.07],[.76,-.15],[1,.52]],t):
+      cut?track([[0,.52],[.21,1.44],[.45,0],[.635,-1.26],[.8,-.74],[1,.52]],t):0;
+    const block=guard?track([[0,0],[.25,1],[.72,1],[1,0]],t):0;
+    const recoil=guard?track([[0,0],[.455,0],[.535,1],[.68,0]],t):0;
+    const ev=dodge?track([[0,0],[.14,.5],[.38,1],[.64,.84],[.81,.55],[1,0]],t):0;
+    const flight=dodge?track([[0,0],[.16,0],[.45,1],[.78,0]],t):0;
+    const travel=dodge?ease((t-.1)/.78)-.5:0;
+    const shift=[(forward*dx-lateral*dy)*travel*42,(forward*dy+lateral*dx)*travel*23];
+    const pull=aim?1:shot?ease((t-.16)/(w.wind-.16)):0;
+    const release=shot?ease((t-w.wind)/.074):0;
+    const raised=aim?1:shot?track([[0,0],[.28,.94],[w.wind,1],[.68,1],[1,0]],t):0;
+    const readyCarry=inHand&&!bow&&!change&&!cut&&!guard;
+    const armed=readyCarry||cut||guard||aim||shot||change;
+    const ready=readyCarry?0:pickup?gripPhase:change?ease((draw-.27)/.73):armed?1:0;
+    let sink=(walk?1.08*cos(2*phase-.73):0)+breath*.8+ev*7-flight*5+block*3+recoil*2+anticipation*(heavy?-1:1)+hit*(heavy?6:2);
+    let push=(walk?1:0)+hit*(heavy?10:7)-anticipation*(heavy?6:4)+block*2-recoil*3+ev*forward*6-raised;
+
+    let twist=arc*(heavy?.32:.49)+step*.24+raised*1.06+block*.59;
+    if(move)({push,sink,twist}=move);
+    // O cotovelo abre, o pulso cruza a linha da testa e o peso passa ao pé da frente.
+    const rise=overhead?track(heavy?[[0,0],[.28,.86],[.46,1],[.57,.96],[.7,.36],[.85,0],[1,0]]:
+      [[0,0],[.19,.53],[.38,1],[.51,.86],[.7,.16],[.86,0],[1,0]],t):0;
+    const sweep=overhead?track(heavy?[[0,0],[.42,0],[.55,.28],[.67,.85],[.77,1],[1,0]]:
+      [[0,0],[.2,0],[.42,.36],[.6,.93],[.69,1],[1,0]],t):0;
+    if(overhead)twist=.48*rise-.87*sweep;
+    if(bolt){push=shoulderAim*2-kick*4+reload*3;sink=reload*4+kick*2+shoulderAim;twist=shoulderAim*.58;}
+    if(stance){push+=stance.forward;sink+=stance.bend;twist+=stance.turn;}
+    if(g){push=g.push;sink=g.sink;twist=g.twist;}
+    push+=drive;
+    const lean=g?g.lean:push*.48+ev*(forward>0?4:1);
+    // Mudar a altura do quadril sem encurtar os braços nem a passada.
+    const bodyHeight=h=>stance?h+(stance.hip-25)*clamp((h-2)/23):h;
+    const point=(f,r,h)=>[round(f*dx-r*dy),round((f*dy+r*dx)*.55-bodyHeight(h)),f*dy+r*dx];
+    const sway=ev*lateral*6+(walk?sin(phase)*1.15:0);
+    const hip=point(push*.42,step*.45+sway*.8,25-sink);
+    const chest=point(push,step*.25+sway*.75,38-sink);
+    const profileView=abs(dx)>.99&&(walk||idle)&&!g;
+    const head=point(push+lean-(profileView?1:0),step*.18+sway*(walk?.48:1.42),53-sink-ev*2-(g?.bowHead||0));
+    const span=stance?.span??8;
+    const sockets=[-1,1].map(s=>[push-s*span*sin(twist)-(profileView?2:0),s*span*cos(twist)+sway,38-sink+step*s*.8+(profileView?1:0)]);
+    const joined=two&&!dual&&!bow&&(readyCarry||cut||guard||(change&&draw>.29));
+    const extension=family==='spear'&&cut?thrust(heavy,t):0;
+    // O alcance no plano do mapa é circular. Abra a projeção da haste
+    // vertical gradualmente na estocada, mantendo o apoio sobre o cabo.
+    const shaftDepth=.32*extension;
+    const gripDistance=family==='spear'?13-4*extension:family==='staff'?10:great?8:9;
+    const pitch=readyCarry?.62+.07*step:move?move.pitch:guard?1.20-.37*block:mix(1.74,.94,ready);
+    const yaw=readyCarry?-.38:move?move.yaw:guard?-.9:-.35;
+    const axis=[cos(pitch)*cos(yaw),cos(pitch)*sin(yaw),sin(pitch)];
+    const anchor=readyCarry?[push+4,6,24-sink]:move?[push+move.f,move.r,move.h-sink]:guard?[6+block*4,6,25+5*block-sink]:
+      [mix(-4,4,ready),mix(9,5,ready),mix(41,27,ready)];
+    const trigger=track([[0,9],[.21,13],[.42,13],[.56,1],[.74,14],[.85,6],[1,9]],t);
+    // Translade o apoio antes de resolver os cotovelos para manter a distância das mãos.
+    if(joined){
+      const lift=family==='spear'&&cut?0:ease((anchor[2]-27)/12);
+      const lateral=abs(dx)>.9?dx:dy>0?-1:1;
+      const reach=lift*(abs(dx)>.9?17:15);
+      anchor[0]+=reach*lateral*dx;
+      anchor[1]-=reach*lateral*dy;
+      anchor[2]-=lift*3;
+      // O topo acompanha a abertura do braço, conservando o comprimento da haste.
+      const incline=lift*ease((axis[2]-.45)/.45);
+      const correction=incline*(lateral*.46-(axis[0]*dx-axis[1]*dy));
+      axis[0]+=correction*dx;
+      axis[1]-=correction*dy;
+      const length=Math.hypot(...axis);
+      for(let k=0;k<3;k++)axis[k]/=length;
+    }
+    const stockGap=aim?13:trigger;
+    const stockPitch=(1-shoulderAim)*.36;
+    const pair=joined?sharedGrip(sockets,anchor,axis.map(v=>v*gripDistance)):
+      bolt?sharedGrip(sockets,[2+6*shoulderAim-kick*4,-3*abs(dy),28+6*shoulderAim-sink],[stockGap,0,-stockGap*stockPitch]):null;
+    // No leve a esquerda responde à direita. No pesado ela abre a guarda
+    // enquanto a direita arma o corte final, sem estender as duas ao mesmo tempo.
+    const alternate=offhand&&dual?hit:dual&&cut?track(heavy?[[0,0],[.12,0],[.3,1],[.37,.95],[.56,0],[.78,0],[.9,.18],[1,0]]:
+      [[0,0],[.42,0],[.68,1],[.74,.97],[1,0]],t):0;
+    const limbs=[-1,1].map(s=>{
+      // Meio ciclo em apoio a velocidade constante. O calcanhar sobe antes dos dedos.
+      const gait=(t+(s<0?.5:0))%1,swing=clamp((gait-.5)*2);
+      const stride=walk?(gait<=.5?8-32*gait:mix(-8,8,ease(swing))):0;
+      const lift=walk?track([[0,0],[.22,3],[.44,4.5],[.76,2],[1,0]],swing):0;
+      const roll=walk?track([[0,-1],[.12,0],[.43,0],[.58,2],[.74,1],[.94,-1],[1,-1]],gait):0;
+      const lead=lateral?s===lateral:s===-forward;
+      const stretch=dodge?track([[0,0],[.18,.2],[lead?.42:.6,1],[.8,.54],[1,0]],t):0;
+      const spread=(walk?4.3:5)+(stance?.spread??0)+ready*(raised?1:2)+stretch*(lateral?9:2);
+      const footF=stride-s*(ready*(cut?6:3)+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
+      const up=lift+flight*(lead?6:4)+stretch*(lead?1:3)+extension*(1-extension)*(s<0?14:5);
+      const foot=point(footF,spread*s,2+up);
+      const knee=point((g?.knees||0)*(s<0?7:2)+(footF+push*.42)*.48+3+up*.78+ev*3+(walk?1.6*sin(Math.PI*swing):0),spread*s+sway*.42,13-sink*.43+up*.65-(s>0?3:0)*(g?.knees||0));
+      const thigh=point(push*.42,4*s+step*.45+sway*.8,24-sink);
+      const socket=sockets[s<0?0:1];
+      const shoulder=point(...socket);
+      let f=walk?5-7.4*s*cos(phase-.24):5,r=10*s,h=21-sink+(walk?1.3*cos(phase-.24)**2:0);
+      if(handCarry&&s<0){
+        f=8+(walk?2.3*cos(phase-.32):0)+ev*forward*4;
+        r=-9+sway;h=25-sink+(walk?.7*sin(phase):0)+ev*4;
+      }
+      if(joined||bolt){
+        [f,r,h]=pair[s<0?0:1];
+      }else if(dual&&s<0&&cut){
+        f=push+1+alternate*18;r=-12+alternate*(heavy?9:7);
+        h=24+alternate*(heavy?12:9)-sink;
+      }else if(dual&&s<0&&change){
+        f=1+ready*4;r=-12;h=23+ready*4;
+      }else if(move&&s===1){
+        f=push+move.f;r=move.r;h=move.h-sink;
+      }else if(move&&!shield){
+        f=4-push*.72;r=-11-move.step*.4;h=27-sink+Math.max(0,move.h-32)*.46;
+      }else if(pickup&&s<0){
+        f=track([[0,1],[.267,-6],[.46,-4],[.71,5],[1,8]],draw);
+        r=track([[0,-11],[.267,-9],[.5,-16],[.72,-17],[1,-9]],draw);
+        h=track([[0,23],[.267,41],[.48,49],[.76,37],[1,25]],draw);
+      }else if(pickup){
+        f=1;r=11;h=mix(23,25,gripPhase);
+      }else if(cut&&s===1){
+        if(heavy){
+          f=push+track([[0,4],[.25,-11],[.47,-12],[.64,15],[.78,11],[1,4]],t);
+          r=9+anticipation*1-hit*5;
+          h=31-sink+anticipation*(23-6*Math.max(0,dy))-hit*2;
+        }else{
+          f=push+4+hit*10-anticipation*7;r=9+sin(arc)*7-hit*3;
+          h=28-sink+anticipation*7+hit*6+sin(arc)*2;
+        }
+      }else if(bow&&(shot||aim)){
+        const follow=shot?track([[0,0],[w.wind,0],[.59,1],[.77,.65],[1,0]],t):0;
+        f=s<0?mix(8,25,raised):mix(1,14-14*pull-8*follow,raised);
+        const offset=-2-5*abs(dy);
+        r=s<0?mix(-9,offset,raised):mix(11,offset+4*follow,raised);
+        h=25-sink+raised*(9+follow*2);
+      }else if(guard&&s<0){
+        f=4+block*13-recoil*6;
+        r=-14+block*12-2*sin(Math.PI*block);
+        h=23-sink+block*14+recoil;
+      }else if(guard){f=5-block*6;r=12;h=26-sink+block*2;}
+      else if(shield&&s<0&&!bow){
+        f=4+push*.45+anticipation*4-hit*4+(walk?3*cos(phase-.32):0);
+        r=-14+sway;h=23-sink+(cut?4:0)+ev*5;
+      }
+      else if(change&&s===(bow?-1:1)){
+        f=track([[0,1],[.29,-5],[.52,-1],[1,8]],draw);
+        r=s*track([[0,11],[.29,9],[.64,18],[1,10]],draw);
+        h=track([[0,23],[.29,47],[.59,53],[1,29]],draw);
+      }else if(armed){
+        f=5+block*(s>0?-6:0)-hit*8;r=s*(11+hit*4);h=28-sink+anticipation*4;
+      }else if(dodge){
+        f=1+ev*(s*forward*12-lateral*6);r=s*11+sway-ev*lateral*6;h+=ev*(7-s*lateral*4);
+      }
+      if(readyCarry&&!joined&&(s>0||dual)){
+        f=7+push-s*step*2;r=10*s;h=24-sink+step*s;
+      }
+      if(s===1&&(overhead||highGuard)){
+        f=push+4+(dy>0?-10:3)*rise+11*sweep;
+        r=14+3*rise-19*sweep;
+        if(dx>.5&&dy<0)r+=6*sweep;
+        if(dx>.5&&dy>0){
+          f+=8*(1-rise);
+          r-=9*(1-rise);
+        }
+        h=26-sink+29*rise+5*sweep;
+        if(dy>.5&&overhead){
+          // Abra o braço pelo lado do ombro. Na descida, cruze abaixo do queixo.
+          const drop=ease((t-(heavy?.48:.34))/(heavy?.14:.15));
+          const open=rise*(dx<0?1:1-drop);
+          f-=dx*open*10;
+          r+=dy*open*10;
+          h-=rise*drop*26;
+        }
+      }
+      if(offhand&&dual&&s<0){f=4+16*hit;r=-10+6*hit;h=24+10*hit;}
+      if(g){
+        if(s>0)[f,r,h]=g.hand;
+        else if(!shield||g.knees){f=3+8*(g.knees||0)-g.push*.32;r=-11;h=22-sink+7*g.pulse;}
+      }
+      if(!joined&&!bolt&&!g&&!overhead&&!bow&&s===1&&cut&&family!=='sword'&&family!=='spear'){
+        const height=ease((h-29)/12);
+        f+=height*7*abs(dx);
+        r+=height*6*abs(dy);
+      }
+      if(stance){
+        const target=stance.hands[s<0?0:1];
+        if(target){f=push+target[0];r=target[1]+sway;h=target[2]-sink;}
+        else r=s*(span+2);
+      }
+      const pole=[(walk?-1.4:-1)-raised*(s>0?3:0),s*(.7+raised),-1.5+raised*(s>0?2:0)];
+      const [wrist,joint]=solveArm(socket,[f,r,h],pole);
+      const hand=point(...wrist),elbow=point(...joint);
+      if(shaftDepth&&joined&&s<0){
+        const supportDepth=gripDistance*(axis[0]*dy+axis[1]*dx);
+        hand[1]=round(hand[2]*.55-wrist[2]+shaftDepth*supportDepth);
+      }
+      return {s,roll,foot,knee,thigh,shoulder,hand,elbow,socket,wrist,joint,near:shoulder[2]>=chest[2]};
+    });
+    const angle=a+(readyCarry?.36:move?.yaw??(cut?arc:change?mix(-.9,.52,ready):.52));
+    const elevation=readyCarry?.53+.065*step:move?move.pitch:heavy?track([[0,.79],[.25,2.15],[.47,2.22],[.58,.86],[.65,-.12],[.74,-.37],[1,.79]],t):
+      cut?track([[0,.79],[.2,.36],[.44,.05],[.64,-.08],[.82,.39],[1,.79]],t):.84;
+    const blade=[cos(angle)*cos(elevation),sin(angle)*cos(elevation)*.55-sin(elevation),sin(angle)*cos(elevation)];
+    if(overhead||highGuard){
+      // A inclinação em tela mantém a ponta acima da cabeça no ápice.
+      const theta=overhead?track(heavy?
+        [[0,-.59],[.27,-1.02],[.46,-1.20],[.55,-1.63],[.65,-1.92],[.76,-2.69],[.87,-1.33],[1,-.59]]:
+        [[0,-.59],[.18,-.12],[.38,-1.28],[.48,-1.94],[.64,-2.95],[.73,-3.18],[.85,-1.43],[1,-.59]],t):-.59;
+      const downArc=dy>0?track(heavy?
+        [[0,-.72],[.34,-2.15],[.49,-2.18],[.59,-1.4],[.71,.33],[.79,.58],[1,-.72]]:
+        [[0,-.72],[.21,-2.36],[.38,-1.67],[.54,-.12],[.67,.5],[1,-.72]],t):0;
+      const clearance=track(heavy?[[0,0],[.52,0],[.60,1.38],[.68,0],[1,0]]:
+        [[0,0],[.39,0],[.44,1.25],[.52,0],[1,0]],t);
+      const ang=dy>0?(dx<0?-Math.PI-downArc:downArc+clearance):
+        dx>.5?-.52-1.94*rise+1.21*sweep:
+        theta+dx*(.32+.39*sweep);
+      const len=.89+.11*rise-.32*sweep*(1-rise);
+      blade[0]=cos(ang)*len;blade[1]=sin(ang)*len;
+      blade[2]=-.25-.5*sweep;
+    }
+    if(cut&&!move&&!overhead){
+      // Vista encurtada da lâmina. Evita que o fio suma no alinhamento com a câmera.
+      const len=Math.hypot(blade[0],blade[1]);
+      if(len<.32)blade[1]-=(.32-len)*1.5;
+    }
+    if(joined){
+      const delta=point(...axis);
+      blade[0]=axis[0]*dx-axis[1]*dy;
+      blade[1]=delta[2]*.55-axis[2];
+      blade[2]=delta[2];
+    }
+    if(shaftDepth)blade[1]+=shaftDepth*blade[2];
+    if(guard&&!joined){
+      blade[0]=-dx*.62-dy*.48;
+      blade[1]=-.52-dy*.31;
+    }
+    const secondAngle=a-.52+alternate*(heavy?.67:.55);
+    const secondPitch=.34-alternate*(heavy?.47:.22);
+    const secondBlade=[cos(secondAngle)*cos(secondPitch),sin(secondAngle)*cos(secondPitch)*.55-sin(secondPitch),sin(secondAngle)*cos(secondPitch)];
+    // O suporte pertence ao antebraço anatômico esquerdo em todos os rumos.
+    let buckler=null;
+    if(shield&&!bow){
+      const left=limbs.find(l=>l.s===-1);
+      const brace=left.elbow.map((v,k)=>mix(v,left.hand[k],.65));
+      const turn=mix(1.34,.1,block);
+      const nx=cos(a-turn),ny=sin(a-turn);
+      const center=[round(brace[0]+nx*3),round(brace[1]+ny*1.65),brace[2]+ny*3];
+      // Durante a guarda o suporte passa pelo plano do peito. Na marcha,
+      // a profundidade de repouso evita saltos de camada no balanço do braço.
+      const behind=guard?center[2]<chest[2]:sin(a-1.34)<0;
+      buckler={center,brace,nx,ny,behind,inside:ny<-.2};
+    }
+    return {overhead,highGuard,rise,sweep,stockGap,stockPitch,joined,gripDistance,dual,great,secondBlade,move,two,cross,bolt,kick,reload,shoulderAim,buckler,pickup,handCarry,gripPhase,shift,recoil,i,dx,dy,t,point,hip,chest,head,limbs,blade,bow,armed,ready,change,draw,
+      raised,pull,release,hit,step,block,ev,phase,shield:shield&&!bow,cut,walk,idle,heavy,shot,aim,back:dy<-.1};
+  }
+  // Comprimento no atlas, compartilhado pelo desenho e pelo rastro do golpe.
+  const lengths={axe:38,dagger:16,spear:57,hammer:32,mace:26,flail:20,staff:36,wand:20,bow:33,crossbow:25};
+  const weaponLength=m=>m.great?52:lengths[m.family]??(m.mat==='mithril'?37:32);
+  return {rootStep,weaponLength,frames,profile,evasions,dirs,actions,pose,duration};
+})();

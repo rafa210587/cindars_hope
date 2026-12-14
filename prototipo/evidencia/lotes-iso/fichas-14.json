@@ -1,0 +1,169 @@
+[
+  {
+    "id": "enemy_earth_elemental_greater",
+    "nome": "Greater Earth Elemental",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.7128000000000001,
+    "acoes": [
+      {
+        "id": "action_earth_elemental_greater_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_earth_elemental_greater_special",
+        "row": 5,
+        "kind": 9,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: TankSlowPush 1.5 t/s Narração: o irmão menor era um aviso. Este é uma cláusula: a profundidade pertence à pedra.\nAtaques: Quake (a arena treme, tell 1.4s); Boulder Throw.\nDefesas: imune a Physical comum até quebrar a posture; fraco contra Hammer charged e Lightning.",
+    "ataque": "atk_slam  ·  S1 Terremoto (Quake) — TelegraphedAoE arena, tell 1.4s · S2 Arremesso de Rocha — atk_throw pesado",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L795",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L345"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/earth_elemental_greater.png",
+    "ref": 58
+  },
+  {
+    "id": "enemy_earth_elemental_minor",
+    "nome": "Minor Earth Elemental",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_earth_elemental_minor_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_earth_elemental_minor_special",
+        "row": 5,
+        "kind": 9,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.8,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: TankSlowPush 1.6 t/s Narração: pedra que esqueceu de ficar parada. Não tem raiva — tem inércia, o que é pior.\nAtaques: Boulder Fist (posture ×2); Tremor (raio 1.5, telegraph 1.0s).\nDefesas: fraco contra Hammer e Lightning; imune a Poison, Bleed e Burn.\nComportamento: lento e inevitável; quebra paredes finas para encurtar caminho.",
+    "ataque": "atk_slam (Punho-Rocha, posture ×2)  ·  Tremor — atk_nova physical raio 1.5",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L521",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L298"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/earth_elemental_minor.png",
+    "ref": 59
+  },
+  {
+    "id": "enemy_ember_hound",
+    "nome": "Ember Hound",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "beast",
+    "movimento": "movement_pack_flanker",
+    "fatorDeMarcha": 0.9072000000000001,
+    "acoes": [
+      {
+        "id": "action_ember_hound_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ember_hound_special",
+        "row": 5,
+        "kind": 12,
+        "element": "fire",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: PackFlanker 4.0 t/s Narração: cães de brasa que correm em três e mordem em quatro — o quarto é a explosão de despedida.\nAtaques: Burning Bite (Burn 20%); ao morrer incha e explode (raio 1, tell visível).\nDefesas: imunes a Fire/Burn; fracos contra Ice ×1.5 e água.\nComportamento: matilha de 3; cercam antes do bote.",
+    "ataque": "atk_bite (Burning Bite, Burn 20%)  ·  Inchar e Estourar — morte volátil fire",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L529",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L299"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ember_hound.png",
+    "ref": 60
+  },
+  {
+    "id": "enemy_ember_tick",
+    "nome": "Carrapato de Brasa",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_tiny",
+    "alturaPx": 25,
+    "familia": "crawler",
+    "movimento": "movement_swarm_erratic",
+    "fatorDeMarcha": 0.9097920000000002,
+    "acoes": [
+      {
+        "id": "action_ember_tick_burning_bite",
+        "row": 4,
+        "kind": 0,
+        "element": "fire",
+        "preparoBaseSeg": 0.25,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ember_tick_death_pop",
+        "row": 5,
+        "kind": 3,
+        "element": "fire",
+        "preparoBaseSeg": 0.2,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Ember Tick foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_bite  ·  Abdômen Fervente — atk_nova fire raio 1.2 + Burn (pequena, punindo melee colado)",
+    "desenho": "Como o Ácaro da Fenda mas de fogo. Abdômen incandescente — brilha de dentro, vermelho-laranja. Patas negras com pontinhas acinzentadas. O brilho do abdômen é o que identifica imediatamente este inimigo no escuro quente da caverna de fogo.\n\nCores:\n- Patas/corpo: preto-cinza #3A3028\n- Abdômen: laranja brilhante #E06010 com halo amarelo #E8A020",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1541",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L245",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L201"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ember_tick.png",
+    "ref": 62
+  }
+]

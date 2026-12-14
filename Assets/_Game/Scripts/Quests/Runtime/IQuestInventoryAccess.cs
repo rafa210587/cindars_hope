@@ -13,6 +13,13 @@ namespace CindarsHope.Quests.Runtime
         bool TryRemoveItems(string itemId, int count);
     }
 
+    public interface IQuestDeliveryInventory
+    {
+        int GetDeliverableCount(string itemId);
+        // Publish inventory changes only after the completed quest and its rewards are visible.
+        bool TryCommitDelivery(System.Collections.Generic.IReadOnlyDictionary<string,int> quantities, out System.Action publishChanges);
+    }
+
     /// <summary>
     /// Minimal gold access interface for the quest service reward system.
     /// </summary>

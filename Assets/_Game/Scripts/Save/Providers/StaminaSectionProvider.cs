@@ -27,6 +27,7 @@ namespace CindarsHope.Save.Providers
             return new StaminaSaveData
             {
                 CurrentStamina = _staminaManager.CurrentStamina,
+                FractionalStaminaSpent = _staminaManager.FractionalSpent,
                 MaxStamina = _staminaManager.MaxStamina
             };
         }
@@ -42,6 +43,7 @@ namespace CindarsHope.Save.Providers
             if (data != null)
             {
                 _staminaManager.Initialize(data.MaxStamina, data.CurrentStamina);
+                _staminaManager.RestoreFraction(data.FractionalStaminaSpent);
             }
         }
     }

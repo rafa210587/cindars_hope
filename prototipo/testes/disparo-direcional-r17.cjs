@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs');
+module.exports=async function({c,evaluate,click,label,press,until,viewport,assert,errors,sleep,capture}){
+  await viewport(412,850);
+  await evaluate(`(()=>{const s=Estado.novo();Aventura.preview(s,'nodes','ranged_charged_shot');const a=s.adv;
+    s.scene='cave';a.floor=1;a.slots=['skill_ranged_charged_shot',null,null,null];a.ranks.ranged_charged_shot=1;
+    a.right='weapon_bow_basic';a.durability[a.right]=80;s.bag.item_ammo_arrow_wood=15;
+    const f=a.visited[a.run+'-1'],W=1536*PisoCaverna.escala,H=1024*PisoCaverna.escala;
+    const point=Array.from({length:96*64},(_,i)=>({x:(i%96+.5)/96,y:(Math.floor(i/96)+.5)/64})).find(p=>[-90,-45,0,45,90,135].every(dx=>PisoCaverna.clear(p.x+dx/W,p.y,f.nodes)&&Aventura.sight(s,p,{x:p.x+dx/W,y:p.y})));
+    if(!point)throw Error('Nenhum corredor livre no controle');Object.assign(s,point);
+    f.enemies=[['frente',90],['costas',-90]].map(([id,dx])=>({id,type:'enemy_kobold_sentry',hp:1000,maxHp:1000,x:s.x+dx/W,y:s.y,next:a.clock+1000,phase:1}));
+    a.target='costas';f.trap=false;
+    if(!Estado.salvar(s,'teste'))throw Error('Controle inválido');
+    const tick=Aventura.tick;Aventura.tick=(state,dt)=>{window.cargaObservada=state;return tick(state,dt);};
+  })()`);
+  await click('#secondary');await label('Retomar a última cópia de teste');await until('!!window.cargaObservada');
+  const read=()=>evaluate(`(()=>{const s=cargaObservada,a=s.adv;return {held:!!a.chargingSkill,energy:s.energy,arrows:s.bag.item_ammo_arrow_wood,heading:a.heading,selected:a.target,foes:a.visited[a.run+'-1'].enemies.map(e=>({id:e.id,hp:e.hp})),cooldown:a.cooldowns.skill_ranged_charged_shot||0,clock:a.clock};})()`);
+  const key=(type,key,code)=>c('Input.dispatchKeyEvent',{type,key,code});
+  await key('keyDown','d','KeyD');await sleep(180);await key('keyUp','d','KeyD');
+  await key('keyDown','1','Digit1');const held=await read();assert.ok(held.held);assert.equal(held.heading,'right');await sleep(1500);
+  await key('keyUp','1','Digit1');const released=await read();assert.equal(released.held,false);assert.equal(released.arrows,held.arrows-1);
+  assert.equal(released.foes.find(e=>e.id==='costas').hp,1000);assert.ok(released.foes.find(e=>e.id==='frente').hp<1000);
+  await capture('pos-correcoes/campanha-45-r17/disparo-direcional');
+  assert.deepEqual(errors,[]);fs.writeFileSync('prototipo/evidencia/pos-correcoes/campanha-45-r17/disparo-chromium.json',JSON.stringify({held,released},null,2)+'\n');
+};

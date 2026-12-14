@@ -56,7 +56,7 @@ namespace CindarsHope.Quests.Log
                 DisplaySummary = isSpoilerSafe ? (def.DescriptionKey ?? "") : "",
                 StateDisplay = state.ToString(),
                 Tracked = record.Tracked,
-                CanTrack = state == QuestStateStatus.Active || state == QuestStateStatus.Waiting,
+                CanTrack = def.CanTrackAt(state),
                 SpoilerSafe = isSpoilerSafe,
                 // fable_34 — group by tab first so the Quest Log tabs sort cleanly by source.
                 SortKey = (int)tab * 100000 + (int)def.Category * 1000 + (int)state
@@ -90,7 +90,7 @@ namespace CindarsHope.Quests.Log
                 Category = def.Category,
                 DisplayTitle = isSpoilerSafe ? (def.DisplayNameKey ?? def.QuestId) : (def.HiddenDisplayNameKey ?? "???"),
                 KnownSummary = isSpoilerSafe ? (def.DescriptionKey ?? "") : "",
-                CanTrack = state == QuestStateStatus.Active || state == QuestStateStatus.Waiting,
+                CanTrack = def.CanTrackAt(state),
                 CanUntrack = record.Tracked,
                 WaitingReasonValue = state == QuestStateStatus.Waiting ? WaitingReason.HiddenWaitingReason : WaitingReason.None
             };

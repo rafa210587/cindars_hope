@@ -1,3 +1,4 @@
+using CindarsHope.Localization;
 using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
 using CindarsHope.Core.Events;
@@ -189,7 +190,7 @@ namespace CindarsHope.UI
                 DrawInfoPanel();
             }
 
-            DrawToggleHint();
+            if (_showActionsPanel || _showInfoPanel) DrawToggleHint();
         }
 
         // Always-visible one-liner so the hidden debug panels stay discoverable. Lists only the panels that
@@ -199,12 +200,12 @@ namespace CindarsHope.UI
             var hint = string.Empty;
             if (!_showActionsPanel)
             {
-                hint += "[N] Actions   ";
+                hint += LocalizationService.Text("[N] Ações   ", "[N] Actions   ");
             }
 
             if (!_showInfoPanel)
             {
-                hint += "[V] Debug Info";
+                hint += LocalizationService.Text("[V] Diagnóstico", "[V] Debug Info");
             }
 
             if (string.IsNullOrWhiteSpace(hint))
@@ -223,7 +224,7 @@ namespace CindarsHope.UI
             GUILayout.BeginArea(new Rect(12f, 12f, width, height), GUI.skin.box);
             _actionsScrollPosition = GUILayout.BeginScrollView(_actionsScrollPosition);
 
-            GUILayout.Label("Actions");
+            GUILayout.Label(LocalizationService.Text("Ações", "Actions"));
             DrawInteractionState();
             DrawActionFeedback();
             DrawCommands();
@@ -296,17 +297,17 @@ namespace CindarsHope.UI
         {
             if (_hasInteractionCandidate)
             {
-                GUILayout.Label($"Interacao: {_currentInteractionPrompt}");
+                GUILayout.Label(LocalizationService.Text("Interação: ", "Interaction: ") + LocalizationService.Display(_currentInteractionPrompt));
                 return;
             }
 
             if (_interactionSystem != null && _interactionSystem.HasCandidate)
             {
-                GUILayout.Label($"Interacao: {_interactionSystem.CurrentPrompt}");
+                GUILayout.Label(LocalizationService.Text("Interação: ", "Interaction: ") + LocalizationService.Display(_interactionSystem.CurrentPrompt));
                 return;
             }
 
-            GUILayout.Label("Interacao: nenhum alvo");
+            GUILayout.Label(LocalizationService.Text("Interação: nenhum alvo", "Interaction: no target"));
         }
 
         private void DrawEconomyState()
@@ -488,30 +489,30 @@ namespace CindarsHope.UI
         private void DrawCommands()
         {
             GUILayout.Space(8f);
-            GUILayout.Label("== Gameplay ==");
-            GUILayout.Label("WASD / Arrows: move");
-            GUILayout.Label("E: interact / right-hand attack");
-            GUILayout.Label("Q: left-hand / tool action");
-            GUILayout.Label("Space: dodge");
-            GUILayout.Label("I: inventory");
-            GUILayout.Label("L: equipment");
-            GUILayout.Label("K: attributes / progression");
-            GUILayout.Label("U: skill trees");
-            GUILayout.Label("1-6: hotbar slot");
-            GUILayout.Label("H: consume food");
-            GUILayout.Label("B: cycle equipped tool");
-            GUILayout.Label("Esc: close modal / back");
+            GUILayout.Label(LocalizationService.Text("== Controles ==", "== Gameplay =="));
+            GUILayout.Label(LocalizationService.Text("WASD / Setas: mover", "WASD / Arrows: move"));
+            GUILayout.Label(LocalizationService.Text("E: interagir / atacar com a mão direita", "E: interact / right-hand attack"));
+            GUILayout.Label(LocalizationService.Text("Q: usar a mão esquerda / ferramenta", "Q: left-hand / tool action"));
+            GUILayout.Label(LocalizationService.Text("Espaço: esquivar", "Space: dodge"));
+            GUILayout.Label(LocalizationService.Text("I: inventário", "I: inventory"));
+            GUILayout.Label(LocalizationService.Text("L: equipamento", "L: equipment"));
+            GUILayout.Label(LocalizationService.Text("K: atributos / progressão", "K: attributes / progression"));
+            GUILayout.Label(LocalizationService.Text("U: árvores de habilidades", "U: skill trees"));
+            GUILayout.Label(LocalizationService.Text("1–6: espaço da barra rápida", "1-6: hotbar slot"));
+            GUILayout.Label(LocalizationService.Text("H: comer", "H: consume food"));
+            GUILayout.Label(LocalizationService.Text("B: alternar ferramenta equipada", "B: cycle equipped tool"));
+            GUILayout.Label(LocalizationService.Text("Esc: fechar / voltar", "Esc: close modal / back"));
 
             GUILayout.Space(6f);
-            GUILayout.Label("== Debug ==");
-            GUILayout.Label("N / V: toggle Actions / Debug Info HUD");
+            GUILayout.Label(LocalizationService.Text("== Diagnóstico ==", "== Debug =="));
+            GUILayout.Label(LocalizationService.Text("N / V: alternar ações / diagnóstico", "N / V: toggle Actions / Debug Info HUD"));
             GUILayout.Label("O: +99 XP");
-            GUILayout.Label("P: next gate / level skip");
-            GUILayout.Label("F2: alt debug skip");
-            GUILayout.Label("Tab: advance day");
-            GUILayout.Label("Shift+R: regenerate cave run");
-            GUILayout.Label("F5: save");
-            GUILayout.Label("F9: load");
+            GUILayout.Label(LocalizationService.Text("P: avançar para a próxima passagem", "P: next gate / level skip"));
+            GUILayout.Label(LocalizationService.Text("F2: avanço alternativo de teste", "F2: alt debug skip"));
+            GUILayout.Label(LocalizationService.Text("Tab: avançar um dia", "Tab: advance day"));
+            GUILayout.Label(LocalizationService.Text("Shift+R: gerar nova exploração da caverna", "Shift+R: regenerate cave run"));
+            GUILayout.Label(LocalizationService.Text("F5: salvar", "F5: save"));
+            GUILayout.Label(LocalizationService.Text("F9: carregar", "F9: load"));
 
             if (_saveManager != null)
             {
@@ -528,7 +529,7 @@ namespace CindarsHope.UI
             }
 
             GUILayout.Space(6f);
-            GUILayout.Label($"Feedback: {_currentActionFeedback}");
+            GUILayout.Label(LocalizationService.Display(_currentActionFeedback));
         }
 
         private void DrawCaveSummary()

@@ -23,7 +23,7 @@ namespace CindarsHope.Craft
 
         public string StationInstanceId => _stationInstanceId;
         public WorkshopType StationType => _stationType;
-        public string InteractionPrompt => $"Craftar - {_stationType}";
+        public string InteractionPrompt => CindarsHope.Localization.LocalizationService.Text("Usar estação","Use workstation");
 
         public bool CanInteract(GameObject interactor)
         {
@@ -39,13 +39,14 @@ namespace CindarsHope.Craft
             }
 
             // Modo direto (refs plugados no gerador) ou modo desacoplado (evento; o modal da cena assina).
+            var stationArt=GetComponentInChildren<SpriteRenderer>(true)?.sprite;
             if (_craftingRuntime != null && _craftingModal is ICraftingStationModal craftingModal)
             {
-                craftingModal.Open(_craftingRuntime.GetOrCreateStation(_stationInstanceId, _stationType));
+                craftingModal.Open(_craftingRuntime.GetOrCreateStation(_stationInstanceId, _stationType),stationArt);
             }
             else
             {
-                GameEventBus.Publish(new OpenCraftingStationRequestedEvent(_stationInstanceId, _stationType));
+                GameEventBus.Publish(new OpenCraftingStationRequestedEvent(_stationInstanceId, _stationType,stationArt));
             }
         }
 

@@ -105,7 +105,7 @@ namespace CindarsHope.EditorTools.Combat
                 }
 
                 bool requiresTwoHands = RequiresTwoHands(type);
-                if (weapon.RequiresTwoHands != requiresTwoHands)
+                if (!weapon.UsesVaalaraStrikeProfile && weapon.RequiresTwoHands != requiresTwoHands)
                 {
                     weapon.RequiresTwoHands = requiresTwoHands;
                     EditorUtility.SetDirty(weapon);
@@ -129,7 +129,7 @@ namespace CindarsHope.EditorTools.Combat
                 if (weapon == null) continue;
                 var type = weapon.Type != WeaponType.None ? weapon.Type : InferWeaponType(weapon.Id ?? path);
                 bool requiresTwoHands = RequiresTwoHands(type);
-                if (weapon.RequiresTwoHands == requiresTwoHands) continue;
+                if (weapon.UsesVaalaraStrikeProfile || weapon.RequiresTwoHands == requiresTwoHands) continue;
                 weapon.RequiresTwoHands = requiresTwoHands;
                 EditorUtility.SetDirty(weapon);
             }

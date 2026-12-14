@@ -61,6 +61,30 @@ namespace CindarsHope.Tests.EditMode.Save
         }
 
         [Test]
+        public void SwiftcurrentDodgeKeepsFractionAcrossSaveAndChecksActualRemainingStamina()
+        {
+            var host=new UnityEngine.GameObject("fractional-stamina-save");
+            host.SetActive(false);
+            try
+            {
+                var manager=host.AddComponent<StaminaManager>();manager.Initialize(100,11);
+                var provider=new StaminaSectionProvider(manager);
+                float cost=DodgeCostModifierProvider.StaminaCost(.1f,1f);
+                Assert.That(cost,Is.EqualTo(5.4f).Within(.00001f));
+                Assert.That(manager.TrySpendExactStamina(cost));
+                var saved=(StaminaSaveData)provider.Capture(null);
+                Assert.That(saved.CurrentStamina-saved.FractionalStaminaSpent,Is.EqualTo(5.6f).Within(.00001f));
+                manager.FullRecover();provider.Restore(saved);
+                Assert.That(manager.TrySpendStamina(6),Is.False);
+                Assert.That(manager.TrySpendExactStamina(cost));
+                Assert.That(manager.CurrentStamina-manager.FractionalSpent,Is.EqualTo(.2f).Within(.00001f));
+                provider.Restore(new StaminaSaveData { CurrentStamina=6,MaxStamina=100 });
+                Assert.That(manager.TrySpendStamina(6));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(host); }
+        }
+
+        [Test]
         public void ProviderId_IsStable()
         {
             var provider = new StaminaSectionProvider(null);

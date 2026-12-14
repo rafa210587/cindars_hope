@@ -197,6 +197,7 @@ namespace CindarsHope.Farm.Processing
                     RecipeId = ResolveRecipeId(job),
                     OutputItemId = job.OutputItemId,
                     OutputQuantity = job.OutputQuantity,
+                    InputQuantity = job.InputQuantity,
                     StartDay = job.StartDay,
                     FinishDay = job.FinishDay,
                     State = (int)job.State,
@@ -232,12 +233,15 @@ namespace CindarsHope.Farm.Processing
                 if (!ProcessingRecipeCatalog.TryGetById(jobData.RecipeId, out var recipe) || recipe == null)
                     continue;
 
+                // Older cheese jobs consumed two milk before workshop parity. Preserve their input lots.
+                int inputQuantity=jobData.InputQuantity>0?jobData.InputQuantity:
+                    recipe.RecipeId==ProcessingRecipeCatalog.RecipeGoatCheeseId?2:recipe.InputQuantity;
                 var job = new FarmProcessingJob
                 {
                     JobId = Guid.NewGuid().ToString(),
                     StationId = jobData.StationId,
                     InputItemId = recipe.InputItemId,
-                    InputQuantity = recipe.InputQuantity,
+                    InputQuantity = inputQuantity,
                     OutputItemId = string.IsNullOrEmpty(jobData.OutputItemId) ? recipe.OutputItemId : jobData.OutputItemId,
                     OutputQuantity = jobData.OutputQuantity > 0 ? jobData.OutputQuantity : recipe.OutputQuantity,
                     StartDay = jobData.StartDay,
@@ -245,7 +249,7 @@ namespace CindarsHope.Farm.Processing
                     State = NormalizeRestoredState(jobData.State),
                     OutputCollected = false,
                     InputOriginLots = RestoreLots(jobData.InputOriginLots,
-                        recipe.InputQuantity, jobData.OriginSchemaVersion, requireOriginSchema),
+                        inputQuantity, jobData.OriginSchemaVersion, requireOriginSchema),
                     OutputOriginLots = RestoreLots(jobData.OutputOriginLots,
                         jobData.OutputQuantity > 0 ? jobData.OutputQuantity : recipe.OutputQuantity,
                         jobData.OriginSchemaVersion, requireOriginSchema)

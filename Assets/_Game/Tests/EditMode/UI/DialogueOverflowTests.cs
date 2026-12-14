@@ -25,11 +25,16 @@ namespace CindarsHope.Tests.EditMode.UI
                 var scroll = text.GetComponentInParent<ScrollRect>();
                 Assert.That(scroll, Is.Not.Null);
                 Assert.That(scroll.viewport.GetComponent<RectMask2D>(), Is.Not.Null);
-                Assert.That(scroll.viewport.anchoredPosition.y, Is.EqualTo(108));
-                Assert.That(scroll.viewport.rect.height, Is.EqualTo(60));
-                Assert.That(scroll.content.rect.height, Is.GreaterThanOrEqualTo(60));
+                // A área da fala é definida pelo layout do modal; o texto longo rola dentro dela
+                // sem mover nem redimensionar a área (as escolhas ficam logo abaixo).
+                var area = scroll.viewport.anchoredPosition;
+                float height = scroll.viewport.rect.height;
+                Assert.That(height, Is.GreaterThan(0));
+                Assert.That(scroll.content.rect.height, Is.GreaterThanOrEqualTo(height));
                 controller.Show("Texto curto");
                 Assert.That(host.GetComponentsInChildren<ScrollRect>().Length, Is.EqualTo(1));
+                Assert.That(scroll.viewport.anchoredPosition, Is.EqualTo(area));
+                Assert.That(scroll.viewport.rect.height, Is.EqualTo(height));
             }
             finally { Object.DestroyImmediate(host); }
         }

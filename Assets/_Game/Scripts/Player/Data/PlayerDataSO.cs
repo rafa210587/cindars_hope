@@ -10,13 +10,17 @@ namespace CindarsHope.Player.Data
     {
         public float MoveSpeed = 5f;
         public int BaseHP = 100;
-        public int StartingGold = 50;
+        public int StartingGold = 100;
         public int MaxHunger = 100;
         public int StartingHunger = 100;
         public int StepsPerHungerTick = 10;
         public int HungerLossPerTick = 1;
         public int HungerLossPerDay = 10;
         public StartingItem[] StartingItems;
+        public string InitialRightHandItemId;
+        public string InitialMiningToolId;
+        public string[] InitialKnownSpellIds;
+        public string InitialPreparedSpellId;
 
         // arch: quebra do ciclo mutuo Inventory|Player (spec_arch_inventory_player_pair_reduction) —
         // InventoryManager consome apenas este contrato neutro, nunca CindarsHope.Player.Data direto.

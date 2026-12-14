@@ -1,0 +1,211 @@
+/* Linguagem visual dos poderes do catálogo. As coordenadas de lançamento e impacto vêm da ação executada. */
+(() => {
+  'use strict';
+  const magic=globalThis.MagiasVisuais||(typeof require==='function'?require('./magias-visuais.js'):null);
+  const survival=globalThis.SobrevivenciaVisual||(typeof require==='function'?require('./sobrevivencia-visual.js'):null);
+  const profiles={};
+  function register(family,motion,ids){
+    for(const id of ids.split(' '))profiles[id]={family,motion};
+  }
+  register('life','mend','spell_minor_heal spell_heal');
+  register('life','echo','anya_echo');
+  register('arcane','missile','arcane_projectile');
+  register('fire','rupture','senya_rupture');
+  register('ward','barrier','spell_arcane_barrier');
+  register('fire','fireball','spell_fireball');
+  register('fire','cone','spell_flame_cone skill_magic_chama_breve');
+  register('ice','nova','spell_ice_nova');
+  register('ice','spike','spell_ice_spike');
+  register('earth','bomb','skill_crafting_bomba_improvisada');
+  register('steel','patch','skill_crafting_field_patch');
+  register('steel','repair','skill_crafting_quick_repair');
+  register('ice','water','skill_crafting_irrigador_portatil');
+  register('earth','efficiency','skill_crafting_marca_eficiencia');
+  register('ward','ward','skill_magic_elemental_ward');
+  register('fire','spark','skill_magic_fire_spark');
+  register('ice','bind','skill_magic_ice_bind');
+  register('storm','chain','skill_magic_lightning_chain');
+  register('ice','volley','skill_magic_rajada_gelida');
+  register('arcane','sigils','skill_magic_slowing_sigils');
+  register('venom','cloud','skill_magic_toxic_cloud');
+  register('steel','lunge','skill_melee_avanco_aco');
+  register('steel','dash','skill_melee_battle_dash');
+  register('earth','challenge','skill_melee_grito_desafio');
+  register('earth','break','skill_melee_investida_quebra_guarda');
+  register('earth','leap','skill_melee_leap_attack');
+  register('steel','offhand','skill_melee_offhand_cut');
+  register('steel','whirl','skill_melee_whirl_cut');
+  register('blood','barb','skill_ranged_bleeding_arrow');
+  register('earth','charged','skill_ranged_charged_shot');
+  register('steel','pierce','skill_ranged_line_piercer');
+  register('ward','mark','skill_ranged_marked_prey');
+  register('earth','fan','skill_ranged_multishot_fan');
+  register('life','shelter','skill_survival_campo_seguro');
+  register('life','scout','skill_survival_instinto_sobrevivencia');
+  register('earth','lure','skill_survival_isca_improvisada');
+  register('life','bandage','skill_survival_kit_emergencia');
+  register('life','breath','skill_survival_last_breath');
+  register('ward','retreat','skill_survival_sinal_retirada');
+
+  function pose(id){
+    if(survival?.moves[id])return "sobrevivencia/"+id;
+    if(globalThis.OficioVisual?.actions[id])return 'oficio/'+id;
+    if(magic?.spells[id])return 'arcana/'+id;
+    const m=profiles[id]?.motion;
+    if(m==='water')return 'water';
+    if(m==='lure'||m==='shelter')return 'sow';
+    if(m==='mark')return 'bowMark';
+    if(m==='charged')return 'bowReleased';
+    if(['fan','barb','pierce'].includes(m))return 'bow';
+    if(['whirl','lunge','dash','offhand'].includes(m))return 'sword';
+    if(m==='break'||m==='leap')return 'heavy';
+    if(m==='ward'||m==='barrier')return 'guard';
+    return 'cast';
+  }
+  const TAU=Math.PI*2,clamp=x=>Math.max(0,Math.min(1,x));
+  function draw(ctx,ev,age,W,H,tools){
+    if(survival?.moves[ev.art])return survival.draw(ctx,ev,age,W,H,tools);
+    const profile=profiles[ev.art];if(!profile)return false;
+    if(globalThis.OficioVisual?.actions[ev.art])return OficioVisual.draw(ctx,ev,age,W,H,tools);
+    if(magic?.spells[ev.art])return magic.draw(ctx,ev,age,W,H,tools.palette[profile.family],tools);
+    const body=globalThis.CorpoGolpes;
+    if(body?.moves[ev.art]){body.draw(ctx,ev,age,W,H,tools);return true;}
+    const {family,motion}=profile,{palette,stroke,poly,oval,stamp,bolt,lightning,burst}=tools;
+    const c=palette[family],x=ev.x*W,y=ev.y*H-21,tx=ev.tx*W,ty=ev.ty*H-20;
+    const dx=tx-x,dy=ty-y,a=Math.atan2(dy,dx),duration=850,p=clamp(age/duration);
+    if(age<0||p===1)return true;
+    const q=clamp((age-75)/235),pop=clamp((age-310)/410),wave=Math.sin(Math.PI*p);
+    ctx.save();ctx.globalAlpha*=Math.min(1,(1-p)*4);
+    const line=(arr,col=c[1],width=2)=>stroke(ctx,col,width,arr);
+    const dot=(u,v,r,col=c[2])=>{ctx.fillStyle=col;ctx.fillRect(Math.round(u-r),Math.round(v-r),r*2,r*2);};
+    const arc=(cx,cy,r,start,end,col,width=2,ratio=1)=>{
+      const pts=[];for(let k=0;k<=12;k++){const t=start+(end-start)*k/12;pts.push([cx+r*Math.cos(t),cy+r*ratio*Math.sin(t)]);}
+      line(pts,col,width);
+    };
+    if(['barb','charged','pierce','fan','mark'].includes(motion)){
+      const release=motion==='charged'&&ev.fromDraw?0:284,flight=184/(ev.flightSpeed||1);
+      if(motion==='mark'){
+        const spread=5+16*(1-clamp(age/320)),opacity=clamp(age/120);
+        ctx.globalAlpha*=opacity;
+        for(const side of [-1,1])line([[tx+side*(spread+4),ty-11],[tx+side*spread,ty-15],[tx+side*(spread+4),ty-19]],c[2],2);
+        if(age>340)dot(tx,ty-16,1.5,c[1]);
+      }else{
+        const count=motion==='fan'?(ev.projectiles||3):1;
+        for(let i=0;i<count;i++){
+          const contact=ev.contacts?.[i],spread=(i===0?0:Math.ceil(i/2)*(i%2?-1:1))*.18;
+          globalThis.ArsenalVisual?.arrowFlight(ctx,ev,age,W,H,release,flight,c,spread,contact,motion);
+        }
+        if(motion==='pierce'){
+          const hits=ev.contacts||[];
+          for(let i=1;i<hits.length;i++){
+            globalThis.ArsenalVisual?.arrowFlight(ctx,ev,age,W,H,release+flight+(i-1)*80/(ev.flightSpeed||1),80/(ev.flightSpeed||1),c,0,hits[i],motion,hits[i-1]);
+          }
+        }
+        const impact=clamp((age-release-flight)/225);
+        if(impact>0&&impact<1){
+          if(motion==='barb')for(let i=0;i<3;i++)dot(tx+i*3-3,ty+impact*(7+i*3),1,c[1]);
+          if(motion==='charged')burst(ctx,tx,ty,impact,c,12+8*(ev.charge||0),3);
+          if(motion==='pierce')line([[tx,ty],[tx+Math.cos(a)*18*impact,ty+Math.sin(a)*18*impact]],c[2],1);
+        }
+      }
+      ctx.restore();return true;
+    }
+    switch(motion){
+    case 'missile':case 'fireball':case 'spark':case 'spike':case 'bind':
+    case 'volley':{
+      const count=motion==='volley'?Math.max(1,ev.projectiles||3):1;
+      for(let i=0;i<count;i++){
+        const spread=(i===0?0:Math.ceil(i/2)*(i%2?-1:1))*.18,len=Math.hypot(dx,dy),contact=ev.contacts?.[i];
+        const endX=contact?contact.x*W:x+len*Math.cos(a+spread),endY=contact?contact.y*H-20:y+len*Math.sin(a+spread);
+        if(q<1){
+          if(motion==='fireball'||motion==='missile'){
+            const z=1-(1-q)**3,u=x+(endX-x)*z,v=y+(endY-y)*z;
+            for(let k=0;k<3;k++){const flight=q*8+k*2.094;
+              dot(u+Math.cos(flight)*(motion==='fireball'?7:5),v+Math.sin(flight)*5,2,c[1+k%2]);}
+          }
+          bolt(ctx,x,y,endX,endY,q,family,c,'bolt');
+        }
+        if(pop>0&&pop<1){
+          if(motion==='bind'){
+            for(const side of [-1,1]){
+              const u=tx+side*10,base=ty+11,high=17*Math.sin(Math.PI*pop)+5;
+              poly(ctx,c[0],[[u-side*5,base+2],[u+side*6,base-1],[u+side*11,base-high-5],[u+side*2,base-high+1]]);
+              poly(ctx,c[1],[[u-side*3,base],[u+side*4,base-2],[u+side*10,base-high-3]]);
+              line([[u+side*2,base-3],[u+side*8,base-high]],c[2],1.5);
+            }
+            for(let k=0;k<5;k++)dot(tx+Math.sin(2.4*k)*19,ty-10-pop*10+6*Math.cos(k),1,c[2]);
+          }else stamp(ctx,family,endX,endY,motion==='fireball'?42:motion==='spark'?14:22,pop);
+        }
+      }break;
+    }
+    case 'chain':if(age<370)lightning(ctx,x,y,tx,ty,clamp(age/370),c);break;
+    case 'cone':{
+      const len=ev.reachPx||Math.max(34,Math.hypot(dx,dy)),reach=len*Math.sin(Math.PI*clamp(p*1.6));
+      for(let i=-2;i<=2;i++){const angle=a+i*.12;
+        const u=x+reach*Math.cos(angle),v=y+reach*Math.sin(angle);
+        line([[x,y],[u,v]],i%2?c[0]:c[1],5);stamp(ctx,'fire',u,v,13+wave*8,p);}
+      break;
+    }
+    case 'nova':case 'rupture':{
+      const radius=(ev.radiusPx||64)*Math.min(1,p*1.65);
+      const copies=motion==='challenge'?3:motion==='whirl'?2:9;
+      for(let i=0;i<copies;i++){
+        const theta=i*TAU/copies+(motion==='whirl'?p*5:0);
+        if(motion==='challenge')arc(x,y,10+(i+1)*wave*10,-2.6,-.55,c[i],2);
+        else if(motion==='whirl')arc(x,y,radius*.50,theta,theta+2.4,c[1+i%2],4,.62);
+        else {const u=x+radius*Math.cos(theta),v=y+radius*Math.sin(theta);
+          if(motion==='rupture')line([[x+(u-x)*.45,y+(v-y)*.45],[u-4,v+5],[u+2,v+2],[u,v-6]],c[1],3);
+          else poly(ctx,c[i%2+1],[[u-4,v+3],[u+2,v-5-wave*8],[u+4,v+3]]);}
+      }break;
+    }
+    case 'bomb':case 'lure':{
+      const endX=motion==='lure'?x+23:tx,endY=motion==='lure'?y+15:ty;
+      if(q<1){const u=x+(endX-x)*q,v=y+(endY-y)*q-Math.sin(q*Math.PI)*31;
+        oval(ctx,u,v,5,5,c[0]);line([[u+2,v-3],[u+4,v-8]],c[2],2);}
+      else if(motion==='bomb')burst(ctx,endX,endY,pop,palette[ev.payloadFamily||'earth']||c,40,3);
+      else {poly(ctx,c[1],[[endX-6,endY],[endX,endY-5],[endX+5,endY],[endX,endY+4]]);
+        for(let k=0;k<2;k++)arc(endX,endY-8,5+k*4+wave*3,-2.2,-.6,c[2]);}
+      break;
+    }
+    case 'cloud':case 'sigils':case 'shelter':{
+      const u=motion==='cloud'?tx:x,v=motion==='cloud'?ty:y;
+      for(let i=0;i<6;i++){
+        const angle=i*TAU/6,r=10+21*wave,xx=u+Math.cos(angle)*r,yy=v+Math.sin(angle)*r*.5;
+        if(motion==='cloud'){ctx.globalAlpha=.42*(1-p);oval(ctx,xx,yy-p*9,10+i%3*2,7,c[1]);}
+        else if(motion==='sigils')line([[xx-4,yy+3],[xx,yy-5],[xx+4,yy+3],[xx-4,yy+3]],c[2],2);
+        else line([[xx-3,yy+2],[xx,yy-7],[xx+3,yy+2]],c[1],2);
+      }break;
+    }
+    case 'mend':case 'echo':case 'bandage':case 'breath':
+      for(let i=0;i<(motion==='echo'?7:4);i++){const theta=i*2.4+p*2;
+        const u=x+Math.cos(theta)*12,v=y+8-p*23+Math.sin(theta)*6;
+        if(motion==='bandage')line([[u-4,v+2],[u+4,v-2]],'#efe6ce',3);
+        else if(motion==='breath')arc(u,v,4+p*4,-2.5,-.4,c[1],2);
+        else {line([[u-3,v],[u+3,v]],c[1]);line([[u,v-3],[u,v+3]],c[2]);}}
+      break;
+    case 'ward':case 'barrier':
+      for(let side of [-1,1]){const u=x+side*(10+wave*4);
+        line([[x+side*4,y-15],[u,y-10],[u+side*2,y+3],[x+side*4,y+13]],c[1],3);
+        if(motion==='ward')dot(u,y-6,2,c[2]);}break;
+    case 'repair':case 'patch':case 'efficiency':{
+      const u=x+12,v=y+2;
+      if(motion==='repair'){line([[u-6,v+8],[u+4,v-4-wave*5]],c[1],3);line([[u,v-10-wave*5],[u+10,v-4-wave*5]],c[2],4);burst(ctx,u,v+5,clamp((p-.4)*2),c,11,5);}
+      else if(motion==='patch'){for(let i=-1;i<=1;i++)line([[u-6,v+i*4],[u+6,v+i*4-5]],c[2],2);}
+      else {for(let i=0;i<3;i++)line([[u-10+i*5,v+3],[u-5+i*5,v-3],[u+i*5,v+3]],c[2],2);}break;
+    }
+    case 'water':{
+      for(let i=0;i<8;i++){const angle=-2.5+i*.26;
+        dot(x+18+Math.cos(angle)*wave*24,y+11+Math.sin(angle)*wave*18+p*p*19,1.5,c[1]);}break;
+    }
+    case 'mark':case 'scout':{
+      const u=motion==='mark'?tx:x,v=motion==='mark'?ty-12:y-13,r=7+4*(1-p);
+      for(const side of [-1,1])line([[u+side*(r+4),v-4],[u+side*r,v],[u+side*(r+4),v+4]],c[2],2);
+      if(motion==='scout')arc(u,v,5+wave*8,-2.8,-.3,c[1]);break;
+    }
+    case 'retreat':for(let i=0;i<3;i++)line([[x+6-i*6,y-4-i],[x-i*6-wave*8,y],[x+6-i*6,y+4+i]],c[1+i%2],2);break;
+    }
+    ctx.restore();return true;
+  }
+  const api={profiles,draw,pose};globalThis.PoderesVisuais=api;
+  if(typeof module!=='undefined')module.exports=api;
+})();

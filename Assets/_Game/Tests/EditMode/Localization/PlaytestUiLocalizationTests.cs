@@ -6,6 +6,28 @@ namespace CindarsHope.Tests.EditMode.Localization
     public class PlaytestUiLocalizationTests
     {
         [SetUp] public void SetUp() => LocalizationStringTable.OverrideForTests(null);
+        [Test]
+        public void SwitchingLanguage_UsesSamePreferenceForShippingDialogueAndItems()
+        {
+            var previous = LocalizationService.Language;
+            try
+            {
+                LocalizationService.SetLanguage("en");
+                Assert.That(LocalizationService.Get("ui.shipping.confirm"), Is.EqualTo("Confirm shipment"));
+                Assert.That(LocalizationService.Display("Continuar"), Is.EqualTo("Continue"));
+                Assert.That(CindarsHope.UI.InventoryItemPresentation.TryName("item_material_wood", true, out var name), Is.True);
+                Assert.That(name, Is.EqualTo("Wood"));
+                LocalizationService.SetLanguage("pt-BR");
+                Assert.That(LocalizationService.Get("ui.shipping.confirm"), Is.EqualTo("Confirmar envio"));
+                Assert.That(LocalizationService.Display("Buy"), Is.EqualTo("Comprar"));
+                Assert.That(CindarsHope.UI.InventoryItemPresentation.TryName("item_material_wood", false, out name), Is.True);
+                Assert.That(name, Is.EqualTo("Madeira"));
+            }
+            finally
+            {
+                LocalizationService.SetLanguage(previous);
+            }
+        }
         [TestCase("ui.pause.title")]
         [TestCase("ui.settings.master")]
         [TestCase("ui.inventory.use_unavailable")]

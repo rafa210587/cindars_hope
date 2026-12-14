@@ -25,6 +25,8 @@ namespace CindarsHope.SceneManagement
         [SerializeField] private Collider2D _interiorPlayerBody;
         [SerializeField] private Transform _defaultTownSpawn;
         [SerializeField] private NpcShopController _renkoShop;
+        [SerializeField] private PrototypeTownVisits _prototypeVisits;
+        private bool UseVisits=>_enableInteriorPilot || _prototypeVisits!=null;
         private SaveManager _boundSave;
         private IPlayerRuntime _playerRuntime;
         private IModalRuntime _modalRuntime;
@@ -33,7 +35,7 @@ namespace CindarsHope.SceneManagement
 
         private void OnEnable()
         {
-            if (_boundSave != null && _enableInteriorPilot)
+            if (_boundSave != null && UseVisits)
                 StartCoroutine(BindInteriorWhenReady());
         }
 
@@ -108,8 +110,14 @@ namespace CindarsHope.SceneManagement
             DebugHud.RebindExisting(playerManager, inventoryManager, hungerManager, staminaManager, statusEffectManager, interactionSystem, timeManager, saveManager);
 
             Debug.Log("TownSceneRuntimeReferenceInstaller rebound runtime refs.", this);
-            if (_enableInteriorPilot)
+            if (UseVisits)
             {
+                if(!_enableInteriorPilot)
+                {
+                    _interiorVisits=_prototypeVisits.Activate();
+                    _interiorPlayerBody=_prototypeVisits.Body;
+                    _defaultTownSpawn=_prototypeVisits.DefaultSpawn;
+                }
                 _boundSave = saveManager;
                 _playerRuntime = playerManager as IPlayerRuntime;
                 _modalRuntime = bootstrap.ModalManager;
@@ -153,7 +161,8 @@ namespace CindarsHope.SceneManagement
                 yield break;
             }
             _boundSave.BindTownInteriorRuntime(_interiorVisits, gameObject.scene.handle);
-            BindRenkoInteriorPilot();
+            if(_enableInteriorPilot)BindRenkoInteriorPilot();
+            else _prototypeVisits.BindResidents();
             _interiorReady = true;
         }
 

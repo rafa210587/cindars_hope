@@ -52,6 +52,8 @@ namespace CindarsHope.Skills.Runtime
 
         public static bool IsMelee(WeaponDataSO weapon)
         {
+            if(weapon!=null && weapon.UsesVaalaraStrikeProfile)
+                return weapon.Type!=WeaponType.None && weapon.Type!=WeaponType.Bow;
             return weapon != null
                 && weapon.Type != WeaponType.None
                 && weapon.Type != WeaponType.Bow

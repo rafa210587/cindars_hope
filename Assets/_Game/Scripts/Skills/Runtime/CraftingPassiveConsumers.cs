@@ -59,6 +59,7 @@ namespace CindarsHope.Skills.Runtime
                 if (indicesByItemId.TryGetValue(ingredient.ItemId, out int index))
                 {
                     var existing = requirements[index];
+                    if (existing.Amount > int.MaxValue - amount) return new List<CraftingIngredientRequirement>();
                     requirements[index] = new CraftingIngredientRequirement(
                         existing.ItemId, existing.Amount + amount);
                 }

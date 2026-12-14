@@ -1,0 +1,39 @@
+using CindarsHope.Core.Bootstrap;
+using CindarsHope.Equipment;
+using CindarsHope.Foundation;
+using CindarsHope.Inventory;
+using CindarsHope.Magic;
+using CindarsHope.Player;
+using CindarsHope.Player.Data;
+using UnityEngine;
+
+namespace CindarsHope.UI.Title
+{
+    internal static class CampaignStartingLoadout
+    {
+        internal static void Apply(GameBootstrap game)
+        {
+            var data=Resources.Load<PlayerDataSO>("VaalaraCampaignStart");
+            if(game==null || data==null || !(game.InventoryManager is InventoryManager bag) ||
+                !(game.PlayerManager is PlayerManager player))return;
+            bag.RestoreFromSaveData(new InventorySaveData{UsesCampaignLoadout=true,Capacity=bag.Capacity,OriginSchemaVersion=1});
+            foreach(var stack in data.StartingItems)
+                bag.TryAddItem(stack.Item.Id,stack.Amount);
+            player.Initialize(data);
+            var equipment=EquipmentManager.Instance;
+            if(equipment!=null)
+            {
+                equipment.DurabilityTracker?.LoadFromSaveData(null);
+                equipment.RestoreFromSaveData(new EquipmentSaveData{EquippedToolId=data.InitialMiningToolId});
+                equipment.EquipItem(EquipmentSlot.RightHand,data.InitialRightHandItemId);
+            }
+            var book=PlayerSpellbook.Instance;
+            if(book!=null)book.RestoreFromSaveData(new SpellbookSaveData{
+                KnownSpellIds=new System.Collections.Generic.List<string>(data.InitialKnownSpellIds),
+                PreparedSpellId=data.InitialPreparedSpellId
+            });
+            if(game.SaveManager?.HotbarState is HotbarState bar)
+                for(int i=0;i<HotbarState.SlotCount;i++)bar.SetSlot(i,null);
+        }
+    }
+}

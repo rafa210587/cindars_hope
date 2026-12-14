@@ -69,6 +69,11 @@ namespace CindarsHope.Cave
                 return;
             }
 
+            if(_mode==CaveExitMode.BackExit && _caveRunManager!=null)
+            {
+                CaveCheckpointSelectionUI.OpenStairs(_caveRunManager,TravelFromStairs);
+                return;
+            }
             RefreshSnapshotEnemyHpBeforeTransition();
 
             if (_mode == CaveExitMode.BackExit)
@@ -83,6 +88,22 @@ namespace CindarsHope.Cave
             {
                 HandleSceneTransition();
             }
+        }
+
+        private void TravelFromStairs(int destination)
+        {
+            RefreshSnapshotEnemyHpBeforeTransition();
+            if(destination==-1){HandleBackExit();return;}
+            if(destination==-2)
+            {
+                _targetSceneName="FarmScene";_targetScenePath="Assets/_Game/Scenes/FarmScene.unity";_targetSpawnId="farm_from_cave";
+                HandleSceneTransition();return;
+            }
+            if(_levelController==null || (destination!=1 && !_caveRunManager.State.UnlockedCheckpoints.Contains(destination)))return;
+            _caveRunManager.EnterLevel(destination);
+            _levelController.SetSpawnAnchorForNextGeneration(CaveSpawnAnchor.Entrance);
+            if(_caveRunManager.State.VisitedLevelSnapshots.TryGetValue(destination,out var snapshot) && snapshot.IsValid())_levelController.RestoreFromSnapshot(snapshot);
+            else _levelController.GenerateCurrentLevel();
         }
 
         // F13: HP dos inimigos persiste no snapshot do nível ao sair por qualquer portal.

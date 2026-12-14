@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using CindarsHope.Core;
 using CindarsHope.Craft;
 using CindarsHope.Craft.Data;
@@ -23,34 +24,42 @@ namespace CindarsHope.UI.Crafting
         private readonly List<RecipeDataSO> _recipes = new List<RecipeDataSO>();
         private CraftingStation _station;
         private int _selectedRecipeIndex;
-        private int _selectedActionIndex;
+        private WorkshopView _view;
+        private CraftBatchPreview _preview;
+        private int _quantity=1;
+        private long _seenRevision;
+        private bool _reviewRequired,_wasBusy;
+        private int _remainingSeconds=-1;
+        private int _openedFrame;
         private bool _isOpen;
         private string _feedback = string.Empty;
         private LivingForgeBenefitChoice _livingForgeChoice;
         private int _selectedCommonMaterialIndex;
-        private Vector2 _recipeScroll;
-
-        private static readonly string[] Actions = { "Craft", "Cancel", "Collect", "Close" };
-        private static readonly KeyCode[] NavigationKeys =
-        {
-            KeyCode.Escape,
-            KeyCode.W, KeyCode.UpArrow,
-            KeyCode.S, KeyCode.DownArrow,
-            KeyCode.A, KeyCode.LeftArrow,
-            KeyCode.D, KeyCode.RightArrow,
-            KeyCode.Q, KeyCode.R,
-            KeyCode.E, KeyCode.Return, KeyCode.Space
-        };
-
         public bool IsOpen => _isOpen;
+
+        private void Start()
+        {
+            // A new farm scene references its local bootstrap in the serialized scene. During
+            // a campaign revisit Unity disposes of that duplicate and keeps the previous one.
+            var campaign=GameBootstrap.Instance;
+            if (campaign!=null && campaign.TryGetComponent<CraftingRuntime>(out var active))
+            {
+                _runtime=active;
+                _modalManager=campaign.ModalManager as ModalManager;
+            }
+        }
 
         private void OnEnable()
         {
+            LocalizationService.LanguageChanged+=OnLanguageChanged;
+            GameEventBus.Subscribe<CindarsHope.Core.Events.ModalCloseRequestedEvent>(OnCloseRequested);
             GameEventBus.Subscribe<OpenCraftingStationRequestedEvent>(HandleOpenStationRequested);
         }
 
         private void OnDisable()
         {
+            LocalizationService.LanguageChanged-=OnLanguageChanged;
+            GameEventBus.Unsubscribe<CindarsHope.Core.Events.ModalCloseRequestedEvent>(OnCloseRequested);
             GameEventBus.Unsubscribe<OpenCraftingStationRequestedEvent>(HandleOpenStationRequested);
             Close();
         }
@@ -64,7 +73,7 @@ namespace CindarsHope.UI.Crafting
                 return;
             }
 
-            Open(_runtime.GetOrCreateStation(evt.StationInstanceId, evt.WorkshopType));
+            Open(_runtime.GetOrCreateStation(evt.StationInstanceId, evt.WorkshopType),evt.StationArt);
         }
 
         private void Update()
@@ -79,52 +88,42 @@ namespace CindarsHope.UI.Crafting
                 return;
             }
 
-            var key = ReadNavigationKey();
-            if (key == KeyCode.Escape)
+            if (global::UnityEngine.Input.GetKeyDown(KeyCode.Escape) || (_modalManager!=null && _modalManager.CurrentModal!=ModalType.Crafting))
+            { Close(); return; }
+            if (Time.frameCount!=_openedFrame && _view.AllowsShortcuts)
             {
-                Close();
-                return;
+                if (Input.GetKeyDown(KeyCode.W) && _recipes.Count>0) SelectRecipe((_selectedRecipeIndex+_recipes.Count-1)%_recipes.Count);
+                else if (Input.GetKeyDown(KeyCode.S) && _recipes.Count>0) SelectRecipe((_selectedRecipeIndex+1)%_recipes.Count);
+                else if (Input.GetKeyDown(KeyCode.Q)) {CycleLivingForgeChoice();Refresh();}
+                else if (Input.GetKeyDown(KeyCode.R)) {CycleLivingForgeMaterial();Refresh();}
+                else if (Input.GetKeyDown(KeyCode.E)) _view.SubmitFocused();
             }
-
-            if (key == KeyCode.W || key == KeyCode.UpArrow)
+            _view.UpdateLayout();
+            if (_runtime.InventoryManager.Revision!=_seenRevision)
             {
-                MoveSelection(-1);
+                _reviewRequired=true;
+                _seenRevision=_runtime.InventoryManager.Revision;
+                Draw();
             }
-            else if (key == KeyCode.S || key == KeyCode.DownArrow)
-            {
-                MoveSelection(1);
-            }
-            else if (key == KeyCode.A || key == KeyCode.LeftArrow)
-            {
-                _selectedActionIndex = (_selectedActionIndex + Actions.Length - 1) % Actions.Length;
-            }
-            else if (key == KeyCode.D || key == KeyCode.RightArrow)
-            {
-                _selectedActionIndex = (_selectedActionIndex + 1) % Actions.Length;
-            }
-            else if (key == KeyCode.Q)
-            {
-                CycleLivingForgeChoice();
-            }
-            else if (key == KeyCode.R)
-            {
-                CycleLivingForgeMaterial();
-            }
-            else if (key == KeyCode.E || key == KeyCode.Return || key == KeyCode.Space)
-            {
-                ExecuteSelectedAction();
-            }
+            if (_wasBusy!=_station.IsBusy || (_station.HasCompletedOutput && _remainingSeconds!=0)) Refresh();
+            int seconds=_station.HasActiveJob?Mathf.CeilToInt(_station.Job.RemainingSeconds):0;
+            if (seconds!=_remainingSeconds) { _remainingSeconds=seconds; Draw(); }
         }
 
-        private static KeyCode ReadNavigationKey()
+        private void OnLanguageChanged()
         {
-            foreach (var key in NavigationKeys)
-            {
-                if (global::UnityEngine.Input.GetKeyDown(key)) return key;
-            }
-
-            return KeyCode.None;
+            if(!_isOpen) return;
+            _view.Recipes(_recipes,_runtime.InventoryManager);
+            _feedback="";
+            Draw();
         }
+
+        private void OnCloseRequested(CindarsHope.Core.Events.ModalCloseRequestedEvent e)
+        {
+            if(e.Targets(ModalType.Crafting) && _isOpen) Close();
+        }
+
+        private void OnDestroy()=>_view?.Dispose();
 
         public void Configure(CraftingRuntime runtime, ModalManager modalManager)
         {
@@ -132,9 +131,9 @@ namespace CindarsHope.UI.Crafting
             _modalManager = modalManager;
         }
 
-        public void Open(CraftingStation station)
+        public void Open(CraftingStation station,Sprite stationArt=null)
         {
-            if (_runtime == null || station == null)
+            if (_runtime == null || station == null || _isOpen)
             {
                 return;
             }
@@ -146,12 +145,19 @@ namespace CindarsHope.UI.Crafting
 
             _station = station;
             _recipes.Clear();
-            _recipes.AddRange(_runtime.GetRecipesForStation(station.StationType));
+            _recipes.AddRange(_runtime.GetRecipesForStation(station.StationType).OrderBy(r=>!_runtime.PreviewBatch(station,r,1).CanStart));
             _selectedRecipeIndex = 0;
-            _selectedActionIndex = 0;
+            _quantity=1;
             _feedback = string.Empty;
             ResetLivingForgeSelection();
             _isOpen = true;
+            _openedFrame=Time.frameCount;
+            _view??=new WorkshopView(transform,SelectRecipe,SetQuantity,ConfirmBatch,Close,CancelJob,CollectJob,
+                ()=>{CycleLivingForgeChoice();Refresh();},()=>{CycleLivingForgeMaterial();Refresh();},SwitchStation,UpgradeWorkshop);
+            _view.Show(stationArt);
+            _view.SetStationArt(station.StationType,stationArt);
+            _view.Recipes(_recipes,_runtime.InventoryManager);
+            Refresh();
             GameEventBus.Publish(new CraftingStationOpenedEvent(station.StationInstanceId));
         }
 
@@ -165,143 +171,115 @@ namespace CindarsHope.UI.Crafting
             var stationId = _station != null ? _station.StationInstanceId : string.Empty;
             _isOpen = false;
             _station = null;
+            _preview=null;
+            _view?.Hide();
             _modalManager?.TryPopModal(ModalType.Crafting, out _);
             GameEventBus.Publish(new CraftingStationClosedEvent(stationId));
         }
 
-        private void ExecuteSelectedAction()
+        private RecipeDataSO Recipe => _selectedRecipeIndex<0 || _selectedRecipeIndex>=_recipes.Count?null:_recipes[_selectedRecipeIndex];
+        private static string T(string pt,string en)=>LocalizationService.Text(pt,en);
+
+        private void SelectRecipe(int index)
         {
-            if (_station == null || _runtime == null)
-            {
-                return;
-            }
-
-            switch (Actions[_selectedActionIndex])
-            {
-                case "Craft":
-                    if (_recipes.Count == 0)
-                    {
-                        _feedback = "No compatible recipes.";
-                        return;
-                    }
-
-                    var recipe = _recipes[_selectedRecipeIndex];
-                    if (!TryBuildLivingForgeSelection(
-                            _runtime.LivingForgeRank,
-                            _runtime.IsLivingForgeChargeAvailable,
-                            _livingForgeChoice,
-                            _selectedCommonMaterialIndex,
-                            recipe,
-                            _runtime.IsLivingForgeCommonIngredient,
-                            out var selection,
-                            out _feedback))
-                    {
-                        return;
-                    }
-
-                    if (_runtime.TryStartCraft(_station, recipe, selection, out _feedback))
-                        _feedback = _station.HasActiveJob
-                            ? string.Format(LocalizationService.Get("ui.crafting.started"), ItemName(recipe.OutputItemId))
-                            : string.Format(LocalizationService.Get("ui.crafting.created"), ItemName(recipe.OutputItemId), recipe.OutputAmount);
-                    else _feedback = PresentFailure(_feedback);
-                    break;
-                case "Cancel":
-                    if (_runtime.TryCancel(_station, out _feedback)) _feedback = LocalizationService.Get("ui.crafting.cancelled");
-                    else _feedback = PresentFailure(_feedback);
-                    break;
-                case "Collect":
-                    if (_runtime.TryCollect(_station, out _feedback)) _feedback = LocalizationService.Get("ui.crafting.collected");
-                    else _feedback = PresentFailure(_feedback);
-                    break;
-                default:
-                    Close();
-                    break;
-            }
-        }
-
-        private void MoveSelection(int direction)
-        {
-            if (_recipes.Count == 0)
-            {
-                return;
-            }
-
-            _selectedRecipeIndex = (_selectedRecipeIndex + direction + _recipes.Count) % _recipes.Count;
+            if(index< -1 || index>=_recipes.Count) return;
+            _selectedRecipeIndex=index;
+            _quantity=1;
+            _feedback="";
             ResetLivingForgeSelection();
+            Refresh();
         }
 
-        private void OnGUI()
+        private void SwitchStation(WorkshopType type)
         {
-            if (!_isOpen || _station == null)
+            if(!_isOpen || !_runtime.IsFarmWorkshop(_station))return;
+            foreach(var entry in _runtime.WorkshopStations)
             {
-                return;
+                if(entry.StationType!=type)continue;
+                _station=_runtime.GetOrCreateStation(entry.StationId,type);
+                _recipes.Clear(); _recipes.AddRange(_runtime.GetRecipesForStation(type).OrderBy(r=>!_runtime.PreviewBatch(_station,r,1).CanStart));
+                _selectedRecipeIndex=0;_quantity=1;_feedback="";
+                ResetLivingForgeSelection();
+                _view.Recipes(_recipes,_runtime.InventoryManager);
+                _view.SetStationArt(type);
+                Refresh();return;
             }
-
-            CindarsHope.Core.MenuGuiStyle.Apply();
-            var rect = new Rect((Screen.width - 620f) * 0.5f, (Screen.height - 430f) * 0.5f, 620f, 430f);
-            GUILayout.BeginArea(rect, GUI.skin.window);
-            GUILayout.Label(LocalizationService.Get("ui.crafting.title"));
-            GUILayout.Label(LocalizationService.Get("ui.crafting.controls"));
-            GUILayout.Space(8f);
-
-            if (_recipes.Count == 0)
-            {
-                GUILayout.Label(LocalizationService.Get("ui.crafting.empty"));
-            }
-            else
-            {
-                _recipeScroll = GUILayout.BeginScrollView(_recipeScroll, GUILayout.Height(135f));
-                for (var index = 0; index < _recipes.Count; index++)
-                {
-                    var recipe = _recipes[index];
-                    var prefix = index == _selectedRecipeIndex ? "> " : "  ";
-                    if (GUILayout.Button($"{prefix}{ItemName(recipe.OutputItemId)} ×{recipe.OutputAmount} ({recipe.CraftTimeSeconds:0.0}s)"))
-                    { _selectedRecipeIndex = index; ResetLivingForgeSelection(); }
-                }
-
-                GUILayout.EndScrollView();
-                var selected = _recipes[_selectedRecipeIndex];
-                GUILayout.Space(8f);
-                GUILayout.Label(string.Format(LocalizationService.Get("ui.crafting.ingredients"), FormatIngredients(selected)));
-                DrawLivingForgeSelection(selected);
-            }
-
-            GUILayout.Space(8f);
-            GUILayout.Label(_station.HasActiveJob
-                ? string.Format(LocalizationService.Get("ui.crafting.remaining"), _station.Job.RemainingSeconds)
-                : LocalizationService.Get(_station.HasCompletedOutput ? "ui.crafting.ready" : "ui.crafting.idle"));
-            GUILayout.BeginHorizontal();
-            for (var index = 0; index < Actions.Length; index++)
-            {
-                var label = LocalizationService.Get("ui.crafting.action_" + Actions[index].ToLowerInvariant());
-                if (GUILayout.Button(index == _selectedActionIndex ? $"[{label}]" : label, GUILayout.Width(140f)))
-                { _selectedActionIndex = index; ExecuteSelectedAction(); }
-            }
-
-            GUILayout.EndHorizontal();
-            if (!string.IsNullOrWhiteSpace(_feedback))
-            {
-                GUILayout.Space(8f);
-                GUILayout.Label(_feedback);
-            }
-
-            GUILayout.EndArea();
         }
 
-        private static string FormatIngredients(RecipeDataSO recipe)
+        private void UpgradeWorkshop()
         {
-            if (recipe.Ingredients == null || recipe.Ingredients.Length == 0)
-            {
-                return "None";
-            }
+            if(!_isOpen)return;
+            bool success=_runtime.TryUpgradeWorkshop(_station,CindarsHope.Core.Bootstrap.GameBootstrap.Instance?.PlayerManager as CindarsHope.Player.PlayerManager);
+            _feedback=success?CindarsHope.Localization.LocalizationService.Text("Oficina ampliada.","Workshop upgraded."):
+                CindarsHope.Localization.LocalizationService.Text("Faltam ouro ou materiais.","Not enough gold or materials.");
+            Refresh();
+        }
 
-            var parts = new List<string>();
-            foreach (var ingredient in recipe.Ingredients)
-            {
-                parts.Add($"{ItemName(ingredient.ItemId)} ×{ingredient.Amount}");
-            }
+        private void SetQuantity(int count)
+        {
+            _quantity=count;
+            _feedback="";
+            Refresh();
+        }
 
-            return string.Join(", ", parts);
+        private void Refresh()
+        {
+            _reviewRequired=false;
+            _seenRevision=_runtime.InventoryManager.Revision;
+            _wasBusy=_station.IsBusy;
+            _remainingSeconds=_station.HasActiveJob?Mathf.CeilToInt(_station.Job.RemainingSeconds):0;
+            _preview=null;
+            if(Recipe!=null && _quantity>0)
+            {
+                if (TryBuildLivingForgeSelection(_runtime.LivingForgeRank,_runtime.IsLivingForgeChargeAvailable,
+                    _livingForgeChoice,_selectedCommonMaterialIndex,Recipe,_runtime.IsLivingForgeCommonIngredient,out var benefit,out string reason))
+                    _preview=_runtime.PreviewBatch(_station,Recipe,_quantity,benefit);
+                else _feedback=PresentFailure(reason);
+            }
+            Draw();
+        }
+
+        private void Draw()
+        {
+            var alternatives=Recipe!=null && _livingForgeChoice==LivingForgeBenefitChoice.SaveCommonMaterial ?
+                CollectEligibleCommonMaterials(Recipe,_runtime.IsLivingForgeCommonIngredient):null;
+            string material=alternatives!=null && alternatives.Count>0 ?
+                ItemName(alternatives[Mathf.Clamp(_selectedCommonMaterialIndex,0,alternatives.Count-1)]):"";
+            _view.Render(_runtime,_station,Recipe,_selectedRecipeIndex,_quantity,_preview,_feedback,_reviewRequired,_livingForgeChoice,material);
+        }
+
+        private void ConfirmBatch()
+        {
+            if(!_isOpen) return;
+            if(_runtime.HasResearch(_station,Recipe))
+            {
+                var wallet=GameBootstrap.Instance?.PlayerManager as CindarsHope.Player.PlayerManager;
+                _feedback=_runtime.TryStudyRecipe(_station,Recipe,wallet)?
+                    LocalizationService.Text("Fórmula aprendida na bancada.","Formula learned at the workbench."):
+                    LocalizationService.Text("Confira o ouro e o nível da oficina.","Check your gold and workshop level.");
+                _view.Recipes(_recipes,_runtime.InventoryManager);
+                Refresh();return;
+            }
+            if(_reviewRequired || _seenRevision!=_runtime.InventoryManager.Revision) { _feedback="";Refresh();return; }
+            if(_preview==null || !_preview.CanStart) return;
+            var reviewed=_preview;
+            bool processing=!string.IsNullOrEmpty(Recipe.ProcessingStationId);
+            bool collecting=processing && CindarsHope.Farm.Processing.FarmProcessingStationService.Instance?.HasActiveJob(Recipe.ProcessingStationId)==true;
+            if(_runtime.TryConfirmBatch(reviewed,out string reason))
+                _feedback=(collecting?T("Recolhido: ","Collected: "):processing || _station.HasActiveJob?T("Iniciado: ","Started: "):T("Feito: ","Crafted: "))+ItemName(reviewed.OutputItemId)+" ×"+reviewed.OutputAmount;
+            else _feedback=PresentFailure(reason);
+            Refresh();
+        }
+
+        private void CancelJob()
+        {
+            _feedback=_runtime.TryCancel(_station,out var reason)?LocalizationService.Get("ui.crafting.cancelled"):PresentFailure(reason);
+            Refresh();
+        }
+        private void CollectJob()
+        {
+            _feedback=_runtime.TryCollect(_station,out var reason)?LocalizationService.Get("ui.crafting.collected"):PresentFailure(reason);
+            Refresh();
         }
 
         private static string ItemName(string id)
@@ -313,6 +291,40 @@ namespace CindarsHope.UI.Crafting
 
         public static string PresentFailure(string reason)
         {
+            string translated=reason switch
+            {
+                "Station is unavailable."=>"A estação está indisponível.",
+                "Recipe is unavailable."=>"A receita está indisponível.",
+                "Inventory system is unavailable."=>"A mochila está indisponível.",
+                "Inventory has no room to return all ingredients."=>"A mochila não tem espaço para devolver todos os materiais.",
+                "Craft output is unavailable." or "Craft output is unavailable for Living Forge."=>"O produto desta receita está indisponível.",
+                "Non-stackable crafted output must have amount one."=>"A receita deve produzir uma peça individual por fabricação.",
+                "Ingredients could not be consumed safely."=>"Os materiais mudaram. Revise a prévia.",
+                "Living Forge is not unlocked."=>"A Forja Viva ainda está bloqueada.",
+                "Living Forge rank one only offers Quality."=>"No primeiro nível, a Forja Viva oferece qualidade.",
+                "The selected Living Forge benefit is unavailable at this rank."=>"Este benefício da Forja Viva exige outro nível.",
+                "Choose one Living Forge benefit before crafting."=>"Escolha um benefício da Forja Viva.",
+                "Choose one common ingredient to save."=>"Escolha o material comum a poupar.",
+                "Selected common material is not required by this recipe." or "Selected ingredient is not an eligible common material."=>"O material escolhido não pode ser poupado nesta receita.",
+                "This recipe has no eligible common material to save."=>"A receita não tem um material comum que possa ser poupado.",
+                "Living Forge must still consume at least one selected material."=>"A Forja Viva precisa consumir ao menos uma unidade do material escolhido.",
+                "Selected Living Forge output variant is unavailable."=>"A versão do item aprimorada pela Forja Viva está indisponível.",
+                "Living Forge charge could not be committed safely."=>"A carga da Forja Viva não está disponível.",
+                "Living Forge charge could not be committed safely. Output remains at the station."=>"A carga da Forja Viva não está disponível. A produção continua na estação.",
+                "Craft output cannot gain another quality stage."=>"O produto já atingiu a qualidade máxima.",
+                "Living Forge quality requires durable non-stackable gear or a consumable payload batch of at most five." or
+                "Rank three quality requires durable gear or a scalable consumable payload batch of at most five."=>"A qualidade exige equipamento durável ou um lote de até cinco consumíveis compatíveis.",
+                _=>null
+            };
+            if(translated!=null) return T(translated,reason);
+            if (reason == "Workshop conditions changed. Review again.") return T("As condições da oficina mudaram. Revise a prévia.","Workshop conditions changed. Review again.");
+            if (reason == "Invalid batch size.") return T("Quantidade inválida para esta receita.","Invalid batch size for this recipe.");
+            if (reason == "Living Forge applies to one craft.") return T("A Forja Viva se aplica a uma fabricação por vez.","Living Forge applies to one craft at a time.");
+            if (reason == "Living Forge charge is unavailable for this day.") return T("A carga de Forja Viva já foi usada ou reservada.","Today's Living Forge charge is used or reserved.");
+            if (reason == "Recipe is locked.") return T("Receita bloqueada.","Recipe is locked.");
+            if (reason == "Recipe has no ingredients.") return T("A receita não tem materiais configurados.","The recipe has no ingredients.");
+            if (reason == "Ingredient origin could not be preserved.") return T("Estes materiais não podem ser usados neste lote.","These materials cannot be used for this batch.");
+            if (reason != null && reason.StartsWith("Requires station level ")) return T("A estação precisa atingir o nível ","Required station level: ")+reason.Substring("Requires station level ".Length);
             if (reason == "Only an in-progress job can be cancelled.") return LocalizationService.Get("ui.crafting.cancel_unavailable");
             if (reason == "No completed output to collect.") return LocalizationService.Get("ui.crafting.collect_unavailable");
             if (reason != null && reason.StartsWith("Missing ingredient ")) return LocalizationService.Get("ui.crafting.material_missing");
@@ -428,35 +440,6 @@ namespace CindarsHope.UI.Crafting
             if (materials.Count > 0)
                 _selectedCommonMaterialIndex =
                     (_selectedCommonMaterialIndex + 1) % materials.Count;
-        }
-
-        private void DrawLivingForgeSelection(RecipeDataSO recipe)
-        {
-            if (_runtime == null || _runtime.LivingForgeRank <= 0)
-                return;
-
-            if (!_runtime.IsLivingForgeChargeAvailable)
-            {
-                GUILayout.Label("Living Forge: daily charge already used or reserved.");
-                return;
-            }
-
-            string choice = _livingForgeChoice switch
-            {
-                LivingForgeBenefitChoice.Quality => "Quality",
-                LivingForgeBenefitChoice.SaveCommonMaterial => "Save 1 common material",
-                _ => "Do not use (craft normally)"
-            };
-            GUILayout.Label($"Living Forge R{_runtime.LivingForgeRank}: {choice} (Q: choose)");
-            if (_livingForgeChoice != LivingForgeBenefitChoice.SaveCommonMaterial)
-                return;
-
-            var materials = CollectEligibleCommonMaterials(
-                recipe, _runtime.IsLivingForgeCommonIngredient);
-            string material = materials.Count > 0
-                ? materials[Mathf.Clamp(_selectedCommonMaterialIndex, 0, materials.Count - 1)]
-                : "none eligible";
-            GUILayout.Label($"Common material: {material} (R: next)");
         }
 
         private void ResetLivingForgeSelection()

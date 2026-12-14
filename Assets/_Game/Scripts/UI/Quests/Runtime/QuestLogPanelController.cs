@@ -1,197 +1,143 @@
+using CindarsHope.Foundation;
 using System.Linq;
 using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
 using CindarsHope.Core.Events;
-using CindarsHope.Foundation;
-using CindarsHope.Quests;
+using CindarsHope.Localization;
 using CindarsHope.Quests.Runtime;
-using CindarsHope.Quests.Save;
 using CindarsHope.UI.Modal;
 using UnityEngine;
 
 namespace CindarsHope.UI.Quests.Runtime
 {
-    /// <summary>
-    /// IMGUI fallback Quest Log panel controller.
-    ///
-    /// WAVE_INTEGRATION_15 — Quest Giver + Quest Log Real
-    ///
-    /// Opened by J key (via QuestLogRuntimeBinder).
-    /// Shows active quests with objective progress, completed quests, empty state.
-    /// ReadyToComplete quests are highlighted.
-    ///
-    /// Canvas wiring: HUMAN_UNITY_ACTION_REQUIRED
-    /// Until Canvas is wired, IMGUI is the display layer.
-    ///
-    /// Subscribes to QuestAcceptedEvent, QuestObjectiveProgressedEvent,
-    /// QuestCompletedEvent to auto-refresh.
-    /// </summary>
     public class QuestLogPanelController : MonoBehaviour
     {
-        /// <summary>Static instance to avoid FindObjectOfType at runtime.</summary>
         public static QuestLogPanelController Instance { get; private set; }
+        public bool IsOpen { get; private set; }
+        public string SelectedQuestId { get; private set; }
+
+        private QuestJournalView _view;
+        private bool _archive;
 
         public static QuestLogPanelController Install(Transform owner)
         {
-            if (Instance != null)
-            {
-                return Instance;
-            }
-
+            if (Instance != null) return Instance;
             var go = new GameObject("QuestLogPanelController");
-            if (owner != null) go.transform.SetParent(owner, false);
+            if (owner != null) go.transform.SetParent(owner,false);
             else DontDestroyOnLoad(go);
-            var panel = go.AddComponent<QuestLogPanelController>();
+            var panel=go.AddComponent<QuestLogPanelController>();
             go.AddComponent<QuestLogRuntimeBinder>();
             return panel;
         }
 
-        private bool _isOpen;
-        private int _scrollY;
-
         private void Awake()
         {
-            if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-            Instance = this;
-        }
-
-        private void OnDestroy()
-        {
-            if (Instance == this) Instance = null;
+            if (Instance!=null && Instance!=this) { Destroy(gameObject);return; }
+            Instance=this;
         }
 
         private void OnEnable()
         {
-            GameEventBus.Subscribe<QuestAcceptedEvent>(OnQuestAccepted);
-            GameEventBus.Subscribe<QuestObjectiveProgressedEvent>(OnObjectiveProgressed);
-            GameEventBus.Subscribe<QuestCompletedEvent>(OnQuestCompleted);
-            GameEventBus.Subscribe<QuestReadyToCompleteEvent>(OnQuestReadyToComplete);
+            GameEventBus.Subscribe<QuestAcceptedEvent>(Changed);
+            GameEventBus.Subscribe<QuestObjectiveProgressedEvent>(Changed);
+            GameEventBus.Subscribe<QuestCompletedEvent>(Changed);
+            GameEventBus.Subscribe<QuestReadyToCompleteEvent>(Changed);
+            GameEventBus.Subscribe<QuestTrackingChangedEvent>(Changed);
+            LocalizationService.LanguageChanged+=Refresh;
         }
 
         private void OnDisable()
         {
-            GameEventBus.Unsubscribe<QuestAcceptedEvent>(OnQuestAccepted);
-            GameEventBus.Unsubscribe<QuestObjectiveProgressedEvent>(OnObjectiveProgressed);
-            GameEventBus.Unsubscribe<QuestCompletedEvent>(OnQuestCompleted);
-            GameEventBus.Unsubscribe<QuestReadyToCompleteEvent>(OnQuestReadyToComplete);
+            GameEventBus.Unsubscribe<QuestAcceptedEvent>(Changed);
+            GameEventBus.Unsubscribe<QuestObjectiveProgressedEvent>(Changed);
+            GameEventBus.Unsubscribe<QuestCompletedEvent>(Changed);
+            GameEventBus.Unsubscribe<QuestReadyToCompleteEvent>(Changed);
+            GameEventBus.Unsubscribe<QuestTrackingChangedEvent>(Changed);
+            LocalizationService.LanguageChanged-=Refresh;
+            if(IsOpen) Close();
         }
+
+        private void OnDestroy()
+        {
+            _view?.Dispose();
+            if(Instance==this) Instance=null;
+        }
+
+        private void Changed<T>(T evt) => Refresh();
 
         public void Open()
         {
-            var mm = GameBootstrap.Instance?.ModalManager;
-            if (mm != null && !mm.PushModal(ModalType.QuestLog))
-                return;
-            _isOpen = true;
+            if(IsOpen) return;
+            var manager=GameBootstrap.Instance?.ModalManager;
+            if(manager!=null && !manager.PushModal(ModalType.QuestLog)) return;
+            IsOpen=true;
+            _view ??= new QuestJournalView(transform,SelectQuest,ChooseArchive,ToggleTracking,Close);
+            _view.Show();
+            Refresh();
         }
 
         public void Close()
         {
-            _isOpen = false;
-            GameBootstrap.Instance?.ModalManager?.TryPopModal(ModalType.QuestLog, out _);
+            if(!IsOpen) return;
+            IsOpen=false;
+            _view?.Hide();
+            GameBootstrap.Instance?.ModalManager?.TryPopModal(ModalType.QuestLog,out _);
         }
 
-        public bool IsOpen => _isOpen;
+        private void SelectQuest(string id)
+        {
+            SelectedQuestId=id;
+            Refresh();
+        }
 
-        private void OnQuestAccepted(QuestAcceptedEvent evt) { /* panel refreshes on OnGUI */ }
-        private void OnObjectiveProgressed(QuestObjectiveProgressedEvent evt) { /* panel refreshes on OnGUI */ }
-        private void OnQuestCompleted(QuestCompletedEvent evt) { /* panel refreshes on OnGUI */ }
-        private void OnQuestReadyToComplete(QuestReadyToCompleteEvent evt) { /* panel refreshes on OnGUI */ }
+        private void ChooseArchive(bool completed)
+        {
+            if(_archive==completed) return;
+            _archive=completed;
+            SelectedQuestId=null;
+            _view.ResetList();
+            Refresh();
+        }
+
+        private void ToggleTracking()
+        {
+            var service=QuestRuntimeBootstrap.QuestService;
+            if(SelectedQuestId==null || service==null || !service.CanTrackQuest(SelectedQuestId)) return;
+            string id=service.GetTrackedQuest()?.QuestId==SelectedQuestId ? null : SelectedQuestId;
+            GameEventBus.Publish(new QuestTrackingRequestedEvent(id));
+        }
+
+        private static readonly string[] CivicQuests={QuestRuntimeIds.SupplyQuestId,QuestRuntimeIds.ToolsQuestId,QuestRuntimeIds.CaveQuestId};
+
+        private void Refresh()
+        {
+            if(!IsOpen || _view==null) return;
+            var service=QuestRuntimeBootstrap.QuestService;
+            var registry=QuestRuntimeBootstrap.QuestRegistry;
+            var active=service?.GetActiveQuests().Where(r=>QuestJournalText.Visible(registry,r)).ToList();
+            var complete=service?.GetCompletedQuests().Where(r=>QuestJournalText.Visible(registry,r)).ToList();
+            if(active!=null)foreach(string id in CivicQuests)
+            {
+                if(!service.HasQuestState(id) && registry.TryGetQuest(id,out _))
+                    active.Add(QuestJournalText.Offer(registry,id,service.ArePrerequisitesComplete(id)));
+            }
+            var entries=_archive ? complete : active;
+            var selected=entries?.FirstOrDefault(r=>r.QuestId==SelectedQuestId)
+                         ?? entries?.FirstOrDefault(r=>r.Tracked) ?? entries?.FirstOrDefault();
+            SelectedQuestId=selected?.QuestId;
+            _view.Render(registry,entries,selected,_archive,active?.Count??0,complete?.Count??0,
+                selected!=null && service.CanTrackQuest(selected.QuestId),
+                selected?.State==(int)CindarsHope.Quests.QuestStateStatus.Available ? ()=>service.AcceptQuest(selected.QuestId) : null,
+                selected!=null && !_archive && CivicQuests.Contains(selected.QuestId) && service.HasQuestState(selected.QuestId)
+                    ? ()=>GameEventBus.Publish(new QuestGiverInteractedEvent(registry.GetGiverId(selected.QuestId),selected.QuestId,QuestGiverInteractionMode.TurnIn)) : null,
+                selected!=null && service.CanTurnIn(selected.QuestId));
+        }
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape) && _isOpen)
-                Close();
-        }
-
-        private void OnGUI()
-        {
-            if (!_isOpen) return;
-
-            CindarsHope.Core.MenuGuiStyle.Apply();
-            var service = QuestRuntimeBootstrap.QuestService;
-            var registry = QuestRuntimeBootstrap.QuestRegistry;
-
-            var rect = new Rect(Screen.width / 2f - 250, 60, 500, Screen.height - 120);
-            GUI.Box(rect, "DIÁRIO DE MISSÕES (J para fechar)");
-
-            float y = rect.y + 30;
-
-            if (service == null)
-            {
-                GUI.Label(new Rect(rect.x + 10, y, 480, 30), "Quest system initializing...");
-                if (GUI.Button(new Rect(rect.x + 10, y + 35, 100, 25), "Fechar")) Close();
-                return;
-            }
-
-            var active = service.GetActiveQuests();
-            var completed = service.GetCompletedQuests();
-
-            // Header
-            GUI.Label(new Rect(rect.x + 10, y, 480, 20), $"=== MISSÕES ATIVAS ({active.Count}) ===");
-            y += 25;
-
-            if (active.Count == 0)
-            {
-                GUI.Label(new Rect(rect.x + 10, y, 480, 50), CindarsHope.Localization.LocalizationService.Get("ui.quests.empty"));
-                y += 55;
-            }
-
-            foreach (var record in active)
-            {
-                if (y > rect.y + rect.height - 80) break;
-
-                var state = (QuestStateStatus)record.State;
-                string stateLabel = state == QuestStateStatus.ReadyToComplete ? " [PRONTA PARA ENTREGAR]" : "";
-                Color prevColor = GUI.color;
-                if (state == QuestStateStatus.ReadyToComplete) GUI.color = Color.yellow;
-
-                string title = record.QuestId;
-                if (registry != null && registry.TryGetQuest(record.QuestId, out var def))
-                    title = def.DisplayName ?? def.QuestId;
-
-                GUI.Label(new Rect(rect.x + 10, y, 480, 20), $"• {title}{stateLabel}");
-                GUI.color = prevColor;
-                y += 20;
-
-                foreach (var obj in record.ObjectiveStates)
-                {
-                    if (y > rect.y + rect.height - 80) break;
-                    string checkmark = obj.IsCompleted ? "✓" : "○";
-                    string objLabel = obj.ObjectiveId;
-                    if (registry != null)
-                    {
-                        var questObjectives = registry.GetObjectives(record.QuestId);
-                        var objDef = questObjectives.FirstOrDefault(o => o.ObjectiveId == obj.ObjectiveId);
-                        if (objDef != null) objLabel = $"{objDef.TargetId}";
-                    }
-                    GUI.Label(new Rect(rect.x + 25, y, 460, 18), $"  {checkmark} {objLabel}: {obj.CurrentProgress}/{obj.RequiredProgress}");
-                    y += 18;
-                }
-                y += 5;
-            }
-
-            if (completed.Count > 0)
-            {
-                GUI.Label(new Rect(rect.x + 10, y, 480, 20), $"=== CONCLUÍDAS ({completed.Count}) ===");
-                y += 25;
-                foreach (var record in completed)
-                {
-                    if (y > rect.y + rect.height - 60) break;
-                    string title = record.QuestId;
-                    if (registry != null && registry.TryGetQuest(record.QuestId, out var def))
-                        title = def.DisplayName ?? def.QuestId;
-                    GUI.Label(new Rect(rect.x + 10, y, 480, 20), $"✓ {title}");
-                    y += 20;
-                }
-            }
-
-            y = rect.y + rect.height - 35;
-            if (GUI.Button(new Rect(rect.x + 10, y, 100, 25), "Fechar"))
-                Close();
+            if(!IsOpen) return;
+            if(Input.GetKeyDown(KeyCode.Escape)) { Close();return; }
+            if(_view.LayoutChanged()) Refresh();
         }
     }
 }

@@ -115,6 +115,7 @@ namespace CindarsHope.Quests.Runtime
             var supplyQuest = new QuestDefinition
             {
                 QuestId = QuestRuntimeIds.SupplyQuestId,
+                ConsumeCollectedItemsOnDelivery = true,
                 Category = QuestCategory.Tutorial,
                 DisplayName = "Suprimentos para Cindar",
                 Description = "A cidade precisa de recursos básicos para os primeiros reparos. Colete madeira e pedras perto da fazenda e entregue à Thalindra na cidade.",

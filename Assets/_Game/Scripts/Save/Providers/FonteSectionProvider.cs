@@ -22,11 +22,14 @@ namespace CindarsHope.Save.Providers
             var data = new FonteSaveData
             {
                 FonteState = (int)fonte.Section.FonteState,
+                Marks = fonte.Marks.Capture(),
+                PaidRecoveryCorpseId = fonte.PaidRecoveryCorpseId,
                 LivingWaterUnlocked = fonte.Section.LivingWater.Unlocked,
                 LivingWaterCharges = fonte.Section.LivingWater.CurrentCharges,
                 LastGrantDay = fonte.LastGrantDay
             };
 
+            fonte.CaptureEpilogue(data);
             foreach (var fn in fonte.Section.UnlockedFunctions)
             {
                 data.UnlockedFunctions.Add((int)fn);
@@ -58,6 +61,9 @@ namespace CindarsHope.Save.Providers
                 return;
             }
 
+            fonte.Marks.Restore(data.Marks);
+            fonte.RestorePaidRecovery(data.PaidRecoveryCorpseId);
+            fonte.RestoreEpilogue(data);
             fonte.RestoreFromSave(
                 data.FonteState,
                 data.UnlockedFunctions,

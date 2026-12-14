@@ -1,0 +1,206 @@
+[
+  {
+    "id": "enemy_ninrorin_echo_shade",
+    "nome": "Sombra-Eco Ninrorin",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "mantle",
+    "movimento": "movement_phase_short_blink",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_ninrorin_phantom_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ninrorin_phantom_special",
+        "row": 5,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "echoTouch",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "echoWail",
+        "row": 6,
+        "kind": 3,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Ninrorin Echo Shade foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_claw (toque espectral, chill)  ·  Lamento do Eco — atk_scream Fear 2s em raio 2.5",
+    "desenho": "Silhueta: vulto cinzento quase incorpóreo, restos de véu ritual flutuando, rosto apagado.\nCores: cinza-fumaça, prata, núcleo azul-frio; ecos atrasados seguem o corpo.\nAnimações: deriva, swipe espectral, multiplicar eco, esvair ao morrer.\nLeitura: frágil e esquivo, confunde mira.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L415",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L144"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ninrorin_echo_shade.png",
+    "ref": 116
+  },
+  {
+    "id": "enemy_ninrorin_echo_warrior",
+    "nome": "Ninrorin Echo Warrior",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_circle_strafe",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_ninrorin_echo_warrior_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ninrorin_echo_warrior_special",
+        "row": 5,
+        "kind": 8,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Undead — Medium/Chaser — CircleStrafe — flurry de lâmina-fantasma — radiante — eco-memória dos que serviram antes do fim; flanqueador espectral.",
+    "ataque": "atk_slash (lâmina-fantasma)  ·  Flurry Espectral — atk_flurry que ignora 1 ponto de defesa",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L259",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L329"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ninrorin_echo_warrior.png",
+    "ref": 117
+  },
+  {
+    "id": "enemy_ninrorin_phantom",
+    "nome": "Ninrorin Phantom",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_phase_short_blink",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_ninrorin_phantom_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ninrorin_phantom_special",
+        "row": 5,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: PhaseShortBlink 3.0 t/s Narração: ecos dos que serviram aqui antes do fim. Não assombram por maldade — continuam *trabalhando*, e o turno deles nunca acaba.\nAtaques: Wail (cone, Fear 1s, 25%); Phase Strike.\nDefesas: Physical -50%; fraco contra Radiant, Arcane e Silver.\nComportamento: atravessa paredes de ruína; evita luz forte por 2s.",
+    "ataque": "atk_claw (espectral)  ·  Lamento (Wail) — atk_breath cone Fear 1s",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L645",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L320"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ninrorin_phantom.png",
+    "ref": 118
+  },
+  {
+    "id": "enemy_ninrorin_phasewalker",
+    "nome": "Caminhante de Fase Ninrorin",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "mantle",
+    "movimento": "movement_phase_short_blink",
+    "fatorDeMarcha": 0.7776000000000001,
+    "acoes": [
+      {
+        "id": "action_ninrorin_phantom_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ninrorin_phantom_special",
+        "row": 5,
+        "kind": 9,
+        "element": "arcane",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.9,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "phaseBackstab",
+        "row": 6,
+        "kind": 7,
+        "element": "arcane",
+        "preparoBaseSeg": null,
+        "combo": null,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_ninrorin_phasewalker_phase_strike",
+        "row": 7,
+        "kind": 0,
+        "element": "arcane",
+        "preparoBaseSeg": 0.35,
+        "combo": null,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Ninrorin Phasewalker foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_slash (adaga)  ·  Passo-Fase — atk_blink backstab (dano +50% se atingir pelas costas)",
+    "desenho": "Silhueta: elfo cinzento meio translúcido, contorno duplicado, pisca entre posições.\nCores: cinza-prata, azul-fantasma, bordas que desfocam e deixam rastro.\nAnimações: idle instável, blink curto, golpe ao reaparecer, dissipar.\nLeitura: evasivo — reaparece pelo flanco.",
+    "referencias": [
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L409",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L143"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/ninrorin_phasewalker.png",
+    "ref": 119
+  }
+]

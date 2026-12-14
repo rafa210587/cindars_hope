@@ -1,0 +1,201 @@
+[
+  {
+    "id": "enemy_kobold_scout",
+    "nome": "Batedor Kobold",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_ground_chase",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_kobold_sentry_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_kobold_sentry_ranged",
+        "row": 5,
+        "kind": 1,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_kobold_sentry_special",
+        "row": 6,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Kobold Scout foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_throw (funda)  ·  Ganido de Alerta — atk_scream sem dano; alerta o pack inteiro (usa pack alert existente) e ganha +speed 3s",
+    "desenho": "Reptiliano pequeno de postura alerta. Corpo esguio com escamas de couro-terra, focinho longo e levemente curvado para baixo. Olhos amarelos e precisos — sempre calculando distância. Usa lança curta mais alta que ele, e uma bolsa de pedras no cinto para arremessar. Colete de couro com marcações do clã nas bordas. Idle: vira a cabeça de um lado para outro como lagarto, raramente fica parado.\n\nCores:\n- Escamas: cobre-terra #8A6030 / suaves: #A07840\n- Couro: marrom-claro #7A5030\n- Olhos: amarelo-vivo #D0A010\n- Lança: madeira escura ponta cinza #707870\nLeitura: scout tático.",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1209",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L105",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L118"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/kobold_scout.png",
+    "ref": 100
+  },
+  {
+    "id": "enemy_kobold_sentry",
+    "nome": "Kobold Sentry",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_kite_ranged",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_kobold_sentry_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_kobold_sentry_ranged",
+        "row": 5,
+        "kind": 1,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_kobold_sentry_special",
+        "row": 6,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: KiteRanged 2.8 t/s Narração: vigia escamoso que aprendeu cedo que gritar vale mais que lutar. O primeiro grito dele já custou muita run descuidada.\nAtaques: Sling Stone (0.6s, projétil 5.5 t/s); Yelp (alerta o pack inteiro, 1× por combate).\nDefesas: fraco contra burst melee (morre se alcançado).\nComportamento: mantém 4-5 tiles de distância; SEMPRE alerta o pack ao avistar; mira o alvo mais próximo.",
+    "ataque": "atk_throw (funda)  ·  Ganido de Alerta (Yelp) — atk_scream alerta o pack 1×/combate",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L166",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L236"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/kobold_sentry.png",
+    "ref": 101
+  },
+  {
+    "id": "enemy_kobold_trapmaster",
+    "nome": "Kobold Trapmaster",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "biped",
+    "movimento": "movement_retreat_and_call",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_kobold_trapmaster_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_kobold_trapmaster_ranged",
+        "row": 5,
+        "kind": 1,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.4,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_kobold_trapmaster_special",
+        "row": 6,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: RetreatAndCall 3.4 t/s Narração: kobold que trocou a funda por engenhoca. Cada recuo dele é um convite com dentes de ferro escondidos no caminho.\nAtaques: Dart (projétil); Snare Trap (planta armadilha de Root 1.5s; máx 2 ativas; tell de plantio).\nDefesas: frágil em combate direto.\nComportamento: recua plantando; chama reforços 1×.",
+    "ataque": "atk_throw (dardo)  ·  Armadilha de Laço — DebuffStrike ranged Root 1.5s (max 2 ativas)",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L289",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L256"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/kobold_trapmaster.png",
+    "ref": 102
+  },
+  {
+    "id": "enemy_lake_lurker",
+    "nome": "Lake Lurker",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "biped",
+    "movimento": "movement_treasure_idle_ambush",
+    "fatorDeMarcha": 0.81,
+    "acoes": [
+      {
+        "id": "action_lake_lurker_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_lake_lurker_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: TreasureIdleAmbush (submerso) → GroundChase 3.0 t/s Narração: a razão de os mineiros experientes não encherem o cantil nos lagos baixos. A superfície ondula um segundo antes — quem conhece, conhece.\nAtaques: Drag Bite (0.6s; +Root 0.5s se o jogador está na margem).\nDefesas: fraco contra Fire fora d'água; na água resiste Physical 25%.\nComportamento: invisível no lago até a aproximação (tell: ondulação); não persegue além de 4 tiles da água.",
+    "ataque": "atk_bite (Drag Bite)  ·  Arrasto Submerso — DebuffStrike Root 0.5s + puxa 1 tile p/ água",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L203",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L240"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/lake_lurker.png",
+    "ref": 103
+  }
+]

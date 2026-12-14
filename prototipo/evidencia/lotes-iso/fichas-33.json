@@ -1,0 +1,171 @@
+[
+  {
+    "id": "enemy_rimelock_colossus",
+    "nome": "Rimelock Colossus",
+    "chefe": true,
+    "mini": false,
+    "tamanho": "size_huge",
+    "alturaPx": 70,
+    "familia": "biped",
+    "movimento": "movement_boss_arena_control",
+    "fatorDeMarcha": 0.7128000000000001,
+    "acoes": [
+      {
+        "id": "action_rimelock_colossus_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 1,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_rimelock_colossus_special",
+        "row": 5,
+        "kind": 10,
+        "element": "ice",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.7,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: BossArenaControl Narração: dizem que é o inverno de um ano que se recusou a acabar, empilhado em forma de gente. O Colosso não persegue: espera, porque o frio sempre espera.\nFases: F1 punhos lentos + pilares de gelo; F2 (66%) chão escorregadio global (IceSlick) + 2 Frost Wisps; F3 (33%) cada pilar quebrado expõe o núcleo (Hammer/charged +50%).\nDefesas: fraco contra Fire; imune a Ice, Chill e Stun. Drops (first-kill): receita Frost Oil + Anel de Brasa (o tesouro temático invertido).",
+    "ataque": "atk_slam (punhos)  ·  F1 Pilares de Gelo · F2 (66%) Piso Escorregadio global + 2 Frost Wisps (atk_summon) · F3 (33%) núcleo exposto ao quebrar pilar",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L484",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L292"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/rimelock_colossus.png",
+    "ref": 137
+  },
+  {
+    "id": "enemy_roost_cave_bat",
+    "nome": "Roost Cave Bat",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_tiny",
+    "alturaPx": 25,
+    "familia": "wing",
+    "movimento": "movement_floating_slow",
+    "fatorDeMarcha": 0.951912,
+    "acoes": [
+      {
+        "id": "action_roost_cave_bat_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_roost_cave_bat_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.6,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Beast — Tiny/Swarm — FloatingSlow — guincho desorientante + rasante — radiante/luz — colônia noturna que defende o teto; enxame aéreo de Nyx, ativo à noite.",
+    "ataque": "atk_bite (rasante)  ·  Guincho da Colônia — atk_scream ConfusionLite 0.5s",
+    "desenho": "",
+    "referencias": [
+      ".specs/implementados/spec_fable_80_bestiary_expansion_40_creatures_vaalara.md#L167",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L243"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/roost_cave_bat.png",
+    "ref": 138
+  },
+  {
+    "id": "enemy_rootsnare",
+    "nome": "Garra-Raiz",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_medium",
+    "alturaPx": 39,
+    "familia": "tendril",
+    "movimento": "movement_burrow_ambush",
+    "fatorDeMarcha": 0.6480000000000001,
+    "acoes": [
+      {
+        "id": "action_corrupted_vine_horror_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.5,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_corrupted_vine_horror_special",
+        "row": 5,
+        "kind": 12,
+        "element": "poison",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "A criatura Rootsnare foi catalogada nas rotas profundas de Vaalara.",
+    "ataque": "atk_whip  ·  Emboscada de Raiz — atk_burrow: raízes irrompem sob o player + Root",
+    "desenho": "Não é um animal — é uma raiz viva emergindo do chão. Forma de garra ou mão de 3-4 \"dedos\" de raiz grossa e torta. Marrom-escuro com seiva preta pingando das juntas. Pontas dos dedos terminam em verde-vivo — a única parte ainda crescendo. Quando detecta o player, o chão ao redor treme levemente antes de emergir (telegrafação visual). Quando agarra, os dedos se fecham como uma garra real.\n\nCores:\n- Raiz: marrom-escuro #3A2010 / partes mais claras: #5A3820\n- Seiva: preto-quase-roxo #20101A\n- Pontas vivas: verde-vivo #40A020",
+    "referencias": [
+      "docs/design/art/ART_DIRECTION_ILLUSTRATOR_GUIDE.md#L1327",
+      "docs/design/art/CAVE_MONSTER_VISUAL_SPRITE_DIRECTION.md#L157",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L209"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/rootsnare.png",
+    "ref": 139
+  },
+  {
+    "id": "enemy_rot_beetle",
+    "nome": "Rot Beetle",
+    "chefe": false,
+    "mini": false,
+    "tamanho": "size_small",
+    "alturaPx": 33,
+    "familia": "crawler",
+    "movimento": "movement_tank_slow_push",
+    "fatorDeMarcha": 0.8748000000000001,
+    "acoes": [
+      {
+        "id": "action_rot_beetle_melee",
+        "row": 4,
+        "kind": 0,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.25,
+        "combo": 3,
+        "retornoVisualMs": null
+      },
+      {
+        "id": "action_rot_beetle_special",
+        "row": 5,
+        "kind": 12,
+        "element": "physical",
+        "projectiles": 1,
+        "preparoBaseSeg": 0.3,
+        "combo": 3,
+        "retornoVisualMs": null
+      }
+    ],
+    "lore": "Move: TankSlowPush 1.8 t/s Narração: besouro-carniceiro de carapaça dura como telha de Brigandini. O primeiro \"muro com pernas\" que o jogador encontra — e a primeira aula de flanqueio.\nAtaques: Mandible Crush (0.7s, posture +50%).\nDefesas: resiste Physical 25%; fraco contra Hammer e Toxic.\nComportamento: avança em linha; ignora knockback leve; vira-se devagar (flanqueável).",
+    "ataque": "atk_bite  ·  Esmagar de Mandíbula — DebuffStrike posture +50%",
+    "desenho": "",
+    "referencias": [
+      "docs/design/gameplay/cave/CAVE_BESTIARY_CATALOG_DIRECTION_v1.0.md#L184",
+      "docs/design/gameplay/enemies/ENEMY_ATTACK_CATALOG_DIRECTION_v1.0.md#L238"
+    ],
+    "sprite": "../Assets/_Game/Resources/EnemySprites/rot_beetle.png",
+    "ref": 140
+  }
+]

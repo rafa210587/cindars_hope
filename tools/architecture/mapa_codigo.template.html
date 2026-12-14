@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cindar’s Hope · Mapa do código</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#14211f;color:#ecf3ea}body{max-width:78rem;margin:auto;padding:1rem}h1,h2,h3{line-height:1.2}header p,small{color:#c1cdc2}fieldset{border:0;padding:0;display:flex;gap:1rem;flex-wrap:wrap}label{display:grid;gap:.25rem}input,select,button{font:inherit;color:inherit;background:#223631;border:1px solid #647d70;border-radius:.3rem;padding:.4rem .6rem}button{cursor:pointer;text-align:left;overflow-wrap:anywhere}button:focus-visible,a:focus-visible{outline:3px solid #ffd181}a{color:#a3dfc3}main{display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,2fr);gap:1rem;margin-top:1rem}aside,article{min-width:0}ul{list-style:none;padding:0;margin:0}li{margin:.3rem 0}aside ul{max-height:56vh;overflow:auto}article{overflow-wrap:anywhere}details{margin:.7rem 0}summary{cursor:pointer}#trail{display:flex;gap:.45rem;flex-wrap:wrap}#selected{border-left:3px solid #d5a952;padding-left:1rem}@media(max-width:650px){main{display:block}aside ul{max-height:12rem}article{margin-top:1.5rem}}
+</style>
+<header><h1>Mapa do código</h1><p>Protótipo no navegador e assemblies do Unity · Cindar’s Hope</p></header>
+<fieldset><label>Buscar arquivo ou símbolo<input type="search" id="query" placeholder="Ex. mochila, rewardXp, CaveLevel"></label>
+<label>Origem<select id="group"><option>Todas</option><option>Protótipo</option><option>Testes do protótipo</option><option>Unity</option></select></label></fieldset>
+<details open><summary>Seguir o saque de uma criatura</summary><div id="trail"></div></details>
+<main><aside><p id="count" role="status"></p><ul id="results"></ul></aside><article id="selected" aria-live="polite"></article></main>
+<details><summary>Como ler este mapa</summary><p>O índice estático local reconhece scripts do HTML, require, nomes explícitos em globalThis e window, funções nomeadas do JavaScript, tipos do C#, referências internas declaradas nos assemblies e usos explícitos do GameEventBus com tipo de evento sem ambiguidade. As linhas indicam onde conferir cada referência no código. Uma ligação textual pode ocorrer dentro de uma fixture. Callbacks, globais implícitos, referências serializadas de cenas e chamadas entre métodos C# exigem inspeção adicional.</p></details>
+<script>
+const graph=/*MAP_DATA*/null;
+const entries=Object.entries(graph.nodes);
+const byId=id=>document.getElementById(id);
+function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function button(label,onClick){const el=element('button',label);el.type='button';el.onclick=onClick;return el}
+const basename=path=>path.split('/').pop();
+function choose(path,line=0){
+  const info=graph.nodes[path],panel=byId('selected');panel.replaceChildren(element('h2',basename(path)));
+  const source=element('a',path);source.href=graph.root+path;panel.append(source);
+  if(line) panel.append(element('p','Conferir na linha '+line));
+  const symbols=document.createElement('details');
+  symbols.append(element('summary',info.symbols.length+' declarações indexadas'));
+  for(const [name,n] of info.symbols)symbols.append(element('div',name+' · L'+n));
+  panel.append(symbols);
+  for(const incoming of [false,true]){
+    const list=document.createElement('ul'),groups=new Map();
+    for(const [from,to,relation,n] of graph.edges){
+      if((incoming?to:from)!==path)continue;
+      const other=incoming?from:to,key=other+'|'+relation;
+      if(!groups.has(key))groups.set(key,{other,relation,n});
+    }
+    panel.append(element('h3',(incoming?'Referenciado por':'Referências deste arquivo')+' ('+groups.size+')'));
+    for(const {other,relation,n} of groups.values()){
+      const item=document.createElement('li');
+      item.append(button(basename(other),()=>choose(other,incoming?n:0)),element('small',' · '+relation+(n?' · '+basename(incoming?other:path)+':'+n:'')));list.append(item);
+    }
+    panel.append(list);
+  }
+}
+function search(){
+  const term=byId('query').value.trim().toLowerCase(),group=byId('group').value;
+  const hits=entries.filter(([path,info])=>(group==='Todas'||info.group===group)&&(path.toLowerCase().includes(term)||info.symbols.some(([s])=>s.toLowerCase().includes(term))));
+  const list=byId('results');list.replaceChildren();
+  byId('count').textContent=hits.length+' arquivos'+(hits.length>80?' · exibindo os primeiros 80':'');
+  for(const [path,info] of hits.slice(0,80)){
+    const item=document.createElement('li'),symbol=term&&info.symbols.find(([s])=>s.toLowerCase().includes(term));
+    item.append(button(basename(path)+(symbol?' · '+symbol[0]:''),()=>choose(path,symbol?symbol[1]:0)));list.append(item);
+  }
+}
+graph.trail.forEach(([path,n,title],i)=>byId('trail').append(button((i+1)+'. '+title,()=>choose(path,n))));
+byId('query').oninput=search;byId('group').onchange=search;search();choose('prototipo/aventura.js');
+</script></html>
