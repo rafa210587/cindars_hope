@@ -80,7 +80,8 @@ test('diálogo original, amizade, trabalho e missão concedem um efeito por aç�
   const s=fresh();s.hour=10;meet(s,'npc_renko');const hello=act(s,'residents:talk');
   assert.match(hello,/Renko/);act(s,'residents:say:node_role');assert.equal(s.village.node,'node_role');
   s.bag.item_crop_wheat=1;act(s,'residents:gift');act(s,'companions:recruit:npc_renko');assert.equal(s.village.companions.npc_renko,undefined);
-  s.village.friend.npc_renko=10;act(s,'companions:recruit:npc_renko');act(s,'companions:job:3');
+  s.village.friend.npc_renko=30;act(s,'companions:recruit:npc_renko');assert.equal(s.village.companions.npc_renko,undefined);
+  s.village.chainLog.sq_renko_1={done:true};act(s,'companions:recruit:npc_renko');act(s,'companions:job:3');
   act(s,'bed:sleep');assert.equal(s.bag.item_material_wood,2);
   act(s,'forest:stone');act(s,'quests:accept:quest_first_supplies_for_cindar');
   act(s,'quests:deliver:quest_first_supplies_for_cindar');act(s,'quests:deliver:quest_first_supplies_for_cindar');assert.equal(s.gold,150);
@@ -162,7 +163,7 @@ test('festivais, aniversário e banca de Nyx usam dias específicos',()=>{
   s.day=8;act(s,'market:lunar:item_seed_shadowroot');assert.equal(s.bag.item_seed_shadowroot,1);
   assert.equal(Object.keys(D.festivals).length,8);assert.equal(Object.keys(D.birthdays).length,28);
   s.day=D.birthdays.npc_sylveth;s.hour=10;s.village.chosen='npc_sylveth';s.bag.item_crop_carrot=1;
-  act(s,'residents:gift');assert.equal(s.village.friend.npc_sylveth,12);
+  act(s,'residents:gift');assert.equal(s.village.friend.npc_sylveth,4);
 });
 
 test('oito serviços urbanos e segredos preservam preço, efeito e datas',t=>{

@@ -136,7 +136,7 @@ test('o catálogo lista 23 serviços; pergaminho, prato, antídoto e descoberta 
 });
 test('o gosto de Yael por peixe inclui o Mirrorfin capturado na caverna',()=>{
   const s=Estado.novo();s.scene='town';s.hour=21;s.village.chosen='npc_yael';s.bag.item_fish_mirrorfin=2;
-  assert.match(Aldeia.act(s,'v:residents:gift'),/amizade \+6/);
-  assert.equal(s.village.friend.npc_yael,6);assert.equal(s.bag.item_fish_mirrorfin,1);
-  Aldeia.act(s,'v:residents:gift');assert.equal(s.village.friend.npc_yael,6);
+  assert.match(Aldeia.act(s,'v:residents:gift'),/amizade \+2/);
+  assert.equal(s.village.friend.npc_yael,2);assert.equal(s.bag.item_fish_mirrorfin,1);
+  Aldeia.act(s,'v:residents:gift');assert.equal(s.village.friend.npc_yael,2);
 });

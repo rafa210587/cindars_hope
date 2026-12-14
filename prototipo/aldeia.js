@@ -505,12 +505,16 @@
     const q=D.story.find(q=>q.talk===who && v.quests[q.id] && !v.quests[q.id].done);
     if(q)v.quests[q.id].spoken=true;
   }
+  const travelPreferences={
+    npc_vaalara_wanderer_01:[[],['gift_food_hearty'],[],[]],
+    npc_nymiriano:[[],['gift_gem_crystal'],[],[]]
+  };
   function giftPoints(npc,id){
-    const tags=D.giftItems[id]||(id.startsWith('item_fish_')?['gift_fish']:[]),[loved,liked,disliked,hated]=D.preferences[npc]||[[],[],[],[]];
+    const tags=D.giftItems[id]||(id.startsWith('item_fish_')?['gift_fish']:[]),[loved,liked,disliked,hated]=D.preferences[npc]||travelPreferences[npc]||[[],[],[],[]];
     if(tags.some(t=>hated.includes(t)))return -6;
     if(tags.some(t=>disliked.includes(t)))return -2;
-    if(loved.includes(id))return 12;
-    return tags.some(t=>liked.includes(t))?6:2;
+    if(loved.includes(id))return 4;
+    return tags.some(t=>liked.includes(t))?2:0;
   }
   function affinityService(s,npc,opt){
     const v=s.village,a=s.adv;if(!a)return;
@@ -613,7 +617,37 @@
     const y=yearDay(s),season=Math.floor((y-1)/28),d=(y-1)%28+1;
     return {season:seasons[season],day:d,year:Math.floor((s.day-1)/112)+1,week:(s.day-1)%7+1,moon:moons[Math.floor((d-1)*8/28)],festival:festivals[y]?.name,peak:({7:'Lua de Cinza · Nyx',14:'Lua Verde',21:'Lua Âmbar',28:'Lua Pálida'})[d]};
   }
+  // Pedidos do protótipo para os moradores sem cadeia pessoal no catálogo.
+  const commissions={
+    npc_hess:[['item_material_fiber',6,'Reúna seis fibras para as costuras de Hess.'],['item_material_iron_ore',5,'Entregue cinco minérios de ferro para as fivelas da oficina.']],
+    npc_mella:[['item_crop_wheat',4,'Leve quatro trigos ao forno de Mella.'],['item_crop_carrot',6,'Entregue seis cenouras para a sopa da colheita.']],
+    npc_sael:[['item_fish_common',3,'Traga três peixes comuns para a banca de Sael.'],['item_fish_mirrorfin',1,'Pesque uma barbatana-espelho à noite e entregue a Sael.']],
+    npc_tibbet:[['item_material_wood',6,'Leve seis madeiras para os bancos do templo.'],['item_crop_wheat',8,'Entregue oito trigos para as famílias atendidas pelo templo.']],
+    npc_velorin:[['item_material_stone',8,'Leve oito pedras para o reparo da praça.'],['item_material_wood',12,'Entregue doze madeiras para o abrigo da aldeia.']],
+    npc_vaalara_wanderer_01:[['item_material_fiber',5,'Entregue cinco fibras para remendar a mochila do peregrino.'],['item_crop_carrot',5,'Separe cinco cenouras para a travessia.']],
+    npc_nymiriano:[['item_material_stone',6,'Reúna seis pedras para marcar o caminho da Fonte.'],['item_material_iron_ore',8,'Leve oito minérios de ferro para reforçar a passagem.']]
+  };
+  const personal=D.chains.concat(Object.entries(commissions).flatMap(([npc,rows])=>rows.map(([itemId,qty,hint],i)=>({
+    npc,id:'trust_'+npc+'_'+(i+1),step:i+1,kind:'Deliver',itemId,qty,hint,friend:i?2:0,level:i?12:4,gold:i?35:15,xp:i?40:20
+  }))));
+  const requestsFor=id=>personal.filter(q=>q.npc===id);
+  function requirement(v,id,cave){
+    const points=count(v.friend,id),minimum=cave?60:30,missing=[];
+    const requests=requestsFor(id);
+    if(points<minimum)missing.push('Amizade '+points+'/'+minimum);
+    if(!v.chainLog[requests[0]?.id]?.done)missing.push('conclua o primeiro pedido pessoal');
+    if(cave&&!v.chainLog[requests[1]?.id]?.done)missing.push('conclua o segundo pedido (prova de confiança)');
+    return missing.join(' · ');
+  }
+  function inviteHint(v,id){
+    if(!routines.profiles[id])return '';
+    const cave=Object.hasOwn(v.companions,id);
+    const pending=requirement(v,id,cave);
+    return pending?(cave?'Caverna':'Convite')+' · '+pending:
+      cave?'Confiança conquistada':'Convite disponível em Companheiros';
+  }
   function targetItem(q){
+    if(q.itemId)return q.itemId;
     const aliases={grape:'item_crop_brigandini_grape',premium_feed:feed,festival_feast:festivals[63].dish,fiber:'item_material_fiber',wood,stone};
     return aliases[q.target]||Object.keys(D.items).find(id=>id.endsWith('_'+q.target))||('item_quest_'+q.target);
   }
@@ -626,7 +660,7 @@
     const daily=s.village.daily;
     if(kind==='Plant')daily.plantings=(daily.plantings||0)+1;
     if(kind==='Plant'&&target==='item_seed_thandra_wheat')daily.thandra=(daily.thandra||0)+1;
-    for(const q of D.chains){
+    for(const q of personal){
       const st=s.village.chainLog[q.id];if(!st||st.done||q.kind!==kind)continue;
       const match=q.target==='any'||target.endsWith(q.target)||target===q.target||
         (kind==='Talk'&&(q.target.startsWith(target+'_')||q.target==='npc_charter_signatures'));
@@ -663,6 +697,7 @@
     cave_band_2_dream_echo:'o eco do sonho na segunda faixa',shadowless_guest_investigation:'o hóspede sem sombra'};
   function describeChain(q){
     if(q.hint)return q.hint;
+    if(q.id==='sq_renko_1')return 'Busque três pedidos atrasados em Serviços na cidade e entregue-os a Renko.';
     if(q.id==='sq_gruta_1')return 'Leve cinco uvas Brigandini dos canteiros a Gruta na estalagem.';
     if(q.id==='sq_gruta_2')return 'Pesque uma barbatana-espelho no lago da fazenda à noite e leve-a a Gruta.';
     if(q.id==='sq_gruta_3')return 'Receba o banquete na barraca do Festival da Colheita, no dia 7 do Véu, e entregue-o a Gruta.';
@@ -759,10 +794,10 @@
       const st=v.quests[q.id],locked=i>0&&!v.quests[quests[i-1].id]?.done;
       addEntry(q,st,'town','npc_'+q.who.toLowerCase(),q.requirements,civicObjectives(s,i,st),{gold:q.gold},locked);
     });
-    for(const q of D.chains){
+    for(const q of personal){
       const st=v.chainLog[q.id];if(!st||!matches(q.id))continue;
       const person=npcName(q.npc),desc=describeChain(q),item=['Collect','Deliver'].includes(q.kind)?deliveryItem(s,q):null;
-      const name=person+' · '+q.step+'/3';
+      const name=person+' · '+q.step+'/'+requestsFor(q.npc).length;
       addEntry({...q,name},st,'personal',q.npc,desc,[objective(item?label(item):desc,chainProgress(s,q,st),q.qty,item)],personalRewards(q));
     }
     for(const [day,event] of Object.entries(festivals)){
@@ -787,7 +822,7 @@
   }
   function chainOpportunity(s,area,opt,work,need){
     const v=s.village;
-    for(const q of D.chains){
+    for(const q of personal){
       const st=v.chainLog[q.id];if(!st||st.done||chainProgress(s,q,st)>=q.qty)continue;
       const payload=targetItem(q),target=q.targetLabel||(q.target==='cave_singing_vein_15'?'veio cantante do andar 15':labels[payload]||q.target.replaceAll('_',' '));
       if((q.kind==='Collect'||q.kind==='Deliver') && q.target!=='festival_feast' && !D.items[payload] && area===(q.kind==='Collect'?'forest':'services')){
@@ -1351,7 +1386,7 @@
         const points=gift?Math.round(giftPoints(chosen,gift)*multiplier):0;
         const detail=gift?'Amizade '+(points>0?'+':'')+points+' · um presente por dia':'Um presente por dia';
         opt(area+':gift'+(i?':'+gift:''),'Presentear · '+(gift?label(gift):p.name),detail,blocked||once('gift'+chosen)||(!gift?'Leve um presente na mochila.':''),()=>{
-          add(s.bag,gift,-1);v.friend[chosen]=Math.max(0,count(v.friend,chosen)+points);v.daily['gift'+chosen]=true;v.daily['mood'+chosen]=points<=-5?'hatred':points<0?'disdain':points>=8?'love':points>0?'happiness':undefined;if(points>0)deepen(v,chosen,'gift');
+          add(s.bag,gift,-1);v.friend[chosen]=Math.max(0,count(v.friend,chosen)+points);v.daily['gift'+chosen]=true;v.daily['mood'+chosen]=points<=-5?'hatred':points<0?'disdain':points>=4?'love':points>0?'happiness':undefined;if(points>0)deepen(v,chosen,'gift');
           return p.name+' · '+(birthday?'aniversário · ':'')+'amizade '+(points>=0?'+':'')+points+'.';
         });
       }
@@ -1366,17 +1401,17 @@
         for(const service of list(s,'services',chosen).filter(a=>a.id.startsWith('v:services:profession:')))
           out.push({...service,id:service.id.replace('v:services:','v:residents:')});
       }
-      const q=D.chains.find(q=>q.npc===chosen && !v.chainLog[q.id]?.done);
+      const requests=requestsFor(chosen),q=requests.find(q=>!v.chainLog[q.id]?.done);
       if(q){
-        const st=v.chainLog[q.id],desc=describeChain(q);
-        if(!st)opt(area+':request:'+q.id,'Pedido pessoal '+q.step+'/3 · '+p.name,desc,blocked||(friendLevel(v,chosen)<q.friend?'Nível de amizade necessário: '+q.friend:q.act&&(s.adv?.chapter||1)<=q.act?'Conclua o ato '+q.act+'.':''),()=>{
+        const st=v.chainLog[q.id],desc=describeChain(q)+(q.step===2?' · Prova de confiança':'');
+        if(!st)opt(area+':request:'+q.id,'Pedido pessoal '+q.step+'/'+requests.length+' · '+p.name,desc,blocked||(friendLevel(v,chosen)<q.friend?'Nível de amizade necessário: '+q.friend:q.act&&(s.adv?.chapter||1)<=q.act?'Conclua o ato '+q.act+'.':''),()=>{
           v.chainLog[q.id]={n:0,kills:{...(s.adv?.kills||{})},done:false};return 'Pedido pessoal aceito · '+desc;
         });
         else{
           const n=chainProgress(s,q,st);
           const progress=desc+' · '+n+'/'+q.qty;
           const pending=q.kind==='Collect'||q.kind==='Deliver'?progress:'Objetivo pendente.';
-          opt(area+':deliver:'+q.id,'Concluir pedido '+q.step+'/3',progress,blocked||(n<q.qty?pending:''),()=>{
+          opt(area+':deliver:'+q.id,'Concluir pedido '+q.step+'/'+requests.length,progress,blocked||(n<q.qty?pending:''),()=>{
             if(['Collect','Deliver'].includes(q.kind))add(s.bag,deliveryItem(s,q),-q.qty);st.done=true;
             const {gold,xp}=personalRewards(q);
             s.gold+=gold;globalThis.Aventura?.rewardXp?.(s,xp);v.friend[chosen]=count(v.friend,chosen)+8;
@@ -1489,7 +1524,7 @@
         const active=v.party.includes(selected);
         opt('companions:'+(active?'stay:':'follow:')+selected,(active?'Voltar à rotina · ':'Acompanhar na caverna · ')+npcName(selected),
           active?'Retoma o trabalho se houver vaga.':'O trabalho na fazenda fica pausado enquanto ocupar a vaga da caverna.',
-          s.scene==='cave'?'Termine a expedição antes de trocar.':!active&&v.party.length?'A vaga é de '+npcName(v.party[0])+'. Libere-a primeiro.':'',()=>{
+          s.scene==='cave'?'Termine a expedição antes de trocar.':active?'':v.party.length?'A vaga é de '+npcName(v.party[0])+'. Libere-a primeiro.':requirement(v,selected,true),()=>{
             v.party=active?[]:[selected];
             if(active&&workers.length===3&&v.companions[selected]>=0){
               const job=v.companions[selected];delete v.companions[selected];v.companions[selected]=job;
@@ -1501,7 +1536,7 @@
         });
       }
       for(const id of ids){
-        if(!Object.hasOwn(v.companions,id))opt('companions:recruit:'+id,'Convidar · '+npcName(id),'Amizade '+v.friend[id],'',()=>{v.companions[id]=-1;v.focus=id;return 'Companheiro recrutado.';});
+        if(!Object.hasOwn(v.companions,id))opt('companions:recruit:'+id,'Convidar · '+npcName(id),'Amizade '+v.friend[id],requirement(v,id,false),()=>{v.companions[id]=-1;v.focus=id;return 'Companheiro recrutado.';});
         else opt('companions:focus:'+id,npcName(id),assignment(v,id),'',()=>{v.focus=id;return npcName(id);});
       }
       if(v.focus&&Object.hasOwn(v.companions,v.focus))for(const [i,role] of roles.entries())opt('companions:job:'+i,role,npcName(v.focus)+(v.party.includes(v.focus)?' · pausado durante a viagem':' · execução ao amanhecer'),v.party.includes(selected)?'Libere a vaga da caverna primeiro.':v.companions[selected]===i?'Já atribuído.':workers.length>=3&&!workers.includes(selected)?'Fazenda cheia. Libere um trabalho primeiro.':'',()=>{v.companions[selected]=i;return 'Trabalho atribuído.';});
@@ -1561,15 +1596,16 @@
         let id=area==='visitors'?visitante(s):v.chosen;
         if(area==='residents'&&s.scene==='interior'){const here=routines.peopleAt(s,s.house);if(!here.includes(id))id=here[0];}
         const person=D.people[id],relationship=v.romance[id],intent=routines.plan(s,id)?.intent;
-        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(routines.profiles[id]&&!Object.hasOwn(v.companions,id)?(friendLevel(v,id)?' · Convite disponível em Companheiros':' · Faltam '+(10-count(v.friend,id))+' para convidar'):'')+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),(v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(relationship?[stages[relationship.stage]+(relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
+        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),(v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(routines.profiles[id]?[inviteHint(v,id)]:[]),...(relationship?[stages[relationship.stage]+(relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
       }
       case 'services':return s.scene==='town'?['Consulte os endereços e caminhe até o atendimento.']:['Serviços de '+homeName(s.house)+'.'];
-      case 'quests':return [...D.story,...quests].filter(q=>v.quests[q.id]).map(q=>q.name+' · '+(v.quests[q.id].done?'Concluída':q.requirements||q.desc)).concat(D.chains.filter(q=>v.chainLog[q.id]&&!v.chainLog[q.id].done).map(q=>D.people[q.npc].name+' · '+describeChain(q)));
+      case 'quests':return [...D.story,...quests].filter(q=>v.quests[q.id]).map(q=>q.name+' · '+(v.quests[q.id].done?'Concluída':q.requirements||q.desc)).concat(personal.filter(q=>v.chainLog[q.id]&&!v.chainLog[q.id].done).map(q=>D.people[q.npc].name+' · '+describeChain(q)));
       case 'companions':return [
         'Caverna '+v.party.length+'/1 · '+(v.party.map(npcName).join('')||'Sem acompanhante'),
         'Fazenda '+farmWorkers(v).length+'/3 · '+(farmWorkers(v).map(id=>npcName(id)+' ('+roles[v.companions[id]]+')').join(' · ')||'Escolha um morador e atribua um trabalho ao amanhecer.'),
-        'Convite a partir de 10 pontos de amizade. Converse uma vez por dia (+1) e dê um presente por dia. Favorito +12, apreciado +6, neutro +2, indesejado −2 ou detestado −6. Aniversário dobra o efeito. Pedido pessoal entregue +8.',
-        ...Object.keys(routines.profiles).filter(id=>v.friend[id]>0&&v.friend[id]<10&&!Object.hasOwn(v.companions,id)).map(id=>npcName(id)+' · '+v.friend[id]+'/10')
+        'Convite · 30 pontos e primeiro pedido concluído. Caverna · 60 pontos e segundo pedido concluído como prova de confiança.',
+        'Por dia · conversa +1 e um presente. Favorito +4, apreciado +2, neutro 0, indesejado −2 ou detestado −6. Aniversário dobra o efeito. Pedido concluído +8.',
+        ...Object.keys(routines.profiles).filter(id=>v.friend[id]>0&&v.friend[id]<10&&!Object.hasOwn(v.companions,id)).map(id=>npcName(id)+' · '+inviteHint(v,id))
       ];
       default:return [];
     }
@@ -1674,7 +1710,7 @@
     if(id==='v-mercado'){enter(s,'House_Residential_2');v.shop='shop_renko';v.marketTab='buy';}
     if(id==='v-noite'){s.day=7;s.hour=23;v.flags.nyx=true;v.shop='shop_yael';v.marketTab='buy';}
     if(id==='v-visita'){s.hour=8;v.visitor='npc_renko';v.chosen='npc_renko';}
-    if(id==='v-amizade'){v.friend.npc_renko=10;v.chosen='npc_renko';}
+    if(id==='v-amizade'){v.friend.npc_renko=60;v.chosen='npc_renko';for(const q of requestsFor(v.chosen).slice(0,2))v.chainLog[q.id]={done:true};}
     if(id==='v-romance'){v.chosen='npc_sylveth';v.friend.npc_sylveth=150;for(const q of D.chains.filter(q=>q.npc===v.chosen))v.chainLog[q.id]={done:true};add(s.bag,'item_crop_carrot',5);}
     if(id==='v-missao'){add(s.bag,wood,2);add(s.bag,stone,2);}
     return true;

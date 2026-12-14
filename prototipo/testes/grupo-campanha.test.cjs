@@ -6,7 +6,8 @@ const ids=['npc_renko','npc_liora','npc_brumdar','npc_alaric'];
 const key=ids[0],act=(s,cmd)=>village.act(s,'v:companions:'+cmd);
 const gear={id:'weapon_bow_steel',armor:'item_armor_light_leather',neck:'item_acc_amulet_kanthor',shield:'',cape:'cape_3',element:'fire'};
 function recruit(s,id=key){
- s.village.friend[id]=10;
+ s.village.friend[id]=60;
+ for(const q of AldeiaDados.chains.filter(q=>q.npc===id&&q.step<=2))s.village.chainLog[q.id]={done:true};
  act(s,'recruit:'+id);act(s,'follow:'+id);
 }
 test('uma vaga na caverna e três trabalhos independentes na fazenda',()=>{
@@ -97,7 +98,7 @@ test('a primeira conversa dá um ponto e a prévia do minério confere com o pre
    assert.equal(s.village.friend[key],1);
    s.bag.item_material_iron_ore=2;
    const row=village.actions(s,'residents').find(r=>r.id==='v:residents:gift');
-   const points=day===1?6:12;
+   const points=day===1?2:4;
    assert.ok(row.detail.includes('+'+points));
    for(let i=0;i<2;i++)village.act(s,row.id);
    assert.equal(s.bag.item_material_iron_ore,1);
@@ -115,4 +116,57 @@ test('três ajudantes semeiam, regam e alimentam sem consumir duas vezes nem exe
  assert.equal(s.bag.item_animal_feed,1);assert.equal(v.herd.animal_chicken.fed,s.day);
  assert.equal(s.bag.item_material_wood,undefined);
  assert.match(village.assignment(v,'npc_alaric'),/aguardando vaga/);
+});
+
+test('os 30 moradores exigem pontos e pedidos próprios concluídos, inclusive no comando direto',()=>{
+ for(const id of Object.keys(RotinasCidade.profiles)){
+   const s=state.novo(),v=s.village;
+   const request=n=>AldeiaDados.chains.find(q=>q.npc===id&&q.step===n)?.id||'trust_'+id+'_'+n;
+   v.friend[id]=150;
+   v.chainLog[request(1)]={done:false};
+   act(s,'recruit:'+id);assert.equal(v.companions[id],undefined,id);
+   v.chainLog[request(1)].done=true;v.friend[id]=29;
+   act(s,'recruit:'+id);assert.equal(v.companions[id],undefined,id);
+   v.friend[id]=30;act(s,'recruit:'+id);assert.equal(v.companions[id],-1,id);
+   v.friend[id]=150;act(s,'follow:'+id);assert.deepEqual(v.party,[],id);
+   v.chainLog[request(2)]={done:true};v.friend[id]=59;act(s,'follow:'+id);assert.deepEqual(v.party,[],id);
+   v.friend[id]=60;act(s,'follow:'+id);assert.deepEqual(v.party,[id],id);
+ }
+});
+test('Hess recebe materiais e só concede confiança ao concluir o segundo pedido',()=>{
+ const s=state.novo(),v=s.village,id='npc_hess';
+ s.hour=10;const place=RotinasCidade.plan(s,id).place;
+ if(place.startsWith('House_')){s.scene='town';village.act(s,'v:enter:'+place);}else s.scene=place;
+ v.chosen=id;v.friend[id]=22;
+ for(const [n,item,qty] of [[1,'item_material_fiber',6],[2,'item_material_iron_ore',5]]){
+   const q='trust_npc_hess_'+n;
+   village.act(s,'v:residents:request:'+q);
+   assert.equal(v.chainLog[q].done,false);
+   assert.ok(village.journal(s).some(entry=>entry.id===q));
+   s.bag[item]=qty-1;village.act(s,'v:residents:deliver:'+q);
+   assert.equal(v.chainLog[q].done,false);assert.equal(s.bag[item],qty-1);
+   s.bag[item]++;village.act(s,'v:residents:deliver:'+q);
+   assert.equal(v.chainLog[q].done,true);assert.equal(s.bag[item],undefined);
+   if(n===1){assert.equal(v.friend[id],30);act(s,'recruit:'+id);v.friend[id]=52;}
+ }
+ assert.equal(v.friend[id],60);act(s,'follow:'+id);assert.deepEqual(v.party,[id]);
+});
+
+test('os sete moradores sem cadeia do catálogo têm dois pedidos acessíveis no diálogo e no diário',()=>{
+ const extra=Object.keys(RotinasCidade.profiles).filter(id=>!AldeiaDados.chains.some(q=>q.npc===id));
+ assert.equal(extra.length,7);
+ for(const id of extra){
+   const s=state.novo(),v=s.village;
+   v.quests.mq_act3_05_fragment_of_life={done:true};s.hour=10;
+   const place=RotinasCidade.plan(s,id).place;
+   assert.ok(place,id);s.scene=place.startsWith('House_')?'interior':place;s.house=s.scene==='interior'?place:null;
+   v.chosen=id;v.friend[id]=60;
+   for(const n of [1,2]){
+     const q='trust_'+id+'_'+n;
+     village.act(s,'v:residents:request:'+q);assert.equal(v.chainLog[q]?.done,false,q);
+     const entry=village.journal(s).find(e=>e.id===q);
+     assert.ok(entry,q);
+     v.chainLog[q].done=true;
+   }
+ }
 });

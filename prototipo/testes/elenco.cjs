@@ -9,7 +9,8 @@ module.exports=async({load,walk,evaluate,viewport,capture,click,label,until,slee
         if(!GrupoCampanha.valid(GrupoCampanha.create(id).defaults))throw Error('Conjunto inicial inválido '+id);
       }
       for(const [i,id] of ['npc_renko','npc_brumdar','npc_liora','npc_alaric'].entries()){
-        v.friend[id]=10;
+        v.friend[id]=60;
+        for(const q of AldeiaDados.chains.filter(q=>q.npc===id&&q.step<=2))v.chainLog[q.id]={done:true};
         Aldeia.act(s,'v:companions:recruit:'+id);Aldeia.act(s,i?'v:companions:job:'+(i-1):'v:companions:follow:'+id);
         const gear=GrupoCampanha.create(id).defaults;
         if(id==='npc_renko')Object.assign(gear,{id:'weapon_bow_steel',cape:'cape_3',element:'fire'});
