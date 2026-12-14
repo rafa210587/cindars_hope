@@ -1,5 +1,5 @@
 /* Roupa e anatomia locais. O corpo inteiro é desenhado por Oficina.paint.
-   A única amostra das folhas 5 × 5 é a cabeça na coluna neutra. */
+   Cabeças e adornos vêm da coluna neutra das folhas 5 × 5. */
 globalThis.ElencoArticulado=(()=>{
   'use strict';
   const colors={
@@ -90,8 +90,11 @@ globalThis.ElencoArticulado=(()=>{
     if(['corvus','velorin'].includes(id))hands[0]=[9,-14,28];
     if(['ozzra','savra','tibbet','renko','nimble'].includes(id))hands[1]=[7+5*u,14,29+3*u];
     if(['gruta','tovin'].includes(id))hands[0]=[8+5*u,-14,id==='gruta'?29+3*u:24];
-    if(id==='pip'&&a.activity==='deliver')hands[0]=[8+7*u,-10,25+5*u];
-    if(id==='tovin')hands[1]=[7,13,28];
+    if(id==='pip'){
+      hands[0]=[8+7*u,-11,28+4*u];hands[1]=[7,11,28];
+    }
+    if(id==='tovin')hands[1]=[7,13,26];
+    if(id==='nimble')hands[1]=[10+4*u,13,24+6*u];
     if(id==='dagna'||id==='sylveth')hands[1]=[8,11,21];
     const [hip,chest,,,,,spread]=shape[id];
     return {span:Math.max(span,chest-2),hip,spread,hands,forward:bend*.68,bend:bend*.76,turn:work?.32*u:0};
@@ -132,7 +135,10 @@ globalThis.ElencoArticulado=(()=>{
     for(let y=0;y<bottom;y++){
       const t=Math.max(0,(y-end+12)/12),dx=Math.round(row===2?sign*Math.sign(p.dx)*t*5:0);
       const r=Math.round((radius+5)*(1-t)+(p.back?radius*.8:8)*t);
-      const [l,u]=mask?edges(mask,y):[center+dx-r,center+dx+r];
+      let [l,u]=mask?edges(mask,y):[center+dx-r,center+dx+r];
+      if(!mask&&y<end-10){l=Math.min(l,center-26);u=Math.max(u,center+26);}
+      if(id==='ozzra'&&y>41)l=Math.max(l,33);
+      if(id==='savra'&&y>36)l=Math.max(l,30);
 
 
       ctx.drawImage(sheet,l,cy+y,u-l,1,l-center,y-Math.round(anchor),u-l,1);
@@ -140,7 +146,59 @@ globalThis.ElencoArticulado=(()=>{
     ctx.restore();
   }
   const gold='#d99a36',ink='#201718',shine='#ffe5a1';
-  function adorn(slot,p,d,id,a,work,load){
+  // Peças rígidas conservam a pixel art da folha de identidade.
+  // A máscara é local à peça e a origem corresponde ao ponto de encaixe.
+  const pieces={
+    alaric:[0,48,67,[37,51,47,53,59,51,60,66,55,69,54,81,42,81,41,69,36,67]],
+    dagna:[0,46,59,[31,40,45,44,60,40,61,61,57,77,38,77,33,63]],
+    hess:[0,40,61,[27,43,49,43,51,59,50,80,28,80]],
+    gurd:[0,47,65,[31,41,36,41,43,45,53,45,62,41,62,64,57,74,33,73]],
+    hund:[0,46,60,[32,38,42,43,50,43,59,38,62,62,56,70,33,69]],
+    sael:[0,54,61,[43,44,53,49,62,42,64,66,60,78,44,78]],
+    sylveth:[0,47,61,[39,43,47,45,56,43,58,71,40,76]],
+    ozzra:[0,48,66,[39,51,56,51,60,77,38,79]],
+    savra:[0,45,62,[35,50,55,50,55,76,33,79]],
+    maelor:[0,49,62,[42,44,49,46,56,44,58,65,41,65]],
+    yael:[0,47,61,[39,42,49,45,56,43,56,62,40,62]],
+    mara:[0,49,62,[44,46,52,46,59,74,42,77,46,65]],
+    gruta:[0,47,62,[36,43,47,46,58,43,59,64,51,75,35,78]],
+    mirela:[0,46,65,[37,49,54,49,58,63,65,82,51,85,30,83,35,64]],
+    liora:[0,50,65,[44,44,53,44,54,62,62,85,47,86,42,81]],
+    corvus:[0,47,60,[38,49,45,56,54,49,55,79,47,84,38,78]],
+    velorin:[0,47,60,[38,49,45,56,54,49,55,79,47,84,38,78]],
+    staff:[0,69,52,[62,19,66,11,72,10,77,17,73,26,77,36,72,42,71,90,67,90,68,36,64,33,66,25]],
+    harp:[0,44,59,[36,49,49,47,55,50,53,61,45,74,38,82,28,81,26,72,30,68,39,69]],
+    loaf:[0,48,61,[35,56,40,51,55,50,60,54,62,61,58,65,37,65]],
+    mug:[0,74,60,[69,45,81,46,85,56,81,63,69,63]],
+    bottle:[0,26,61,[21,56,25,44,28,44,28,52,32,57,30,66,23,67]],
+    net:[0,34,63,[32,57,37,63,40,83,23,86,26,71,30,62]],
+    sprig:[0,23,61,[15,40,20,37,30,48,29,55,26,62,21,60]],
+    bedroll:[2,61,60,[51,48,58,42,66,43,71,49,70,57,74,61,73,71,67,77,59,77,58,63,56,57,51,54]],
+    pack:[4,41,61,[24,50,28,44,39,45,49,49,56,48,58,56,56,63,60,70,50,77,39,80,25,73,23,67]],
+    hammer:[0,26,65,[14,51,19,49,24,44,29,44,32,49,29,55,29,71,30,75,25,75,23,59,17,58]],
+    buckle:[0,49,60,[38,54,48,55,58,54,58,64,39,64]],
+    apron:[0,49,60,[39,57,57,57,59,75,57,80,40,80,38,75]],
+    pad:[2,53,48,[44,46,47,41,55,40,61,45,61,52,57,58,49,57,45,54]],
+    coin:[0,21,59,[13,49,16,45,22,45,26,49,25,55,19,58,14,55]],
+    pouch:[2,34,68,[25,65,34,66,41,63,46,71,42,78,30,78,22,72]],
+    candle:[0,22,66,[17,47,26,47,26,57,29,58,28,62,25,63,27,75,18,75,18,62,15,61,16,58,18,57]],
+    brooch:[0,46,69,[39,65,45,66,53,64,51,75,40,75]],
+    book:[0,22,66,[15,59,18,45,26,47,30,53,26,68,22,71,18,69]],
+    satchel:[2,61,64,[49,68,66,66,68,58,74,58,76,79,62,85,51,84]],
+    vest:[0,47,63,[39,52,47,57,53,53,54,71,37,71]],
+    lapel:[0,47,63,[35,53,43,53,47,61,52,54,59,53,60,71,36,71]]
+  };
+  function piece(ctx,sheet,name,point,flip=false,scale=.86){
+    const [row,u,v,outline]=pieces[name];
+    ctx.save();ctx.translate(point[0],point[1]);ctx.scale(flip?-scale:scale,scale);
+    ctx.translate(-u,-v);ctx.beginPath();ctx.moveTo(outline[0],outline[1]);
+    for(let i=2;i<outline.length;i+=2)ctx.lineTo(outline[i],outline[i+1]);
+    ctx.closePath();ctx.clip();
+    const x=outline.filter((_,i)=>i%2===0),y=outline.filter((_,i)=>i%2);
+    const l=Math.min(...x),top=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-top;
+    ctx.drawImage(sheet,l,row*96+top,w,h,l,top,w,h);ctx.restore();
+  }
+  function adorn(slot,p,d,id,a,work,load,sheet){
     const {ctx,rect,line,oval,gem,part,dot,between}=d;
     const {chest,hip,dx,dy,back,limbs}=p;
     const [left,right]=limbs,h=right.hand;
@@ -211,7 +269,7 @@ globalThis.ElencoArticulado=(()=>{
         const bag=dot(hip,-7,3);
         part(bag,dot(bag,0,3),4,4,colors.oak);rect(gold,bag[0]-1,bag[1],3,2);
       }
-      if(id==='tibbet'||id==='thalindra'||id==='corvus'||id==='velorin')gem(dot(chest,dx*5,7),id==='thalindra'?'#428bc3':gold);
+      if(id==='thalindra'||id==='corvus'||id==='velorin')gem(dot(chest,dx*5,7),id==='thalindra'?'#428bc3':gold);
     }
     if(slot===(back?'roupa':'costas')&&locks[id]&&!(id==='brumdar'&&back)){
       const [shadow,light,length]=locks[id];
@@ -256,17 +314,8 @@ globalThis.ElencoArticulado=(()=>{
     if(slot===(back?'roupa':'costas')){
       const root=dot(chest,-dx*10+(id==='pip'?dy*5:0),3);
       if(id==='pip'){
-        const bag=dot(root,sway,2);
-        part(root,dot(bag,0,8),9,8,colors.hide);
-        for(const s of [-1,1]){
-          const pouch=dot(bag,s*10,5);
-          part(pouch,dot(pouch,0,4),4,4,colors.oak);
-          rect(gold,pouch[0]-1,pouch[1],3,2);
-        }
-        const span=side?3:11;
-        part(dot(root,-span,-6),dot(root,span,-6),5,5,colors.hide);
-        if(side)gem(dot(root,-dx*span,-6),'#64371a');
-        for(const s of [-1,1])line(ink,dot(root,6*s,-10),dot(root,6*s,-2),2);
+        const roll=dot(root,Math.round(sway*.5)+(side?-dx*2:dy*3),4);
+        piece(ctx,sheet,side||!back?'bedroll':'pack',roll,side?dx>0:dx<0,side?.95:1);
       }
       if(['hund','eiran','sylveth'].includes(id)){
         const tip=dot(root,14,-19),end=dot(root,-7,14);
@@ -283,65 +332,75 @@ globalThis.ElencoArticulado=(()=>{
         if(id==='sael')gem(prev,'#478add');
       }
     }
+    if(slot==='roupa'&&!back&&!side){
+      if(pieces[id])piece(ctx,sheet,id,dot(hip,dx*5,0),dx>0,.81);
+      if(id==='brumdar'){
+        piece(ctx,sheet,'apron',belt,false,.81);
+        piece(ctx,sheet,'buckle',belt,false,.88);
+      }
+      if(id==='tovin')piece(ctx,sheet,'vest',dot(belt,0,-4));
+      if(id==='renko')piece(ctx,sheet,'lapel',dot(belt,0,-5));
+      if(id==='tibbet')piece(ctx,sheet,'brooch',dot(belt,0,-1));
+    }
+    if(id==='brumdar'){
+      for(const arm of limbs){
+        if(slot===((arm.near||front&&Math.abs(dx)<.1)?'maos':'costas')){
+          piece(ctx,sheet,'pad',between(arm.shoulder,arm.elbow,.18),arm.s<0,.77);
+        }
+      }
+    }
+    if(id==='renko'&&slot===(back?'roupa':'maos')){
+      const bag=dot(hip,dy*8-dx*4+sway*.4,3);
+      line('#694221',dot(chest,-dy*6,1),bag,2);
+      piece(ctx,sheet,'pouch',bag,dx<0,.85);
+    }
     // Acessórios junto ao pulso conservam a mão anatômica ao virar.
     const held=(limb,paint)=>{
       const behind=back||(side&&!limb.near);
       if(behind?far:near)paint(limb.hand);
     };
     if(id==='corvus'||id==='velorin')held(left,pt=>{
-      const top=dot(pt,dx*3,-31),end=[pt[0],Math.min(1,Math.round(pt[2]*.55))];
-      line(ink,top,end,4);line(gold,top,end,2);
-      oval(ink,...top,6,8);oval(gold,...top,5,7);oval('#12532f',...top,3,5);rect(shine,top[0]-1,top[1]-3,2,3);
+      piece(ctx,sheet,'staff',pt,back,.76);
       oval('#c68856',...pt.slice(0,2),3,2);
     });
     if(id==='tibbet')held(right,([x,y])=>{
       x-=Math.round(dy*2);
-      rect(ink,x-4,y-6,9,7);rect(gold,x-3,y-4,7,4);
-      rect('#ffdda1',x-2,y-13,5,9);
+      piece(ctx,sheet,'candle',[x,y],false,.79);
+      oval('#9a5032',x+1,y,3,2);
       oval('#ff891e',x,y-15,2,3);rect('#fffbb6',x,y-16,1,3+Math.round(Math.sin(a.clock*12)));
     });
     if(id==='mella'&&slot===(back?'costas':'maos')){
       const [x,y]=between(h,left.hand,.5);
       part([x-8,y],[x+8,y],5,5,colors.hide);
-      for(let i=-6;i<=6;i+=4)line('#ffe19a',[x+i-1,y-3],[x+i+1,y],2);
+      piece(ctx,sheet,'loaf',[x,y],false,.95);
     }
     if(id==='tovin')held(right,([x,y])=>{
-      rect(ink,x-5,y-10,10,14);rect('#773026',x-4,y-9,8,12);
-      rect('#daa74f',x-4,y-8,2,11);gem([x+1,y-4],'#bb82ea');
+      piece(ctx,sheet,'book',[x,y],dx<0,.8);
+      oval('#cd8845',x,y,3,2);
     });
     if(id==='tovin')held(left,([x,y])=>{
-      rect(ink,x-7,y+1,15,11);rect('#804116',x-6,y+2,13,9);rect(gold,x-6,y+4,13,2);
-      for(const s of [-1,1])rect(gold,x+s*4,y+2,1,9);
-      gem([x,y+6],'#8ba667');
+      piece(ctx,sheet,'satchel',[x,y],dy<0,.74);
+      oval('#d59651',x,y,3,2);
+
     });
     if(id==='gruta')held(left,([x,y])=>{
-      oval(ink,x+5,y,4,5);oval('#ae7841',x+5,y,3,4);
-      rect(ink,x-4,y-7,10,12);rect('#9b6026',x-3,y-6,8,10);rect('#d59b4c',x-1,y-6,2,9);
-      for(const j of [-6,2])rect('#bebda8',x-3,y+j,8,2);
-      rect('#fff1cc',x-4,y-8,10,3);
+      piece(ctx,sheet,'mug',[x,y],back,.85);
     });
     if(['ozzra','renko','savra','nimble','dagna','sylveth','sael'].includes(id))held(right,pt=>{
       const [x,y]=pt;
+      if(id==='nimble'){piece(ctx,sheet,'hammer',pt,dx<0,.9);oval('#df8f40',x,y,3,2);return;}
       if(id==='ozzra'){
-        oval(ink,x,y-5,5,5);oval('#2873c6',x,y-5,4,4);rect('#79eaff',x-2,y-8,2,4);rect(gold,x-2,y-12,5,3);
-      }else if(id==='renko'){oval(ink,x,y-5,5,5);oval(gold,x,y-5,4,4);gem([x,y-5],shine);}
+        piece(ctx,sheet,'bottle',pt,back,.85);
+      }else if(id==='renko'){piece(ctx,sheet,'coin',pt,false,.98);}
       else if(id==='savra'){
-        line('#594020',pt,[x,y-16],3);
-        for(let j=0;j<5;j++)oval(j%2?'#5e921e':'#9aba24',x+(j%2?3:-3),y-j*3-4,3,2);
+        piece(ctx,sheet,'sprig',pt,back,.9);
+
       }else if(id==='sael'){
-        for(let j=-4;j<=4;j+=2){
-          line('#ad996d',[x+j,y],[x-j+sway,y+14]);line('#827050',[x+j,y+14],[x-j,y+4]);
-        }
+        piece(ctx,sheet,'net',pt,back,.84);
       }else{
-        const tip=dot(pt,id==='nimble'?-3:8*dx+6*dy,id==='nimble'?-10:10);
-        line(ink,pt,tip,4);line(id==='nimble'?'#975827':'#bfc8ce',pt,tip,2);
-        if(id==='nimble'){
-          const cap=dot(tip,-dx*3,1);
-          line('#9a5a24',pt,cap,3);
-          part(dot(cap,-4,0),dot(cap,4,0),4,4,colors.silver);
-          rect(gold,x-2,y,4,2);
-        }
-        else line(gold,dot(pt,-4,1),dot(pt,4,1),2);
+        const tip=dot(pt,8*dx+6*dy,10);
+        line(ink,pt,tip,4);line('#bfc8ce',pt,tip,2);
+        line(gold,dot(pt,-4,1),dot(pt,4,1),2);
       }
     });
     if(id==='pip'&&a.activity==='deliver'){
@@ -355,15 +414,14 @@ globalThis.ElencoArticulado=(()=>{
     if((id==='tibbet'&&['pray','tend'].includes(a.activity))||id==='mella')return;
     if(slot!==(back?'costas':'maos'))return;
     if(id==='liora'){
-      const [x,y]=between(h,left.hand,.5),rim=[[x-8,y+9],[x-6,y-9],[x+5,y-11],[x+8,y-8],[x-2,y+9],[x-8,y+9]];
-      for(let i=0;i<4;i++)line(shine,[x-5+i*2,y-8],[x-5+i*2,y+8-i*2]);
-      for(const [color,w] of [[ink,4],[gold,2]])for(let i=1;i<rim.length;i++)line(color,rim[i-1],rim[i],w);
+      const [x,y]=between(h,left.hand,.5);
+      piece(ctx,sheet,'harp',[x,y],dx<0,.83);
       if(a.activity==='play'&&work){
         const u=a.clock*2%1;
         const mx=x+11+Math.round(Math.sin(u*4)*3),my=y-8-Math.round(u*14);
         if(u<.8){oval(shine,mx,my,2,1);rect(shine,mx+1,my-5,1,5);rect(gold,mx+2,my-5,2,1);}
       }
-      gem(rim[0],'#cca4ff');oval('#ffcc88',...h.slice(0,2),2,2);return;
+      oval('#ffcc88',...h.slice(0,2),2,2);return;
     }
     if(work&&a.activity!=='sleep'){
       const art=load('arte/habitantes/oficios.png');
@@ -377,7 +435,7 @@ globalThis.ElencoArticulado=(()=>{
     const action=a.moving?'walk':'idle',frame=a.moving?a.stepFrame:Math.floor((a.clock/period%1)*12);
     const [hip,chest,waist,depth,arm,thigh,,scaleX]=shape[id];
     const costume={id,chest,waist,depth,arm,thigh,forearm:Math.max(4,arm-1),hem:hip-4,sleeve:colors[sleeve],skin:colors[skin],pants:colors[pants],shoes:colors[shoe],
-      draw:(slot,p,d)=>adorn(slot,p,d,id,a,work,load)};
+      draw:(slot,p,d)=>adorn(slot,p,d,id,a,work,load,sheet)};
     const opt={dir:Piloto.dirs[a.sector],id:'weapon_sword_iron',carry:'back',empty:true,action,
       suit,livery:colors[cloth],metalPalette:colors.iron,cloak:cape?{color:colors[cape][2]}:null,
       cloakLength:34,stance:stance(id,span,a,work),costume,portrait:(ctx,p)=>portrait(ctx,p,a,sheet,fit)};
@@ -399,7 +457,7 @@ globalThis.ElencoArticulado=(()=>{
       buffer.clearRect(0,0,160,144);
       let complete=true;
       const resolve=url=>{const image=load(url);if(!image)complete=false;return image;};
-      opt.costume.draw=(slot,p,d)=>adorn(slot,p,d,a.key.slice(4),a,work,resolve);
+      opt.costume.draw=(slot,p,d)=>adorn(slot,p,d,a.key.slice(4),a,work,resolve,sheet);
       Oficina.paint(buffer,null,opt,frame);
       entry.sheet=sheet;entry.stamp=complete?stamp:null;
     }

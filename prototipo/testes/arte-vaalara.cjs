@@ -12,8 +12,18 @@ module.exports=async({evaluate,base,c,viewport,capture,click,label,until,sleep,l
   }else{
     await c('Page.navigate',{url:pathToFileURL(path.join(base,'previa-modular.html')).href});
     await until('document.body?.dataset.ready==="true"');
-    for(const id of ['casa','cais','cidade']){
-      await click('#'+id);await sleep(700);await capture('modular-'+id,'png');
+    for(const id of ['casa','renko','cidade','cais','curral','feira','horta','praca','oficinas','portao']){
+      await click('#'+id);await until("document.querySelector('canvas').dataset.scene==='"+id+"'");await sleep(700);await capture('modular-'+id,'png');
+      if(['casa','cidade','renko'].includes(id)){
+        await click('#door');await until("document.querySelector('canvas').dataset.abertura==='1'");
+        await capture('aberta-'+id,'png');
+        await evaluate("document.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}))");
+        await until("document.querySelector('canvas').dataset.abertura==='0'");
+        const [x,y]={casa:[622,379],cidade:[588,351],renko:[597,381]}[id];
+        await evaluate(`(()=>{const cv=document.querySelector('canvas'),r=cv.getBoundingClientRect();cv.dispatchEvent(new MouseEvent('click',{clientX:r.left+r.width*${x}/1200,clientY:r.top+r.height*${y}/534}));})()`);
+        await until("document.querySelector('canvas').dataset.abertura==='1'");
+        await click('#reset');
+      }
       await click('#original');await capture('referencia-'+id,'png');await click('#base');await capture('base-'+id,'png');
       await click('#montagem');
       assert.equal(await evaluate(`(()=>{const boxes=[...document.querySelectorAll('.controls input')];for(const b of boxes)b.click();return boxes.every(b=>!b.checked)})()`),true);

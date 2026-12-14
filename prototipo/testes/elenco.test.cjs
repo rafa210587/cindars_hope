@@ -24,7 +24,7 @@ test('o elenco completo projeta as articulações do piloto e mantém as suas pr
         assert.ok(heads.length>15,key);
         for(const [src,x,y,w,h] of heads){
           assert.ok(src.endsWith((key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key)+'.png'));
-          assert.ok(x>=0&&x+w<=96&&y%96<64&&h===1,'só o rosto da coluna neutra');
+          assert.ok(x>=0&&x+w<=96&&y%96+h<=96&&w<70&&h<=80,'só máscaras de rosto e adorno da coluna neutra');
         }
       }
     }

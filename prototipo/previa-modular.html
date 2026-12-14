@@ -6,11 +6,16 @@
 header,nav,footer,.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}small{color:#e1b56b;letter-spacing:2px;font-size:11px;font-weight:700}h1{font:30px Georgia;margin:4px 0 14px}button,label{cursor:pointer;border:1px solid #476358;background:#203530;padding:9px 16px;color:inherit;border-radius:6px;font:inherit}button[aria-pressed=true]{background:#f2ce8c;color:#18251d;border-color:#f2ce8c}button:hover,label:hover{border-color:#e1b56b}
 canvas{display:block;width:100%;image-rendering:pixelated;border-radius:6px;background:#19261e}section{position:relative;margin:10px 0 14px}aside{position:absolute;bottom:12px;left:12px;background:#101d1ce6;border:1px solid #bcab7966;padding:7px 12px;border-radius:4px;color:#f3d597;font-size:13px}
 input{accent-color:#d4ae69;vertical-align:middle}p{color:#abc0b6;font-size:13px}label{font-size:14px;padding:7px 10px}footer{margin-top:8px}
+
+header nav{max-width:790px;justify-content:flex-end}header button{font-size:14px;padding:7px 11px}
+#door{background:#29493b;border-color:#c8a56a}#door[hidden]{display:none}
+.controls{padding-bottom:16px}button:focus-visible,label:focus-within{outline:2px solid #eeb96f}
+@media(max-width:850px){header nav{justify-content:flex-start}button,label{padding:6px 8px;font-size:13px}aside{font-size:11px;bottom:4px;left:4px}main{padding:12px}}
 </style>
 <main><header><div><small>VAALARA &nbsp; / &nbsp; PRÉVIA ISOLADA</small><h1>Oficina de cenários</h1></div>
-<nav><button id="casa">Casa da fazenda</button><button id="cais">Cais de pesca</button><button id="cidade">Casa da cidade</button></nav></header>
+<nav><button id="casa">Casa da fazenda</button><button id="cais">Cais de pesca</button><button id="cidade">Casa da cidade</button><button id="renko">Armazém de Renko</button><button id="curral">Curral</button><button id="horta">Hortas</button><button id="feira">Feira</button><button id="praca">Praça</button><button id="oficinas">Oficinas</button><button id="portao">Portão sul</button></nav></header>
 <section><canvas width="1200" height="534"></canvas><aside></aside></section>
-<footer><nav><button id="original">Original</button><button id="montagem">Montagem</button><button id="base">Sem as peças</button></nav><button id="reset">Restaurar montagem</button></footer>
+<footer><nav><button id="original">Original</button><button id="montagem">Montagem</button><button id="base">Sem as peças</button></nav><button id="door" hidden>Abrir porta · E</button><button id="reset">Restaurar montagem</button></footer>
 <p>Alterne os módulos para conferir as junções. A prévia usa o terreno do jogo e não grava alterações na campanha.</p>
 <div class="controls"></div></main>
 <script defer src="redesenho-criaturas.js"></script>
@@ -105,4 +110,5 @@ input{accent-color:#d4ae69;vertical-align:middle}p{color:#abc0b6;font-size:13px}
 <script defer src="retratos.js"></script>
 <script defer src="retratos-feicoes.js"></script>
 <script defer src="modulos-cenario.js"></script>
+<script defer src="mobiliario-vaalara.js"></script>
 <script defer src="previa-modular.js"></script></html>
