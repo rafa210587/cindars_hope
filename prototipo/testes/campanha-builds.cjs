@@ -18,13 +18,14 @@ const medium='item_consumable_potion_hp_medium',classic=process.argv[6]==='peque
 const parry=process.argv.includes('aparar');
 const profile=process.argv.slice(6).find(x=>['humano','lento'].includes(x));
 const human=!!profile;
-const reaction=human&&require('./reacao-combate.cjs')(Number(seed),profile==='lento');
+const preferDodge=process.argv.includes('esquivar');
+const reaction=human&&require('./reacao-combate.cjs')(Number(seed),profile==='lento',preferDodge);
 let sleepsLeft=0;
 const armor='item_shop_armor_leather';
 const data={job,seed,mode,route,potions:0,rests:0,repairs:0,arrows:0,spent:0,hurt:0,ticks:0,casts:{},stages:{},boss:{},start:new Date()};
 function stop(reason){
  if(human){
-  data.profile=profile;data.reaction=reaction.stats;
+  data.profile=profile;data.reaction=reaction.stats;data.preferDodge=preferDodge;
   if(a.dead)data.lastImpact=A.effects(s).findLast(ev=>ev.target==='player'&&ev.kind==='impact')?.art;
  }
  console.log(JSON.stringify({...data,end:new Date(),reason,floor:a.floor,lvl:s.level,hp:s.hp,xp:s.xp,gold:s.gold,weapon:a.right,durability:a.durability[a.right],kills:Object.values(a.kills).reduce((x,y)=>x+y,0)}));
@@ -79,8 +80,12 @@ const plan=[1,3,6,1,3,6,10,10,17,17,20,20,22,24,24,24,22,2,5,5,12,12,11,15,15,21
 let stats=0,learned=0;
 function train(){
  if(mode==='sem-treino')return;
- const cycle=mode==='vitalidade'?2:3;
- while(stats<99&&act('attribute:'+(stats%cycle===1?'constitution':mode==='desalinhado'?(job==='M'?'dexterity':'intelligence'):attr)).includes('+1'))stats++;
+ const primary=mode==='desalinhado'?(job==='M'?'dexterity':'intelligence'):attr;
+ const cycle=mode==='agil'?['dexterity','constitution','dexterity','strength','constitution','dexterity']:
+  mode==='vitalidade'?[primary,'constitution']:mode==='hibrido'?
+  [primary,'constitution',job==='D'?'breath':'dexterity',primary,'constitution',job==='M'?'willpower':'breath']:
+  [primary,'constitution',primary];
+ while(stats<99&&act('attribute:'+cycle[stats%cycle.length]).includes('+1'))stats++;
  while(a.points&&learned<plan.length){
   const id=plan[learned++],d=G.catalog[id],r=G.rank(a,id);
   if(G.check(a,d))continue;
@@ -171,12 +176,16 @@ function fight(e,resume){
   // O mago também tenta manter distância enquanto recupera mana, sem atravessar obstáculos.
   const kite=job==='D'&&a.cooldowns.weapon>a.clock||human&&job==='M'&&!(a.pendingSpell||A.guardActive(s));
   if(kite&&dist(s,e)<95&&!(a.rootUntil>a.clock)){
-   const k=9/Math.max(1,dist(s,e));
+    const k=9*A.speed(s)/Math.max(1,dist(s,e));
    const p={x:s.x+(s.x-e.x)*k,y:s.y+(s.y-e.y)*k};
    if(A.sight(s,p,e))P.move(s,p.x,p.y,room.nodes,room.enemies.filter(o=>o.hp>0&&!o.sealed));
   }
-  if(job==='C'&&dist(s,e)>42){
-   const k=Math.min(1,12/dist(s,e));P.move(s,s.x+(e.x-s.x)*k,s.y+(e.y-s.y)*k,room.nodes,room.enemies.filter(x=>x.hp>0&&!x.sealed));
+  if(job==='M'&&human&&!G.rank(a,'M01')&&s.mana>0&&!(a.cooldowns[a.spell]>a.clock)){
+   // O projétil inicial já está preparado antes do primeiro ponto de talento.
+   const mana=s.mana;act('cast');
+   if(s.mana<mana)data.casts[a.spell]=(data.casts[a.spell]||0)+1;
+  }else if(job==='C'&&dist(s,e)>42){
+   const k=Math.min(1,12*A.speed(s)/dist(s,e));P.move(s,s.x+(e.x-s.x)*k,s.y+(e.y-s.y)*k,room.nodes,room.enemies.filter(x=>x.hp>0&&!x.sealed));
   }else if(!(job==='D'&&e.boss&&!(e.markedUntil>a.clock)&&cast(0))&&!(job!=='D'&&a.barrier<5&&cast(0))&&!(job==='M'&&s.hp<.68*A.limits(s).hp&&cast(1))&&
     !(job!=='M'&&cast(1))&&!cast(2)&&!cast(3)&&!(a.cooldowns.weapon>a.clock)&&s.energy>12&&(job!=='M'||dist(s,e)<40))act('light');
   if((s.energy<14||job==='M'&&s.mana<10)&&!(a.cooldowns.breathe>a.clock))act('breathe');

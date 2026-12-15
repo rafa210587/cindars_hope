@@ -1,6 +1,27 @@
 'use strict';
 module.exports=async function({c,load,viewport,evaluate,click,press,stored,capture,until,assert,errors}){
   await viewport(1280,800);
+  if(process.env.PROTO_ESTILOS==='1'){
+    for(const width of [1280,360]){
+      await viewport(width,800);
+      await evaluate(`(()=>{
+        const s=Estado.novo();s.intro=-1;s.tutorial=false;s.level=32;
+        s.adv.attributes={dexterity:29,breath:1};Estado.salvar(s,'campanha');
+      })()`);
+      await load();await click('#start');await press('k','KeyK');
+      await until("!!document.querySelector('#attribute-dexterity')");
+      const row="document.querySelector('#attribute-dexterity').closest('.char-attr-row')";
+      await evaluate(row+".scrollIntoView({block:'center'})");
+      assert.match(await evaluate(row+'.textContent'),/26,2% → 27%/);
+      assert.match(await evaluate(row+'.textContent'),/11,7% → 12%/);
+      assert.ok(await evaluate(row+'.scrollWidth<='+row+'.clientWidth+1'));
+      await capture('estilos-atributos-'+width,'png');
+      await click('#attribute-dexterity');
+      await until("document.querySelector('#attribute-dexterity')?.disabled===true");
+      assert.equal((await stored('campanha')).adv.attributes.dexterity,30);
+    }
+    assert.deepEqual(errors,[]);return;
+  }
   await evaluate(`(()=>{
     const s=Estado.novo();s.intro=-1;s.tutorial=false;s.xp=27;s.hp=81;s.energy=72;
     s.bag.item_acc_ring_swiftcurrent=1;s.bag.item_acc_ring_alihana=1;s.bag.item_ammo_arrow_basic=9;

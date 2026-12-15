@@ -76,15 +76,29 @@
     return 1/(1+armor*(open?.48:1)+scales);
   }
   const attributes=[
-    ['strength','Força','Strength','Ataque físico','Physical attack'],
-    ['dexterity','Destreza','Dexterity','Dano de armas de destreza e velocidade de ataque','Dexterity weapon damage and attack speed'],
+    ['strength','Força','Strength','Ataque físico e postura','Physical attack and posture'],
+    ['dexterity','Destreza','Dexterity','Dano de armas de destreza, crítico e agilidade','Dexterity weapon damage, critical hits and agility'],
     ['intelligence','Inteligência','Intelligence','Dano mágico e de cajados','Spell and staff damage'],
-    ['willpower','Vontade','Willpower','+4 mana máxima','+4 maximum mana'],
+    ['willpower','Vontade','Willpower','+4 mana, resistência elemental e duração de bônus','+4 mana, elemental resistance and buff duration'],
     ['constitution','Constituição','Constitution','+5 vida máxima','+5 maximum health'],
-    ['breath','Fôlego','Breath','+2 vigor máximo','+2 maximum stamina']
+    ['breath','Fôlego','Breath','+2 vigor e regeneração','+2 stamina and regeneration']
   ];
   // Só os investimentos precisam ser salvos. O valor inicial é 1 para os seis atributos.
   const invested=(a,id)=>a.attributes?.[id]||0;
+  const build=D.build;
+  function curve(points,column=1){
+    const rows=build.curve;
+    for(let i=1;i<rows.length;i++){
+      const lo=rows[i-1],hi=rows[i];
+      if(points<=hi[0])return lo[column]+(hi[column]-lo[column])*Math.max(0,points-lo[0])/(hi[0]-lo[0]);
+    }
+    return rows[rows.length-1][column];
+  }
+  const training=(a,id)=>curve(invested(a,id))/build.curve[build.curve.length-1][1];
+  const stabilityBonus=a=>training(a,'constitution')*build.stability;
+  const staminaCost=a=>1-training(a,'breath')*build.staminaSaving;
+  const buffDuration=a=>1+training(a,'willpower')*build.duration;
+  const precision=a=>training(a,'dexterity')*build.precision;
   function attributePoints(s){
     return Math.max(0,Math.min(100,s.level)-1-attributes.reduce((sum,[id])=>sum+invested(s.adv,id),0));
   }
@@ -172,7 +186,7 @@
     const foe=target(s);if(!foe)return false;
     const axis=direction(s);return axis.x*(s.x-foe.x)*caveWidth+axis.y*(s.y-foe.y)*caveHeight>0;
   }
-  const dodgeCost=s=>Math.max(1,6*(retreating(s)?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)]));
+  const dodgeCost=s=>Math.max(1,6*staminaCost(s.adv)*(retreating(s)?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)]));
   const healingReceived=(s,n)=>Math.round(n*(1+modifier(s,'HealingReceivedPercent')));
   const healPlayer=(s,n)=>{s.hp=Math.min(maxHP(s.adv),s.hp+healingReceived(s,n));};
   const wandProfiles={
@@ -195,7 +209,8 @@
   }
   const seedOutput=[0,.20,.28,.35],seedCrit=[0,.08,.12,.15];
   function powerMana(s,id,d){
-    const base=Math.ceil((wandProfiles[channel(s,id,d)]?.mana??d.mana??0)*(1+modifier(s,'MpCostIncreasePercent')));
+    const standard=Math.ceil((wandProfiles[channel(s,id,d)]?.mana??d.mana??0)*(1+modifier(s,'MpCostIncreasePercent')));
+    const base=standard?Math.max(1,Math.round(standard*(1-training(s.adv,'intelligence')*build.manaSaving))):0;
     const rank=seedRank(s.adv,d);
     if(!rank)return base;
     return d.discipline===1?Math.ceil(base*[100,70,60,50][rank]/100):base+Math.ceil(base*[0,5,8,10][rank]/100);
@@ -224,13 +239,10 @@
   }
   const mark=(s,key)=>globalThis.Marcas?.modifier?.(s,key)||0;
   // Baselines de equipamento de Vaalara, §§25–27. A guarda normal sem escudo absorve 50%.
-  const armorProfiles={
-    light:{flat:6,resist:.03}, medium:{flat:12,resist:.06,move:.04,regen:.05,dodge:.05},
-    heavy:{flat:20,resist:.10,move:.10,regen:.12,dodge:.12}, robe:{flat:4,resist:.01}
-  };
+  const armorProfiles=build.armor;
   const shieldProfiles={
     buckler:{flat:2,block:.12},round:{flat:5,block:.22,move:.03,regen:.03},
-    bromecian:{flat:5,block:.22,move:.03,regen:.03},tower:{flat:10,block:.35,move:.10,regen:.10}
+    bromecian:{flat:5,block:.22,move:.03,regen:.03},tower:{flat:10,block:.35,move:.10,regen:.10,distance:.10}
   };
   function armorProfile(s){
     const id=s.adv.worn?.armor;if(!id)return {};
@@ -258,7 +270,8 @@
   }
   const shieldProfile=s=>shieldProfiles[s.adv.worn?.shield?.split('_')[2]]||{};
   const defense=s=>(armorProfile(s).flat||0)+(shieldProfile(s).flat||0)+(s.adv.worn?.shield&&usable(s.adv,s.adv.right)&&/weapon_(sword|dagger|spear|axe|hammer)_/.test(s.adv.right)?s.adv.ranks.melee_guarded_stance||0:0);
-  const vigorRegenFactor=s=>(s.adv.draughtUntil>s.adv.clock?1.5:1)*(s.village?.restedUntilSleep?1.10:1)*(1-(armorProfile(s).regen||0))*(1-(shieldProfile(s).regen||0))*(1+.15*cloak(s.adv,5)+.05*defensivePieces(s.adv,'swift'));
+  const weightFactor=(s,key)=>1-((armorProfile(s)[key]||0)+(shieldProfile(s)[key]||0));
+  const vigorRegenFactor=s=>(s.adv.draughtUntil>s.adv.clock?1.5:1)*(s.village?.restedUntilSleep?1.10:1)*weightFactor(s,'regen')*(1+training(s.adv,'breath')*build.staminaRegen)*(1+.15*cloak(s.adv,5)+.05*defensivePieces(s.adv,'swift'));
   const vigorRegen=s=>D.caveStaminaRate*vigorRegenFactor(s);
   function surfaceVigorRegen(s){
     const rules=D.surfaceStamina,hunger=Math.floor(s.hunger??100);
@@ -266,9 +279,9 @@
     const hungerFactor=hunger>=rules.adequateHunger?1:hunger>=rules.warningHunger?rules.warningFactor:rules.criticalFactor;
     return rules.baseRate*hungerFactor*vigorRegenFactor(s);
   }
-  const manaRegen=a=>D.baseManaRegen*(1+.08*(a.ranks.magic_quick_channel||0)+.15*cloak(a,6));
-  const dodgeRecovery=s=>1.2*(1+(armorProfile(s).dodge||0))*(1-.12*cloak(s.adv,2));
-  const dodgeDistance=s=>54*(1-(armorProfile(s).dodge||0))*(crisisRank(s)?1.4:1);
+  const manaRegen=a=>D.baseManaRegen*(1+training(a,'willpower')*build.manaRegen+.08*(a.ranks.magic_quick_channel||0)+.15*cloak(a,6));
+  const dodgeRecovery=(s,points=invested(s.adv,'dexterity'))=>Math.max(build.minDodge,curve(points,2)*(1+(armorProfile(s).dodge||0))*(1-.12*cloak(s.adv,2)));
+  const dodgeDistance=s=>54*weightFactor(s,'distance')*(crisisRank(s)?1.4:1);
   function blockFactor(s){
     const a=s.adv,shield=(shieldProfile(s).block||0)*reinforced(a,a.worn?.shield);
     const stability=.045*grim.rank(a,'C07')+modifier(s,'BlockStabilityPercent')+mark(s,'BlockStabilityPercent')+.10*defensivePieces(a,'echo')+.15*cloak(a,7);
@@ -277,8 +290,8 @@
   function speed(s){
     const a=s.adv;if(!a)return 1;
     if(a.rootUntil>a.clock)return 0;
-    let scale=(1-modifier(s,'MoveSpeedReductionPercent'))*(1-(armorProfile(s).move||0))*(1-(shieldProfile(s).move||0));
-    if(s.scene!=='cave')scale*=1+.10*cloak(a,4);
+    let scale=(1-modifier(s,'MoveSpeedReductionPercent'))*weightFactor(s,'move')*(1+curve(invested(a,'dexterity'),3));
+    if(s.scene!=='cave')scale*=build.surfaceSpeed*(1+.10*cloak(a,4));
     if(s.scene==='cave'&&a.attackStepUntil>a.clock)scale*=.55;
     if(s.scene==='cave'&&guardActive(s))scale*=.45;
     if(a.staggerUntil>a.clock)scale*=.4;
@@ -302,7 +315,7 @@
     if(ice)factor*=1-(a.meals?.cold?.value||0);
     if((ice&&a.iceResistUntil>a.clock)||(/fire|burn/.test(element)&&a.fireResistUntil>a.clock))factor*=.5;
     if(a.wardHits>0&&a.wardUntil>a.clock)factor*=.5;
-    return factor*(1-gearResistance(a,element));
+    return factor*(1-gearResistance(a,element))*(1-training(a,'willpower')*build.elemental);
   }
   const rootSeconds={enemy_blackroot_sprout:1.5,enemy_corrupted_vine_horror:1.5,enemy_kobold_trapmaster:1.5,enemy_lake_lurker:.5,enemy_abyssal_lurker:1,enemy_undead_shambler:.5};
   const rootedMessage='Raízes prendem seus pés';
@@ -964,7 +977,7 @@
         const profile=D.enemies[enemyAttack.type||enemyAttack.creature];
         const impact=enemyAttack.boss||profile?.boss?1.5:enemyAttack.eliteAffix||profile?.elite?1.2:.9;
         const stability=modifier(s,'BlockStabilityPercent')+mark(s,'BlockStabilityPercent');
-        const cost=Math.max(1,Math.round(maxEnergy(a)*damage/maxHP(a)*impact*(1-stability)));
+        const cost=Math.max(1,Math.round(maxEnergy(a)*damage/maxHP(a)*impact*(1-stability)*(1-stabilityBonus(a))));
         s.energy=Math.max(0,s.energy-cost);
         if(!s.energy)endGuard(s);
       }
@@ -1160,13 +1173,13 @@
       if(ranged){
         const nyx=lunarRank(s,'nyx',e),radius=2.5*16*caveFloor.escala;
         const isolated=nyx&&living(s).every(o=>o===e||neutral(s,o)||!a.lunarEncounter.members.includes(o.id)||dist(o,e)*1280>radius);
-        const chance=baseCritChance+weaponCrit(gear)+(isolated?[0,.08,.12,.15][nyx]:0)+(a.meals?.crit?.value||0);
+        const chance=baseCritChance+(D.weapons[art]?precision(a):0)+weaponCrit(gear)+(isolated?[0,.08,.12,.15][nyx]:0)+(a.meals?.crit?.value||0);
         didCrit=rollCritical(a,chance);
         if(didCrit)critical=1.5+(isolated&&nyx===3?.15:0);
       }else{
         if(spellCrit===null){
           const basicMelee=melee&&!art.startsWith('skill_');
-          const chance=(basicMelee?baseCritChance:0)+weaponCrit(gear)+(a.meals?.crit?.value||0)+extraCrit;
+          const chance=(basicMelee?baseCritChance+(D.weapons[art]?precision(a):0):0)+weaponCrit(gear)+(a.meals?.crit?.value||0)+extraCrit;
           didCrit=chance>0&&rollCritical(a,chance);
         }
         if(didCrit)raw*=1.5+(melee?[0,.15,.20,.25][rhythmRank(a,'kaand')]:0);
@@ -2193,7 +2206,7 @@
           }
         }
         if((action.pushTiles&&!a.dead||action.kind===9||action.kind===11)&&!(a.stableUntil>a.clock)){
-          const factor=(1-modifier(s,'PostureTakenReductionPercent'))*(1-modifier(s,'KnockbackResistPercent'))*(1-[0,.15,.20,.25][rhythmRank(a,'kanthor')]);
+          const factor=(1-stabilityBonus(a))*(1-modifier(s,'PostureTakenReductionPercent'))*(1-modifier(s,'KnockbackResistPercent'))*(1-[0,.15,.20,.25][rhythmRank(a,'kanthor')]);
           if(action.pushTiles){
             const gap=dist(s,e)*1280;
             if(gap>0){
@@ -2912,9 +2925,12 @@
     const speed=D.attackSpeed;
     const dual=paired(a)||left&&[id,a.left].every(w=>w.startsWith('weapon_sword_'));
     const dualBonus=dual?speed.dualPerRank*Math.min(3,a.ranks.melee_dual_wield_flow||0):0;
-    if(intact)tempo/=1+Math.min(speed.dexterityCap,speed.perDexterity*invested(a,'dexterity'))+dualBonus;
+    if(intact)tempo/=1+curve(invested(a,'dexterity'))+dualBonus;
     if(intact&&upgrade(a,id).runes.includes('swift'))tempo/=1.12;
-    const energy=profile?Math.round(8*profile[2]/25*(materials[material]?.[1]||1)):D.unarmed.energy;
+    const baseEnergy=profile?Math.round(8*profile[2]/25*(materials[material]?.[1]||1)):D.unarmed.energy;
+    const heavyWeapon=/^weapon_(axe|hammer|mace)_/.test(id)||id==='weapon_sword_blackstone';
+    const efficiency=heavyWeapon?1-training(a,'strength')*build.heavySaving:1;
+    const energy=Math.max(1,Math.round(baseEnergy*staminaCost(a)*efficiency));
     // Distância entre centros em blocos. A espada de mithril tem cinco pixels extras no desenho.
     const reachTiles=id==='weapon_sword_mithril'?1.45:profile?profile[3]:D.unarmed.range;
     let range=reachTiles*caveTilePixels/1280;
@@ -2941,7 +2957,7 @@
     add('Ataque','lightDamage','Dano leve bruto',Math.round(atk.damage*raw*weaponFactor));
     add('Ataque','heavyDamage','Dano pesado bruto',Math.round(atk.damage*atk.heavyScale*raw*weaponFactor));
     const gear=upgrade(a,atk.id);
-    add('Ataque','baseCrit','Chance básica de crítico',(baseCritChance+weaponCrit(gear))*100,'%');
+    add('Ataque','baseCrit','Chance básica de crítico',(baseCritChance+weaponCrit(gear)+(atk.intact?precision(a):0))*100,'%');
     add('Ataque','extraCrit','Bônus de dano crítico do colar',10*pendant(a,'kanthor'),'%');
     add('Ataque','echo','Réplica de dano',gear.runes.includes('echo')?25:0,'%');
     add('Ataque','leech','Dano convertido em cura',gear.runes.includes('leech')?3:0,'%');
@@ -3108,7 +3124,7 @@
     if(intact&&!ranged&&(e.type!=='enemy_veilkin_blademaster'||e.hp<before)){
       const force=q.model==='hammer'?1.35:q.model==='axe'?1.14:q.model==='mace'?.85:1;
       const weight=heldSeconds>=1.5?2.35:heldSeconds>=.9?2:heavy?1.8:1;
-      hitPosture(a,e,D.weapons[held].damage*weight*force);
+      hitPosture(a,e,D.weapons[held].damage*weight*force*(1+training(a,'strength')*build.posture));
     }
     return result;
   }
@@ -3393,12 +3409,22 @@
         for(const [id,pt,en,detailPt,detailEn] of attributes){
           const name=trainText(pt,en),current=1+invested(a,id);
           let preview=current+(points&&current<100?' → '+(current+1):'')+' · '+trainText(detailPt,detailEn);
+          const progress=(pt,en,calculate,unit='%')=>{
+            const before=calculate(current-1),after=calculate(current);
+            const format=value=>trainText(String(value).replace('.',','),String(value))+unit;
+            return ' · '+trainText(pt,en)+' '+format(before)+(points&&current<100&&after!==before?' → '+format(after):'');
+          };
+          const bonus=cap=>n=>+(100*curve(n)*cap/build.curve[build.curve.length-1][1]).toFixed(2);
           if(id==='dexterity'){
-            const {perDexterity,dexterityCap}=D.attackSpeed;
-            const percent=n=>Math.round(Math.min(dexterityCap,n*perDexterity)*1000)/10;
-            const next=points&&percent(current)>percent(current-1)?' → +'+percent(current)+'%':'';
-            preview+=' · +'+percent(current-1)+'%'+next+' / '+percent(100)+'%';
+            preview+=progress('Movimento','Movement',n=>+(curve(n,3)*100).toFixed(2));
+            preview+=progress('Cadência','Attack rate',n=>+(curve(n)*100).toFixed(2));
+            preview+=progress('Esquiva','Dodge',n=>+dodgeRecovery(s,n).toFixed(3),' s');
           }
+          if(id==='strength')preview+=progress('Pressão de postura','Posture pressure',bonus(build.posture))+progress('Economia com armas pesadas','Heavy weapon savings',bonus(build.heavySaving));
+          if(id==='constitution')preview+=progress('Estabilidade','Stability',bonus(build.stability));
+          if(id==='breath')preview+=progress('Economia de vigor','Stamina savings',bonus(build.staminaSaving));
+          if(id==='willpower')preview+=progress('Regeneração de mana','Mana regeneration',bonus(build.manaRegen));
+          if(id==='intelligence')preview+=progress('Economia de mana','Mana savings',bonus(build.manaSaving));
           const row=A('attribute:'+id,trainText('Investir em ','Invest in ')+name,preview+' · '+balance,
             points<=0?trainText('Sem pontos de atributo','No attribute points'):current>=100?trainText('Atributo no máximo','Attribute at maximum'):'');
           row.preview=preview;rows.push(row);
@@ -4168,7 +4194,7 @@
     a.tree=tree;a.selected=id;go(s,1);return 'skills';
   }
   const spellCost=(s,id)=>D.spells[id]?{mana:powerMana(s,id,D.spells[id]),cooldown:D.spells[id].cd||1}:null;
-  const grimApi={passive,direction,usable,reinforced,weaponDamage,strike,powerMana,modifier,arrow,arrowCount,spendArrows,
+  const grimApi={passive,direction,usable,reinforced,weaponDamage,strike,powerMana,buffDuration,staminaCost,modifier,arrow,arrowCount,spendArrows,
     chargeItem,itemName,durabilityMax,limits,dodgeOnFloor,effect,visual,healPlayer,grantBlessing,
     sight,hit,hitPosture,resistStatus,reveal,moveOnFloor,w:caveWidth,h:caveHeight,
     distance:(p,q)=>dist(p,q)*1280,

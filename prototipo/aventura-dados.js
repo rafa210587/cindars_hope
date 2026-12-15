@@ -4,7 +4,19 @@
   const data = {
     baseManaRegen: 2,
     caveStaminaRate:4.5,
-    attackSpeed:{perDexterity:.004,dexterityCap:.12,dualPerRank:.10},
+    attackSpeed:{dualPerRank:.10},
+    build:{
+      // Investimento, cadência, segundos entre esquivas e movimento.
+      curve:[[0,0,1.2,0],[10,.05,1.1,.10],[20,.09,1,.19],[30,.12,.92,.27],[50,.16,.82,.37],[75,.19,.75,.45]],
+      surfaceSpeed:1.20,finesse:.80,
+      minDodge:.7,precision:.0475,posture:.30,heavySaving:.15,stability:.20,
+      staminaSaving:.20,staminaRegen:.30,manaSaving:.15,manaRegen:.30,elemental:.15,duration:.20,
+      armor:{
+        light:{flat:6,resist:.03},medium:{flat:12,resist:.06,move:.08,regen:.10,distance:.10,dodge:.05},
+        heavy:{flat:20,resist:.10,move:.20,regen:.20,distance:.25,dodge:.12},
+        robe:{flat:4,resist:.01,move:-.05,regen:-.10,distance:-.10}
+      }
+    },
     // PlayerNeedsBalance.asset e atraso de StaminaManager após gastar vigor.
     surfaceStamina:{baseRate:15,delay:1,fieldDelay:12,adequateHunger:30,warningHunger:10,warningFactor:.6,criticalFactor:.3,emptyRate:2},
     // Elementos identificados nas fichas das bandas Fungal, Ice, Fire, Ruins, Deep e Void.

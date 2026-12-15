@@ -55,7 +55,9 @@ test('Guarda Elemental II aumenta a absorção indicada sem reduzir o custo ou a
 for(const [phase,uses,radius] of [[1,2,48],[2,2,48],[2,3,76]])test('Ancião · área de '+radius+' px da fase '+phase+' coincide com o impacto',()=>{
   function contact(offset){
     const s=E.novo();A.preview(s,'enemies','enemy_draconic_elder');
-    const a=s.adv,e=a.visited[a.run+'-100'].enemies[0];
+    const a=s.adv,room=a.visited[a.run+'-100'],e=room.enemies[0];
+    // Uma armadilha aleatória no ponto de medição não faz parte do golpe.
+    room.trap=false;
     Object.assign(e,{elderPhase:phase,phase,uses,x:s.x+36/3072,y:s.y,pressureReady:999});
     a.grace=0;A.tick(s,.05);
     const p=e.pending;

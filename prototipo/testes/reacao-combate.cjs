@@ -1,6 +1,6 @@
 'use strict';
 // O relógio aqui conta observações de 100 ms. O controlador não recebe estado do jogo.
-function player(seed,slow=false){
+function player(seed,slow=false,preferDodge=false){
   let state=seed>>>0;
   function random(){
     state=(Math.imul(state,1664525)+1013904223)>>>0;
@@ -27,8 +27,9 @@ function player(seed,slow=false){
         if(random()<(slow ? .12 : .06)){stats.missed++;continue}
         const latency=2+Number(random()<.5)+Number(random()<.5)+Number(slow);
         stats.latency+=latency;
-        const guard=shape===0||shape===8;
-        const guess=memory.get(art)??(guard?6:shape===1||shape===2?7:9);
+        const melee=shape===0||shape===8;
+        const guard=melee&&!preferDodge;
+        const guess=memory.get(art)??(melee?6:shape===1||shape===2?7:9);
         const error=Math.floor(random()*4)-2;
         windup={art,start:now,window:guard?5:3};
         plan={when:now+Math.max(latency,guess-(guard?1:2)+error),guard};

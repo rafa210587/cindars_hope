@@ -27,7 +27,7 @@ test('cinco ataques com alvo respeitam o mesmo intervalo e só gastam vigor no c
 });
 
 test('a cadência combina Destreza e duas lâminas uma vez e preserva o custo por ataque',()=>{
-  for(const [dex,rank,offhand,bonus] of [[0,0,false,0],[10,0,false,.04],[30,3,true,.42],[60,3,true,.42],[0,3,false,0]]){
+  for(const [dex,rank,offhand,bonus] of [[0,0,false,0],[10,0,false,.05],[30,3,true,.42],[60,3,true,.472],[0,3,false,0]]){
     const s=E.novo();A.preset(s,'av-cave');const a=s.adv;
     a.attributes={dexterity:dex};a.ranks.melee_dual_wield_flow=rank;
     if(offhand){a.left='weapon_sword_steel';a.durability[a.left]=50;}

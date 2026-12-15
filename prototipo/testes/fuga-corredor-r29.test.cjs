@@ -17,7 +17,9 @@ function trial(){
 test('esquiva passa pelos dois corpos e pousa antes de um terceiro que ocupa o destino',()=>{
   const {s,f,x,y}=trial();Object.assign(f.enemies[2],{x,y:y-51/2048});
   assert.match(A.act(s,'av:dodge'),/Esquiva/);const travel=(y-s.y)*2048;
-  assert.ok(travel>26&&travel<43);assert.ok(f.enemies.every(e=>P.separado(s,e)));assert.equal(s.energy,6);
+  assert.ok(travel>26&&travel<43);assert.ok(f.enemies.every(e=>P.separado(s,e)));
+  assert.equal(s.adv.attributes.breath,8);
+  assert.ok(Math.abs(s.energy-(12-6*(1-.2*.04/.19)))<1e-8);
 });
 test('esquiva preserva a parede sul e o bloqueio de um chefe',()=>{
   const wall=trial();wall.s.adv.heading='down';assert.match(A.act(wall.s,'av:dodge'),/Esquiva/);

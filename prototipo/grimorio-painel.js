@@ -232,7 +232,8 @@ function sheet(d,q){
    label.textContent=key;tr.append(label,String(value));table.append(tr);
  }
  function note(text){const el=document.createElement('small');el.textContent=text;table.append(el)}
- $('effect').textContent=d.effect.replace(/\{([^}]+)\}/g,(_,list)=>list.split('|')[q-1]);
+ $('effect').textContent=d.effect.replace(/\{([^}]+)\}( s\b)?/g,(_,list,unit)=>
+   unit&&p.seconds?fmt(p.seconds)+unit:list.split('|')[q-1]+(unit||''));
  if(!d.fx){
    row('Passiva','Sem custo ou recarga');
    const triggered=['C19','C22','D19','D22','M17','M19','M22'].includes(id);
@@ -258,7 +259,8 @@ function sheet(d,q){
  if(p.count>1)row('Sequência',p.count+' '+(id==='M24'?'meteoros':id==='S21'?'pulsos':'impactos')+' em '+fmt(p.duration)+' s');
  if(d.damage||Grimorio.shield.has(id)||Grimorio.restore.has(id)||id==='S21'){
    const weapon=['arma corpo a corpo','arco','cajado ou varinha','','martelo'][d.k];
-   row('Escala com',['Força','Destreza','Inteligência','Constituição','Inteligência'][d.k]+(d.damage&&weapon?' + '+weapon:''));
+   const scale=d.k===0&&p.attribute==='dexterity'?fmt(AventuraDados.build.finesse*100)+'% da Destreza':['Força','Destreza','Inteligência','Constituição','Inteligência'][d.k];
+   row('Escala com',scale+(d.damage&&weapon?' + '+weapon:''));
  }
  if(['C01','C11','C16','C18','D01','D03','D06','D11','D13','D18','D24','M01','M03','M21','S08','O08'].includes(id))row('Alvo','Uma presa');
  else if(['M10','D16','O23'].includes(id))row('Alvos em cadeia',id==='M10'?4:3);
