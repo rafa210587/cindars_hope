@@ -19,8 +19,10 @@ test('preserva gestos de fase, reação, morte e poderes exclusivos fora da list
 
 function encounter(type,{uses=0,far=false,phase=1,tree=null,weapon=null,mirrorReady=0}={}){
   const s={scene:'cave',day:1,hour:8,gold:100,hp:100,energy:100,mana:100,level:1,xp:0,x:.5,y:.6,bag:{}};
-  av.init(s);av.view(s);
+  av.init(s);s.adv.world=713;av.view(s);
   const f=s.adv.visited['1-1'],e=f.enemies[0];
+  // O cenário de seleção a distância precisa de visão livre entre os dois atores.
+  if(far)f.terrain.mine.rows=f.terrain.mine.rows.map(row=>'.'.repeat(row.length));
   for(const other of f.enemies)other.hp=0;
   Object.assign(e,{type,boss:!!data.enemies[type]?.boss,hp:phase===1?90:phase===2?50:20,maxHp:100,
     phase,next:0,dead:false,uses,pending:null,reassembled:false,mirrorBuild:null,mirrorReady});
