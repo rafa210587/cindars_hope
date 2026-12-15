@@ -66,7 +66,7 @@ test('o pescador abissal arma a isca no 80, deixa sair da queda e expõe a mordi
   assert.equal(trial(type,'falha',{...options,distance:84,firstTick:true}),null);
   const fail=trial(type,'falha',options);
   assert.equal(fail.action,'action_deep_angler_special');assert.equal(fail.warn,.85);
-  assert.equal(fail.radius,24);assert.ok(fail.damage>=60&&fail.damage<=70);
+  assert.equal(fail.radius,24);assert.ok(fail.damage>=Math.round(60*1.144)&&fail.damage<=Math.round(70*1.144));
   assert.equal(trial(type,'costas',options).damage,fail.damage);
   assert.ok(trial(type,'guarda',options).damage<fail.damage);
   for(const response of ['esquiva','sair']){

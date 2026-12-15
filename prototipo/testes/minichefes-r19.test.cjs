@@ -47,7 +47,9 @@ test('esquiva lateral evita a investida e abre 3,5 s para punir o Senhor da Guer
 
 test('Executar dobra o dano bruto quando a vida fica abaixo de 30% e o corte é avisado',()=>{
   function strike(startHp,releaseHp){
-    const {s,e}=setup({offset:.010});s.hp=startHp;s.adv.barrier=60;
+    const {s,e}=setup({offset:.010});s.hp=startHp;
+    // A barreira deve comportar o golpe dobrado depois do bônus de profundidade.
+    const barrier=120;s.adv.barrier=barrier;
     tick(s,1);
     const telegraphed=!!e.pending?.execution;
     if(releaseHp!==undefined)s.hp=releaseHp;
@@ -55,7 +57,7 @@ test('Executar dobra o dano bruto quando a vida fica abaixo de 30% e o corte é 
     assert.equal(e.uses,1);
     const effect=A.effects(s).find(event=>event.kind==='release'&&event.actor===e.id);
     assert.equal(!!effect.execution,telegraphed);
-    return {telegraphed,absorbed:60-s.adv.barrier};
+    return {telegraphed,absorbed:barrier-s.adv.barrier};
   }
   const safe=strike(30),low=strike(29),lateWound=strike(30,29),healed=strike(29,35);
   assert.equal(safe.telegraphed,false);assert.equal(low.telegraphed,true);

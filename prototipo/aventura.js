@@ -56,6 +56,24 @@
   const caveWidth=1536*caveFloor.escala,caveHeight=1024*caveFloor.escala,caveTilePixels=16*caveFloor.escala;
   const dist = (a,b)=>Math.hypot((a.x-b.x)*caveWidth,(a.y-b.y)*caveHeight)/1280;
   const nextXp = n=>Math.round(60*n**1.5);
+  const fonteLevel=70;
+  const recommendedLevel=depth=>Math.min(76,Math.max(1,Math.round(depth*.75)));
+  // Cada combate perto da fronteira rende uma fração de nível. Acima da faixa
+  // permanece apenas a recompensa da espécie. Invocações não renovam o bônus.
+  function frontierXp(s,e){
+    if(!e.level||e.level<8||s.scene!=='cave'||s.adv.festivalMatch||/-(add\d|guardian-brood-|mite-)/.test(e.id))return 0;
+    const target=recommendedLevel(e.level),gap=target-s.level;
+    if(gap<0)return 0;
+    const weight=e.boss?5:e.eliteAffix||D.enemies[e.type].mini||D.enemies[e.type].elite?2:1;
+    return Math.round(weight*nextXp(Math.min(target,s.level+4))*Math.min(1,(gap+1)/3)/13);
+  }
+  function depthDefense(s,e){
+    if(!e.level||s.adv.festivalMatch||s.scene!=='cave')return 1;
+    const depth=num((e.level-10)/90,0,1);
+    const deficit=num((recommendedLevel(e.level)-s.level-3)/10,0,1);
+    const open=e.coreExposed>s.adv.clock||e.recoverUntil>s.adv.clock||e.postureStun>s.adv.clock;
+    return 1/(1+(depth*(e.boss?1.55:.95)+deficit*1.3)*(open?.48:1));
+  }
   const attributes=[
     ['strength','Força','Strength','Ataque físico','Physical attack'],
     ['dexterity','Destreza','Dexterity','Dano de armas de destreza e velocidade de ataque','Dexterity weapon damage and attack speed'],
@@ -819,9 +837,10 @@
     const a=s.adv,earned=Math.floor(s.level/2);
     if(earned>a.awarded){a.points+=earned-a.awarded;a.awarded=earned;}
   }
-  function rewardXp(s,amount) {
-    const earned=Math.round(amount*(1+(s.adv?.meals?.xp?.value||0)));
-    grim.reward(s,earned);
+  function rewardXp(s,amount,frontier=0) {
+    const factor=1+(s.adv?.meals?.xp?.value||0);
+    const earned=Math.round((amount+frontier)*factor);
+    grim.reward(s,Math.round(amount*factor));
     s.xp+=earned;
     while(s.level<100&&s.xp>=nextXp(s.level)){s.xp-=nextXp(s.level++);}
     syncPoints(s);
@@ -896,6 +915,10 @@
   function suffer(s,damage,element,enemyAttack=false,outcome=null,source=enemyAttack) {
     const a=s.adv;
     if(a.grace>a.clock)return 0;
+    // Golpes de criaturas profundas pressionam também a barreira. Não multiplica
+    // fome, armadilhas, efeitos periódicos ou dano de duelos da aldeia.
+    if(enemyAttack?.level&&s.scene==='cave'&&!a.festivalMatch)
+      damage=Math.round(damage*(1+.24*num((enemyAttack.level-50)/50,0,1)));
     if(a.spellBarrier){
       const absorbed=Math.min(a.spellBarrier.points,damage);
       a.spellBarrier.points-=absorbed;a.barrier-=absorbed;damage-=absorbed;
@@ -1121,6 +1144,7 @@
       if(e.type!=='enemy_glacier_maw'||a.floor>=40)
         raw*=e.pending?.pressure?(early?.20:.39):early?.39:.74;
     }
+    raw*=depthDefense(s,e);
     let critical=1,didCrit=spellCrit===true;
     if(art!=='periodic'){
       if(a.weaknessUntil>a.clock)raw*=.85;
@@ -1241,7 +1265,8 @@
     if(e.eliteAffix==='Volatile'||deathMoves[e.type])armDeathBlasts(s,floorState(s),e);
     a.kills[e.type]=(a.kills[e.type]||0)+1;a.target=null;
     const levelGap=(e.level||a.floor)-s.level;
-    const xp=rewardXp(s,(d.xp||10)*num(1+.08*levelGap,.25,2)*(magical?1+mark(s,'MagicXpPercent'):1));
+    const frontier=frontierXp(s,e);
+    const xp=rewardXp(s,(d.xp||10)*num(1+.08*levelGap,.25,2)*(magical?1+mark(s,'MagicXpPercent'):1),frontier);
     const lootRoll=rng(a.world+'|'+e.id+'|reward')();
     deliverLoot(s,e,lootRoll<modifier(s,'ExtraLootRollChance')+(d.faction?.includes('beast')?mark(s,'BeastDropPercent'):0),levelGap>-15);
     if(e.boss){
@@ -3283,7 +3308,7 @@
       case 'ascent':case 'descent':{
         if(s.scene!=='cave')return [];
         const f=floorState(s),boss=f.enemies.find(e=>e.boss&&e.hp>0);
-        if(area==='descent')return [A('down','Descer ao andar '+Math.min(101,a.floor+1),'Explorar a próxima câmara',a.floor>=101?'Último andar':boss?'Derrote o guardião':a.floor===100&&(!a.gate||!a.fragments.includes('life'))?'Requer o Fragmento da Vida e o guardião derrotado':'')];
+        if(area==='descent')return [A('down','Descer ao andar '+Math.min(101,a.floor+1),`Nível recomendado: ${recommendedLevel(a.floor+1)} · Seu nível: ${s.level}`,a.floor>=101?'Último andar':boss?'Derrote o guardião':a.floor===100&&(!a.gate||!a.fragments.includes('life'))?'Requer o Fragmento da Vida e o guardião derrotado':a.floor===100&&s.level<fonteLevel&&!a.visited[a.run+'-101']?'A Fonte exige nível '+fonteLevel+'. Enfrente criaturas nos andares 90 a 100.':'')];
         const landing=caveFloor.patamar('ascent'),atExit=Math.hypot((s.x-landing.x)*caveWidth,(s.y-landing.y)*caveHeight)<=64&&sight(s,s,landing);
         const exitReason=atExit?'':'Aproxime-se da escada de saída.';
         rows.push(A('up',a.floor===1?'Sair para a fazenda':'Subir ao andar '+(a.floor-1),'O estado do andar fica salvo',a.floor===1?exitReason:''));
@@ -4107,7 +4132,7 @@
       return forward.sort((a,b)=>dist(s,a)-dist(s,b))[0]||freeAim(s,range/1280);
     }
   };
-  const api={grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
+  const api={recommendedLevel,frontierXp,depthDefense,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
     companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
   api.visualMove=id=>{
     if(id==='status_frenzy')return {kind:4,element:'arcane'};

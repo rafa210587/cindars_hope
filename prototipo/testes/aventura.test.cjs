@@ -253,7 +253,8 @@ test('campanhaComTodosOsFragmentosEAtoFinal',()=>{
   for(let floor=1;floor<=101;floor++){
     assert.equal(s.adv.floor,floor);
     for(let boss;(boss=av.view(s).enemies.find(x=>x.boss));){
-      // Esta bancada percorre os gates desde o nível 1 e inicia cada encontro com a espada íntegra.
+      // A bancada de marcos abstrai os combates comuns. A jornada mede o XP sem concessões.
+      while(s.level<av.recommendedLevel(floor))av.rewardXp(s,av.nextXp(s.level)-s.xp);
       s.adv.durability.weapon_sword_iron=d.weapons.weapon_sword_iron.durability;
       while(enabled(s,'character','av:attribute:strength'))av.act(s,'av:attribute:strength');
       s.adv.grace=s.adv.clock+60;
@@ -479,4 +480,31 @@ test('rituais da Fonte recuperam a barreira e preservam a proteção que já sup
     av.act(s,'av:purify');assert.equal(s.adv.barrier,afterMinor);assert.equal(s.hp,30);
     av.act(s,'av:purifyPlus');assert.equal(s.adv.barrier,afterAdvanced);assert.equal(s.hp,av.limits(s).hp);
   }
+});
+
+test('primeira entrada na Fonte exige nível 70, guardião e Vida, sem bloquear retornos',()=>{
+ const s=game();av.preset(s,'av-100');const a=s.adv;
+ const elder=a.visited['1-100'].enemies.find(e=>e.boss);
+ s.level=80;assert.equal(enabled(s,'descent','av:down'),false);
+ elder.hp=0;a.gate=true;s.level=69;
+ assert.match(av.act(s,'av:down'),/nível 70/);
+ assert.equal(a.floor,100);assert.equal(a.visited['1-101'],undefined);
+ s.level=70;av.act(s,'av:down');assert.equal(a.floor,101);
+ av.act(s,'av:up');s.level=60;
+ const old=json(s);av.act(old,'av:down');assert.equal(old.adv.floor,101);
+});
+test('defesa por profundidade, preparação, abertura e XP sem bônus para invocações',()=>{
+ const s=game(),e={type:'enemy_cave_bat',level:90,id:'1-90-e0'};
+ s.level=68;
+ assert.equal(av.recommendedLevel(100),75);
+ const base=av.depthDefense(s,e);
+ assert.ok(base<av.depthDefense(s,{...e,level:50}));
+ assert.ok(av.depthDefense(s,{...e,boss:true})<base);
+ assert.ok(av.depthDefense(s,{...e,coreExposed:1})>base);
+ assert.ok(av.frontierXp(s,e)>0);
+ for(const suffix of ['-add3-0','-guardian-brood-1','-mite-1'])
+   assert.equal(av.frontierXp(s,{...e,id:e.id+suffix}),0);
+ s.level=78;assert.equal(av.frontierXp(s,e),0);
+ s.level=48;assert.ok(av.depthDefense(s,e)<base);
+ s.adv.festivalMatch={};assert.equal(av.frontierXp(s,e),0);assert.equal(av.depthDefense(s,e),1);
 });

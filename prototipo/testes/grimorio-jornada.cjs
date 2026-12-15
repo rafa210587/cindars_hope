@@ -6,7 +6,7 @@ const assert=require('node:assert/strict'), A=require('../aventura'),V=require('
 let s=E.novo(),a=s.adv;
 a.world=713;
 const key=process.argv[3]||'solo',duo=key!=='solo',group=require('../grupo-campanha');
-const result={key,repairs:0,rests:0,ticks:0,hurt:0,skills:0,bosses:{},endings:{}};
+const result={key,stages:{}, repairs:0,rests:0,ticks:0,hurt:0,skills:0,bosses:{},endings:{}};
 const log=process.argv[3]?()=>{}:console.log;
 if(duo){
  // Isole a composição desde o primeiro andar, com confiança prévia e equipamento igual.
@@ -105,16 +105,19 @@ function fight(e){
 E.tempo(s,2);s.scene='town';log('Mercado',V.act(s,'v:market:buy:item_seed_wheat'),s.gold);enter();
 for(let depth=1;depth<=101;depth++){
  assert.equal(a.floor,depth);train();
+ if(depth%10===0||depth===101)result.stages[depth]=[s.level,result.ticks,kills];
  const f=floor();
  let fights=0;
  // Na Fonte há três guardiões consecutivos. Reserve o mesmo orçamento para cada um.
- while(fights++<(depth===101?120:40)){
-   const foes=f.enemies.filter(e=>e.hp>0&&!e.sealed&&!e.hidden);
+ const skipped=new Set();
+ while(fights++<(depth===101?240:100)){
+   const foes=f.enemies.filter(e=>e.hp>0&&!e.sealed&&!e.hidden&&!skipped.has(e.id));
    const boss=foes.find(e=>e.boss);
    const e=boss||foes.sort((l,r)=>l.hp-r.hp)[0];
-   if(!e||(!boss&&depth===101)||(!boss&&s.level>=2&&fights>(+process.argv[2]||8)))break;
+   if(!e||(!boss&&depth===101)||(!boss&&s.level>=(process.argv.includes('direto')?2:Math.max(2,A.recommendedLevel(depth)))&&fights>(+process.argv[2]||8)))break;
    if(s.hp<Math.max(89,A.limits(s).hp*.85)||s.mana<30)rest();
-   if(!fight(e)&&!boss&&fights>=3)break;
+   const before=e.hp;
+   if(!fight(e)&&!boss&&before===e.hp)skipped.add(e.id);
  }
  if(a.carried.length){
    const id=a.carried[0];surface();s.scene='town';log(depth,act('integrate:'+id));enter();
@@ -137,13 +140,13 @@ for(const choice of ['protect','seal','use']){
  const start=result.ticks;
  act('ending:'+choice);act('confirmEnding');assert.equal(a.ending,choice);
  log(choice,act('aftermath'),act('ithryndor'));
- for(let j=0;j<100&&!a.branchDone;j++){
+ for(let j=0;j<180&&!a.branchDone;j++){
    const boss=floor().enemies.find(e=>e.type==='boss_ithryndor'&&e.hp>0);
    assert.ok(boss,'Ithryndor');
    if(s.hp<A.limits(s).hp*.85||s.mana<30)rest();
    fight(boss);
  }
  assert.ok(a.branchDone,choice);log('Concluído',choice,s.hp,s.level);
- result.endings[choice]=result.ticks-start;
+ result.endings[choice]=result.ticks-start;result[choice]=s.level;
 }
 if(process.argv[3])console.log(JSON.stringify(result));
