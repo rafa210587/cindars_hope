@@ -4,6 +4,10 @@
 
 ## Objetivo e decisões
 
+### Revisão solicitada por Rafa · espada e consumo de poções
+
+Reduzir a vantagem da espada de Força e a dependência de cura consumível. Calibrar a parcela plana da Força na espada de uma mão e a recuperação de vida por vitória sobre inimigos regulares. Preservar progressão de XP, atributos das demais armas, tempos das poções e janelas de defesa. Excluir da recuperação duelos, ilusões, invocações e lutas de chefe. Comparar as mesmas 15 sementes das quatro distribuições da rodada G, reação humana simulada e sem alterar o controlador entre rodadas. Registrar chegadas, vitórias, consumo e descansos para identificar substituições de custo. Critério de aceite conjunto com os testes do protótipo e comparação das campanhas.
+
 Um herói pode combinar árvores, atributos e equipamento sem escolher uma classe. O custo de especializar é o ponto que deixa de ser gasto em outra área. Um ponto por nível a partir do segundo, até 99. A ficha mostra o valor inicial 1, as tabelas contam só investimentos. Preservar XP, desbloqueios, equipamentos, 120 talentos e os nove talentos fixos de cada companheiro. Não alterar geração da caverna, snapshots, dano dos inimigos ou regras de recrutamento.
 
 Revisão aprovada em 15/12/2026. A caminhada ganha até 45% por Destreza. Fora da caverna, multiplicar a velocidade por 1,20 uma vez, inclusive sem investimento. Sem peso ou outros efeitos, o máximo de caminhada na superfície é 174% da base anterior. Preservar cadência, crítico, esquiva e curvas dos demais atributos. Comparar as três especializações com uma espada ágil nas mesmas sementes, com reação simulada.
@@ -88,3 +92,23 @@ A saída de XP é a do protótipo. O tempo depende do roteiro, dos encontros e d
 Implementado no protótipo e na campanha de navegador. Critério conjunto de aceite para AC1–AC4 conforme [relatório de estilos](../../prototipo/testes/estilos-combate.md), com suíte de regressão sem falhas, investimento persistido nas duas larguras, comparação de campanhas e confirmação humana dos controles.
 
 Passaram 1.047 testes na pasta compartilhada, 91 testes focados na cópia isolada e a ficha no Chromium. Das 120 campanhas finais, 25 venceram nos níveis 77 e 78. O consumo de poções, a dependência de Constituição, o valor de Vontade no suporte e a sensação de controle seguem em avaliação. Estado DEFERRED_TO_FINAL_HUMAN_VALIDATION. Sem promoção da spec. Unity fora do escopo.
+
+## Calibração de espada e cura · 15/12/2026
+
+Na espada de uma mão, os cinco primeiros pontos investidos em Força mantêm o bônus plano. Somar 35% do excedente, arredondado, à parcela inicial. Preservar a escala própria da arma. Com 50 pontos investidos, a espada de aço sem reforços passa de 99 para 70 de dano leve bruto. A espada pesada de pedra negra conserva o cálculo anterior.
+
+Cada vitória comum na caverna concede 20% dos PV máximos, sujeitos a modificadores de cura e limitados a 80% da vida total. A cura nunca reduz a vida. A ficha mostra a quantidade e o teto, o número verde indica o ganho efetivo. Sem bônus em duelos, contra ilusões, invocações, chefes e minichefes ou enquanto houver um chefe ou minichefe com ataque pendente ou a até 280 unidades de distância. Sem alteração de save.
+
+O [painel por semente](../../prototipo/evidencia/espada-e-pocoes.html) compara potG com bal6. O [CSV](../../prototipo/testes/espada-pocoes.csv) preserva a referência e 360 simulações novas. Usar os [comandos e limites da rota](../../prototipo/testes/controle-campanha.md). Cada rodada usa as mesmas 15 sementes, na ordem espada de Força, arqueiro, mago e espada ágil. As variantes bal1 a bal5 aplicam o redutor depois de 10 pontos. A primeira variante excluía o andar inteiro enquanto um chefe ou minichefe vivia. A partir de bal2, considera-se a ameaça próxima ou em preparação. De bal3 em diante aplicam-se também modificadores de cura.
+
+| Rodada | Força excedente | Cura e teto | Vitórias por estilo |
+|---|---|---|---|
+| potG | 100% | sem cura | 10 / 4 / 3 / 4 |
+| bal1 | 40% | 15% até 75% | 8 / 7 / 3 / 7 |
+| bal2 | 25% | 30% até 90% | 8 / 2 / 3 / 10 |
+| bal3 | 15% | 22% até 85% | 5 / 4 / 0 / 6 |
+| bal4 | 25% | 25% até 85% | 8 / 2 / 1 / 7 |
+| bal5 | 20% | 20% até 80% | 2 / 4 / 3 / 9 |
+| bal6 | 35% após 5 | 20% até 80% | 3 / 4 / 3 / 4 |
+
+Comparar doses e descansos apenas nos pares de mesma build e semente que chegaram ao andar 100 nas duas versões. As vitórias exigem integrar Esperança. A amostra usada na calibração não é uma validação independente. Na validação humana, comparar a espada de aço com 5 e 50 pontos, eliminar um inimigo comum a 40 e 75 PV de 100 e confirmar ganhos de 20 e 5 PV. Repetir com invocação de chefe e verificar ausência do bônus. Conferir a sensação de risco ao reservar as doses para os chefes. Mantido DEFERRED_TO_FINAL_HUMAN_VALIDATION.

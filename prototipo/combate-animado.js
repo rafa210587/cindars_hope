@@ -1030,7 +1030,15 @@
       const x=ev.x*W,y=ev.y*H-20,tx=ev.tx*W,ty=ev.ty*H-19;
       const family=element(ev.art||ev.kind,ev.element),col=palette[family];
       ctx.save();
-      if(ev.kind==='impact'||ev.kind==='deflect'){
+      if(ev.kind==='recovery'){
+        if(age<740&&!v?.hiddenHUD?.includes('damage')){
+          const k=age/740,top=y-34-k*18,label='+'+ev.amount+' PV';
+          ctx.globalAlpha*=Math.min(1,(1-k)*4);
+          ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.lineWidth=3;
+          ctx.strokeStyle='#10291f';ctx.fillStyle='#93ffc2';
+          ctx.strokeText(label,x,top);ctx.fillText(label,x,top);
+        }
+      }else if(ev.kind==='impact'||ev.kind==='deflect'){
         const playerHit=ev.target==='player',p=sat(age/530);
         if(ev.healed&&ev.art==='oathDrain'&&age<400){
           for(let i=0;i<3;i++){

@@ -1286,6 +1286,16 @@
     ritualDeath(s,e,true);
     if(e.eliteAffix==='Volatile'||deathMoves[e.type])armDeathBlasts(s,floorState(s),e);
     a.kills[e.type]=(a.kills[e.type]||0)+1;a.target=null;
+    if(s.scene==='cave'&&!a.dead&&s.hp>0&&!e.boss&&!d.boss&&!d.mini&&
+       !/-(?:mite-|guardian-brood-|add\d)/.test(e.id)&&!ritualHere(s)&&
+       !living(s).some(other=>(other.boss||D.enemies[other.type]?.mini)&&(other.pending||dist(s,other)*1280<=build.recovery.bossRadius))){
+      const hp=maxHP(a),{share,cap}=build.recovery;
+      const gain=Math.min(healingReceived(s,share*hp),Math.floor(cap*hp)-s.hp);
+      if(gain>0){
+        s.hp+=gain;
+        visual(s,'recovery',s,s,{amount:gain,delay});
+      }
+    }
     const levelGap=(e.level||a.floor)-s.level;
     const frontier=frontierXp(s,e);
     const xp=rewardXp(s,(d.xp||10)*num(1+.08*levelGap,.25,2)*(magical?1+mark(s,'MagicXpPercent'):1),frontier);
@@ -2917,7 +2927,10 @@
       const lower=Math.floor(bonus);
       scaling=Math.abs(bonus-lower-.5)<1e-8?lower+lower%2:Math.round(bonus);
     }
-    let damage=(intact?weaponDamage(id)*reinforced(a,id)+scaling+(skill||0):D.unarmed.damage)+1+invested(a,'strength')+offhand;
+    const str=invested(a,'strength'),balance=build.swordStrength;
+    const flat=id.startsWith('weapon_sword_')&&!w.two&&str>balance.full?
+      balance.full+Math.round((str-balance.full)*balance.extra):str;
+    let damage=(intact?weaponDamage(id)*reinforced(a,id)+scaling+(skill||0):D.unarmed.damage)+1+flat+offhand;
     // Os bônus planos não devem ser pagos em dobro pela cadência das duas adagas.
     if(paired(a))damage-=Math.round(.47*(scaling+invested(a,'strength')));
     if(ranged)damage+=arrows[arrow(s)?.split('_').pop()]||0;
@@ -2983,6 +2996,8 @@
     if(support.barrier) add('Magia','spellBarrier','Barreira da magia preparada',support.barrier);
     add('Magia','spellMana','Mana por conjuração',powerMana(s,a.spell,spell),'',true);
     add('Vitais','hp','Vida máxima',maxHP(a));
+    add('Vitais','victoryHp','Cura por vitória comum na caverna',healingReceived(s,build.recovery.share*maxHP(a)),' PV');
+    add('Vitais','victoryCap','Limite da cura por vitória',Math.floor(build.recovery.cap*maxHP(a)),' PV');
     add('Vitais','mana','Mana máxima',maxMana(a));
     add('Vitais','manaRegen','Recuperação de mana',manaRegen(a),'/s');
     add('Vitais','energy','Vigor máximo',maxEnergy(a));
