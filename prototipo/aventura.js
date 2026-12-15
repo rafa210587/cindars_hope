@@ -68,14 +68,17 @@
     return Math.round(weight*nextXp(Math.min(target,s.level+4))*Math.min(1,(gap+1)/3)/13);
   }
   const magicFocus=a=>/^weapon_(staff|wand)_/.test(a.right)&&usable(a,a.right);
-  function depthDefense(s,e,directMagic=false){
+  const guardOpen=(a,e)=>e.coreExposed>a.clock||e.recoverUntil>a.clock||e.postureStun>a.clock;
+  const longMark=(a,e,from)=>e.markedUntil>a.clock&&dist(from,e)*1280>build.archery.distance;
+  const swordLeech=id=>id?.startsWith('weapon_sword_')&&!D.weapons[id]?.two;
+  function depthDefense(s,e,directMagic=false,aimed=false){
     if(!e.level||s.adv.festivalMatch||s.scene!=='cave')return 1;
     const depth=num((e.level-10)/90,0,1);
-    const pierce=directMagic&&magicFocus(s.adv)?build.focusPierce:0;
+    const pierce=aimed?build.archery.pierce:directMagic&&magicFocus(s.adv)?build.focusPierce:0;
     const armor=(depth*(e.boss?1.55:.95)+depth*depth*(e.boss?.55:.45))*(1-pierce);
-    const open=e.coreExposed>s.adv.clock||e.recoverUntil>s.adv.clock||e.postureStun>s.adv.clock;
+    const open=guardOpen(s.adv,e);
     const scales=e.elderPhase&&!open?(e.elderPhase===2&&e.pending?.id==='pounce'?5.6:2.8):0;
-    const opening=pierce&&open&&e.boss?depth*build.focusOpening:0;
+    const opening=pierce&&open&&e.boss?depth*(aimed?build.archery.opening:build.focusOpening):0;
     return (1+opening)/(1+armor*(open?.48:1)+scales);
   }
   const attributes=[
@@ -286,7 +289,20 @@
   }
   const manaRegen=a=>D.baseManaRegen*(1+training(a,'willpower')*build.manaRegen+.08*(a.ranks.magic_quick_channel||0)+.15*cloak(a,6));
   const dodgeRecovery=(s,points=invested(s.adv,'dexterity'))=>Math.max(build.minDodge,curve(points,2)*(1+(armorProfile(s).dodge||0))*(1-.12*cloak(s.adv,2)));
-  const dodgeDistance=s=>54*weightFactor(s,'distance')*(crisisRank(s)?1.4:1);
+  function dodgeDistance(s){
+    const a=s.adv,base=54*weightFactor(s,'distance');
+    let factor=crisisRank(s)?1.4:1;
+    if(s.scene==='cave'&&a.kiteUntil>a.clock&&usable(a,a.right)&&D.weapons[a.right].type===4){
+      const foe=target(s);
+      if(foe?.markedUntil>a.clock&&sight(s,s,foe)){
+        const axis=direction(s),dx=(foe.x-s.x)*caveWidth,dy=(foe.y-s.y)*caveHeight;
+        // A diagonal mais próxima do passo lateral pode apontar até 22,5° para a presa.
+        if(axis.x*dx+axis.y*dy<=Math.sin(Math.PI/8)*Math.hypot(dx,dy)+1e-8)
+          factor=Math.max(factor,build.archery.stepFactor);
+      }
+    }
+    return base*factor;
+  }
   function blockFactor(s){
     const a=s.adv,shield=(shieldProfile(s).block||0)*reinforced(a,a.worn?.shield);
     const stability=.045*grim.rank(a,'C07')+modifier(s,'BlockStabilityPercent')+mark(s,'BlockStabilityPercent')+.10*defensivePieces(a,'echo')+.15*cloak(a,7);
@@ -765,6 +781,8 @@
   function view(s) {
     init(s); const a=s.adv,f=s.scene==='cave'?floorState(s):null;
     const enemies=(f?.enemies||[]).filter(e=>e.hp>0&&!e.sealed).map(e=>({...e,
+      ...(e.markedUntil>a.clock&&usable(a,a.right)&&D.weapons[a.right].type===4?
+        {shotCue:guardOpen(a,e)&&e.boss?'open':longMark(a,e,s)?'far':'near'}:{}),
       ...(e.gravityPullUntil>a.clock?{gravityRadiusPx:4*caveTilePixels}:{}),neutral:neutral(s,e),
       name:creatureName(e)+(witness(s,e)?' · Guarda do ritual':''),sprite:D.enemies[e.type].sprite||null}));
     const phase=archivistPhase(s);
@@ -1143,7 +1161,7 @@
       else if(school==='mace'&&e.pending&&gap<=32)raw*=1.15;
       else if(school==='sword'&&art==='weapon_sword_blackstone'&&attackStyle===':heavy'&&exposed)raw*=1.28;
       else if(school==='sword'&&a.battleRhythm?.charge)raw*=1.16;
-      else if(school==='bow'&&gap>105)raw*=1.24;
+      else if(school==='bow'&&gap>build.archery.distance)raw*=1.24;
       else if(school==='crossbow'&&e.pending)raw*=1.27;
       else if(school==='staff'&&exposed)raw*=1.40;
       else if(school==='wand'&&e.periodic&&Object.keys(e.periodic).length)raw*=1.25;
@@ -1173,7 +1191,8 @@
       if(e.type!=='enemy_glacier_maw'||a.floor>=40)
         raw*=e.pending?.pressure?(early?.20:.39):early?.39:.74;
     }
-    raw*=depthDefense(s,e,primary&&magical&&art!=='periodic');
+    const aimed=ranged&&e.markedUntil>a.clock&&(guardOpen(a,e)&&e.boss||longMark(a,e,sourcePoint||origin));
+    raw*=depthDefense(s,e,primary&&magical&&art!=='periodic',aimed);
     let critical=1,didCrit=spellCrit===true;
     if(art!=='periodic'){
       if(a.weaknessUntil>a.clock)raw*=.85;
@@ -1205,7 +1224,9 @@
     e.hp=Math.max(0,e.hp-dealt);
     if(gear.runes.includes('leech')&&s.hp<maxHP(a)){
       // Guarda apenas a fração da cura para que golpes rápidos também alimentem o sifão.
-      const drain=(a.leechCarry||0)+(before-e.hp)*.03*(1+modifier(s,'HealingReceivedPercent'));
+      const reduced=swordLeech(directWeapon)&&!didCrit&&attackStyle!==':heavy'&&!guardOpen(a,e);
+      const ratio=reduced?build.leech.sword:build.leech.base;
+      const drain=(a.leechCarry||0)+(before-e.hp)*ratio*(1+modifier(s,'HealingReceivedPercent'));
       s.hp=Math.min(maxHP(a),s.hp+Math.floor(drain));a.leechCarry=drain%1;
     }
     if(e.hp>0&&e.hp<before&&e.pending?.id==='doomVerse'&&art!=='periodic'){
@@ -1233,7 +1254,7 @@
     const impulse=attackStyle?(attackStyle===':heavy'?1.35:1)*(/hammer|axe|sword_blackstone/.test(art)?1.3:art.includes('dagger')?.55:1):1;
     visual(s,'impact',origin,e,{...sourcePoint,delay,resolved:!!attackStyle,force:impulse,
       art:art||status||'physical',amount:before-e.hp,critical:didCrit,down:e.hp===0,
-      creature:e.type,boss:e.boss,exposed:marked>1||e.wounded>a.clock});
+      creature:e.type,boss:e.boss,aimed,exposed:marked>1||e.wounded>a.clock});
     if(replica&&e.hp>0){
       const amount=Math.min(e.hp,replica);e.hp-=amount;
       visual(s,'impact',origin,e,{delay:delay+120,art:'echo',amount,down:!e.hp,creature:e.type,boss:e.boss});
@@ -2974,7 +2995,13 @@
     add('Magia','magicCritDamage','Dano crítico mágico',critDamage(a,true)*100,'%');
     add('Ataque','extraCrit','Bônus de dano crítico do colar',10*pendant(a,'kanthor'),'%');
     add('Ataque','echo','Réplica de dano',gear.runes.includes('echo')?25:0,'%');
-    add('Ataque','leech','Dano convertido em cura',gear.runes.includes('leech')?3:0,'%');
+    const siphon=gear.runes.includes('leech'),sword=swordLeech(atk.id);
+    add('Ataque','leech','Dano convertido em cura',siphon?100*(sword?build.leech.sword:build.leech.base):0,'%');
+    if(siphon&&sword)add('Ataque','leechFull','Sifão em crítico, pesado ou guarda aberta',100*build.leech.base,'%');
+    if(atk.ranged){
+      add('Ataque','aimPierce','Marca à distância ou na abertura · defesa de profundidade ignorada',100*build.archery.pierce,'%');
+      add('Ataque','aimOpening','Presa marcada · dano em abertura de chefe (máx.)',100*build.archery.opening,'%');
+    }
     if(atk.ranged)add('Ataque','arrows','Flechas disponíveis',arrowCount(s,arrow(s)));
     const ammo=a.worn?.ammo||(atk.ranged?arrow(s):null);
     if(ammo){
@@ -3940,7 +3967,7 @@
         s.energy-=stamina;
         const recovery=heavy?atk.heavyRecovery:atk.lightRecovery;
         a.cooldowns.weapon=a.clock+recovery;
-        a.attackStepUntil=Math.max(a.attackStepUntil||0,a.clock+(heavy?.40:.22));
+        a.attackStepUntil=Math.max(a.attackStepUntil||0,a.clock+(heavy?.40:ranged&&e?.markedUntil>a.clock?build.archery.lightStep:.22));
         if(intact)a.durability[a.right]=Math.max(0,a.durability[a.right]-(1-modifier(s,'ToolDurabilityPercent'))*(1-mark(s,'DurabilityLossReductionPercent')));
         const scale=heavy?atk.heavyScale+fraction*1.25:1;
         const ammo=ranged?arrow(s):null;

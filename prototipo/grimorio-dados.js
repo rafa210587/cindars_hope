@@ -162,7 +162,7 @@ globalThis.GrimorioDados={
     {
      "id": 1,
      "label": "Presa de Tandra",
-     "effect": "Marque uma presa por 8 s. Olhar de Tandra prolonga a marca.",
+     "effect": "Marque por 8 s. Olhar de Tandra prolonga a marca. Com arco, mantenha distância (verde) ou acerte a abertura do chefe (dourado) para perfurar a defesa. Após atirar, esquive de lado ou para trás em até 2 s para ir 50% mais longe.",
      "fx": true
     },
     {

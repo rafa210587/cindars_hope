@@ -86,6 +86,10 @@
       group='rune';active=current.runes.includes(cmd);
       const [weight,title,attack,defense]=mods[cmd];
       label=(active?'Remover ':'')+title;detail=(weapon?attack:defense)+' · '+weight+' pt'+(weight===1?'':'s');
+      if(cmd==='leech'&&weapon&&id.startsWith('weapon_sword_')&&!m.two){
+        const {base,sword}=globalThis.AventuraDados.build.leech;
+        detail=(100*sword).toLocaleString('pt-BR')+'% de cura · '+100*base+'% em crítico, pesado ou guarda aberta · '+weight+' pts';
+      }
       next.runes=active?current.runes.filter(r=>r!==cmd):[...current.runes,cmd];
     }else if(m?.group==='armor'&&has(dyes,cmd)){
       group='dye';[label,color]=dyes[cmd];detail='Cor da roupa · grátis';active=(a.dye||'default')===cmd;

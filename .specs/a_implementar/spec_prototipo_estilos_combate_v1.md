@@ -4,6 +4,15 @@
 
 ## Objetivo e decisões
 
+### Revisão aprovada · identidade de combate e forja
+
+- **Espada de uma mão com Sifão** recupera 1,5% do dano efetivo. Crítico, golpe pesado ou guarda aberta restauram a taxa de 3% uma única vez. Sem cura por vitória.
+- **Arco e besta** ignoram 35% da parcela de defesa de profundidade em presa marcada a mais de 105 unidades do disparo ou em chefe marcado com guarda aberta a qualquer distância. Nessa abertura o bônus de dano cresce linearmente de 0% no nível 10 do inimigo até 35% no 100. Abertura inclui recuperação, núcleo exposto e quebra de postura.
+- **Movimento** após tiro leve em alvo marcado, a penalidade dura 0,12 s. Nos dois segundos após disparar, com alvo marcado visível e arma utilizável, esquiva lateral ou para trás percorre até 81 unidades de base em vez de 54. Aplicar peso e colisão, conservar custo e 0,35 s de proteção. Usar o maior multiplicador entre crise e reposicionamento.
+- **Validação** em [ritmo de combate](../../prototipo/testes/ritmo-combate.md) e [campanhas individuais](../../prototipo/testes/ritmo-combate.csv). DEFERRED_TO_FINAL_HUMAN_VALIDATION para diversão e leitura da marca.
+
+Reduzir o sustento da espada de uma mão com Sifão ao repetir golpes comuns. Valorizar críticos, golpes pesados e janelas de vulnerabilidade. Preservar a pressão de postura da Força. Recompensar o arqueiro que marca a presa, abre distância e ataca durante a recuperação do alvo. Manter os bônus próprios de esquiva da Destreza e de magia com foco. Sem alterar os PV, as fases e a força dos ataques dos chefes, a experiência ou o custo de cura. Repetir as quatro distribuições e as três híbridas vitais com o mesmo controlador humano e as sementes do ensaio de críticos. Comparar custos, desempenho e riscos por estilo.
+
 ### Críticos aprovados · herói
 
 Destreza determina a chance de crítico de ataques físicos e magias ofensivas. Fôlego determina o multiplicador físico e Vontade o mágico. Força e Inteligência continuam na potência base. Interpolar linearmente os pontos investidos, com saturação em 75.

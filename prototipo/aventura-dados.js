@@ -13,6 +13,8 @@
       swordStrength:{full:5,extra:.35},
       bossHp:{first:110,elder:1080,finalFactor:1.25},
       focusPierce:.35,focusOpening:.75,
+      leech:{base:.03,sword:.015},
+      archery:{distance:105,pierce:.35,opening:.35,lightStep:.12,stepFactor:1.5},
       minDodge:.7,critCap:.50,critDamageCap:3,posture:.30,heavySaving:.15,stability:.20,
       staminaSaving:.20,staminaRegen:.30,manaSaving:.15,manaRegen:.30,elemental:.15,duration:.20,
       armor:{

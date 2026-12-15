@@ -1,0 +1,406 @@
+ensaio,build,semente,andar,nivel,desfecho,ultimo_impacto,pocoes,descansos,curas,passos_anciao,passos_trio,avisos,perdidos,cedo,tarde,bloqueios,esquivas,passos_latencia,reforco,atributos
+anterior,Agilidade,101,100,76,KO,action_draconic_elder_melee,356,116,0,349,,1176,71,175,129,0,916,3334,6,dexterity=38 constitution=25 strength=12
+anterior,Espada crítica vital,101,100,76,KO,action_draconic_elder_melee,354,124,0,,,1166,71,110,200,478,414,3303,6,dexterity=25 constitution=25 strength=13 breath=12
+anterior,Guerreiro,101,101,77,Fonte vencida,,340,121,0,256,762,1153,71,104,197,478,361,3265,6,strength=51 constitution=25
+anterior,Arco crítico vital,101,100,75,KO,pounce,364,100,0,99,,566,39,63,59,124,269,1611,6,dexterity=37 constitution=25 breath=12
+anterior,Arqueiro,101,100,75,KO,action_draconic_elder_melee,337,100,0,240,,533,39,62,48,106,252,1506,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,101,101,77,Fonte vencida,,346,105,0,1090,1714,993,62,121,98,202,590,2808,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+anterior,Mago,101,101,78,Fonte vencida,,305,91,0,1500,2052,944,61,136,90,187,580,2673,9,intelligence=51 constitution=25
+anterior,Agilidade,192,101,76,KO,echoBlade,331,117,0,289,580,1227,75,150,124,0,944,3436,6,dexterity=38 constitution=25 strength=12
+anterior,Espada crítica vital,192,100,76,recuo por vida baixa,,341,124,0,358,,1211,74,109,190,466,443,3394,6,dexterity=25 constitution=25 strength=13 breath=12
+anterior,Guerreiro,192,101,77,Fonte vencida,,310,106,0,181,781,1143,73,104,181,435,414,3189,6,strength=51 constitution=25
+anterior,Arco crítico vital,192,100,75,KO,pounce,351,97,0,535,,529,36,49,59,108,266,1467,6,dexterity=37 constitution=25 breath=12
+anterior,Arqueiro,192,100,75,KO,action_draconic_ashspitter_ember_cloud,360,92,0,252,,547,36,57,51,114,281,1522,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,192,100,76,KO,doomVerse,316,99,0,853,,948,62,88,104,202,556,2642,9,intelligence=25 constitution=25 dexterity=13 willpower=12
+anterior,Mago,192,101,77,Fonte vencida,,289,82,0,1031,2043,967,63,112,79,182,591,2695,9,intelligence=51 constitution=25
+anterior,Agilidade,202,100,75,KO,action_draconic_elder_kin_elder_breath,325,108,0,,,1196,86,159,110,0,897,3347,6,dexterity=37 constitution=25 strength=12
+anterior,Espada crítica vital,202,99,75,recuo por vida baixa,,343,121,0,,,1132,80,114,177,440,396,3166,6,dexterity=25 constitution=25 strength=12 breath=12
+anterior,Guerreiro,202,101,78,Fonte vencida,,323,113,0,192,730,1128,80,102,187,459,359,3153,6,strength=51 constitution=25
+anterior,Arco crítico vital,202,100,75,KO,pounce,336,94,0,443,,550,36,65,62,126,279,1554,6,dexterity=37 constitution=25 breath=12
+anterior,Arqueiro,202,90,68,KO,action_draconic_ashspitter_ember_cloud,245,66,0,,,435,26,59,46,92,207,1229,6,dexterity=45 constitution=22
+anterior,Magia crítica vital,202,101,78,Fonte vencida,,311,86,0,967,1676,938,66,102,85,165,589,2631,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+anterior,Mago,202,90,68,KO,heraldRift,219,74,0,,,682,44,87,73,154,403,1928,9,intelligence=45 constitution=22
+anterior,Agilidade,303,50,39,KO,action_cindershard_wyrm_special,86,30,0,,,460,28,64,68,0,331,1307,6,dexterity=19 constitution=13 strength=6
+anterior,Espada crítica vital,303,100,75,recuo por vida baixa,,367,124,0,164,,1152,66,105,192,498,380,3254,6,dexterity=25 constitution=25 strength=12 breath=12
+anterior,Guerreiro,303,101,77,Fonte vencida,,327,111,0,216,729,1140,64,115,209,469,366,3222,6,strength=51 constitution=25
+anterior,Arco crítico vital,303,90,68,KO,huskPulse,273,72,0,,,487,31,57,50,119,234,1377,6,dexterity=34 constitution=22 breath=11
+anterior,Arqueiro,303,100,75,KO,pounce,327,91,0,288,,525,32,62,57,115,259,1487,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,303,100,75,KO,pounce,303,94,0,569,,864,46,106,89,203,508,2466,9,intelligence=25 constitution=25 dexterity=12 willpower=12
+anterior,Mago,303,90,68,KO,heraldRift,229,66,0,,,692,37,90,84,149,408,1978,9,intelligence=45 constitution=22
+anterior,Agilidade,305,50,38,KO,action_cindershard_wyrm_special,79,26,0,,,473,23,53,62,0,344,1338,6,dexterity=19 constitution=12 strength=6
+anterior,Espada crítica vital,305,70,52,KO,action_corrupted_orc_champion_special,141,48,0,,,681,36,69,147,286,220,1932,6,dexterity=17 constitution=17 strength=9 breath=8
+anterior,Guerreiro,305,101,78,Fonte vencida,,322,111,0,205,914,1172,67,103,205,475,383,3304,6,strength=51 constitution=25
+anterior,Arco crítico vital,305,30,22,KO,action_frostbound_revenant_melee,23,7,0,,,90,4,5,14,21,39,254,6,dexterity=11 constitution=7 breath=3
+anterior,Arqueiro,305,100,75,KO,action_draconic_elder_kin_elder_breath,331,95,0,,,516,24,53,67,124,249,1470,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,305,90,68,KO,huskPulse,231,66,0,,,659,34,82,83,175,373,1870,9,intelligence=23 constitution=22 dexterity=11 willpower=11
+anterior,Mago,305,100,75,KO,action_draconic_elder_kin_elder_breath,264,76,0,,,829,47,94,97,172,497,2344,9,intelligence=49 constitution=25
+anterior,Agilidade,404,100,76,KO,pounce,345,112,0,308,,1205,70,144,139,0,925,3414,6,dexterity=38 constitution=25 strength=12
+anterior,Espada crítica vital,404,96,72,recuo por vida baixa,,326,118,0,,,1197,69,111,212,464,410,3392,6,dexterity=24 constitution=24 strength=12 breath=11
+anterior,Guerreiro,404,70,52,KO,action_corrupted_orc_champion_melee,135,47,0,,,666,33,62,140,288,187,1904,6,strength=34 constitution=17
+anterior,Arco crítico vital,404,100,76,KO,action_draconic_elder_melee,354,104,0,1060,,596,31,72,65,121,314,1698,6,dexterity=38 constitution=25 breath=12
+anterior,Arqueiro,404,90,68,KO,voidWyrmBreathBeam,254,68,0,,,503,25,54,58,117,255,1420,6,dexterity=45 constitution=22
+anterior,Magia crítica vital,404,70,53,KO,action_undead_lich_acolyte_ranged,108,33,0,,,418,21,57,43,75,262,1189,9,intelligence=18 constitution=17 dexterity=9 willpower=8
+anterior,Mago,404,101,77,KO,echoSpell,282,82,0,653,396,907,53,105,91,177,561,2568,9,intelligence=51 constitution=25
+anterior,Agilidade,441,100,75,KO,pounce,352,118,0,114,,1188,77,159,120,0,882,3306,6,dexterity=37 constitution=25 strength=12
+anterior,Espada crítica vital,441,97,73,recuo por vida baixa,,345,119,0,,,1139,75,104,218,491,368,3169,6,dexterity=24 constitution=24 strength=12 breath=12
+anterior,Guerreiro,441,101,77,Fonte vencida,,329,113,0,166,858,1148,75,92,174,459,382,3196,6,strength=51 constitution=25
+anterior,Arco crítico vital,441,101,77,Fonte vencida,,355,106,0,705,775,584,37,69,59,106,304,1616,6,dexterity=38 constitution=25 breath=12
+anterior,Arqueiro,441,100,75,KO,action_cindershard_wyrm_melee,337,95,0,678,,560,37,68,69,115,275,1544,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,441,101,78,Fonte vencida,,332,103,0,2409,2045,969,65,107,93,181,608,2684,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+anterior,Mago,441,50,38,KO,action_cindershard_wyrm_special,62,18,0,,,292,18,35,34,43,189,815,9,intelligence=25 constitution=12
+anterior,Agilidade,505,100,76,KO,action_draconic_elder_melee,306,104,0,50,,1211,74,146,134,0,923,3416,6,dexterity=38 constitution=25 strength=12
+anterior,Espada crítica vital,505,101,77,KO,echoBlade,359,114,0,192,629,1273,79,131,207,533,416,3589,6,dexterity=26 constitution=25 strength=13 breath=12
+anterior,Guerreiro,505,101,78,Fonte vencida,,313,106,0,391,706,1153,74,105,209,466,362,3236,6,strength=51 constitution=25
+anterior,Arco crítico vital,505,100,75,KO,pounce,344,95,0,531,,570,33,54,66,144,262,1615,6,dexterity=37 constitution=25 breath=12
+anterior,Arqueiro,505,100,75,KO,pounce,343,97,0,869,,552,33,63,57,124,276,1563,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,505,90,68,KO,huskPulse,230,71,0,,,735,44,90,100,180,414,2077,9,intelligence=23 constitution=22 dexterity=11 willpower=11
+anterior,Mago,505,81,62,KO,action_veilkin_witch_ranged,137,37,0,,,591,34,69,75,154,327,1674,9,intelligence=41 constitution=20
+anterior,Agilidade,528,100,76,KO,action_draconic_elder_melee,325,111,0,,,1229,78,176,111,0,920,3464,6,dexterity=38 constitution=25 strength=12
+anterior,Espada crítica vital,528,100,76,recuo por vida baixa,,336,124,0,299,,1208,75,121,190,470,419,3410,6,dexterity=25 constitution=25 strength=13 breath=12
+anterior,Guerreiro,528,100,76,KO,action_draconic_elder_kin_elder_breath,293,97,0,29,,1173,74,98,196,439,389,3313,6,strength=50 constitution=25
+anterior,Arco crítico vital,528,100,75,KO,pounce,335,97,0,509,,583,33,55,68,110,296,1638,6,dexterity=37 constitution=25 breath=12
+anterior,Arqueiro,528,50,37,KO,action_cindershard_wyrm_special,55,14,0,,,198,8,18,29,41,93,573,6,dexterity=24 constitution=12
+anterior,Magia crítica vital,528,101,78,Fonte vencida,,331,99,0,486,1773,929,61,129,74,157,596,2612,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+anterior,Mago,528,101,78,Fonte vencida,,299,88,0,724,1735,919,58,125,78,166,595,2587,9,intelligence=51 constitution=25
+anterior,Agilidade,606,100,76,KO,action_draconic_elder_kin_elder_breath,339,118,0,,,1124,83,144,121,0,862,3099,6,dexterity=38 constitution=25 strength=12
+anterior,Espada crítica vital,606,101,77,KO,echoBlade,359,126,0,237,695,1180,87,118,193,471,420,3248,6,dexterity=26 constitution=25 strength=13 breath=12
+anterior,Guerreiro,606,101,78,Fonte vencida,,311,105,0,155,755,1122,83,112,183,449,380,3093,6,strength=51 constitution=25
+anterior,Arco crítico vital,606,100,75,KO,pounce,322,87,0,194,,499,36,59,62,122,227,1383,6,dexterity=37 constitution=25 breath=12
+anterior,Arqueiro,606,100,75,KO,pounce,324,91,0,241,,499,36,53,60,115,229,1383,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,606,101,78,Fonte vencida,,317,94,0,1628,1588,887,68,103,99,170,534,2446,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+anterior,Mago,606,90,69,KO,huskPulse,220,66,0,,,643,47,79,78,133,369,1782,9,intelligence=45 constitution=23
+anterior,Agilidade,707,40,30,KO,action_frost_wisp_melee,54,14,0,,,363,25,52,58,0,279,1017,6,dexterity=14 constitution=10 strength=5
+anterior,Espada crítica vital,707,100,75,KO,pounce,354,120,0,277,,1234,78,108,216,491,437,3461,6,dexterity=25 constitution=25 strength=12 breath=12
+anterior,Guerreiro,707,101,77,Fonte vencida,,316,108,0,211,864,1225,78,112,212,480,440,3433,6,strength=51 constitution=25
+anterior,Arco crítico vital,707,50,38,KO,action_orc_berserker_special,62,15,0,,,160,15,21,21,34,67,432,6,dexterity=19 constitution=12 breath=6
+anterior,Arqueiro,707,100,75,KO,pounce,327,91,0,138,,540,35,58,66,113,275,1510,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,707,63,47,KO,action_corrupted_orc_champion_special,95,26,0,,,338,22,42,41,76,190,953,9,intelligence=16 constitution=15 dexterity=8 willpower=7
+anterior,Mago,707,90,68,KO,action_draconic_ashspitter_ember_cloud,215,64,0,,,693,49,77,71,153,379,1926,9,intelligence=45 constitution=22
+anterior,Agilidade,713,101,77,Fonte vencida,,337,109,0,227,856,1258,70,170,125,0,992,3545,6,dexterity=38 constitution=25 strength=13
+anterior,Espada crítica vital,713,101,77,KO,doomVerse,356,119,0,662,405,1296,72,112,208,501,483,3651,6,dexterity=26 constitution=25 strength=13 breath=12
+anterior,Guerreiro,713,40,29,KO,action_glacier_maw_melee,44,15,0,,,346,15,32,81,131,117,1009,6,strength=19 constitution=9
+anterior,Arco crítico vital,713,90,67,KO,huskPulse,259,67,0,,,481,26,51,62,102,229,1374,6,dexterity=33 constitution=22 breath=11
+anterior,Arqueiro,713,100,75,KO,pounce,349,95,0,393,,599,35,57,80,128,313,1703,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,713,101,77,Fonte vencida,,319,110,0,1311,1816,958,54,108,113,178,610,2701,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+anterior,Mago,713,101,77,Fonte vencida,,298,93,0,575,1788,936,52,94,106,202,563,2643,9,intelligence=51 constitution=25
+anterior,Agilidade,808,101,77,KO,echoBlade,353,116,0,297,579,1205,78,152,131,0,917,3397,6,dexterity=38 constitution=25 strength=13
+anterior,Espada crítica vital,808,30,23,KO,action_rimelock_colossus_melee,40,12,0,,,275,18,29,51,104,87,769,6,dexterity=8 constitution=7 strength=4 breath=3
+anterior,Guerreiro,808,101,78,Fonte vencida,,304,112,0,138,625,1167,76,94,202,459,386,3288,6,strength=51 constitution=25
+anterior,Arco crítico vital,808,101,77,Fonte vencida,,352,97,0,378,485,595,38,55,54,106,310,1677,6,dexterity=38 constitution=25 breath=13
+anterior,Arqueiro,808,100,75,KO,action_draconic_elder_melee,334,93,0,215,,537,35,53,56,101,272,1516,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,808,90,68,KO,huskPulse,228,63,0,,,771,49,80,88,164,453,2178,9,intelligence=23 constitution=22 dexterity=11 willpower=11
+anterior,Mago,808,100,75,KO,pounce,257,77,0,424,,939,64,101,106,180,575,2629,9,intelligence=49 constitution=25
+anterior,Agilidade,907,101,78,Fonte vencida,,343,109,0,152,992,1182,77,161,115,0,900,3330,6,dexterity=38 constitution=25 strength=13
+anterior,Espada crítica vital,907,100,75,KO,pounce,331,108,0,168,,1177,77,124,181,462,425,3314,6,dexterity=25 constitution=25 strength=12 breath=12
+anterior,Guerreiro,907,101,78,Fonte vencida,,285,102,0,167,763,1102,71,113,172,432,354,3108,6,strength=51 constitution=25
+anterior,Arco crítico vital,907,100,75,KO,action_draconic_elder_melee,317,90,0,391,,536,35,63,40,98,284,1500,6,dexterity=37 constitution=25 breath=12
+anterior,Arqueiro,907,100,75,KO,acolyteVoidLitany,304,85,0,76,,488,32,58,37,84,274,1369,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,907,80,61,KO,phaseBackstab,145,41,0,,,545,36,87,63,126,306,1525,9,intelligence=20 constitution=20 dexterity=10 willpower=10
+anterior,Mago,907,100,75,KO,pounce,248,75,0,447,,855,54,111,81,166,524,2414,9,intelligence=49 constitution=25
+anterior,Agilidade,909,101,78,Fonte vencida,,350,115,0,202,888,1222,62,166,133,0,950,3500,6,dexterity=38 constitution=25 strength=13
+anterior,Espada crítica vital,909,30,22,KO,action_glacier_tick_melee,41,14,0,,,327,14,39,81,128,115,969,6,dexterity=7 constitution=7 strength=4 breath=3
+anterior,Guerreiro,909,101,78,Fonte vencida,,320,110,0,396,712,1176,59,102,208,469,402,3379,6,strength=51 constitution=25
+anterior,Arco crítico vital,909,100,75,KO,pounce,328,88,0,167,,560,31,56,56,103,286,1614,6,dexterity=37 constitution=25 breath=12
+anterior,Arqueiro,909,100,75,KO,action_gravelborn_twins_melee,326,88,0,,,533,30,54,61,115,258,1536,6,dexterity=49 constitution=25
+anterior,Magia crítica vital,909,50,38,KO,action_cindershard_wyrm_special,75,23,0,,,298,13,38,26,37,194,885,9,intelligence=13 constitution=12 dexterity=6 willpower=6
+anterior,Mago,909,101,77,KO,echoSpell,276,82,0,1319,867,876,49,104,88,191,546,2508,9,intelligence=51 constitution=25
+anterior_tatico,Arco crítico vital,101,101,77,Fonte vencida,,338,93,118,681,736,580,40,87,41,0,428,1651,6,dexterity=38 constitution=25 breath=13
+anterior_tatico,Arqueiro,101,90,68,KO,voidWyrmBreathBeam,226,62,93,,,421,33,57,34,0,302,1178,6,dexterity=45 constitution=22
+anterior_tatico,Arco crítico vital,192,100,75,KO,action_draconic_elder_melee,315,89,112,548,,548,36,67,43,0,388,1525,6,dexterity=37 constitution=25 breath=12
+anterior_tatico,Arqueiro,192,101,77,Fonte vencida,,337,92,105,409,665,558,36,75,34,0,422,1556,6,dexterity=51 constitution=25
+anterior_tatico,Arco crítico vital,202,100,75,KO,action_draconic_ashspitter_ember_cloud,295,81,110,442,,522,34,75,34,0,379,1470,6,dexterity=37 constitution=25 breath=12
+anterior_tatico,Arqueiro,202,100,75,KO,pounce,286,83,111,312,,503,33,74,35,0,353,1414,6,dexterity=49 constitution=25
+anterior_tatico,Arco crítico vital,303,75,57,KO,action_meteor_ooze_king_special,128,33,63,,,320,18,43,26,0,225,914,6,dexterity=28 constitution=19 breath=9
+anterior_tatico,Arqueiro,303,100,75,KO,action_cracked_bone_bone_swing,288,82,114,190,,495,31,64,38,0,363,1401,6,dexterity=49 constitution=25
+anterior_tatico,Arco crítico vital,305,90,68,KO,huskPulse,229,64,115,,,409,20,62,43,0,298,1154,6,dexterity=34 constitution=22 breath=11
+anterior_tatico,Arqueiro,305,100,75,KO,doomVerse,288,87,96,,,506,24,71,43,0,392,1435,6,dexterity=49 constitution=25
+anterior_tatico,Arco crítico vital,404,101,77,Fonte vencida,,319,95,124,331,526,592,31,83,41,0,437,1686,6,dexterity=38 constitution=25 breath=13
+anterior_tatico,Arqueiro,404,100,75,KO,pounce,288,85,119,185,,547,30,80,39,0,393,1542,6,dexterity=49 constitution=25
+anterior_tatico,Arco crítico vital,441,100,74,KO,pounce,300,83,118,35,,500,33,76,49,0,343,1383,6,dexterity=37 constitution=24 breath=12
+anterior_tatico,Arqueiro,441,100,75,KO,pounce,287,83,102,172,,531,35,76,51,0,392,1469,6,dexterity=49 constitution=25
+anterior_tatico,Arco crítico vital,505,101,77,KO,litany,331,87,111,445,603,563,33,88,41,0,414,1599,6,dexterity=38 constitution=25 breath=13
+anterior_tatico,Arqueiro,505,90,68,KO,action_draconic_ashspitter_ember_cloud,223,58,83,,,451,22,54,42,0,335,1294,6,dexterity=45 constitution=22
+anterior_tatico,Arco crítico vital,528,100,75,KO,action_draconic_elder_kin_elder_breath,299,80,114,154,,569,32,75,42,0,413,1601,6,dexterity=37 constitution=25 breath=12
+anterior_tatico,Arqueiro,528,100,75,KO,action_corrupt_pseudowyrm_ranged,289,82,108,58,,527,30,63,49,0,386,1481,6,dexterity=49 constitution=25
+anterior_tatico,Arco crítico vital,606,101,77,Fonte vencida,,305,82,105,257,766,500,36,76,43,0,356,1385,6,dexterity=38 constitution=25 breath=13
+anterior_tatico,Arqueiro,606,100,75,KO,action_draconic_elder_melee,296,84,93,160,,508,37,78,40,0,337,1407,6,dexterity=49 constitution=25
+anterior_tatico,Arco crítico vital,707,101,77,Fonte vencida,,307,85,119,285,743,558,36,79,52,0,411,1562,6,dexterity=38 constitution=25 breath=13
+anterior_tatico,Arqueiro,707,101,77,Fonte vencida,,305,86,112,553,723,554,36,84,43,0,413,1551,6,dexterity=51 constitution=25
+anterior_tatico,Arco crítico vital,713,90,67,KO,huskPulse,232,58,121,,,447,23,59,45,0,329,1285,6,dexterity=33 constitution=22 breath=11
+anterior_tatico,Arqueiro,713,100,75,KO,pounce,302,80,108,317,,585,34,67,48,0,415,1668,6,dexterity=49 constitution=25
+anterior_tatico,Arco crítico vital,808,101,77,Fonte vencida,,328,93,118,409,730,560,36,67,45,0,401,1580,6,dexterity=38 constitution=25 breath=13
+anterior_tatico,Arqueiro,808,101,77,Fonte vencida,,322,91,108,982,656,575,36,73,38,0,420,1624,6,dexterity=51 constitution=25
+anterior_tatico,Arco crítico vital,907,101,77,Fonte vencida,,297,80,138,377,661,559,36,79,40,0,410,1569,6,dexterity=38 constitution=25 breath=13
+anterior_tatico,Arqueiro,907,100,75,KO,action_draconic_elder_kin_elder_breath,277,77,106,184,,527,35,76,31,0,365,1473,6,dexterity=49 constitution=25
+anterior_tatico,Arco crítico vital,909,100,75,KO,doomVerse,298,77,117,28,,523,28,70,36,0,365,1514,6,dexterity=37 constitution=25 breath=12
+anterior_tatico,Arqueiro,909,30,22,KO,action_glacier_tick_melee,16,5,28,,,86,2,12,10,0,58,250,6,dexterity=14 constitution=7
+anterior_tatico,Espada crítica vital,101,100,75,KO,action_draconic_elder_melee,335,111,78,,,1173,71,150,126,0,905,3324,6,dexterity=25 constitution=25 strength=12 breath=12
+anterior_tatico,Espada crítica vital,192,100,76,KO,action_draconic_elder_melee,315,105,82,,,1205,74,148,110,0,915,3377,6,dexterity=25 constitution=25 strength=12 breath=12
+anterior_tatico,Espada crítica vital,202,101,78,Fonte vencida,,336,119,88,239,1008,1224,86,169,118,0,926,3432,6,dexterity=26 constitution=25 strength=13 breath=12
+anterior_tatico,Espada crítica vital,303,101,77,Fonte vencida,,333,116,72,225,1069,1205,70,151,112,0,918,3398,6,dexterity=26 constitution=25 strength=13 breath=12
+anterior_tatico,Espada crítica vital,305,101,78,Fonte vencida,,336,110,76,377,1080,1271,72,161,129,0,953,3576,6,dexterity=26 constitution=25 strength=13 breath=12
+anterior_tatico,Espada crítica vital,404,100,76,KO,action_draconic_elder_kin_elder_breath,324,105,75,49,,1207,71,151,123,0,903,3417,6,dexterity=25 constitution=25 strength=13 breath=12
+anterior_tatico,Espada crítica vital,441,101,77,Fonte vencida,,341,113,98,421,1051,1223,79,164,121,0,941,3407,6,dexterity=26 constitution=25 strength=13 breath=12
+anterior_tatico,Espada crítica vital,505,100,75,KO,action_draconic_elder_kin_elder_breath,297,96,87,,,1221,74,173,130,0,917,3444,6,dexterity=25 constitution=25 strength=12 breath=12
+anterior_tatico,Espada crítica vital,528,100,75,KO,action_draconic_elder_kin_elder_breath,308,99,91,,,1191,75,168,132,0,910,3365,6,dexterity=25 constitution=25 strength=12 breath=12
+anterior_tatico,Espada crítica vital,606,100,76,KO,pounce,301,104,78,28,,1173,87,164,120,0,902,3229,6,dexterity=25 constitution=25 strength=13 breath=12
+anterior_tatico,Espada crítica vital,707,101,77,Fonte vencida,,327,111,84,238,1139,1237,78,165,129,0,925,3470,6,dexterity=26 constitution=25 strength=13 breath=12
+anterior_tatico,Espada crítica vital,713,101,77,Fonte vencida,,313,105,85,252,944,1228,69,165,129,0,938,3454,6,dexterity=26 constitution=25 strength=13 breath=12
+anterior_tatico,Espada crítica vital,808,30,23,KO,action_rime_stalker_melee,30,7,24,,,281,18,39,43,0,195,789,6,dexterity=8 constitution=7 strength=4 breath=3
+anterior_tatico,Espada crítica vital,907,100,75,KO,action_draconic_elder_melee,291,95,97,114,,1117,72,167,133,0,850,3150,6,dexterity=25 constitution=25 strength=12 breath=12
+anterior_tatico,Espada crítica vital,909,100,76,KO,pounce,311,113,86,321,,1154,58,151,125,0,929,3320,6,dexterity=25 constitution=25 strength=13 breath=12
+piloto,Agilidade,101,101,78,Fonte vencida,,360,131,0,218,925,1205,71,170,130,0,931,3419,6,dexterity=38 constitution=25 strength=13
+piloto,Espada crítica vital,101,99,75,recuo por vida baixa,,370,121,0,,,1197,71,126,197,476,428,3398,6,dexterity=25 constitution=25 strength=12 breath=12
+piloto,Guerreiro,101,100,76,KO,action_draconic_elder_kin_elder_breath,320,109,0,,,1095,67,102,173,459,334,3099,6,strength=50 constitution=25
+piloto,Arco crítico vital,101,101,77,Fonte vencida,,368,109,0,643,534,520,39,65,50,106,271,1468,6,dexterity=38 constitution=25 breath=13
+piloto,Arqueiro,101,100,76,KO,pounce,331,88,0,175,,570,39,64,60,126,280,1622,6,dexterity=50 constitution=25
+piloto,Magia crítica vital,101,101,77,Fonte vencida,,346,105,0,1090,1714,993,62,121,98,202,590,2808,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+piloto,Mago,101,101,78,Fonte vencida,,305,91,0,1500,2052,944,61,136,90,187,580,2673,9,intelligence=51 constitution=25
+piloto,Agilidade,192,100,76,KO,action_draconic_elder_melee,331,122,0,63,,1206,74,157,128,0,914,3379,6,dexterity=38 constitution=25 strength=12
+piloto,Espada crítica vital,192,70,53,KO,guardianThrust,135,48,0,,,685,43,61,122,278,223,1917,6,dexterity=18 constitution=17 strength=9 breath=8
+piloto,Guerreiro,192,101,77,Fonte vencida,,325,114,0,206,787,1151,73,115,189,444,399,3216,6,strength=51 constitution=25
+piloto,Arco crítico vital,192,101,77,Fonte vencida,,354,98,0,585,525,597,37,65,61,119,317,1669,6,dexterity=38 constitution=25 breath=12
+piloto,Arqueiro,192,100,75,KO,pounce,340,95,0,581,,578,37,58,54,110,290,1613,6,dexterity=49 constitution=25
+piloto,Magia crítica vital,192,100,76,KO,doomVerse,316,99,0,853,,948,62,88,104,202,556,2642,9,intelligence=25 constitution=25 dexterity=13 willpower=12
+piloto,Mago,192,101,77,Fonte vencida,,289,82,0,1031,2043,967,63,112,79,182,591,2695,9,intelligence=51 constitution=25
+piloto,Agilidade,202,100,76,KO,pounce,337,119,0,222,,1136,80,138,105,0,876,3179,6,dexterity=38 constitution=25 strength=12
+piloto,Espada crítica vital,202,97,73,recuo por vida baixa,,340,119,0,,,1109,80,104,181,445,378,3089,6,dexterity=24 constitution=24 strength=12 breath=12
+piloto,Guerreiro,202,101,78,Fonte vencida,,324,110,0,183,832,1140,81,106,179,436,376,3190,6,strength=51 constitution=25
+piloto,Arco crítico vital,202,100,75,KO,action_draconic_elder_melee,324,91,0,117,,524,34,66,50,95,278,1476,6,dexterity=37 constitution=25 breath=12
+piloto,Arqueiro,202,100,75,KO,voidWyrmBreathBeam,333,89,0,178,,503,33,65,53,111,232,1414,6,dexterity=49 constitution=25
+piloto,Magia crítica vital,202,101,78,Fonte vencida,,311,86,0,967,1676,938,66,102,85,165,589,2631,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+piloto,Mago,202,90,68,KO,heraldRift,219,74,0,,,682,44,87,73,154,403,1928,9,intelligence=45 constitution=22
+piloto,Agilidade,303,101,77,Fonte vencida,,342,120,0,274,1065,1185,67,147,123,0,914,3345,6,dexterity=38 constitution=25 strength=13
+piloto,Espada crítica vital,303,96,72,recuo por vida baixa,,343,118,0,,,1110,62,97,182,486,350,3134,6,dexterity=24 constitution=24 strength=12 breath=11
+piloto,Guerreiro,303,100,75,KO,action_draconic_elder_melee,301,103,0,46,,1083,61,94,188,445,338,3056,6,strength=49 constitution=25
+piloto,Arco crítico vital,303,100,75,KO,pounce,323,90,0,242,,553,34,54,58,115,266,1564,6,dexterity=37 constitution=25 breath=12
+piloto,Arqueiro,303,100,74,KO,pounce,331,91,0,29,,511,31,64,56,123,229,1450,6,dexterity=49 constitution=24
+piloto,Magia crítica vital,303,100,75,KO,pounce,303,94,0,569,,864,46,106,89,203,508,2466,9,intelligence=25 constitution=25 dexterity=12 willpower=12
+piloto,Mago,303,90,68,KO,heraldRift,229,66,0,,,692,37,90,84,149,408,1978,9,intelligence=45 constitution=22
+piloto,Agilidade,305,100,76,KO,pounce,342,110,0,114,,1208,70,139,129,0,887,3402,6,dexterity=38 constitution=25 strength=12
+piloto,Espada crítica vital,305,99,74,recuo por vida baixa,,343,121,0,,,1153,67,105,199,454,395,3246,6,dexterity=25 constitution=24 strength=12 breath=12
+piloto,Guerreiro,305,100,76,KO,action_draconic_elder_melee,298,105,0,78,,1061,59,95,186,442,320,2999,6,strength=50 constitution=25
+piloto,Arco crítico vital,305,100,75,KO,action_draconic_void_wyrm_tail_swipe,322,85,0,,,541,26,56,70,114,283,1539,6,dexterity=37 constitution=25 breath=12
+piloto,Arqueiro,305,100,75,KO,action_draconic_elder_kin_elder_breath,320,86,0,,,516,24,56,76,117,272,1470,6,dexterity=49 constitution=25
+piloto,Magia crítica vital,305,90,68,KO,huskPulse,231,66,0,,,659,34,82,83,175,373,1870,9,intelligence=23 constitution=22 dexterity=11 willpower=11
+piloto,Mago,305,100,75,KO,action_draconic_elder_kin_elder_breath,264,76,0,,,829,47,94,97,172,497,2344,9,intelligence=49 constitution=25
+piloto,Agilidade,404,70,52,KO,sparkBreath,136,48,0,,,635,32,85,94,0,497,1810,6,dexterity=26 constitution=17 strength=8
+piloto,Espada crítica vital,404,100,76,recuo por vida baixa,,359,124,0,115,,1247,74,109,229,491,445,3536,6,dexterity=25 constitution=25 strength=13 breath=12
+piloto,Guerreiro,404,70,52,KO,action_corrupted_orc_champion_special,130,44,0,,,655,33,71,140,276,183,1868,6,strength=34 constitution=17
+piloto,Arco crítico vital,404,90,68,KO,huskPulse,251,70,0,,,490,24,47,69,130,230,1383,6,dexterity=34 constitution=22 breath=11
+piloto,Arqueiro,404,101,77,Fonte vencida,,344,97,0,413,352,592,31,67,62,127,304,1686,6,dexterity=51 constitution=25
+piloto,Magia crítica vital,404,70,53,KO,action_undead_lich_acolyte_ranged,108,33,0,,,418,21,57,43,75,262,1189,9,intelligence=18 constitution=17 dexterity=9 willpower=8
+piloto,Mago,404,101,77,KO,echoSpell,282,82,0,653,396,907,53,105,91,177,561,2568,9,intelligence=51 constitution=25
+piloto,Agilidade,441,101,77,Fonte vencida,,368,121,0,363,981,1165,76,157,106,0,885,3239,6,dexterity=38 constitution=25 strength=13
+piloto,Espada crítica vital,441,95,71,recuo por vida baixa,,318,117,0,,,1108,74,102,208,457,387,3080,6,dexterity=24 constitution=23 strength=12 breath=11
+piloto,Guerreiro,441,101,77,Fonte vencida,,316,120,0,195,837,1148,75,95,183,458,365,3196,6,strength=51 constitution=25
+piloto,Arco crítico vital,441,100,74,KO,pounce,347,96,0,156,,525,34,63,55,106,269,1456,6,dexterity=37 constitution=24 breath=12
+piloto,Arqueiro,441,100,75,KO,pounce,312,88,0,108,,550,37,56,48,107,276,1516,6,dexterity=49 constitution=25
+piloto,Magia crítica vital,441,101,78,Fonte vencida,,332,103,0,2409,2045,969,65,107,93,181,608,2684,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+piloto,Mago,441,50,38,KO,action_cindershard_wyrm_special,62,18,0,,,292,18,35,34,43,189,815,9,intelligence=25 constitution=12
+piloto,Agilidade,505,100,75,KO,action_draconic_elder_kin_elder_breath,327,107,0,,,1151,74,148,124,0,882,3231,6,dexterity=37 constitution=25 strength=12
+piloto,Espada crítica vital,505,30,22,KO,action_glacier_tick_melee,42,10,0,,,335,18,45,69,126,121,965,6,dexterity=7 constitution=7 strength=4 breath=3
+piloto,Guerreiro,505,100,76,KO,pounce,298,98,0,81,,1123,72,105,190,458,338,3155,6,strength=50 constitution=25
+piloto,Arco crítico vital,505,30,22,KO,action_rimelock_colossus_melee,24,5,0,,,98,5,9,8,14,49,281,6,dexterity=10 constitution=7 breath=3
+piloto,Arqueiro,505,101,77,Fonte vencida,,332,96,0,155,418,557,33,64,71,123,269,1580,6,dexterity=51 constitution=25
+piloto,Magia crítica vital,505,90,68,KO,huskPulse,230,71,0,,,735,44,90,100,180,414,2077,9,intelligence=23 constitution=22 dexterity=11 willpower=11
+piloto,Mago,505,81,62,KO,action_veilkin_witch_ranged,137,37,0,,,591,34,69,75,154,327,1674,9,intelligence=41 constitution=20
+piloto,Agilidade,528,100,75,KO,action_draconic_elder_kin_elder_breath,330,112,0,,,1252,79,175,128,0,950,3530,6,dexterity=37 constitution=25 strength=12
+piloto,Espada crítica vital,528,100,76,KO,pounce,352,119,0,170,,1236,78,117,208,471,428,3484,6,dexterity=25 constitution=25 strength=13 breath=12
+piloto,Guerreiro,528,100,76,KO,action_draconic_elder_kin_elder_breath,292,98,0,,,1150,72,104,188,448,374,3249,6,strength=50 constitution=25
+piloto,Arco crítico vital,528,100,75,KO,pounce,316,88,0,271,,563,31,52,60,119,303,1589,6,dexterity=37 constitution=25 breath=12
+piloto,Arqueiro,528,100,75,KO,pounce,337,93,0,148,,583,33,56,60,110,299,1638,6,dexterity=49 constitution=25
+piloto,Magia crítica vital,528,101,78,Fonte vencida,,331,99,0,486,1773,929,61,129,74,157,596,2612,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+piloto,Mago,528,101,78,Fonte vencida,,299,88,0,724,1735,919,58,125,78,166,595,2587,9,intelligence=51 constitution=25
+piloto,Agilidade,606,101,78,Fonte vencida,,349,121,0,247,1050,1185,87,162,121,0,898,3264,6,dexterity=38 constitution=25 strength=13
+piloto,Espada crítica vital,606,100,76,recuo por vida baixa,,351,124,0,345,,1243,90,125,205,503,418,3431,6,dexterity=25 constitution=25 strength=13 breath=12
+piloto,Guerreiro,606,100,76,KO,doomVerse,294,107,0,157,,1095,82,104,184,444,358,3014,6,strength=50 constitution=25
+piloto,Arco crítico vital,606,1,2,recuo por vida baixa,,0,1,0,,,1,0,0,0,1,0,3,,dexterity=1
+piloto,Arqueiro,606,1,2,recuo por vida baixa,,0,1,0,,,1,0,0,0,1,0,3,,dexterity=1
+piloto,Magia crítica vital,606,101,78,Fonte vencida,,317,94,0,1628,1588,887,68,103,99,170,534,2446,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+piloto,Mago,606,90,69,KO,huskPulse,220,66,0,,,643,47,79,78,133,369,1782,9,intelligence=45 constitution=23
+piloto,Agilidade,707,90,68,KO,huskPulse,261,92,0,,,1023,69,139,130,0,769,2866,6,dexterity=34 constitution=22 strength=11
+piloto,Espada crítica vital,707,100,75,KO,action_draconic_elder_melee,351,121,0,117,,1197,74,117,229,488,423,3362,6,dexterity=25 constitution=25 strength=12 breath=12
+piloto,Guerreiro,707,101,77,Fonte vencida,,329,111,0,158,766,1142,72,93,214,465,386,3202,6,strength=51 constitution=25
+piloto,Arco crítico vital,707,100,75,KO,pounce,336,91,0,271,,555,36,64,60,110,282,1554,6,dexterity=37 constitution=25 breath=12
+piloto,Arqueiro,707,100,75,KO,action_draconic_elder_melee,332,83,0,141,,551,35,55,54,109,278,1545,6,dexterity=49 constitution=25
+piloto,Magia crítica vital,707,63,47,KO,action_corrupted_orc_champion_special,95,26,0,,,338,22,42,41,76,190,953,9,intelligence=16 constitution=15 dexterity=8 willpower=7
+piloto,Mago,707,90,68,KO,action_draconic_ashspitter_ember_cloud,215,64,0,,,693,49,77,71,153,379,1926,9,intelligence=45 constitution=22
+piloto,Agilidade,713,100,75,KO,action_cindershard_wyrm_melee,322,107,0,56,,1205,67,149,134,0,924,3390,6,dexterity=37 constitution=25 strength=12
+piloto,Espada crítica vital,713,100,75,KO,action_draconic_elder_kin_elder_breath,333,120,0,68,,1247,69,104,222,487,447,3517,6,dexterity=25 constitution=25 strength=12 breath=12
+piloto,Guerreiro,713,101,77,Fonte vencida,,317,108,0,153,632,1181,66,102,195,449,408,3315,6,strength=51 constitution=25
+piloto,Arco crítico vital,713,40,29,KO,action_frost_wisp_melee,35,9,0,,,134,3,12,26,31,57,399,6,dexterity=14 constitution=9 breath=5
+piloto,Arqueiro,713,101,76,KO,doomVerse,325,89,0,132,272,593,35,47,62,108,291,1686,6,dexterity=50 constitution=25
+piloto,Magia crítica vital,713,101,77,Fonte vencida,,319,110,0,1311,1816,958,54,108,113,178,610,2701,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+piloto,Mago,713,101,77,Fonte vencida,,298,93,0,575,1788,936,52,94,106,202,563,2643,9,intelligence=51 constitution=25
+piloto,Agilidade,808,101,77,Fonte vencida,,371,123,0,250,1041,1244,78,150,130,0,976,3505,6,dexterity=38 constitution=25 strength=13
+piloto,Espada crítica vital,808,99,74,recuo por vida baixa,,363,121,0,,,1244,78,107,212,505,407,3505,6,dexterity=25 constitution=24 strength=12 breath=12
+piloto,Guerreiro,808,101,78,Fonte vencida,,322,114,0,142,603,1145,75,92,202,462,367,3224,6,strength=51 constitution=25
+piloto,Arco crítico vital,808,90,68,KO,wyvernBarbedSting,267,67,0,,,443,28,52,44,100,217,1254,6,dexterity=34 constitution=22 breath=11
+piloto,Arqueiro,808,100,75,recuo por vida baixa,,372,124,0,1871,,535,35,65,54,98,273,1512,6,dexterity=49 constitution=25
+piloto,Magia crítica vital,808,90,68,KO,huskPulse,228,63,0,,,771,49,80,88,164,453,2178,9,intelligence=23 constitution=22 dexterity=11 willpower=11
+piloto,Mago,808,100,75,KO,pounce,257,77,0,424,,939,64,101,106,180,575,2629,9,intelligence=49 constitution=25
+piloto,Agilidade,907,100,75,KO,action_draconic_elder_melee,314,108,0,69,,1113,72,159,100,0,858,3138,6,dexterity=37 constitution=25 strength=12
+piloto,Espada crítica vital,907,70,52,KO,action_corrupted_orc_champion_special,149,47,0,,,686,45,73,123,275,229,1931,6,dexterity=17 constitution=17 strength=9 breath=8
+piloto,Guerreiro,907,101,78,Fonte vencida,,303,105,0,260,972,1127,72,119,186,449,406,3177,6,strength=51 constitution=25
+piloto,Arco crítico vital,907,101,77,Fonte vencida,,316,88,0,634,409,550,36,55,52,111,281,1542,6,dexterity=38 constitution=25 breath=13
+piloto,Arqueiro,907,50,38,KO,action_cinder_shade_melee,59,13,0,,,196,16,22,26,38,84,539,6,dexterity=25 constitution=12
+piloto,Magia crítica vital,907,80,61,KO,phaseBackstab,145,41,0,,,545,36,87,63,126,306,1525,9,intelligence=20 constitution=20 dexterity=10 willpower=10
+piloto,Mago,907,100,75,KO,pounce,248,75,0,447,,855,54,111,81,166,524,2414,9,intelligence=49 constitution=25
+piloto,Agilidade,909,101,77,KO,voidWyrmBreathBeam,364,122,0,362,885,1241,62,169,141,0,962,3559,6,dexterity=38 constitution=25 strength=13
+piloto,Espada crítica vital,909,100,76,recuo por vida baixa,,357,124,0,,,1218,61,124,204,473,424,3491,6,dexterity=25 constitution=25 strength=13 breath=12
+piloto,Guerreiro,909,100,76,KO,action_draconic_void_wyrm_tail_swipe,302,101,0,33,,1119,58,100,198,463,365,3215,6,strength=50 constitution=25
+piloto,Arco crítico vital,909,100,75,KO,action_gravelborn_twins_melee,325,97,0,222,,521,28,59,49,102,273,1507,6,dexterity=37 constitution=25 breath=12
+piloto,Arqueiro,909,100,75,KO,action_draconic_elder_kin_elder_breath,321,92,0,355,,555,31,65,51,113,275,1599,6,dexterity=49 constitution=25
+piloto,Magia crítica vital,909,50,38,KO,action_cindershard_wyrm_special,75,23,0,,,298,13,38,26,37,194,885,9,intelligence=13 constitution=12 dexterity=6 willpower=6
+piloto,Mago,909,101,77,KO,echoSpell,276,82,0,1319,867,876,49,104,88,191,546,2508,9,intelligence=51 constitution=25
+final,Agilidade,101,101,78,Fonte vencida,,360,131,0,218,925,1205,71,170,130,0,931,3419,6,dexterity=38 constitution=25 strength=13
+final,Espada crítica vital,101,99,75,recuo por vida baixa,,370,121,0,,,1197,71,126,197,476,428,3398,6,dexterity=25 constitution=25 strength=12 breath=12
+final,Guerreiro,101,100,76,KO,action_draconic_elder_kin_elder_breath,320,109,0,,,1095,67,102,173,459,334,3099,6,strength=50 constitution=25
+final,Arco crítico vital,101,101,77,Fonte vencida,,376,108,0,495,443,584,40,57,59,117,286,1664,6,dexterity=38 constitution=25 breath=13
+final,Arqueiro,101,100,75,KO,action_draconic_elder_kin_elder_breath,347,102,0,,,512,39,51,55,113,242,1443,6,dexterity=49 constitution=25
+final,Magia crítica vital,101,101,77,Fonte vencida,,346,105,0,1090,1714,993,62,121,98,202,590,2808,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+final,Mago,101,101,78,Fonte vencida,,305,91,0,1500,2052,944,61,136,90,187,580,2673,9,intelligence=51 constitution=25
+final,Agilidade,192,100,76,KO,action_draconic_elder_melee,331,122,0,63,,1206,74,157,128,0,914,3379,6,dexterity=38 constitution=25 strength=12
+final,Espada crítica vital,192,70,53,KO,guardianThrust,135,48,0,,,685,43,61,122,278,223,1917,6,dexterity=18 constitution=17 strength=9 breath=8
+final,Guerreiro,192,101,77,Fonte vencida,,325,114,0,206,787,1151,73,115,189,444,399,3216,6,strength=51 constitution=25
+final,Arco crítico vital,192,101,77,Fonte vencida,,356,101,0,614,511,625,39,73,57,123,315,1751,6,dexterity=38 constitution=25 breath=13
+final,Arqueiro,192,100,75,KO,action_draconic_ashspitter_ember_cloud,335,91,0,168,,557,36,70,55,113,283,1553,6,dexterity=49 constitution=25
+final,Magia crítica vital,192,100,76,KO,doomVerse,316,99,0,853,,948,62,88,104,202,556,2642,9,intelligence=25 constitution=25 dexterity=13 willpower=12
+final,Mago,192,101,77,Fonte vencida,,289,82,0,1031,2043,967,63,112,79,182,591,2695,9,intelligence=51 constitution=25
+final,Agilidade,202,100,76,KO,pounce,337,119,0,222,,1136,80,138,105,0,876,3179,6,dexterity=38 constitution=25 strength=12
+final,Espada crítica vital,202,97,73,recuo por vida baixa,,340,119,0,,,1109,80,104,181,445,378,3089,6,dexterity=24 constitution=24 strength=12 breath=12
+final,Guerreiro,202,101,78,Fonte vencida,,324,110,0,183,832,1140,81,106,179,436,376,3190,6,strength=51 constitution=25
+final,Arco crítico vital,202,101,78,Fonte vencida,,336,91,0,275,404,539,35,75,52,114,270,1522,6,dexterity=38 constitution=25 breath=13
+final,Arqueiro,202,101,77,Fonte vencida,,324,90,0,111,536,567,38,64,54,123,274,1597,6,dexterity=51 constitution=25
+final,Magia crítica vital,202,101,78,Fonte vencida,,311,86,0,967,1676,938,66,102,85,165,589,2631,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+final,Mago,202,90,68,KO,heraldRift,219,74,0,,,682,44,87,73,154,403,1928,9,intelligence=45 constitution=22
+final,Agilidade,303,101,77,Fonte vencida,,342,120,0,274,1065,1185,67,147,123,0,914,3345,6,dexterity=38 constitution=25 strength=13
+final,Espada crítica vital,303,96,72,recuo por vida baixa,,343,118,0,,,1110,62,97,182,486,350,3134,6,dexterity=24 constitution=24 strength=12 breath=11
+final,Guerreiro,303,100,75,KO,action_draconic_elder_melee,301,103,0,46,,1083,61,94,188,445,338,3056,6,strength=49 constitution=25
+final,Arco crítico vital,303,100,75,KO,pounce,331,89,0,58,,542,33,53,57,130,255,1537,6,dexterity=37 constitution=25 breath=12
+final,Arqueiro,303,50,38,KO,action_cindershard_wyrm_special,73,19,0,,,183,8,18,22,46,81,540,6,dexterity=25 constitution=12
+final,Magia crítica vital,303,100,75,KO,pounce,303,94,0,569,,864,46,106,89,203,508,2466,9,intelligence=25 constitution=25 dexterity=12 willpower=12
+final,Mago,303,90,68,KO,heraldRift,229,66,0,,,692,37,90,84,149,408,1978,9,intelligence=45 constitution=22
+final,Agilidade,305,100,76,KO,pounce,342,110,0,114,,1208,70,139,129,0,887,3402,6,dexterity=38 constitution=25 strength=12
+final,Espada crítica vital,305,99,74,recuo por vida baixa,,343,121,0,,,1153,67,105,199,454,395,3246,6,dexterity=25 constitution=24 strength=12 breath=12
+final,Guerreiro,305,100,76,KO,action_draconic_elder_melee,298,105,0,78,,1061,59,95,186,442,320,2999,6,strength=50 constitution=25
+final,Arco crítico vital,305,100,75,KO,pounce,333,99,0,646,,541,26,54,73,117,276,1539,6,dexterity=37 constitution=25 breath=12
+final,Arqueiro,305,100,75,KO,pounce,337,91,0,115,,559,29,55,72,128,277,1580,6,dexterity=49 constitution=25
+final,Magia crítica vital,305,90,68,KO,huskPulse,231,66,0,,,659,34,82,83,175,373,1870,9,intelligence=23 constitution=22 dexterity=11 willpower=11
+final,Mago,305,100,75,KO,action_draconic_elder_kin_elder_breath,264,76,0,,,829,47,94,97,172,497,2344,9,intelligence=49 constitution=25
+final,Agilidade,404,70,52,KO,sparkBreath,136,48,0,,,635,32,85,94,0,497,1810,6,dexterity=26 constitution=17 strength=8
+final,Espada crítica vital,404,100,76,recuo por vida baixa,,359,124,0,115,,1247,74,109,229,491,445,3536,6,dexterity=25 constitution=25 strength=13 breath=12
+final,Guerreiro,404,70,52,KO,action_corrupted_orc_champion_special,130,44,0,,,655,33,71,140,276,183,1868,6,strength=34 constitution=17
+final,Arco crítico vital,404,100,75,KO,action_draconic_void_wyrm_tail_swipe,332,89,0,,,572,30,67,58,132,299,1625,6,dexterity=37 constitution=25 breath=12
+final,Arqueiro,404,70,51,KO,action_gnome_tinkerer_ranged,110,29,0,,,262,13,34,35,67,115,737,6,dexterity=33 constitution=17
+final,Magia crítica vital,404,70,53,KO,action_undead_lich_acolyte_ranged,108,33,0,,,418,21,57,43,75,262,1189,9,intelligence=18 constitution=17 dexterity=9 willpower=8
+final,Mago,404,101,77,KO,echoSpell,282,82,0,653,396,907,53,105,91,177,561,2568,9,intelligence=51 constitution=25
+final,Agilidade,441,101,77,Fonte vencida,,368,121,0,363,981,1165,76,157,106,0,885,3239,6,dexterity=38 constitution=25 strength=13
+final,Espada crítica vital,441,95,71,recuo por vida baixa,,318,117,0,,,1108,74,102,208,457,387,3080,6,dexterity=24 constitution=23 strength=12 breath=11
+final,Guerreiro,441,101,77,Fonte vencida,,316,120,0,195,837,1148,75,95,183,458,365,3196,6,strength=51 constitution=25
+final,Arco crítico vital,441,100,74,KO,action_draconic_elder_kin_elder_breath,330,89,0,,,560,37,60,65,117,256,1544,6,dexterity=37 constitution=24 breath=12
+final,Arqueiro,441,101,77,Fonte vencida,,340,95,0,197,419,530,34,57,60,106,251,1469,6,dexterity=50 constitution=25
+final,Magia crítica vital,441,101,78,Fonte vencida,,332,103,0,2409,2045,969,65,107,93,181,608,2684,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+final,Mago,441,50,38,KO,action_cindershard_wyrm_special,62,18,0,,,292,18,35,34,43,189,815,9,intelligence=25 constitution=12
+final,Agilidade,505,100,75,KO,action_draconic_elder_kin_elder_breath,327,107,0,,,1151,74,148,124,0,882,3231,6,dexterity=37 constitution=25 strength=12
+final,Espada crítica vital,505,30,22,KO,action_glacier_tick_melee,42,10,0,,,335,18,45,69,126,121,965,6,dexterity=7 constitution=7 strength=4 breath=3
+final,Guerreiro,505,100,76,KO,pounce,298,98,0,81,,1123,72,105,190,458,338,3155,6,strength=50 constitution=25
+final,Arco crítico vital,505,101,77,Fonte vencida,,354,103,0,427,441,579,33,74,55,131,275,1639,6,dexterity=38 constitution=25 breath=13
+final,Arqueiro,505,100,75,KO,pounce,319,83,0,56,,505,28,55,55,105,254,1432,6,dexterity=49 constitution=25
+final,Magia crítica vital,505,90,68,KO,huskPulse,230,71,0,,,735,44,90,100,180,414,2077,9,intelligence=23 constitution=22 dexterity=11 willpower=11
+final,Mago,505,81,62,KO,action_veilkin_witch_ranged,137,37,0,,,591,34,69,75,154,327,1674,9,intelligence=41 constitution=20
+final,Agilidade,528,100,75,KO,action_draconic_elder_kin_elder_breath,330,112,0,,,1252,79,175,128,0,950,3530,6,dexterity=37 constitution=25 strength=12
+final,Espada crítica vital,528,100,76,KO,pounce,352,119,0,170,,1236,78,117,208,471,428,3484,6,dexterity=25 constitution=25 strength=13 breath=12
+final,Guerreiro,528,100,76,KO,action_draconic_elder_kin_elder_breath,292,98,0,,,1150,72,104,188,448,374,3249,6,strength=50 constitution=25
+final,Arco crítico vital,528,101,77,KO,wyvernBarbedSting,346,92,0,53,426,626,36,60,69,116,325,1761,6,dexterity=38 constitution=25 breath=13
+final,Arqueiro,528,101,77,Fonte vencida,,351,97,0,320,390,591,34,66,67,127,317,1661,6,dexterity=51 constitution=25
+final,Magia crítica vital,528,101,78,Fonte vencida,,331,99,0,486,1773,929,61,129,74,157,596,2612,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+final,Mago,528,101,78,Fonte vencida,,299,88,0,724,1735,919,58,125,78,166,595,2587,9,intelligence=51 constitution=25
+final,Agilidade,606,101,78,Fonte vencida,,349,121,0,247,1050,1185,87,162,121,0,898,3264,6,dexterity=38 constitution=25 strength=13
+final,Espada crítica vital,606,100,76,recuo por vida baixa,,351,124,0,345,,1243,90,125,205,503,418,3431,6,dexterity=25 constitution=25 strength=13 breath=12
+final,Guerreiro,606,100,76,KO,doomVerse,294,107,0,157,,1095,82,104,184,444,358,3014,6,strength=50 constitution=25
+final,Arco crítico vital,606,90,68,KO,huskPulse,266,68,0,,,432,34,49,49,108,196,1193,6,dexterity=34 constitution=22 breath=11
+final,Arqueiro,606,100,75,KO,action_draconic_void_wyrm_tail_swipe,332,86,0,44,,529,37,64,67,129,238,1473,6,dexterity=49 constitution=25
+final,Magia crítica vital,606,101,78,Fonte vencida,,317,94,0,1628,1588,887,68,103,99,170,534,2446,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+final,Mago,606,90,69,KO,huskPulse,220,66,0,,,643,47,79,78,133,369,1782,9,intelligence=45 constitution=23
+final,Agilidade,707,90,68,KO,huskPulse,261,92,0,,,1023,69,139,130,0,769,2866,6,dexterity=34 constitution=22 strength=11
+final,Espada crítica vital,707,100,75,KO,action_draconic_elder_melee,351,121,0,117,,1197,74,117,229,488,423,3362,6,dexterity=25 constitution=25 strength=12 breath=12
+final,Guerreiro,707,101,77,Fonte vencida,,329,111,0,158,766,1142,72,93,214,465,386,3202,6,strength=51 constitution=25
+final,Arco crítico vital,707,100,75,KO,acolyteVoidBolt,335,85,0,77,,549,35,61,70,111,288,1541,6,dexterity=37 constitution=25 breath=12
+final,Arqueiro,707,101,77,Fonte vencida,,346,93,0,218,506,580,39,61,51,107,299,1620,6,dexterity=51 constitution=25
+final,Magia crítica vital,707,63,47,KO,action_corrupted_orc_champion_special,95,26,0,,,338,22,42,41,76,190,953,9,intelligence=16 constitution=15 dexterity=8 willpower=7
+final,Mago,707,90,68,KO,action_draconic_ashspitter_ember_cloud,215,64,0,,,693,49,77,71,153,379,1926,9,intelligence=45 constitution=22
+final,Agilidade,713,100,75,KO,action_cindershard_wyrm_melee,322,107,0,56,,1205,67,149,134,0,924,3390,6,dexterity=37 constitution=25 strength=12
+final,Espada crítica vital,713,100,75,KO,action_draconic_elder_kin_elder_breath,333,120,0,68,,1247,69,104,222,487,447,3517,6,dexterity=25 constitution=25 strength=12 breath=12
+final,Guerreiro,713,101,77,Fonte vencida,,317,108,0,153,632,1181,66,102,195,449,408,3315,6,strength=51 constitution=25
+final,Arco crítico vital,713,100,75,KO,pounce,337,89,0,114,,573,32,53,67,125,283,1637,6,dexterity=37 constitution=25 breath=12
+final,Arqueiro,713,70,52,KO,action_construct_sentry_special,113,27,0,,,301,11,24,33,67,145,886,6,dexterity=34 constitution=17
+final,Magia crítica vital,713,101,77,Fonte vencida,,319,110,0,1311,1816,958,54,108,113,178,610,2701,9,intelligence=26 constitution=25 dexterity=13 willpower=12
+final,Mago,713,101,77,Fonte vencida,,298,93,0,575,1788,936,52,94,106,202,563,2643,9,intelligence=51 constitution=25
+final,Agilidade,808,101,77,Fonte vencida,,371,123,0,250,1041,1244,78,150,130,0,976,3505,6,dexterity=38 constitution=25 strength=13
+final,Espada crítica vital,808,99,74,recuo por vida baixa,,363,121,0,,,1244,78,107,212,505,407,3505,6,dexterity=25 constitution=24 strength=12 breath=12
+final,Guerreiro,808,101,78,Fonte vencida,,322,114,0,142,603,1145,75,92,202,462,367,3224,6,strength=51 constitution=25
+final,Arco crítico vital,808,101,77,Fonte vencida,,355,94,0,197,535,591,37,64,52,102,311,1668,6,dexterity=38 constitution=25 breath=13
+final,Arqueiro,808,55,41,KO,action_ashwing_matriarch_special,69,17,0,,,230,12,22,34,47,105,658,6,dexterity=27 constitution=13
+final,Magia crítica vital,808,90,68,KO,huskPulse,228,63,0,,,771,49,80,88,164,453,2178,9,intelligence=23 constitution=22 dexterity=11 willpower=11
+final,Mago,808,100,75,KO,pounce,257,77,0,424,,939,64,101,106,180,575,2629,9,intelligence=49 constitution=25
+final,Agilidade,907,100,75,KO,action_draconic_elder_melee,314,108,0,69,,1113,72,159,100,0,858,3138,6,dexterity=37 constitution=25 strength=12
+final,Espada crítica vital,907,70,52,KO,action_corrupted_orc_champion_special,149,47,0,,,686,45,73,123,275,229,1931,6,dexterity=17 constitution=17 strength=9 breath=8
+final,Guerreiro,907,101,78,Fonte vencida,,303,105,0,260,972,1127,72,119,186,449,406,3177,6,strength=51 constitution=25
+final,Arco crítico vital,907,100,75,KO,pounce,295,77,0,197,,538,35,63,39,90,288,1507,6,dexterity=37 constitution=25 breath=12
+final,Arqueiro,907,100,75,KO,pounce,300,85,0,97,,513,32,59,51,103,265,1441,6,dexterity=49 constitution=25
+final,Magia crítica vital,907,80,61,KO,phaseBackstab,145,41,0,,,545,36,87,63,126,306,1525,9,intelligence=20 constitution=20 dexterity=10 willpower=10
+final,Mago,907,100,75,KO,pounce,248,75,0,447,,855,54,111,81,166,524,2414,9,intelligence=49 constitution=25
+final,Agilidade,909,101,77,KO,voidWyrmBreathBeam,364,122,0,362,885,1241,62,169,141,0,962,3559,6,dexterity=38 constitution=25 strength=13
+final,Espada crítica vital,909,100,76,recuo por vida baixa,,357,124,0,,,1218,61,124,204,473,424,3491,6,dexterity=25 constitution=25 strength=13 breath=12
+final,Guerreiro,909,100,76,KO,action_draconic_void_wyrm_tail_swipe,302,101,0,33,,1119,58,100,198,463,365,3215,6,strength=50 constitution=25
+final,Arco crítico vital,909,30,22,KO,action_glacier_tick_melee,23,5,0,,,83,2,9,13,15,44,241,6,dexterity=11 constitution=7 breath=3
+final,Arqueiro,909,100,75,KO,pounce,329,88,0,166,,521,28,66,47,109,248,1507,6,dexterity=49 constitution=25
+final,Magia crítica vital,909,50,38,KO,action_cindershard_wyrm_special,75,23,0,,,298,13,38,26,37,194,885,9,intelligence=13 constitution=12 dexterity=6 willpower=6
+final,Mago,909,101,77,KO,echoSpell,276,82,0,1319,867,876,49,104,88,191,546,2508,9,intelligence=51 constitution=25
+final_tatico,Espada crítica vital,101,100,76,KO,action_draconic_elder_melee,325,115,85,,,1177,71,161,119,0,899,3337,6,dexterity=25 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,101,100,75,KO,action_draconic_elder_kin_elder_breath,311,86,107,,,484,37,74,38,0,348,1367,6,dexterity=37 constitution=25 breath=12
+final_tatico,Arqueiro,101,101,77,Fonte vencida,,322,90,106,293,388,520,39,68,50,0,390,1468,6,dexterity=51 constitution=25
+final_tatico,Espada crítica vital,192,100,76,KO,action_draconic_elder_melee,321,109,85,68,,1201,74,162,117,0,907,3367,6,dexterity=25 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,192,101,77,Fonte vencida,,313,85,113,116,627,550,36,75,43,0,397,1531,6,dexterity=38 constitution=25 breath=12
+final_tatico,Arqueiro,192,101,77,Fonte vencida,,309,82,136,169,440,570,36,89,34,0,418,1592,6,dexterity=51 constitution=25
+final_tatico,Espada crítica vital,202,30,22,KO,action_rimelock_colossus_melee,30,8,24,,,280,20,39,38,0,203,779,6,dexterity=7 constitution=7 strength=4 breath=3
+final_tatico,Arco crítico vital,202,100,75,KO,action_draconic_elder_kin_elder_breath,288,78,113,,,514,34,71,36,0,364,1441,6,dexterity=37 constitution=25 breath=12
+final_tatico,Arqueiro,202,80,61,KO,wardenBash,151,41,69,,,307,21,51,23,0,208,853,6,dexterity=40 constitution=20
+final_tatico,Espada crítica vital,303,91,69,KO,mirrorRiposte,258,90,84,,,988,54,130,112,0,766,2795,6,dexterity=23 constitution=23 strength=11 breath=11
+final_tatico,Arco crítico vital,303,101,77,Fonte vencida,,299,78,97,389,488,538,32,74,51,0,396,1525,6,dexterity=38 constitution=25 breath=12
+final_tatico,Arqueiro,303,96,71,KO,corruptedCleave,248,63,113,,,479,31,61,41,0,333,1353,6,dexterity=47 constitution=23
+final_tatico,Espada crítica vital,305,101,77,Fonte vencida,,338,114,81,657,1312,1232,70,170,137,0,951,3468,6,dexterity=26 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,305,98,73,KO,voidWyrmBreathBeam,274,80,114,,,482,24,63,51,0,354,1363,6,dexterity=36 constitution=24 breath=12
+final_tatico,Arqueiro,305,101,77,Fonte vencida,,290,78,106,240,523,552,27,72,50,0,407,1568,6,dexterity=51 constitution=25
+final_tatico,Espada crítica vital,404,101,78,Fonte vencida,,360,116,88,223,1018,1272,74,162,133,0,958,3612,6,dexterity=26 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,404,70,51,KO,action_corrupted_orc_champion_special,84,21,64,,,266,13,36,25,0,184,748,6,dexterity=25 constitution=17 breath=8
+final_tatico,Arqueiro,404,100,75,KO,pounce,293,78,109,119,,522,28,78,46,0,402,1471,6,dexterity=49 constitution=25
+final_tatico,Espada crítica vital,441,100,75,KO,pounce,354,113,81,160,,1176,76,165,115,0,891,3274,6,dexterity=25 constitution=25 strength=12 breath=12
+final_tatico,Arco crítico vital,441,100,74,KO,action_draconic_void_wyrm_tail_swipe,305,90,118,74,,499,32,65,44,0,372,1383,6,dexterity=37 constitution=24 breath=12
+final_tatico,Arqueiro,441,101,77,Fonte vencida,,310,91,94,226,350,498,32,74,46,0,368,1381,6,dexterity=50 constitution=25
+final_tatico,Espada crítica vital,505,101,78,Fonte vencida,,329,115,100,215,844,1251,76,174,141,0,960,3534,6,dexterity=26 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,505,90,68,KO,huskPulse,238,63,92,,,457,23,77,35,0,334,1311,6,dexterity=34 constitution=22 breath=11
+final_tatico,Arqueiro,505,100,75,KO,pounce,299,85,104,567,,523,30,76,41,0,381,1482,6,dexterity=49 constitution=25
+final_tatico,Espada crítica vital,528,100,76,KO,pounce,317,107,94,184,,1190,75,172,128,0,899,3362,6,dexterity=25 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,528,100,75,KO,pounce,302,81,115,193,,595,34,69,46,0,431,1672,6,dexterity=37 constitution=25 breath=12
+final_tatico,Arqueiro,528,101,77,Fonte vencida,,301,85,110,356,477,559,31,66,47,0,412,1576,6,dexterity=51 constitution=25
+final_tatico,Espada crítica vital,606,100,76,KO,action_draconic_elder_melee,322,110,83,167,,1149,85,155,124,0,859,3166,6,dexterity=25 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,606,60,45,KO,action_construct_sentry_special,66,17,41,,,213,15,25,23,0,149,603,6,dexterity=22 constitution=15 breath=7
+final_tatico,Arqueiro,606,101,77,Fonte vencida,,287,79,106,176,449,489,35,80,24,0,336,1355,6,dexterity=51 constitution=25
+final_tatico,Espada crítica vital,707,101,77,Fonte vencida,,340,117,85,314,1070,1243,78,156,130,0,961,3487,6,dexterity=26 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,707,101,77,Fonte vencida,,295,84,117,204,590,545,35,67,44,0,410,1528,6,dexterity=38 constitution=25 breath=12
+final_tatico,Arqueiro,707,101,77,Fonte vencida,,295,82,114,238,439,531,35,78,40,0,376,1484,6,dexterity=51 constitution=25
+final_tatico,Espada crítica vital,713,101,76,KO,doomVerse,328,107,91,396,402,1226,69,178,140,0,958,3450,6,dexterity=25 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,713,75,57,KO,action_meteor_ooze_king_special,136,32,79,,,319,15,52,34,0,235,928,6,dexterity=28 constitution=19 breath=9
+final_tatico,Arqueiro,713,101,77,Fonte vencida,,283,85,104,192,333,555,31,72,40,0,405,1588,6,dexterity=51 constitution=25
+final_tatico,Espada crítica vital,808,101,78,Fonte vencida,,354,116,86,306,907,1232,78,159,137,0,929,3471,6,dexterity=26 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,808,100,75,KO,pounce,298,83,117,162,,580,36,85,40,0,420,1640,6,dexterity=37 constitution=25 breath=12
+final_tatico,Arqueiro,808,100,75,KO,pounce,295,79,105,60,,547,36,55,47,0,390,1545,6,dexterity=49 constitution=25
+final_tatico,Espada crítica vital,907,100,75,KO,pounce,297,99,101,293,,1108,72,167,131,0,863,3124,6,dexterity=25 constitution=25 strength=12 breath=12
+final_tatico,Arco crítico vital,907,25,19,KO,action_thorn_archer_bleeding_arrow,12,5,17,,,93,10,14,6,0,66,253,6,dexterity=9 constitution=6 breath=3
+final_tatico,Arqueiro,907,101,77,Fonte vencida,,269,73,106,320,411,526,35,77,36,0,388,1471,6,dexterity=51 constitution=25
+final_tatico,Espada crítica vital,909,101,78,Fonte vencida,,336,122,104,327,745,1211,61,150,120,0,959,3470,6,dexterity=26 constitution=25 strength=13 breath=12
+final_tatico,Arco crítico vital,909,100,75,KO,action_gravelborn_twins_ranged,305,83,110,326,,516,28,77,38,0,374,1492,6,dexterity=37 constitution=25 breath=12
+final_tatico,Arqueiro,909,50,38,KO,action_ash_crawler_special,49,11,47,,,173,4,29,25,0,114,522,6,dexterity=25 constitution=12

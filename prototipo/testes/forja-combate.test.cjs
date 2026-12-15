@@ -42,6 +42,66 @@ test('sifão, precisão, agilidade e eco alteram o contato sem recursão',()=>{
   assert.equal(s.hp,40+Math.floor(.03*impacts[0].amount));
   assert.equal(a.cooldowns.weapon-a.clock,strike.recovery);
 });
+test('Sifão na espada premia golpe pesado, crítico ou abertura sem empilhar',()=>{
+  function ratio(cmd,open,seed=713,id='weapon_sword_steel'){
+    const {s,a,foe}=campaign(id);a.world=seed;
+    apply(s,'leech');
+    if(open)foe.recoverUntil=a.clock+1;
+    ateImpacto(s,cmd);
+    const ev=av.effects(s).find(x=>x.kind==='impact');
+    assert.ok(ev.amount>0);
+    const rate=(s.hp-40+a.leechCarry)/ev.amount;
+    return [Math.round(rate*1000)/10,ev.critical];
+  }
+  assert.deepEqual(ratio('av:light',false),[1.5,false]);
+  assert.equal(ratio('av:heavy',false)[0],3);
+  assert.equal(ratio('av:light',true)[0],3);
+  assert.equal(ratio('av:light',false,713,'weapon_sword_blackstone')[0],3);
+  let crit;
+  for(let seed=1;seed<=128&&!crit;seed++){
+    const [rate,critical]=ratio('av:light',false,seed);
+    if(critical)crit=rate;
+  }
+  assert.equal(crit,3);
+});
+test('marca, distância e abertura do chefe mudam a flecha e a indicação da barra',()=>{
+  function shoot(gap,marked,open=false){
+    const {s,a,foe}=campaign('weapon_bow_steel');
+    s.bag.item_ammo_arrow_wood=10;
+    Object.assign(foe,{level:100,boss:true,x:s.x+gap/3072,markedUntil:marked?10:0,recoverUntil:open?2:0});
+    const cue=av.view(s).enemies[0].shotCue;
+    ateImpacto(s,'av:light');
+    const impact=av.effects(s).find(x=>x.kind==='impact');
+    assert.ok(impact?.amount>0);
+    assert.equal(s.bag.item_ammo_arrow_wood,9);
+    return {cue,damage:impact.amount,aimed:impact.aimed};
+  }
+  const near=shoot(85,true),far=shoot(120,true),open=shoot(120,true,true),plain=shoot(120,false);
+  assert.equal(plain.cue,undefined);
+  assert.equal(near.cue,'near');assert.equal(near.aimed,false);
+  assert.equal(far.cue,'far');assert.ok(far.aimed&&far.damage>plain.damage);
+  assert.equal(open.cue,'open');assert.ok(open.damage>far.damage);
+  const closeOpening=shoot(85,true,true);
+  assert.equal(closeOpening.cue,'open');assert.ok(closeOpening.aimed);
+});
+test('a esquiva com arco exige disparo recente e presa marcada, sem ampliar proteção',()=>{
+  const {s,a,foe}=campaign('weapon_bow_steel');
+  s.bag.item_ammo_arrow_wood=10;
+  foe.x=s.x+120/3072;foe.markedUntil=10;a.heading='up';
+  assert.equal(av.dodgeDistance(s),54);
+  ateImpacto(s,'av:light');
+  assert.ok(Math.abs(a.attackStepUntil-a.clock-.12)<1e-8);
+  a.heading='right';assert.equal(av.dodgeDistance(s),54);
+  a.heading='left';assert.equal(av.dodgeDistance(s),81);
+  a.heading='up';assert.equal(av.dodgeDistance(s),81);
+  const start=s.y,energy=s.energy,cost=av.dodgeCost(s);
+  av.act(s,'av:dodge');
+  assert.ok(Math.abs((start-s.y)*2048-81)<1e-6);
+  assert.equal(s.energy,energy-cost);
+  assert.equal(a.grace-a.clock,.35);
+  a.clock=2;assert.equal(av.dodgeDistance(s),54);
+  a.kiteUntil=3;foe.markedUntil=2;assert.equal(av.dodgeDistance(s),54);
+});
 test('afinidades imbuem a besta e as adagas e não adiam o primeiro pulso',()=>{
   for(const element of ['fire','venom','frost','storm']){
     const {s,a,foe}=campaign(element==='fire'?'weapon_crossbow_steel':'weapon_dagger_steel');
