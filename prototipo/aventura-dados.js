@@ -10,7 +10,8 @@
       curve:[[0,0,1.2,0],[10,.05,1.1,.10],[20,.09,1,.19],[30,.12,.92,.27],[50,.16,.82,.37],[75,.19,.75,.45]],
       surfaceSpeed:1.20,finesse:.80,
       swordStrength:{full:5,extra:.35},
-      recovery:{share:.20,cap:.80,bossRadius:280},
+      recovery:{share:.45,cap:.95,mana:9,bossRadius:280},
+      focusPierce:.35,focusOpening:.75,
       minDodge:.7,precision:.0475,posture:.30,heavySaving:.15,stability:.20,
       staminaSaving:.20,staminaRegen:.30,manaSaving:.15,manaRegen:.30,elemental:.15,duration:.20,
       armor:{

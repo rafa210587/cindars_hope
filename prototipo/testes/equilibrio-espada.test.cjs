@@ -31,8 +31,8 @@ function victory(hp,props={},boss=false){
 }
 
 test('vitória comum cura uma vez, respeita o teto e exibe apenas os PV efetivos',()=>{
-  assert.deepEqual(victory(25),[45,[20]]);
-  assert.deepEqual(victory(75),[80,[5]]);
+  assert.deepEqual(victory(25),[70,[45]]);
+  assert.deepEqual(victory(90),[95,[5]]);
   assert.deepEqual(victory(99),[99,[]]);
 });
 
@@ -41,4 +41,37 @@ test('imagens, invocações e combate de chefe não sustentam a vida',()=>{
     assert.deepEqual(victory(25,props),[25,[]]);
   }
   assert.deepEqual(victory(25,{},true),[25,[]]);
+});
+
+test('foco mágico reduz apenas a defesa de profundidade e exige durabilidade',()=>{
+  const {s,p,e}=arena('M01',2);
+  e.level=100;e.boss=true;
+  const normal=A.depthDefense(s,e),magic=A.depthDefense(s,e,true);
+  assert.ok(magic>normal);
+  assert.ok(Math.abs((1/magic-1)/(1/normal-1)-.65)<1e-8);
+  e.elderPhase=1;
+  assert.ok(Math.abs(1/A.depthDefense(s,e,true)-1/magic-2.8)<1e-8);
+  e.coreExposed=p.clock+1;
+  assert.ok(Math.abs(A.depthDefense(s,e,true)-1.75/(1+2.1*.65*.48))<1e-8);
+  assert.ok(Math.abs(A.depthDefense(s,e)-1/(1+2.1*.48))<1e-8);
+  e.level=10;
+  assert.equal(A.depthDefense(s,e,true),1);
+  e.level=100;delete e.coreExposed;
+  assert.equal(A.stats(s).find(x=>x.id==='focusPierce').value,35);
+  p.durability[p.right]=0;
+  assert.equal(A.depthDefense(s,e,true),A.depthDefense(s,e));
+  assert.equal(A.stats(s).find(x=>x.id==='victoryMana').value,0);
+});
+
+test('vitória comum com cajado devolve mana mesmo com vida cheia e respeita o máximo',()=>{
+  function after(mana,id){
+    const {s,e}=arena('M01',2);
+    s.mana=mana;e.hp=1;e.id=id;
+    A.act(s,'av:slot:0');
+    for(let i=0;i<9;i++)A.tick(s,.1);
+    assert.equal(e.hp,0);
+    return s.mana;
+  }
+  assert.equal(after(60,'bat')-after(60,'b-add2-0'),9);
+  assert.ok(after(100,'bat')<=100);
 });

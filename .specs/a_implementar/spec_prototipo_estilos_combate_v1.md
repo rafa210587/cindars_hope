@@ -4,6 +4,20 @@
 
 ## Objetivo e decisões
 
+### Revisão aprovada · sustentação do mago e duração de encontros
+
+Regra vigente para o protótipo de navegador, substituindo os números da calibração anterior. Vitória comum na caverna recupera 45% dos PV máximos, com modificadores de cura e teto de 95%. Valem as mesmas exclusões anteriores. Cajado ou varinha com durabilidade também recupera 9 de mana até o máximo, mesmo com PV cheios.
+
+Um foco em condições de uso permite à magia direta do herói ignorar 35% da parcela de defesa por profundidade. Contra chefe em recuperação, com postura quebrada ou núcleo exposto, o bônus de dano cresce linearmente de zero no andar 10 até 75% no 100, usando o nível da criatura. Não depende do nível recomendado do jogador. A ficha exibe o máximo. Preservados os PV, ataques, cadência e imunidades dos chefes.
+
+Ver [medições e limites](../../prototipo/testes/mago-chefes.md) e [campanhas por semente](../../prototipo/testes/mago-chefes.csv). Para validação humana, substituir o cenário anterior de cura por vitórias a 40 e 90 PV de 100, esperando mais 45 e 5. Com mana em 60 de 100 e sem gastar magia, verificar ganho de 9 com foco utilizável, zero com foco quebrado. Comparar a abertura do Ancião com o período protegido e alternar o Projétil Arcano entre habilidades. Estado DEFERRED_TO_FINAL_HUMAN_VALIDATION.
+
+Testar penetração parcial da defesa de profundidade para magia direta do herói com cajado ou varinha em condições de uso. Não atravessar as escamas do Ancião, imunidades ou barreiras. Excluir dano periódico e ataques de aliados.
+
+Avaliar bônus de magia direta com foco durante a recuperação, quebra de postura ou exposição do núcleo dos chefes, sem alterar vida ou duração das fases. Separar a rotação que intercala a magia preparada da comparação principal.
+
+Recalibrar a recuperação por vitória comum para reduzir simultaneamente doses e descansos. Permitir ao mago recuperar mana com foco mágico funcional. Preservar risco contra chefes e medir os segundos de combate por alvo, separando o grupo do andar 101, antes de rever PV. Repetir a rota humana nas quatro builds e comparar custos nas sementes que alcançam o andar 100 nas duas versões. Registrar o resultado, incluindo desistências e mortes.
+
 ### Revisão solicitada por Rafa · espada e consumo de poções
 
 Reduzir a vantagem da espada de Força e a dependência de cura consumível. Calibrar a parcela plana da Força na espada de uma mão e a recuperação de vida por vitória sobre inimigos regulares. Preservar progressão de XP, atributos das demais armas, tempos das poções e janelas de defesa. Excluir da recuperação duelos, ilusões, invocações e lutas de chefe. Comparar as mesmas 15 sementes das quatro distribuições da rodada G, reação humana simulada e sem alterar o controlador entre rodadas. Registrar chegadas, vitórias, consumo e descansos para identificar substituições de custo. Critério de aceite conjunto com os testes do protótipo e comparação das campanhas.

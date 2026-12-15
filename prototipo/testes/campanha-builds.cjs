@@ -19,11 +19,13 @@ const parry=process.argv.includes('aparar');
 const profile=process.argv.slice(6).find(x=>['humano','lento'].includes(x));
 const human=!!profile;
 const preferDodge=process.argv.includes('esquivar');
+const weave=human&&job==='M'&&process.argv.includes('intercalar');
 const reaction=human&&require('./reacao-combate.cjs')(Number(seed),profile==='lento',preferDodge);
 let sleepsLeft=0;
 const armor='item_shop_armor_leather';
 const data={job,seed,mode,route,potions:0,rests:0,repairs:0,arrows:0,spent:0,hurt:0,ticks:0,casts:{},stages:{},boss:{},start:new Date()};
 function stop(reason){
+ if(weave)data.weave=true;
  if(human){
   data.profile=profile;data.reaction=reaction.stats;data.preferDodge=preferDodge;
   if(a.dead)data.lastImpact=A.effects(s).findLast(ev=>ev.target==='player'&&ev.kind==='impact')?.art;
@@ -125,7 +127,24 @@ function rest(){
  surface();V.act(s,'v:bed:sleep');sleepsLeft--;data.rests++;supply();enter();return true;
 }
 const dirs=['right','downright','down','downleft','left','upleft','up','upright'];
+function castBetweenSkills(e){
+ // Reserva de mana para proteção. Usa a magia preparada (F/RB) nas brechas.
+ if(!weave||s.mana<32||a.pendingSpell||a.grimReady>a.clock||a.cooldowns[a.spell]>a.clock||dist(s,e)>150)return false;
+ const before=s.mana;
+ act('magic');
+ if(s.mana>=before)return false;
+ data.casts[a.spell]=(data.casts[a.spell]||0)+1;
+ return true;
+}
 function fight(e,resume){
+ if(!e.boss)return engage(e,resume);
+ const key=a.floor+':'+e.id,log=data.guardians??={};
+ const entry=log[key]??={type:e.type,floor:a.floor,max:e.maxHp,ticks:0,visits:0};
+ const start=data.ticks;entry.visits++;
+ try{return engage(e,resume)}
+ finally{entry.ticks+=data.ticks-start;entry.remaining=e.hp}
+}
+function engage(e,resume){
  const room=f(),start=data.ticks,initial=e.hp;
  if(e.elderPhase){
   data.elder??={level:s.level,rests:data.rests,potions:data.potions,attempts:0};
@@ -187,7 +206,7 @@ function fight(e,resume){
   }else if(job==='C'&&dist(s,e)>42){
    const k=Math.min(1,12*A.speed(s)/dist(s,e));P.move(s,s.x+(e.x-s.x)*k,s.y+(e.y-s.y)*k,room.nodes,room.enemies.filter(x=>x.hp>0&&!x.sealed));
   }else if(!(job==='D'&&e.boss&&!(e.markedUntil>a.clock)&&cast(0))&&!(job!=='D'&&a.barrier<5&&cast(0))&&!(job==='M'&&s.hp<.68*A.limits(s).hp&&cast(1))&&
-    !(job!=='M'&&cast(1))&&!cast(2)&&!cast(3)&&!(a.cooldowns.weapon>a.clock)&&s.energy>12&&(job!=='M'||dist(s,e)<40))act('light');
+    !(job!=='M'&&cast(1))&&!cast(2)&&!cast(3)&&!castBetweenSkills(e)&&!(a.cooldowns.weapon>a.clock)&&s.energy>12&&(job!=='M'||dist(s,e)<40))act('light');
   if((s.energy<14||job==='M'&&s.mana<10)&&!(a.cooldowns.breathe>a.clock))act('breathe');
   if(e.elderPhase)Object.assign(data.elder,{hp:e.hp,phase:e.elderPhase});
   tick();

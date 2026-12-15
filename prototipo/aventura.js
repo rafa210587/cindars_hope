@@ -67,13 +67,16 @@
     const weight=e.boss?5:e.eliteAffix||D.enemies[e.type].mini||D.enemies[e.type].elite?2:1;
     return Math.round(weight*nextXp(Math.min(target,s.level+4))*Math.min(1,(gap+1)/3)/13);
   }
-  function depthDefense(s,e){
+  const magicFocus=a=>/^weapon_(staff|wand)_/.test(a.right)&&usable(a,a.right);
+  function depthDefense(s,e,directMagic=false){
     if(!e.level||s.adv.festivalMatch||s.scene!=='cave')return 1;
     const depth=num((e.level-10)/90,0,1);
-    const armor=depth*(e.boss?1.55:.95)+depth*depth*(e.boss?.55:.45);
+    const pierce=directMagic&&magicFocus(s.adv)?build.focusPierce:0;
+    const armor=(depth*(e.boss?1.55:.95)+depth*depth*(e.boss?.55:.45))*(1-pierce);
     const open=e.coreExposed>s.adv.clock||e.recoverUntil>s.adv.clock||e.postureStun>s.adv.clock;
     const scales=e.elderPhase&&!open?(e.elderPhase===2&&e.pending?.id==='pounce'?5.6:2.8):0;
-    return 1/(1+armor*(open?.48:1)+scales);
+    const opening=pierce&&open&&e.boss?depth*build.focusOpening:0;
+    return (1+opening)/(1+armor*(open?.48:1)+scales);
   }
   const attributes=[
     ['strength','Força','Strength','Ataque físico e postura','Physical attack and posture'],
@@ -1166,7 +1169,7 @@
       if(e.type!=='enemy_glacier_maw'||a.floor>=40)
         raw*=e.pending?.pressure?(early?.20:.39):early?.39:.74;
     }
-    raw*=depthDefense(s,e);
+    raw*=depthDefense(s,e,primary&&magical&&art!=='periodic');
     let critical=1,didCrit=spellCrit===true;
     if(art!=='periodic'){
       if(a.weaknessUntil>a.clock)raw*=.85;
@@ -1289,7 +1292,10 @@
     if(s.scene==='cave'&&!a.dead&&s.hp>0&&!e.boss&&!d.boss&&!d.mini&&
        !/-(?:mite-|guardian-brood-|add\d)/.test(e.id)&&!ritualHere(s)&&
        !living(s).some(other=>(other.boss||D.enemies[other.type]?.mini)&&(other.pending||dist(s,other)*1280<=build.recovery.bossRadius))){
-      const hp=maxHP(a),{share,cap}=build.recovery;
+      const hp=maxHP(a),{share,cap,mana}=build.recovery;
+      if(magicFocus(a)){
+        s.mana=Math.min(maxMana(a),s.mana+mana);
+      }
       const gain=Math.min(healingReceived(s,share*hp),Math.floor(cap*hp)-s.hp);
       if(gain>0){
         s.hp+=gain;
@@ -2999,6 +3005,9 @@
     add('Vitais','victoryHp','Cura por vitória comum na caverna',healingReceived(s,build.recovery.share*maxHP(a)),' PV');
     add('Vitais','victoryCap','Limite da cura por vitória',Math.floor(build.recovery.cap*maxHP(a)),' PV');
     add('Vitais','mana','Mana máxima',maxMana(a));
+    add('Magia','focusPierce','Penetração da defesa de profundidade',magicFocus(a)?Math.round(build.focusPierce*100):0,'%');
+    add('Magia','focusOpening','Magia com guarda de chefe aberta (máx.)',magicFocus(a)?Math.round(build.focusOpening*100):0,'%');
+    add('Magia','victoryMana','Mana por vitória comum na caverna',magicFocus(a)?build.recovery.mana:0);
     add('Vitais','manaRegen','Recuperação de mana',manaRegen(a),'/s');
     add('Vitais','energy','Vigor máximo',maxEnergy(a));
     add('Vitais','vigorRegen','Recuperação de vigor na caverna',vigorRegen(s),'/s');
