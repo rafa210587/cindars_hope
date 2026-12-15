@@ -692,6 +692,8 @@ async function main(){
   if(process.env.PROTO_CADERNO==='1'){await require('./caderno.cjs')({load,viewport,evaluate,click,press,capture,until,assert,errors});return;}
   if(process.env.PROTO_RECORTE_MATRIZ==='1'){await require('./recorte-matriz.cjs')({base,out,evaluate,assert,errors});return;}
   if(process.env.PROTO_REFINO==='1'){await require('./refino-dornecia.cjs')({c,load,viewport,evaluate,click,label,press,walk,capture,until,stored,sleep,assert,errors});return;}
+  if(process.env.PROTO_FOCO_CONTROLE)return require('./foco-controle.cjs')({c,load,viewport,evaluate,click,press,until,sleep,assert,errors});
+  if(process.env.PROTO_CONTROLES)return require('./controles-campanha.cjs')({c,load,viewport,evaluate,click,press,stored,capture,until,sleep,assert,errors});
   if(process.env.PROTO_FICHA_VAALARA==='1'){await require('./ficha-vaalara.cjs')({c,load,viewport,evaluate,click,press,stored,capture,until,assert,errors});return;}
   if(process.env.PROTO_OFICINA_RECEITAS==='1'){await require('./oficina-receitas.cjs')({load,viewport,evaluate,click,press,stored,capture,until,assert,errors});return;}
   if(process.env.PROTO_BAU_PILHAS==='1'){await require('./bau-pilhas.cjs')({load,viewport,evaluate,click,press,stored,capture,until,assert,errors});return;}

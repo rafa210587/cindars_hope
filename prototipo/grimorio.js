@@ -179,11 +179,25 @@ function block(s,d,api){
  if(s.mana<cost.mana||s.energy<cost.energy)return 'Mana ou vigor insuficiente.';
  return '';
 }
+// Mira transitória da confirmação de um atalho. A prévia nunca entra no save.
+const aiming=new WeakMap();
+const aimRange=d=>d.k===0?85:218;
+const steps={C01:38,C11:54,C13:62,C16:47,D11:-36,S11:56,M16:91};
+const forward={D05:'fan',D08:'line',D20:'fan',D21:'line',M08:'fan'};
+const forwardRange=238;
+const halfWidth=(id,distance)=>forward[id]==='line'?18:distance*.53+12;
+function withAim(s,d,point,dispatch){
+ aiming.set(s,{d,point});
+ try{return dispatch();}finally{aiming.delete(s);}
+}
 // Unidades de simulação em pixels de mundo, tempo em segundos do relógio de combate.
 function cast(s,d,api,ally=null,foe=null){
  const a=s.adv,id=d.id,r=ally?allyRank(s,ally.key,id):rank(a,id),up=r>=2,origin=ally||s;
  if(ally&&!r)return '';
  if(!ally){const reason=block(s,d,api);if(reason)return reason;}
+ const cursor=!ally&&s.scene==='cave'&&!self.has(id)&&aiming.get(s);
+ const pick=cursor?.d===d?cursor.point:null;
+ if(pick&&(!(pick.x>=0&&pick.x<=1&&pick.y>=0&&pick.y<=1)||api.distance(s,pick)>aimRange(d)+1e-6||!api.sight(s,s,pick)))return 'Mira fora do alcance ou obstruída.';
  const p=profile(s,d,r,api,ally),axis=api.direction(s);
  const ammo=!ally&&d.k===1&&d.damage?api.arrow(s):null;
  const item=!ally&&supplies[id]&&api.chargeItem(s,supplies[id]);
@@ -193,11 +207,11 @@ function cast(s,d,api,ally=null,foe=null){
    a.cooldowns[d.action]=a.clock+p.cd;a.grimReady=a.clock+.48;
    s.energy-=p.energy;s.mana-=p.mana;
    if(s.scene==='cave'){
-     const step=({C01:38,C11:54,C13:62,C16:47,D11:-36,S11:56,M16:91})[id];
+     const step=steps[id];
      if(step)api.dodgeOnFloor(s,{x:axis.x*Math.sign(step),y:axis.y*Math.sign(step)},Math.abs(step));
    }
  }
- const here=s.scene==='cave',target=here&&!self.has(id)?(foe||api.aim(s,d.k===0?85:218)):null;
+ const here=s.scene==='cave',target=here&&!self.has(id)?(foe||pick||api.aim(s,aimRange(d))):null;
  const aim=target||origin;
  const q={id,from:{x:origin.x,y:origin.y},x:aim.x,y:aim.y,start:a.clock,run:a.run,floor:a.floor,
    ally:ally?.key||'',rank:r,ammo,step:0,p,target:target?.id||null,impacts:{}};
@@ -265,11 +279,11 @@ function impact(s,q,api,index){
  const radius=spread?(index===0?37:id==='M24'?34:27)+(p.extraRadius||0):p.radius;
  let victims=units.filter(e=>dist(point,e)<=radius+.0001&&api.sight(s,point,e)).sort((l,r)=>dist(l,point)-dist(r,point));
  if(['C01','C11','C16','C18','D01','D03','D06','D11','D13','D16','D18','D24','M01','M03','M21','S08','O08'].includes(id))victims=victims.slice(0,1);
- if(['D05','D08','D20','D21','M08'].includes(id)){
+ if(forward[id]){
    const dx=(q.x-q.from.x)*api.w,dy=(q.y-q.from.y)*api.h,len=Math.hypot(dx,dy)||1;
    victims=units.filter(e=>{
      const x=(e.x-q.from.x)*api.w,y=(e.y-q.from.y)*api.h,u=(x*dx+y*dy)/len;
-     return u>0&&u<238&&Math.abs(x*dy-y*dx)/len<(['D08','D21'].includes(id)?18:u*.53+12);
+     return u>0&&u<forwardRange&&Math.abs(x*dy-y*dx)/len<halfWidth(id,u);
    }).sort((l,r)=>dist(q.from,l)-dist(q.from,r)).slice(0,id==='D20'?5:3);
  }
  if(id==='M10'||id==='O23'||id==='D16'){
@@ -340,6 +354,6 @@ function advance(s,api){
  });
  if(!a.grimCasts.length)delete a.grimCasts;
 }
-const grim={kitRank,allyRank,basicPower,areas,showers,growth,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
+const grim={withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,growth,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
 globalThis.Grimorio=grim;if(typeof module!=='undefined')module.exports=grim;
 })();

@@ -13,11 +13,12 @@ module.exports=async function({c,load,viewport,evaluate,click,label,until,sleep,
     Aventura.preview(s,'enemies','enemy_cave_bat');
     const f=s.adv.visited[s.adv.run+'-'+s.adv.floor];f.enemies[0].hp=f.enemies[0].maxHp=800;
     s.adv.grace=10000;Estado.salvar(s,'teste');
-    const draw=PersonagemAnimado.draw;
-    PersonagemAnimado.draw=(ctx,img,x,y,...args)=>{
+    const draw=MiraControle.draw;
+    MiraControle.draw=(ctx,state,w,h,...args)=>{
+      const x=state.x*w,y=state.y*h;
       const cv=ctx.canvas,r=cv.getBoundingClientRect(),p=new DOMPoint(x,y).matrixTransform(ctx.getTransform());
       window.feet={x:r.left+p.x*r.width/cv.width,y:r.top+p.y*r.height/cv.height};
-      return draw(ctx,img,x,y,...args);
+      return draw(ctx,state,w,h,...args);
     };
   })()`);
   await click('#secondary');await label('Retomar a última cópia de teste');
@@ -29,9 +30,11 @@ module.exports=async function({c,load,viewport,evaluate,click,label,until,sleep,
   const layout=()=>evaluate(`(()=>{
     const rect=q=>document.querySelector(q).getBoundingClientRect(),deck=rect('#touchDeck'),stage=rect('#stage');
     return document.querySelector('#interact').parentElement.id==='touchActions' &&
-      stage.height>100 && deck.top>=stage.bottom-1 && deck.bottom<=innerHeight &&
+      stage.height>100 && (innerWidth>innerHeight?deck.top>stage.top&&deck.bottom<=stage.bottom+1:deck.top>=stage.bottom-1) &&
+      deck.bottom<=innerHeight &&
       [...document.querySelectorAll('#touchActions button')].filter(b=>b.getClientRects().length).every(b=>{const r=b.getBoundingClientRect();
-        return r.height>=44 && r.width>=44 && r.left>=0 && r.right<=innerWidth;});
+        const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+        return b.contains(hit)&&r.height>=44 && r.width>=44 && r.left>=0 && r.right<=innerWidth;});
   })()`);
   assert.ok(await layout(),'áreas de toque em retrato');
   await touch('touchStart',[await center(cmd('light'))]);

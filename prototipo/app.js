@@ -126,7 +126,9 @@
     if(slot.status==='invalido')return null;
     return slot.state||saved||E.novo();
   }
+  let controls;
   function title(){
+    controls?.reset();
     if(playing)persist();
     close(false);playing=false;placeToast();$('game').hidden=true;$('title').hidden=false;
     document.querySelector('.top').hidden=true;
@@ -156,6 +158,7 @@
     }
   });
   function play(state,kind){
+    controls?.reset();
     if(!state||(kind==='campanha'&&E.inspecionar().status==='invalido')){title();return;}
     s=state; mode=kind;playing=true;nearLabel='';clockCarry=0;storageWarned=false;lastTick=performance.now();close(false);
     $('game').hidden=false;$('title').hidden=true;document.body.classList.toggle('compact',layout==='lateral');
@@ -213,7 +216,7 @@
       if(world.walkTo(id.slice(11))){close();return;}
       toast('Sem passagem até este cômodo.');return;
     }
-    if(s.scene==='cave'&&s.adv&&world)s.adv.heading=world.heading();
+    if(s.scene==='cave'&&s.adv&&world)s.adv.heading=(id!=='av:dodge'&&globalThis.MiraControle?.heading(s))||world.heading();
     const friendId=area==='visitors'?s.village?.visitor:s.village?.chosen;
     const bondBefore=s.village?.friend?.[friendId]||0;
     const wellLevel=()=>id==='v:well:fill'?s.village.water:(s.bag.item_material_water||0);
@@ -242,7 +245,7 @@
     if(spoken||msg==='Golpe no ar.'||id.startsWith('av:ending:')&&s.adv.confirm===id.slice(3))$('toast').hidden=true;
     else if(!browsing)toast(msg);
     if(s.hp<=0 && area!=='corpse')open('corpse');
-    else if(served)close();
+    else if(served||area&&Mochila.pendingUse(s)&&id.startsWith('pack:'))close();
     else if(/^v:home:(visit:|wake:|sleep)/.test(id)||filled||id.startsWith('v:projects:room:')||tended&&id.startsWith('v:care:')||travelled||(area==='character'&&id==='av:cast'&&s.adv.pendingSpell)){close();}
     else if(id==='v:residents:selectshop'&&s.village.activeCounter===s.village.chosen)open('market','residents');
     else if(area){
@@ -265,6 +268,7 @@
     if(focus){if(playing)$('world').focus({preventScroll:true});else if(lastFocus?.isConnected)lastFocus.focus();}
   }
   function open(id,origin=''){
+    controls?.cancel();
     releaseGuard();
     resetStick();
     cancelTouchSlot();
@@ -2341,6 +2345,7 @@
       select.id='settings-language';select.value=Idioma.atual();body.append(control);Som.panel(body,button,toast);
     }
     else if(area==='controls'){
+      controls.settings(body);
       if(matchMedia('(any-pointer: coarse)').matches){
         body.append(node('h3',bagText('Controles por toque','Touch controls')));
         for(const tip of ['Arraste o direcional para caminhar. Toque no cenário para escolher um destino.',
@@ -2561,7 +2566,7 @@
   $('shade').onclick=e=>{if(e.target===$('shade'))back();};$('testBack').onclick=returnCampaign;
   $('interact').onclick=()=>world.interact();$('dismiss').onclick=()=>{s.tutorial=false;persist();updateHud();};
   document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>open(b.dataset.panel));
-  const dockMenus=$('dockMenus'),narrowDock=matchMedia('(max-width: 700px)');
+  const dockMenus=$('dockMenus'),narrowDock=matchMedia('(max-width: 700px), (any-pointer: coarse) and (orientation: landscape)');
   const syncDock=()=>{dockMenus.open=!narrowDock.matches;};
   narrowDock.addEventListener('change',syncDock);syncDock();
   document.addEventListener('pointerdown',e=>{
@@ -2577,14 +2582,14 @@
     b.onclick=()=>{if(narrowDock.matches){dockMenus.open=false;dockMenus.querySelector('summary').focus();}open(id);};
     $('tools').append(b);
   }
-  world=globalThis.Mundo.mount($('world'),{state:()=>s,blocked:()=>!playing||!!area,
+  world=globalThis.Mundo.mount($('world'),{state:()=>s,blocked:()=>!playing||!!area||!!controls?.blocked(),
     open:id=>open(id),travel,save:()=>{persist();updateHud();},atStation:(area,id,posto)=>{physicalStation={area,id,posto};open(area);},notice:toast,near:t=>{nearLabel=t||'';$('near').textContent=nearLabel||'Interagir';},action:run});
   const stick=$('moveStick'),touchDevice=matchMedia('(any-pointer: coarse)');
   let stickPointer=null;
   function resetStick(){
     const id=stickPointer;stickPointer=null;
     if(id!==null&&stick.hasPointerCapture(id))stick.releasePointerCapture(id);
-    stick.firstElementChild.style.transform='';world.steer(0,0);
+    stick.style.translate='';stick.firstElementChild.style.transform='';world.steer(0,0);
   }
   function moveStick(ev){
     if(ev.pointerId!==stickPointer)return;
@@ -2597,6 +2602,13 @@
     if(stickPointer!==null||!playing||area)return;
     ev.preventDefault();stickPointer=ev.pointerId;stick.setPointerCapture(ev.pointerId);moveStick(ev);
   };
+  // Em paisagem o polegar pode iniciar o direcional ao lado do aro fixo.
+  $('world').addEventListener('pointerdown',ev=>{
+    if(ev.pointerType!=='touch'||stickPointer!==null||area||!playing||innerWidth<=innerHeight||controls?.blocked())return;
+    const r=stick.getBoundingClientRect(),dx=ev.clientX-r.left-r.width/2,dy=ev.clientY-r.top-r.height/2;
+    if(!r.width||Math.abs(dx)>r.width*.85||Math.abs(dy)>r.height*1.25)return;
+    ev.stopImmediatePropagation();stick.style.translate=dx+'px '+dy+'px';stick.onpointerdown(ev);
+  },true);
   stick.onpointermove=moveStick;
   stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=ev=>{if(ev.pointerId===stickPointer)resetStick();};
   window.addEventListener('blur',resetStick);
@@ -2647,6 +2659,12 @@
       button.dataset.skill=id;
       const name=AventuraDados.skills[id]?.name||'Vazio';
       button.firstChild.textContent=id?name:'—';
+      button.querySelector('canvas')?.remove();
+      const technique=globalThis.Grimorio?.actions[id];
+      if(technique&&globalThis.IconeGrimorio){
+        const glyph=node('canvas');glyph.width=glyph.height=22;
+        IconeGrimorio(glyph,technique.k,technique.i);button.append(glyph);
+      }
       button.setAttribute('aria-label','Habilidade '+(i+1)+' · '+name);
       button.title=id&&AventuraDados.skills[id].maxCharge?name+' · segure e solte':name;
     }
@@ -2755,6 +2773,7 @@
       if(id){ev.preventDefault();if(id!=='av:block'||guardInput===null)run(id,id==='av:block'?ev.code:null);}
     }
   });
+  controls=globalThis.ControlesCampanha?.mount({state:()=>s,playing:()=>playing,area:()=>area,run,open,back,toast,world,releaseGuard,bagIcon,resetStick,persist});
   window.addEventListener('pagehide',persist);document.addEventListener('visibilitychange',()=>{lastTick=performance.now();if(document.hidden)persist();});
   let lastInterfaceTick=performance.now();
   setInterval(()=>{

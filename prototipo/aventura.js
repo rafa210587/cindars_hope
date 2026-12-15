@@ -291,6 +291,7 @@
     const a=s.adv;if(!a)return 1;
     if(a.rootUntil>a.clock)return 0;
     let scale=(1-modifier(s,'MoveSpeedReductionPercent'))*weightFactor(s,'move')*(1+curve(invested(a,'dexterity'),3));
+    if(globalThis.Mochila?.pendingUse?.(s))scale*=.45;
     if(s.scene!=='cave')scale*=build.surfaceSpeed*(1+.10*cloak(a,4));
     if(s.scene==='cave'&&a.attackStepUntil>a.clock)scale*=.55;
     if(s.scene==='cave'&&guardActive(s))scale*=.45;
@@ -2449,6 +2450,7 @@
     if(s.village?.duel?.outcome==='active'&&!ritualHere(s))s.village.duel.outcome='abandoned';
     const previousSecond=Math.floor(a.clock+1e-8);
     dt=num(Number(dt)||0,0,.25);a.clock+=dt;
+    const consumed=globalThis.Mochila?.tickUse?.(s);
     grim.advance(s,grimApi);
     if(a.dead)return 'Você caiu.';
     const weaponReport=advanceWeapons(s,dt);
@@ -2594,7 +2596,7 @@
         }
       }
     }
-    return report;
+    return report||consumed||'';
   }
   function arrive(s,entrance={x:.5,y:.6}){
     const f=floorState(s),foes=f.enemies.filter(e=>e.hp>0&&!e.sealed);
@@ -3849,6 +3851,7 @@
   function act(s,id) {
     if(typeof id!=='string'||!id.startsWith('av:'))return null;
     init(s);const a=s.adv,[,cmd,arg]=id.split(':');
+    if(['charge','light','heavy','slot','cast','magic','block','breathe'].includes(cmd)&&globalThis.Mochila?.pendingUse?.(s))return 'Consumindo item. Esquive para cancelar.';
     if(cmd==='grim'){
       const parts=id.split(':');
       if(parts.length!==4||!/^([012])$/.test(parts[3]))return 'Treino indisponível.';
@@ -3937,6 +3940,7 @@
         a.guard=a.clock+2;s.energy-=1;effect(s,'block',s);return 'Guarda erguida.';
       }
       case 'dodge':{
+        globalThis.Mochila?.cancelUse?.(s);
         const from={x:s.x,y:s.y},axis=direction(s);
         const distance=dodgeDistance(s),cost=dodgeCost(s);
         dodgeOnFloor(s,axis,distance);
@@ -3982,7 +3986,7 @@
         return 'Baú aberto · '+suppliesText(coins,items)+'.';
       }
       case 'up':if(a.floor>1)return go(s,a.floor-1,caveFloor.patamar('descent'));
-      case 'surface':delete a.grimCasts;delete a.grimPair;cancelSwings(a);cancelSpell(s);a.charge=null;a.chargingSkill=null;a.zone=null;s.scene='farm';s.x=.50;s.y=.6;a.target=null;return 'Você retornou à fazenda.';
+      case 'surface':globalThis.Mochila?.cancelUse?.(s);delete a.grimCasts;delete a.grimPair;cancelSwings(a);cancelSpell(s);a.charge=null;a.chargingSkill=null;a.zone=null;s.scene='farm';s.x=.50;s.y=.6;a.target=null;return 'Você retornou à fazenda.';
       case 'down':return go(s,a.floor+1,caveFloor.patamar('ascent'));
       case 'check':return go(s,Number(arg));
       case 'recover':return recover(s);
@@ -4210,6 +4214,11 @@
   };
   const api={recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
     companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
+  api.aimable=grimApi.foes;
+  api.aimLanding=(s,axis,range)=>{
+    const probe={...s};dodgeOnFloor(probe,axis,range);
+    return {x:probe.x,y:probe.y};
+  };
   api.visualMove=id=>{
     if(id==='status_frenzy')return {kind:4,element:'arcane'};
     if(id==='wargolemOverheat')return {kind:9,element:'lightning'};

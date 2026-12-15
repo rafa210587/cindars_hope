@@ -18,6 +18,25 @@
     item_consumable_potion_mp_small:{mana:.40},item_consumable_potion_mp_medium:{mana:.70},
     [draught]:{energy:1}
   };
+  // O preparo é transitório. Só a recarga de uma dose concluída pertence ao save.
+  const preparing=new WeakMap();
+  const small={group:'healthPotion',duration:.2,cooldown:1.7};
+  const medium={group:'healthPotion',duration:.3,cooldown:2.3};
+  const large={group:'healthPotion',duration:.6,cooldown:4};
+  const mana={group:'manaPotion',duration:.50,cooldown:3};
+  const food={group:'food',duration:1.5,cooldown:10};
+  const stamina={group:'staminaDraught',duration:.50,cooldown:300};
+  const instant={duration:0,cooldown:0};
+  function timing(s,id){
+    if(!s.adv||!id)return instant;
+    if(id===draught)return s.scene==='cave'?stamina:{...stamina,duration:0};
+    if(s.scene!=='cave')return instant;
+    if(id==='item_consumable_agua_viva')return large;
+    if(potions[id]?.hp)return id.endsWith('_small')?small:id.endsWith('_medium')?medium:large;
+    if(potions[id]?.mana)return mana;
+    if(meal(id)||item(id).food||item(id).energy)return food;
+    return instant;
+  }
   const meals={
     bread:[30],carrot_stew:[40,10],grilled_fish:[35],moonbean_soup:[45,0,20],miners_ration:[50,10],
     spicy_sunpepper:[35,0,0,'damage',.1,4],pumpkin_soup:[55,0,0,'cold',.25,24],grape_juice:[20,0,15],
@@ -88,12 +107,55 @@
     }
     return gains;
   }
+  function pendingUse(s){
+    const a=s.adv,p=preparing.get(a);
+    if(!p)return null;
+    if(s.scene==='cave'&&!a.dead&&s.hp>0&&p.run===a.run&&p.floor===a.floor)return p;
+    preparing.delete(a);return null;
+  }
+  const cancelUse=s=>preparing.delete(s.adv);
   function consumableBlock(s,id){
+    if(pendingUse(s))return local('Já está consumindo um item.','Already using an item.');
+    const {group}=timing(s,id);
+    const remaining=group?s.adv.cooldowns[group]-s.adv.clock:0;
+    if(remaining>1e-8)return local('Recarga · ','Cooldown · ')+Math.ceil(remaining)+' s';
     if(id.includes('_oil_')&&!(s.adv?.durability?.[s.adv.right]>0))return local('Equipe uma arma em boas condições','Equip a weapon in good condition');
     if(id.endsWith('_antidote')&&!activeDots(s.adv).some(antidoteTarget))return local('Sem veneno ou sangramento ativo','No active poison or bleeding');
     if(id==='item_consumable_food_festival_cake'&&!globalThis.AldeiaDados?.festivals?.[((s.day-1)%112)+1])return local('Disponível durante festivais','Available during festivals');
-    if(id===draught&&s.adv&&s.adv.cooldowns.staminaDraught>s.adv.clock)return local('Recarga · ','Cooldown · ')+Math.ceil(s.adv.cooldowns.staminaDraught-s.adv.clock)+' s';
     return '';
+  }
+  function useInfo(s,id){
+    const {duration,group,cooldown}=timing(s,id),a=s.adv;
+    const remaining=group?Math.max(0,(a.cooldowns[group]||0)-a.clock):0;
+    const period=remaining>0&&group==='healthPotion'?a.lastHealthPeriod||cooldown:cooldown;
+    let blocked='';
+    if(a?.dead||s.hp<=0)blocked=local('Você precisa retornar antes de consumir um item.','Return before consuming an item.');
+    else if(!id||!s.bag[id]||!consumable(id))blocked=local('Nenhum consumível aplicável na mochila.','No usable consumables in your backpack.');
+    else blocked=consumableBlock(s,id);
+    if(!blocked&&id!==draught&&!description(id)&&!Object.keys(recovery(s,id)).length)
+      blocked=local('Este item não recuperaria nenhum ponto agora.','This item would not restore any points right now.');
+    return {duration,cooldown:period,remaining,blocked};
+  }
+  function consume(s,id,index){
+    const a=s.adv,slot=s.pack[index],gains=recovery(s,id);
+    const {group,cooldown}=timing(s,id);
+    provenance.take(s,'bag',id,1,index);
+    if(--slot.n===0)s.pack[index]=s.origin.slots[index]=null;
+    if(--s.bag[id]===0)delete s.bag[id];
+    applyExtra(s,id);
+    for(const [stat,gain] of Object.entries(gains))s[stat]+=gain;
+    if(id===draught&&a)a.draughtUntil=a.clock+60;
+    if(group)a.cooldowns[group]=a.clock+cooldown;
+    if(group==='healthPotion')a.lastHealthPeriod=cooldown;
+    return local('Consumido · ','Consumed · ')+nome(id);
+  }
+  function tickUse(s){
+    const p=pendingUse(s);
+    if(!p||s.adv.clock+1e-8<p.end)return '';
+    cancelUse(s);
+    sync(s,true);
+    if(s.pack[p.index]?.id!==p.id)return local('A pilha mudou. Confira novamente.','The stack changed. Review it again.');
+    return useInfo(s,p.id).blocked||consume(s,p.id,p.index);
   }
   const organized=s=>(s.adv?.ranks?.crafting_pack_order||0)>0;
   const reserved=(s,index)=>organized(s)?s.packReservations?.[index]:null;
@@ -222,18 +284,13 @@
       const caps=s.adv?Aventura.limits(s):{hp:100,energy:100,mana:100};
       const preferred=['item_crop_carrot','item_crop_wheat','item_fish_common'];
       const pick=param||preferred.find(i=>s.bag[i]>0&&(item(i).food&&s.hunger<100||item(i).energy&&s.energy<caps.energy));
-      if(!pick||!s.bag[pick]||!consumable(pick))return local('Nenhum consumível aplicável na mochila.','No usable consumables in your backpack.');
-      const blocked=consumableBlock(s,pick);
+      const {blocked,duration}=useInfo(s,pick);
       if(blocked)return blocked;
-      const gains=recovery(s,pick);
-      if(pick!==draught&&!description(pick)&&!Object.keys(gains).length)return local('Este item não recuperaria nenhum ponto agora.','This item would not restore any points right now.');
-      applyExtra(s,pick);
-      for(const [stat,gain] of Object.entries(gains))s[stat]+=gain;
-      if(pick===draught&&s.adv){s.adv.draughtUntil=s.adv.clock+60;s.adv.cooldowns.staminaDraught=s.adv.clock+300;}
-      const used=slot?.id===pick?slot:s.pack.find(v=>v?.id===pick);
-      provenance.take(s,'bag',pick,1,s.pack.indexOf(used));
-      if(used&&--used.n===0)s.pack[s.pack.indexOf(used)]=null;
-      if(--s.bag[pick]===0)delete s.bag[pick];return local('Consumido · ','Consumed · ')+nome(pick);
+      const index=slot?.id===pick?s.selectedItemSlot:s.pack.findIndex(v=>v?.id===pick);
+      if(!duration)return consume(s,pick,index);
+      const {clock,run,floor}=s.adv;
+      preparing.set(s.adv,{id:pick,index,start:clock,end:clock+duration,run,floor});
+      return local('Preparando · ','Preparing · ')+nome(pick);
     }
     if(op==='use' && Number.isInteger(n)&&n>=0&&n<6){
       const pick=s.quick[n];if(!pick||!s.bag[pick])return local('Atalho sem item disponível.','No item available for this shortcut.');
@@ -258,6 +315,6 @@
     return local('Operação indisponível.','Action unavailable.');
   }
   function slotLabel(slot){return slot?nome(slot.id)+' × '+slot.n:local('Espaço livre','Empty slot');}
-  const api={init,sync,act,organized,reserved,availableSlot,stackLimit:limite,roomFor,fitsItems,nome,slotLabel,item,consumable,recovery,consumableBlock,description,activeEffects,updateMeals,draught,discardProtected,beginDiscard,cancelDiscard:s=>discardRequests.delete(s)};globalThis.Mochila=api;
+  const api={init,sync,act,organized,reserved,availableSlot,stackLimit:limite,roomFor,fitsItems,nome,slotLabel,item,consumable,recovery,consumableBlock,description,activeEffects,updateMeals,draught,pendingUse,cancelUse,tickUse,useInfo,discardProtected,beginDiscard,cancelDiscard:s=>discardRequests.delete(s)};globalThis.Mochila=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

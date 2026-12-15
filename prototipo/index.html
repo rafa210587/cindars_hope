@@ -37,6 +37,11 @@
   <script defer src="poco-lampioes.js"></script><script defer src="fonte-kanthor.js"></script><script defer src="interiores-jogo.js"></script>
   <script defer src="caminho-quartos.js"></script><script defer src="caminho-ruas.js"></script>
   <script defer src="percurso-noturno.js"></script><script defer src="mundo.js?interiores=1&v=brasa3"></script><script defer src="retratos.js"></script><script defer src="retratos-feicoes.js"></script>
+  <link rel="stylesheet" href="controles-campanha.css">
+  <script defer src="grimorio-icones.js"></script>
+  <script defer src="foco-controle.js"></script>
+  <script defer src="mira-controle.js"></script>
+  <script defer src="controles-campanha.js"></script>
   <script defer src="visor-poderes.js"></script><script defer src="som.js"></script><script defer src="atlas-vaalara.js"></script><script defer src="app.js?v=brasa3"></script>
 </head>
 <body>
@@ -79,7 +84,7 @@
     <div id="touchDeck" aria-label="Controles por toque">
       <div id="moveStick" role="group" aria-label="Direcional. Arraste para caminhar e solte para parar."><span></span></div>
       <div id="touchActions">
-        <button data-touch-action="light">Atacar</button><button data-touch-action="magic">Magia</button>
+        <button data-touch-action="light">Atacar</button><button data-touch-action="heavy">Pesado</button><button data-touch-action="magic">Magia</button>
         <button data-touch-action="block" aria-label="Segure para defender de frente">Guarda</button><button data-touch-action="dodge" aria-label="Dash direcional">Dash</button>
         <button data-panel="battle">Golpes</button>
         <div id="touchSkills" role="group" aria-label="Habilidades equipadas" hidden></div>

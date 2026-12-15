@@ -146,7 +146,7 @@ function fight(e,resume){
  const decide=human&&reaction.encounter();
  let last=human&&A.effects(s).at(-1);
  for(let i=0;i<400&&e.hp>0;i++){
-  if(!A.sight(s,s,e)||dist(s,e)>218||s.hp<.40*A.limits(s).hp||!a.durability[a.right]||job==='D'&&!ammo())break;
+  if(!A.sight(s,s,e)||dist(s,e)>218||s.hp<(human?.50:.40)*A.limits(s).hp||!a.durability[a.right]||job==='D'&&!ammo())break;
   a.heading=dirs[(Math.round(Math.atan2((e.y-s.y)*2048,(e.x-s.x)*3072)*4/Math.PI)+8)%8];
   if(human){
    const events=A.effects(s),signals=[];
@@ -175,7 +175,7 @@ function fight(e,resume){
   }
   // O mago também tenta manter distância enquanto recupera mana, sem atravessar obstáculos.
   const kite=job==='D'&&a.cooldowns.weapon>a.clock||human&&job==='M'&&!(a.pendingSpell||A.guardActive(s));
-  if(kite&&dist(s,e)<95&&!(a.rootUntil>a.clock)){
+  if(kite&&dist(s,e)<(human&&job==='D'?130:95)&&!(a.rootUntil>a.clock)){
     const k=9*A.speed(s)/Math.max(1,dist(s,e));
    const p={x:s.x+(s.x-e.x)*k,y:s.y+(s.y-e.y)*k};
    if(A.sight(s,p,e))P.move(s,p.x,p.y,room.nodes,room.enemies.filter(o=>o.hp>0&&!o.sealed));
@@ -229,20 +229,26 @@ function main(){
     if(job==='D'&&!ammo())stop('sem flechas');
    }
    if(job==='D'&&!ammo())stop('sem flechas');
-   const dose=s.hp<A.limits(s).hp*(e.boss?.55:.45)&&s.bag[medium]&&!classic?medium:potion;
-   if(s.hp<A.limits(s).hp*.65&&s.bag[dose]){
+   const dose=s.hp<A.limits(s).hp*(e.boss?.55:.51)&&s.bag[medium]&&!classic?medium:potion;
+   if(s.hp<A.limits(s).hp*.65&&s.bag[dose]&&!pack.useInfo(s,dose).blocked){
     // Ainda no confronto, perceber a queda de vida e escolher a dose custa uma reação.
     if(human&&previous===e){
      for(let i=0;i<(profile==='lento'?4:3);i++)tick();
      if(A.guardActive(s))A.endGuard(s);
+     if(dist(s,e)<72&&s.energy>=A.dodgeCost(s)&&!(a.cooldowns.dodge>a.clock)){
+      a.heading=dirs[(Math.round(Math.atan2((s.y-e.y)*2048,(s.x-e.x)*3072)*4/Math.PI)+8)%8];
+      act('dodge');tick();
+     }
     }
     const count=s.bag[dose];pack.act(s,'pack:food:'+dose);
+    // O mundo continua durante o preparo. Nenhuma leitura do golpe pendente.
+    while(pack.pendingUse(s))tick();
     if((s.bag[dose]||0)<count){
      data.potions++;
      if(dose===medium)data.medium=(data.medium||0)+1;
     }
    }
-   if(s.hp<A.limits(s).hp*.40){
+   if(s.hp<A.limits(s).hp*(human?.50:.40)){
     if(!rest())stop('recuo por vida baixa');
     previous=null;
    }

@@ -2061,6 +2061,10 @@
         ctx.beginPath();ctx.ellipse(dst.x*W,dst.y*H,8,3,0,0,Math.PI*2);ctx.stroke();
       }
       tools?.draw(ctx,s,now);
+      if(s.scene==='cave'){
+        globalThis.MiraControle?.draw(ctx,s,W,H,v);
+        globalThis.ControlesCampanha?.drawUse(ctx,s,W,H);
+      }
       if(filling){
         ctx.save();
         if(south.active(s))ctx.translate((336-619)*1.024,(320-254)*1.024);
@@ -2073,6 +2077,10 @@
     raf=requestAnimationFrame(frame);
     return {heading:()=>{const {dx,dy}=movementInput();return player.heading(dx,dy,dir);},
       mapSpots:()=>{const s=state();return hotspots(s,cave(s));},
+      startDash,
+      toolKey:key=>tools?.key({key,preventDefault(){},stopImmediatePropagation(){}}),
+      beginInteract(){if(!filling&&!api.blocked()&&!tools?.begin(state(),dir,'pad'))interact();},
+      endInteract(cancel){if(cancel||api.blocked())tools?.cancel();else tools?.release(state(),'pad');},
       interact,effect,focus,walkTo,steer,stop(){tools?.dispose();active=false;cancelAnimationFrame(raf);events.forEach(remove=>remove());}};
   }
   const enemyAttacks={};
