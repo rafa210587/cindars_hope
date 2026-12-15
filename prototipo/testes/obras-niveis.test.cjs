@@ -3,6 +3,13 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const E=require('../estado'),A=require('../aldeia');require('../mochila');
 const act=(s,id)=>E.dispatch(s,'v:'+id);
 const sleep=(s,n)=>{for(let i=0;i<n;i++)act(s,'bed:sleep');};
+test('entrega da estufa usa a data da estação e mantém o prazo absoluto',()=>{
+ const s=E.novo();s.day=47;s.gold=2842;s.bag.item_material_wood=72;
+ act(s,'buildings:greenhouse');
+ assert.equal(s.village.construction.ready,52);
+ assert.match(A.info(s,'buildings')[0],/24 de Brasa · Ano 1/);
+ assert.equal(A.farmDate(113),'1 de Semeio · Ano 2');
+});
 let raw;const shelf={getItem:()=>raw,setItem:(_,data)=>raw=data};
 function reload(s){
  assert.ok(E.salvar(s,'teste',shelf));return E.carregar('teste',shelf);}

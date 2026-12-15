@@ -85,7 +85,7 @@
          s.gold-=now.cost;
          for(const [k,n] of [['item_material_wood',now.wood],['item_material_stone',now.stone]])if(n&&!(s.bag[k]-=n))delete s.bag[k];
          v.construction={id,target:level,name:now.name,ready:now.ready};
-         return now.name+' · entrega no dia '+now.ready;
+         return now.name+' · entrega no dia '+globalThis.Aldeia.farmDate(now.ready);
        }});
    }
    for(const shelter of ['coop','barn'])if(nivel(v,shelter)===3){
@@ -101,7 +101,7 @@
  }
  function info(s){
    const v=s.village,j=v.construction;
-   return [j?'Em obras · '+(j.name||j.id)+' até o dia '+j.ready:'Uma obra por vez · '+s.gold+' ouro · '+(s.bag.item_material_wood||0)+' madeiras · '+(s.bag.item_material_stone||0)+' pedras',
+   return [j?'Em obras · '+(j.name||j.id)+' até o dia '+globalThis.Aldeia.farmDate(j.ready):'Uma obra por vez · '+s.gold+' ouro · '+(s.bag.item_material_wood||0)+' madeiras · '+(s.bag.item_material_stone||0)+' pedras',
      Object.keys(plans).filter(id=>nivel(v,id)).map(id=>plans[id][0]+' '+nivel(v,id)).join(' · ')||'Construa os abrigos iniciais em Construções.'];
  }
  const api={prepare,valid,quote,nivel,capacidade,completeGlass,actions,info,finish,plans,south};

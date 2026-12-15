@@ -4,7 +4,7 @@
 
 Use **M → Fazenda · organizar, produzir e ampliar**. A tecla **T** abre as ferramentas. Na caixa de remessas, consulte encomendas e o diário anual. O acesso ao Vale Sul fica na estrada ao sul da sede.
 
-[Temporada a pé no Chrome](evidencia/SEMEIO-NAVEGADOR.md) · [Livro de safras e vídeos](evidencia/safras.html) · [Campanhas, economia e limites da validação](evidencia/FAZENDA-V5-V13.md)
+[Semeio a pé](evidencia/SEMEIO-NAVEGADOR.md) · [Brasa e estufa ampliada](evidencia/BRASA-NAVEGADOR.md) · [Livro de safras e vídeos](evidencia/safras.html) · [Campanhas, economia e limites da validação](evidencia/FAZENDA-V5-V13.md)
 
 ## Equipamento e forja no navegador
 

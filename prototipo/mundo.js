@@ -1445,8 +1445,13 @@
     on(canvas,'pointermove',ev=>{const s=state(),p=pointer(ev);if(!api.blocked()&&tools?.point(s,p))return;hover=s&&p&&!api.blocked()?hit(s,p):null;canvas.style.cursor=hover?'pointer':'crosshair';});
     on(canvas,'pointerleave',()=>{hover=null;});
     on(canvas,'pointerdown',ev=>{
-      if(ev.button!==0||filling||api.blocked())return;
+      if(ev.button!==0||api.blocked())return;
       const s=state(),p=pointer(ev);if(!s||!p)return;
+      if(filling){
+        // Guardar só a intenção de caminhar. A rega continua sendo uma ação manual.
+        if(s.village?.inGreenhouse)filling.nextPlot=farmVisual.nearestPlot(s,p)?.index;
+        return;
+      }
       syncScene(s);
       canvas.focus({preventScroll:true});ev.preventDefault();
       if(tools?.point(s,p)){if(ev.pointerType!=='touch')tools.begin(s,dir,'mouse');return;}
@@ -1998,7 +2003,13 @@
       const blocked=api.blocked();
       syncScene(s);refreshBodies(s,now/1000,dt);const prevX=s.x,prevY=s.y;
       const previousScene=sceneKey;
-      if(filling&&(filling.state!==s||!globalThis.Aldeia?.atWell(s)||now-filling.start>=2400))filling=null;
+      if(filling){
+        if(filling.state!==s||!globalThis.Aldeia?.atWell(s))filling=null;
+        else if(now-filling.start>=2400){
+          const next=filling.nextPlot;filling=null;
+          if(!blocked&&s.village?.inGreenhouse&&Number.isInteger(next))walkTo('plots',next);
+        }
+      }
       const paused=blocked||!!filling||tools?.busy()||tools?.charging();
       // Uma rota longa não deve perder tempo a cada quadro lento. Testar colisão
       // a cada passo e encerrar assim que o jogador atingir a interação.

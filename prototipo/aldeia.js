@@ -725,6 +725,10 @@
     {id:'quest_tools_for_the_town',name:'Ferramentas para a Cidade',who:'Pip',requirements:'Venda uma colheita após aceitar',gold:30},
     {id:'quest_echo_from_the_cave',name:'Eco das Cavernas',who:'Maelor',requirements:'Explore o primeiro andar após aceitar',gold:60}
   ];
+  function farmDate(day){
+    const c=calendar({day});
+    return c.day+' de '+c.season+' · Ano '+c.year;
+  }
   function calendar(s){
     const y=yearDay(s),season=Math.floor((y-1)/28),d=(y-1)%28+1;
     return {season:seasons[season],day:d,year:Math.floor((s.day-1)/112)+1,week:(s.day-1)%7+1,moon:moons[Math.floor((d-1)*8/28)],festival:festivals[y]?.name,peak:({7:'Lua de Cinza · Nyx',14:'Lua Verde',21:'Lua Âmbar',28:'Lua Pálida'})[d]};
@@ -1364,7 +1368,7 @@
         opt('buildings:'+id,(b.home?'Ampliar casa · ':'Construir · ')+b.name,
           price+' ouro + '+b.wood+' madeiras · '+days+(days===1?' dia':' dias')+' · '+b.benefit,blocked,()=>{
             s.gold-=price;add(s.bag,wood,-b.wood);v.construction={id,ready};
-            return b.name+' em obras até o dia '+ready+'.';
+            return b.name+' em obras até o dia '+farmDate(ready)+'.';
           });
       }break;
     }
@@ -1761,7 +1765,7 @@
         return ['Próxima manhã · '+climate(tomorrow)+(visitor?' · Visita de '+D.people[visitor].name:'')];
       }
       case 'tavern':return ['Estalagem Panela-Funda · o salão público abre 24 horas.'];
-      case 'buildings':return [v.construction?(blueprint[v.construction.id]?.name||v.construction.name||'Reserva de feno')+' ficará pronta no dia '+v.construction.ready+'.':'Escolha uma obra para a fazenda. Você tem '+s.gold+' de ouro e '+count(s.bag,wood)+' madeiras.',v.homesBuilt.map(id=>blueprint[id]?.name||id).join(' · ')||'Fazenda inicial'];
+      case 'buildings':return [v.construction?(blueprint[v.construction.id]?.name||v.construction.name||'Reserva de feno')+' ficará pronta no dia '+farmDate(v.construction.ready)+'.':'Escolha uma obra para a fazenda. Você tem '+s.gold+' de ouro e '+count(s.bag,wood)+' madeiras.',v.homesBuilt.map(id=>blueprint[id]?.name||id).join(' · ')||'Fazenda inicial'];
       case 'pocket':return ['Fabricação de bolso'];
       case 'workshop':return [stationNames[v.station]+' · Oficina nível '+v.tier];
       case 'market':return [(publicStalls.get(v.shop)||D.shops[v.shop]?.name||'Mercado')+' · '+(open(s,D.shops[v.shop]?.npc)&&shopLocal(s,v.shop)?'Aberto':'Fechado')+' · '+hours(D.shops[v.shop]?.npc)];
@@ -1929,7 +1933,7 @@
     if(group==='homes'&&D.homes[id]){s.scene='town';if(doorReason(s,id))s.hour=21;enter(s,id);return 'interior';}
     return null;
   }
-  const api={workshopPlan,orderCraft,rest,projectPrice,init,actions,act,info,journal,trackQuest,reviewCraft,chestStacks:chestPlan.chestStacks,reviewChest:chestPlan.reviewChest,reviewSale,stackSaleQuote,preset,preview,fishingSpot,shipmentQuote,pendingShipment:s=>Math.round(shipmentValue(s,nextShipmentBonus(s))),presets:Object.entries(scenarios).map(([id,[name]])=>[id,name]),presetArea:id=>scenarios[id]?.[1],
+  const api={farmDate,workshopPlan,orderCraft,rest,projectPrice,init,actions,act,info,journal,trackQuest,reviewCraft,chestStacks:chestPlan.chestStacks,reviewChest:chestPlan.reviewChest,reviewSale,stackSaleQuote,preset,preview,fishingSpot,shipmentQuote,pendingShipment:s=>Math.round(shipmentValue(s,nextShipmentBonus(s))),presets:Object.entries(scenarios).map(([id,[name]])=>[id,name]),presetArea:id=>scenarios[id]?.[1],
     animalCycles,growingDays,shelterFor,plotEnergy:workEnergy,
     plotChoice(s,index,id){
       const v=s.village,old=v.index;

@@ -734,6 +734,7 @@
     if(area==='plots'&&s.scene==='farm'){
       const v=s.village;
       const dry=v.plots.map((p,i)=>({p,i})).filter(({p,i})=>p.seed&&!p.watered&&
+        (p.zone==='greenhouse')===!!v.inGreenhouse&&
         (p.age<Aldeia.cropDays(p.seed)||p.giantId&&p.giant<2)&&FazendaVisual.location(i,s));
       if(dry.length){
         const current=dry.some(a=>a.i===v.index);
@@ -975,7 +976,7 @@
     const coins=n=>n.toLocaleString(Idioma.atual())+Idioma.escolher(n===1?' moeda':' moedas',n===1?' coin':' coins');
     const header=node('div',null,'manifest-header'),art=node('img');
     art.src='arte/fazenda/remessas.png';art.alt='';
-    const heading=node('div');heading.append(node('h3','Manifesto da fazenda'),node('p','Pagamento ao amanhecer do dia '+(s.day+1)));
+    const heading=node('div');heading.append(node('h3','Manifesto da fazenda'),node('p','Pagamento ao amanhecer do dia '+Aldeia.farmDate(s.day+1)));
     header.append(art,heading);body.append(header);
     const form=node('div',null,'manifest-form'),receipt=node('dl',null,'manifest-receipt');
     function line(title,cls){
@@ -1128,7 +1129,7 @@
     const v=s.village,job=v.construction,wood=s.bag.item_material_wood||0;
     const summary=node('section',null,'farm-budget');
     summary.append(node('strong',s.gold+' ouro   ·   '+wood+' madeiras'));
-    summary.append(node('span',job?(Aldeia.blueprint[job.id]?.name||job.name||'Reserva de feno')+' em obras · entrega no dia '+job.ready:
+    summary.append(node('span',job?(Aldeia.blueprint[job.id]?.name||job.name||'Reserva de feno')+' em obras · entrega no dia '+Aldeia.farmDate(job.ready):
       v.homesBuilt.length===Object.keys(Aldeia.blueprint).length?'Todas as obras estão prontas.':'Uma obra por vez. O preço inclui as ferramentas.'));
     body.append(summary);
     const cards=node('div',null,'farm-projects');
@@ -1144,7 +1145,7 @@
       emblem.style.backgroundColor=color;emblem.setAttribute('aria-hidden','true');
       ObrasRurais.icon(emblem.getContext('2d'),id,5,5);
       const price=a?.detail.split(' · ').slice(0,2).join(' · ');
-      card.append(emblem,node('strong',!a?'Concluída':building?'Entrega no dia '+job.ready:price));
+      card.append(emblem,node('strong',!a?'Concluída':building?'Entrega no dia '+Aldeia.farmDate(job.ready):price));
       card.append(node('span',b.benefit),node('small',place+' · '+tools));
       if(id==='cheese'||id==='wine'){
         const {input,output,days,batches}=Aldeia.projectReturn(s,id);
