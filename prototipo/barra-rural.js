@@ -117,9 +117,15 @@
       if(!force&&stamp===cacheKey&&current)return current;
       cacheKey=stamp;
       const south=s.village.farmArea==='south';
-      if(tool==='water'&&Aldeia.atWell(s)&&(!pointed||(south?Math.hypot(x-336,y-320)<28:GestosRurais.overWell(x,y))))
-        return current={well:true,x:south?336:620,y:south?320:254,detail:'Encher no poço',reason:s.village.water>=capacity(s)?'Regador cheio.':''};
       const target=TerrenoLivre.cursor(s,tool,x,y);
+      if(tool==='water'&&Aldeia.atWell(s)){
+        const glass=s.village.inGreenhouse;
+        const wx=glass?612:south?336:620,wy=glass?600:south?320:254;
+        const over=glass||south?Math.hypot(x-wx,y-wy)<28:GestosRurais.overWell(x,y);
+        // Com o teclado, um canteiro regável à frente tem prioridade sobre a proximidade do poço.
+        if(pointed?over:!s.village.water||TerrenoLivre.preview(s,tool,target.x,target.y).reason)
+          return current={well:true,x:wx,y:wy,detail:glass?'Encher no reservatório':'Encher no poço',reason:s.village.water>=capacity(s)?'Regador cheio.':''};
+      }
       if(level){
         const u=target.x-s.x*1500,v=target.y-s.y*1000;
         const direction=Math.abs(u)>Math.abs(v)?(u<0?'left':'right'):(v<0?'up':'down');
