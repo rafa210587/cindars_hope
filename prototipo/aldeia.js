@@ -537,7 +537,8 @@
   function rest(s){
     const project=s.village.construction;
     s.hour=8;dawn(s);rural().get('home')?.wake?.(s);
-    const news=project?.move?' '+s.village.moveNotice:project&&!s.village.construction?' Obra concluída · '+(blueprint[project.id]?.name||project.name||'Reserva de feno')+'.':'';
+    let news=project?.move?' '+s.village.moveNotice:project&&!s.village.construction?' Obra concluída · '+(blueprint[project.id]?.name||project.name||'Reserva de feno')+'.':'';
+    if(s.adv&&globalThis.Aventura?.restElder?.(s.adv))news+=' O Ancião recuperou a vida da fase atual.';
     delete s.village.restedUntilSleep;if(s.adv){
       globalThis.Aventura?.clearSpellBarrier(s.adv);s.adv.wandCharges={};
       if(bonus(s,'RelicMonthlyCalendarReveal'))s.village.dreamMonth=Math.floor((s.day-1)/28);
@@ -1323,7 +1324,8 @@
       if(area==='bed'||area==='tavern'){
         const cost=area==='tavern'?50:0;
         const bed=area==='tavern'&&(s.scene!=='interior'||s.house!=='House_Inn'||!['guest_01','guest_02'].includes(v.room))?'Use uma cama no quarto de hóspedes da Estalagem.':'';
-        opt(area+':sleep',cost?'Pagar a diária e dormir':'Dormir até amanhã',cost?'50 ouro':'Recupera vida, mana e energia',bed||(s.gold<cost?'Ouro insuficiente.':''),()=>{s.gold-=cost;return rest(s);});
+        const warning=s.adv&&globalThis.Aventura?.restElder?.(s.adv,true)?' · O Ancião recuperará a vida da fase atual.':'';
+        opt(area+':sleep',cost?'Pagar a diária e dormir':'Dormir até amanhã',(cost?'50 ouro':'Recupera vida, mana e energia')+warning,bed||(s.gold<cost?'Ouro insuficiente.':''),()=>{s.gold-=cost;return rest(s);});
       }
       if(area!=='festival')opt(area+':wait','Aguardar 1 hora','O horário altera o atendimento da cidade.','',()=>{advanceHours(s);return 'Agora são '+Math.floor(s.hour)+'h.';});
       const event=festivals[yearDay(s)];
@@ -1487,6 +1489,7 @@
           for(const kind of ['fire','frost'])supplies['item_weapon_wand_'+kind]=[1,1,0,''];
         }
         if(shop.npc==='npc_renko')supplies.item_material_water=[20,1,0,''];
+        if(shopId==='shop_general_store')supplies.item_consumable_potion_hp_medium=[3,1,70,''];
         if(shop.npc==='npc_savra')supplies.item_acc_ring_rootguard=[1,1,0,''];
         if(['npc_brumdar','npc_shop_weapons_armor','npc_zrix'].includes(shop.npc)){
           for(const material of ['wood','iron','steel','silver','fire','frost'])supplies['item_ammo_arrow_'+material]=[12,1,0,''];

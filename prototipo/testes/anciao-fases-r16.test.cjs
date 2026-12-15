@@ -11,16 +11,54 @@ function fixture(){
   return {s,e,floor};
 }
 function tick(s,t){for(let i=0;i<Math.round(t/.05);i++)av.tick(s,.05);}
+test('escamas do Ancião protegem a guarda fechada, sem consultar o nível do herói',()=>{
+  const {s,e}=fixture();
+  s.level=57;
+  const closed=av.depthDefense(s,e),normal=av.depthDefense(s,{...e,elderPhase:undefined});
+  assert.ok(closed<normal);
+  s.level=80;
+  assert.equal(av.depthDefense(s,e),closed);
+  e.coreExposed=s.adv.clock+5;
+  assert.equal(av.depthDefense(s,e),av.depthDefense(s,{...e,elderPhase:undefined}));
+  assert.ok(av.depthDefense(s,e)>normal);
+});
+test('dormir restaura só a fase corrente do Ancião vivo da expedição ativa',()=>{
+  const {s,e}=fixture(),v=require('../aldeia');
+  s.scene='farm';
+  for(const [phase,hp,cap] of [[1,600,830],[2,320,547],[3,45,273],[3,0,0]]){
+    e.phase=e.elderPhase=phase;e.hp=hp;
+    const bed=v.actions(s,'bed').find(o=>o.id==='v:bed:sleep');
+    assert.equal(bed.detail.includes('Ancião'),hp>0);
+    assert.equal(e.hp,hp);
+    const msg=v.act(s,'v:bed:sleep');
+    assert.equal(msg.includes('Ancião'),hp>0);
+    assert.equal(e.hp,cap);
+    assert.equal(e.elderPhase,phase);
+  }
+  delete e.elderPhase;e.hp=12;
+  assert.equal(av.restElder(s.adv),false);assert.equal(e.hp,12);
+});
+test('Renko vende três doses médias por dia, cada uma recupera 60% da vida máxima',()=>{
+  const s=state.novo(),v=require('../aldeia'),pack=require('../mochila'),id='item_consumable_potion_hp_medium';
+  s.scene='town';s.hour=11;s.gold=300;s.village.shop='shop_general_store';s.village.marketTab='buy';
+  const buy=()=>v.act(s,'v:market:buy:'+id);
+  for(let n=0;n<3;n++)assert.match(buy(),/Compra concluída/);
+  assert.match(buy(),/esgotado/);assert.equal(s.gold,90);
+  s.hp=10;pack.act(s,'pack:food:'+id);
+  assert.equal(s.hp,10+Math.round(av.limits(s).hp*.60));assert.equal(s.bag[id],2);
+  s.scene='farm';v.act(s,'v:bed:sleep');s.scene='town';s.hour=11;
+  assert.match(buy(),/Compra concluída/);
+});
 function reopen(s){
   let json;const storage={setItem:(k,t)=>json=t,getItem:()=>json??null};assert.ok(state.salvar(s,'teste',storage));return state.carregar('teste',storage);
 }
 test('andar 100 novo tem três fases, mergulho e pouso vulnerável sem repetir a invocação ao reabrir',()=>{
   const {s,e,floor}=fixture();assert.equal(e.maxHp,830);assert.equal(e.elderPhase,1);
   const activeAdds=()=>floor.enemies.filter(o=>o.id.startsWith(e.id+'-add'));
-  e.hp=Math.ceil(e.maxHp*.66)+1;ateImpacto(s,'av:light');assert.equal(e.elderPhase,2);
+  e.hp=Math.floor(e.maxHp*.66)+1;ateImpacto(s,'av:light');assert.equal(e.elderPhase,2);
   tick(s,.9);assert.ok(!e.pending);tick(s,.25);assert.equal(e.pending?.id,'pounce');
   tick(s,1.1);assert.ok(e.uses>=1);assert.equal(activeAdds().length,0);
-  e.hp=Math.ceil(e.maxHp*.33)+1;s.adv.cooldowns.weapon=0;ateImpacto(s,'av:light');assert.equal(e.elderPhase,3);
+  e.hp=Math.floor(e.maxHp*.33)+1;s.adv.cooldowns.weapon=0;ateImpacto(s,'av:light');assert.equal(e.elderPhase,3);
   for(let i=0;i<70&&!e.landedUntil;i++)av.tick(s,.05);
   assert.equal(activeAdds().length,2);assert.ok(activeAdds().every(o=>o.type==='enemy_draconic_wyrmling'));
   assert.ok(Math.abs(e.landedUntil-s.adv.clock-5)<1e-8);assert.equal(e.coreExposed,e.landedUntil);

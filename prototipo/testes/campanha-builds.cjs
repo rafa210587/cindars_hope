@@ -14,6 +14,7 @@ const ammo=()=>s.bag.item_ammo_arrow_wood||0;
 const f=()=>a.visited[a.run+'-'+a.floor];
 const dist=(p,q)=>Math.hypot((p.x-q.x)*3072,(p.y-q.y)*2048);
 const potion='item_consumable_potion_hp_small',pack=require('../mochila');
+const medium='item_consumable_potion_hp_medium',classic=process.argv[6]==='pequenas';
 let sleepsLeft=0;
 const armor='item_shop_armor_leather';
 const data={job,seed,mode,route,potions:0,rests:0,repairs:0,arrows:0,spent:0,hurt:0,ticks:0,casts:{},stages:{},boss:{},start:new Date()};
@@ -53,9 +54,11 @@ function supply(){
   data.arrows+=ammo()-prev;
  }
  s.scene='town';s.house=null;v.shop='shop_general_store';
- while((s.bag[potion]||0)<5&&s.gold>=40){
-  const before=s.bag[potion];shop('buy:'+potion);
-  if(s.bag[potion]===before)break;
+ for(const [id,limit] of classic||a.floor<10?[[potion,5]]:[[medium,3],[potion,1]]){
+  while((s.bag[id]||0)<limit){
+   const before=s.bag[id];shop('buy:'+id);
+   if(s.bag[id]===before)break;
+  }
  }
  data.spent+=gold-s.gold;
  s.scene='farm';s.house=null;
@@ -110,6 +113,10 @@ function rest(){
 const dirs=['right','downright','down','downleft','left','upleft','up','upright'];
 function fight(e){
  const room=f(),start=data.ticks,initial=e.hp;
+ if(e.elderPhase){
+  data.elder??={level:s.level,rests:data.rests,potions:data.potions,attempts:0};
+  data.elder.attempts++;
+ }
  equip(e);
  let spot=null;
  for(const r of job==='C'?[34,25,40]:[150,115,80,45]) {
@@ -136,9 +143,11 @@ function fight(e){
   }else if(!(job==='D'&&e.boss&&!(e.markedUntil>a.clock)&&cast(0))&&!(job!=='D'&&a.barrier<5&&cast(0))&&!(job==='M'&&s.hp<.68*A.limits(s).hp&&cast(1))&&
     !(job!=='M'&&cast(1))&&!cast(2)&&!cast(3)&&!(a.cooldowns.weapon>a.clock)&&s.energy>12&&(job!=='M'||dist(s,e)<40))act('light');
   if((s.energy<14||job==='M'&&s.mana<10)&&!(a.cooldowns.breathe>a.clock))act('breathe');
+  if(e.elderPhase)Object.assign(data.elder,{hp:e.hp,phase:e.elderPhase});
   tick();
  }
  if(e.boss)data.boss[a.floor]=(data.boss[a.floor]||0)+data.ticks-start;
+ if(e.elderPhase)Object.assign(data.elder,{hp:e.hp,phase:e.elderPhase});
  return e.hp<initial;
 }
 // Corredor geométrico entre as escadas. A seleção usa apenas as posições de entrada.
@@ -171,9 +180,13 @@ function main(){
     if(job==='D'&&!ammo())stop('sem flechas');
    }
    if(job==='D'&&!ammo())stop('sem flechas');
-   if(s.hp<A.limits(s).hp*.65&&s.bag[potion]){
-    const count=s.bag[potion];pack.act(s,'pack:food:'+potion);
-    if((s.bag[potion]||0)<count)data.potions++;
+   const dose=s.hp<A.limits(s).hp*(e.boss?.55:.45)&&s.bag[medium]&&!classic?medium:potion;
+   if(s.hp<A.limits(s).hp*.65&&s.bag[dose]){
+    const count=s.bag[dose];pack.act(s,'pack:food:'+dose);
+    if((s.bag[dose]||0)<count){
+     data.potions++;
+     if(dose===medium)data.medium=(data.medium||0)+1;
+    }
    }
    if(s.hp<A.limits(s).hp*.40&&!rest())stop('recuo por vida baixa');
    const hit=fight(e);

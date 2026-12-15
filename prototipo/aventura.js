@@ -72,7 +72,8 @@
     const depth=num((e.level-10)/90,0,1);
     const armor=depth*(e.boss?1.55:.95)+depth*depth*(e.boss?.55:.45);
     const open=e.coreExposed>s.adv.clock||e.recoverUntil>s.adv.clock||e.postureStun>s.adv.clock;
-    return 1/(1+armor*(open?.48:1));
+    const scales=e.elderPhase&&!open?2.8:0;
+    return 1/(1+armor*(open?.48:1)+scales);
   }
   const attributes=[
     ['strength','Força','Strength','Ataque físico','Physical attack'],
@@ -919,7 +920,8 @@
     // fome, armadilhas, efeitos periódicos ou dano de duelos da aldeia.
     if(enemyAttack?.level&&s.scene==='cave'&&!a.festivalMatch){
       const depth=num((enemyAttack.level-20)/80,0,1);
-      damage=Math.round(damage*(1+depth*(enemyAttack.boss?.40:.32)));
+      const pressure=enemyAttack.elderPhase?1.8:enemyAttack.boss?.40:.32;
+      damage=Math.round(damage*(1+depth*pressure));
     }
     if(a.spellBarrier){
       const absorbed=Math.min(a.spellBarrier.points,damage);
@@ -1454,6 +1456,15 @@
       e.airborneUntil=0;e.landedUntil=clock+4;
       e.coreExposed=e.landedUntil;e.nextLanding=clock+20;e.next=e.landedUntil;
     }
+  }
+  // Dormir preserva fases vencidas. Voltar pelas escadas não altera a vida.
+  function restElder(a,preview=false){
+    const e=a.visited?.[a.run+'-100']?.enemies?.find(o=>o.elderPhase&&o.hp>0);
+    if(!e)return false;
+    const cap=Math.floor(e.maxHp*[0,1,.66,.33][e.elderPhase]);
+    if(!(e.hp<cap))return false;
+    if(!preview)e.hp=cap;
+    return true;
   }
   function elderTransition(s,e){
     const phase=threePhase(e);
@@ -2107,6 +2118,7 @@
         const spread=count>1?(count-1-remaining-(count-1)/2)*.09:0;
         for(const offset of action.volley||[spread]){
           (f.shots||=[]).push({id:e.id,creature:e.type,boss:!!e.boss,eliteAffix:e.eliteAffix,art:destination.id,x:e.x,y:e.y,
+            ...(e.elderPhase?{elderPhase:e.elderPhase,level:e.level}:{}),
             dx:Math.cos(angle+offset),dy:Math.sin(angle+offset),left:Math.max(140,Math.hypot(dx,dy)+48),
             ...(destination.id==='action_veilkin_witch_ranged'&&e.level<=50?{volleyAt:a.clock}:{}),
             speed:destination.id==='beam'?700:380,damage:Math.ceil(destination.reflectedPower??raw*(destination.follow?.55:1)),element:art.element,
@@ -4145,7 +4157,7 @@
       return forward.sort((a,b)=>dist(s,a)-dist(s,b))[0]||freeAim(s,range/1280);
     }
   };
-  const api={recommendedLevel,frontierXp,depthDefense,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
+  const api={recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
     companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
   api.visualMove=id=>{
     if(id==='status_frenzy')return {kind:4,element:'arcane'};
