@@ -742,6 +742,12 @@
   // Somente apresentação. As filas pertencem ao objeto da expedição e não entram no save.
   const visuals=new WeakMap();
   function effects(s){return visuals.get(s.adv)||[];}
+  function passive(s,id){
+    // Um aviso para a ativação, mesmo quando uma área acerta várias criaturas.
+    if(effects(s).some(ev=>ev.kind==='grimPassive'&&ev.code===id&&s.adv.clock-ev.clock<1))return;
+    const lane=effects(s).filter(ev=>ev.kind==='grimPassive'&&s.adv.clock-ev.clock<1).length;
+    visual(s,'grimPassive',s,s,{code:id,clock:s.adv.clock,lane:lane%3});
+  }
   function visual(s,kind,from,to,details={}){
     let queue=visuals.get(s.adv);if(!queue){queue=[];visuals.set(s.adv,queue);}
     const at=Date.now();
@@ -896,7 +902,7 @@
       if(!a.spellBarrier.points)delete a.spellBarrier;
       if(damage<=0)return 0;
     }
-    if(s.hp<maxHP(a)*.3)damage*=1-.06*grim.rank(a,'C22');
+    if(damage>0&&s.hp<maxHP(a)*.3&&grim.rank(a,'C22')){damage*=1-.06*grim.rank(a,'C22');passive(s,'C22');}
     const incoming=damage;
     // Os especiais telegrafados são os golpes críticos das criaturas.
     if(enemyAttack&&(outcome?.critical||/_special$/.test(outcome?.art||enemyAttack.art||'')))
@@ -919,7 +925,7 @@
         delete a.perfectGuardUntil;
         healPlayer(s,maxHP(a)*modifier(s,'RelicPerfectBlockHealPercent'));
         triggerRhythm(a,true);
-        if(grim.rank(a,'C19'))a.stableUntil=a.clock+1.5*grim.rank(a,'C19');
+        if(grim.rank(a,'C19')){a.stableUntil=a.clock+1.5*grim.rank(a,'C19');passive(s,'C19');}
         if(enemyAttack?.type)hitPosture(a,enemyAttack,incoming*.4);
         return 0;
       }
@@ -935,7 +941,10 @@
     }
     const shield=Math.min(a.barrier,damage);a.barrier-=shield;damage-=shield;
     if(damage>=s.hp&&a.rescueUntil>a.clock){damage=Math.max(0,s.hp-1);a.rescueUntil=0;}
-    if(damage>0&&!(a.pendingSpell&&damage<=3*grim.rank(a,'M17')))cancelSpell(s);
+    if(damage>0){
+      if(a.pendingSpell&&damage<=3*grim.rank(a,'M17'))passive(s,'M17');
+      else cancelSpell(s);
+    }
     s.hp=Math.max(0,s.hp-damage);
     if(s.hp>0)crisis(s);
     if(!s.hp){if(a.festivalMatch){a.festivalMatch.lost=true;s.hp=1;}else death(s);}
@@ -2413,7 +2422,7 @@
         foes:living(s).filter(e=>!neutral(s,e)&&!e.reassembleAt&&!e.hidden),
         visible:(p,e)=>sight(s,p,e)&&sight(s,s,e),
         hit:(m,e,id)=>{
-          if(e.markedUntil>a.clock&&grim.rank(a,'D22'))e.markedUntil+=.3*grim.rank(a,'D22');
+          if(e.markedUntil>a.clock&&grim.rank(a,'D22')){e.markedUntil+=.3*grim.rank(a,'D22');passive(s,'D22');}
           const assist=grim.assist(s,m,e,grimApi);
           const power=D.weapons[id]?.damage||10;
           const damage=Math.max(2,Math.round(.38*power+Math.min(12,s.level*.4)));
@@ -2552,6 +2561,7 @@
     delete a.festivalMatch;return won?'Vitória registrada na festa.':m.lost?'Os árbitros encerraram o encontro. Você pode tentar novamente.':'Você deixou o encontro.';
   }
   function go(s,floor,entrance) {
+    delete s.adv.grimCasts;delete s.adv.grimPair;
     cancelSwings(s.adv);
     cancelSpell(s);
     const a=s.adv;if(a.floor!==floor&&ritualHere(s)?.outcome==='active')s.village.duel.outcome='abandoned';
@@ -3724,7 +3734,7 @@
     init(s);const a=s.adv,[,cmd,arg]=id.split(':');
     if(cmd==='grim'){
       const parts=id.split(':');
-      if(parts.length!==4||!/^([01])$/.test(parts[3]))return 'Treino indisponível.';
+      if(parts.length!==4||!/^([012])$/.test(parts[3]))return 'Treino indisponível.';
       syncPoints(s);
       return grim.buy(s,arg,Number(parts[3]));
     }
@@ -3853,7 +3863,7 @@
         return 'Baú aberto · '+suppliesText(coins,items)+'.';
       }
       case 'up':if(a.floor>1)return go(s,a.floor-1,caveFloor.patamar('descent'));
-      case 'surface':cancelSwings(a);cancelSpell(s);a.charge=null;a.chargingSkill=null;a.zone=null;s.scene='farm';s.x=.50;s.y=.6;a.target=null;return 'Você retornou à fazenda.';
+      case 'surface':delete a.grimCasts;delete a.grimPair;cancelSwings(a);cancelSpell(s);a.charge=null;a.chargingSkill=null;a.zone=null;s.scene='farm';s.x=.50;s.y=.6;a.target=null;return 'Você retornou à fazenda.';
       case 'down':return go(s,a.floor+1,caveFloor.patamar('ascent'));
       case 'check':return go(s,Number(arg));
       case 'recover':return recover(s);
@@ -4065,7 +4075,7 @@
     a.tree=tree;a.selected=id;go(s,1);return 'skills';
   }
   const spellCost=(s,id)=>D.spells[id]?{mana:powerMana(s,id,D.spells[id]),cooldown:D.spells[id].cd||1}:null;
-  const grimApi={direction,usable,reinforced,weaponDamage,strike,powerMana,modifier,arrow,arrowCount,spendArrows,
+  const grimApi={passive,direction,usable,reinforced,weaponDamage,strike,powerMana,modifier,arrow,arrowCount,spendArrows,
     chargeItem,itemName,durabilityMax,limits,dodgeOnFloor,effect,visual,healPlayer,grantBlessing,
     sight,hit,hitPosture,resistStatus,reveal,moveOnFloor,w:caveWidth,h:caveHeight,
     distance:(p,q)=>dist(p,q)*1280,

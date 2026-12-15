@@ -10,145 +10,145 @@ globalThis.GrimorioDados={
     {
      "id": 1,
      "label": "Avanço de Aço",
-     "effect": "Dê um passo até o alcance da arma e freie no primeiro alvo.",
+     "effect": "Avance na direção da mira e acerte o inimigo mais próximo do ponto de chegada.",
      "fx": true
     },
     {
      "id": 2,
      "label": "Pegada de Ferro",
-     "effect": "O primeiro ataque após uma esquiva custa menos vigor.",
+     "effect": "Some +{1|2} ao ataque básico com arma de corpo a corpo.",
      "fx": false
     },
     {
      "id": 3,
      "label": "Guarda de Travessia",
-     "effect": "Cubra um aliado próximo até o próximo impacto.",
+     "effect": "Erga uma barreira pessoal. Uma proteção menor não substitui uma maior.",
      "fx": true
     },
     {
      "id": 4,
      "label": "Fluxo de Duas Lâminas",
-     "effect": "Alternar as mãos acelera a recuperação do segundo golpe.",
+     "effect": "Com duas lâminas leves, ganhe +{10|20}% de velocidade de ataque.",
      "fx": false
     },
     {
      "id": 5,
      "label": "Corte Giratório",
-     "effect": "Afaste inimigos ao redor sem deslocar chefes.",
+     "effect": "Golpeie em volta do corpo e empurre inimigos comuns. Chefes mantêm a posição.",
      "fx": true
     },
     {
      "id": 6,
      "label": "Corte Cruzado",
-     "effect": "Cruze dois golpes que interrompem ataques leves e atingem inimigos lado a lado.",
+     "effect": "Cruze as lâminas sobre o alvo. Um único impacto atinge também os vizinhos.",
      "fx": true
     },
     {
      "id": 7,
      "label": "Base de Pedra",
-     "effect": "Manter a posição contra um impacto reduz a perda de postura.",
+     "effect": "Ganhe +{4,5|9}% de estabilidade ao bloquear.",
      "fx": false
     },
     {
      "id": 8,
-     "label": "Grito de Desafio",
-     "effect": "Desvie para si a atenção de um agressor comum por 2 s.",
+     "label": "Desafio de Kaand",
+     "effect": "Provoque inimigos ao redor por 2 s.",
      "fx": true
     },
     {
      "id": 9,
      "label": "Ímpeto de Duas Mãos",
-     "effect": "Acertar com a ponta do arco de uma arma pesada aumenta a quebra de postura.",
+     "effect": "Cause +{5|10}% de dano com uma arma de corpo a corpo de duas mãos.",
      "fx": false
     },
     {
      "id": 10,
      "label": "Martelo da Muralha",
-     "effect": "Golpeie o chão e rompa a postura em uma faixa frontal. Chefes acumulam desequilíbrio.",
+     "effect": "Abale a área do alvo. A pressão sobre a postura equivale a 65% do dano bruto.",
      "fx": true
     },
     {
      "id": 11,
      "label": "Arrancada de Combate",
-     "effect": "Atravesse uma abertura e saia em guarda.",
+     "effect": "Avance, atinja um alvo e mantenha a guarda por 0,75 s.",
      "fx": true
     },
     {
      "id": 12,
      "label": "Treino de Esquiva",
-     "effect": "Esquiva precisa devolve parte do vigor gasto, uma vez por ataque.",
+     "effect": "Reduza o gasto de vigor da esquiva em {10|20}%.",
      "fx": false
     },
     {
      "id": 13,
      "label": "Salto Devastador",
-     "effect": "Salte para uma célula livre e empurre inimigos menores para fora do centro.",
+     "effect": "Salte na direção da mira e empurre os inimigos comuns próximos ao impacto.",
      "fx": true
     },
     {
      "id": 14,
      "label": "Postura Guardada",
-     "effect": "O primeiro bloqueio depois de parar recebe estabilidade extra.",
+     "effect": "Ganhe +{1|2} de defesa com escudo e arma de corpo a corpo em boas condições.",
      "fx": false
     },
     {
      "id": 15,
      "label": "Sentença do Pomo",
-     "effect": "Golpeie o chão e atordoe em cone. Alvos vulneráveis sofrem uma segunda onda.",
+     "effect": "Golpeie a área do alvo e pressione a postura em 65% do dano bruto.",
      "fx": true
     },
     {
      "id": 16,
      "label": "Investida Quebra-Guarda",
-     "effect": "Atravesse a primeira defesa e detenha-se diante da segunda.",
+     "effect": "Avance contra uma presa. O choque causa pressão extra sobre a postura.",
      "fx": true
     },
     {
      "id": 17,
      "label": "Ritmo de Batalha",
-     "effect": "Três acertos alternados preparam uma recuperação curta no golpe seguinte.",
+     "effect": "Ao romper uma guarda, ative Ritmo por 8 s. Escolha Kanthor (+{10|12}% de dano) ou Kaand (+{18|24}%) no treino. Kanthor também responde à defesa perfeita.",
      "fx": false
     },
     {
      "id": 18,
      "label": "Segundo Ímpeto",
-     "effect": "Após acertar, encadeie outra técnica sem a recuperação da primeira. Não reinicia recargas.",
+     "effect": "Libere o ataque básico e golpeie o mesmo ponto duas vezes. As outras técnicas mantêm a recarga.",
      "fx": true
     },
     {
      "id": 19,
      "label": "Sangue Frio",
-     "effect": "Uma aparada perfeita impede o próximo recuo leve.",
+     "effect": "Uma defesa perfeita estabiliza sua postura por {1,5|3} s.",
      "fx": false
     },
     {
      "id": 20,
-     "label": "Ruptura Sísmica",
-     "effect": "Quebre o chão em um círculo. A segunda onda derruba inimigos com postura rompida.",
+     "label": "Ruptura de Kaand",
+     "effect": "Solte ondas ao redor do corpo. Quem permanecer no círculo pode receber todas.",
      "fx": true
     },
     {
      "id": 21,
      "label": "Lâminas do Vendaval",
-     "effect": "Gire duas vezes e arraste inimigos leves para o centro do corte.",
+     "effect": "Gire duas vezes e puxe inimigos comuns para o centro.",
      "fx": true
     },
     {
      "id": 22,
      "label": "Última Guarda",
-     "effect": "Bloquear com pouca vida protege também o aliado próximo. Uma vez por confronto.",
+     "effect": "Com menos de 30% de vida, receba {6|12}% menos dano.",
      "fx": false
     },
     {
      "id": 23,
      "label": "Muralha de Kanthor",
-     "effect": "Erga uma linha de escudos que absorve uma salva e responde com um empurrão.",
+     "effect": "Crie uma barreira pessoal para absorver a próxima sequência de golpes.",
      "fx": true
     },
     {
      "id": 24,
-     "label": "Voto do Aço Profundo",
-     "effect": "Por 8 s, Kanthor converte aparadas em proteção ou Kaand converte quebras em golpes extras. Escolha um voto no descanso.",
+     "label": "Juramento de Kanthor",
+     "effect": "Ganhe uma barreira e fortaleça o dano das técnicas do grimório em {18|24|32}% por {8|10|12} s.",
      "fx": true
     }
    ]
@@ -161,146 +161,146 @@ globalThis.GrimorioDados={
    "nodes": [
     {
      "id": 1,
-     "label": "Presa Marcada",
-     "effect": "Marque um alvo visível por 8 s. O próximo disparo mostra o ponto de entrada.",
+     "label": "Presa de Tandra",
+     "effect": "Marque uma presa por 8 s. Olhar de Tandra prolonga a marca.",
      "fx": true
     },
     {
      "id": 2,
      "label": "Mira Longa",
-     "effect": "A mira estabiliza mais cedo se o arqueiro não se mover.",
+     "effect": "Aumente o alcance do ataque básico de arco em {meio quadrado|um quadrado}.",
      "fx": false
     },
     {
      "id": 3,
      "label": "Disparo Carregado",
-     "effect": "Segure para aumentar a penetração e solte antes de perder firmeza.",
+     "effect": "Concentre o tiro em um único alvo. O disparo sai automaticamente.",
      "fx": true
     },
     {
      "id": 4,
      "label": "Encaixe Rápido",
-     "effect": "Após atingir uma marca, a próxima preparação de flecha é mais curta.",
+     "effect": "Encurte o intervalo base dos ataques de arco em {8|16}%.",
      "fx": false
     },
     {
      "id": 5,
      "label": "Tiro Triplo",
-     "effect": "Abra um leque que só atinge cada inimigo uma vez.",
+     "effect": "Abra um leque e atinja até três inimigos diferentes.",
      "fx": true
     },
     {
      "id": 6,
      "label": "Flecha Sangrante",
-     "effect": "Aplique uma ferida que reage ao deslocamento do alvo.",
+     "effect": "Acerte uma presa e aplique sangramento.",
      "fx": true
     },
     {
      "id": 7,
      "label": "Mão Firme",
-     "effect": "Tomar um golpe leve mantém parte da carga da mira.",
+     "effect": "Ganhe +{1|2} de dano básico com o arco.",
      "fx": false
     },
     {
      "id": 8,
      "label": "Linha Perfurante",
-     "effect": "Perfure até três inimigos alinhados, com dano decrescente.",
+     "effect": "Atravesse até três alvos alinhados em um corredor estreito.",
      "fx": true
     },
     {
      "id": 9,
      "label": "Passos de Caça",
-     "effect": "Caminhar lateralmente com a mira erguida custa menos vigor.",
+     "effect": "Durante a retirada após disparar, ganhe +{4|8}% de velocidade ao se afastar.",
      "fx": false
     },
     {
      "id": 10,
      "label": "Chuva da Lua Nova",
-     "effect": "Cubra uma área com duas salvas. A segunda segue a presa marcada dentro da zona.",
+     "effect": "A primeira flecha cai no centro. As demais se espalham pela área e perdem força contra a mesma presa.",
      "fx": true
     },
     {
      "id": 11,
      "label": "Tiro de Recuo",
-     "effect": "Salte um passo para trás e dispare ao aterrissar.",
+     "effect": "Recue antes de disparar contra uma presa.",
      "fx": true
     },
     {
      "id": 12,
-     "label": "Olho de Trilheiro",
-     "effect": "A marca persiste por mais tempo ao perder visão, sem permitir tiro por paredes.",
+     "label": "Olhar de Tandra",
+     "effect": "Prolongue por +{1|2} s as marcas de Presa de Tandra e Eclipse de Nyx.",
      "fx": false
     },
     {
      "id": 13,
      "label": "Pino da Caçada",
-     "effect": "Prenda um inimigo leve ao chão. Grandes sofrem lentidão.",
+     "effect": "Acerte uma presa e reduza sua velocidade por {2|3} s se ela não resistir.",
      "fx": true
     },
     {
      "id": 14,
      "label": "Afinação de Projétil",
-     "effect": "A primeira colisão reduz menos o dano de tiros perfurantes.",
+     "effect": "Aumente a velocidade dos projéteis em {10|20}%.",
      "fx": false
     },
     {
      "id": 15,
      "label": "Flecha de Sino",
-     "effect": "Atraia patrulhas com uma onda sonora. A segunda onda rompe a concentração.",
+     "effect": "Distraia inimigos comuns por {1|2} s e aplique lentidão por {2|3} s, sujeita a resistência.",
      "fx": true
     },
     {
      "id": 16,
      "label": "Ricochete Lunar",
-     "effect": "Escolha uma superfície e faça um disparo com um único desvio visível.",
+     "effect": "O tiro salta entre até três inimigos visíveis, sem repetir alvos.",
      "fx": true
     },
     {
      "id": 17,
      "label": "Foco da Águia",
-     "effect": "Acertar a marca sem sofrer dano recupera parte da precisão.",
+     "effect": "Escolha uma afinidade de foco no treino. Por {6|8} s, Alihana amplia o alcance, Senya gera eco ou Nyx aumenta o crítico contra presas isoladas em {8|12}%.",
      "fx": false
     },
     {
      "id": 18,
-     "label": "Eclipse de Caça",
-     "effect": "Consuma uma marca para atingir três ângulos da mesma presa e espalhar marcas menores.",
+     "label": "Eclipse de Nyx",
+     "effect": "Acerte uma presa e marque-a por 8 s. A mira acompanha o alvo até o impacto.",
      "fx": true
     },
     {
      "id": 19,
      "label": "Contagem de Penas",
-     "effect": "O último tiro de uma série retorna parte do vigor se atingir uma presa.",
+     "effect": "Recupere {1|2} de vigor ao acertar uma técnica de arco, uma vez por uso.",
      "fx": false
     },
     {
      "id": 20,
      "label": "Constelação de Flechas",
-     "effect": "Dispare em cinco direções. Cada presa marcada recebe um segundo disparo.",
+     "effect": "Varra a frente em leque e atinja até cinco inimigos diferentes.",
      "fx": true
     },
     {
      "id": 21,
      "label": "Flecha Solar",
-     "effect": "Um tiro atravessa a fileira e explode ao atingir o último inimigo.",
+     "effect": "Perfure até três inimigos alinhados à sua frente.",
      "fx": true
     },
     {
      "id": 22,
      "label": "Caça em Dupla",
-     "effect": "Acertos do aliado mantêm a marca por mais tempo.",
+     "effect": "Cada acerto do companheiro prolonga uma marca ativa em {0,3|0,6} s.",
      "fx": false
     },
     {
      "id": 23,
      "label": "Órbita Lunar",
-     "effect": "Três flechas orbitam o arqueiro e atingem quem se aproxima.",
+     "effect": "Dispare em volta do próprio corpo e atinja quem estiver no círculo.",
      "fx": true
     },
     {
      "id": 24,
-     "label": "Caçada das Três Luas",
-     "effect": "Durante 8 s, três disparos contra a presa deixam ecos. O terceiro reúne os ecos em um impacto e transfere a marca se ela cair.",
+     "label": "Três Luas de Alihana",
+     "effect": "Três disparos perseguem a presa enquanto ela estiver visível e ao alcance.",
      "fx": true
     }
    ]
@@ -314,145 +314,145 @@ globalThis.GrimorioDados={
     {
      "id": 1,
      "label": "Fagulha Ígnea",
-     "effect": "Acenda um foco de calor no primeiro alvo atingido.",
+     "effect": "Lance uma fagulha em uma presa. Pode infligir queimadura e incendiar breu.",
      "fx": true
     },
     {
      "id": 2,
      "label": "Fio Arcano",
-     "effect": "Alternar elementos reduz o custo da próxima magia básica.",
+     "effect": "Poupe {1|2} de mana por magia do grimório, com custo mínimo de 1.",
      "fx": false
     },
     {
      "id": 3,
      "label": "Laço de Gelo",
-     "effect": "Prenda pés de inimigos leves e freie os maiores.",
+     "effect": "Molhe uma presa por 4 s e aplique lentidão por {2|3} s. Gelo e raio aproveitam o estado molhado.",
      "fx": true
     },
     {
      "id": 4,
-     "label": "Poço de Mana",
-     "effect": "Fora de perigo, a primeira pausa de canalização restaura mana.",
+     "label": "Águas de Anya",
+     "effect": "Aumente a mana máxima em {10|20}.",
      "fx": false
     },
     {
      "id": 5,
      "label": "Bola de Fogo",
-     "effect": "Lance uma esfera que explode no ponto escolhido. Incendeia breu e converte gelo em vapor.",
+     "effect": "Exploda no ponto escolhido e queime os inimigos na área. Breu amplia o impacto.",
      "fx": true
     },
     {
      "id": 6,
      "label": "Guarda Elemental",
-     "effect": "Erga um escudo do último elemento usado por 3 s.",
+     "effect": "Converta mana em uma barreira pessoal que absorve dano.",
      "fx": true
     },
     {
      "id": 7,
      "label": "Canalização Rápida",
-     "effect": "Depois de dissipar um efeito, reduza o preparo do próximo feitiço.",
+     "effect": "Aumente a regeneração de mana em {8|16}% da taxa base.",
      "fx": false
     },
     {
      "id": 8,
      "label": "Rajada Gélida",
-     "effect": "Projete uma onda fria que desacelera a frente inimiga.",
+     "effect": "Molhe até três inimigos à frente por 4 s e aplique lentidão por {2|3} s.",
      "fx": true
     },
     {
      "id": 9,
      "label": "Domínio do Raio Arcano",
-     "effect": "Acertos consecutivos com o raio estabilizam seu custo.",
+     "effect": "Some +{1|2} à potência de Corrente Relâmpago antes dos multiplicadores e ao projétil arcano.",
      "fx": false
     },
     {
      "id": 10,
      "label": "Corrente Relâmpago",
-     "effect": "Salte por até quatro alvos. Superfícies molhadas ampliam um salto, sem repetir alvos.",
+     "effect": "Salte entre até quatro inimigos visíveis, sem repetir alvos. Alvos molhados ampliam o alcance do salto.",
      "fx": true
     },
     {
      "id": 11,
      "label": "Poça de Veneno",
-     "effect": "Cubra o chão por 6 s. Inimigos na poça sofrem dano a cada segundo. Raízes prolongam a exposição.",
+     "effect": "Envenene a área. Cada pulso pode atingir de novo quem ficar dentro da poça.",
      "fx": true
     },
     {
      "id": 12,
      "label": "Escultura Arcana",
-     "effect": "Áreas persistentes deixam uma pequena passagem de saída ao aliado.",
+     "effect": "Aumente em {0,15|0,30} m o raio de Poça de Veneno, Sigilos Lentificantes e Vórtice Arcano.",
      "fx": false
     },
     {
      "id": 13,
      "label": "Sigilos Lentificantes",
-     "effect": "Coloque duas runas que formam uma faixa de lentidão.",
+     "effect": "Aplique lentidão por {2|3} s na área. Alvos resistentes podem escapar.",
      "fx": true
     },
     {
      "id": 14,
      "label": "Memória do Gelo",
-     "effect": "O degelo prolonga o estado molhado, sem repetir imobilização.",
+     "effect": "Prolongue em {1|2} s o estado molhado aplicado por gelo ou irrigação.",
      "fx": false
     },
     {
      "id": 15,
      "label": "Sopro de Anya",
-     "effect": "Consuma um foco elemental para curar o herói ou seu aliado ferido.",
+     "effect": "Restaure vida imediatamente. Cordão de Vida aumenta a cura.",
      "fx": true
     },
     {
      "id": 16,
      "label": "Passagem de Cinza",
-     "effect": "Desloque-se para uma posição visível e deixe uma brasa no ponto de saída.",
+     "effect": "Desloque-se na direção da mira até o limite livre do terreno. Imobilização impede a passagem.",
      "fx": true
     },
     {
      "id": 17,
-     "label": "Vontade Ancorada",
-     "effect": "O primeiro dano leve não quebra a concentração.",
+     "label": "Âncora de Senya",
+     "effect": "Durante uma conjuração, impactos de até {3|6} de dano não interrompem a preparação.",
      "fx": false
     },
     {
      "id": 18,
-     "label": "Tempestade de Raios",
-     "effect": "Raios sucessivos atingem a área marcada, priorizando alvos molhados.",
+     "label": "Tempestade de Senya",
+     "effect": "Faça raios sucessivos atingirem o mesmo círculo. Água e condutores amplificam a descarga.",
      "fx": true
     },
     {
      "id": 19,
      "label": "Equilíbrio Térmico",
-     "effect": "Uma reação entre opostos devolve mana uma vez por alvo.",
+     "effect": "Recupere {1|2} de mana por reação elemental ativada.",
      "fx": false
     },
     {
      "id": 20,
      "label": "Vórtice Arcano",
-     "effect": "Puxe inimigos leves para uma espiral e detone o centro. Chefes perdem postura.",
+     "effect": "Puxe inimigos comuns para o centro da explosão arcana.",
      "fx": true
     },
     {
      "id": 21,
      "label": "Mísseis Arcanos",
-     "effect": "Dardos perseguem uma presa. Cada acerto abala a concentração.",
+     "effect": "Lance dardos que perseguem a presa enquanto ela estiver visível e ao alcance.",
      "fx": true
     },
     {
      "id": 22,
      "label": "Condutor de Mana",
-     "effect": "Acertar três alvos distintos com um feitiço devolve parte da mana.",
+     "effect": "Recupere {3|6} de mana quando um pulso atingir três ou mais alvos, uma vez por magia.",
      "fx": false
     },
     {
      "id": 23,
      "label": "Muralha de Gelo",
-     "effect": "Erga uma barreira transversal por 4 s. Ao quebrar, lança estilhaços.",
+     "effect": "Erga gelo na área do alvo. Os estilhaços causam dano e lentidão por {2|3} s.",
      "fx": true
     },
     {
      "id": 24,
      "label": "Chuva de Meteoros",
-     "effect": "Invoque uma chuva de meteoros sobre o círculo. Cada queda explode, deixa brasas e abala a postura dos inimigos.",
+     "effect": "O primeiro meteoro acerta o centro. As quedas seguintes se espalham, queimam e abalam a postura. Impactos repetidos contra o mesmo alvo perdem força.",
      "fx": true
     }
    ]
@@ -466,145 +466,145 @@ globalThis.GrimorioDados={
     {
      "id": 1,
      "label": "Instinto de Sobrevivência",
-     "effect": "Leia pegadas, perigos e um abrigo próximo no chão explorado.",
+     "effect": "Revele perigos e armadilhas próximos por {9|14} s.",
      "fx": true
     },
     {
      "id": 2,
      "label": "Pulmões da Caverna",
-     "effect": "Reduza a perda de vigor em corredores hostis.",
+     "effect": "Aumente o vigor máximo em {10|20}.",
      "fx": false
     },
     {
      "id": 3,
      "label": "Isca de Pólen",
-     "effect": "Atraia uma patrulha e solte pólen que adormece os inimigos leves.",
+     "effect": "A isca distrai inimigos comuns por {1|2} s e causa lentidão por {2|3} s se não resistirem.",
      "fx": true
     },
     {
      "id": 4,
      "label": "Pele Dura",
-     "effect": "O primeiro contato com espinhos causa menos dano.",
+     "effect": "Aumente a vida máxima em {5|10}.",
      "fx": false
     },
     {
      "id": 5,
      "label": "Bálsamo de Campo",
-     "effect": "Gaste uma bandagem para estancar sangramento e curar em uma área curta.",
+     "effect": "Estanque sangramento e recupere vida imediatamente.",
      "fx": true
     },
     {
      "id": 6,
      "label": "Sinal de Retirada",
-     "effect": "Chame o companheiro e ganhe um breve impulso de fuga.",
+     "effect": "Ganhe 0,6 s de proteção e recue por {3|5} s. Esquivar-se ao se afastar custa 30% menos vigor.",
      "fx": true
     },
     {
      "id": 7,
      "label": "Passo Seguro",
-     "effect": "Pisos instáveis demoram mais para punir o primeiro passo.",
+     "effect": "Sob frio, mantenha {74,5|79}% da velocidade normal em vez de 70%.",
      "fx": false
     },
     {
      "id": 8,
-     "label": "Laço de Raízes",
-     "effect": "Prepare uma única armadilha vegetal que prende o primeiro perseguidor.",
+     "label": "Raízes de Tandra",
+     "effect": "As raízes distraem uma presa comum por {1|2} s e aplicam lentidão por {2|3} s.",
      "fx": true
     },
     {
      "id": 9,
      "label": "Rações Curtas",
-     "effect": "O primeiro alimento após um combate prolongado sustenta por mais tempo.",
+     "effect": "Reduza a perda de saciedade em {10|20}%.",
      "fx": false
     },
     {
      "id": 10,
      "label": "Campo Seguro",
-     "effect": "Monte uma área sustentada que corta o primeiro efeito de terreno e acelera recuperação fora de combate.",
+     "effect": "Monte um acampamento por {15|24} s. Receba uma barreira e reduza em 30% a fome e a fadiga no campo.",
      "fx": true
     },
     {
      "id": 11,
-     "label": "Passo na Névoa",
-     "effect": "Escape de um cerco com uma esquiva que encobre a saída por 1 s.",
+     "label": "Passo de Nyx",
+     "effect": "Avance por terreno livre, receba 0,6 s de proteção e ganhe retirada por {3|5} s.",
      "fx": true
     },
     {
      "id": 12,
      "label": "Hábito do Frio",
-     "effect": "Recupere velocidade mais cedo ao sair do gelo.",
+     "effect": "Reduza em {1|2} o dano bruto dos ataques de gelo.",
      "fx": false
     },
     {
      "id": 13,
      "label": "Unguento Antídoto",
-     "effect": "Gaste um preparado para limpar veneno e deixar imunidade breve à reaplicação.",
+     "effect": "Remova veneno, recupere vida e evite nova intoxicação por {4|6} s.",
      "fx": true
     },
     {
      "id": 14,
      "label": "Têmpera do Calor",
-     "effect": "O primeiro contato com calor intenso acumula menos exposição.",
+     "effect": "Reduza em {1|2} o dano bruto de fogo e some essa resistência contra queimaduras.",
      "fx": false
     },
     {
      "id": 15,
      "label": "Facho de Resgate",
-     "effect": "Ilumine uma rota curta até o aliado ou o último ponto seguro.",
+     "effect": "Ilumine os arredores e revele perigos por {9|14} s.",
      "fx": true
     },
     {
      "id": 16,
      "label": "Cordão de Vida",
-     "effect": "Vincule-se ao aliado por 4 s para dividir uma cura. Sozinho, receba a segunda parte depois.",
+     "effect": "Recupere vida e amplifique em 35% as próximas curas diretas do grimório por {4|6} s.",
      "fx": true
     },
     {
      "id": 17,
      "label": "Senso Tóxico",
-     "effect": "Identifique o limite de gases antes de pisar neles.",
+     "effect": "Ganhe {1|2} de resistência a efeitos tóxicos. Cada 3 de resistência reduz o dano periódico em 1.",
      "fx": false
     },
     {
      "id": 18,
      "label": "Último Fôlego",
-     "effect": "Ao cair abaixo de 30% de vida, abra uma janela para quebrar a lentidão, recuperar vigor e escapar. Uma vez por encontro.",
+     "effect": "Com menos de 30% de vida, recupere vida e vigor e remova o frio. Uma vez por expedição.",
      "fx": true
     },
     {
      "id": 19,
      "label": "Recuperação Instintiva",
-     "effect": "Sair de uma zona hostil com esquiva precisa recupera vigor.",
+     "effect": "Reduza em {12|24}% a duração dos efeitos negativos sujeitos à recuperação.",
      "fx": false
     },
     {
      "id": 20,
      "label": "Bosque de Espinhos",
-     "effect": "Raízes prendem os perseguidores em uma área e ferem quem tenta avançar.",
+     "effect": "Espinhos ferem a área e aplicam lentidão por {2|3} s a quem não resistir.",
      "fx": true
     },
     {
      "id": 21,
-     "label": "Aurora Vital",
-     "effect": "Ondas de cura atravessam a dupla. A última remove veneno.",
+     "label": "Aurora de Anya",
+     "effect": "Restaure vida em pulsos sucessivos ao longo da aurora.",
      "fx": true
     },
     {
      "id": 22,
      "label": "Pacto de Jornada",
-     "effect": "Resgatar o aliado reduz o custo do próximo kit de emergência.",
+     "effect": "Com um companheiro no grupo, gaste {1|2} de vigor a menos por técnica de sobrevivência.",
      "fx": false
     },
     {
      "id": 23,
      "label": "Olho do Vendaval",
-     "effect": "Afaste inimigos em volta da dupla e dissipe o gás do terreno.",
+     "effect": "Afaste inimigos comuns e aplique lentidão por {2|3} s na área.",
      "fx": true
     },
     {
      "id": 24,
      "label": "Sopro de Telisandra",
-     "effect": "Uma vez por expedição, abra por 10 s uma rota de resgate que limpa a dupla, reduz custos de fuga e protege contra um golpe fatal. Sem ressuscitar.",
+     "effect": "Uma vez por expedição, limpe o dano periódico e receba uma barreira. Durante {10|13|16} s, facilite a retirada e sobreviva a um golpe fatal com 1 de vida.",
      "fx": true
     }
    ]
@@ -618,145 +618,145 @@ globalThis.GrimorioDados={
     {
      "id": 1,
      "label": "Remendo de Campo",
-     "effect": "Gaste um retalho para restaurar durabilidade e criar um escudo breve.",
+     "effect": "Repare a arma da mão principal e crie uma barreira. Exige desgaste.",
      "fx": true
     },
     {
      "id": 2,
      "label": "Mãos Ágeis",
-     "effect": "A primeira troca de ferramenta depois de colher é mais rápida.",
+     "effect": "Reduza em {10|20}% o tempo de fabricação.",
      "fx": false
     },
     {
      "id": 3,
      "label": "Bomba Improvisada",
-     "effect": "Consuma uma carga e desestabilize inimigos em uma área pequena.",
+     "effect": "Exploda uma bomba na área e incendeie alvos cobertos de breu.",
      "fx": true
     },
     {
      "id": 4,
      "label": "Olho de Material",
-     "effect": "Mostre o recurso abundante em um veio já examinado.",
+     "effect": "Ganhe {5|10}% de chance de obter material extra na mineração.",
      "fx": false
     },
     {
      "id": 5,
-     "label": "Irrigador Portátil",
-     "effect": "Consuma água e molhe três canteiros contíguos ou um pequeno arco no chão da caverna.",
+     "label": "Orvalho de Thandra",
+     "effect": "Na fazenda, regue até {3|5} canteiros preparados e secos. Na caverna, molhe os alvos por 4 s para preparar gelo ou raio.",
      "fx": true
     },
     {
      "id": 6,
      "label": "Reparo Incandescente",
-     "effect": "Restaure uma peça com uma descarga que afasta inimigos próximos.",
+     "effect": "Repare a arma desgastada da mão principal e atinja os inimigos ao redor.",
      "fx": true
     },
     {
      "id": 7,
      "label": "Mochila Ordenada",
-     "effect": "A primeira retirada de um consumível após trocar de sala é mais rápida.",
+     "effect": "Reduza em {1|2} o custo de vigor de cada técnica de ofício.",
      "fx": false
     },
     {
      "id": 8,
      "label": "Grampo de Aço",
-     "effect": "Fixe uma armadilha mecânica com uma carga e recolha-a se ainda não disparou.",
+     "effect": "Distraia uma presa comum por {1|2} s e aplique lentidão por {2|3} s se ela não resistir.",
      "fx": true
     },
     {
      "id": 9,
      "label": "Cuidado no Reparo",
-     "effect": "Remendos feitos fora de combate preservam mais durabilidade.",
+     "effect": "Aumente em {10|20}% a durabilidade recuperada nos reparos.",
      "fx": false
     },
     {
      "id": 10,
-     "label": "Bigorna de Marcha",
-     "effect": "Monte uma bancada temporária para reparar a dupla ou reforçar o próximo lote. Requer um kit e materiais.",
+     "label": "Bigorna de Thoren",
+     "effect": "Restaure durabilidade da arma principal e crie uma barreira.",
      "fx": true
     },
     {
      "id": 11,
      "label": "Frasco de Breu",
-     "effect": "Cubra o chão com óleo que reduz velocidade e pode ser aceso uma vez.",
+     "effect": "Cubra a área de breu por 6 s e cause lentidão por {2|3} s. Fogo ou bomba consome a camada para ampliar o dano.",
      "fx": true
     },
     {
      "id": 12,
      "label": "Foco de Bancada",
-     "effect": "Um lote sem interrupção conserva o ajuste da ferramenta para a próxima peça.",
+     "effect": "Poupe {5|10}% dos materiais comuns na fabricação. O custo arredonda para cima e exige ao menos uma unidade.",
      "fx": false
     },
     {
      "id": 13,
      "label": "Estaca Condutora",
-     "effect": "Crave um condutor que pode receber um salto de raio e descarregar no chão.",
+     "effect": "Marque os atingidos como condutores por 8 s. A próxima descarga elétrica consome a marca e causa 32% mais dano.",
      "fx": true
     },
     {
      "id": 14,
      "label": "Método de Salvamento",
-     "effect": "Desmontar material comum preserva melhor uma peça, sem duplicar valor.",
+     "effect": "Ganhe {5|10}% de chance de recuperar uma unidade extra ao desmontar.",
      "fx": false
     },
     {
      "id": 15,
      "label": "Selo de Eficiência",
-     "effect": "Marque uma área de trabalho. A dupla poupa desgaste enquanto permanecer dentro dela.",
+     "effect": "Poupe {15|25}% de vigor nas tarefas de canteiro, bancada e produção de bolso por {30|45} s.",
      "fx": true
     },
     {
      "id": 16,
      "label": "Tela de Cobre",
-     "effect": "Monte uma rede que absorve um projétil comum antes de cair.",
+     "effect": "Converta vigor em uma barreira de cobre. Uma barreira menor não substitui uma maior.",
      "fx": true
     },
     {
      "id": 17,
      "label": "Acabamento Durável",
-     "effect": "Equipamento finalizado na bancada ganha durabilidade adicional limitada.",
+     "effect": "Aumente em {8|16}% a durabilidade máxima ao finalizar uma arma.",
      "fx": false
     },
     {
      "id": 18,
      "label": "Engenho de Cerco",
-     "effect": "Converta uma engenhoca montada em três pulsos de ruptura. Consome a montagem e respeita terreno.",
+     "effect": "Emita três pulsos no ponto escolhido. Cada um pressiona a postura em 65% do dano bruto.",
      "fx": true
     },
     {
      "id": 19,
-     "label": "Senso de Mercado",
-     "effect": "Mostre a margem líquida do lote antes de gastar material.",
+     "label": "Selo de Merithus",
+     "effect": "Escolha o foco de comércio no treino. Ganhe {5|10}% na venda ou economize o mesmo percentual na compra.",
      "fx": false
     },
     {
      "id": 20,
      "label": "Bateria de Cerco",
-     "effect": "Monte um morteiro que bombardeia a área em sequência. Consome uma carga.",
+     "effect": "Bombardeie a área a partir do centro. Impactos sucessivos na mesma presa perdem força.",
      "fx": true
     },
     {
      "id": 21,
      "label": "Minas em Cadeia",
-     "effect": "Distribua três minas. A primeira explosão dispara as vizinhas em sequência.",
+     "effect": "Detone três minas em sequência. Acertos repetidos contra o mesmo inimigo perdem força.",
      "fx": true
     },
     {
      "id": 22,
      "label": "Reaproveitamento",
-     "effect": "Desmontar um engenho intacto recupera parte dos materiais.",
+     "effect": "Some +{3|6}% à chance de recuperar material extra ao desmontar. Limite combinado de 25%.",
      "fx": false
     },
     {
      "id": 23,
      "label": "Bobina de Thoren",
-     "effect": "Uma bobina dispara três arcos elétricos próximos. Breu atingido entra em combustão.",
+     "effect": "Encadeie a descarga entre até três alvos diferentes. Água ou condutor amplia o dano.",
      "fx": true
     },
     {
      "id": 24,
      "label": "Forja Viva de Thoren",
-     "effect": "Uma vez por dia, escolha entre acabamento excepcional de um lote ou despertar um engenho para proteger a dupla e romper postura. Mesmo uso diário.",
+     "effect": "Uma vez por dia, prepare {qualidade I|qualidade II|qualidade II com potência em lotes compatíveis de até cinco} na superfície. Na caverna, ganhe uma barreira e +{18|24|32}% de dano das técnicas por {10|12|14} s.",
      "fx": true
     }
    ]
@@ -1060,7 +1060,7 @@ globalThis.GrimorioDados={
     "S02",
     "C16"
    ],
-   "combo": "Após Grito de Desafio, use Linha Perfurante em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "combo": "Após Desafio de Kaand, use Linha Perfurante em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "C08",
    "finish": "D08"
   },
@@ -1117,7 +1117,7 @@ globalThis.GrimorioDados={
     "S19",
     "D11"
    ],
-   "combo": "Após Presa Marcada, use Tiro Triplo em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "combo": "Após Presa de Tandra, use Tiro Triplo em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "D01",
    "finish": "D05"
   },
@@ -1155,7 +1155,7 @@ globalThis.GrimorioDados={
     "M17",
     "M01"
    ],
-   "combo": "Após Guarda Elemental, use Tempestade de Raios em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "combo": "Após Guarda Elemental, use Tempestade de Senya em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "M06",
    "finish": "M18"
   },
@@ -1231,7 +1231,7 @@ globalThis.GrimorioDados={
     "S02",
     "D11"
    ],
-   "combo": "Após Presa Marcada, use Disparo Carregado em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "combo": "Após Presa de Tandra, use Disparo Carregado em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "D01",
    "finish": "D03"
   },
@@ -1269,7 +1269,7 @@ globalThis.GrimorioDados={
     "S17",
     "D18"
    ],
-   "combo": "Após Irrigador Portátil, use Tempestade de Raios em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "combo": "Após Orvalho de Thandra, use Tempestade de Senya em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "O05",
    "finish": "M18"
   },
@@ -1307,7 +1307,7 @@ globalThis.GrimorioDados={
     "D17",
     "D18"
    ],
-   "combo": "Após Laço de Raízes, use Poça de Veneno em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "combo": "Após Raízes de Tandra, use Poça de Veneno em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "S08",
    "finish": "M11"
   },
@@ -1421,7 +1421,7 @@ globalThis.GrimorioDados={
     "S19",
     "M01"
    ],
-   "combo": "Após Presa Marcada, use Mísseis Arcanos em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "combo": "Após Presa de Tandra, use Mísseis Arcanos em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "D01",
    "finish": "M21"
   },
@@ -1459,7 +1459,7 @@ globalThis.GrimorioDados={
     "D17",
     "D18"
    ],
-   "combo": "Após Presa Marcada, use Linha Perfurante em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "combo": "Após Presa de Tandra, use Linha Perfurante em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "D01",
    "finish": "D08"
   }
@@ -1480,9 +1480,9 @@ globalThis.GrimorioDados={
   1,
   2,
   4,
-  8,
-  12,
-  16
+  7,
+  10,
+  13
  ]
 };
 if(typeof module!=='undefined')module.exports=globalThis.GrimorioDados;

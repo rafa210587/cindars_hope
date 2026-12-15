@@ -17,15 +17,19 @@ test('120 talentos, distribuição, rotas mínimas e transações sem compra dup
    }
   }
   assert.equal(p.points,0);
+  p.points=3;
+  for(const j of [1,2,2])av.act(s,'av:grim:'+code+'24:'+j);
+  assert.equal(g.rank(p,code+'24'),3);assert.equal(p.points,1);
+  av.act(s,'av:grim:'+code+'01:2');assert.equal(p.points,1);
  }
 });
-test('75 ativas nas duas patentes, oito direções, relógio real de combate e snapshot em voo',()=>{
- for(const d of Object.values(g.actions))for(const r of [1,2])for(let dir=0;dir<8;dir++){
+test('75 ativas em todas as patentes, oito direções, relógio real de combate e snapshot em voo',()=>{
+ for(const d of Object.values(g.actions))for(let r=1;r<=d.maxRank;r++)for(let dir=0;dir<8;dir++){
    const {s,p}=setup(d.id,r,dir);
    assert.equal(av.act(s,'av:slot:0'),d.name,d.id+' '+dir);
    const energy=s.energy,mana=s.mana;
    av.act(s,'av:slot:0');assert.deepEqual([s.energy,s.mana],[energy,mana]);
-   const copy=JSON.parse(JSON.stringify(s));simulate(copy,8);
+   const copy=JSON.parse(JSON.stringify(s));simulate(copy,10);
    assert.ok(!copy.adv.grimCasts?.length,d.id);
    assert.ok(Number.isFinite(copy.adv.visited['1-1'].enemies[0].hp),d.id);
    assert.ok(av.effects(copy).some(e=>e.kind==='grimPulse'),d.id+' '+dir);
@@ -98,4 +102,140 @@ test('o dano recebido cresce com atributo, arma, patente e sinergia de breu',()=
  const low='weapon_staff_apprentice',high='weapon_staff_meteoric';
  const results=[damage(0,low),damage(20,low),damage(20,high),damage(20,high,2),damage(20,high,2,true)];
  assert.ok(results.every((n,i)=>n>(results[i-1]||0)),String(results));
+});
+
+test('245 fichas de patente seguem o perfil de combate e as cinco supremas progridem',()=>{
+ let total=0;
+ for(const d of Object.values(g.catalog)){
+   assert.equal(d.maxRank,d.i===24?3:2);
+   for(let r=1;r<=d.maxRank;r++){
+     total++;
+     const text=d.effect.replace(/\{([^}]+)\}/g,(_,values)=>values.split('|')[r-1]);
+     assert.ok(text&&!/undefined|[{}]/.test(text),d.id);
+     if(!d.fx)continue;
+     const p=g.reference(d,r);
+     assert.ok(p.cd>0&&p.mana+p.energy>0&&p.count<=20,d.id);
+     if(d.damage)assert.ok(g.perHit(d,p)>0,d.id);
+     if(r>1){
+       const prior=g.reference(d,r-1);
+       if(d.damage)assert.ok(g.perHit(d,p)>g.perHit(d,prior),d.id);
+       if(g.shield.has(d.id))assert.ok(p.heal>prior.heal,d.id);
+     }
+   }
+ }
+ assert.equal(total,245);
+ assert.deepEqual([1,2,3].map(r=>{
+   const p=g.reference(g.catalog.M24,r);
+   return [p.power,p.count,p.duration,p.radius];
+ }),[[26,8,4,40],[34,14,6,60],[43,20,8,72]]);
+});
+
+// A bancada mantém defesa, posição inicial e alvo idênticos entre patentes.
+test('dano por uso cresce em todas as técnicas ofensivas e patentes contra alvo em alcance',()=>{
+ for(const d of Object.values(g.actions).filter(d=>d.damage)){
+  for(const level of [1,20,50,80,100]){
+   let before=0;
+   for(let r=1;r<=d.maxRank;r++){
+    const {s,e}=setup(d.id,r,0,level);
+    if(g.self.has(d.id))e.x=s.x+32/3072;
+    e.postureStun=100;
+    assert.equal(av.act(s,'av:slot:0'),d.name);
+    simulate(s,10);
+    const loss=10000-e.hp;
+    assert.ok(loss>before,d.id+' nv '+level+' patente '+r+' · '+before+' → '+loss);
+    before=loss;
+   }
+  }
+ }
+});
+test('raio acompanha a patente e o nível, inclusive no limite da área e sem ampliar tiros simples',()=>{
+ for(const id of g.areas){
+   const {s}=setup(id);
+   const radius=(level,r)=>{s.level=level;return av.grimProfile(s,id,r).radius};
+   assert.ok(radius(1,2)>radius(1,1),id);
+   assert.equal(radius(80,1)-radius(1,1),16,id);
+   assert.equal(radius(100,1),radius(80,1));
+ }
+ for(const id of ['M05','M24','C05','S20','O03'])for(const level of [1,10,80])for(let r=1;r<=g.catalog[id].maxRank;r++){
+   const {s,p,e,d}=setup(id,r,0,level);
+   if(g.self.has(id))e.x=s.x+30/3072;
+   e.postureStun=100;av.act(s,'av:target:'+e.id);
+   assert.equal(av.act(s,'av:slot:0'),d.name);
+   const q=p.grimCasts[0],rad=id==='M24'?37+g.growth(level):q.p.radius;
+   const targets=[-1,1].map(offset=>({...e,id:'b'+offset,x:q.x,y:q.y+(rad+offset)/2048}));
+   p.visited['1-1'].enemies.push(...targets);simulate(s,.4);
+   assert.ok(targets[0].hp<10000,id+' dentro');assert.equal(targets[1].hp,10000,id+' fora');
+ }
+ const {s}=setup('D03');s.level=1;const r=av.grimProfile(s,'D03',1).radius;
+ s.level=80;assert.equal(av.grimProfile(s,'D03',1).radius,r);
+});
+test('reação da passiva é automática e o aviso não consome outro atalho',()=>{
+ for(const r of [1,2]){
+   const {s,p,e}=setup('M10');e.wetUntil=8;e.postureStun=100;
+   p.ranks[g.catalog.M19.storage]=r;
+   av.act(s,'av:slot:0');const mana=s.mana;simulate(s,.4);
+   assert.equal(s.mana,mana+r);
+   assert.equal(av.effects(s).filter(x=>x.kind==='grimPassive'&&x.code==='M19').length,1);
+   assert.equal(p.slots.filter(Boolean).length,1);
+ }
+});
+test('30 aberturas reais e respostas do herói em cada patente causam impacto com sinergia',()=>{
+ for(const [key,kit] of g.kits)for(let r=1;r<=g.catalog[kit.finish].maxRank;r++){
+   const {s,p,e,d}=setup(kit.finish,r);e.postureStun=100;
+   s.village.party=[key];s.village.companionXp={[key]:35000};
+   for(let j=0;j<420&&p.grimPair?.id!==kit.start;j++)av.tick(s,.1);
+   assert.equal(p.grimPair?.id,kit.start,key);
+   // Normaliza a distância de resposta após o deslocamento da abertura.
+   e.x=s.x+(d.k===0?40:95)/3072;e.y=s.y;
+   av.act(s,'av:target:'+e.id);
+   const before=e.hp;
+   assert.equal(av.act(s,'av:slot:0'),d.name,key);
+   simulate(s,.6);
+   assert.ok(e.hp<before&&av.effects(s).some(ev=>ev.code==='link'),key+' '+d.id);
+ }
+});
+
+test('todos os 245 investimentos debitam um ponto e só as 75 ativas usam atalhos',()=>{
+ for(let k=0;k<5;k++){
+  const {s,p}=setup();p.ranks={};p.points=50;p.slots=[null,null,null,null];
+  for(const row of g.data.rows)for(const i of row){
+   const d=Object.values(g.catalog).find(d=>d.k===k&&d.i===i);
+   for(let r=0;r<d.maxRank;r++){
+    const before=p.points;
+    assert.equal(g.check(p,d),'',d.id);
+    av.act(s,'av:grim:'+d.id+':'+r);
+    assert.equal(p.points,before-1,d.id);assert.equal(g.rank(p,d.id),r+1);
+    if(!d.fx)assert.equal(d.action,null);
+    assert.deepEqual(p.slots,[null,null,null,null]);
+   }
+   assert.ok(g.check(p,d));
+  }
+  assert.equal(p.points,1);
+ }
+});
+test('passivas permanentes, reduções de custo, extensão da área e recuperação em grupo',()=>{
+ for(const r of [1,2]){
+  const {s,p,e}=setup('M05');
+  const learn=id=>p.ranks[g.catalog[id].storage]=r;
+  const profile=id=>av.grimProfile(s,id,1);
+  const mana=profile('M05').mana,energy=profile('O03').energy,heal=profile('S05').energy,area=profile('M11').radius;
+  for(const id of ['M04','M02','O07','S22','S04','S02','M12','M22'])learn(id);
+  assert.equal(av.limits(s).mana,100+10*r);assert.equal(av.limits(s).hp,100+5*r);assert.equal(av.limits(s).energy,100+10*r);
+  assert.equal(profile('M05').mana,mana-r);assert.equal(profile('O03').energy,energy-r);
+  assert.equal(profile('M11').radius,area+3*r);assert.equal(profile('S05').energy,heal);
+  s.village.party=['npc_pip'];assert.equal(profile('S05').energy,heal-r);s.village.party=[];
+  e.postureStun=10;
+  for(const i of [-1,1])p.visited['1-1'].enemies.push({...e,id:'bat'+i,y:e.y+i*20/2048});
+  av.act(s,'av:slot:0');const spent=s.mana;simulate(s,.4);
+  assert.equal(s.mana,spent+3*r);
+  assert.equal(av.effects(s).filter(x=>x.code==='M22').length,1);
+ }
+});
+test('trocar de piso cancela a chuva e a sinergia, inclusive ao voltar imediatamente',()=>{
+ const {s,p}=setup('M24',3);
+ av.act(s,'av:slot:0');p.grimPair={key:'npc_pip',until:4,run:p.run,floor:p.floor};
+ av.act(s,'av:down');assert.equal(p.floor,2);
+ assert.equal(p.grimCasts,undefined);assert.equal(p.grimPair,undefined);
+ av.act(s,'av:up');assert.equal(p.floor,1);
+ simulate(s,1);assert.ok(!av.effects(s).some(e=>e.kind==='grimPulse'));
 });

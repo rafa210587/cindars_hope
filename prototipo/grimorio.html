@@ -7,12 +7,18 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
 @media(max-width:1050px){nav button{font-size:14px;flex-direction:column}main{padding:10px 2%}#grid{grid-template-columns:1fr 36%}.below{flex-wrap:wrap}.big.selected span{display:none}}
 @media(max-width:800px){#grid{display:block}header{flex-wrap:wrap;justify-content:center}nav{gap:0}nav button{width:20%;font-size:12px;padding:4px 0}.tier{display:none}#map{height:550px}.nd span{display:none!important}.below{justify-content:center}aside{margin:22px auto;width:94%;max-width:415px}#mobile{display:block;margin:auto;color:#43261f;text-shadow:none}.kit{grid-template-columns:1fr}.bar{font-size:14px}}
 .rank{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px}.rank button{border:1px solid #86522f;min-width:44px;font-weight:bold}.rank [aria-pressed=true]{background:#663525;color:#fff0c0}#stats{font-weight:bold;font-size:14px;color:#763522;margin:6px 0}.nd canvas{width:88%;height:88%}.nd{width:clamp(45px,4vw,60px)}.nd.pass{width:clamp(36px,3.3vw,48px)}.nd.big{width:clamp(51px,4.6vw,68px)}#demo,#undo,#reset{display:none}#slots button{border:1px solid #774e33;margin:3px;color:#4b2719}#slots button:hover{background:#8f582c;color:white}#report{font-size:14px}#map{height:clamp(490px,43vw,650px)}@media(max-width:800px){#map{height:512px}}
+#levelPicker{font-size:14px}#heroLevel{background:#fae5b9;border:1px solid #916133;color:#43261f;margin-top:6px;padding:2px 7px}
+#stats{margin:9px 0 10px;padding:5px 0;border-block:1px solid #ad793d;line-height:1.25}
+#stats div{display:flex;justify-content:space-between;gap:10px;padding:3px 4px;text-align:right;color:#442516}
+#stats span{font-weight:normal;text-align:left}#stats small{font:italic 13px Georgia;letter-spacing:normal;text-transform:none;display:block;color:#674226;margin:4px auto}
+#stats div:nth-child(odd){background:#90521b10}
+#effect{font-size:16px;line-height:1.28;margin:3px 0 7px}#category{display:block;margin-top:9px}#motion{display:none}.rank [hidden]{display:none}
 </style><main><header><h1>✦ Grimório de Vaalara</h1><div class="bar"><span id="readout"></span><button id="undo">↶ Desfazer</button><button id="reset">Zerar</button></div><div hidden><span id="meter"></span></div></header>
 <div id="grid"><section><nav id="nav"></nav><h2 id="title"></h2><p id="desc"></p><div id="map"></div><div class="below"><span>● Ativa　◆ Passiva</span><b id="spent"></b><button id="demo">✧ Traçar rota à suprema</button></div></section>
 <aside id="preview"><small id="kind"></small><h2 id="name"></h2><canvas id="film" width="320" height="224"></canvas><div class="controls"><button id="play"></button><button id="replay">↻ Repetir</button><input id="time" aria-label="Instante" type="range" min="0" max="3000" step="10"><button id="speed">1×</button></div>
-<div class="dir"><button id="prev" aria-label="Girar à esquerda">◀</button><span id="bearing">Sudeste</span><button id="next" aria-label="Girar à direita">▶</button></div><div class="rank">Simular patente <button id="rank1">I</button><button id="rank2">II</button></div><div id="stats"></div><small id="category"></small><p id="effect"></p><span id="motion"></span><hr><p id="req"></p><p id="why"></p><button id="buy"></button><div id="slots"></div><div id="report" role="status"></div><button id="mobile">↑ Voltar à árvore</button></aside></div>
+<div class="dir"><button id="prev" aria-label="Girar à esquerda">◀</button><span id="bearing">Sudeste</span><button id="next" aria-label="Girar à direita">▶</button></div><div class="rank">Simular patente <button id="rank1">I</button><button id="rank2">II</button><button id="rank3" hidden>III</button></div><label id="levelPicker" hidden>Nível do herói <select id="heroLevel" aria-label="Nível do herói na simulação"><option>1</option><option>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option></select></label><small id="category"></small><p id="effect"></p><div id="stats"></div><span id="motion"></span><hr><p id="req"></p><p id="why"></p><button id="buy"></button><div id="slots"></div><div id="report" role="status"></div><button id="mobile">↑ Voltar à árvore</button></aside></div>
 <details><summary>⚜ Companheiros de jornada</summary><select id="npc"></select><div id="comp"></div></details>
-<details><summary>Como ler o grimório</summary>Comece pela raiz embaixo. Os números à esquerda indicam o investimento mínimo na árvore. Cada talento tem duas patentes. A linha tracejada indica um requisito adicional. A redistribuição é feita na Fonte. Clique na cena ou use as setas para apontar em oito direções. Os tempos estão condensados, exceto a chuva de meteoros. O dano exibido é bruto, antes das resistências e de reações. Compare patentes sem gastar pontos.</details>
+<details><summary>Como ler o grimório</summary>Comece pela raiz embaixo. Os números à esquerda indicam o investimento mínimo na árvore. As cinco supremas têm três patentes e os demais talentos têm duas. A base considera nível 1, sem arma, atributos investidos ou bônus. Os valores por impacto são arredondados antes de defesa, reações e críticos. A área indica o raio de seleção ou dispersão. A linha tracejada indica um requisito adicional. A redistribuição é feita na Fonte. Clique na cena ou use as setas para apontar em oito direções. Os tempos estão condensados, exceto a chuva de meteoros. O dano exibido é bruto, antes das resistências e de reações. Compare patentes sem gastar pontos.</details>
 </main>
 <script src="personagem-quadros.js"></script>
 <script src="arcos-visuais.js"></script>
@@ -29,6 +35,9 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
 <script src="magias-visuais.js"></script>
 <script src="poderes-visuais.js"></script>
 <script src="gestos-equipados.js"></script>
+<script src="aventura-dados.js"></script>
 <script src="grimorio-dados.js"></script>
+<script src="grimorio.js"></script>
+<script src="grimorio-efeitos.js"></script>
 <script src="grimorio-painel.js"></script>
 </html>

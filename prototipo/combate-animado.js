@@ -1004,7 +1004,7 @@
         ctx.save();ctx.translate(ev.tx*W,ev.ty*H);drawFallen([0,0]);ctx.restore();
       }
       if(age<0||age>(ev.projectile?3500:1150))continue;
-      if(ev.kind==='grim'||ev.kind==='grimPulse'){globalThis.GrimorioEfeitos?.draw(ctx,ev,age,W,H);continue;}
+      if(ev.kind==='grim'||ev.kind==='grimPulse'||ev.kind==='grimPassive'){globalThis.GrimorioEfeitos?.draw(ctx,ev,age,W,H);continue;}
       const x=ev.x*W,y=ev.y*H-20,tx=ev.tx*W,ty=ev.ty*H-19;
       const family=element(ev.art||ev.kind,ev.element),col=palette[family];
       ctx.save();

@@ -428,17 +428,7 @@
     const a=s.adv,skills={},levels={};
     for(const kit of GrimorioDados.kits)levels[kit.key]=Grimorio.allyLevel(s,'npc_'+kit.key);
     for(const d of Object.values(Grimorio.catalog)){
-      const stats=[1,2].map(r=>{
-        if(!d.fx)return 'Passiva · patente '+r;
-        const p=Aventura.grimProfile(s,d.id,r),row=[];
-        if(p.count>1)row.push(p.count+' impactos em '+Number(p.duration.toFixed(2))+' s');
-        if(d.radius||p.count>1||['M05','M11','O03'].includes(d.id))row.push('raio '+p.radius/20+' m');
-        if(d.damage)row.push(p.power+' de potência');
-        if(['S05','M15','S16','S21','S18'].includes(d.id))row.push(p.heal+' de cura');
-        if(d.damage)row.push(({strength:'Força',dexterity:'Destreza',intelligence:'Inteligência',constitution:'Constituição'})[p.attribute]+(p.bonus?' + arma':''));
-        row.push(p.mana?p.mana+' mana':p.energy+' vigor',p.cd+' s de recarga');
-        return row.join(' · ');
-      });
+      const stats=d.fx?Array.from({length:d.maxRank},(_,i)=>Aventura.grimProfile(s,d.id,i+1)):[];
       skills[d.id]={stats,action:d.action,reason:Grimorio.check(a,d)};
     }
     const slots=a.slots.map(id=>id?{name:AventuraDados.skills[id]?.name}:null);
@@ -453,7 +443,7 @@
     }
     if(m.ready){bookState();return;}
     let id;
-    if(Object.hasOwn(Grimorio.catalog,m.buy)&&[0,1].includes(m.rank))id='av:grim:'+m.buy+':'+m.rank;
+    if(Object.hasOwn(Grimorio.catalog,m.buy)&&[0,1,2].includes(m.rank))id='av:grim:'+m.buy+':'+m.rank;
     if(Object.hasOwn(Grimorio.catalog,m.equip)&&[0,1,2,3].includes(m.slot)){
       const d=Grimorio.catalog[m.equip];if(d.action)id='av:equipSkill:'+m.slot+':'+d.action;
     }
