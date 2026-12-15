@@ -2,7 +2,31 @@
 
 A bancada histórica de duplas buscava o nível recomendado em cada andar. Nesta comparação, nenhum nível define a lista de encontros ou a decisão de descer. O teste termina no primeiro nocaute, na falta de recursos, no bloqueio da escada ou na integração do quarto fragmento. Não inclui as três escolhas de epílogo.
 
-## Resultado por modo
+## Defesa contra chefes e minichefes
+
+Comparação após a revisão de movimento. Cada linha parte de uma campanha nova por estratégia, com compras na loja e rota pela trilha. O primeiro roteiro tenta esquivar nos últimos 320 ms. O segundo tenta aparar varreduras nos últimos 100 ms e mantém a esquiva para os demais ataques. A tabela mostra o andar da derrota ou o nível final da vitória.
+
+| Build | Semente | Esquiva | Esquiva e aparo |
+|---|---:|---|---|
+| Espada | 192 | Andar 100 | Vitória no nível 77 |
+| Espada | 441 | Andar 62 | Andar 100 |
+| Espada | 713 | Andar 100 | Vitória no nível 77 |
+| Arco | 192 | Vitória no nível 77 | Vitória no nível 77 |
+| Arco | 441 | Andar 76 | Vitória no nível 77 |
+| Arco | 713 | Andar 100 | Andar 100 |
+| Magia | 192 | Andar 100 | Vitória no nível 77 |
+| Magia | 441 | Andar 62 | Vitória no nível 77 |
+| Magia | 713 | Vitória no nível 77 | Andar 68 |
+
+O roteiro com aparo venceu seis de nove e o de esquiva venceu duas de nove. Reproduza com `node prototipo/testes/campanha-builds.cjs C 192 loja trilha` e repita acrescentando `aparar`. O simulador conhece o instante do contato, avança em passos de 100 ms e abrevia os deslocamentos. As decisões mudam o andamento da campanha. A comparação mede os dois roteiros e não estima a precisão de jogadores.
+
+Em `duelo-chefes.test.cjs`, a bancada controla a distância inicial em 18 px e adia o ataque de área. Contra o chefe goblin, a perda foi de 36 PV sem defesa, 18 com guarda frontal a 400 ms e zero com aparo a 100 ms. A esquiva a 550 ms perdeu 36 PV e a 150 ms evitou o dano. O teste no Chromium usa `PROTO_DUELO=1` com `node prototipo/testes/navegador.cjs` e captura quatro momentos do golpe.
+
+## Histórico anterior à revisão de movimento
+
+Os resultados a seguir documentam a revisão de poções e do Ancião em `9fd0f618`.
+
+### Resultado por modo
 
 | Modo | Rota | Espada | Arco | Magia |
 |---|---|---:|---:|---:|

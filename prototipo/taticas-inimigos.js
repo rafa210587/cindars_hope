@@ -80,7 +80,7 @@
     if(e.type==='enemy_meteor_ooze_king'&&e.boss)speed*=1+.15*(e.phase-1);
     return e.frenzyUntil>clock?Math.min(165,speed*1.3):speed;
   }
-  function intent(e,move,distance,range,ranged,clock,group){
+  function intent(e,move,distance,range,ranged,clock,group,duel=false){
     const profile=role(e,move);
     let seed=0;for(const ch of e.id)seed=(seed*31+ch.charCodeAt(0))|0;
     const side=seed&1?1:-1;
@@ -89,6 +89,11 @@
       allies:!!e.pack&&group.some(o=>o!==e&&o.hp>0&&o.pack===e.pack)};
     if(e.gravityPullUntil>clock||!e.uses&&ctx.cooling&&distance<=range)
       return {forward:0,lateral:0,side,profile};
+    // Após recuperar o equilíbrio, buscar o flanco. Encerrar a volta antes do novo golpe.
+    if(duel&&!ranged&&ctx.acted&&e.next-clock>.28&&distance<range*2.4){
+      const lateral=side*(e.uses%2?1:-1)*.82;
+      return {forward:distance<range*.8?-.42:distance>range*1.25?.65:0,lateral,side,profile,seed:ctx.seed,allies:ctx.allies};
+    }
     const [forward,lateral]=(tactics[profile]||chase)(ctx);
     return {forward,lateral,side,profile,seed:ctx.seed,allies:ctx.allies};
   }

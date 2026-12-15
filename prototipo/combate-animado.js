@@ -750,6 +750,28 @@
         stroke(ctx,'#ffc276',2,[[cx+8*side,cy-3],[cx+13*side,cy-2],[cx+9*side,cy]]);
       }
     }
+    // A abertura das pontas acompanha o tempo de simulação, inclusive em câmera lenta.
+    if(e.boss||globalThis.AventuraDados?.enemies?.[e.type]?.mini){
+      const cx=Math.round(x+dx),cy=Math.round(y-height-15);
+      if(warning&&(warning.sweepPx||warning.pressure||warning.chargeWidth||warning.beamWidth||warning.conePx)){
+        const left=warning.at-f.clock,span=4+Math.round(15*sat(left/(warning.duration||.68)));
+        const tint=left<=.15?'#fffbe0':left<=.35?'#ffc85b':'#e8704c';
+        for(const side of [-1,1]){
+          const tip=cx+side*span;
+          const points=[[tip+side*4,cy-4],[tip,cy],[tip+side*4,cy+4]];
+          stroke(ctx,'#301827',4,points);stroke(ctx,tint,2,points);
+        }
+        if(left<=.15){
+          diamond(ctx,cx,cy,5,'#522535');diamond(ctx,cx,cy,3,tint);
+          stroke(ctx,tint,2,[[cx,cy-7],[cx,cy+7]]);
+        }
+      }else if(!e.pending&&e.recoverUntil>f.clock){
+        for(const side of [-1,1]){
+          const points=[[cx+side*4,cy-3],[cx+side*8,cy],[cx+side*4,cy+3]];
+          stroke(ctx,'#16303b',4,points);stroke(ctx,'#87edcd',2,points);
+        }
+      }
+    }
     if(e.type==='enemy_veilkin_blademaster'){
       const response=warning?.id==='mirrorRiposte'||warning?.id==='mirrorReturn';
       const flash=release&&(release.art==='mirrorRiposte'||release.art==='mirrorReturn')&&now-release.at<180;

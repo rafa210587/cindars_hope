@@ -15,6 +15,7 @@ const f=()=>a.visited[a.run+'-'+a.floor];
 const dist=(p,q)=>Math.hypot((p.x-q.x)*3072,(p.y-q.y)*2048);
 const potion='item_consumable_potion_hp_small',pack=require('../mochila');
 const medium='item_consumable_potion_hp_medium',classic=process.argv[6]==='pequenas';
+const parry=process.argv.includes('aparar');
 let sleepsLeft=0;
 const armor='item_shop_armor_leather';
 const data={job,seed,mode,route,potions:0,rests:0,repairs:0,arrows:0,spent:0,hurt:0,ticks:0,casts:{},stages:{},boss:{},start:new Date()};
@@ -131,7 +132,13 @@ function fight(e){
  for(let i=0;i<400&&e.hp>0;i++){
   if(!A.sight(s,s,e)||dist(s,e)>218||s.hp<.40*A.limits(s).hp||!a.durability[a.right]||job==='D'&&!ammo())break;
   a.heading=dirs[(Math.round(Math.atan2((e.y-s.y)*2048,(e.x-s.x)*3072)*4/Math.PI)+8)%8];
-  if(e.pending&&e.pending.at-a.clock<.32&&!(a.cooldowns.dodge>a.clock)&&s.energy>=20)act('dodge');
+  const guard=parry&&e.pending?.sweepPx&&s.energy>=1&&!(a.guardRearmAt>a.clock);
+  if(guard){
+   if(e.pending.at-a.clock<=.1+1e-8){
+    act('block');data.blocks=(data.blocks||0)+1;
+    tick();A.endGuard(s);continue;
+   }
+  }else if(e.pending&&e.pending.at-a.clock<.32&&!(a.cooldowns.dodge>a.clock)&&s.energy>=20)act('dodge');
   // Use o alcance do arco. Recue entre disparos, mantendo a linha de visão e as colisões.
   if(job==='D'&&dist(s,e)<95&&!(a.rootUntil>a.clock)&&a.cooldowns.weapon>a.clock){
    const k=9/Math.max(1,dist(s,e));

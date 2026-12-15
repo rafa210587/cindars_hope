@@ -945,7 +945,7 @@
     if(guardActive(s)&&(!enemyAttack||facingAttack(s,source))){
       if(outcome)outcome.guarded=true;
       // A simulação do navegador pode atravessar o instante anunciado entre duas atualizações.
-      const perfect=outcome?.art==='mirrorRiposte'&&Number.isFinite(outcome.contactAt)
+      const perfect=Number.isFinite(outcome?.contactAt)
         ?outcome.contactAt>=a.perfectGuardUntil-.15-1e-8&&outcome.contactAt<=a.perfectGuardUntil+1e-8
         :a.clock<=a.perfectGuardUntil;
       if(enemyAttack&&a.perfectGuardUntil!=null&&perfect){
@@ -954,6 +954,10 @@
         triggerRhythm(a,true);
         if(grim.rank(a,'C19')){a.stableUntil=a.clock+1.5*grim.rank(a,'C19');passive(s,'C19');}
         if(enemyAttack?.type)hitPosture(a,enemyAttack,incoming*.4);
+        if(outcome?.sweepPx&&enemyAttack.type&&!enemyAttack.pending&&(enemyAttack.boss||D.enemies[enemyAttack.type].mini)){
+          enemyAttack.recoverUntil=Math.max(enemyAttack.recoverUntil||0,a.clock+1.15);
+          enemyAttack.next=Math.max(enemyAttack.next,enemyAttack.recoverUntil);
+        }
         return 0;
       }
       if(enemyAttack){
@@ -1771,7 +1775,7 @@
     return true;
   }
   function resolvePressure(s,e,p){
-    const a=s.adv,art={art:p.id,element:p.element,creature:e.type,form:p.form,areas:p.areas,pressure:true};
+    const a=s.adv,art={art:p.id,element:p.element,creature:e.type,form:p.form,areas:p.areas,pressure:true,contactAt:p.at};
     visual(s,'release',e,p,art);
     const caught=p.areas.some(area=>dist(s,area)*1280<=area.radiusPx)&&sight(s,e,s);
     const before=s.hp;
@@ -1835,6 +1839,8 @@
       const move=D.enemyActions[id];
       return move?.kind===10&&move.range>0&&D.enemies[move.summon];
     });
+    const duel=e.boss||d.mini;
+    if(duel&&!e.pending&&e.recoverUntil>a.clock)return '';
     if(!e.pending&&(e.riposte&&e.pressureReady>a.clock||preparePressure(s,e,group)))return '';
     let actId=creatureAction(s,e,set,summonId),boneSites;
     // O tambor precisa de um aliado ao alcance, não de contato com o herói.
@@ -1890,7 +1896,7 @@
       if(destination.id==='action_cindershard_wyrm_special')e.breathed=true;
       const art={art:destination.id,element:destination.element||action.element,form:action.kind,creature:e.type};
       if(destination.follow&&destination.remaining)art.step=Math.max(0,(action.combo||action.projectiles||1)-destination.remaining);
-      if(destination.id==='mirrorRiposte')art.contactAt=destination.at;
+      if(destination.id==='mirrorRiposte'||duel&&(destination.sweepPx||destination.chargeWidth||destination.beamWidth||destination.conePx))art.contactAt=destination.at;
       if(destination.radiusPx)art.radiusPx=destination.radiusPx;
       if(destination.beamWidth)art.beamWidth=destination.beamWidth;
       if(destination.conePx)art.conePx=destination.conePx;
@@ -1914,6 +1920,10 @@
       if(destination.id==='lichRaiseBones')e.next=a.clock+action.recovery;
       if(e.elderPhase===3&&destination.id===summonId)e.coreExposed=e.landedUntil=a.clock+5;
       e.recoverUntil=a.clock+(action.recovery||.45);
+      if(duel&&destination.sweepPx&&action.kind===0){
+        e.recoverUntil=Math.max(e.recoverUntil,a.clock+.72);
+        e.next=Math.max(e.next,e.recoverUntil);
+      }
       if(destination.id==='sparkBreath')e.breathRestUntil=e.recoverUntil;
       if(destination.lanes)e.coreExposed=e.recoverUntil;
       if(destination.id==='action_deep_angler_special'){
@@ -2195,7 +2205,10 @@
       return '';
     }
     if(distance<=range+1e-10&&a.clock>=e.next){
-      const duration=attack.heavyPower||attack.zone||attack.pullTiles||actId==='artificerOverload'||actId==='heraldLance'||actId==='action_ember_tick_burning_bite'?attack.windup:creatureMotion.prepare(attack,e.boss)/(e.eliteAffix==='Frenzied'?1.3:1);
+      const frontal=duel&&(attack.kind===0||actId==='echoBlade')&&!attack.sweep&&!attack.cone&&!attack.zone&&!attack.groundRadius&&!attack.targetRadius;
+      const windup=attack.heavyPower||attack.zone||attack.pullTiles||actId==='artificerOverload'||actId==='heraldLance'||actId==='action_ember_tick_burning_bite'?attack.windup:creatureMotion.prepare(attack,e.boss)/(e.eliteAffix==='Frenzied'?1.3:1);
+      // A cada terceiro ataque, uma preparação mais longa pune a esquiva por reflexo.
+      const duration=frontal?Math.max(windup,(e.uses||0)%3===2?1.04:.68):windup;
       if(attack.kind!==4&&attack.kind!==10){
         const contactAt=contactTime(a.clock,duration,distance,attack);
         // Espaçar o primeiro impacto de atacantes distintos antes de anunciar o golpe.
@@ -2216,6 +2229,7 @@
       if(attack.volley)e.pending.volley=[...attack.volley];
       if(actId==='shardCallBones')e.pending.bonePads=boneSites;
       if(attack.sweep)e.pending.sweepPx=range*1280;
+      if(frontal)e.pending.sweepPx=Math.max(range*1280,contact*1280*1.2);
       if(actId==='shadowDance')e.pending.returnSwing=false;
       if(scorpionCharge)e.pending.chargeWidth=.8*caveTilePixels;
       if(attack.chargeWidth)e.pending.chargeWidth=attack.chargeWidth;
@@ -2290,7 +2304,7 @@
     const lureCooling=angler&&e.lureReady>a.clock;
     if(angler&&distance>range&&!(lureCooling&&distance<60/1280||e.provokedUntil>a.clock||e.lureRevealedUntil>a.clock))return '';
     const dx=(s.x-e.x)/(distance||1),dy=(s.y-e.y)/(distance||1);
-    const intent=tactics.intent(e,move,distance,range,ranged,a.clock,group);
+    const intent=tactics.intent(e,move,distance,range,ranged,a.clock,group,duel);
     let {forward:advance,lateral}=intent;
     const formation=tactics.formation(e,group,s,D.enemies,a.clock,range,ranged,intent,caveWidth,caveHeight);
     if(formation)[advance,lateral]=formation;
@@ -3163,8 +3177,8 @@
     const rows=[A('light','Ataque leve','X · '+light+' vigor',empty||cooldown(s,'weapon')||(s.energy<light?'Vigor insuficiente':'')),
       A('heavy','Ataque pesado','Q · '+(light+3)+' vigor',empty||cooldown(s,'weapon')||(s.energy<light+3?'Vigor insuficiente':'')),
       a.charge?A('release','Liberar ataque carregado','Carga '+Math.min(100,Math.floor((a.clock-a.charge.start)*100))+'%',empty||(s.energy<light+5?'Vigor insuficiente':'')):A('charge','Preparar ataque carregado','Acumular força e liberar sobre o alvo',empty||cooldown(s,'weapon')),
-      A('block','Bloquear','Guarda frontal · 18 de vigor por segundo',s.energy<1?'Requer 1 de vigor':''),
-      A('dodge','Esquivar','Passo rápido · '+dodgeCost(s).toFixed(1)+' vigor',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dodge')||(s.energy<dodgeCost(s)?'Vigor insuficiente':'')),
+      A('block','Bloquear','Guarda frontal · apare nos últimos 0,15 s · 18 de vigor por segundo',s.energy<1?'Requer 1 de vigor':''),
+      A('dodge','Esquivar','Proteção por 0,35 s · '+dodgeCost(s).toFixed(1)+' vigor',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dodge')||(s.energy<dodgeCost(s)?'Vigor insuficiente':'')),
       A('magic',D.spells[a.spell].name,'Magia preparada · '+powerMana(s,a.spell,D.spells[a.spell])+' mana',castBlock(s,a.spell,D.spells[a.spell])),
       A('breathe','Recuperar o fôlego','+16 vigor e +6 mana · recarga de 5 s · expõe à reação do alvo',cooldown(s,'breathe'))];
     a.slots.forEach((id,i)=>{if(id)rows.push(A('slot:'+i,(i+1)+' · '+D.skills[id].name,'Habilidade equipada',castBlock(s,id,D.skills[id])));});
@@ -3891,7 +3905,7 @@
         const from={x:s.x,y:s.y},axis=direction(s);
         const distance=dodgeDistance(s),cost=dodgeCost(s);
         dodgeOnFloor(s,axis,distance);
-        s.energy-=cost;a.grace=a.clock+.9;a.cooldowns.dodge=a.clock+dodgeRecovery(s);
+        s.energy-=cost;a.grace=Math.max(a.grace||0,a.clock+.35);a.cooldowns.dodge=a.clock+dodgeRecovery(s);
         const triggered=stepTrap(s,from);
         effect(s,'dodge',from,s,{actor:'player'});return triggered?'Esquiva. '+triggered:'Esquiva.';
       }

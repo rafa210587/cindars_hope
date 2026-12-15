@@ -674,6 +674,7 @@ async function main(){
   if(process.env.PROTO_FUGA_R29){await require('./fuga-corredor-r29.cjs')({load,evaluate,c,click,press,until,sleep,assert,errors});return;}
   if(process.env.PROTO_BANDO95_R28){await require('./bando95-r28.test.cjs').browser({load,evaluate,assert,errors});return;}
   if(process.env.PROTO_CURA_R28){await require('./cura-replay-r28.cjs')({load,evaluate,assert,errors});return;}
+  if(process.env.PROTO_DUELO){await require('./duelo-chefes.test.cjs').browser({click,press,until,load,evaluate,assert,errors,capture});return;}
   if(process.env.PROTO_APARAR_R27){await require('./aparar-espelhado-r27.test.cjs').browser({c,click,press,until,load,evaluate,assert,errors});return;}
   if(process.env.PROTO_MAGA_R27){await require('./maga-andar80-r27.cjs')({c,load,evaluate,click,press,sleep,until,assert,errors});return;}
   if(process.env.PROTO_PROVISOES_R26){await require('./provisoes-r26.cjs')({load,evaluate,click,press,sleep,until,assert,errors});return;}
