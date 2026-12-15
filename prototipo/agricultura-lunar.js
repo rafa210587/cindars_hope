@@ -18,7 +18,7 @@
    if(l.order&&(!nat(l.order.ready)||l.lens||v.tools?.order))return false;
    if(l.moth&&(!nat(l.moth.bond)||!nat(l.moth.pet)||l.moth.bond>100||l.harvestCount<4))return false;
    const p=l.lens;
-   if(p&&(p.area==='greenhouse'?![0,1,2].includes(p.room):!['farm','south'].includes(p.area)||!nat(p.x)||!nat(p.y)||p.x>1500||p.y>1000))return false;
+   if(p&&(p.area==='greenhouse'?![0,1,2].includes(p.room)||p.room>=(v.buildingLevels?.greenhouse||1):!['farm','south'].includes(p.area)||!nat(p.x)||!nat(p.y)||p.x>1500||p.y>1000))return false;
    return plots(v).every(a=>p&&nat(a.age)&&a.age<=6&&nat(a.bloom)&&(!a.bloom||a.bloom%7===0&&a.bloom<=v.lastDay&&a.age===6)&&!a.fert);
  }
  function nextBloom(day,age=0,indoors=true){
@@ -35,7 +35,7 @@
  }
  function lensCells(l){
    if(!l)return [];
-   if(l.area==='greenhouse')return Array.from({length:l.room?8:4},(_,i)=>({slot:[0,4,12][l.room]+i}));
+   if(l.area==='greenhouse')return Array.from({length:8},(_,i)=>({slot:8*l.room+i}));
    return Array.from({length:25},(_,i)=>({x:l.x+(i%5-2)*32,y:l.y+(Math.floor(i/5)-2)*24}));
  }
  function occupied(v,x,y){
@@ -80,7 +80,7 @@
    if(!l.lens){
      for(const craft of [false,true]){
        const q=quoteLens(s,craft);
-       opt(craft?'craft':'buy',craft?'Dagna · fabricar lente':'Dagna · encomendar lente',q.gold+' ouro'+(craft?' + 1 prata + 1 cristal':'')+' · 1 noite · 4 vasos da entrada',q.reason,()=>{
+       opt(craft?'craft':'buy',craft?'Dagna · fabricar lente':'Dagna · encomendar lente',q.gold+' ouro'+(craft?' + 1 prata + 1 cristal':'')+' · 1 noite · 8 vasos da entrada',q.reason,()=>{
          s.gold-=q.gold;if(craft){use(s,silver);use(s,crystal);}l.order={ready:s.day+1};return 'Lente em montagem.';
        });
      }
@@ -91,7 +91,7 @@
    });
    const block=plots(v).length?'Colha as orquídeas antes de mover a lente.':'';
    for(let room=0;room<(v.buildingLevels.greenhouse||1);room++)
-     opt('room:'+room,'Instalar na estufa · sala '+(room+1),room?'8 primeiros vasos':'4 vasos',block,()=>{l.lens={area:'greenhouse',room};return 'Lente instalada.';});
+     opt('room:'+room,'Instalar na estufa · sala '+(room+1),room===2?'8 primeiros vasos':'8 vasos',block,()=>{l.lens={area:'greenhouse',room};return 'Lente instalada.';});
    const grid=v.farmArea==='south'?ValeSul.grid:land().grid,target=grid(s.x*1500,s.y*1000);
    opt('place','Suporte aos seus pés','Luz 5 × 5 · Brasa e Véu',block||(v.anexo||visual().room(s)||!land().openSoil(s,target.x,target.y)?'Escolha solo livre no exterior.':''),()=>{
      l.lens={area:v.farmArea,...target};return 'Suporte instalado.';

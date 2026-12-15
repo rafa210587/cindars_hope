@@ -17,7 +17,6 @@
   function orchid(g,p,x,y,t){
     const age=p.age||0,open=!!p.bloom;
     g.save();g.translate(Math.round(x),Math.round(y));
-    if(p.zone==='greenhouse'&&p.slot>=4)g.scale(.75,.75);
     const wave=reduced()?0:Math.sin(t*2+x),pulse=wave>0;
     px(g,'#35232d99',-7,-2,15,4);
     if(!age){
@@ -106,7 +105,7 @@
     const glass=l.area==='greenhouse';
     if(glass?FazendaVisual.room(s)!=='greenhouse'||v.glassRoom!==l.room:v.farmArea!==l.area||FazendaVisual.room(s))return;
     if(reduced())t=0;
-    const cells=AgriculturaLunar.lensCells(l),x=glass?1181:l.x,y=glass?220:l.y;
+    const cells=AgriculturaLunar.lensCells(l),x=glass?750:l.x,y=glass?364:l.y;
     const show=v.lunar.moth,active=show&&s.hour>=18&&s.hour<23&&!['Chuva','Tempestade'].includes(v.weather);
     g.save();
     if(!glass)for(const p of cells){
@@ -120,7 +119,7 @@
       if(glass&&(p.zone!=='greenhouse'||!cells.some(c=>c.slot===p.slot)))continue;
       const site=FazendaVisual.location(i,s);if(!site)continue;
       const X=site.x*1500,Y=(site.soilY??site.y)*1000;
-      if(glass){px(g,ink,X-4,Y+5,9,4);px(g,sky,X-3,Y+6,7,2);}
+      if(glass){px(g,ink,X+11,Y+7,7,7);star(g,X+14,Y+10,sky);}
       if(!active||p.seed!==AgriculturaLunar.seed||p.bloom)continue;
       if(p.age===6)star(g,X,Y-31,gold);
       else if(!p.watered){px(g,ink,X-2,Y-27,5,6);px(g,sky,X-1,Y-27,3,5);px(g,light,X,Y-28);}

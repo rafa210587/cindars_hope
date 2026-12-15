@@ -15,11 +15,42 @@ test('reforma só cobra no aceite e amplia apenas quando pronta',()=>{
  sleep(s,1);s=reload(s);assert.equal(ProjetosRurais.capacidade(s.village,'coop'),8);
  assert.deepEqual(s.village.homesBuilt,['coop']);assert.equal(s.village.construction,null);
 });
-test('estufa conserva os slots antigos e chega a 24 canteiros distintos',()=>{
+test('estufa conserva os slots antigos e chega a 32 canteiros distintos',()=>{
  let s=E.novo();s.gold=20000;s.bag.item_material_wood=240;s.bag.item_material_stone=100;
  act(s,'buildings:greenhouse');sleep(s,5);
- for(const [n,days] of [[2,5],[3,7]]){act(s,'projects:upgrade:greenhouse:'+n);sleep(s,days);s=reload(s);}
- assert.deepEqual(s.village.plots.slice(10).map(p=>p.slot),Array.from({length:24},(_,i)=>i));
+ assert.equal(s.village.plots.length,18);
+ for(const [n,days] of [[2,5],[3,7]]){
+   act(s,'projects:upgrade:greenhouse:'+n);sleep(s,days-1);
+   assert.equal(s.village.plots.length,10+(n===2?8:16));
+   sleep(s,1);s=reload(s);
+   assert.equal(s.village.plots.length,10+(n===2?16:32));
+ }
+ assert.deepEqual(s.village.plots.slice(10).map(p=>p.slot),Array.from({length:32},(_,i)=>i));
+});
+test('migração de 4, 12 e 24 vagas mantém identificação e seleção sem recriar culturas',()=>{
+ for(const [level,old,now] of [[1,4,8],[2,12,16],[3,24,32]]){
+   const s=E.novo(),v=s.village;v.homesBuilt.push('greenhouse');v.buildingLevels.greenhouse=level;
+   for(let slot=0;slot<old;slot++)v.plots.push({zone:'greenhouse',slot,tilled:true,seed:'item_seed_wheat',watered:true,age:1,fert:true});
+   v.index=9+old;
+   const restored=reload(s).village;
+   assert.equal(restored.index,v.index);assert.deepEqual(restored.plots.slice(10,10+old),v.plots.slice(10));
+   assert.equal(restored.plots.length,10+now);
+   assert.ok(restored.plots.slice(10+old).every(p=>!p.tilled&&!p.watered&&!p.seed));
+   ProjetosRurais.completeGlass(restored);assert.equal(restored.plots.length,10+now);
+   restored.plots[10].slot=restored.plots[11].slot;
+   assert.equal(ProjetosRurais.valid(restored),false);
+ }
+});
+test('menu de alas preserva entrada e seleciona o primeiro vaso da sala',()=>{
+ const farm=require('../fazenda-visual'),s=E.novo(),v=s.village;
+ v.homesBuilt.push('greenhouse');v.buildingLevels.greenhouse=3;
+ ProjetosRurais.completeGlass(v);assert.ok(farm.enterGlass(s));
+ for(const i of [1,2,0]){
+   act(s,'projects:room:'+i);assert.equal(v.glassRoom,i);assert.equal(v.inGreenhouse,true);
+   assert.equal(v.plots[v.index].slot,i*8);assert.equal(farm.room(s),'greenhouse');
+   assert.deepEqual([s.x,s.y],[.5,.648]);
+ }
+ const original=v.index;act(s,'projects:room:3');assert.equal(v.index,original);
 });
 test('três cubas processam lotes independentes e não repetem a retirada',()=>{
  let s=E.novo();s.village.homesBuilt.push('cheese');s.village.buildingLevels.cheese=3;s.bag.item_animal_goat_milk=3;

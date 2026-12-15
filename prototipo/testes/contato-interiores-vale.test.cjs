@@ -6,8 +6,11 @@ const livre=(x,y)=>farm.clearance(x/1500,y/1000,true);
 test('casa e estufa apoiam a sola fora dos móveis e da guarnição das paredes',()=>{
   for(const [x,y] of [[990,298],[1133,301],[1144,277],[1227,244],[990,187],[1000,169],[1150,190]])
     assert.equal(livre(x,y),false,[x,y].join(','));
-  for(const [x,y] of [[990,295],[1133,299],[1006,298],[1159,302],[1144,280],[1227,252],[990,199]])
+  for(const [x,y] of [[990,295],[1006,298],[1159,302],[990,199]])
     assert.equal(livre(x,y),true,[x,y].join(','));
+  for(const [x,y,pass] of [[610,408,false],[610,428,true],[612,603,false],[612,627,true],[750,648,true],[670,330,false]]){
+    assert.equal(farm.clearance(x/1500,y/1000,false,33),pass,[x,y].join(','));
+  }
   for(const [sala,x,topo] of [['farmhouse',1000,165],['greenhouse',1150,186]]){
     for(let y=topo+2;y<topo+12;y+=.25)
       if(livre(x,y))assert.equal(farm.room(pos(x,y)),sala,'telhado fecha sobre o piso livre');

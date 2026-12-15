@@ -51,6 +51,32 @@ module.exports=async function({load,viewport,evaluate,press,click,label,until,ca
     await press('e','KeyE');if(shot){await sleep(130);await capture('terreno-'+shot);}
     await sleep(920);
   }
+  if(process.env.PROTO_ESTUFA_AMPLA){
+    const setup=`v.homesBuilt.push('greenhouse');v.buildingLevels.greenhouse=3;v.water=0;
+      for(let slot=0;slot<32;slot++)v.plots.push({zone:'greenhouse',slot,tilled:true,watered:slot%3===0,
+        age:4+slot%4,seed:['item_seed_wheat','item_seed_carrot','item_seed_sunbell','item_seed_brigandini_grape'][slot%4],fert:false});`;
+    await scene(1159,318,setup);await press('e','KeyE');await sleep(450);
+    assert.equal((await read()).village.inGreenhouse,true);
+    await startClip();await capture('estufa-ampla-entrada');if(video)await sleep(1700);await endClip('estufa-entrada');
+    await scene(612,627,setup+'v.inGreenhouse=true;');
+    await press('e','KeyE');await sleep(200);await capture('estufa-reservatorio');
+    await label('Encher o regador');await sleep(1410);await capture('estufa-agua');
+    assert.ok((await read()).village.water>0);
+    await sleep(1300);await press('e','KeyE');await sleep(180);
+    const amount=(await read()).bag.item_material_water||0;
+    await label('Encher o cantil');await sleep(1430);await capture('estufa-cantil');
+    assert.equal((await read()).bag.item_material_water,amount+1);
+    for(const [x,i] of [[535,1],[965,2]]){
+      await scene(x,478,setup+'v.inGreenhouse=true;');await press('e','KeyE');await sleep(450);
+      assert.equal((await read()).village.glassRoom,i);
+      await capture(i===1?'estufa-ampla-oeste':'estufa-ampla-leste');
+    }
+    await press('e','KeyE');await sleep(380);assert.equal((await read()).village.inGreenhouse,false);
+    await scene(1159,290,setup);
+    await viewport(412,844);await sleep(560);await capture('estufa-retorno-legado');
+    await press('e','KeyE');await sleep(370);assert.equal((await read()).village.inGreenhouse,false);
+    assert.deepEqual(errors,[]);console.log('PASS · estufa, alas, reservatório e retorno');return;
+  }
   if(process.env.PROTO_LIVRO_SAFRAS){
     await c('Page.navigate',{url:'http://127.0.0.1:8785/evidencia/safras.html'});
     await until('!!document.querySelector("#days tr")');
@@ -85,10 +111,10 @@ module.exports=async function({load,viewport,evaluate,press,click,label,until,ca
     const lunar=`s.day=v.lastDay=7;s.hour=16;v.weather='Sol';
       v.homesBuilt.push('greenhouse');v.buildingLevels.greenhouse=1;
       v.lunar.lens={area:'greenhouse',room:0};v.lunar.harvestCount=4;v.lunar.moth={bond:1,pet:0};
-      for(let slot=0;slot<4;slot++)v.plots.push({zone:'greenhouse',slot,seed:AgriculturaLunar.seed,
-        age:[1,4,6,6][slot],bloom:0,tilled:true,watered:slot!==1,fert:false});`;
-    await scene(1177,284,lunar);await capture('v13-botoes');
-    await scene(1177,284,lunar+'s.hour=19;AgriculturaLunar.check(s);');
+      for(let slot=0;slot<8;slot++)v.plots.push({zone:'greenhouse',slot,seed:AgriculturaLunar.seed,
+        age:[1,4,6,6,2,3,4,5][slot],bloom:0,tilled:true,watered:slot!==1,fert:false});`;
+    await scene(750,445,lunar+'v.inGreenhouse=true;');await capture('v13-botoes');
+    await scene(750,445,lunar+'v.inGreenhouse=true;s.hour=19;AgriculturaLunar.check(s);');
     assert.equal((await read()).village.plots.filter(p=>p.bloom).length,2);
     await startClip();await capture('v13-floracao');if(video)await sleep(3000);await endClip('v13-mariposa');
     await scene(277,338,`s.day=v.lastDay=35;s.hour=19;v.farmArea='south';v.weather='Sol';
@@ -195,9 +221,9 @@ module.exports=async function({load,viewport,evaluate,press,click,label,until,ca
       await capture('v7-'+id);
     }
     const greenhouse=`v.homesBuilt.push('greenhouse');v.buildingLevels.greenhouse=3;
-      for(let slot=0;slot<24;slot++)v.plots.push({zone:'greenhouse',slot,tilled:true,watered:slot%3===0,
+      for(let slot=0;slot<32;slot++)v.plots.push({zone:'greenhouse',slot,tilled:true,watered:slot%3===0,
         age:slot%4,seed:slot%2?'item_seed_wheat':'item_seed_carrot',fert:false});`;
-    await scene(1159,290,greenhouse);
+    await scene(750,648,greenhouse+'v.inGreenhouse=true;');
     for(const [i,name] of ['entrada','oeste','leste'].entries()){
       if(i){
         await press('m','KeyM');await label('Projetos · ampliações e Vale Sul');
@@ -207,7 +233,7 @@ module.exports=async function({load,viewport,evaluate,press,click,label,until,ca
       const active=await read();
       assert.equal(active.village.glassRoom,i);
       assert.equal(await evaluate(`(()=>{const state=${JSON.stringify(active)};
-        return state.village.plots.filter((p,j)=>p.zone==='greenhouse'&&FazendaVisual.location(j,state)).length})()`),[4,8,12][i]);
+        return state.village.plots.filter((p,j)=>p.zone==='greenhouse'&&FazendaVisual.location(j,state)).length})()`),[8,8,16][i]);
       await capture('v7-estufa-'+name);
     }
     assert.deepEqual(errors,[]);console.log('PASS · V7 fachadas, sete espécies, afago e três salas da estufa');return;

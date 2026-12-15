@@ -41,11 +41,13 @@ test('linha_mista · salta parcela molhada, rejeita lote alterado e recusa parci
   act(s,q.id);assert.equal(s.energy,96);
 });
 test('enxada respeita o canal e o nível, sem interpolar o lado oposto',()=>{
-  const s=E.novo();s.x=617/1500;s.y=.552;
-  const q=()=>F.quoteStroke(s,{tool:'hoe',x:640,y:552,dir:'right',shape:2});
+  const s=E.novo();s.x=617/1500;s.y=.528;
+  const q=()=>F.quoteStroke(s,{tool:'hoe',x:640,y:528,dir:'right',shape:2});
   assert.match(q().reason,/Dagna/);s.village.tools.hoe=2;
   assert.deepEqual(q().targets.map(c=>c.x),[640,672]);act(s,q().id);
   assert.equal(s.village.plots.length,12);assert.equal(s.energy,95);
+  s.y=.552;
+  assert.deepEqual(F.quoteStroke(s,{tool:'hoe',x:640,y:552,dir:'right',shape:2}).targets.map(c=>c.x),[640]);
   s.x=.85;assert.match(q().reason,/Aproxime/);
 });
 test('machado de cristal recolhe as quatro madeiras no baú sem duplicar',()=>{
@@ -57,9 +59,12 @@ test('machado de cristal recolhe as quatro madeiras no baú sem duplicar',()=>{
 });
 test('slots da estufa recebem gesto sem alcançar a horta',()=>{
   const s=E.novo(),v=s.village;v.homesBuilt.push('greenhouse');v.tools.water=4;
-  s.x=1144/1500;s.y=.264;
-  for(let slot=0;slot<4;slot++)v.plots.push({zone:'greenhouse',slot,tilled:true,seed:null,age:0,watered:false});
-  const q=F.quoteStroke(s,{tool:'water',x:1144,y:237,dir:'down',shape:4});
+  const farm=require('../fazenda-visual');v.buildingLevels.greenhouse=3;
+  ProjetosRurais.completeGlass(v);farm.enterGlass(s,2);
+  const first=v.plots.findIndex(p=>p.slot===16),pos=farm.location(first,s);
+  s.x=pos.x;s.y=pos.y;
+  for(const p of v.plots)p.tilled=true;
+  const q=F.quoteStroke(s,{tool:'water',x:Math.round(pos.x*1500),y:Math.round(pos.y*1000),dir:'down',shape:2});
   assert.equal(q.reason,'');assert.equal(q.targets.length,4);act(s,q.id);
-  assert.equal(v.water,1);assert.ok(v.plots.slice(10).every(p=>p.watered));assert.ok(v.plots.slice(0,10).every(p=>!p.watered));
+  assert.equal(v.water,1);assert.deepEqual(v.plots.filter(p=>p.watered).map(p=>p.slot),[16,20,24,28]);
 });

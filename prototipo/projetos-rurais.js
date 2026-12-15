@@ -3,7 +3,7 @@
  const plans={
   coop:['Galinheiro',[620,22,6,3,'8 vagas · incubadora'],[1500,42,16,4,'12 vagas · coleta em lote']],
   barn:['Celeiro',[1300,40,16,4,'10 vagas · maternidade'],[3200,70,30,5,'16 vagas · manjedoura automática']],
-  greenhouse:['Estufa',[4100,72,24,5,'12 canteiros · ala oeste'],[8400,96,48,7,'24 canteiros · ala leste']],
+  greenhouse:['Estufa',[4100,72,24,5,'16 canteiros · ala oeste'],[8400,96,48,7,'32 canteiros · ala leste']],
   cheese:['Queijaria',[1300,32,12,3,'2 cubas'],[3000,54,24,5,'3 cubas']],
   wine:['Vinícola',[2200,44,16,4,'2 prensas'],[4600,68,32,6,'3 prensas']]
  };
@@ -14,15 +14,34 @@
  };
  for(let i=1;i<=4;i++)south['apiary#'+i]=['Apiário '+i,240,8,0,1,'Mel e polinização','orchard'];
  const nivel=(v,id)=>v.buildingLevels?.[id]||(v.homesBuilt.includes(id)?1:0);
- const capacidade=(v,id)=>({coop:[0,4,8,12],barn:[0,6,10,16],greenhouse:[0,4,12,24]})[id]?.[nivel(v,id)]??nivel(v,id);
+ const capacidade=(v,id)=>({coop:[0,4,8,12],barn:[0,6,10,16],greenhouse:[0,8,16,32]})[id]?.[nivel(v,id)]??nivel(v,id);
+ function completeGlass(v){
+   const count=capacidade(v,'greenhouse');
+   if(!count||!v.plots||!v.homesBuilt.includes('greenhouse'))return;
+   // As parcelas livres e a expansão podem estar entre as alas. Só acrescentar ao fim.
+   const slots=new Set(v.plots.filter(p=>p.zone==='greenhouse').map(p=>p.slot));
+   for(let slot=0;slot<count;slot++)if(!slots.has(slot)){
+     v.plots.push({zone:'greenhouse',slot,seed:null,age:0,fert:false,tilled:false,watered:false});
+   }
+ }
  function prepare(s){
    const v=s.village;
    v.buildingLevels??={};v.stationJobs??={};v.glassRoom??=0;v.farmArea??='farm';v.forage??=[];
    for(const id of v.homesBuilt)v.buildingLevels[id]??=1;
+   if(v.homesBuilt.includes('greenhouse')&&v.plots){
+     (globalThis.TerrenoLivre||require('./terreno-livre.js')).migrate(v);
+     completeGlass(v);
+   }
  }
  function valid(v){
    if(!v.buildingLevels)return true;
    if(!Number.isSafeInteger(v.glassRoom)||v.glassRoom<0||v.glassRoom>=Math.max(1,nivel(v,'greenhouse')))return false;
+   if(v.inGreenhouse!=null&&(typeof v.inGreenhouse!=='boolean'||v.inGreenhouse&&(!v.homesBuilt.includes('greenhouse')||v.anexo||v.farmArea==='south')))return false;
+   const slots=new Set(),limit=capacidade(v,'greenhouse');
+   for(const p of v.plots||[])if(p.zone==='greenhouse'){
+     if(!Number.isInteger(p.slot)||p.slot<0||p.slot>=limit||slots.has(p.slot))return false;
+     slots.add(p.slot);
+   }
    if(!Object.entries(v.buildingLevels).every(([id,l])=>Number.isInteger(l)&&l>=1&&l<=(Object.hasOwn(plans,id)?3:1)))return false;
    return Object.entries(v.stationJobs||{}).every(([key,j])=>{
      const [id,index]=key.split(':');
@@ -45,14 +64,17 @@
    if(target!==nivel(v,id)+1)return;
    v.buildingLevels[id]=target;
    if(!v.homesBuilt.includes(id))v.homesBuilt.push(id);
-   if(id==='greenhouse')for(let slot=target===2?4:12;slot<capacidade(v,id);slot++)
-     v.plots.push({zone:'greenhouse',slot,seed:null,age:0,fert:false,tilled:false,watered:false});
+   if(id==='greenhouse')completeGlass(v);
  }
  function actions(s){
    const v=s.village,out=[];
    if(v.farmArea==='farm'&&globalThis.FazendaVisual?.room(s)==='greenhouse'){
      for(let i=0;i<nivel(v,'greenhouse');i++)out.push({id:'v:projects:room:'+i,label:['Estufa · entrada','Ala oeste','Ala leste'][i],
-       detail:[4,8,12][i]+' canteiros',disabled:i===v.glassRoom?'Você está aqui.':'',run:()=>{v.glassRoom=i;s.x=1159/1500;s.y=.29;return 'Estufa · sala '+(i+1);}});
+       detail:[8,8,16][i]+' canteiros',disabled:i===v.glassRoom?'Você está aqui.':'',run:()=>{
+         if(!globalThis.FazendaVisual.enterGlass(s,i))return 'Ala indisponível.';
+         const slot=i*8;v.index=v.plots.findIndex(p=>p.zone==='greenhouse'&&p.slot===slot);
+         return 'Estufa · sala '+(i+1);
+       }});
    }
    for(const id of [...Object.keys(plans),...Object.keys(south)]){
      const level=nivel(v,id)+1,q=quote(s,id,level);if(!q)continue;
@@ -82,6 +104,6 @@
    return [j?'Em obras · '+(j.name||j.id)+' até o dia '+j.ready:'Uma obra por vez · '+s.gold+' ouro · '+(s.bag.item_material_wood||0)+' madeiras · '+(s.bag.item_material_stone||0)+' pedras',
      Object.keys(plans).filter(id=>nivel(v,id)).map(id=>plans[id][0]+' '+nivel(v,id)).join(' · ')||'Construa os abrigos iniciais em Construções.'];
  }
- const api={prepare,valid,quote,nivel,capacidade,actions,info,finish,plans,south};
+ const api={prepare,valid,quote,nivel,capacidade,completeGlass,actions,info,finish,plans,south};
  globalThis.ProjetosRurais=api;if(typeof module!=='undefined')module.exports=api;
 })();

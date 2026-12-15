@@ -169,7 +169,7 @@
     cheese:{name:'Queijaria',gold:1000,wood:30,days:3,benefit:'Transforme leite de cabra em queijo'},
     pantry:{name:'Despensa',gold:1600,wood:40,days:3,home:true,benefit:'Baú de 24 para 48 tipos'},
     wine:{name:'Vinícola',gold:1800,wood:40,days:4,benefit:'Transforme 5 uvas em 3 garrafas'},
-    greenhouse:{name:'Estufa',gold:2800,wood:60,days:5,benefit:'4 canteiros em qualquer estação'}
+    greenhouse:{name:'Estufa',gold:2800,wood:60,days:5,benefit:'8 canteiros em qualquer estação'}
   };
   Object.values(blueprint).forEach(Object.freeze);
   Object.freeze(blueprint);
@@ -493,7 +493,8 @@
       else if(id==='hay60'||id==='hay120')v.hay.capacity=Number(id.slice(3));
       else if(!v.homesBuilt.includes(id)){
         v.homesBuilt.push(id);v.buildingLevels[id]=1;
-        if(id==='expansion'||id==='greenhouse'){
+        if(id==='greenhouse')rural().get('projects').completeGlass(v);
+        else if(id==='expansion'){
           const watered=id==='expansion'&&['Chuva','Tempestade'].includes(v.weather);
           v.plots.push(...Array.from({length:4},(_,slot)=>({...plot(),watered,zone:id,slot})));
         }
@@ -1142,7 +1143,7 @@
     if(!q||q.blocked||craftSignature(s,q)!==stored.signature)return globalThis.Idioma?.escolher('A oficina mudou. Confira a receita novamente.','The workshop changed. Review the recipe again.')||'A oficina mudou. Confira a receita novamente.';
     return orderCraft(s,q);
   }
-  const atWell=s=>s.scene==='farm'&&!s.village?.anexo&&(s.village?.farmArea==='south'?!!globalThis.ValeSul?.atWell(s):Math.hypot(s.x*1500-620,s.y*1000-282)<=38&&s.y*1000>=270);
+  const atWell=s=>s.scene==='farm'&&!s.village?.anexo&&(s.village?.inGreenhouse?Math.hypot(s.x*1500-612,s.y*1000-627)<=38:s.village?.farmArea==='south'?!!globalThis.ValeSul?.atWell(s):Math.hypot(s.x*1500-620,s.y*1000-282)<=38&&s.y*1000>=270);
   function list(s,area,contact) {
     const v=init(s),out=[];
     if(Object.hasOwn(rural().modules,area))return rural().actions(s,area);
@@ -1197,7 +1198,7 @@
     case 'well':
     case 'water': {
       const well=area==='well';
-      if(well&&!atWell(s))break;
+      if(well?!atWell(s):v.inGreenhouse)break;
       const spot=fishingSpot(s),season=calendar(s).season;
       if(s.scene==='farm'){
         const max=rural().capacity(v);

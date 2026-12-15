@@ -39,6 +39,7 @@
  function enter(s,id,x,y){
    const v=s.village,h=v.home;
    if(!unlocked(v,id)||s.scene!=='farm'||v.anexo&&!Object.hasOwn(dimensions,v.anexo)||v.farmArea==='south')return false;
+   delete v.inGreenhouse;
    const from=h.roomId;
    h.roomId=id;h.returnDoor=from;
    if(id==='ground'){

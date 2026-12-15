@@ -13,9 +13,18 @@
   const land=()=>globalThis.TerrenoLivre||require('./terreno-livre.js');
   const farm=()=>globalThis.FazendaVisual||require('./fazenda-visual.js');
   const area=s=>farm().room(s)||s.village.farmArea||'farm';
-  function init(v){return v.irrigation??={pieces:[],stored:[],lastDay:0,rotation:0,nextId:1};}
+  const glassSocket=p=>[736,768].includes(p.x)&&[456,528].includes(p.y);
+  const oldSocket=p=>p.x===1184&&[240,264].includes(p.y)&&p.room==null;
+  function init(v){
+    const net=v.irrigation??={pieces:[],stored:[],lastDay:0,rotation:0,nextId:1};
+    for(const p of net.pieces)if(p.area==='greenhouse'&&oldSocket(p)){
+      p.room=0;p.x=736;p.y=p.y===240?456:528;
+    }
+    return net;
+  }
   const anchor=s=>(s.village.farmArea==='south'?globalThis.ValeSul:land()).grid(s.x*1500,s.y*1000);
-  const occupied=(s,x,y)=>s.village.irrigation?.pieces?.some(p=>p.area===area(s)&&p.x===x&&p.y===y)||false;
+  const sameRoom=(v,p)=>p.area!=='greenhouse'||(p.room??0)===(v.glassRoom??0);
+  const occupied=(s,x,y)=>s.village.irrigation?.pieces?.some(p=>p.area===area(s)&&sameRoom(s.village,p)&&p.x===x&&p.y===y)||false;
   const sprinklers=['simple','iron','arcane'];
   const numeric=n=>Number.isSafeInteger(n)&&n>=0;
   const source=p=>{
@@ -26,7 +35,7 @@
     }
     return '';
   };
-  const key=p=>[p.area,p.x,p.y].join('/');
+  const key=p=>[p.area==='greenhouse'?'glass'+(p.room??0):p.area,p.x,p.y].join('/');
   function valid(v){
     const net=v.irrigation;
     if(net==null)return true;
@@ -40,7 +49,8 @@
     for(const p of net.pieces){
       if(!['farm','south','greenhouse'].includes(p.area)||!numeric(p.x)||!numeric(p.y)||!p.x||!p.y||
         (p.area==='south'?p.x>=1024||p.y>=576||p.x%32!==16||p.y%24!==12:p.x>=1500||p.y>=1000||p.x%32||p.y%24)||places.has(key(p)))return false;
-      if(p.area==='greenhouse'&&(!sprinklers.includes(p.kind)||!v.homesBuilt?.includes('greenhouse')))return false;
+      if(p.area==='greenhouse'&&(!sprinklers.includes(p.kind)||!v.homesBuilt?.includes('greenhouse')||
+        !(oldSocket(p)||glassSocket(p)&&numeric(p.room)&&p.room<(v.buildingLevels?.greenhouse||1))))return false;
       if(v.plots?.some(row=>row.zone==='free'&&(row.area||'farm')===p.area&&row.x===p.x&&row.y===p.y))return false;
       places.add(key(p));
       if(p.kind==='pump'){
@@ -54,8 +64,17 @@
     }
     return true;
   }
-  function coverage(s,p,rows=tools().plots(s,p.area)){
+  function coverage(s,p,rows=tools().plots(s,p.area,p.room??0)){
     if(!sprinklers.includes(p.kind))return [];
+    if(p.area==='greenhouse'){
+      const room=p.room??0;
+      const start=room*8+(room===2&&p.y===528?8:0);
+      return rows.filter(a=>{
+        if(p.kind==='arcane')return true;
+        if(a.slot<start||a.slot>=start+8)return false;
+        return p.kind==='iron'||(a.slot%4<2)===(p.x===736);
+      });
+    }
     const radius=p.kind==='arcane'?2:1,used=new Set(),cells=[];
     for(let i=-radius;i<=radius;i++)for(let j=-radius;j<=radius;j++){
       if(!i&&!j||p.kind==='simple'&&Math.abs(i)+Math.abs(j)!==1)continue;
@@ -75,7 +94,7 @@
     const net=s.village.irrigation;
     if(p.area==='greenhouse'){
       if(!sprinklers.includes(p.kind)||!s.village.homesBuilt.includes('greenhouse')||
-        p.x!==1184||![240,264].includes(p.y))return 'Na estufa, instale um aspersor no corredor central.';
+        !glassSocket(p))return 'Instale no centro da estufa, entre os canteiros.';
     }else if(!(p.kind==='pump'&&source(p)==='south')&&!land().openSoil(s,p.x,p.y))return 'Escolha uma célula livre fora das plantações.';
     if(occupied(s,p.x,p.y))return 'Célula ocupada.';
     if(p.kind==='pump'){
@@ -89,7 +108,7 @@
     if(s.scene!=='farm'||s.village.anexo)return [];
     const v=s.village,net=init(v),{x,y}=anchor(s),at=area(s),out=[];
     const push=(id,label,detail,disabled,run)=>out.push({id:'v:irrigation:'+id,label,detail,disabled,run});
-    const here=net.pieces.find(p=>p.x===x&&p.y===y&&p.area===at);
+    const here=net.pieces.find(p=>p.x===x&&p.y===y&&p.area===at&&sameRoom(v,p));
     if(here){
       const p=here,row=catalog[p.kind],n=Math.min(v.water,row.capacity-p.stock),targets=coverage(s,p).length;
       const status=row.capacity?p.stock+'/'+row.capacity+' medidas':'Rede · '+p.x+', '+p.y;
@@ -107,19 +126,20 @@
       return out;
     }
     for(const [kind,row] of Object.entries(catalog)){
-      const pos={x,y,kind,area:at},reason=placement(s,pos),stored=net.stored.find(p=>p.kind===kind);
+      const pos={x,y,kind,area:at,...(at==='greenhouse'?{room:v.glassRoom??0}:{})},reason=placement(s,pos),stored=net.stored.find(p=>p.kind===kind);
       const detail=sprinklers.includes(kind)?coverage(s,pos).length+' canteiro(s) em alcance · até '+row.capacity:
         ({tank:'Até 40 medidas · chuva +20, tempestade +40',pump:'Até 32 medidas por manhã',channel:'Liga peças vizinhas na horizontal e vertical'})[kind];
       for(const mode of stored?['stored']:['full','ore']){
         const q=stored?{items:{},gold:0,cost:'guardado · '+stored.stock+' medidas'}:tools().price(row,mode);
         push(['place',kind,mode,x,y].join(':'),row.name+' · '+q.cost,detail,reason||tools().missing(s,q),()=>{
           const now=anchor(s);
-          if(area(s)!==at||now.x!==x||now.y!==y||stored&&!net.stored.includes(stored))return 'Alvo alterado.';
+          if(area(s)!==at||!sameRoom(v,pos)||now.x!==x||now.y!==y||stored&&!net.stored.includes(stored))return 'Alvo alterado.';
           const blocked=placement(s,pos)||tools().missing(s,q);
           if(blocked)return blocked;
           tools().pay(s,q);
           const piece=stored||{id:net.nextId++,stock:0,lastUse:0};
           if(stored)net.stored.splice(net.stored.indexOf(stored),1);
+          if(at!=='greenhouse')delete piece.room;
           net.pieces.push(Object.assign(piece,pos,kind==='tank'?{outlet:outlet(pos)}:{}));
           return row.name+' instalado · '+detail;
         });
@@ -136,7 +156,7 @@
     for(const p of map.values()){
       const group=[p];map.delete(key(p));
       for(const a of group)for(const [dx,dy] of [[32,0],[-32,0],[0,24],[0,-24]]){
-        const k=[a.area,a.x+dx,a.y+dy].join('/'),b=map.get(k);
+        const k=key({...a,x:a.x+dx,y:a.y+dy}),b=map.get(k);
         if(b){map.delete(k);group.push(b);}
       }
       groups.push(group.sort((a,b)=>a.id-b.id));
@@ -153,7 +173,7 @@
       for(const t of tanks)t.stock=Math.min(40,t.stock+rain);
       if(!heads.length)continue;
       const pumps=group.filter(p=>p.kind==='pump').map(p=>({piece:p,remaining:32}));
-      const rows=tools().plots(s,group[0].area),dry=new Set();
+      const rows=tools().plots(s,group[0].area,group[0].room??0),dry=new Set();
       for(let i=0;i<heads.length;i++){
         const h=heads[(i+net.rotation)%heads.length];
         h.shortage=0;h.served=0;
@@ -175,7 +195,7 @@
   }
   function info(s){
     const net=s.village.irrigation,{x,y}=anchor(s),areaId=area(s);
-    const nearby=net.pieces.find(p=>p.area===areaId&&p.x===x&&p.y===y);
+    const nearby=net.pieces.find(p=>p.area===areaId&&sameRoom(s.village,p)&&p.x===x&&p.y===y);
     const group=nearby?components(net).find(g=>g.includes(nearby)):[];
     const connected=group.some(p=>p.kind==='pump'),reserve=group.reduce((total,p)=>total+p.stock,0);
     return ['Instalação aos seus pés · '+x+', '+y+' · '+net.pieces.length+' peças em uso · '+net.stored.length+' guardadas',

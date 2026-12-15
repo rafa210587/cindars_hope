@@ -89,7 +89,7 @@ test('diálogo original, amizade, trabalho e missão concedem um efeito por aç�
 test('estufa, processamento, animais e calendário sobrevivem à virada',()=>{
   const s=fresh();A.preset(s,'v-estufa');act(s,'buildings:greenhouse');assert.equal(s.village.plots.length,10);
   for(let i=0;i<4;i++){act(s,'bed:sleep');assert.equal(s.village.plots.length,10);}
-  act(s,'bed:sleep');assert.equal(s.village.plots.length,14);
+  act(s,'bed:sleep');assert.equal(s.village.plots.length,18);
   A.preset(s,'v-animais');act(s,'animals:collect:animal_cow');act(s,'animals:feed:animal_cow');act(s,'bed:sleep');
   assert.equal(s.village.herd.animal_cow.stock,1);
   A.preset(s,'v-oficina');act(s,'workshop:process:cheese');act(s,'bed:sleep');act(s,'workshop:finish:cheese');

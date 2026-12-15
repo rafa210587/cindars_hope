@@ -9,7 +9,7 @@
   // Escala visual dos atores (personagem, moradores, animais) em relação à arte de cada área.
   // Portas medidas: cidade ~1,4× e fazenda ~2× a altura do personagem; o ajuste aproxima as duas
   // de 1,4–1,5×. Só o desenho muda; pés, colisão e rotas continuam iguais.
-  const actorScale=s=>s.scene==='farm'&&!farmVisual.room(s)?1.35:s.scene==='town'?1.12:1;
+  const actorScale=s=>s.scene==='farm'&&(s.village?.inGreenhouse||!farmVisual.room(s))?1.35:s.scene==='town'?1.12:1;
   // Harmonia entre atores e cenário: os sprites de personagem são ~5× mais densos que a arte
   // da fazenda e ~3× que a da cidade. Os atores são desenhados numa grade de pixel intermediária
   // (unidades de mundo por pixel) e com cor um pouco mais contida, sem perder legibilidade.
@@ -40,7 +40,7 @@
   const townDoors=globalThis.EnderecosCidade||require('./enderecos-cidade.js');
   const places = {
     farm: points([
-      ['plots','Canteiros',625/1500,.362], ['animals','Pasto dos animais',.260,.651],
+      ['plots','Canteiros',625/1500,.362], ['animals','Posto dos animais',.450,.555],
       ['water','Píer de pesca',.663,.646], ['chest','Baú da fazenda',.612,.391],
       ['workshop','Bancada e forja',.705,.493], ['bed','Casa da fazenda',.685,.332],
       ['shipping','Caixa de remessas',.779,.403], ['forest','Bosque de coleta',.275,.539], ['visitors','Visitantes',.62,.339],
@@ -1017,7 +1017,7 @@
     let crowd=bodies.criar(),occupants=[],obstacles=[],retryAfter=0;
     const passage=(from,to)=>!obstacles.length||crowd.passagem(pixels(from),pixels(to),obstacles);
     function refreshBodies(s,t,dt){
-      if(south.active(s)){occupants=[];obstacles=[];return;}
+      if(south.active(s)||s.scene==='farm'&&s.village?.inGreenhouse){occupants=[];obstacles=[];return;}
       const abrigo=anexos.dentro(s);
       if(s.scene==='cave'){
         occupants=[];
@@ -1211,9 +1211,18 @@
         if(area==='pantry'){api.open('chest');return;}
         s.village.station=3;api.atStation('workshop',null);return;
       }
-      if(s.scene==='farm'&&(area==='farmhouse'||area==='greenhouse')){
+      if(s.scene==='farm'&&(area==='greenhouse'||area.startsWith('glass:'))){
+        if(!s.village.homesBuilt.includes('greenhouse')){api.open('buildings');return;}
+        const departing=p.leaving||area==='greenhouse'&&s.village.inGreenhouse;
+        if(departing)farmVisual.leaveGlass(s);
+        else if(!farmVisual.enterGlass(s,area==='greenhouse'?0:Number(area.slice(6))))return;
+        farmPass=null;syncScene(s);api.save?.();
+        if(p.rota)walkTo(p.rota,p.indice);
+        else if(p.beyond)walkTo(p.beyond.area,p.beyond.index);
+        return;
+      }
+      if(s.scene==='farm'&&area==='farmhouse'){
         const inside=p.leaving||farmVisual.room(s)===area;
-        if(area==='greenhouse'&&!inside&&!s.village.homesBuilt.includes(area)){api.open('buildings');return;}
         if(area==='farmhouse'&&!inside)farmVisual.openHouse(s);
         farmPass={state:s,door:area,leaving:inside,goal:p.beyond||{x:p.x,y:inside?.327:.286},action:p.beyond||null};
         return;
@@ -1322,6 +1331,7 @@
     function interact(){const s=state();if(s&&!filling&&!api.blocked()&&!tools?.use(s,dir))activate(nearest(s,cave(s)));}
     function focus(area){
       const s=state();if(!s)return;
+      if(s.village?.inGreenhouse)farmVisual.leaveGlass(s);
       if(anexos.dentro(s)?.home)globalThis.CasaAmpliada.enter(s,'ground');
       if(anexos.dentro(s)){
         const porta=farmVisual.portaAnexo(s.village.anexo,s.village);
@@ -1354,7 +1364,18 @@
         if(!chase)return false;
         p=chase.target;
       }
-      if(anexos.dentro(s)){
+      if(s.scene==='farm'&&s.village?.inGreenhouse){
+        if(area==='plots'){
+          const slot=plotIndex??s.village.index,plot=s.village.plots[slot];
+          p=spots.find(q=>q.index===slot);
+          if(!p&&plot?.zone==='greenhouse'){
+            const wing=farmVisual.glassWingFor(plot.slot);
+            const door=spots.find(q=>q.area==='glass:'+wing);
+            if(door)p={...door,rota:area,indice:slot};
+          }
+        }
+        if(!p)p={...spots.find(q=>q.leaving),rota:area,indice:plotIndex};
+      }else if(anexos.dentro(s)){
         if(!p)p={...anexos.pontos(anexos.dentro(s)).at(-1),rota:area,indice:plotIndex};
       }else if(south.active(s)){
         const slot=plotIndex??s.village.index;
@@ -1391,6 +1412,8 @@
       return {x:x/W,y:y/H};
     }
     function hit(s,pos){
+      if(s.scene==='farm'&&s.village?.inGreenhouse&&Math.abs(pos.x*1500-612)<34&&Math.abs(pos.y*1000-595)<22)
+        return hotspots(s,cave(s)).find(p=>p.area==='well');
       if(s.scene==='farm'&&!anexos.dentro(s)){const cell=farmVisual.nearestPlot(s,pos);if(cell)return cell;}
       const spots=hotspots(s,cave(s));
       if(south.active(s)){const spot=south.target(s,pos.x*1500,pos.y*1000);if(spot)return spot;}
@@ -1458,7 +1481,9 @@
     on(window,'pointerdown',ev=>{if(!ev.isPrimary)tools?.cancel();});
     on(window,'blur',()=>{tools?.cancel();keys.clear();route=[];arrival=null;slideX=slideY=0;});
     function syncScene(s){
-      const id=s.scene+'|'+(south.active(s)?'south':'')+'|'+(s.house||'')+'|'+(s.scene==='cave'?s.adv?.run+'-'+s.adv?.floor:anexos.dentro(s)?.id||'');
+      if(s.scene==='farm'&&!s.village?.inGreenhouse&&farmVisual.room(s)==='greenhouse')
+        farmVisual.enterGlass(s,s.village.glassRoom||0);
+      const id=s.scene+'|'+(south.active(s)?'south':s.village?.inGreenhouse?'glass'+s.village.glassRoom:'')+'|'+(s.house||'')+'|'+(s.scene==='cave'?s.adv?.run+'-'+s.adv?.floor:anexos.dentro(s)?.id||'');
       if(sceneKey!==id||s!==stateRef){
         tools?.cancel();
         sceneKey=id;stateRef=s;crowd=bodies.criar(mapScale(s));occupants=[];obstacles=[];retryAfter=0;nearText=null;route=[];arrival=null;camera=null;hover=null;
@@ -1610,7 +1635,7 @@
       const farmRoom=s.scene==='farm'&&farmVisual.room(s);
       // Reserva espaço para paredes, móveis altos e o contorno do cômodo no quadro.
       // As caixas de cultivo continuam legíveis, com folga para a personagem circular.
-      const roomScale=farmRoom?Math.min(cw/(farmRoom==='greenhouse'?215:295),ch/236):0;
+      const roomScale=farmRoom==='greenhouse'?Math.max(resolution*1.06,Math.min(cw/540,ch/450)):farmRoom?Math.min(cw/295,ch/236):0;
       const anexo=anexos.dentro(s);
       // Móveis desenhados podem avançar além das dimensões do piso; a margem evita cortes laterais.
       const escalaAnexo=anexo?Math.min(cw/(anexo.largura+180),ch/(anexo.profundidade+180)):0;
@@ -1631,6 +1656,11 @@
       const scale=texelW?Math.max(1,Math.round(rawScale*texelW))/texelW:rawScale;
       const width=cw/scale,height=ch/scale;
       let x=clamp(s.x*W-width/2,0,W-width),y=clamp(s.y*H-height*.54,0,H-height);
+      if(farmRoom==='greenhouse'){
+        const center=H/2-25;
+        x=width>=526?(W-width)/2:clamp(x,W/2-263,W/2+263-width);
+        y=height>=426?center-height/2:clamp(y,center-213,center+213-height);
+      }
       if(farmRoom==='farmhouse'){
         // Mostra quarto e cozinha juntos. No zoom manual, a câmera segue a sola dentro do cômodo.
         const l=861*W/1500,r=1108*W/1500,top=133*H/1000,bottom=319*H/1000;
@@ -1693,7 +1723,7 @@
     function renderActors(s,v,t,residents,near){
       const actors=[],add=(x,y,key,height,frame=0)=>actors.push({x,y,key,height,frame});
       const anexo=anexos.dentro(s);
-      const masks=anexo||south.active(s)?[]:s.scene==='town'?cityPieces(s,camera,t,{pessoas:residents,ocultos:copasSobreTelhado}):globalThis.AmbienteAnimado?.masks?.(s,camera,img,t)||[];
+      const masks=anexo||south.active(s)||s.scene==='farm'&&s.village?.inGreenhouse?[]:s.scene==='town'?cityPieces(s,camera,t,{pessoas:residents,ocultos:copasSobreTelhado}):globalThis.AmbienteAnimado?.masks?.(s,camera,img,t)||[];
       for(const m of masks){
         if(s.scene==='farm'&&!farmVisual.outdoorMask(s,m))continue;
         if(s.scene==='farm'&&!farmVisual.room(s)&&Math.abs(m.y-306*H/1000)<1&&Math.abs(m.x-1010*W/1500)<52){
@@ -1701,7 +1731,8 @@
         }
         actors.push(m);
       }
-      if(anexo)actors.push(...anexos.atores(anexo,drawSprite,img,s),...residents);
+      if(s.scene==='farm'&&s.village?.inGreenhouse)actors.push(...farmVisual.render(ctx,s,img,camera,drawSprite,t,near?.area==='plots'?near.index:null));
+      else if(anexo)actors.push(...anexos.atores(anexo,drawSprite,img,s),...residents);
       else if(s.scene==='farm'&&!south.active(s)){
         actors.push(...farmPieces.atores(camera,img,t,globalThis.ArvoresRurais?.hidden(s)));
         if(s.village&&globalThis.ArvoresRurais)actors.push(...ArvoresRurais.actors(s,camera,img,t));
@@ -1999,13 +2030,15 @@
       ctx.setTransform(camera.scale,0,0,camera.scale,-camera.left*camera.scale,-camera.top*camera.scale);
       ctx.imageSmoothingEnabled=false;
       const anexo=anexos.dentro(s);
-      if(south.active(s))south.draw(ctx,s,now/1000,camera,img);
+      const inGlass=s.scene==='farm'&&s.village?.inGreenhouse;
+      if(inGlass)globalThis.EstufaVisual.draw(ctx,s,now/1000,drawSprite);
+      else if(south.active(s))south.draw(ctx,s,now/1000,camera,img);
       else if(anexo)anexos.chao(ctx,anexo,drawSprite);
       else ground(ctx,s.scene,s,{...camera,band:v?.band,floor:v?.layout??v?.floor??1,terrain:v?.terrain,trap:v?.trap});
-      if(s.scene==='farm'&&!anexo&&!south.active(s))globalThis.GestosRurais?.wellSurface(ctx,now,!!filling);
+      if(s.scene==='farm'&&!anexo&&!south.active(s)&&!inGlass)globalThis.GestosRurais?.wellSurface(ctx,now,!!filling);
       if(s.scene==='farm'&&!anexo)globalThis.GestosRurais?.network?.(ctx,s,now);
       renderActors(s,v,now/1000,residents,near);
-      if(!anexo)atmosphere(s,now/1000);
+      if(!anexo&&!inGlass)atmosphere(s,now/1000);
       if(s.scene==='interior'&&s.house==='House_Fishery')urban.shopFront(ctx,interiorGeo(s),s.y*H,drawSprite,camera);
       for(const p of points){
         if(p.waypoint)continue;
@@ -2020,6 +2053,7 @@
       if(filling){
         ctx.save();
         if(south.active(s))ctx.translate((336-619)*1.024,(320-254)*1.024);
+        if(inGlass)ctx.translate((612-619)*1.024,(591-254)*1.024);
         GestosRurais.fillWell(ctx,filling,(now-filling.start)/2400);ctx.restore();
       }
       if(fx?.id==='travel'){const f=(now-fx.at)/400;if(f>=0&&f<1){ctx.fillStyle='rgba(19,23,19,'+(.75*(1-f))+')';ctx.fillRect(camera.left,camera.top,camera.width,camera.height);}}

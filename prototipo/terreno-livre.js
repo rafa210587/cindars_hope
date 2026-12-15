@@ -31,6 +31,7 @@
   ];
   function soil(s,x,y){
     if(s.village.farmArea==='south')return south().open(s,x,y);
+    if(within(x,y,653,533,697,577))return false;
     if(strip(x,y))return s.village.homesBuilt.includes('expansion');
     if(!ground.some(b=>within(x,y,...b)))return false;
     if(within(x,y,693,451,735,576)||within(x,y,584,467,838,514)||
@@ -49,13 +50,15 @@
     return best;
   }
   function cursor(s,tool,x,y){
-    const fruit=globalThis.PomarRural?.target(s,x,y);
+    const indoor=visuals().room(s)==='greenhouse';
+    const fruit=!indoor&&globalThis.PomarRural?.target(s,x,y);
     if(fruit&&['harvest','axe','shovel'].includes(tool))return {x:fruit.x,y:fruit.y};
     const index=plotAt(s,x,y,17,13);
     if(index>=0&&!['fence','grass','axe'].includes(tool)){
       const p=visuals().location(index,s);
       return {x:Math.round(p.x*1500),y:Math.round(p.y*1000)};
     }
+    if(indoor)return grid(x,y);
     if(s.village.farmArea==='south')return south().grid(x,y);
     if(tool==='axe'||tool==='shovel'){
       const tree=trees().target(s,x,y,tool);
@@ -64,6 +67,7 @@
     return grid(x,y);
   }
   function free(s,x,y){
+    if(s.village.inGreenhouse)return false;
     if(globalThis.AgriculturaLunar?.occupied(s.village,x,y))return false;
     if(globalThis.PaisagismoRural?.occupied(s.village,x,y))return false;
     if(globalThis.PomarRural?.occupied(s.village,x,y)||s.village.scarecrows?.some(c=>c.area===s.village.farmArea&&c.x===x&&c.y===y))return false;
@@ -85,7 +89,7 @@
     if(!Number.isFinite(x)||!Number.isFinite(y)||!within(x,y,0,0,1500,1000))return reject('Fora da propriedade.');
     const reach=Math.hypot(x-s.x*1500,y-s.y*1000);
     if(reach>50)return reject('Aproxime-se do alvo.');
-    const fruit=globalThis.PomarRural?.preview(s,tool,x,y,item);
+    const fruit=room!=='greenhouse'&&globalThis.PomarRural?.preview(s,tool,x,y,item);
     if(fruit)return fruit;
     const index=plotAt(s,x,y,1,1),existing=v.plots[index];
     if(room==='greenhouse'&&(!existing||!['hoe','water','harvest','seed','fert','shovel'].includes(tool)))

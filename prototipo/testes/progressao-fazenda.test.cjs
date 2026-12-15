@@ -221,8 +221,11 @@ test('porta, mapa de colisão e ações diretas respeitam a entrega',()=>{
   for(let i=0;i<3;i++)sleep(s);
   act(s,'workshop:process:cheese');assert.ok(s.village.process.cheese);
   act(s,'buildings:greenhouse');
-  for(let i=0;i<5;i++){assert.ok(!pass(1159,286));sleep(s);}
-  assert.ok(pass(1159,286));
+  for(let i=0;i<5;i++){assert.ok(!pass(1159,286));assert.equal(farm.enterGlass(s),false);sleep(s);}
+  assert.ok(!pass(1159,286));assert.ok(pass(1159,318));
+  assert.ok(farm.enterGlass(s));assert.equal(farm.room(s),'greenhouse');
+  assert.ok(pass(750,648));assert.ok(pass(612,627));assert.equal(pass(610,408),false);
+  farm.leaveGlass(s);assert.ok(pass(1159,327));assert.equal(farm.room(s),null);
   s.village.homesBuilt.push('kitchen','pantry');assert.ok(pass(1040,201)&&pass(930,269));
 });
 test('partida antiga mantém cozinha, processadores, canteiros, trabalho pendente e obra',()=>{

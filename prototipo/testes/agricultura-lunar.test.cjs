@@ -10,6 +10,14 @@ function setup(){
  v.plots.push({zone:'greenhouse',slot:0,age:0,seed:null,tilled:true,watered:false,fert:false});v.index=10;
  return s;
 }
+test('lente cobre oito vasos de cada sala sem atravessar a divisória',()=>{
+ const s=setup(),v=s.village;v.buildingLevels.greenhouse=3;ProjetosRurais.completeGlass(v);
+ for(const room of [0,1,2]){
+   v.lunar.lens={area:'greenhouse',room};
+   const slots=v.plots.filter(p=>p.zone==='greenhouse'&&!L.reason(s,p)).map(p=>p.slot);
+   assert.deepEqual(slots,Array.from({length:8},(_,i)=>room*8+i));
+ }
+});
 test('lente em duas vias, fila única, limite semanal e recarga',()=>{
  for(const route of ['buy','craft']){
    let s=setup();

@@ -409,10 +409,11 @@
       return x>-80*matrix.a&&y>-60*matrix.d&&x<g.canvas.width+80*matrix.a&&y<g.canvas.height+90*matrix.d;
     };
     let state=pipes.get(v);
-    if(!state||state.day!==s.day||state.all!==all||state.size!==all.length||state.area!==area){
-      const pieces=all.filter(p=>p.area===area);
+    const wing=area==='greenhouse'?v.glassRoom??0:null;
+    if(!state||state.day!==s.day||state.all!==all||state.size!==all.length||state.area!==area||state.wing!==wing){
+      const pieces=all.filter(p=>p.area===area&&(wing===null||(p.room??0)===wing));
       const grid=new Map(pieces.map(p=>[p.x+':'+p.y,p]));
-      state={day:s.day,all,area,size:all.length,pieces,grid,start:now};
+      state={day:s.day,all,area,wing,size:all.length,pieces,grid,start:now};
       pipes.set(v,state);
     }
     const flow=now*.002,age=now-state.start;

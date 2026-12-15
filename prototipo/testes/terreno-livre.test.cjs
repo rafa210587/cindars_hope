@@ -66,14 +66,14 @@ test('sulcos antes e entre obras não mudam local de estufa, chuva e estação a
   const s=E.novo(),v=s.village;
   go(s);use(s,'hoe');v.construction={id:'greenhouse',ready:2};sleep(s);
   go(s,672);use(s,'hoe',672);v.construction={id:'expansion',ready:3};sleep(s);
-  const first=farm.location(11,s),second=farm.location(16,s);
+  const first=farm.location(11,s),second=farm.location(20,s);
   assert.equal(farm.room(first),'greenhouse');assert.equal(farm.room(second),null);
   go(s);use(s,'shovel');
-  assert.equal(farm.location(10,s).x,first.x);assert.equal(farm.location(15,s).x,second.x);
+  assert.equal(farm.location(10,s).x,first.x);assert.equal(farm.location(19,s).x,second.x);
   for(let i=0;i<20&&!['Chuva','Tempestade'].includes(v.weather);i++)sleep(s);
-  assert.equal(v.plots[10].watered,false);assert.equal(v.plots[14].watered,true);
+  assert.equal(v.plots[10].watered,false);assert.equal(v.plots[18].watered,true);
   while(s.day<29)sleep(s);
-  v.index=14;assert.match(A.actions(s,'plots').find(a=>a.id.endsWith('item_seed_carrot')).disabled,/estação/);
+  v.index=18;assert.match(A.actions(s,'plots').find(a=>a.id.endsWith('item_seed_carrot')).disabled,/estação/);
   v.index=10;E.dispatch(s,'v:plots:till');
   assert.equal(A.actions(s,'plots').find(a=>a.id.endsWith('item_seed_carrot')).disabled,'');
 });

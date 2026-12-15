@@ -51,4 +51,15 @@ test('chuva na sede não substitui depósito na estufa',()=>{
   for(let slot=0;slot<4;slot++)v.plots.push({zone:'greenhouse',slot,seed:null,tilled:true,watered:false,age:0});
   const p=piece(v,'iron',1184,240,1);p.area='greenhouse';
   I.dawn(s);assert.equal(v.plots.filter(p=>p.watered).length,1);assert.equal(p.stock,0);
+  assert.deepEqual([p.room,p.x,p.y],[0,736,456]);
+});
+test('aspersores de alas diferentes com coordenadas iguais irrigam somente seus próprios vasos',()=>{
+  const s=E.novo(),v=s.village;v.homesBuilt.push('greenhouse');v.buildingLevels.greenhouse=3;
+  ProjetosRurais.completeGlass(v);for(const p of v.plots)p.tilled=true;
+  for(const room of [0,2])Object.assign(piece(v,'iron',736,456,8),{area:'greenhouse',room});
+  v.weather='Chuva';v.farmArea='south';assert.ok(I.valid(v));
+  I.dawn(s);const slots=v.plots.filter(p=>p.watered).map(p=>p.slot);
+  assert.deepEqual(slots,[0,1,2,3,4,5,6,7,16,17,18,19,20,21,22,23]);
+  assert.equal(I.components(v.irrigation).length,2);
+  v.irrigation.pieces[1].room=0;assert.equal(I.valid(v),false);
 });

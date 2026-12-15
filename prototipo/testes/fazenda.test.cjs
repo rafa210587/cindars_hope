@@ -22,7 +22,7 @@ test('o índice da plantação segue a mesma parcela após expansão e após a e
    const s=state();s.village.homesBuilt=order;s.village.plots.push(...Array.from({length:8},()=>({tilled:true})));
    const original=Array.from({length:10},(_,i)=>farm.location(i,s));
    for(let i=0;i<18;i++){
-     const p=farm.location(i,s);s.x=p.x;s.y=p.y;s.village.index=i;
+     const p=farm.location(i,s);s.x=p.x;s.y=p.y;s.village.index=i;s.village.inGreenhouse=p.glassRoom!==undefined;
      assert.equal(farm.nearestPlot(s,s).index,i);
      assert.deepEqual(farm.current(s),p);
      if(i<10)assert.deepEqual(p,original[i]);
@@ -52,9 +52,9 @@ test('as bases do interior deixam aproximar da cama, da carta, do baú e da saí
    const p=farm.innerTarget(id),chain=world.path('farm-open',farm.entries.farmhouse,p);
    assert.ok(chain.length);assert.ok(Math.hypot((chain.at(-1).x-p.x)*1536,(chain.at(-1).y-p.y)*1024)<15);
  }
- const s=state();s.x=1159/1500;s.y=.277;
+ const s=state();s.village.homesBuilt.push('greenhouse');farm.enterGlass(s);
  assert.equal(farm.room(s),'greenhouse');assert.ok(farm.spots(s,[]).some(p=>p.leaving));
- assert.ok(world.path('farm',s,farm.entries.greenhouse).length);
+ assert.ok(world.path(world.farmNav(s),s,farm.spots(s,[]).find(p=>p.leaving)).length);
  assert.equal(farm.act(s,'farm:letter'),'Carta da fazenda lida.');assert.equal(s.village.flags.letter_read,true);
 });
 test('as três vielas do terreiro ampliado passam pelas paredes e a entrada do galinheiro cruza as ripas',()=>{
@@ -140,7 +140,7 @@ test('obra completada não pode duplicar as parcelas da estufa',()=>{
  const s=state();s.bag.item_material_wood=60;s.gold=2800;
  village.act(s,'v:buildings:greenhouse');assert.equal(s.village.construction.id,'greenhouse');
  for(let i=0;i<5;i++)village.act(s,'v:bed:sleep');
- assert.equal(s.village.plots.length,14);assert.ok(s.village.homesBuilt.includes('greenhouse'));
+ assert.equal(s.village.plots.length,18);assert.ok(s.village.homesBuilt.includes('greenhouse'));
  assert.equal(village.act(s,'v:buildings:greenhouse'),'Ação indisponível neste estado.');
- village.act(s,'v:bed:sleep');assert.equal(s.village.plots.length,14);
+ village.act(s,'v:bed:sleep');assert.equal(s.village.plots.length,18);
 });

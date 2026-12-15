@@ -17,11 +17,8 @@
     [[612,493],[649,493],[683,493],[757,493],[810,493]],
     [[612,541],[650,541],[683,541],[757,541],[810,541]]
   ];
-  const greenhouseBeds=[[1144,221],[1207,221],[1144,266],[1207,266]];
-  // As duas alas novas projetam as mesas em 70% da escala local. A soleira
-  // permanece no mesmo lugar ao trocar de sala, preservando mapas antigos.
-  const glassBeds=[greenhouseBeds,...[8,12].map(n=>Array.from({length:n},(_,i)=>
-    [[1135,1161,1201,1227][i%4],(n===8?222:210)+Math.floor(i/4)*(n===8?40:28)+(i>=8?8:0)]))];
+  const glass=globalThis.EstufaVisual||(typeof require==='function'&&require('./estufa-visual.js'));
+  const glassBeds=glass.beds;
   const glassWing=s=>s.village?.glassRoom||0;
   function location(i,s){
     const p=s?.village?.plots?.[i];
@@ -30,11 +27,11 @@
     const built=s?.village?.homesBuilt?.filter(id=>id==='greenhouse'||id==='expansion')||[];
     const offset=p?.slot??(i-10),which=p?.zone||built[Math.floor(offset/4)];
     if(offset>=0&&which==='greenhouse'){
-      const slot=p?.slot??offset%4,wing=slot<4?0:slot<12?1:2;
+      const slot=p?.slot??offset%4,wing=glass.wingFor(slot);
       if(wing!==glassWing(s))return null;
-      const pos=glassBeds[wing][slot-[0,4,12][wing]];if(!pos)return null;
+      const pos=glassBeds[wing][slot-glass.start[wing]];if(!pos)return null;
       const [x,y]=pos;
-      return {...farmPoint('plots','Canteiro da estufa '+(slot+1),x,y+(wing?12:16)),index:i,soilY:y/SH,glassRoom:wing};
+      return {...farmPoint('plots','Canteiro da estufa '+(slot+1),x,y+20),index:i,soilY:y/SH,glassRoom:wing};
     }
     const pos=which==='expansion'?beds[2][[0,1,3,4][offset%4]]:beds[Math.floor(i/5)]?.[i%5];
     return pos?{area:'plots',label:'Canteiro '+(i+1),x:pos[0]/SW,y:pos[1]/SH,index:i}:null;
@@ -129,6 +126,7 @@
   }
   function clearance(x,y,opened=false,layout=7,s=null){
     x*=SW;y*=SH;
+    if(layout&32)return glass.clear(x,y,(layout>>3)&3,hitsSupport);
     if(s?.village&&globalThis.PaisagismoRural?.blocked(s.village,x,y))return false;
     const shell=shellClear(x,y,opened,layout);if(shell!==undefined)return shell;
     if(globalThis.FazendaComponentes?.bloqueia(x,y,footX,footY,s))return false;
@@ -259,6 +257,7 @@
   function render(ctx,s,get,cam,drawSprite,t=0,activePlot=null){
     const actors=roomActors(s,drawSprite,t),pic=get('arte/fazenda-culturas.png'),ref=get('referencias/vale.webp');
     const inCamera=(x,y,pad)=>x+pad>cam.left&&x-pad<cam.right&&y+pad>cam.top&&y-pad<cam.bottom;
+    if(!s.village?.inGreenhouse){
     const cerca=get('arte/fazenda/cerca-galinheiro.png');
     if(cerca&&inCamera(535*W/SW,741*H/SH,75)){
       actors.push({x:535*W/SW,y:742*H/SH,height:68,draw(g){
@@ -377,6 +376,7 @@
       }
       if(inCamera(715*W/SW,450*H/SH,190))globalThis.SoloVivo?.base(ctx,s,t);
       if(s.village)globalThis.GestaoFazenda?.each('drawFarm',ctx,s,t);
+      if(s.village)globalThis.PostoAnimais?.draw(ctx,s,t);
       ctx.save();if(s.village?.layout?.barn)ctx.translate(0,-24);
       globalThis.ReservaFeno?.draw(ctx,s,t);ctx.restore();
       if(s.village?.paddock)globalThis.Pastagem?.draw(ctx,s,t);
@@ -392,9 +392,10 @@
       }
       works.badge(ctx,'expansion',618,516);ctx.restore();
     }
+    }
     const plots=s.village?.plots||[];
     for(let i=0;i<plots.length;i++){
-      const c=location(i,s);if(!c||(room(c)&&room(c)!==room(s)))continue;
+      const c=location(i,s);if(!c||room(c)!==room(s))continue;
       const x=Math.round(c.x*W),y=Math.round((c.soilY??c.y)*H),p=plots[i];
       if(!inCamera(x,y,45))continue;
       const wet=p.watered;
@@ -405,7 +406,6 @@
         ctx.restore();ctx.translate(x,y);
       }else{
       ctx.translate(x,y);
-      if(c.glassRoom)ctx.scale(.68,.68);
       if(p.tilled){
         if(c.soilY!==undefined){
           ctx.fillStyle=wet?'#292b1c59':'#5a371726';ctx.fillRect(-16,-8,33,15);
@@ -441,10 +441,6 @@
       globalThis.CultivosRurais?.drawCrop(ctx,p,x,y,t);
       if(pic&&row>=0&&f!==null){
         const crop=cropActor(pic,row,f,x,y,t,c.soilY!==undefined);
-        if(c.glassRoom){
-          const draw=crop.draw;
-          crop.draw=g=>{g.save();g.translate(x,y);g.scale(.72,.72);g.translate(-x,-y);draw(g);g.restore();};
-        }
         if(c.soilY!==undefined){crop.depthY=y;crop.y=Math.round(c.y*H);}
         actors.push(crop);
       }
@@ -478,6 +474,7 @@
   const interiorPads={farmhouse:[875,165,1094,302,1006],greenhouse:[1120,186,1243,305,1159]};
   function room(pos){
     if(pos?.village?.farmArea==='south'||pos?.south)return null;
+    if(pos?.village?.inGreenhouse||Number.isInteger(pos?.glassRoom))return 'greenhouse';
     const x=pos.x*SW,y=pos.y*SH;
     for(const [id,[l,t,r,b]] of Object.entries(interiorPads))
       if(x>l+3&&x<r-3&&y>=t+2&&y<b-1)return id;
@@ -487,7 +484,7 @@
   function layoutFor(s){
     const built=s.village?.homesBuilt||[];
     return (built.includes('greenhouse')||room(s)==='greenhouse'?1:0)|
-      (built.includes('kitchen')?2:0)|(built.includes('pantry')?4:0)|(glassWing(s)<<3);
+      (built.includes('kitchen')?2:0)|(built.includes('pantry')?4:0)|(glassWing(s)<<3)|(s.village?.inGreenhouse?32:0);
   }
   const wings=[
     {bit:2,area:'kitchen',label:'Cozinha da casa',x:1040,y:201,rect:[1012,165,82,41]},
@@ -498,18 +495,13 @@
       if(x<l-3||x>r+3||y<top-3||y>b+14)continue;
       if(y>=b-3-footY&&(hitsSupport(x,y,l,b-3,cx-13,b+1)||hitsSupport(x,y,cx+13,b-3,r,b+1)))return false;
       if(y>=b-3)return true;
-      if(id==='greenhouse'&&!(layout&1))return false;
+      if(id==='greenhouse')return false;
       if(id==='farmhouse'){
         if(!opened)return false;
         for(const {bit,rect:[l,t,w,h]} of wings)
           if(!(layout&bit)&&hitsSupport(x,y,l,t,l+w,t+h))return false;
       }
       if(x-footX<l||x+footX>r||y-footY<top+4)return false;
-      if(id==='greenhouse'){
-        const wing=(layout>>3)&3,w=wing?11:18,h=wing?7:11;
-        if((glassBeds[wing]||greenhouseBeds).some(([gx,gy])=>hitsSupport(x,y,gx-w,gy-h,gx+w+1,gy+h-1))||
-          hitsSupport(x,y,1185,186,1235,197)||!wing&&hitsSupport(x,y,1230,243,1240,248))return false;
-      }
       if(id==='farmhouse'&&homeContents.some(([,px,py,,half,depth])=>hitsSupport(x,y,px-half,py-depth,px+half,py)))return false;
       return true;
     }
@@ -539,7 +531,7 @@
     if(inside==='farmhouse')return [...homeTargets(s),{...entries.farmhouse,label:'Sair da casa',leaving:true}];
     if(inside==='greenhouse'){
       const rows=(s.village?.plots||[]).map((_,i)=>location(i,s)).filter(p=>p&&room(p)==='greenhouse');
-      return [...rows,farmPoint('buildings','Bancada de mudas · obras',1210,glassWing(s)?199:203),{...entries.greenhouse,label:'Sair da estufa',leaving:true}];
+      return [...rows,...glass.spots(s.village)];
     }
     const estufa=stageOf(s,'greenhouse')===3?entries.greenhouse:
       {...entries.greenhouse,label:stageOf(s,'greenhouse')?'Estufa · em obras':'Estufa · projeto'};
@@ -566,11 +558,7 @@
     ['chest_closed',1072,278,29,15,14]
   ];
   function roomActors(s,drawSprite,t){
-    if(room(s)==='greenhouse'){
-      if(glassWing(s))return [];
-      const x=1235*W/SW,y=248*H/SH;
-      return [{x,y,height:21,draw:g=>drawSprite(g,'barrel_keyart_v4',x,y,21)}];
-    }
+    if(room(s)==='greenhouse')return [];
     if(room(s)!=='farmhouse')return [];
     const layout=layoutFor(s);
     return homeContents.filter(([,x,y])=>!wings.some(({bit,rect:[l,t,w,h]})=>
@@ -592,20 +580,14 @@
     });
   }
   function reveal(ctx,s,get,drawSprite){
-    const id=room(s),pic=get('referencias/vale.webp');
+    const id=room(s);
     if(!id)return;
+    if(id==='greenhouse'){glass.draw(ctx,s,performance.now()/1000);return;}
     const home=id==='farmhouse',[l,top,r,b,cx]=interiorPads[id];
     ctx.save();ctx.scale(W/SW,H/SH);
     if(home){
       const fachada=get('arte/fazenda/moradia-fachada.png');
       if(fachada)ctx.drawImage(fachada,83,165,41,29,cx-23,b+1,46,33);
-    }
-    const poly=home?[[908,196],[929,189],[932,172],[958,167],[971,180],[1031,145],[1041,146],[1114,189],[1117,304],[908,305]]:
-      [[1107,208],[1157,174],[1205,206],[1211,311],[1106,311]];
-    if(pic&&!home){
-      ctx.save();ctx.beginPath();ctx.moveTo(...poly[0]);for(const v of poly.slice(1))ctx.lineTo(...v);ctx.closePath();ctx.clip();
-      for(let yy=140;yy<=310;yy+=23)for(let xx=l-19;xx<r+19;xx+=31)ctx.drawImage(pic,268,606,31,23,xx,yy,31,23);
-      ctx.restore();
     }
     const modular=home&&globalThis.InterioresJogo;
     if(modular)modular.houseFloor(ctx,l,top,s.hour);
@@ -648,50 +630,12 @@
           for(let i=4;i<w;i+=16){ctx.fillStyle='#43332b';ctx.fillRect(x+i,y+dy+1,2,2);}
         }
       }
-    }else{
-      // Lajes úmidas entre os caixotes. A largura útil do corredor permanece visível.
-      ctx.fillStyle='#696955';ctx.fillRect(l,top,r-l,b-top);
-      for(let row=0,y=top;y<b;y+=28,row++)for(let x=l;x<r;x+=28){
-        drawSprite(ctx,((x-l)/28+row)%3===0?'floor_c':'floor_b',x+14,y+28,28,0,28);
-      }
-      ctx.fillStyle='#93a87a25';ctx.fillRect(l,top,r-l,b-top);
-      const wing=glassWing(s);
-      if(wing===2){
-        ctx.fillStyle='#274a4a';ctx.fillRect(1125,249,112,4);
-        ctx.fillStyle='#68bac4';ctx.fillRect(1126,250,110,2);
-        for(const x of [1135,1161,1201,1227]){
-          ctx.fillStyle='#4b342a';ctx.fillRect(x-3,247,7,8);
-          ctx.fillStyle='#f6be5e';ctx.fillRect(x-2,248,5,6);
-          ctx.fillStyle='#357092';ctx.fillRect(x-1,249,3,3);
-        }
-      }
-      for(const [gx,gy] of glassBeds[wing]){
-        ctx.save();
-        if(wing){ctx.translate(gx,gy);ctx.scale(.68,.68);ctx.translate(-gx,-gy);}
-        ctx.fillStyle='#4c493a';ctx.fillRect(gx-17,gy-9,38,21);
-        ctx.fillStyle='#795836';ctx.fillRect(gx-18,gy-11,37,21);
-        ctx.fillStyle='#523b29';ctx.fillRect(gx-16,gy-9,33,16);
-        drawSprite(ctx,'ground_soil',gx,gy+7,16,0,33);
-        ctx.fillStyle='#b39360';ctx.fillRect(gx-18,gy-11,37,1);
-        ctx.fillRect(gx-18,gy+7,37,1);ctx.fillStyle='#503d2d';
-        ctx.fillRect(gx-16,gy+8,1,1);ctx.fillRect(gx+16,gy+8,1,1);
-        // Etiquetas pequenas de madeira identificam cada bancada de cultivo.
-        ctx.fillStyle='#59432c';ctx.fillRect(gx+13,gy-14,5,5);
-        ctx.fillStyle='#d6bd83';ctx.fillRect(gx+14,gy-13,3,2);
-        ctx.restore();
-      }
-      ctx.fillStyle='#c5e5c415';ctx.beginPath();ctx.moveTo(l+7,top+4);ctx.lineTo(l+14,top+4);ctx.lineTo(r-5,b);ctx.lineTo(r-13,b);ctx.fill();
-      // Nervuras da estrutura de vidro repetem o desenho do telhado da estufa.
-      ctx.fillStyle='#c8ddaf62';
-      for(const x of [1134,1160,1186,1212,1237])ctx.fillRect(x,top+3,1,b-top-4);
-      ctx.fillStyle='#dce8bf45';ctx.fillRect(l+3,top+38,r-l-6,1);
     }ctx.restore();
     ctx.save();ctx.beginPath();ctx.rect(l,top-19,r-l,24);ctx.clip();
     if(!modular)for(let x=l;x<r;x+=17){
       if(home){
         drawSprite(ctx,'wall_plank',x+8.5,top+4,22,0,17);
-      }else if(pic){
-        ctx.drawImage(pic,1115,265,27,20,x,top-16,17,19);
+
       }
     }
     ctx.restore();
@@ -700,29 +644,6 @@
       for(let i=0;i<4;i++){
         ctx.fillStyle='#bf8740';ctx.fillRect(945,183+3*i,24,2);
         ctx.fillStyle='#f5c67e';ctx.fillRect(945,183+3*i,24,1);
-      }
-    }
-    if(!home){
-      if(s.village?.buildingLevels?.greenhouse>=2){
-        const wing=glassWing(s);
-        ctx.fillStyle='#34291f';ctx.fillRect(1189,171,47,14);
-        ctx.fillStyle=['#487342','#aa5934','#26757c'][wing];ctx.fillRect(1190,172,45,12);
-        ctx.fillStyle='#ffefa9';ctx.font='bold 7px sans-serif';ctx.textAlign='center';
-        ctx.fillText(['Entrada','Oeste','Leste'][wing],1213,181);
-      }
-      // Bancada rasa de repicagem na parede norte, com bandeja e mudas distintas.
-      drawSprite(ctx,'table',1210,197,23,0,52);
-      for(const [x,h] of [[1192,5],[1199,8],[1206,6]]){
-        ctx.fillStyle='#704c34';ctx.fillRect(x-2,183,5,4);
-        ctx.fillStyle='#ae754c';ctx.fillRect(x-3,182,7,2);
-        ctx.fillStyle='#567143';ctx.fillRect(x,182-h,1,h);
-        ctx.fillStyle='#839459';ctx.fillRect(x-2,183-h,3,2);ctx.fillRect(x+1,181-h,2,2);
-      }
-      ctx.fillStyle='#56462e';ctx.fillRect(1215,183,13,4);ctx.fillStyle='#b19d65';ctx.fillRect(1216,183,11,1);
-      for(let x=1218;x<1226;x+=3){ctx.fillStyle='#91a366';ctx.fillRect(x,181,2,2);}
-      for(const x of [1128,1155,1182,1210,1236]){
-        ctx.fillStyle='#54675b';ctx.fillRect(x,top-18,2,21);
-        ctx.fillStyle='#aeae8a';ctx.fillRect(x,top-17,1,18);
       }
     }
     if(home&&!modular){
@@ -808,6 +729,7 @@
   const api={init(){},presets:[],preset(){},actions(){return [];},info(s,area){return area==='farmLetter'?[letter]:[];},
     act(s,id){if(id!=='farm:letter')return null;s.village.flags.letter_read=true;return 'Carta da fazenda lida.';},residents,animalClear,watchDoor,clipExterior,outdoorMask,room,reveal,spots,innerTarget,entries,isOpen,openHouse,current,location,nearestPlot,stage,clearance,overlay,drawSoil,render,species};
   api.layoutFor=layoutFor;
+  Object.assign(api,{glassWingFor:glass.wingFor,enterGlass:glass.enter,leaveGlass:glass.leave});
   api.stageOf=stageOf;
   api.portaAnexo=portaAnexo;
   api.escala=escala;

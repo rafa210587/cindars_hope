@@ -84,13 +84,14 @@
   }
   const steps={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
   const shapes=[[1,1],[1,3],[1,5],[3,3],[3,5]];
-  function plots(s,area){
+  function plots(s,area,glassRoom=s.village.glassRoom||0){
     const out=[];
+    const view={...s,village:{...s.village,farmArea:'farm',inGreenhouse:area==='greenhouse',glassRoom}};
     s.village.plots.forEach((p,index)=>{
       const zone=terrain().zone(s.village,index);
       if((zone==='greenhouse'?'greenhouse':p.area||'farm')!==area)return;
       if(p.zone==='free'){out.push({x:p.x,y:p.y,index,zone,slot:index});return;}
-      const pos=farm().location(index,{...s,village:{...s.village,farmArea:'farm'}});
+      const pos=farm().location(index,view);
       if(pos)out.push({x:Math.round(pos.x*1500),y:Math.round(pos.y*1000),index,zone,slot:p.slot??index});
     });
     return out;
@@ -106,9 +107,9 @@
   // Canteiros herdados têm larguras diferentes. A linha atravessa os slots, sem pular o canal.
   function neighbor(rows,base,dx,dy){
     if(!base||base.zone==='free')return;
-    const width=base.zone==='initial'?5:2;
+    const width=base.zone==='greenhouse'?4:base.zone==='initial'?5:2;
     const col=base.slot%width+dx,row=Math.floor(base.slot/width)+dy;
-    if(col<0||col>=width||row<0||row>=2||base.zone==='expansion'&&dy)return;
+    if(col<0||col>=width||row<0||base.zone!=='greenhouse'&&row>=2||base.zone==='expansion'&&dy)return;
     return rows.find(p=>p.zone===base.zone&&p.slot===row*width+col);
   }
   function targets(s,origin,dir,shape){
@@ -118,7 +119,7 @@
       let stop=false;
       for(let i=0;i<length;i++){
         const dx=u*i-v*side,dy=v*i+u*side,tx=origin.x+32*dx,ty=origin.y+24*dy;
-        const match=neighbor(rows,start,dx,dy)||nearest(rows,tx,ty,used);
+        const match=neighbor(rows,start,dx,dy)||(area!=='greenhouse'&&nearest(rows,tx,ty,used));
         const {x,y}=match||(area==='south'?globalThis.ValeSul.grid(tx,ty):terrain().grid(tx,ty)),key=x+','+y;
         if(seen.has(key))continue;
         seen.add(key);

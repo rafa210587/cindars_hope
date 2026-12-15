@@ -92,7 +92,7 @@
       seen.add(id);return true;
     }
     if(!Array.isArray(v.plots)||!v.plots.every(p=>record(p)&&(!p.zone||
-      (p.zone==='free'?cell(p):['greenhouse','expansion'].includes(p.zone)&&Number.isInteger(p.slot)&&p.slot>=0&&p.slot<(p.zone==='greenhouse'?[0,4,12,24][v.buildingLevels?.greenhouse||1]:4)))))return false;
+      (p.zone==='free'?cell(p):['greenhouse','expansion'].includes(p.zone)&&Number.isInteger(p.slot)&&p.slot>=0&&p.slot<(p.zone==='greenhouse'?[0,8,16,32][v.buildingLevels?.greenhouse||1]:4)))))return false;
     if(v.orchard!=null&&(!record(v.orchard)||!Object.entries(v.orchard).every(([id,t])=>
       record(t)&&(id.startsWith('muda-')?cell(t)&&id==='muda-'+t.x+'-'+t.y&&positive(t.planted):
         t.removed===true||positive(t.ready)))))return false;

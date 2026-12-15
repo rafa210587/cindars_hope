@@ -166,7 +166,7 @@
     if(s.adv?.festivalMatch){toast(Aventura.leaveFestival(s));persist();updateHud();return;}
     if(!Object.hasOwn(E.locais,scene))return;
     if(s.adv?.dead){open('corpse');return;}
-    if(s.scene==='farm'&&s.village){delete s.village.anexo;if(s.village.home)s.village.home.roomId='ground';s.village.farmArea='farm';s.village.glassRoom=0;}
+    if(s.scene==='farm'&&s.village){delete s.village.anexo;delete s.village.inGreenhouse;if(s.village.home)s.village.home.roomId='ground';s.village.farmArea='farm';s.village.glassRoom=0;}
     if(s.scene==='interior'&&scene==='town'){run('v:leave');return;}
     if(scene==='interior'&&!s.house){s.scene='town';E.dispatch(s,'v:enter:House_Inn');}
     if(scene!=='interior')s.house=null;
@@ -759,7 +759,7 @@
       body.append(form);
     }
     if(area==='plots'&&s.scene==='farm'&&s.village.water<GestaoFazenda.capacity(s.village)){
-      const sources=[['well',620,282,'Poço'],['water',.663*1500,646,'Píer']].map(([id,x,y,name])=>({id,name,d:Math.round(Math.hypot(x-s.x*1500,y-s.y*1000))})).sort((a,b)=>a.d-b.d);
+      const sources=(s.village.inGreenhouse?[['well',612,627,'Reservatório']]:[['well',620,282,'Poço'],['water',.663*1500,646,'Píer']]).map(([id,x,y,name])=>({id,name,d:Math.round(Math.hypot(x-s.x*1500,y-s.y*1000))})).sort((a,b)=>a.d-b.d);
       body.append(button('Buscar água · '+sources[0].name,()=>{if(sources.some(p=>world.walkTo(p.id)))close();else toast('Sem acesso à água.');},sources[0].d+' px · Caminhar até a fonte'));
     }
     if(area==='quests'){questPanel(body);return;}
@@ -2201,7 +2201,7 @@
     releaseMovie?.();
     const body=$('panelBody'),previous=body.scrollTop;
     const focused=body.dataset.area===area?[...body.querySelectorAll(modalFields)].indexOf(document.activeElement):-1;
-    body.dataset.area=area;body.replaceChildren();$('panelTitle').textContent=labels[area]||(area.startsWith('door:')?Aldeia.homeName(area.slice(5)):area);
+    body.dataset.area=area;body.replaceChildren();$('panelTitle').textContent=area==='well'&&s.village?.inGreenhouse?'Reservatório da estufa':labels[area]||(area.startsWith('door:')?Aldeia.homeName(area.slice(5)):area);
     $('shade').dataset.panel=area;
     const pages=[['inventory','Mochila','Backpack'],['character','Personagem','Character'],['skills','Talentos','Talents']];
     if(pages.some(([id])=>id===area)){
