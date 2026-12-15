@@ -422,6 +422,53 @@
     survival_capstone_caveborn:['Uma vez por expedição, reaja quando a vida cair abaixo de 25% ou o vigor abaixo de 15%.','Once per expedition, react when health falls below 25% or stamina below 15%.'],
     crafting_capstone_master_artisan:['Prepare a Forja Viva antes de iniciar uma receita elegível.','Prepare the Living Forge before starting an eligible recipe.']
   };
+  let bookFrame=null;
+  function bookState(report=''){
+    if(!bookFrame?.isConnected||area!=='skills')return;
+    const a=s.adv,skills={},levels={};
+    for(const kit of GrimorioDados.kits)levels[kit.key]=Grimorio.allyLevel(s,'npc_'+kit.key);
+    for(const d of Object.values(Grimorio.catalog)){
+      const stats=[1,2].map(r=>{
+        if(!d.fx)return 'Passiva · patente '+r;
+        const p=Aventura.grimProfile(s,d.id,r),row=[];
+        if(p.count>1)row.push(p.count+' impactos em '+Number(p.duration.toFixed(2))+' s');
+        if(d.radius||p.count>1||['M05','M11','O03'].includes(d.id))row.push('raio '+p.radius/20+' m');
+        if(d.damage)row.push(p.power+' de potência');
+        if(['S05','M15','S16','S21','S18'].includes(d.id))row.push(p.heal+' de cura');
+        if(d.damage)row.push(({strength:'Força',dexterity:'Destreza',intelligence:'Inteligência',constitution:'Constituição'})[p.attribute]+(p.bonus?' + arma':''));
+        row.push(p.mana?p.mana+' mana':p.energy+' vigor',p.cd+' s de recarga');
+        return row.join(' · ');
+      });
+      skills[d.id]={stats,action:d.action,reason:Grimorio.check(a,d)};
+    }
+    const slots=a.slots.map(id=>id?{name:AventuraDados.skills[id]?.name}:null);
+    bookFrame.contentWindow.postMessage({bookState:{points:Grimorio.points(a),balance:a.points,level:s.level,party:s.village?.party?.[0],skills,slots,levels,report}},'*');
+  }
+  window.addEventListener('message',ev=>{
+    if(area!=='skills'||!bookFrame?.isConnected||ev.source!==bookFrame.contentWindow||!ev.data?.book)return;
+    const m=ev.data;
+    if(m.close){back();return;}
+    if(Number.isFinite(m.height)){
+      bookFrame.style.height=Math.min(2800,Math.max(530,Math.ceil(m.height)+2))+'px';return;
+    }
+    if(m.ready){bookState();return;}
+    let id;
+    if(Object.hasOwn(Grimorio.catalog,m.buy)&&[0,1].includes(m.rank))id='av:grim:'+m.buy+':'+m.rank;
+    if(Object.hasOwn(Grimorio.catalog,m.equip)&&[0,1,2,3].includes(m.slot)){
+      const d=Grimorio.catalog[m.equip];if(d.action)id='av:equipSkill:'+m.slot+':'+d.action;
+    }
+    if(id){const report=E.dispatch(s,id);persist();updateHud();bookState(report);}
+  });
+  function bookPanel(body,acts){
+    const legacy=node('details'),summary=node('summary',bagText('Treinos anteriores e especializações','Previous training and specializations'));
+    legacy.append(summary);
+    bookFrame=node('iframe');bookFrame.title='Grimório de Vaalara';
+    bookFrame.id='grimorio';bookFrame.src='grimorio.html';
+    bookFrame.style.cssText='display:block;width:100%;height:clamp(560px,75vh,920px);border:0';
+    body.append(bookFrame,legacy);
+    trainingPanel(legacy,acts);
+    legacy.ontoggle=()=>{bookFrame.hidden=legacy.open;bookFrame.style.display=legacy.open?'none':'block'};
+  }
   function trainingPanel(body,acts){
     const a=s.adv,book=AventuraDados.nodes,tr=bagText;
     const icons={melee:'weapon_sword_iron',ranged:'weapon_bow_basic',magic:'wand_spark',survival:'item_consumable_potion_hp_small',crafting:'item_tool_pickaxe_basic'};
@@ -514,6 +561,7 @@
     spellField.append(spells,node('small',cost.mana+' mana · '+formatStatNumber.format(cost.cooldown)+' s de recarga'));
     section.append(spellField,node('h3',bagText('Habilidades equipadas','Equipped skills')));
     const choices=Object.entries(data.nodes).filter(([id,n])=>a.ranks[id]>0&&data.skills[n.action])
+      .concat(Object.entries(Grimorio.catalog).filter(([id,d])=>d.action&&Grimorio.rank(a,id)))
       .sort(([,left],[,right])=>left.name.localeCompare(right.name,'pt-BR'));
     const slots=node('div',null,'preparation-slots');
     a.slots.forEach((skill,i)=>{
@@ -748,7 +796,7 @@
         if(!s.adv.equipMode)continue;
         acts=acts.filter(r=>r.id!=='av:equipMode');
       }
-      if(g===Aventura&&area==='skills'&&!s.adv.dead){trainingPanel(body,acts);continue;}
+      if(g===Aventura&&area==='skills'&&!s.adv.dead){bookPanel(body,acts);continue;}
       if(g===Aldeia&&['residents','visitors'].includes(area)){
         // Presentes já usados hoje aparecem uma vez só, em vez de uma linha desabilitada por item.
         const gifts=acts.filter(r=>/:gift(?::|$)/.test(r.id));
@@ -1140,6 +1188,7 @@
       const info=node('div');
       info.append(node('strong',canvas.getAttribute('aria-label')),
         node('p',Aldeia.assignment(v,key),'info'),
+        node('p','Nível '+Grimorio.allyLevel(s,key)+' · '+Grimorio.unlocked(s,key).length+'/9 · '+Grimorio.unlocked(s,key).map(id=>Grimorio.catalog[id].name).join(' · '),'info'),
         node('small',Mostruario.slots.weapons[(v.outfits?.[key]||GrupoCampanha.create(key).defaults).id].name),
         node('br'),
         button(bagText('Treinar e experimentar equipamento','Train and try equipment'),()=>open('training','companions')));

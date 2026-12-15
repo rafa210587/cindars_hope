@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const D = globalThis.AventuraDados || require('./aventura-dados.js');
+  const grim=globalThis.Grimorio||require('./grimorio.js');
   const tactics=globalThis.TaticasInimigos||require('./taticas-inimigos.js');
   const creatureMotion=globalThis.CriaturasAnimadas||require('./criaturas-animadas.js');
   const bodySkills=globalThis.CorpoGolpes||require('./golpes-corporais.js');
@@ -116,7 +117,7 @@
     return value;
   }
   function craftPlan(s,r){
-    const a=s.adv,rank=a?.ranks.crafting_capstone_master_artisan||0;
+    const a=s.adv,rank=a?.grimFinish||a?.ranks.crafting_capstone_master_artisan||0;
     const plan={ingredients:{...r.ingredients},output:r.output,qty:r.qty,duration:r.duration,forge:false,error:''};
     if(!a)return plan;
     const common=id=>D.commonMaterials[id]||/wood|stone|fiber|copper|iron|coal|leather/.test(id)&&!id.includes('blackstone');
@@ -138,7 +139,7 @@
     }
     plan.forge=true;return plan;
   }
-  function commitCraft(s,plan){if(plan?.forge){s.adv.forgeDay=s.day;s.adv.forge=null;}}
+  function commitCraft(s,plan){if(plan?.forge){s.adv.forgeDay=s.day;s.adv.forge=null;delete s.adv.grimFinish;}}
   function durabilityMax(a,id){return a.weaponMax?.[id]||D.weapons[id]?.durability||100;}
   function payload(id){return (id?.includes('_living_forge_q2')?1.35:id?.includes('_living_forge_q1')?1.15:1)*(id?.endsWith('_potency')?1.08:1);}
   function chargeItem(s,base){
@@ -251,7 +252,7 @@
   const dodgeDistance=s=>54*(1-(armorProfile(s).dodge||0))*(crisisRank(s)?1.4:1);
   function blockFactor(s){
     const a=s.adv,shield=(shieldProfile(s).block||0)*reinforced(a,a.worn?.shield);
-    const stability=modifier(s,'BlockStabilityPercent')+mark(s,'BlockStabilityPercent')+.10*defensivePieces(a,'echo')+.15*cloak(a,7);
+    const stability=.045*grim.rank(a,'C07')+modifier(s,'BlockStabilityPercent')+mark(s,'BlockStabilityPercent')+.10*defensivePieces(a,'echo')+.15*cloak(a,7);
     return (.5-shield)*Math.max(0,1-stability);
   }
   function speed(s){
@@ -305,6 +306,7 @@
       const ringFactor=status.includes('chill')?1-.5*modifier(s,'RootImmuneChillResist'):1;
       a.chillUntil=a.clock+3*recovery*(1-(a.meals?.cold?.value||0))*(a.iceResistUntil>a.clock?.5:1)*ringFactor*(1-gearResistance(a,'frost'));
     }else if(/burn|fire|poison|toxic|bleed/.test(status)){
+      if(a.antidoteUntil>a.clock&&/poison|toxic/.test(status))return;
       const resist=/burn|fire/.test(status)?(a.ranks.survival_heat_temper||0)+modifier(s,'FireHeatResistFlat'):(a.ranks.survival_toxic_sense||0);
       const duration=(creature==='enemy_ember_scorpion'&&status==='status_burn'?3:4)*(status.includes('bleed')?1:1-gearResistance(a,status));
       a.dot=tactics.addDot(a.dot,{status,end:a.clock+duration*recovery*(/burn|fire/.test(status)&&a.fireResistUntil>a.clock?.5:1),next:a.clock+1,damage:Math.max(1,3-Math.floor(resist/3))},a.clock);
@@ -346,7 +348,7 @@
           delete a.pendingBolt;
         }
         for(const id of retiredNodes){if(a.ranks[id]){a.points+=a.ranks[id];delete a.ranks[id];}}
-        if(a.ranks.crafting_pack_order>1){a.points+=a.ranks.crafting_pack_order-1;a.ranks.crafting_pack_order=1;}
+        if(a.ranks.crafting_pack_order>1&&!a.grimPack){a.points+=a.ranks.crafting_pack_order-1;a.ranks.crafting_pack_order=1;}
         if(retiredNodes.has(a.selected))a.selected=null;
         a.slots=a.slots.map(id=>id==='skill_survival_emergency_roll'||id==='skill_crafting_mecanismo_campo'?null:id);
         if(['buy','sell'].includes(a.variants?.crafting)){a.tradeFocus||=a.variants.crafting;delete a.variants.crafting;}
@@ -813,6 +815,7 @@
   }
   function rewardXp(s,amount) {
     const earned=Math.round(amount*(1+(s.adv?.meals?.xp?.value||0)));
+    grim.reward(s,earned);
     s.xp+=earned;
     while(s.level<100&&s.xp>=nextXp(s.level)){s.xp-=nextXp(s.level++);}
     syncPoints(s);
@@ -893,6 +896,7 @@
       if(!a.spellBarrier.points)delete a.spellBarrier;
       if(damage<=0)return 0;
     }
+    if(s.hp<maxHP(a)*.3)damage*=1-.06*grim.rank(a,'C22');
     const incoming=damage;
     // Os especiais telegrafados são os golpes críticos das criaturas.
     if(enemyAttack&&(outcome?.critical||/_special$/.test(outcome?.art||enemyAttack.art||'')))
@@ -915,6 +919,7 @@
         delete a.perfectGuardUntil;
         healPlayer(s,maxHP(a)*modifier(s,'RelicPerfectBlockHealPercent'));
         triggerRhythm(a,true);
+        if(grim.rank(a,'C19'))a.stableUntil=a.clock+1.5*grim.rank(a,'C19');
         if(enemyAttack?.type)hitPosture(a,enemyAttack,incoming*.4);
         return 0;
       }
@@ -929,7 +934,8 @@
       damage=Math.ceil(damage*blockFactor(s));
     }
     const shield=Math.min(a.barrier,damage);a.barrier-=shield;damage-=shield;
-    if(damage>0)cancelSpell(s);
+    if(damage>=s.hp&&a.rescueUntil>a.clock){damage=Math.max(0,s.hp-1);a.rescueUntil=0;}
+    if(damage>0&&!(a.pendingSpell&&damage<=3*grim.rank(a,'M17')))cancelSpell(s);
     s.hp=Math.max(0,s.hp-damage);
     if(s.hp>0)crisis(s);
     if(!s.hp){if(a.festivalMatch){a.festivalMatch.lost=true;s.hp=1;}else death(s);}
@@ -2341,6 +2347,8 @@
     if(s.village?.duel?.outcome==='active'&&!ritualHere(s))s.village.duel.outcome='abandoned';
     const previousSecond=Math.floor(a.clock+1e-8);
     dt=num(Number(dt)||0,0,.25);a.clock+=dt;
+    grim.advance(s,grimApi);
+    if(a.dead)return 'Você caiu.';
     const weaponReport=advanceWeapons(s,dt);
     if(a.spellBarrier&&a.clock+1e-9>=a.spellBarrier.until)clearSpellBarrier(a);
     const echo=a.confluence?.echo;
@@ -2405,9 +2413,13 @@
         foes:living(s).filter(e=>!neutral(s,e)&&!e.reassembleAt&&!e.hidden),
         visible:(p,e)=>sight(s,p,e)&&sight(s,s,e),
         hit:(m,e,id)=>{
+          if(e.markedUntil>a.clock&&grim.rank(a,'D22'))e.markedUntil+=.3*grim.rank(a,'D22');
+          const assist=grim.assist(s,m,e,grimApi);
           const power=D.weapons[id]?.damage||10;
           const damage=Math.max(2,Math.round(.38*power+Math.min(12,s.level*.4)));
-          return hit(s,e,damage,null,/^weapon_(staff|wand)_/.test(id),'companion',m,0,null,false,0,false);
+          const passives=grim.unlocked(s,m.key).filter(id=>!grim.catalog[id].fx);
+          const result=hit(s,e,damage*(1+passives.length*.04),null,/^weapon_(staff|wand)_/.test(id),'companion',m,0,null,false,0,false);
+          return assist||result;
         }
       });
       if(aid)report=aid;
@@ -3147,6 +3159,8 @@
   }
   const travelsOnCast=(id,d)=>d.dash||d.leap||id.includes('avanco')||id.includes('investida');
   function castBlock(s,id,d) {
+    if(grim.actions[id])return grim.block(s,d,grimApi);
+    if(grim.aliases[id]&&ready(s,grim.aliases[id]))return 'Em recarga.';
     if(s.adv.rootUntil>s.adv.clock&&travelsOnCast(id,d))return rootedMessage;
     if(s.adv.silenceUntil>s.adv.clock)return 'Silêncio impede a conjuração';
     if(s.adv.pendingSpell&&D.spells[id])return 'Conjuração em andamento';
@@ -3324,7 +3338,7 @@
           if(rank>=2)rows.push(A('forge:material','Forja Viva · poupar material','Poupar uma unidade de ingrediente comum',a.forgeDay===s.day?'Já usada hoje':''));
           if(a.forge)rows.push(A('forge:off','Cancelar preparo da Forja Viva'));
         }
-        if(a.ranks.crafting_salvage_method){
+        if(a.ranks.crafting_salvage_method||grim.rank(a,'O22')){
           for(const [id,n] of entries(s.bag)){
             const recipe=salvageRecipe(id);if(n>0&&recipe)rows.push(A('salvage:'+id,'Desmontar '+itemName(id),'Recuperar 40% dos materiais comuns, arredondados para baixo'));
           }
@@ -3667,7 +3681,7 @@
   }
   function bindSlot(a,index,key){
     if(a.chargingSkill&&[key,a.slots[index]].includes(a.chargingSkill.id))a.chargingSkill=null;
-    a.slots=a.slots.map(id=>id===key?null:id);
+    a.slots=a.slots.map(id=>id===key||id===grim.aliases[key]?null:id);
     a.slots[index]=key;
     return D.skills[key].name+' equipada no encaixe '+(index+1)+'.';
   }
@@ -3708,6 +3722,12 @@
   function act(s,id) {
     if(typeof id!=='string'||!id.startsWith('av:'))return null;
     init(s);const a=s.adv,[,cmd,arg]=id.split(':');
+    if(cmd==='grim'){
+      const parts=id.split(':');
+      if(parts.length!==4||!/^([01])$/.test(parts[3]))return 'Treino indisponível.';
+      syncPoints(s);
+      return grim.buy(s,arg,Number(parts[3]));
+    }
     if(cmd==='attribute'){
       const definition=attributes.find(([key])=>key===arg);
       if(!definition||a.dead||attributePoints(s)<1||invested(a,arg)>=99)return trainText('Investimento indisponível.','Investment unavailable.');
@@ -3725,6 +3745,7 @@
       const key=id.split(':')[3],index=Number(arg);
       if(a.dead||!/^([0-3])$/.test(arg)||!key)return 'Encaixe indisponível.';
       if(key==='empty'){if(a.chargingSkill?.id===a.slots[index])a.chargingSkill=null;a.slots[index]=null;return 'Encaixe liberado.';}
+      if(grim.actions[key])return grim.slotBlock(a,key)||bindSlot(a,index,key);
       if(!D.skills[key]||!entries(D.nodes).some(([node,d])=>d.action===key&&a.ranks[node]>0))return 'Treine esta habilidade primeiro.';
       return bindSlot(a,index,key);
     }
@@ -3799,6 +3820,7 @@
       case 'magic':case 'cast':return cast(s,a.spell,D.spells[a.spell]);
       case 'slot':{
         const key=a.slots[Number(arg)],node=entries(D.nodes).find(([,d])=>d.action===key)?.[0];
+        if(grim.actions[key])return grim.cast(s,grim.actions[key],grimApi);
         return cast(s,key,D.skills[key],a.ranks[node]||1);
       }
       case 'breathe':{
@@ -3859,7 +3881,7 @@
         if(a.respecs&&s.gold<250)return 'Ouro insuficiente.';
         if(a.respecs)s.gold-=250;a.respecs++;a.points+=Object.values(a.ranks).reduce((sum,n)=>sum+n,0);
         if(a.confluence){if(a.pendingSpell?.seedRank)cancelSpell(s);a.confluence.ledger=[];a.confluence.until=0;a.confluence.rank=0;}
-        delete s.packReservations;delete s.quickPreset;delete a.battleRhythm;if(a.lunarEncounter)a.lunarEncounter.until=0;a.ranks={};a.variants={};a.tradeFocus=null;a.forge=null;a.slots=[null,null,null,null];a.chargingSkill=null;a.confirm=null;a.selected=null;
+        delete s.packReservations;delete s.quickPreset;delete a.battleRhythm;if(a.lunarEncounter)a.lunarEncounter.until=0;delete a.grimPack;delete a.grimFinish;delete a.grimCasts;a.ranks={};a.variants={};a.tradeFocus=null;a.forge=null;a.slots=[null,null,null,null];a.chargingSkill=null;a.confirm=null;a.selected=null;
         s.hp=Math.min(s.hp,maxHP(a));s.energy=Math.min(s.energy,maxEnergy(a));s.mana=Math.min(s.mana,maxMana(a));
         return 'Pontos reembolsados.';
       }
@@ -3898,7 +3920,7 @@
         const outputs=materials.map(([id,n])=>[id,Math.floor(n*.40)]);
         if(!outputs.some(([,n])=>n>0))outputs[0][1]++;
         a.salvages=(a.salvages||0)+1;
-        if(rng(a.world+'salvage'+a.salvages)()<Math.min(.15,a.ranks.crafting_salvage_method*.05))outputs[0][1]++;
+        if(rng(a.world+'salvage'+a.salvages)()<Math.min(.25,(a.ranks.crafting_salvage_method||0)*.05+grim.rank(a,'O22')*.03))outputs[0][1]++;
         const lots=provenance.derive(s,{[arg]:1},outputs.reduce((sum,[,n])=>sum+n,0),()=>0);
         if(--s.bag[arg]===0)delete s.bag[arg];
         for(const [id,n] of outputs)if(n){provenance.give(s,'bag',id,provenance.slice(lots,n,false));add(s,id,n);}
@@ -4043,7 +4065,21 @@
     a.tree=tree;a.selected=id;go(s,1);return 'skills';
   }
   const spellCost=(s,id)=>D.spells[id]?{mana:powerMana(s,id,D.spells[id]),cooldown:D.spells[id].cd||1}:null;
-  const api={advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
+  const grimApi={direction,usable,reinforced,weaponDamage,strike,powerMana,modifier,arrow,arrowCount,spendArrows,
+    chargeItem,itemName,durabilityMax,limits,dodgeOnFloor,effect,visual,healPlayer,grantBlessing,
+    sight,hit,hitPosture,resistStatus,reveal,moveOnFloor,w:caveWidth,h:caveHeight,
+    distance:(p,q)=>dist(p,q)*1280,
+    foes:s=>living(s).filter(e=>!neutral(s,e)&&!e.hidden&&!e.reassembleAt),
+    aim(s,range){
+      const dir=direction(s);
+      const candidates=this.foes(s).filter(e=>dist(s,e)*1280<=range&&sight(s,s,e));
+      const chosen=candidates.find(e=>e.id===s.adv.target);
+      if(chosen)return chosen;
+      const forward=candidates.filter(e=>((e.x-s.x)*caveWidth*dir.x+(e.y-s.y)*caveHeight*dir.y)>=dist(s,e)*1280*.52);
+      return forward.sort((a,b)=>dist(s,a)-dist(s,b))[0]||freeAim(s,range/1280);
+    }
+  };
+  const api={grimProfile:(s,id,r)=>grim.profile(s,grim.catalog[id],r,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
   api.visualMove=id=>{
     if(id==='status_frenzy')return {kind:4,element:'arcane'};
     if(id==='wargolemOverheat')return {kind:9,element:'lightning'};

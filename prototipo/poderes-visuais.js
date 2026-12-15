@@ -48,6 +48,14 @@
   register('ward','retreat','skill_survival_sinal_retirada');
 
   function pose(id){
+    const d=globalThis.Grimorio?.actions[id];
+    if(d){
+      if(d.k===0)return [10,13,15,16,20].includes(d.i)?'heavy':[3,23,24].includes(d.i)?'guard':'sword';
+      if(d.k===1)return 'bow';
+      if(d.k===2)return 'arcana/skill_magic_'+({3:'ice_bind',6:'elemental_ward',8:'rajada_gelida',10:'lightning_chain',11:'toxic_cloud',13:'slowing_sigils',18:'lightning_chain',24:'chama_breve'}[d.i]||'fire_spark');
+      if(d.k===3)return 'sobrevivencia/skill_survival_'+({1:'instinto_sobrevivencia',3:'isca_improvisada',6:'sinal_retirada',10:'campo_seguro',18:'last_breath'}[d.i]||'kit_emergencia');
+      return 'oficio/skill_crafting_'+({1:'field_patch',3:'bomba_improvisada',5:'irrigador_portatil',15:'marca_eficiencia',20:'bomba_improvisada'}[d.i]||'quick_repair');
+    }
     if(survival?.moves[id])return "sobrevivencia/"+id;
     if(globalThis.OficioVisual?.actions[id])return 'oficio/'+id;
     if(magic?.spells[id])return 'arcana/'+id;

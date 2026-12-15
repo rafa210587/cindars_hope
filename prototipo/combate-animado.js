@@ -946,6 +946,7 @@
   function drawEffects(ctx,s,v,t,W,H,atlas,drawSprite){
     if(!s.adv)return;const f=frame(s,t);
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    globalThis.GrimorioEfeitos?.fields(ctx,s,W,H);
     if(s.adv.weaknessUntil>f.clock){
       const x=s.x*W+12,y=s.y*H-33+Math.sin(f.clock*4);
       stroke(ctx,'#452e55',4,[[x-4,y],[x,y+4],[x+4,y]]);
@@ -1003,6 +1004,7 @@
         ctx.save();ctx.translate(ev.tx*W,ev.ty*H);drawFallen([0,0]);ctx.restore();
       }
       if(age<0||age>(ev.projectile?3500:1150))continue;
+      if(ev.kind==='grim'||ev.kind==='grimPulse'){globalThis.GrimorioEfeitos?.draw(ctx,ev,age,W,H);continue;}
       const x=ev.x*W,y=ev.y*H-20,tx=ev.tx*W,ty=ev.ty*H-19;
       const family=element(ev.art||ev.kind,ev.element),col=palette[family];
       ctx.save();

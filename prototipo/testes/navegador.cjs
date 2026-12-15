@@ -499,6 +499,7 @@ async function verifyCombatViewer(){
 async function main(){
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);await load();
+  if(process.env.PROTO_GRIMORIO)return require('./grimorio-navegador.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});
   if(process.env.PROTO_ELENCO)return require('./elenco.cjs')({load,walk,evaluate,out,viewport,capture,click,label,until,sleep,errors});
   if(process.env.PROTO_ARTE_VAALARA)return require('./arte-vaalara.cjs')({evaluate,base,c,viewport,capture,click,label,until,sleep,load,errors,assert});
   if(process.env.PROTO_RURAL13==='1'){await require('./rural-13.cjs')({c,load,viewport,evaluate,click,label,press,walk,capture,until,stored,sleep,assert,errors,base,out});return;}
