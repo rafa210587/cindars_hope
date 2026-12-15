@@ -6,11 +6,11 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
  let total=0;
  if(!process.env.PROTO_SO_COMBATE)for(let i=0;i<5;i++)for(let r=1;r<=2;r++){
    let frames=0;
-   for(let first=1;first<=24;first+=3)frames+=await evaluate('(()=>{playing=false;t='+i+';rank='+r+';let frames=0;for(n='+first+';n<'+(first+3)+';n++){compare(rank);playing=false;for(facing=0;facing<8;facing++)for(age=0;age<duration();age+=125){paint();frames++}}facing=1;n=24;return frames})()');
+   for(let first=1;first<=24;first+=3)frames+=await evaluate('(()=>{playing=false;t='+i+';rank='+r+';let frames=0;for(n='+first+';n<'+(first+3)+';n++){compare(rank);playing=false;for(let dir=0;dir<8;dir++){facing=dir;for(age=0;age<duration();age+=125){paint();frames++}}}facing=1;n=24;return frames})()');
    assert(frames>=4608);total+=frames;
    console.log(i,r,frames);
  }
- if(!process.env.PROTO_SO_COMBATE)total+=await evaluate('(()=>{let frames=0;rank=3;n=24;for(t=0;t<5;t++){compare(3);playing=false;for(facing=0;facing<8;facing++)for(age=0;age<duration();age+=125){paint();frames++}}t=2;facing=1;return frames})()');
+ if(!process.env.PROTO_SO_COMBATE)total+=await evaluate('(()=>{let frames=0;rank=3;n=24;for(t=0;t<5;t++){compare(3);playing=false;for(let dir=0;dir<8;dir++){facing=dir;for(age=0;age<duration();age+=125){paint();frames++}}}t=2;facing=1;return frames})()');
  console.log('Quadros',total);
  await load();
  const arena=require('./grimorio-arena.cjs');
