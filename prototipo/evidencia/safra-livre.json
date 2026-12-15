@@ -1,0 +1,4276 @@
+[
+  {
+    "rota": "base",
+    "dias": 28,
+    "semente": "wheat",
+    "diario": [
+      {
+        "dia": 1,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 100,
+        "custos": 20,
+        "vigor": 70,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 2,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 3,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 4,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 80,
+        "custos": 40,
+        "vigor": 48,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 232
+      },
+      {
+        "dia": 5,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 232,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_carrot": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_carrot": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 64,
+        "fechamento": 286
+      },
+      {
+        "dia": 6,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 286
+      },
+      {
+        "dia": 7,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 438
+      },
+      {
+        "dia": 8,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 438,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 476
+      },
+      {
+        "dia": 9,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 476,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 476
+      },
+      {
+        "dia": 10,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 476,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 628
+      },
+      {
+        "dia": 11,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 628,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 666
+      },
+      {
+        "dia": 12,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 666,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 666
+      },
+      {
+        "dia": 13,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 666,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 818
+      },
+      {
+        "dia": 14,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 818,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 856
+      },
+      {
+        "dia": 15,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 856,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1008
+      },
+      {
+        "dia": 16,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1008,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1008
+      },
+      {
+        "dia": 17,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1008,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1046
+      },
+      {
+        "dia": 18,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1046,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1198
+      },
+      {
+        "dia": 19,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1198,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1198
+      },
+      {
+        "dia": 20,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1198,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1236
+      },
+      {
+        "dia": 21,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1236,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1388
+      },
+      {
+        "dia": 22,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1388,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1388
+      },
+      {
+        "dia": 23,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1388,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1426
+      },
+      {
+        "dia": 24,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1426,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1578
+      },
+      {
+        "dia": 25,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1578,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1578
+      },
+      {
+        "dia": 26,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 1578,
+        "custos": 0,
+        "vigor": 4,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1626
+      },
+      {
+        "dia": 27,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1626,
+        "custos": 0,
+        "vigor": 16,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1818
+      },
+      {
+        "dia": 28,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1818,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1818
+      }
+    ],
+    "ouro": 1818,
+    "dia": 29,
+    "estacao": "Brasa",
+    "obras": {},
+    "animais": [],
+    "totais": {
+      "custos": 410,
+      "remessa": 2128,
+      "sementes": 410,
+      "construcoes": 0,
+      "racao": 0,
+      "adocoes": 0,
+      "vigor": 806
+    },
+    "resumo": {
+      "capim": 0,
+      "racoes": 0,
+      "cortes": 0,
+      "madeiraEnviada": 0,
+      "madeirasCerca": 0,
+      "parcelas": 10,
+      "estoqueRacao": 5,
+      "liquido": 1718,
+      "porDia": 61.357142857142854,
+      "porVigor": 2.13151364764268
+    }
+  },
+  {
+    "rota": "intensivo",
+    "dias": 28,
+    "semente": "wheat",
+    "diario": [
+      {
+        "dia": 1,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 100,
+        "custos": 30,
+        "vigor": 84,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 70
+      },
+      {
+        "dia": 2,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 70,
+        "custos": 10,
+        "vigor": 38,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 60
+      },
+      {
+        "dia": 3,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 60,
+        "custos": 10,
+        "vigor": 42,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 50
+      },
+      {
+        "dia": 4,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 50,
+        "custos": 50,
+        "vigor": 66,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 240
+      },
+      {
+        "dia": 5,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 240,
+        "custos": 40,
+        "vigor": 38,
+        "colheita": {
+          "item_crop_carrot": 4,
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_carrot": 4,
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 112,
+        "fechamento": 312
+      },
+      {
+        "dia": 6,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 312,
+        "custos": 20,
+        "vigor": 62,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 340
+      },
+      {
+        "dia": 7,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 340,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 530
+      },
+      {
+        "dia": 8,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 530,
+        "custos": 40,
+        "vigor": 76,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 682
+      },
+      {
+        "dia": 9,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 682,
+        "custos": 20,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 8
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 8
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 96,
+        "fechamento": 758
+      },
+      {
+        "dia": 10,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 758,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 948
+      },
+      {
+        "dia": 11,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 948,
+        "custos": 40,
+        "vigor": 48,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1100
+      },
+      {
+        "dia": 12,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1100,
+        "custos": 20,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 8
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 8
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 96,
+        "fechamento": 1176
+      },
+      {
+        "dia": 13,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1176,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 1366
+      },
+      {
+        "dia": 14,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1366,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 24
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 24
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 288,
+        "fechamento": 1604
+      },
+      {
+        "dia": 15,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1604,
+        "custos": 50,
+        "vigor": 80,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 1794
+      },
+      {
+        "dia": 16,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1794,
+        "custos": 10,
+        "vigor": 4,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1784
+      },
+      {
+        "dia": 17,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1784,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 1974
+      },
+      {
+        "dia": 18,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1974,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 2164
+      },
+      {
+        "dia": 19,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 2164,
+        "custos": 10,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 2202
+      },
+      {
+        "dia": 20,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 2202,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 2392
+      },
+      {
+        "dia": 21,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 2392,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 2582
+      },
+      {
+        "dia": 22,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 2582,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 2620
+      },
+      {
+        "dia": 23,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 2620,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 2810
+      },
+      {
+        "dia": 24,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 2810,
+        "custos": 50,
+        "vigor": 84,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 3000
+      },
+      {
+        "dia": 25,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 3000,
+        "custos": 10,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 3038
+      },
+      {
+        "dia": 26,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 3038,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 3278
+      },
+      {
+        "dia": 27,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 3278,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {
+          "item_crop_wheat": 20
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 20
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 240,
+        "fechamento": 3518
+      },
+      {
+        "dia": 28,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 3518,
+        "custos": 0,
+        "vigor": 4,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 3566
+      }
+    ],
+    "ouro": 3566,
+    "dia": 29,
+    "estacao": "Brasa",
+    "obras": {},
+    "animais": [],
+    "totais": {
+      "custos": 870,
+      "remessa": 4336,
+      "sementes": 870,
+      "construcoes": 0,
+      "racao": 0,
+      "adocoes": 0,
+      "vigor": 1658
+    },
+    "resumo": {
+      "capim": 0,
+      "racoes": 0,
+      "cortes": 0,
+      "madeiraEnviada": 0,
+      "madeirasCerca": 0,
+      "parcelas": 22,
+      "estoqueRacao": 5,
+      "liquido": 3466,
+      "porDia": 123.78571428571429,
+      "porVigor": 2.0904704463208685
+    }
+  },
+  {
+    "rota": "pasto",
+    "dias": 28,
+    "semente": "wheat",
+    "diario": [
+      {
+        "dia": 1,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 100,
+        "custos": 20,
+        "vigor": 100,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 2,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 3,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 4,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 80,
+        "custos": 40,
+        "vigor": 48,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 232
+      },
+      {
+        "dia": 5,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 232,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_carrot": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_carrot": 4
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 64,
+        "fechamento": 286
+      },
+      {
+        "dia": 6,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 286
+      },
+      {
+        "dia": 7,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 438
+      },
+      {
+        "dia": 8,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 438,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 476
+      },
+      {
+        "dia": 9,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 476,
+        "custos": 400,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [
+          "Obra expansion"
+        ],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 76
+      },
+      {
+        "dia": 10,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 76,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [
+          "Entrega D11 expansion"
+        ],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 228
+      },
+      {
+        "dia": 11,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 228,
+        "custos": 30,
+        "vigor": 96,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 25,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 246
+      },
+      {
+        "dia": 12,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 246,
+        "custos": 0,
+        "vigor": 28,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 25,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 246
+      },
+      {
+        "dia": 13,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 246,
+        "custos": 40,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 25,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 398
+      },
+      {
+        "dia": 14,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 398,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 25,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 512
+      },
+      {
+        "dia": 15,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 512,
+        "custos": 40,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 25,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 664
+      },
+      {
+        "dia": 16,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 664,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 25,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 664
+      },
+      {
+        "dia": 17,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 664,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 25,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 778
+      },
+      {
+        "dia": 18,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 778,
+        "custos": 690,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [
+          "Obra barn"
+        ],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 1,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 280
+      },
+      {
+        "dia": 19,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 280,
+        "custos": 0,
+        "vigor": 28,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 1,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 280
+      },
+      {
+        "dia": 20,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 280,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [
+          "Entrega D21 barn"
+        ],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 1,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 394
+      },
+      {
+        "dia": 21,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 394,
+        "custos": 300,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [
+          "Adoção cow"
+        ],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 1,
+        "rebanho": 1,
+        "remessa": 192,
+        "fechamento": 286
+      },
+      {
+        "dia": 22,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 286,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 1,
+        "rebanho": 1,
+        "remessa": 0,
+        "fechamento": 286
+      },
+      {
+        "dia": 23,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 1,
+        "rebanho": 1,
+        "remessa": 144,
+        "fechamento": 400
+      },
+      {
+        "dia": 24,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 400,
+        "custos": 300,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [
+          "Adoção cow"
+        ],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 1,
+        "rebanho": 2,
+        "remessa": 192,
+        "fechamento": 292
+      },
+      {
+        "dia": 25,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 292,
+        "custos": 0,
+        "vigor": 28,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 1,
+        "rebanho": 2,
+        "remessa": 0,
+        "fechamento": 292
+      },
+      {
+        "dia": 26,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 292,
+        "custos": 0,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 1,
+        "rebanho": 2,
+        "remessa": 144,
+        "fechamento": 436
+      },
+      {
+        "dia": 27,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 436,
+        "custos": 0,
+        "vigor": 16,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16,
+          "item_animal_cow_milk": 1
+        },
+        "madeira": 1,
+        "rebanho": 2,
+        "remessa": 227,
+        "fechamento": 663
+      },
+      {
+        "dia": 28,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 663,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {
+          "item_animal_cow_milk_premium": 1
+        },
+        "madeira": 1,
+        "rebanho": 2,
+        "remessa": 53,
+        "fechamento": 716
+      }
+    ],
+    "ouro": 716,
+    "dia": 29,
+    "estacao": "Brasa",
+    "obras": {
+      "expansion": {
+        "inicio": 9,
+        "entrega": 11
+      },
+      "barn": {
+        "inicio": 18,
+        "entrega": 21
+      }
+    },
+    "animais": [
+      "animal_cow",
+      "animal_cow#2"
+    ],
+    "totais": {
+      "custos": 2080,
+      "remessa": 2696,
+      "sementes": 510,
+      "construcoes": 1050,
+      "racao": 0,
+      "adocoes": 520,
+      "vigor": 1088
+    },
+    "resumo": {
+      "capim": 13,
+      "racoes": 0,
+      "cortes": 2,
+      "madeiraEnviada": 0,
+      "madeirasCerca": 5,
+      "parcelas": 14,
+      "estoqueRacao": 5,
+      "liquido": 616,
+      "porDia": 22,
+      "porVigor": 0.5661764705882353
+    }
+  },
+  {
+    "rota": "racao",
+    "dias": 28,
+    "semente": "wheat",
+    "diario": [
+      {
+        "dia": 1,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 100,
+        "custos": 20,
+        "vigor": 96,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 2,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 3,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 4,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 80,
+        "custos": 40,
+        "vigor": 48,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 232
+      },
+      {
+        "dia": 5,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 232,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_carrot": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_carrot": 4
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 64,
+        "fechamento": 286
+      },
+      {
+        "dia": 6,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 286
+      },
+      {
+        "dia": 7,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 438
+      },
+      {
+        "dia": 8,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 438,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 476
+      },
+      {
+        "dia": 9,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 476,
+        "custos": 400,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [
+          "Obra expansion"
+        ],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 76
+      },
+      {
+        "dia": 10,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 76,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [
+          "Entrega D11 expansion"
+        ],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 228
+      },
+      {
+        "dia": 11,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 228,
+        "custos": 30,
+        "vigor": 74,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 24,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 246
+      },
+      {
+        "dia": 12,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 246,
+        "custos": 0,
+        "vigor": 28,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 24,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 246
+      },
+      {
+        "dia": 13,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 246,
+        "custos": 40,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 24,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 398
+      },
+      {
+        "dia": 14,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 398,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 24,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 512
+      },
+      {
+        "dia": 15,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 512,
+        "custos": 40,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 24,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 664
+      },
+      {
+        "dia": 16,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 664,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 24,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 664
+      },
+      {
+        "dia": 17,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 664,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 24,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 778
+      },
+      {
+        "dia": 18,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 778,
+        "custos": 690,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [
+          "Obra barn"
+        ],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 280
+      },
+      {
+        "dia": 19,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 280,
+        "custos": 0,
+        "vigor": 28,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 280
+      },
+      {
+        "dia": 20,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 280,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [
+          "Entrega D21 barn"
+        ],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 394
+      },
+      {
+        "dia": 21,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 394,
+        "custos": 300,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [
+          "Adoção cow"
+        ],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 1,
+        "remessa": 192,
+        "fechamento": 286
+      },
+      {
+        "dia": 22,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 286,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 1,
+        "remessa": 0,
+        "fechamento": 286
+      },
+      {
+        "dia": 23,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 0,
+        "rebanho": 1,
+        "remessa": 144,
+        "fechamento": 400
+      },
+      {
+        "dia": 24,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 400,
+        "custos": 300,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [
+          "Adoção cow"
+        ],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 2,
+        "remessa": 192,
+        "fechamento": 292
+      },
+      {
+        "dia": 25,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 292,
+        "custos": 5,
+        "vigor": 28,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 2,
+        "remessa": 0,
+        "fechamento": 287
+      },
+      {
+        "dia": 26,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 287,
+        "custos": 0,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 0,
+        "rebanho": 2,
+        "remessa": 144,
+        "fechamento": 431
+      },
+      {
+        "dia": 27,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 431,
+        "custos": 5,
+        "vigor": 16,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16,
+          "item_animal_cow_milk": 1
+        },
+        "madeira": 0,
+        "rebanho": 2,
+        "remessa": 227,
+        "fechamento": 653
+      },
+      {
+        "dia": 28,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 653,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {
+          "item_animal_cow_milk_premium": 1
+        },
+        "madeira": 0,
+        "rebanho": 2,
+        "remessa": 53,
+        "fechamento": 706
+      }
+    ],
+    "ouro": 706,
+    "dia": 29,
+    "estacao": "Brasa",
+    "obras": {
+      "expansion": {
+        "inicio": 9,
+        "entrega": 11
+      },
+      "barn": {
+        "inicio": 18,
+        "entrega": 21
+      }
+    },
+    "animais": [
+      "animal_cow",
+      "animal_cow#2"
+    ],
+    "totais": {
+      "custos": 2090,
+      "remessa": 2696,
+      "sementes": 510,
+      "construcoes": 1050,
+      "racao": 10,
+      "adocoes": 520,
+      "vigor": 1062
+    },
+    "resumo": {
+      "capim": 0,
+      "racoes": 13,
+      "cortes": 0,
+      "madeiraEnviada": 0,
+      "madeirasCerca": 0,
+      "parcelas": 14,
+      "estoqueRacao": 2,
+      "liquido": 606,
+      "porDia": 21.642857142857142,
+      "porVigor": 0.5706214689265536
+    }
+  },
+  {
+    "rota": "expansion",
+    "dias": 28,
+    "semente": "wheat",
+    "diario": [
+      {
+        "dia": 1,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 100,
+        "custos": 20,
+        "vigor": 96,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 2,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 3,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 4,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 80,
+        "custos": 40,
+        "vigor": 48,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 232
+      },
+      {
+        "dia": 5,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 232,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_carrot": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_carrot": 4
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 64,
+        "fechamento": 286
+      },
+      {
+        "dia": 6,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 286
+      },
+      {
+        "dia": 7,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 438
+      },
+      {
+        "dia": 8,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 438,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 16,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 476
+      },
+      {
+        "dia": 9,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 476,
+        "custos": 400,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [
+          "Obra expansion"
+        ],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 76
+      },
+      {
+        "dia": 10,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 76,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [
+          "Entrega D11 expansion"
+        ],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 228
+      },
+      {
+        "dia": 11,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 228,
+        "custos": 30,
+        "vigor": 32,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 246
+      },
+      {
+        "dia": 12,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 246,
+        "custos": 0,
+        "vigor": 28,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 246
+      },
+      {
+        "dia": 13,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 246,
+        "custos": 40,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 398
+      },
+      {
+        "dia": 14,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 398,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 512
+      },
+      {
+        "dia": 15,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 512,
+        "custos": 40,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 664
+      },
+      {
+        "dia": 16,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 664,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 664
+      },
+      {
+        "dia": 17,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 664,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 778
+      },
+      {
+        "dia": 18,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 778,
+        "custos": 40,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 930
+      },
+      {
+        "dia": 19,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 930,
+        "custos": 0,
+        "vigor": 28,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 930
+      },
+      {
+        "dia": 20,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 930,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 1044
+      },
+      {
+        "dia": 21,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1044,
+        "custos": 40,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1196
+      },
+      {
+        "dia": 22,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1196,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1196
+      },
+      {
+        "dia": 23,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1196,
+        "custos": 30,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 1310
+      },
+      {
+        "dia": 24,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1310,
+        "custos": 40,
+        "vigor": 60,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1462
+      },
+      {
+        "dia": 25,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1462,
+        "custos": 0,
+        "vigor": 28,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1462
+      },
+      {
+        "dia": 26,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 1462,
+        "custos": 0,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_wheat": 12
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 12
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 144,
+        "fechamento": 1606
+      },
+      {
+        "dia": 27,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1606,
+        "custos": 0,
+        "vigor": 16,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1798
+      },
+      {
+        "dia": 28,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1798,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1798
+      }
+    ],
+    "ouro": 1798,
+    "dia": 29,
+    "estacao": "Brasa",
+    "obras": {
+      "expansion": {
+        "inicio": 9,
+        "entrega": 11
+      }
+    },
+    "animais": [],
+    "totais": {
+      "custos": 910,
+      "remessa": 2608,
+      "sementes": 510,
+      "construcoes": 400,
+      "racao": 0,
+      "adocoes": 0,
+      "vigor": 1020
+    },
+    "resumo": {
+      "capim": 0,
+      "racoes": 0,
+      "cortes": 0,
+      "madeiraEnviada": 0,
+      "madeirasCerca": 0,
+      "parcelas": 14,
+      "estoqueRacao": 5,
+      "liquido": 1698,
+      "porDia": 60.642857142857146,
+      "porVigor": 1.6647058823529413
+    }
+  },
+  {
+    "rota": "greenhouse",
+    "dias": 28,
+    "semente": "wheat",
+    "diario": [
+      {
+        "dia": 1,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 100,
+        "custos": 20,
+        "vigor": 100,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 18,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 2,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 60,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 38,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 3,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 60,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 58,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 4,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 80,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 232
+      },
+      {
+        "dia": 5,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 232,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_carrot": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_carrot": 4
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 64,
+        "fechamento": 286
+      },
+      {
+        "dia": 6,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 286
+      },
+      {
+        "dia": 7,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 438
+      },
+      {
+        "dia": 8,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 438,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 476
+      },
+      {
+        "dia": 9,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 476,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 476
+      },
+      {
+        "dia": 10,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 476,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 628
+      },
+      {
+        "dia": 11,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 628,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 666
+      },
+      {
+        "dia": 12,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 666,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 666
+      },
+      {
+        "dia": 13,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 666,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 818
+      },
+      {
+        "dia": 14,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 818,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 856
+      },
+      {
+        "dia": 15,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 856,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1008
+      },
+      {
+        "dia": 16,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1008,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1008
+      },
+      {
+        "dia": 17,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1008,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1046
+      },
+      {
+        "dia": 18,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1046,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1198
+      },
+      {
+        "dia": 19,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1198,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1198
+      },
+      {
+        "dia": 20,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1198,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1236
+      },
+      {
+        "dia": 21,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1236,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1388
+      },
+      {
+        "dia": 22,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1388,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1388
+      },
+      {
+        "dia": 23,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1388,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1426
+      },
+      {
+        "dia": 24,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1426,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1578
+      },
+      {
+        "dia": 25,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1578,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1578
+      },
+      {
+        "dia": 26,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 1578,
+        "custos": 0,
+        "vigor": 4,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1626
+      },
+      {
+        "dia": 27,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1626,
+        "custos": 0,
+        "vigor": 16,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1818
+      },
+      {
+        "dia": 28,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1818,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 60,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1818
+      }
+    ],
+    "ouro": 1818,
+    "dia": 29,
+    "estacao": "Brasa",
+    "obras": {},
+    "animais": [],
+    "totais": {
+      "custos": 410,
+      "remessa": 2128,
+      "sementes": 410,
+      "construcoes": 0,
+      "racao": 0,
+      "adocoes": 0,
+      "vigor": 920
+    },
+    "resumo": {
+      "capim": 0,
+      "racoes": 0,
+      "cortes": 0,
+      "madeiraEnviada": 0,
+      "madeirasCerca": 0,
+      "parcelas": 10,
+      "estoqueRacao": 5,
+      "liquido": 1718,
+      "porDia": 61.357142857142854,
+      "porVigor": 1.867391304347826
+    }
+  },
+  {
+    "rota": "mudas",
+    "dias": 28,
+    "semente": "wheat",
+    "diario": [
+      {
+        "dia": 1,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 100,
+        "custos": 56,
+        "vigor": 97,
+        "colheita": {},
+        "eventos": [],
+        "envio": {
+          "item_material_wood": 12
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 36,
+        "fechamento": 80
+      },
+      {
+        "dia": 2,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 3,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 80,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 80
+      },
+      {
+        "dia": 4,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 80,
+        "custos": 40,
+        "vigor": 48,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 232
+      },
+      {
+        "dia": 5,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 232,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_carrot": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_carrot": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 64,
+        "fechamento": 286
+      },
+      {
+        "dia": 6,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 286
+      },
+      {
+        "dia": 7,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 286,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 438
+      },
+      {
+        "dia": 8,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 438,
+        "custos": 10,
+        "vigor": 64,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_material_wood": 24,
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 120,
+        "fechamento": 548
+      },
+      {
+        "dia": 9,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 548,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 548
+      },
+      {
+        "dia": 10,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 548,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 700
+      },
+      {
+        "dia": 11,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 700,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 738
+      },
+      {
+        "dia": 12,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 738,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 738
+      },
+      {
+        "dia": 13,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 738,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 890
+      },
+      {
+        "dia": 14,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 890,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 928
+      },
+      {
+        "dia": 15,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 928,
+        "custos": 40,
+        "vigor": 88,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_material_wood": 24,
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 264,
+        "fechamento": 1152
+      },
+      {
+        "dia": 16,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1152,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1152
+      },
+      {
+        "dia": 17,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1152,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1190
+      },
+      {
+        "dia": 18,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1190,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1342
+      },
+      {
+        "dia": 19,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1342,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1342
+      },
+      {
+        "dia": 20,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1342,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1380
+      },
+      {
+        "dia": 21,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1380,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1532
+      },
+      {
+        "dia": 22,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1532,
+        "custos": 0,
+        "vigor": 36,
+        "colheita": {},
+        "eventos": [],
+        "envio": {
+          "item_material_wood": 24
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 72,
+        "fechamento": 1604
+      },
+      {
+        "dia": 23,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1604,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1642
+      },
+      {
+        "dia": 24,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1642,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1794
+      },
+      {
+        "dia": 25,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1794,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1794
+      },
+      {
+        "dia": 26,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 1794,
+        "custos": 0,
+        "vigor": 4,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1842
+      },
+      {
+        "dia": 27,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1842,
+        "custos": 0,
+        "vigor": 16,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 2034
+      },
+      {
+        "dia": 28,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 2034,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 2034
+      }
+    ],
+    "ouro": 2034,
+    "dia": 29,
+    "estacao": "Brasa",
+    "obras": {},
+    "animais": [],
+    "totais": {
+      "custos": 446,
+      "remessa": 2380,
+      "sementes": 410,
+      "construcoes": 0,
+      "racao": 0,
+      "adocoes": 0,
+      "vigor": 941,
+      "mudas": 36
+    },
+    "resumo": {
+      "capim": 0,
+      "racoes": 0,
+      "cortes": 21,
+      "madeiraEnviada": 84,
+      "madeirasCerca": 0,
+      "parcelas": 10,
+      "estoqueRacao": 5,
+      "liquido": 1934,
+      "porDia": 69.07142857142857,
+      "porVigor": 2.055260361317747
+    }
+  },
+  {
+    "rota": "madeira",
+    "dias": 28,
+    "semente": "wheat",
+    "diario": [
+      {
+        "dia": 1,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 100,
+        "custos": 20,
+        "vigor": 88,
+        "colheita": {},
+        "eventos": [],
+        "envio": {
+          "item_material_wood": 12
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 36,
+        "fechamento": 116
+      },
+      {
+        "dia": 2,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 116,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 116
+      },
+      {
+        "dia": 3,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 116,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 116
+      },
+      {
+        "dia": 4,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 116,
+        "custos": 40,
+        "vigor": 48,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 268
+      },
+      {
+        "dia": 5,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 268,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_carrot": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_carrot": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 64,
+        "fechamento": 322
+      },
+      {
+        "dia": 6,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 322,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 322
+      },
+      {
+        "dia": 7,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 322,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 474
+      },
+      {
+        "dia": 8,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 474,
+        "custos": 10,
+        "vigor": 46,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_material_wood": 12,
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 84,
+        "fechamento": 548
+      },
+      {
+        "dia": 9,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 548,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 548
+      },
+      {
+        "dia": 10,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 548,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 700
+      },
+      {
+        "dia": 11,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 700,
+        "custos": 10,
+        "vigor": 12,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 738
+      },
+      {
+        "dia": 12,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 738,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 738
+      },
+      {
+        "dia": 13,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 738,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 890
+      },
+      {
+        "dia": 14,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 890,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 928
+      },
+      {
+        "dia": 15,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 928,
+        "custos": 40,
+        "vigor": 70,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_material_wood": 12,
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 228,
+        "fechamento": 1116
+      },
+      {
+        "dia": 16,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1116,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1116
+      },
+      {
+        "dia": 17,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1116,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1154
+      },
+      {
+        "dia": 18,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1154,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1306
+      },
+      {
+        "dia": 19,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1306,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1306
+      },
+      {
+        "dia": 20,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1306,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1344
+      },
+      {
+        "dia": 21,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1344,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1496
+      },
+      {
+        "dia": 22,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1496,
+        "custos": 0,
+        "vigor": 18,
+        "colheita": {},
+        "eventos": [],
+        "envio": {
+          "item_material_wood": 12
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 36,
+        "fechamento": 1532
+      },
+      {
+        "dia": 23,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1532,
+        "custos": 10,
+        "vigor": 28,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1570
+      },
+      {
+        "dia": 24,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1570,
+        "custos": 40,
+        "vigor": 52,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1722
+      },
+      {
+        "dia": 25,
+        "estacao": "Semeio",
+        "clima": "Nublado",
+        "abertura": 1722,
+        "custos": 0,
+        "vigor": 20,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1722
+      },
+      {
+        "dia": 26,
+        "estacao": "Semeio",
+        "clima": "Tempestade",
+        "abertura": 1722,
+        "custos": 0,
+        "vigor": 4,
+        "colheita": {
+          "item_crop_wheat": 4
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 4
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 48,
+        "fechamento": 1770
+      },
+      {
+        "dia": 27,
+        "estacao": "Semeio",
+        "clima": "Chuva",
+        "abertura": 1770,
+        "custos": 0,
+        "vigor": 16,
+        "colheita": {
+          "item_crop_wheat": 16
+        },
+        "eventos": [],
+        "envio": {
+          "item_crop_wheat": 16
+        },
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 192,
+        "fechamento": 1962
+      },
+      {
+        "dia": 28,
+        "estacao": "Semeio",
+        "clima": "Sol",
+        "abertura": 1962,
+        "custos": 0,
+        "vigor": 0,
+        "colheita": {},
+        "eventos": [],
+        "envio": {},
+        "madeira": 0,
+        "rebanho": 0,
+        "remessa": 0,
+        "fechamento": 1962
+      }
+    ],
+    "ouro": 1962,
+    "dia": 29,
+    "estacao": "Brasa",
+    "obras": {},
+    "animais": [],
+    "totais": {
+      "custos": 410,
+      "remessa": 2272,
+      "sementes": 410,
+      "construcoes": 0,
+      "racao": 0,
+      "adocoes": 0,
+      "vigor": 878
+    },
+    "resumo": {
+      "capim": 0,
+      "racoes": 0,
+      "cortes": 12,
+      "madeiraEnviada": 48,
+      "madeirasCerca": 0,
+      "parcelas": 10,
+      "estoqueRacao": 5,
+      "liquido": 1862,
+      "porDia": 66.5,
+      "porVigor": 2.120728929384966
+    }
+  }
+]

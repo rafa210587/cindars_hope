@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vale Sul · Estudo da propriedade</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f0df;color:#173e34;margin:0;font:16px/1.45 system-ui}main{max-width:1180px;margin:auto;padding:3vw}h1,h2,p{margin:0 0 .65em}h1,h2{font-family:Georgia;font-weight:500}h1{font-size:clamp(35px,5vw,64px);line-height:1.1}header{font-size:12px;text-transform:uppercase;letter-spacing:3px;color:#87643b;margin:0 0 16px}section{display:grid;grid-template-columns:2.6fr 1fr;gap:25px}#map{display:grid;grid-template:repeat(24,1fr)/repeat(32,1fr);aspect-ratio:16/9;background-color:#bacc8c;background-image:linear-gradient(to right,#44593030 1px,transparent 1px),linear-gradient(#44593030 1px,transparent 1px);background-size:3.125% 4.16666667%;border:5px solid #335a3b;overflow:hidden}button{font:inherit;cursor:pointer;color:inherit}#map button{padding:0;background:var(--paint);border:1px solid #25402f77;color:#fffbed;line-height:1.1;font-size:clamp(9px,1.2vw,16px);font-weight:700}#map button:focus,#map button:hover,#map button[aria-pressed=true]{outline:3px solid #fff1a6;outline-offset:-3px;z-index:2}.road{background:#e7c380}aside{background:#153e34;color:#f5edcd;padding:22px}#tag{font-size:13px;color:#ffcf81;display:block;margin-bottom:12px}aside h2{font-size:29px}#links{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 20px}#links button{border:1px solid #456b49;border-radius:8px;padding:5px 10px;background:transparent;font-size:14px}#links button[aria-pressed=true]{background:#264936;color:white}footer{border-top:1px solid #b9b49d;padding-top:18px}select{font:inherit;padding:5px}strong{font-size:22px}small{display:block} @media(max-width:760px){section{display:block}#map button{font-size:10px}aside{min-height:170px}#map{aspect-ratio:1.48}main{padding:14px}}
+</style><main><header>Vaalara · Estudo de implantação · V7 a V10</header>
+<h1>Vale Sul</h1><p>↑ Volta à sede pela estrada central · 32 × 24 células · Selecione uma instalação para consultar o custo e o uso.</p>
+<section><div id="map"></div><aside aria-live="polite"><span id="tag"></span><h2 id="title"></h2><p id="price"></p><div id="use"></div></aside></section><div id="links"></div>
+<footer><h2>Quantas vezes voltar à água?</h2>
+<label>Lavoura <select id="plots"><option value="436">22 canteiros</option><option value="212">10 canteiros</option></select></label>
+<label> Regador <select id="capacity"><option>5</option><option selected>10</option><option>20</option><option>35</option><option>50</option></select></label>
+<p><strong id="result"></strong></p><small>Estimativa com o regador cheio no primeiro dia e o consumo observado em Semeio. Sem aspersores ou ajuda. As vias em areia são de uso comum. A planta é um estudo, sem alteração da partida.</small></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const lots=[
+['Moinho',2,2,4,4,'#916136','480 ouro · 20 madeiras · 10 pedras','Quatro postos para moagem. Três noites de obra.'],
+['Galpão',8,2,6,5,'#a5513d','900 ouro · 30 madeiras · 12 pedras','Seis bases de máquinas. Reserve o custo das máquinas à parte. Três noites.'],
+['Estábulo',18,2,5,4,'#754831','1.200 ouro · 36 madeiras · 14 pedras','Inclui montaria. Uma ração no primeiro passeio do dia. Quatro noites.'],
+['Viveiro',24,2,6,4,'#287177','720 ouro · 12 madeiras · 24 pedras','De dois a seis peixes da mesma espécie. Quatro noites.'],
+['Apiário',2,11,4,1,'#955621','240 ouro e 8 madeiras por caixa','Até quatro caixas independentes. Reserve flores na vizinhança. Uma noite por caixa.'],
+['Composteira',12,11,2,1,'#65422f','120 ouro · 6 madeiras','Um lote por vez. Uma noite.'],
+['Forragem',19,11,8,4,'#628344','Acesso livre','32 células de corte. O rebanho permanece nos piquetes da sede.'],
+['Pomar',1,18,13,5,'#39724b','Acesso livre','Sugestão de plantio. Reserve espaço para as copas e para colher.'],
+['Mirante',18,18,12,5,'#726084','1.800 ouro · 30 madeiras','Ampliação opcional de 60 células brutas. Três noites.'],
+['Água',10,13,1,1,'#185e7c','Acesso livre','Fonte para regador e conexão da bomba. Reserve a célula ao sul.']];
+function place(e,x,y,w,h){e.style.gridArea=(1+y)+' / '+(1+x)+' / span '+h+' / span '+w;$('map').append(e)}
+for(const r of [[15,0,2,24],[0,8,32,2],[0,16,32,2]]){let e=document.createElement('div');e.className='road';place(e,...r)}
+function choose(i){const [name,x,y,w,h,color,p,u]=lots[i];$('title').textContent=name;$('price').textContent=p;$('use').textContent=u;$('tag').textContent=w+' × '+h+' · coluna '+x+' · linha '+y;document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.id===i)))}
+lots.forEach(([name,x,y,w,h,color],i)=>{for(const map of [true,false]){const b=document.createElement('button');b.dataset.id=i;b.textContent=map?(w<4||innerWidth<640?i+1:name):(i+1)+' '+name;b.setAttribute('aria-label',name);b.onclick=()=>choose(i);b.style.setProperty('--paint',color);if(map)place(b,x,y,w,h);else $('links').append(b)}});choose(1);
+function update(){const n=+$('plots').value,c=+$('capacity').value,refills=Math.ceil(n/c)-1;$('result').textContent=refills+' recargas em 28 dias · '+(Math.ceil(n/5)-1-refills)+' a menos que no nível inicial'}
+$('plots').onchange=$('capacity').onchange=update;update();
+</script></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Livro de safras · Fazenda de Vaalara</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;background:#12221d;color:#f4e8c9;padding:clamp(14px,4vw,46px);font:16px/1.5 system-ui}
+a,b,small{color:#f3c76f}a{float:right}h1,h2{font-family:Georgia,serif;line-height:1.05}h1{font-size:clamp(32px,6vw,60px);margin:22px 0 10px}p{color:#d0dbc8}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0}button,select{background:#233b31;color:#faedcf;border:1px solid #55705a;border-radius:7px;padding:11px 15px;font:inherit;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#f1c26e;color:#16261f}section{display:grid;grid-template-columns:1fr 1fr;gap:22px}img,video{width:100%;border-radius:10px;image-rendering:pixelated}small{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}#rows{overflow:auto;max-height:450px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:9px;border-bottom:1px solid #335243}th{position:sticky;top:0;background:#233b31}canvas{width:100%;margin-top:10px}strong{font-size:1.35rem;display:block}label{display:block;margin:16px 0 5px}#figures{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}#figures div{min-width:85px}#note{min-height:3em}@media(max-width:740px){section{grid-template-columns:1fr}nav button{padding:10px}h2{margin:5px 0}}
+</style>
+<a href="../">Jogar ↗</a><small>Vaalara · Fazenda</small>
+<h1>Livro de safras</h1>
+<p>55 rotas com 100 de ouro inicial. Os dias foram simulados com ações do jogo e trajetos abreviados. Os vídeos mostram partidas de teste separadas.</p>
+<nav id="nav"></nav>
+<section><div><small id="version"></small><h2 id="title"></h2><div id="media"></div></div>
+<div><label for="route">Campanha</label><select id="route"></select><div id="figures"></div><canvas width="780" height="260" id="chart" aria-label="Saldo após cada noite"></canvas><p id="note"></p></div></section>
+<a id="source">Diário em JSON</a><h2>Fechamento diário</h2>
+<div id="rows"><table><thead><tr><th>Dia</th><th>Estação</th><th>Clima</th><th>Abertura</th><th>Gastos</th><th>Recebido</th><th>Saldo</th><th>Vigor gasto</th><th>Ações</th></tr></thead><tbody id="days"></tbody></table></div>
+<script>
+const stages=[
+ ['Ferramentas e água','rega','rega','O regador de cobre reduziu de 87 para 51 as recargas na rota com 22 canteiros.'],
+ ['Animais e inverno','afago','','Compare ração e pasto com o mesmo número de vacas. O Gelo exige reserva de forragem.',7],
+ ['Obras e Vale Sul','vale-sul','cavalo','Os cenários de nível III cobrem dois anos. Compare construções no mesmo horizonte.'],
+ ['Pomar e abelhas','apiario','apiario','A primeira estação inclui o investimento nas mudas e colmeia.'],
+ ['Indústria rural','industria','industria','O viveiro superou a pesca crua no dia 66. A manteiga ultrapassou o leite no dia 93.'],
+ ['Traçado e mudanças','arrasto','arrasto','O mirante abriu no dia 40. Sem novas lavouras, a área adicional não gerou receita.'],
+ ['Casa e ambientes','jantar','jantar','A cozinha chegou no dia 19, a despensa no 40, a suíte no 45 e a varanda no 49.'],
+ ['Encomendas e feira','encomenda','','A rota anual pagou 116 de prêmio em 12 contratos.'],
+ ['Orquídea e mariposa','floracao','mariposa','A rota sem sobra colheu 32 flores e usou 76 regas a menos que a estufa convencional.']
+];
+const el=id=>document.getElementById(id),fmt=n=>n.toLocaleString('pt-BR');
+let current=0;
+function render(r){
+ const a=r.resumo,ds=r.diario;
+ el('figures').replaceChildren();
+ for(const [label,n] of [['Ouro final',a.ouro],['Gastos',a.custos],['Regas',a.regas],['Recargas',a.recargas]]){
+  const d=document.createElement('div'),b=document.createElement('strong');b.textContent=fmt(n);d.append(label,b);el('figures').append(d);
+ }
+ const g=el('chart').getContext('2d'),max=Math.max(...ds.map(d=>d.fechamento),100);
+ g.clearRect(0,0,780,260);g.strokeStyle='#46634f';g.lineWidth=1;g.font='21px system-ui';g.fillStyle='#b8c5a9';
+ for(let i=0;i<=4;i++){let x=16+i*185;g.beginPath();g.moveTo(x,15);g.lineTo(x,215);g.stroke();g.fillText('D'+Math.round(i*ds.length/4),x-14,246);}
+ g.strokeStyle='#ffca68';g.lineWidth=4;g.beginPath();g.moveTo(16,215-190*100/max);ds.forEach(d=>g.lineTo(16+740*d.dia/ds.length,215-190*d.fechamento/max));g.stroke();
+ el('days').replaceChildren();el('rows').scrollTop=0;
+ for(const d of ds){const row=el('days').insertRow();for(const k of ['dia','estacao','clima','abertura','custos','remessa','fechamento','vigor','acoes'])row.insertCell().textContent=fmt(d[k]);}
+}
+async function select(i){
+ const [title,pic,movie,note,n=i+5]=stages[i];current=i;
+ [...el('nav').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ el('title').textContent=title;el('version').textContent='Etapa '+(i+5);el('note').textContent=note;
+ const media=document.createElement(movie?'video':'img'),path='v'+n+'-'+pic+'.webp';
+ if(movie){media.controls=true;media.muted=true;media.loop=true;media.playsInline=true;media.poster=path;media.src='terreno-v'+n+'-'+movie+'.webm';}else{media.src=path;media.alt=title;}
+ el('media').replaceChildren(media);
+ const src='safras-progressivas/v'+(i+5)+'.json';el('source').href=src;
+ const {rotas}=await (await fetch(src)).json();if(current!==i)return;
+ el('route').replaceChildren(...rotas.map(({resumo:a},j)=>new Option(a.nome+' · '+a.dias+' dias',j)));
+ el('route').onchange=()=>render(rotas[el('route').selectedIndex]);el('route').selectedIndex=rotas.length-1;el('route').onchange();
+}
+stages.forEach((_,i)=>{const b=document.createElement('button');b.textContent='V'+(5+i);b.onclick=()=>select(i);el('nav').append(b);});
+select(8).catch(()=>el('note').textContent='Abra a página pelo servidor do jogo para consultar os diários.');
+</script>
+</html>

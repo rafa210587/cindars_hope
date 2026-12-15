@@ -1,0 +1,3670 @@
+{
+  "etapa": 5,
+  "metodo": "Node · Estado.novo e despacho de ações. Compras pagas, caminhadas abreviadas. Distância mínima entre canteiros externos e píer em pixels lógicos, ida e volta. Horas acordado medem o relógio simulado e excluem deslocamentos e tempo humano. Recarga do save em memória a cada 28 noites.",
+  "rotas": [
+    {
+      "resumo": {
+        "nome": "base",
+        "dias": 28,
+        "abertura": 100,
+        "ouro": 1818,
+        "parcelas": 10,
+        "custos": 410,
+        "remessas": 2128,
+        "vigor": 806,
+        "regas": 212,
+        "recargas": 42,
+        "distanciaMinimaPier": 32920,
+        "acoes": 863,
+        "horasAcordado": 16
+      },
+      "obras": {},
+      "gastos": {
+        "custos": 410,
+        "remessa": 2128,
+        "sementes": 410,
+        "construcoes": 0,
+        "racao": 0,
+        "adocoes": 0,
+        "vigor": 806
+      },
+      "diario": [
+        {
+          "dia": 1,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 100,
+          "custos": 20,
+          "vigor": 70,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 872,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 80,
+          "acoes": 47,
+          "contagem": {
+            "v:plots:till": 10,
+            "v:plots:seed:item_seed_carrot": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 1,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 4,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 2,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 80,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 80,
+          "acoes": 23,
+          "contagem": {
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 3,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 80,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 80,
+          "acoes": 23,
+          "contagem": {
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 4,
+          "estacao": "Semeio",
+          "clima": "Tempestade",
+          "abertura": 80,
+          "custos": 40,
+          "vigor": 48,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1532,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 232,
+          "acoes": 47,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 2,
+            "v:plots:water": 8,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 5,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 232,
+          "custos": 10,
+          "vigor": 12,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_carrot": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_carrot": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 64,
+          "fechamento": 286,
+          "acoes": 21,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 2,
+            "v:plots:next": 10,
+            "v:shipping:put:item_crop_carrot:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 6,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 286,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 286,
+          "acoes": 23,
+          "contagem": {
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 7,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 286,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 438,
+          "acoes": 49,
+          "contagem": {
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 8,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 438,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 476,
+          "acoes": 31,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 9,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 476,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 476,
+          "acoes": 23,
+          "contagem": {
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 10,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 476,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 628,
+          "acoes": 49,
+          "contagem": {
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 11,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 628,
+          "custos": 10,
+          "vigor": 12,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 932,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 666,
+          "acoes": 22,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:water:fill": 1,
+            "v:plots:water": 2,
+            "v:plots:next": 10,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 12,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 666,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 666,
+          "acoes": 23,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 2,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 13,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 666,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 818,
+          "acoes": 49,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 14,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 818,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 856,
+          "acoes": 31,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 15,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 856,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 1008,
+          "acoes": 49,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 16,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 1008,
+          "custos": 0,
+          "vigor": 0,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 1008,
+          "acoes": 11,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 17,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1008,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 1046,
+          "acoes": 31,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 18,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1046,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 1198,
+          "acoes": 49,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 19,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1198,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 1198,
+          "acoes": 23,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 2,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 20,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1198,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 1236,
+          "acoes": 31,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 21,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1236,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 1388,
+          "acoes": 49,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 22,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 1388,
+          "custos": 0,
+          "vigor": 0,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 1388,
+          "acoes": 11,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 23,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1388,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 1426,
+          "acoes": 31,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 24,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1426,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 1578,
+          "acoes": 49,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 25,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1578,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1413,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 1578,
+          "acoes": 23,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 2,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 26,
+          "estacao": "Semeio",
+          "clima": "Tempestade",
+          "abertura": 1578,
+          "custos": 0,
+          "vigor": 4,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 48,
+          "fechamento": 1626,
+          "acoes": 14,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:plots:next": 10,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 27,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 1626,
+          "custos": 0,
+          "vigor": 16,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 192,
+          "fechamento": 1818,
+          "acoes": 20,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 28,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1818,
+          "custos": 0,
+          "vigor": 0,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 1818,
+          "acoes": 11,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        }
+      ]
+    },
+    {
+      "resumo": {
+        "nome": "base-cobre",
+        "dias": 28,
+        "abertura": 100,
+        "ouro": 1598,
+        "parcelas": 10,
+        "custos": 630,
+        "remessas": 2128,
+        "vigor": 806,
+        "regas": 212,
+        "recargas": 26,
+        "distanciaMinimaPier": 20372,
+        "acoes": 848,
+        "horasAcordado": 16,
+        "pedido": 6
+      },
+      "obras": {},
+      "gastos": {
+        "custos": 630,
+        "remessa": 2128,
+        "sementes": 410,
+        "construcoes": 0,
+        "racao": 0,
+        "adocoes": 0,
+        "vigor": 806,
+        "ferramentas": 220
+      },
+      "diario": [
+        {
+          "dia": 1,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 100,
+          "custos": 20,
+          "vigor": 70,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 872,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 80,
+          "acoes": 47,
+          "contagem": {
+            "v:plots:till": 10,
+            "v:plots:seed:item_seed_carrot": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 1,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 4,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 2,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 80,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 80,
+          "acoes": 23,
+          "contagem": {
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 3,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 80,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 80,
+          "acoes": 23,
+          "contagem": {
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 4,
+          "estacao": "Semeio",
+          "clima": "Tempestade",
+          "abertura": 80,
+          "custos": 40,
+          "vigor": 48,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1532,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 232,
+          "acoes": 47,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 2,
+            "v:plots:water": 8,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 5,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 232,
+          "custos": 10,
+          "vigor": 12,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_carrot": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_carrot": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 64,
+          "fechamento": 286,
+          "acoes": 21,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 2,
+            "v:plots:next": 10,
+            "v:shipping:put:item_crop_carrot:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 6,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 286,
+          "custos": 220,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1804,
+          "colheita": {},
+          "eventos": [
+            "Regador de cobre encomendado",
+            "Entrega do regador D7"
+          ],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 66,
+          "acoes": 24,
+          "contagem": {
+            "v:water:fill": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:tools:water:1:full": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 7,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 66,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 932,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 218,
+          "acoes": 48,
+          "contagem": {
+            "v:water:fill": 1,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 8,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 218,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 932,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 256,
+          "acoes": 30,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:water:fill": 1,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 9,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 256,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 932,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 256,
+          "acoes": 22,
+          "contagem": {
+            "v:water:fill": 1,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 10,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 256,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 932,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 408,
+          "acoes": 48,
+          "contagem": {
+            "v:water:fill": 1,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 11,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 408,
+          "custos": 10,
+          "vigor": 12,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 932,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 446,
+          "acoes": 22,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:water:fill": 1,
+            "v:plots:water": 2,
+            "v:plots:next": 10,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 12,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 446,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 446,
+          "acoes": 22,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 13,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 446,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 598,
+          "acoes": 48,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 14,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 598,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 636,
+          "acoes": 30,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 15,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 636,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 788,
+          "acoes": 48,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 16,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 788,
+          "custos": 0,
+          "vigor": 0,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 788,
+          "acoes": 11,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 17,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 788,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 826,
+          "acoes": 30,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 18,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 826,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 978,
+          "acoes": 48,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 19,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 978,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 978,
+          "acoes": 22,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 20,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 978,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 1016,
+          "acoes": 30,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 21,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1016,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 1168,
+          "acoes": 48,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 22,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 1168,
+          "custos": 0,
+          "vigor": 0,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 1168,
+          "acoes": 11,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 23,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1168,
+          "custos": 10,
+          "vigor": 28,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 1206,
+          "acoes": 30,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 24,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1206,
+          "custos": 40,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 1358,
+          "acoes": 48,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 25,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1358,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 658,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 1358,
+          "acoes": 22,
+          "contagem": {
+            "v:plots:water": 10,
+            "v:plots:next": 10,
+            "v:water:fill": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 26,
+          "estacao": "Semeio",
+          "clima": "Tempestade",
+          "abertura": 1358,
+          "custos": 0,
+          "vigor": 4,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 48,
+          "fechamento": 1406,
+          "acoes": 14,
+          "contagem": {
+            "v:plots:harvest": 2,
+            "v:plots:next": 10,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 27,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 1406,
+          "custos": 0,
+          "vigor": 16,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 192,
+          "fechamento": 1598,
+          "acoes": 20,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:plots:harvest": 8,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 28,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1598,
+          "custos": 0,
+          "vigor": 0,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 0,
+          "fechamento": 1598,
+          "acoes": 11,
+          "contagem": {
+            "v:plots:next": 10,
+            "v:bed:sleep": 1
+          }
+        }
+      ]
+    },
+    {
+      "resumo": {
+        "nome": "intensivo",
+        "dias": 28,
+        "abertura": 100,
+        "ouro": 3566,
+        "parcelas": 22,
+        "custos": 870,
+        "remessas": 4336,
+        "vigor": 1658,
+        "regas": 436,
+        "recargas": 87,
+        "distanciaMinimaPier": 72810,
+        "acoes": 1749,
+        "horasAcordado": 25
+      },
+      "obras": {},
+      "gastos": {
+        "custos": 870,
+        "remessa": 4336,
+        "sementes": 870,
+        "construcoes": 0,
+        "racao": 0,
+        "adocoes": 0,
+        "vigor": 1658
+      },
+      "diario": [
+        {
+          "dia": 1,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 100,
+          "custos": 30,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1926,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 70,
+          "acoes": 59,
+          "contagem": {
+            "v:land:hoe:608:288": 1,
+            "v:land:hoe:608:336": 1,
+            "v:plots:next": 13,
+            "v:plots:till": 10,
+            "v:plots:seed:item_seed_carrot": 2,
+            "v:plots:water": 12,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 6,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 2,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 70,
+          "custos": 10,
+          "vigor": 38,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 2355,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 60,
+          "acoes": 40,
+          "contagem": {
+            "v:land:hoe:640:288": 1,
+            "v:land:hoe:640:336": 1,
+            "v:plots:next": 15,
+            "v:plots:water": 14,
+            "v:water:fill": 3,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 3,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 60,
+          "custos": 10,
+          "vigor": 42,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 2274,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 50,
+          "acoes": 44,
+          "contagem": {
+            "v:land:hoe:672:288": 1,
+            "v:land:hoe:672:336": 1,
+            "v:plots:next": 17,
+            "v:plots:water": 16,
+            "v:water:fill": 3,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 4,
+          "estacao": "Semeio",
+          "clima": "Tempestade",
+          "abertura": 50,
+          "custos": 50,
+          "vigor": 66,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1926,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 240,
+          "acoes": 66,
+          "contagem": {
+            "v:land:hoe:704:288": 1,
+            "v:land:hoe:704:336": 1,
+            "v:plots:next": 19,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:plots:water": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 5,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 240,
+          "custos": 40,
+          "vigor": 38,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 942,
+          "colheita": {
+            "item_crop_carrot": 4,
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_carrot": 4,
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 112,
+          "fechamento": 312,
+          "acoes": 52,
+          "contagem": {
+            "v:land:hoe:800:288": 1,
+            "v:land:hoe:800:336": 1,
+            "v:plots:next": 21,
+            "v:plots:harvest": 4,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:plots:water": 4,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_carrot:4": 1,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 6,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 312,
+          "custos": 20,
+          "vigor": 62,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3006,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 340,
+          "acoes": 64,
+          "contagem": {
+            "v:land:hoe:832:360": 1,
+            "v:land:hoe:832:336": 1,
+            "v:plots:next": 23,
+            "v:plots:water": 22,
+            "v:water:fill": 4,
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 4,
+            "v:plots:seed:item_seed_wheat": 4,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 7,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 340,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3390,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 530,
+          "acoes": 81,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 4,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 8,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 530,
+          "custos": 40,
+          "vigor": 76,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 4411,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 682,
+          "acoes": 76,
+          "contagem": {
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 5,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 9,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 682,
+          "custos": 20,
+          "vigor": 60,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3170,
+          "colheita": {
+            "item_crop_wheat": 8
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 8
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 96,
+          "fechamento": 758,
+          "acoes": 63,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 4,
+            "v:plots:harvest": 4,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 4,
+            "v:plots:seed:item_seed_wheat": 4,
+            "v:shipping:put:item_crop_wheat:8": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 10,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 758,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 4286,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 948,
+          "acoes": 82,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 5,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 11,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 948,
+          "custos": 40,
+          "vigor": 48,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 922,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 1100,
+          "acoes": 58,
+          "contagem": {
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:plots:water": 8,
+            "v:plots:next": 22,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 12,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1100,
+          "custos": 20,
+          "vigor": 60,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 4286,
+          "colheita": {
+            "item_crop_wheat": 8
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 8
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 96,
+          "fechamento": 1176,
+          "acoes": 64,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 5,
+            "v:plots:harvest": 4,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 4,
+            "v:plots:seed:item_seed_wheat": 4,
+            "v:shipping:put:item_crop_wheat:8": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 13,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1176,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3006,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 1366,
+          "acoes": 81,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 4,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 14,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1366,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3390,
+          "colheita": {
+            "item_crop_wheat": 24
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 24
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 288,
+          "fechamento": 1604,
+          "acoes": 81,
+          "contagem": {
+            "v:plots:harvest": 12,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:plots:water": 20,
+            "v:plots:next": 22,
+            "v:water:fill": 4,
+            "v:shipping:put:item_crop_wheat:24": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 15,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1604,
+          "custos": 50,
+          "vigor": 80,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3390,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 1794,
+          "acoes": 79,
+          "contagem": {
+            "v:plots:water": 20,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 4,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 16,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 1794,
+          "custos": 10,
+          "vigor": 4,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 1784,
+          "acoes": 28,
+          "contagem": {
+            "v:plots:next": 22,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 17,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1784,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3390,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 1974,
+          "acoes": 81,
+          "contagem": {
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 4,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 18,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1974,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 4411,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 2164,
+          "acoes": 82,
+          "contagem": {
+            "v:water:fill": 5,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 19,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 2164,
+          "custos": 10,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3170,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 2202,
+          "acoes": 57,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 4,
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 20,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 2202,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 4286,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 2392,
+          "acoes": 82,
+          "contagem": {
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 5,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 21,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 2392,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3006,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 2582,
+          "acoes": 81,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 4,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 22,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 2582,
+          "custos": 10,
+          "vigor": 12,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 2620,
+          "acoes": 33,
+          "contagem": {
+            "v:plots:next": 22,
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 23,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 2620,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 4411,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 2810,
+          "acoes": 82,
+          "contagem": {
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 5,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 24,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 2810,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3170,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 3000,
+          "acoes": 81,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 4,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 25,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 3000,
+          "custos": 10,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 4286,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 3038,
+          "acoes": 58,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 5,
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 26,
+          "estacao": "Semeio",
+          "clima": "Tempestade",
+          "abertura": 3038,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 240,
+          "fechamento": 3278,
+          "acoes": 34,
+          "contagem": {
+            "v:plots:harvest": 10,
+            "v:plots:next": 22,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 27,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 3278,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 240,
+          "fechamento": 3518,
+          "acoes": 34,
+          "contagem": {
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 28,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 3518,
+          "custos": 0,
+          "vigor": 4,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 48,
+          "fechamento": 3566,
+          "acoes": 26,
+          "contagem": {
+            "v:plots:next": 22,
+            "v:plots:harvest": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        }
+      ]
+    },
+    {
+      "resumo": {
+        "nome": "intensivo-cobre",
+        "dias": 28,
+        "abertura": 100,
+        "ouro": 3346,
+        "parcelas": 22,
+        "custos": 1090,
+        "remessas": 4336,
+        "vigor": 1658,
+        "regas": 436,
+        "recargas": 51,
+        "distanciaMinimaPier": 43190,
+        "acoes": 1714,
+        "horasAcordado": 25,
+        "pedido": 6
+      },
+      "obras": {},
+      "gastos": {
+        "custos": 1090,
+        "remessa": 4336,
+        "sementes": 870,
+        "construcoes": 0,
+        "racao": 0,
+        "adocoes": 0,
+        "vigor": 1658,
+        "ferramentas": 220
+      },
+      "diario": [
+        {
+          "dia": 1,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 100,
+          "custos": 30,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1926,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 70,
+          "acoes": 59,
+          "contagem": {
+            "v:land:hoe:608:288": 1,
+            "v:land:hoe:608:336": 1,
+            "v:plots:next": 13,
+            "v:plots:till": 10,
+            "v:plots:seed:item_seed_carrot": 2,
+            "v:plots:water": 12,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 6,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 2,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 70,
+          "custos": 10,
+          "vigor": 38,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 2355,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 60,
+          "acoes": 40,
+          "contagem": {
+            "v:land:hoe:640:288": 1,
+            "v:land:hoe:640:336": 1,
+            "v:plots:next": 15,
+            "v:plots:water": 14,
+            "v:water:fill": 3,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 3,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 60,
+          "custos": 10,
+          "vigor": 42,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 2274,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 50,
+          "acoes": 44,
+          "contagem": {
+            "v:land:hoe:672:288": 1,
+            "v:land:hoe:672:336": 1,
+            "v:plots:next": 17,
+            "v:plots:water": 16,
+            "v:water:fill": 3,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 4,
+          "estacao": "Semeio",
+          "clima": "Tempestade",
+          "abertura": 50,
+          "custos": 50,
+          "vigor": 66,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1926,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 240,
+          "acoes": 66,
+          "contagem": {
+            "v:land:hoe:704:288": 1,
+            "v:land:hoe:704:336": 1,
+            "v:plots:next": 19,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:plots:water": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 5,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 240,
+          "custos": 40,
+          "vigor": 38,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 942,
+          "colheita": {
+            "item_crop_carrot": 4,
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_carrot": 4,
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 112,
+          "fechamento": 312,
+          "acoes": 52,
+          "contagem": {
+            "v:land:hoe:800:288": 1,
+            "v:land:hoe:800:336": 1,
+            "v:plots:next": 21,
+            "v:plots:harvest": 4,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:plots:water": 4,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_carrot:4": 1,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 6,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 312,
+          "custos": 240,
+          "vigor": 62,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 3006,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [
+            "Regador de cobre encomendado",
+            "Entrega do regador D7"
+          ],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 120,
+          "acoes": 65,
+          "contagem": {
+            "v:land:hoe:832:360": 1,
+            "v:land:hoe:832:336": 1,
+            "v:plots:next": 23,
+            "v:plots:water": 22,
+            "v:water:fill": 4,
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 4,
+            "v:plots:seed:item_seed_wheat": 4,
+            "v:tools:water:1:full": 1,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 7,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 120,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1812,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 310,
+          "acoes": 79,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 8,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 310,
+          "custos": 40,
+          "vigor": 76,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 2644,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 462,
+          "acoes": 74,
+          "contagem": {
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:water:fill": 3,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 9,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 462,
+          "custos": 20,
+          "vigor": 60,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1473,
+          "colheita": {
+            "item_crop_wheat": 8
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 8
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 96,
+          "fechamento": 538,
+          "acoes": 61,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 2,
+            "v:plots:harvest": 4,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 4,
+            "v:plots:seed:item_seed_wheat": 4,
+            "v:shipping:put:item_crop_wheat:8": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 10,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 538,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1722,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 728,
+          "acoes": 79,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 11,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 728,
+          "custos": 40,
+          "vigor": 48,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 922,
+          "colheita": {
+            "item_crop_wheat": 16
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 16
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 192,
+          "fechamento": 880,
+          "acoes": 58,
+          "contagem": {
+            "v:plots:harvest": 8,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 8,
+            "v:plots:seed:item_seed_wheat": 8,
+            "v:plots:water": 8,
+            "v:plots:next": 22,
+            "v:water:fill": 1,
+            "v:shipping:put:item_crop_wheat:16": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 12,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 880,
+          "custos": 20,
+          "vigor": 60,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1722,
+          "colheita": {
+            "item_crop_wheat": 8
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 8
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 96,
+          "fechamento": 956,
+          "acoes": 61,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 2,
+            "v:plots:harvest": 4,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 4,
+            "v:plots:seed:item_seed_wheat": 4,
+            "v:shipping:put:item_crop_wheat:8": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 13,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 956,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1676,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 1146,
+          "acoes": 79,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 14,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1146,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1812,
+          "colheita": {
+            "item_crop_wheat": 24
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 24
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 288,
+          "fechamento": 1384,
+          "acoes": 79,
+          "contagem": {
+            "v:plots:harvest": 12,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:plots:water": 20,
+            "v:plots:next": 22,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:24": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 15,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1384,
+          "custos": 50,
+          "vigor": 80,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1812,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 1574,
+          "acoes": 77,
+          "contagem": {
+            "v:plots:water": 20,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 16,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 1574,
+          "custos": 10,
+          "vigor": 4,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {},
+          "eventos": [],
+          "envio": {},
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 0,
+          "fechamento": 1564,
+          "acoes": 28,
+          "contagem": {
+            "v:plots:next": 22,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 17,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1564,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1812,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 1754,
+          "acoes": 79,
+          "contagem": {
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 18,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1754,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 2644,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 1944,
+          "acoes": 80,
+          "contagem": {
+            "v:water:fill": 3,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 19,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 1944,
+          "custos": 10,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1473,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 1982,
+          "acoes": 55,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 2,
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 20,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 1982,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1722,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 2172,
+          "acoes": 79,
+          "contagem": {
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 21,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 2172,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1676,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 2362,
+          "acoes": 79,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 22,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 2362,
+          "custos": 10,
+          "vigor": 12,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 2400,
+          "acoes": 33,
+          "contagem": {
+            "v:plots:next": 22,
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:plots:water": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 23,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 2400,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 2644,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 2590,
+          "acoes": 80,
+          "contagem": {
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 3,
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 24,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 2590,
+          "custos": 50,
+          "vigor": 84,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1473,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 240,
+          "fechamento": 2780,
+          "acoes": 79,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 10,
+            "v:plots:seed:item_seed_wheat": 10,
+            "v:water:fill": 2,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 25,
+          "estacao": "Semeio",
+          "clima": "Nublado",
+          "abertura": 2780,
+          "custos": 10,
+          "vigor": 52,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 1722,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 9,
+          "remessa": 48,
+          "fechamento": 2818,
+          "acoes": 55,
+          "contagem": {
+            "v:plots:water": 22,
+            "v:plots:next": 22,
+            "v:water:fill": 2,
+            "v:plots:harvest": 2,
+            "v:market:wait": 1,
+            "v:market:buy:item_seed_wheat": 2,
+            "v:plots:seed:item_seed_wheat": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 26,
+          "estacao": "Semeio",
+          "clima": "Tempestade",
+          "abertura": 2818,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 240,
+          "fechamento": 3058,
+          "acoes": 34,
+          "contagem": {
+            "v:plots:harvest": 10,
+            "v:plots:next": 22,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 27,
+          "estacao": "Semeio",
+          "clima": "Chuva",
+          "abertura": 3058,
+          "custos": 0,
+          "vigor": 20,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 20
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 20
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 240,
+          "fechamento": 3298,
+          "acoes": 34,
+          "contagem": {
+            "v:plots:next": 22,
+            "v:plots:harvest": 10,
+            "v:shipping:put:item_crop_wheat:20": 1,
+            "v:bed:sleep": 1
+          }
+        },
+        {
+          "dia": 28,
+          "estacao": "Semeio",
+          "clima": "Sol",
+          "abertura": 3298,
+          "custos": 0,
+          "vigor": 4,
+          "horaInicial": 8,
+          "distanciaMinimaPier": 0,
+          "colheita": {
+            "item_crop_wheat": 4
+          },
+          "eventos": [],
+          "envio": {
+            "item_crop_wheat": 4
+          },
+          "madeira": 0,
+          "rebanho": 0,
+          "horaDeDormir": 8,
+          "remessa": 48,
+          "fechamento": 3346,
+          "acoes": 26,
+          "contagem": {
+            "v:plots:next": 22,
+            "v:plots:harvest": 2,
+            "v:shipping:put:item_crop_wheat:4": 1,
+            "v:bed:sleep": 1
+          }
+        }
+      ]
+    }
+  ]
+}

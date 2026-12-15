@@ -1,0 +1,214 @@
+{
+  "land": [
+    {
+      "expanded": false,
+      "candidates": 120,
+      "max": {
+        "area": 16,
+        "x": 736,
+        "y": 528,
+        "w": 4,
+        "h": 4
+      },
+      "layouts": 0
+    },
+    {
+      "expanded": true,
+      "candidates": 135,
+      "max": {
+        "area": 16,
+        "x": 736,
+        "y": 528,
+        "w": 4,
+        "h": 4
+      },
+      "layouts": 0
+    }
+  ],
+  "routes": [
+    {
+      "route": "base",
+      "gold": 1818,
+      "energy": 806,
+      "uses": 212,
+      "actual": 42,
+      "projected": [
+        42,
+        21,
+        10,
+        6,
+        4
+      ]
+    },
+    {
+      "route": "intensivo",
+      "gold": 3566,
+      "energy": 1658,
+      "uses": 436,
+      "actual": 87,
+      "projected": [
+        87,
+        43,
+        21,
+        12,
+        8
+      ]
+    },
+    {
+      "route": "expansion",
+      "gold": 1798,
+      "energy": 1020,
+      "uses": 260,
+      "actual": 51,
+      "projected": [
+        51,
+        25,
+        12,
+        7,
+        5
+      ]
+    },
+    {
+      "route": "pasto",
+      "gold": 716,
+      "energy": 1088,
+      "uses": 260,
+      "actual": 51,
+      "projected": [
+        51,
+        25,
+        12,
+        7,
+        5
+      ]
+    },
+    {
+      "route": "racao",
+      "gold": 706,
+      "energy": 1062,
+      "uses": 260,
+      "actual": 51,
+      "projected": [
+        51,
+        25,
+        12,
+        7,
+        5
+      ]
+    },
+    {
+      "route": "norte",
+      "gold": 2178,
+      "energy": 1208,
+      "uses": 308,
+      "actual": 61,
+      "projected": [
+        61,
+        30,
+        15,
+        8,
+        6
+      ]
+    },
+    {
+      "route": "externo",
+      "gold": 2578,
+      "energy": 1182,
+      "uses": 308,
+      "actual": 61,
+      "projected": [
+        61,
+        30,
+        15,
+        8,
+        6
+      ]
+    }
+  ],
+  "ores": [
+    [
+      "resnode_ore_arcane_crystal_b4",
+      "item_material_arcane_crystal",
+      4,
+      5
+    ],
+    [
+      "resnode_ore_arcane_crystal_b5",
+      "item_material_arcane_crystal",
+      4,
+      5
+    ],
+    [
+      "resnode_ore_arcane_crystal_b6",
+      "item_material_arcane_crystal",
+      4,
+      6
+    ],
+    [
+      "resnode_ore_copper_b0",
+      "item_material_copper_ore",
+      1,
+      2
+    ],
+    [
+      "resnode_ore_copper_b1",
+      "item_material_copper_ore",
+      1,
+      2
+    ],
+    [
+      "resnode_ore_iron_b0",
+      "item_material_iron_ore",
+      2,
+      3
+    ],
+    [
+      "resnode_ore_iron_b1",
+      "item_material_iron_ore",
+      2,
+      3
+    ],
+    [
+      "resnode_ore_iron_b2",
+      "item_material_iron_ore",
+      2,
+      3
+    ],
+    [
+      "resnode_ore_iron_b3",
+      "item_material_iron_ore",
+      2,
+      3
+    ],
+    [
+      "resnode_ore_mithril_b5",
+      "item_material_mithril_ore",
+      5,
+      6
+    ],
+    [
+      "resnode_ore_mithril_b6",
+      "item_material_mithril_ore",
+      5,
+      6
+    ],
+    [
+      "resnode_ore_silver_b2",
+      "item_material_silver_ore",
+      3,
+      3
+    ],
+    [
+      "resnode_ore_silver_b3",
+      "item_material_silver_ore",
+      3,
+      4
+    ],
+    [
+      "resnode_ore_silver_b4",
+      "item_material_silver_ore",
+      3,
+      4
+    ]
+  ]
+}
