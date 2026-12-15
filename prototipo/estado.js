@@ -78,8 +78,38 @@
     const crop=/^(item_crop_\w+)_(?:silver|gold)$/.exec(id);
     return !!(crop&&globalThis.Aldeia?.knownItem(crop[1]));
   }
+  function validLand(v){
+    const seen=new Set();
+    function cell(p){
+      if(record(p)&&p.area==='south'){
+        const id='south:'+p.x+':'+p.y;
+        if(!Number.isInteger(p.x)||!Number.isInteger(p.y)||p.x<0||p.y<0||p.x>=1024||p.y>=576||p.x%32!==16||p.y%24!==12||seen.has(id))return false;
+        seen.add(id);return true;
+      }
+      if(!record(p)||!Number.isInteger(p.x)||!Number.isInteger(p.y)||p.x<=0||p.x>=1500||p.y<=0||p.y>=1000||p.x%32||p.y%24)return false;
+      const id=p.y*1500+p.x;
+      if(seen.has(id))return false;
+      seen.add(id);return true;
+    }
+    if(!Array.isArray(v.plots)||!v.plots.every(p=>record(p)&&(!p.zone||
+      (p.zone==='free'?cell(p):['greenhouse','expansion'].includes(p.zone)&&Number.isInteger(p.slot)&&p.slot>=0&&p.slot<(p.zone==='greenhouse'?[0,4,12,24][v.buildingLevels?.greenhouse||1]:4)))))return false;
+    if(v.orchard!=null&&(!record(v.orchard)||!Object.entries(v.orchard).every(([id,t])=>
+      record(t)&&(id.startsWith('muda-')?cell(t)&&id==='muda-'+t.x+'-'+t.y&&positive(t.planted):
+        t.removed===true||positive(t.ready)))))return false;
+    const pasture=v.paddock;
+    if(pasture!=null){
+      if(!record(pasture)||!Array.isArray(pasture.cells)||!Array.isArray(pasture.grass)||
+        !pasture.cells.every(p=>cell(p)&&p.x>=192&&p.x<=352&&p.y>=480&&p.y<=528))return false;
+      seen.clear();
+      if(!pasture.grass.every(p=>cell(p)&&positive(p.ready)&&((p.y===624&&(p.x===224||p.x===352))||
+        pasture.cells.some(c=>c.x===p.x&&c.y===p.y))))return false;
+    }
+    return true;
+  }
   function validInventory(s,loading=false){
     const v=s.village||{},a=s.adv||{};
+    if(v.landVersion===1&&!validLand(v))return false;
+    if(v.tools&&!(globalThis.GestaoFazenda||require('./gestao-fazenda.js')).valid(v))return false;
     if(v.party!=null||v.outfits!=null){
       const party=v.party??[],outfits=v.outfits??{};
       if(!Array.isArray(party)||party.length>(loading?3:1)||new Set(party).size!==party.length||!record(outfits))return false;
@@ -169,7 +199,7 @@
   function dispatch(s,id) {
     globalThis.Mochila?.sync(s,true);
     const prev=JSON.stringify(s);
-    const fromDay=s.day,fromHour=s.hour,fromEnergy=s.energy;
+    const fromDay=s.day,fromHour=s.hour,fromEnergy=s.energy,fromGold=s.gold;
     function rollback(){
       for(const k of Object.keys(s))delete s[k];
       Object.assign(s,JSON.parse(prev));
@@ -192,8 +222,13 @@
         }else{
           cansaco(s,(s.day-fromDay)*24+s.hour-fromHour,Math.max(0,fromEnergy-s.energy));
         }
-        if(s.adv&&s.energy<fromEnergy)s.adv.surfaceVigorReady=s.adv.clock+globalThis.AventuraDados.surfaceStamina.delay;
-        origin.reconcile(s);if(msg)nota(s,msg); return msg;
+        if(s.adv&&s.energy<fromEnergy){
+          const rules=globalThis.AventuraDados.surfaceStamina;
+          const field=s.scene==='farm'&&/^v:(plots|stroke|land|crops):/.test(id);
+          s.adv.surfaceVigorReady=Math.max(s.adv.surfaceVigorReady||0,s.adv.clock+(field?(rules.fieldDelay??rules.delay):rules.delay));
+        }
+        if(s.village?.lunar&&s.energy<fromEnergy&&fromDay===s.day)s.village.lunar.work=s.day;
+        globalThis.FeiraRural?.debit(s,id,fromGold-s.gold);origin.reconcile(s);if(msg)nota(s,msg); return msg;
       }
     }
     return 'Ação indisponível aqui.';

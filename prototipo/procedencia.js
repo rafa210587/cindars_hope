@@ -57,6 +57,7 @@
   function pending(s,fn){
     for(const job of s.village?.jobs||[]){const recipe=globalThis.AldeiaDados?.recipes?.[job.id];fn(job,job.qty||recipe?.qty||1);}
     for(const [id,job] of Object.entries(s.village?.process||{}))if(job)fn(job,id==='wine'?3:1);
+    for(const [id,job] of Object.entries(s.village?.stationJobs||{}))if(job?.originLots)fn(job,job.qty||(id.startsWith('wine:')?3:1));
     if(s.village?.book)fn(s.village.book,1);
   }
   function seed(s,kind){

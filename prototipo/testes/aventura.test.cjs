@@ -367,7 +367,7 @@ test('afinidadeExclusivaDaMagiaSoTrocaAposRespec',()=>{
 test('estoqueDeCargasPreservaAcaoRecusada',()=>{
   const s=game();av.preview(s,'nodes','crafting.irrigador_portatil');
   const id='skill_crafting_irrigador_portatil';s.adv.slots[0]=id;s.adv.ranks['crafting.irrigador_portatil']=1;
-  s.scene='farm';s.village={plots:Array.from({length:4},()=>({tilled:true,watered:false}))};
+  s.scene='farm';s.x=663/1500;s.y=.362;s.village={homesBuilt:[],plots:Array.from({length:4},()=>({tilled:true,watered:false}))};
   delete s.bag.item_consumable_irrigator_charge;assert.match(av.act(s,'av:slot:0'),/Requer/);assert.equal(s.village.plots.some(p=>p.watered),false);
   s.bag.item_consumable_irrigator_charge=1;av.act(s,'av:slot:0');
   assert.equal(s.village.plots.filter(p=>p.watered).length,3);assert.equal(s.bag.item_consumable_irrigator_charge,undefined);

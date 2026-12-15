@@ -166,7 +166,9 @@ test('rota aberta antes do primeiro frame apÃ³s continuar chega e abre a interaÃ
     for(let repeat=0;repeat<2;repeat++){
       state={...state,x:.5,y:.6};opened=null;
       assert.equal(world.walkTo('plots'),true);
-      for(let i=0;i<600&&!opened;i++){clock+=17;tick(clock);}
+      // A segunda caminhada usa quadros de um segundo com o mesmo destino.
+      const interval=repeat?1000:17;
+      for(let i=0;i<(repeat?12:600)&&!opened;i++){clock+=interval;tick(clock);}
       assert.equal(opened,'plots');
     }
   }finally{

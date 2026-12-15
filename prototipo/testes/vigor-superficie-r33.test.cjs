@@ -1,6 +1,14 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),A=require('../aventura'),E=require('../estado');
 require('../aldeia');require('../mochila');
+test('cultivo seguido de caminhada curta preserva o gasto de vigor sem afetar o bosque isolado',()=>{
+  const s=E.novo();s.hunger=100;
+  E.dispatch(s,'v:plots:till');assert.equal(s.energy,97);
+  for(let i=0;i<20;i++)A.tick(s,.25);
+  E.dispatch(s,'v:forest:wood');const after=s.energy;
+  for(let i=0;i<28;i++)A.tick(s,.25);
+  assert.equal(s.energy,after);A.tick(s,.25);assert.equal(s.energy,after+3.75);
+});
 test('a recuperação na superfície usa segundos ativos e os níveis de fome do catálogo Unity',()=>{
   for(const scene of ['town','farm','interior'])for(const [hunger,rate] of [[100,15],[30,15],[10,9],[1,4.5],[0,2]]){
     const s=E.novo();Object.assign(s,{scene,hunger,energy:5});

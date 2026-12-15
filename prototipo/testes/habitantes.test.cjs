@@ -34,11 +34,7 @@ test('gestos de ofício acompanham a pausa e distinguem objetos do mesmo verbo',
     assert.ok(cycle.every(p=>Number.isFinite(p.reach)&&Number.isFinite(p.bend)));
   }
 });
-const {collision}=require('../mundo.js');
-const geom=(house)=>{
-  const layout=globalThis.InterioresMundo[house];
-  return {layout,X:x=>1536*(.5+.67*x/layout.size[0]),Y:y=>1024*(.53-.68*y/layout.size[1])};
-};
+const {collision,interiorGeo}=require('../mundo.js');
 function state(hour){return {scene:'town',day:1,hour,village:{herd:{}}};}
 test('moradores apoiam os pés em piso caminhável ao percorrer sua rotina urbana',()=>{
   const vistos=new Set();
@@ -73,7 +69,7 @@ test('29 moradores usam os 25 recortes e mapeiam oito direções do NpcWalkAnima
 test('rebanho e visitantes seguem estado, direção e pausa sem escorregar',()=>{
   const s=state(8);s.village.visitor='npc_renko';s.village.herd={animal_cow:{},animal_chicken:{}};
   const actors=H.farm(s,0);
-  assert.equal(actors.filter(p=>p.key==='cow').length,2);assert.equal(actors.filter(p=>p.key==='chicken').length,3);
+  assert.deepEqual(actors.filter(p=>p.kind==='animal').map(a=>a.bodyId),['animal_cow','animal_chicken']);
   assert(actors.some(a=>a.key==='npc_renko'));
   s.hour=10;assert(!H.farm(s,0).some(a=>a.key==='npc_renko'));
   const path=H.build([[0,0],[12,0],[12,-12],[0,-12]],12,[1,1,1,1]);
@@ -94,10 +90,16 @@ test('a rua, cada moradia e a visita têm uma única posição por NPC em cada h
     }};
     add('town',H.town(s,1));add('farm',H.farm(s,1));
     for(const id of Object.keys(D.homes)){
-      const box=geom(id);
+      const box=interiorGeo({house:id});
       const p={...s,house:id,scene:'interior'};
-      for(const actor of H.interior(p,1,box,(x,y)=>collision('interior:'+id,x,y)))assert(collision('interior:'+id,actor.x/1536,actor.y/1024),actor.key);
-      add(id,H.interior(p,1,box,(x,y)=>collision('interior:'+id,x,y)));
+      const actors=H.interior(p,1,box,(x,y)=>collision('interior:'+id,x,y));
+      for(const actor of actors){
+        if(actor.activity==='sleep'){
+          const bed=box.furniture.find(f=>f.name==='bed_'+actor.key);
+          assert.ok(bed&&Math.hypot(actor.x-bed.x,actor.y-bed.y)<32,actor.key);
+        }else assert(collision('interior:'+id,actor.x/1536,actor.y/1024,actor.privateRoom),actor.key);
+      }
+      add(id,actors);
     }
     for(const [id,space] of occupied)assert.equal(space,H.occupancy(s,id));
     if(hour===10){assert.equal(occupied.get('npc_renko'),'House_Residential_2');assert.equal(occupied.get('npc_tovin'),'House_Tovin');assert.equal(occupied.get('npc_mella'),'House_Bakery');assert.equal(occupied.get('npc_tibbet'),'town');assert.equal(occupied.get('npc_liora'),'town');}

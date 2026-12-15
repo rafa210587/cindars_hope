@@ -4,10 +4,7 @@
   const W=1536,H=1024;
   const ids=new Set(['alaric','brumdar','corvus','dagna','eiran','gruta','gurd','hess','hund','liora','maelor','mara','mella','mirela','nimble','orlan','ozzra','pip','renko','sael','savra','sylveth','thalindra','tibbet','tovin','vaalara_wanderer_01','velorin','yael','zrix'].map(id=>'npc_'+id));
   const idleColumn=new Map([...ids].map((key,i)=>[key,i]));
-  const fieldHomes={
-    cow:[.17,.663,40],goat:[.229,.641,29],sheep:[.204,.703,31],
-    chicken:[.308,.737,20],chicklet:[.324,.744,17]
-  };
+  const rebanho=globalThis.Rebanho||(typeof require==="function"?require("./rebanho.js"):null);
   const urban={
     npc_eiran:[[.349,.519],[.359,.505],[.369,.476],[.351,.509]],
     npc_renko:[[.2538,.497],[.2458,.529],[.2738,.53],[.2588,.515]],
@@ -29,7 +26,8 @@
     npc_velorin:[[.51,.708],[.533,.718],[.554,.714],[.527,.72]],
     npc_vaalara_wanderer_01:[[.624,.315],[.655,.316],[.684,.31],[.648,.316]]
   };
-  const herdSpecs={cow:[.5,.09,.40,.22,.65],goat:[.6,.096,.40,.22,.65],sheep:[.6,.096,.40,.22,.65],chicken:[.7,.11,.40,.18,.60]};
+  const herdSpecs={cow:[.5,.09,.40,.22,.65],goat:[.6,.096,.40,.22,.65],sheep:[.6,.096,.40,.22,.65],chicken:[.7,.11,.40,.18,.60],
+    duck:[.62,.12,.5,.23,.61],rabbit:[.55,.14,.35,.22,.53],pig:[.54,.10,.47,.24,.77]};
   const rowBySector=[2,1,0,1,2,4,3,4],flipBySector=[false,true,false,false,true,false,false,true];
   // Algumas folhas foram desenhadas de perfil esquerdo ou com a diagonal de costas invertida.
   const leftProfile=new Set('brumdar dagna hess mirela orlan ozzra pip sael savra tovin'.split(' '));
@@ -43,7 +41,7 @@
   const caches=new Map();
   const routines=globalThis.RotinasCidade||(typeof require==='function'?require('./rotinas-cidade.js'):null);
   const clerks=globalThis.TrajetoAtendentes||(typeof require==='function'?require('./trajeto-atendentes.js'):null);
-  function occupancy(s,id){return routines.plan(s,id)?.place||null;}
+  function occupancy(s,id){return routines.presence(s,id)?.place||null;}
   function residentBody(id,pose,height,t,plan){
     const actor=body(id,'npc',pose,height,t);
     actor.activity=plan.activity;actor.intent=plan.intent;return actor;
@@ -91,7 +89,7 @@
       else pose=[10,11,12,13,11,10][Math.floor((p.sinceStop-.36)*4)%6];
       frame=row*cols+pose;
     }else{
-      cell=key==='chicken'?32:48;cols=19;
+      cell=['chicken','duck','rabbit'].includes(key)?32:48;cols=19;
       const profile=herdSpecs[key],side=Math.abs(p.dx)>.70;
       const stride=side?10:p.dy<0?6:2;
       flip=side&&p.dx<0;
@@ -141,6 +139,9 @@
   }
   function draw(ctx,actor,load){
     const {key,kind,x,y,flip,height,frame,cols,cell}=actor;
+    if(kind==='animal'&&actor.behavior&&globalThis.ArteRebanho){
+      ArteRebanho.draw(ctx,actor);return true;
+    }
     const sprite=key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key;
     const sheet=load('arte/habitantes/'+sprite+'.png');if(!sheet)return false;
     ctx.save();ctx.translate(Math.round(x),Math.round(y));
@@ -162,17 +163,7 @@
       pose.distance*=escala;
       return pose;
     }
-    function animal(key,home,offset,i){
-      const [x,y,height]=home,phase=i*4.27,sub=key==='chicklet'?'chicken':key;
-      const points=worldRoute([[x+offset,y],[x+offset+.012,y+.004],[x+offset+.013,y-.011],[x+offset-.004,y-.004]]);
-      const pose=percurso('herd/'+key+'/'+offset,points,herdSpecs[sub][0]*32,[1.35,2.3,.95,2.6],t+phase);
-      actors.push(body(sub,'animal',pose,height,t));
-    }
-    Object.entries(fieldHomes).forEach(([key,home],i)=>animal(key,home,0,i));
-    Object.keys(s.village?.herd||{}).forEach((id,i)=>{
-      const [key,number]=id.replace('animal_','').split('#');
-      if(fieldHomes[key])animal(key,fieldHomes[key],.012*Number(number||1),i+7);
-    });
+    actors.push(...rebanho.field(s,t,body));
     const visitor=s.village?.visitor;
     if(ids.has(visitor)&&occupancy(s,visitor)==='farm'){
       const pose=percurso('visit',worldRoute([[.622,.34],[.605,.345],[.59,.34],[.608,.34]]),22,[4,2.8,1.6,2],t);
@@ -195,7 +186,7 @@
   function town(s,t){
     const actors=[];
     Object.entries(urban).forEach(([id,coords],i)=>{
-      const plan=routines.plan(s,id);if(plan.place!=='town')return;
+      const plan=routines.presence(s,id);if(plan.place!=='town')return;
       if(plan.route==='festival'){
         const pose={x:318/1250*W,y:380/833*H,dx:0,dy:1,moving:false,distance:0,sinceStop:t,untilMove:Infinity,leg:0};
         actors.push(residentBody(id,pose,49,t,plan));return;
@@ -203,7 +194,8 @@
       const alley=plan.route==='renko_fundos'&&globalThis.EnderecosCidade?.pathBehindRenko;
       const walkingWith=!!routines.profiles[plan.route]&&plan.route!==id,leader=walkingWith?routines.profiles[plan.route]:plan;
       const path=route(alley?'renko_fundos':walkingWith?plan.route:id,worldRoute(alley||urban[plan.route]||coords),leader.speed/(globalThis.AvenidasCidade?.scale??1),alley?alley.map((_,i)=>i===Math.floor(alley.length/2)-1?1.6:0):[1,.85,1.3,1.1].map(n=>n*leader.pause));
-      const clock=alley?beforeOpening(s,t,path):t+(walkingWith?Object.keys(urban).indexOf(plan.route)*1.73-.85:i*1.73);
+      const local=globalThis.PercursoNoturno?.localTime(s,id,t)??t;
+      const clock=alley?beforeOpening(s,t,path):local+(walkingWith?Object.keys(urban).indexOf(plan.route)*1.73-.85:i*1.73);
       actors.push(residentBody(id,travel(path,clock),49,t,plan));
       if(id==='npc_eiran'){
         const p=travel(path,clock-.36);p.x+=17;p.y+=7;
@@ -254,7 +246,7 @@
       }
       if(bed)p={x:bed.x+5,y:bed.y-bed.height*.32,dx:0,dy:1,moving:false,distance:0};
       let path;
-      if(!p){path=roomPath(s.house,i,geom,allowed);p=travel(path,t+i*2.8);}
+      if(!p){path=roomPath(s.house,i,geom,allowed);p=travel(path,(globalThis.PercursoNoturno?.localTime(s,id,t)??t)+i*2.8);}
       actors.push(residentBody(id,p,55,t,plan));
       if(id==='npc_eiran'){
         const c=path?travel(path,t-.35):{...p};

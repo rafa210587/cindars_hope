@@ -16,11 +16,11 @@ test('cada ficha física tem trabalho e preparo distintos e um destino único qu
     const copy=JSON.parse(JSON.stringify(s)),seen=new Set();
     function inspect(space,actors){
       for(const a of actors.filter(a=>a.kind==='npc')){
-        const plan=R.plan(s,a.key);
+        const plan=R.presence(s,a.key);
         assert.equal(plan.place,space,a.key);
         assert.equal(plan.activity,a.activity);
         assert.equal(plan.intent,a.intent);
-        assert.deepEqual(R.plan(copy,a.key),plan);
+        assert.deepEqual(R.presence(copy,a.key),plan);
         assert.ok(!seen.has(a.key),a.key+' duplicado às '+hour);
         seen.add(a.key);all.add(a.key);
       }
@@ -30,7 +30,7 @@ test('cada ficha física tem trabalho e preparo distintos e um destino único qu
       const inside={...s,house,scene:'interior'};
       inspect(house,H.interior(inside,2,M.interiorGeo(inside),(x,y)=>M.collision('interior:'+house,x,y)));
     }
-    for(const id of roster)assert.equal(seen.has(id),!!R.plan(s,id).place,id+' '+hour);
+    for(const id of roster)assert.equal(seen.has(id),!!R.presence(s,id).place,id+' '+hour);
   }
   assert.equal(all.size,29);
 });

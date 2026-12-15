@@ -3,19 +3,20 @@
 <title>Vaalara · Oficina de cenários</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101d1c;color:#f2e8cd;font:15px system-ui}main{max-width:1320px;margin:auto;padding:20px 3vw}
-header,nav,footer,.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}small{color:#e1b56b;letter-spacing:2px;font-size:11px;font-weight:700}h1{font:30px Georgia;margin:4px 0 14px}button,label{cursor:pointer;border:1px solid #476358;background:#203530;padding:9px 16px;color:inherit;border-radius:6px;font:inherit}button[aria-pressed=true]{background:#f2ce8c;color:#18251d;border-color:#f2ce8c}button:hover,label:hover{border-color:#e1b56b}
+header,nav,footer,.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}small{color:#e1b56b;letter-spacing:2px;font-size:11px;font-weight:700}h1{font:30px Georgia;margin:4px 0 14px}select,button,label{cursor:pointer;border:1px solid #476358;background:#203530;padding:9px 16px;color:inherit;border-radius:6px;font:inherit}button[aria-pressed=true]{background:#f2ce8c;color:#18251d;border-color:#f2ce8c}button:hover,label:hover{border-color:#e1b56b}
 canvas{display:block;width:100%;image-rendering:pixelated;border-radius:6px;background:#19261e}section{position:relative;margin:10px 0 14px}aside{position:absolute;bottom:12px;left:12px;background:#101d1ce6;border:1px solid #bcab7966;padding:7px 12px;border-radius:4px;color:#f3d597;font-size:13px}
 input{accent-color:#d4ae69;vertical-align:middle}p{color:#abc0b6;font-size:13px}label{font-size:14px;padding:7px 10px}footer{margin-top:8px}
 
-header nav{max-width:790px;justify-content:flex-end}header button{font-size:14px;padding:7px 11px}
+header nav{max-width:820px;justify-content:flex-end}header button{font-size:14px;padding:7px 11px}
 #door{background:#29493b;border-color:#c8a56a}#door[hidden]{display:none}
 .controls{padding-bottom:16px}button:focus-visible,label:focus-within{outline:2px solid #eeb96f}
 @media(max-width:850px){header nav{justify-content:flex-start}button,label{padding:6px 8px;font-size:13px}aside{font-size:11px;bottom:4px;left:4px}main{padding:12px}}
+summary{cursor:pointer;color:#e1b56b;font-size:13px}details[open]{flex-basis:100%}details label{display:inline-block;margin:4px 4px 0 0}
 </style>
 <main><header><div><small>VAALARA &nbsp; / &nbsp; PRÉVIA ISOLADA</small><h1>Oficina de cenários</h1></div>
-<nav><button id="casa">Casa da fazenda</button><button id="cais">Cais de pesca</button><button id="cidade">Casa da cidade</button><button id="renko">Armazém de Renko</button><button id="curral">Curral</button><button id="horta">Hortas</button><button id="feira">Feira</button><button id="praca">Praça</button><button id="oficinas">Oficinas</button><button id="portao">Portão sul</button></nav></header>
+<nav><button id="quintal">Quintal</button><button id="estufa">Terreno da estufa</button><button id="casa">Casa da fazenda</button><button id="cais">Cais de pesca</button><button id="galinheiro">Galinheiro</button><button id="celeiro">Celeiro</button><button id="queijaria">Queijaria</button><button id="vinicola">Vinícola</button><button id="cidade">Casa da cidade</button><button id="renko">Armazém de Renko</button><button id="curral">Curral</button><button id="horta">Hortas</button><button id="feira">Feira</button><button id="praca">Praça</button><button id="oficinas">Oficinas</button><button id="portao">Portão sul</button><button id="pomar">Fonte e pomar</button><button id="lago">Lago da fazenda</button><button id="rio">Rio da cidade</button><select id="salas" aria-label="Interiores"><option value="">Interiores</option><option value="lar">Casa da fazenda</option><option value="sylveth">Casa de Sylveth</option><option value="loja">Armazém de Renko</option><option value="mirela">Ateliê de Mirela</option><option value="savra">Casa de Savra</option></select></nav></header>
 <section><canvas width="1200" height="534"></canvas><aside></aside></section>
-<footer><nav><button id="original">Original</button><button id="montagem">Montagem</button><button id="base">Sem as peças</button></nav><button id="door" hidden>Abrir porta · E</button><button id="reset">Restaurar montagem</button></footer>
+<footer><nav><button id="original">Original</button><button id="montagem">Montagem</button><button id="base">Sem as peças</button></nav><button id="inside" hidden>Entrar</button><button id="door" hidden>Abrir porta · E</button><button id="reset">Restaurar montagem</button></footer>
 <p>Alterne os módulos para conferir as junções. A prévia usa o terreno do jogo e não grava alterações na campanha.</p>
 <div class="controls"></div></main>
 <script defer src="redesenho-criaturas.js"></script>
@@ -39,13 +40,13 @@ header nav{max-width:790px;justify-content:flex-end}header button{font-size:14px
 <script defer src="magias-visuais.js"></script>
 <script defer src="golpes-corporais.js"></script>
 <script defer src="aldeia-dados.js"></script>
-<script defer src="rotinas-cidade.js"></script>
+<script defer src="rotinas-cidade.js?v=presenca1"></script>
 <script defer src="piloto-catalogo.js"></script>
 <script defer src="equipamento-jogo.js"></script>
-<script defer src="aventura-dados.js"></script>
+<script defer src="aventura-dados.js?v=safra2"></script>
 <script defer src="mercador-caverna.js"></script>
 <script defer src="interiores-programa.js"></script>
-<script defer src="aldeia.js"></script>
+<script defer src="aldeia.js?v=safra3"></script>
 <script defer src="galerias-fungicas.js"></script>
 <script defer src="galerias-gelo.js"></script>
 <script defer src="galerias-profundas.js"></script>
@@ -60,10 +61,10 @@ header nav{max-width:790px;justify-content:flex-end}header button{font-size:14px
 <script defer src="criaturas-animadas.js"></script>
 <script defer src="matrizes-inimigos.js"></script>
 <script defer src="taticas-inimigos.js"></script>
-<script defer src="aventura.js"></script>
+<script defer src="grimorio-dados.js"></script><script defer src="grimorio.js"></script><script defer src="grupo-campanha.js"></script><script defer src="aventura.js"></script>
 <script defer src="mochila.js"></script>
 <script defer src="marcas.js"></script>
-<script defer src="estado.js"></script>
+<script defer src="estado.js?v=safra2"></script>
 <script defer src="mundo-dados.js"></script>
 <script defer src="arcos-visuais.js"></script>
 <script defer src="arqueiro-corpo.js"></script>
@@ -80,18 +81,20 @@ header nav{max-width:790px;justify-content:flex-end}header button{font-size:14px
 <script defer src="avenidas-cidade.js"></script>
 <script defer src="ambiente-animado.js"></script>
 <script defer src="trajeto-atendentes.js"></script>
-<script defer src="habitantes-animados.js"></script>
+<script defer src="rebanho.js"></script><script defer src="arte-rebanho.js"></script><script defer src="habitantes-animados.js?v=presenca1"></script>
 <script defer src="sobrevivencia-visual.js"></script>
 <script defer src="poderes-visuais.js"></script>
 <script defer src="combate-animado.js"></script>
 <script defer src="fazenda-componentes-dados.js"></script>
 <script defer src="fazenda-componentes.js"></script>
+  <script defer src="arvores-rurais.js"></script><script defer src="pastagem.js"></script><script defer src="terreno-livre.js"></script><script defer src="ferramentas-rurais.js"></script><script defer src="irrigacao-rural.js"></script><script defer src="criacao-rural.js"></script><script defer src="reserva-feno.js"></script><script defer src="projetos-rurais.js"></script><script defer src="cultivos-rurais.js"></script><script defer src="pomar-rural.js"></script><script defer src="industria-rural.js"></script><script defer src="viveiro.js"></script><script defer src="mudancas-rurais.js"></script><script defer src="paisagismo-rural.js"></script><script defer src="casa-ampliada.js"></script><script defer src="vida-domestica.js"></script><script defer src="feira-rural.js"></script><script defer src="arte-lunar.js"></script><script defer src="agricultura-lunar.js"></script><script defer src="gestao-fazenda.js"></script><script defer src="gestos-rurais.js"></script><script defer src="solo-vivo.js"></script><script defer src="barra-rural.js"></script>
+  <link rel="stylesheet" href="barra-rural.css">
 <script defer src="interiores-fazenda/coop.js"></script>
 <script defer src="interiores-fazenda/barn.js"></script>
 <script defer src="interiores-fazenda/cheese.js"></script>
 <script defer src="interiores-fazenda/wine.js"></script>
 <script defer src="interiores-fazenda.js"></script>
-<script defer src="fazenda-visual.js"></script>
+<script defer src="obras-rurais.js"></script><script defer src="fazenda-visual.js"></script>
 <script defer src="interiores-urbanos.js"></script>
 <script defer src="barraca-festival.js"></script>
 <script defer src="corpos-mundo.js"></script>
@@ -106,9 +109,10 @@ header nav{max-width:790px;justify-content:flex-end}header button{font-size:14px
 <script defer src="vento-cidade.js"></script>
 <script defer src="cidade-componentes.js"></script>
 <script defer src="arte-hd/manifesto.js?v=3"></script>
-<script defer src="mundo.js"></script>
+<script defer src="vale-sul.js"></script><script defer src="arte-industria.js"></script><script defer src="mundo.js?interiores=1&v=safra3"></script>
 <script defer src="retratos.js"></script>
 <script defer src="retratos-feicoes.js"></script>
 <script defer src="modulos-cenario.js"></script>
+<script defer src="bancas-modulares.js"></script>
 <script defer src="mobiliario-vaalara.js"></script>
-<script defer src="previa-modular.js"></script></html>
+<script defer src="movimento-vaalara.js"></script><script defer src="oficina-bairros.js"></script><script defer src="oficina-interiores.js"></script><script defer src="oficina-quintal.js"></script><script defer src="previa-modular.js"></script></html>

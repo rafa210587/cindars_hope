@@ -4,7 +4,7 @@ require('../mundo-dados.js');
 const world=require('../mundo.js'),anexos=require('../interiores-fazenda.js'),farm=require('../fazenda-visual.js');
 
 test('cada fachada sul é desenhada uma vez e ordenada pela base perto da porta',()=>{
-  const s={scene:'farm',x:.5,y:.6,village:{plots:[],homesBuilt:['coop','barn','greenhouse']}};
+  const s={scene:'farm',x:.5,y:.6,village:{plots:[],homesBuilt:['coop','barn','greenhouse','cheese','wine']}};
   const textures=new Map(),get=name=>{
     if(!textures.has(name))textures.set(name,{name,width:100,height:100});
     return textures.get(name);
@@ -23,12 +23,39 @@ test('cada fachada sul é desenhada uma vez e ordenada pela base perto da porta'
 test('portas do terreiro respeitam o estado da obra e levam à construção identificada',()=>{
   const state={scene:'farm',x:.5,y:.6,village:{plots:[],homesBuilt:[]}};
   function destino(id){return farm.spots(state,world.places.farm).find(p=>p.building===id);}
-  for(const id of ['barn','coop'])assert.equal(destino(id).area,'buildings');
-  state.village.homesBuilt.push('barn','coop');
+  for(const id of Object.keys(anexos.planos))assert.equal(destino(id).area,'buildings');
+  state.village.homesBuilt.push(...Object.keys(anexos.planos));
   for(const id of Object.keys(anexos.planos)){
     const p=destino(id);
     assert.equal(p.area,'anexo:'+id);
     assert.ok(world.collision('farm',p.x,p.y),p.label);
+  }
+});
+
+test('ninhos mostram apenas ovos disponíveis e voltam ao desenho vazio após a coleta',()=>{
+  const nest=anexos.planos.coop.objetos.find(o=>o.posto==='collect');
+  function draw(stock){
+    const calls=[],ctx=new Proxy({fillRect:(...args)=>calls.push(args)},{get:(o,k)=>o[k]||(()=>{})});
+    nest.desenhar(ctx,0,0,{village:{herd:{animal_chicken:{stock},animal_cow:{stock:3}}}});
+    return calls;
+  }
+  const empty=draw(0),one=draw(1);
+  assert.ok(one.length>empty.length);
+  assert.ok(draw(2).length>one.length);
+  assert.deepEqual(draw(0),empty);
+});
+
+test('operações de manejo e produção têm postos distintos, com a rota inicial no insumo',()=>{
+  for(const p of Object.values(anexos.planos)){
+    const postos=anexos.pontos(p).slice(0,-1);
+    const [entrada,saida]=p.repouso?['feed','collect']:['process','finish'];
+    assert.equal(postos[0].posto,entrada,p.nome);
+    assert.ok(postos.some(o=>o.posto===saida),p.nome);
+    assert.deepEqual([...new Set(postos.map(o=>o.posto))],p.id==='barn'?[entrada,saida,'shear']:[entrada,saida]);
+    for(const o of postos){
+      assert.equal(o.estacao,p.id);
+      assert.ok(anexos.livre(p,o.x,o.y),o.label);
+    }
   }
 });
 

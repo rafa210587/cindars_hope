@@ -25,7 +25,7 @@ test('madeira, perca e couro comprados conservam teto no job, coleta e equipamen
   for(const [input,output,recipe,n,area,station] of [[wood,timber,'recipe_pocket_processed_wood',1,'pocket',0],
     ['item_fish_river_perch','item_consumable_food_grilled_fish','recipe_grilled_fish',1,'workshop',3],
     ['item_material_leather','item_armor_light_leather','recipe_leather_armor',4,'workshop',6]]){
-    let s=fresh();s.village.station=station;s.village.tier=5;s.level=55;buy(s,input,n,3*n);
+    let s=fresh();if(station===3)s.village.homesBuilt.push('kitchen');s.village.station=station;s.village.tier=5;s.level=55;buy(s,input,n,3*n);
     E.dispatch(s,'v:'+area+':make:'+recipe);assert.equal(s.village.jobs.length,1,recipe);s=reload(s);
     E.dispatch(s,'v:'+area+':collect:'+s.village.jobs[0].key);assert.equal(quote(s,'bag',output,1),n*2);
     if(output.includes('armor')){E.dispatch(s,'av:wear:'+output);assert.equal(quote(s,'gear',output,1),8);E.dispatch(s,'av:equipMode');E.dispatch(s,'av:takeOff:armor');assert.equal(quote(s,'bag',output,1),8);}
@@ -33,7 +33,7 @@ test('madeira, perca e couro comprados conservam teto no job, coleta e equipamen
 });
 test('vinho misto divide uma única vez o orçamento entre todas as garrafas e a recarga não o multiplica',()=>{
   let s=fresh();const grape='item_crop_brigandini_grape',wine='item_consumable_food_vale_wine';
-  buy(s,grape,4,12);s.bag[grape]++;s.village.flags.registry=true;M.sync(s);
+  s.village.homesBuilt.push('wine');buy(s,grape,4,12);s.bag[grape]++;s.village.flags.registry=true;M.sync(s);
   E.dispatch(s,'v:workshop:process:wine');assert.ok(s.village.process.wine);s=reload(s);
   E.dispatch(s,'v:bed:sleep');E.dispatch(s,'v:bed:sleep');E.dispatch(s,'v:workshop:finish:wine');
   const normal=Math.round(require('../aldeia-dados').items[grape].value*1.05);

@@ -1,0 +1,36 @@
+.rural{position:absolute;z-index:3;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 18px);font-size:14px;color:#fff1c4}
+.rural .rural-switch,.rural-box{border:1px solid #bca269;border-radius:8px;background:#18261ef2;box-shadow:0 3px 0 #201a1199,0 0 0 2px #221e13a6}
+.rural .rural-switch{margin:auto;display:flex;gap:7px;align-items:center;color:#ffe3a2;padding:3px 10px;min-height:36px;font-weight:bold}
+.rural .rural-switch:hover,.rural .rural-switch[aria-expanded=true]{background:#3a482c}
+.rural .rural-switch[aria-expanded=true]::after{content:'×';font-size:20px}
+.rural canvas{width:32px;height:32px;image-rendering:pixelated;pointer-events:none}
+.rural-box{padding:6px;margin-top:6px;max-width:510px}
+.rural-box [role=group]{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.rural-box button{padding:3px;position:relative;display:grid;place-items:center;min-width:0;height:46px;background:#344337;border:1px solid #726744;box-shadow:inset 0 -3px #14221788;border-radius:5px}
+.rural-box button:hover{border-color:#fff8bd}
+.rural-box button[aria-pressed=true]{background:#776036;border-color:#ffe2a1;box-shadow:inset 0 0 0 2px #d39850}
+.rural-box kbd{position:absolute;bottom:0;right:0;font:10px monospace;background:#132018;padding:0 2px;border:none;color:#efe6c3}
+.rural-tip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 9px;padding:6px 3px 1px;text-align:center;line-height:1.3;font-size:13px}
+.rural-tip span{color:#d0e6bb}
+.rural-tip .invalid{color:#ffc099}
+.rural-tip select{font-size:13px;padding:3px;max-width:220px;color:#fff4ce;background:#28362c;border:1px solid #87764e}
+.rural-charge:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 6px 0;color:#edcd8a}
+.rural-charge meter{width:74px;min-width:42px;accent-color:#b3da70}
+.rural-charge meter::-webkit-meter-optimum-value{background:#b3da70}
+.rural-charge small{font-size:12px;text-align:center}
+#interact{touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
+#stage:has(.rural.is-open) :is(#tutorial,#quest-hud){visibility:hidden}
+@media(max-width:760px){
+  .rural{top:9px;font-size:12px}
+  .rural .rural-switch{padding:2px 5px;gap:3px;min-height:32px}
+  .rural .rural-switch canvas{width:24px;height:24px}
+  .rural kbd{display:none}
+  .rural-box{margin-top:34px;padding:4px}
+  .rural-box button{height:38px;padding:1px}
+  .rural-box canvas{max-width:100%;height:auto}
+  .rural-tip{font-size:12px}
+}
+@media(max-width:380px){
+  .rural .rural-switch canvas{display:none}
+  .rural-box [role=group]{grid-template-columns:repeat(5,minmax(0,1fr))}
+}

@@ -42,8 +42,10 @@
     }
     return frente;
   }
-  function bloqueia(x,y,rx,ry){
+  function bloqueia(x,y,rx,ry,s){
     for(const p of catalogo){
+      // O editor conserva sua geometria. Na partida a base depende da fase da árvore.
+      if(s&&(p.tipo==='arvore'||p.tipo==='toco'))continue;
       if(!p.rx||Math.abs(y-p.pe)>ry+p.ry||removida(p.id))continue;
       if(((x-p.x-p.cx)/(rx+p.rx))**2+((y-p.pe)/(ry+p.ry))**2<1)return true;
     }

@@ -406,6 +406,9 @@
   const cols = 16, rows = Math.ceil((entries.length + 1) / cols);
   const api = {
     name(id, language) {
+      const wine=/^item_consumable_food_vale_wine_(silver|gold)$/.exec(id);
+      if(wine)return language==='en'?(wine[1]==='gold'?'Vale Wine (Gold)':'Vale Wine (Silver)'):
+        (wine[1]==='gold'?'Vinho do vale (ouro)':'Vinho do vale (prata)');
       const entry = entries[index.get(id)];
       if (entry) return entry[language === 'en' ? 2 : 1];
       const forge = /^(.*)_living_forge_q([12])$/.exec(id || '');
@@ -415,6 +418,7 @@
     },
     icon() { return 'arte/itens-vaalara.png'; },
     position(id) {
+      if(/^item_consumable_food_vale_wine_(silver|gold)$/.test(id))id='item_consumable_food_vale_wine';
       const i = index.get(id) ?? index.get(String(id).split('_living_forge_')[0]) ?? entries.length;
       return (100 * (i % cols) / (cols - 1)) + '% ' + (100 * Math.floor(i / cols) / (rows - 1)) + '%';
     },

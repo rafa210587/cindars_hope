@@ -1,6 +1,10 @@
 /* Campanha local: cada interação abaixo valida e efetiva a mesma transação no mapa ou no ponto de teste. */
 (() => {
   'use strict';
+  const rural=()=>globalThis.GestaoFazenda||require("./gestao-fazenda.js");
+  const land=()=>globalThis.TerrenoLivre||require('./terreno-livre.js');
+  const forest=()=>globalThis.ArvoresRurais||require('./arvores-rurais.js');
+  const grazing=()=>globalThis.Pastagem||require('./pastagem.js');
   const D = globalThis.AldeiaDados || require('./aldeia-dados.js');
   const provenance=globalThis.Procedencia||require('./procedencia.js');
   const chestPlan=globalThis.BauPilhas||require('./bau-pilhas.js');
@@ -29,13 +33,20 @@
   }
   const wood = 'item_material_wood', stone = 'item_material_stone', water = 'item_material_water', feed = 'item_animal_feed';
   const wheat = 'item_seed_wheat', carrot = 'item_seed_carrot', compost = 'fertilizer_simple';
-  // Preços da CanonicalItemCatalog. Dias contam regas; a rebrota preserva a planta.
+  // Protótipo v2. Trigo e cenoura rendem cerca de 6–7 de ouro/dia após a semente.
+  for(const [id,name,value] of [
+    ['item_fruit_pear','Pera',24],['item_fruit_amber_plum','Ameixa âmbar',30],['item_fruit_apple','Maçã',24],
+    ['item_artisan_honey','Mel',36],['item_artisan_honey_floral','Mel floral',54]
+  ])D.items[id]={name,value,stack:99};
+  const orchid='item_seed_lunar_orchid';
   const varieties=[
-    ['wheat','Trigo',5,12,3,3,[0,1]],['carrot','Cenoura',6,14,4,2,[0,2]],
+    ['lunar_orchid','Orquídea lunar',36,225,6,1,[1,2]],
+    ['sunbell','Sineta solar',8,18,4,2,[0,1]],['veil_iris','Íris do Véu',12,24,5,2,[2]],['frost_turnip','Nabo de geada',10,18,6,2,[3]],
+    ['wheat','Trigo',5,12,3,2,[0,1]],['carrot','Cenoura',6,16,4,2,[0,2]],
     ['moonbean','Feijão-lua',10,24,4,2,[0,2]],['sunpepper','Pimenta solar',12,30,4,2,[1],3],
     ['crystal_berry','Baga de cristal',18,48,5,1,[0],4],['starroot','Raiz estelar',15,38,6,2,[2]],
     ['alihana_tear','Lágrima de Alihana',25,70,8,2,[0]],['senya_pepper','Pimenta de Senya',22,60,7,2,[1],4],
-    ['shadowroot','Raiz sombria',20,55,7,2,[2]],['thandra_wheat','Trigo de Thandra',14,32,5,3,[0,1]],
+    ['shadowroot','Raiz sombria',20,55,7,2,[2]],['thandra_wheat','Trigo de Thandra',14,24,5,3,[0,1]],
     ['vale_pumpkin','Abóbora do vale',16,44,8,2,[2]],['brigandini_grape','Uva Brigandini',20,52,7,2,[1,2],4]
   ];
   const crops={};
@@ -43,6 +54,7 @@
     const seed='item_seed_'+key,output='item_crop_'+key;
     crops[seed]={output,days,yield:amount,seasons,regrow};
     for(const [id,title,value] of [[seed,'Semente de '+name,seedPrice],[output,name,price],[output+'_silver',name+' (prata)',Math.floor(price*1.5)],[output+'_gold',name+' (ouro)',price*2]]){
+      D.items[id]??={stack:99};
       if(D.items[id]){
         D.items[id].name=title;
         D.items[id].value=value;
@@ -50,19 +62,38 @@
       }
     }
   }
-  const greenhouse=(v,i)=>i>=10&&v.homesBuilt.filter(id=>id==='greenhouse'||id==='expansion')[Math.floor((i-10)/4)]==='greenhouse';
+  const greenhouse=(v,i)=>land().zone(v,i)==='greenhouse';
   const inSeason=(s,seed,i,day=s.day)=>greenhouse(s.village,i)||crops[seed].seasons.includes(Math.floor((day-1)/28)%4);
   const seasonText=c=>c.seasons.map(i=>seasons[i]).join(' e ');
   const wildFruit='item_fruit_wild_grape';
   D.recipes.recipe_processed_wood.ingredients={[wood]:5};
   D.items[wildFruit]={name:'Uva silvestre',value:6,stack:99,food:5,energy:0};
   const species=id=>id.split('#')[0];
-  const shelterFor=id=>species(id)==='animal_chicken'?'coop':'barn';
+  const shelterFor=id=>['animal_chicken','animal_duck','animal_rabbit'].includes(species(id))?'coop':'barn';
   const animalCycles={animal_chicken:1,animal_cow:1,animal_goat:2,animal_sheep:3};
+  const growingDays={animal_chicken:3,animal_cow:5,animal_goat:5,animal_sheep:4};
   const productNames={animal_chicken:'Ovo',animal_goat:'Leite de cabra',animal_cow:'Leite de vaca',animal_sheep:'Lã'};
   for(const [id,a] of Object.entries(D.animals)){
     const product=D.items[a.product];
+    // Ciclos longos valem 25 por dia antes da qualidade, abaixo dos 35 da vaca.
+    if(animalCycles[id]>1){
+      product.value=25*animalCycles[id];
+      D.items[a.product+'_silver'].value=Math.round(product.value*1.5);
+      D.items[a.product+'_gold'].value=product.value*2;
+    }
     D.items[a.product+'_premium']={...product,name:productNames[id]+' de primeira',value:Math.round(product.value*1.5)};
+  }
+  for(const [kind,name,price,growing,interval,item,product,value] of [
+    ['duck','Pato',150,4,2,'duck_egg','Ovo de pato',36],
+    ['rabbit','Coelho',210,5,4,'rabbit_fur','Pelo de coelho',80],
+    ['pig','Porco',310,6,3,'truffle','Trufa',95]
+  ]){
+    const id='animal_'+kind,purchase='item_animal_'+kind+'_baby',out='item_animal_'+item;
+    D.animals[id]={name,product:out,purchase,feed,interval,qty:1,neglect:7,level:2};
+    D.items[purchase]={name,value:price,stack:1};
+    D.items[out]={name:product,value,stack:99};
+    D.items[out+'_premium']={name:product+' de primeira',value:Math.round(value*1.5),stack:99};
+    productNames[id]=product;animalCycles[id]=interval;growingDays[id]=growing;
   }
   const bombPlans=[
     ['recipe_unlock_bomb_fire','Fogo',2],['recipe_unlock_bomb_frost','Gelo',3],
@@ -79,9 +110,32 @@
   const roles = ['Semeadura','Rega','Colheita','Lenha','Pesca','Cuidado animal','Artesanato','Organização','Mineração'];
   const stationNames = ['De bolso','Bancada','Forja','Cozinha','Alquimia','Cerâmica','Alfaiataria'];
   const processing = {
-    cheese:{name:'Queijaria',cost:{item_animal_goat_milk:1},output:'item_consumable_food_goat_cheese',qty:1,days:1},
-    wine:{name:'Barril de vinho',cost:{item_crop_brigandini_grape:5},output:'item_consumable_food_vale_wine',qty:3,days:2}
+    cheese:{name:'Queijaria',input:'item_animal_goat_milk',needed:1,grades:['','_premium','_silver','_gold'],output:'item_consumable_food_goat_cheese',qty:1,days:1},
+    wine:{name:'Barril de vinho',input:'item_crop_brigandini_grape',needed:5,grades:['','_silver','_gold'],output:'item_consumable_food_vale_wine',qty:3,days:2}
   };
+  const processorRecipes={recipe_goat_cheese:'cheese',recipe_vale_wine:'wine'};
+  // O suco usa uma porção. O barril rende mais por uva em troca de duas noites.
+  D.recipes.recipe_grape_juice.ingredients={item_crop_brigandini_grape:1};
+  const wineId=processing.wine.output;
+  // Cinco sucos valem 300. A vinícola agrega dois sucos por lote de duas noites.
+  D.items[wineId].value=140;
+  D.items[wineId+'_silver']={...D.items[wineId],name:'Vinho do vale (prata)',value:210};
+  D.items[wineId+'_gold']={...D.items[wineId],name:'Vinho do vale (ouro)',value:280};
+
+  // Consome primeiro as unidades comuns. Só sobe a faixa quando a maioria do
+  // lote já contribuiu com qualidade suficiente para a próxima graduação.
+  function processingBatch(s,r){
+    const cost={};
+    let remaining=r.needed,points=0;
+    for(const [grade,suffix] of r.grades.entries()){
+      const item=r.input+suffix,n=Math.min(remaining,count(s.bag,item));
+      if(n){cost[item]=n;remaining-=n;points+=grade*n;}
+      if(!remaining)break;
+    }
+    if(remaining)cost[r.input]=(cost[r.input]||0)+remaining;
+    const quality=r.output===wineId?Math.round(points/r.needed):0;
+    return {cost,quality,output:r.output+['','_silver','_gold'][quality]};
+  }
   const festivalMissions={
     festival_plantio:['fq_plantio','Plante cinco sementes de trigo Thandra',5,40,60],
     festival_caravana:['fq_caravana','Escolte a carga da feira até o portão sul e vença duas emboscadas',2,60,80],
@@ -108,8 +162,28 @@
     return innDishes[Math.floor(roll/4294967296*innDishes.length)];
   }
   const blueprint = {
-    coop:{name:'Galinheiro',gold:35,wood:4},barn:{name:'Celeiro',gold:70,wood:8},greenhouse:{name:'Estufa',gold:100,wood:8},expansion:{name:'Expansão do terreno',gold:60,wood:6}
+    coop:{name:'Galinheiro',gold:250,wood:12,days:2,benefit:'Até 4 galinhas'},
+    expansion:{name:'Expansão do terreno',gold:400,wood:16,days:2,benefit:'Amplie o pasto ao norte e ganhe 4 canteiros'},
+    barn:{name:'Celeiro',gold:650,wood:24,days:3,benefit:'Até 6 animais de pasto'},
+    kitchen:{name:'Cozinha',gold:800,wood:24,days:3,home:true,benefit:'Prepare receitas em casa'},
+    cheese:{name:'Queijaria',gold:1000,wood:30,days:3,benefit:'Transforme leite de cabra em queijo'},
+    pantry:{name:'Despensa',gold:1600,wood:40,days:3,home:true,benefit:'Baú de 24 para 48 tipos'},
+    wine:{name:'Vinícola',gold:1800,wood:40,days:4,benefit:'Transforme 5 uvas em 3 garrafas'},
+    greenhouse:{name:'Estufa',gold:2800,wood:60,days:5,benefit:'4 canteiros em qualquer estação'}
   };
+  Object.values(blueprint).forEach(Object.freeze);
+  Object.freeze(blueprint);
+  function projectPrice(s,id,baseGold=blueprint[id]?.gold){
+    const discount=s.village.flags.service_unlock_nimble_move_discount&&s.bag.nimble_pocket_level;
+    return Math.ceil(baseGold*(discount ? .8 : 1));
+  }
+  function projectReturn(s,id){
+    const r=processing[id];
+    if(!r)return null;
+    const input=basePrice(r.input+(id==='cheese'?'_premium':''))*r.needed;
+    const output=basePrice(r.output)*r.qty;
+    return {input,output,days:r.days,batches:Math.ceil(projectPrice(s,id)/(output-input))};
+  }
   const plot = () => ({tilled:false,seed:null,age:0,watered:false,fert:false});
   Object.assign(labels,{
     item_animal_wool:productNames.animal_sheep,
@@ -174,6 +248,7 @@
     item_material_white_pelt:'Pelagem branca',item_material_wyrmling_scale:'Escama de dragonete'
   });
   function label(id){
+    if(id==='item_animal_egg')return 'Ovo';
     const quality=id?.match(/^(.*)_living_forge_q([12])$/);
     if(quality)return label(quality[1])+' · Forja Viva '+(quality[2]==='1'?'I':'II');
     return equipmentLabel(id)||labels[id]||D.items[id]?.name||id;
@@ -217,15 +292,22 @@
     return v<3?(Math.floor((day-1)/28)%4===3?'Neve':'Chuva'):v===5?'Tempestade':v<10?'Nublado':'Sol';
   }
   function init(s) {
-    if(!s.village) {
+    const fresh=!s.village;
+    if(fresh) {
       s.bag ||= {};
       for(const [id,n] of Object.entries({[wheat]:4,[carrot]:2,[compost]:1,[feed]:5})) add(s.bag,id,n);
       s.village={plots:Array.from({length:10},plot),index:0,chest:{},shipment:{},lastReceipt:0,stock:{},
-        homesBuilt:[],construction:null,herd:{},daily:{},friend:{},companions:{},jobs:[],process:{},quests:{},flags:{},sales:0,
+        farmVersion:1,homesBuilt:[],construction:null,herd:{},daily:{},friend:{},companions:{},jobs:[],process:{},quests:{},flags:{},sales:0,
         hourAtStart:s.hour,weather:climate(s.day),water:5,chosen:'npc_renko',node:null,shop:'shop_general_store',marketTab:'buy',
         district:'central_plaza',door:null,station:1,tier:1,unlocks:{},lure:null,lastDay:s.day,resourceUses:0,visits:0,room:null};
     }
     const v=s.village;
+    if(v.farmVersion==null){
+      // A oficina das campanhas antigas já permitia cozinhar na fazenda.
+      v.homesBuilt=[...new Set([...(v.homesBuilt||[]),'cheese','wine','kitchen'])];
+      v.farmVersion=1;
+    }
+    rural().init(s,fresh);rural().get('lunar').check(s);
     v.party??=[];
     // Saves do piloto permitiam três viajantes. Só o primeiro mantém a vaga.
     if(v.party.length>1)v.party=v.party.slice(0,1);
@@ -239,7 +321,7 @@
       const beyondHook=D.story.some(q=>q.id!=='mq_act1_00'&&v.quests[q.id]);
       v.quests.mq_act1_00={done:beyondHook,spoken:beyondHook,kills:0};
     }
-    v.chainLog??={};v.trees??=[0,0,0];v.events??={};v.romance??={};
+    v.chainLog??={};v.trees??=[0,0,0];land().migrate(v);forest().init(s);v.events??={};v.romance??={};
     if(s.bag.item_quest_nymirian_engraving){
       add(s.bag,'item_key_nymirian_engraving',s.bag.item_quest_nymirian_engraving);
       delete s.bag.item_quest_nymirian_engraving;
@@ -250,6 +332,7 @@
   function bonus(s,key){return globalThis.Aventura?.modifier?.(s,key)||0;}
   function mark(s,key){return globalThis.Marcas?.modifier?.(s,key)||0;}
   function estimate(s,id) {
+    if(id===feed)return 1;
     const flags=s.village.flags,rate=flags.registry?(flags.service_unlock_mara_preferred_registry&&s.bag.merithus_seal&&farmGrade(id)?1.10:1.05):1;
     return basePrice(id)*rate*(1+bonus(s,'GoldGainPercent')+mark(s,'ShippingValuePercent'));
   }
@@ -312,15 +395,24 @@
     s.gold=quote.after;s.village.saleRevision=(s.village.saleRevision||0)+1;
     return tr('Venda concluída','Sale complete')+' · +'+quote.total+tr(' ouro.',' gold.');
   }
+  const shipUnit=(s,id,bonus)=>id===feed?1:estimate(s,id)*bonus;
   function shipmentValue(s,bonus=1,addition=null){
-    let sum=0;
-    for(const [id,n] of Object.entries(s.village.shipment)){
-      const unit=estimate(s,id)*bonus;
+    let sum=0,milk=0;
+    const settle=(id,n,total)=>{
+      if(!/^item_animal_cow_milk(?:_premium)?$/.test(id))return total;
+      // O leite de primeira tem prioridade na cota diária do entreposto.
+      const retail=Math.min(n,Math.max(0,6-milk));milk+=n;
+      return total*(retail+(n-retail)*.35)/n;
+    };
+    const bin=s.village.shipment,first='item_animal_cow_milk_premium';
+    if(addition?.item===first&&!bin[first])sum+=settle(first,addition.quantity,addition.lot.total);
+    for(const [id,n] of Object.entries(bin).sort(([a],[b])=>Number(b===first)-Number(a===first))){
+      const unit=shipUnit(s,id,bonus);
       const quote=addition?.item===id?provenance.quote(s,'shipment',id,n+addition.quantity,unit,addition.lot.lots):
         provenance.quote(s,'shipment',id,n,unit);
-      sum+=quote.total;
+      sum+=settle(id,n+(addition?.item===id?addition.quantity:0),quote.total);
     }
-    if(addition&&!s.village.shipment[addition.item])sum+=addition.lot.total;
+    if(addition&&addition.item!==first&&!bin[addition.item])sum+=settle(addition.item,addition.quantity,addition.lot.total);
     return sum;
   }
   function nextShipmentBonus(s){return 1+mark({...s,day:s.day+1},'TomorrowSilverPercent');}
@@ -329,7 +421,7 @@
     if(!Number.isSafeInteger(available)||!Number.isSafeInteger(quantity)||quantity<1||quantity>available||!basePrice(item))return null;
     if(!packed&&Object.keys(bin).length>=24)return null;
     const bonus=nextShipmentBonus(s),pending=shipmentValue(s,bonus);
-    const lot=provenance.quote(s,'bag',item,quantity,estimate(s,item)*bonus);
+    const lot=provenance.quote(s,'bag',item,quantity,shipUnit(s,item,bonus));
     // Soma na ordem dos itens e lotes que a caixa terá ao amanhecer, inclusive nas frações de meia moeda.
     const total=Math.round(shipmentValue(s,bonus,{item,quantity,lot})),before=Math.round(pending);
     if(lot.invalid||!Number.isSafeInteger(total)||!Number.isSafeInteger(packed+quantity)||!Number.isSafeInteger(s.gold+total))return null;
@@ -350,15 +442,21 @@
   }
   function harvestYield(c,p){
     const quality=p.fert==='improved'?'_gold':p.fert?'_silver':'';
-    return {item:c.output+quality,quantity:c.yield+(p.fert?1:0)};
+    return {item:c.output+quality,quantity:Math.max(1,c.yield+(p.fert?1:0)-(p.pecked?1:0))};
   }
   function cultivate(s,p) {
-    const c=crops[p.seed]; if(!c || p.age<c.days)return false;
+    const c=crops[p.seed]; if(!c || p.age<c.days||p.giantId||p.seed===orchid&&!p.bloom)return false;
+    if(p.seed===orchid){s.village.lunar.harvestCount++;delete p.bloom;}
     const yieldInfo=harvestYield(c,p);
+    rural().get('ruralOrders').record(s,yieldInfo.item,yieldInfo.quantity);
+    const grades=s.village.archive.qualities;grades[c.output]=Math.max(grades[c.output]||0,p.fert==='improved'?2:p.fert?1:0);
     add(s.bag,yieldInfo.item,yieldInfo.quantity);track(s,'Harvest',c.output);
     if(p.fert==='improved')s.village.daily.goldHarvest=true;
-    if(c.regrow){p.age=c.days-c.regrow;p.watered=false;p.fert=false;}
-    else Object.assign(p,plot(),{tilled:true});
+    delete p.birds;delete p.pecked;delete p.mulch;
+    if(!c.regrow)delete p.mulched;
+    const watered=['Chuva','Tempestade'].includes(s.village.weather)&&!greenhouse(s.village,s.village.plots.indexOf(p));
+    if(c.regrow){p.age=c.days-c.regrow+(p.trellis&&!p.trellisUsed?1:0);if(p.trellis)p.trellisUsed=true;p.watered=watered;p.fert=false;}
+    else Object.assign(p,plot(),{tilled:true,watered});
     return true;
   }
   function farmWorkers(v){
@@ -373,48 +471,56 @@
   function dawn(s) {
     const v=s.village;
     const value=shipmentValue(s,nextShipmentBonus(s));
-    s.day++; v.lastDay=s.day; v.stock={}; v.daily={}; v.resourceUses=0; v.lure=null;
+    rural().get('lunar').check(s,true);
+    rural().get('crops').closing(s);
+    s.day++;rural().get('orchard').closeFlowers(s); v.lastDay=s.day; v.stock={}; v.daily={}; v.resourceUses=0; v.lure=null;
     const payout=Math.round(value);v.lastReceipt=settleShipment(s,payout)?payout:0;
+    v.archive.best=Math.max(v.archive.best,v.lastReceipt);
+    const previousWeather=v.weather;
     v.weather=climate(s.day);
     if(v.book&&v.book.ready<=s.day){provenance.give(s,'bag',v.book.id,v.book.originLots||provenance.plain('invalid',1));add(s.bag,v.book.id,1);v.book=null;}
     if(v.eggDay && s.day>=v.eggDay+7){v.flags.dragon_egg_hatched=true;v.eggDay=null;}
     v.plots.forEach((p,i)=>{
       if(p.seed&&p.watered&&inSeason(s,p.seed,i,s.day-1))p.age=Math.min(crops[p.seed].days,p.age+(calendar(s).day===14?2:1));
-      p.watered=!greenhouse(v,i)&&['Chuva','Tempestade'].includes(v.weather);
+      const retain=p.mulch&&p.watered;
+      if(retain){delete p.mulch;p.mulched=true;}
+      p.watered=!!retain||!greenhouse(v,i)&&['Chuva','Tempestade'].includes(v.weather);
     });
     if(v.construction && v.construction.ready<=s.day) {
-      const id=v.construction.id;v.homesBuilt.push(id);v.construction=null;
-      if(id==='expansion'||id==='greenhouse')v.plots.push(...Array.from({length:4},plot));
-    }
-    for(const [id,pet] of Object.entries(v.herd)){
-      const type=species(id),cycle=animalCycles[type];
-      if(pet.fed===s.day-1||v.pastureUntil>=s.day){
-        pet.neglect=0;pet.days++;pet.bond=(pet.bond||0)+1;
-        if(pet.days>=cycle){
-          const raised=cycle*(1+bonus(s,'AnimalProductPercent'))+(pet.remainder||0);
-          pet.stock+=Math.floor(raised);pet.remainder=raised%1;pet.days=0;
-          if(pet.bond>=7)pet.premium=(pet.premium||0)+1;
+      const job=v.construction,id=job.id;v.construction=null;
+      if(job.move)rural().get('move').finish(s,job);
+      else if(job.target)rural().get('projects').finish(s,job);
+      else if(id==='hay60'||id==='hay120')v.hay.capacity=Number(id.slice(3));
+      else if(!v.homesBuilt.includes(id)){
+        v.homesBuilt.push(id);v.buildingLevels[id]=1;
+        if(id==='expansion'||id==='greenhouse'){
+          const watered=id==='expansion'&&['Chuva','Tempestade'].includes(v.weather);
+          v.plots.push(...Array.from({length:4},(_,slot)=>({...plot(),watered,zone:id,slot})));
         }
-      }else{pet.neglect++;pet.bond=0;if(pet.neglect>=D.animals[type].neglect)delete v.herd[id];}
+      }
     }
+    const grazed=grazing().dawn(s);
+    rural().get('hay').feed(s,grazed);
+    rural().get('care').feedDay(s,grazed,bonus,previousWeather);
+    rural().each('dawn',s);
     for(const key of farmWorkers(v)){
       const job=v.companions[key];
       if(job===0){const p=v.plots.find((p,i)=>!p.seed&&inSeason(s,wheat,i));if(p&&count(s.bag,wheat)){add(s.bag,wheat,-1);Object.assign(p,{seed:wheat,tilled:true});}}
-      if(job===1)v.plots.forEach(p=>{if(p.seed)p.watered=true;});
+      if(job===1)rural().help(s,crops);
       if(job===2)v.plots.some(p=>cultivate(s,p));
       if(job===3){
-        const tree=v.trees.findIndex(day=>day<=s.day);
-        if(tree>=0){v.trees[tree]=s.day+7;add(s.bag,wood,2);}
+        const tree=rural().get('orchard').timber(s);
+        if(tree>=0){forest().chop(s,tree);add(s.bag,wood,2);}
       }
       if(job===4)add(s.bag,'item_fish_common',1);
-      if(job===5)for(const pet of Object.values(v.herd)){
-        if(pet.fed!==s.day&&count(s.bag,feed)>0){add(s.bag,feed,-1);pet.fed=s.day;}
+      if(job===5)for(const [id,pet] of Object.entries(v.herd)){
+        if(pet.fed!==s.day&&!grazing().covered(s,id)&&count(s.bag,feed)>0){add(s.bag,feed,-1);pet.fed=s.day;}
       }
       if(job===6&&count(s.bag,wood)>=2){
         try{transformed(s,{[wood]:2},'item_material_processed_wood');}
         catch(error){if(error.code!=='ORIGIN_OVERFLOW')throw error;}
       }
-      if(job===7&&count(s.bag,stone)){provenance.move(s,'bag','chest',stone,1);add(s.bag,stone,-1);add(v.chest,stone,1);}
+      if(job===7&&count(s.bag,stone)&&(count(v.chest,stone)||Object.keys(v.chest).length<chestPlan.capacity(s))){provenance.move(s,'bag','chest',stone,1);add(s.bag,stone,-1);add(v.chest,stone,1);}
       if(job===8)add(s.bag,stone,2);
     }
     v.visitor=scheduledVisitor(s.day);
@@ -423,14 +529,18 @@
     init(s);
     if(!Number.isFinite(n)||n<0)return;
     s.hour+=n;
-    while(s.hour>=24){s.hour-=24;dawn(s);}
+    while(s.hour>=24){s.hour-=24;dawn(s);}rural().get('lunar').check(s);
     globalThis.Mochila?.updateMeals?.(s);
   }
   const vitalLimits=s=>s.adv&&globalThis.Aventura?Aventura.limits(s):{hp:100,energy:100,mana:100};
-  function rest(s){s.hour=8;dawn(s);delete s.village.restedUntilSleep;if(s.adv){
+  function rest(s){
+    const project=s.village.construction;
+    s.hour=8;dawn(s);rural().get('home')?.wake?.(s);
+    const news=project?.move?' '+s.village.moveNotice:project&&!s.village.construction?' Obra concluída · '+(blueprint[project.id]?.name||project.name||'Reserva de feno')+'.':'';
+    delete s.village.restedUntilSleep;if(s.adv){
       globalThis.Aventura?.clearSpellBarrier(s.adv);s.adv.wandCharges={};
       if(bonus(s,'RelicMonthlyCalendarReveal'))s.village.dreamMonth=Math.floor((s.day-1)/28);
-    }globalThis.Mochila?.updateMeals?.(s);Object.assign(s,vitalLimits(s));return 'Dia '+s.day+' · Você descansou.'+(s.village.lastReceipt?' A remessa rendeu '+s.village.lastReceipt+' ouro.':'');}
+    }globalThis.Mochila?.updateMeals?.(s);Object.assign(s,vitalLimits(s));return 'Dia '+s.day+' · Você descansou.'+news+' '+rural().get('care').warning(s.village)+(s.village.lastReceipt?' A remessa rendeu '+s.village.lastReceipt+' ouro.':'');}
   const routines=globalThis.RotinasCidade||require('./rotinas-cidade.js');
   const nightNpc=routines.night;
   const open=routines.open;
@@ -510,6 +620,7 @@
     npc_nymiriano:[[],['gift_gem_crystal'],[],[]]
   };
   function giftPoints(npc,id){
+    if(npc==='npc_pip'&&id==='item_fish_common')return 3;
     const tags=D.giftItems[id]||(id.startsWith('item_fish_')?['gift_fish']:[]),[loved,liked,disliked,hated]=D.preferences[npc]||travelPreferences[npc]||[[],[],[],[]];
     if(tags.some(t=>hated.includes(t)))return -6;
     if(tags.some(t=>disliked.includes(t)))return -2;
@@ -632,7 +743,7 @@
   }))));
   const requestsFor=id=>personal.filter(q=>q.npc===id);
   function requirement(v,id,cave){
-    const points=count(v.friend,id),minimum=cave?60:30,missing=[];
+    const points=count(v.friend,id),minimum=id==='npc_pip'?(cave?20:10):(cave?60:30),missing=[];
     const requests=requestsFor(id);
     if(points<minimum)missing.push('Amizade '+points+'/'+minimum);
     if(!v.chainLog[requests[0]?.id]?.done)missing.push('conclua o primeiro pedido pessoal');
@@ -974,7 +1085,11 @@
     if(!['pocket','workshop'].includes(area)||!r||r.station!==station||!Number.isSafeInteger(batches)||batches<1)return null;
     const grilled=id==='recipe_grilled_fish';
     const fish=grilled?Object.keys(s.bag).filter(k=>k.startsWith('item_fish_')&&s.bag[k]>0).sort((a,b)=>basePrice(a)-basePrice(b)||a.localeCompare(b)):[];
-    const recipe=fish.length?{...r,ingredients:{[fish[0]]:1}}:r;
+    const annex=processorRecipes[id],machine=processing[annex];
+    // Fichas antigas continuam consultáveis e pedidos pré-v2 podem ser retirados.
+    // Só o anexo inicia novos lotes de queijo e vinho no calendário rural.
+    const recipe=machine?{...r,ingredients:{[machine.input]:machine.needed},qty:machine.qty}:
+      fish.length?{...r,ingredients:{[fish[0]]:1}}:r;
     const unit=globalThis.Aventura?.craftPlan?.(s,{...recipe,id})||recipe;
     const ingredients=Object.fromEntries(Object.entries(unit.ingredients).map(([key,n])=>[key,n*batches]));
     if(grilled&&fish.length){
@@ -989,13 +1104,15 @@
     const research=bombPlans.find(([slug])=>slug===r.unlock),lock=!learned(s,r.unlock)?(research?'Estude a fórmula na bancada de nível '+research[2]+'.':forgeGuardians[r.unlock]?'Derrote o guardião do andar '+forgeGuardians[r.unlock]+' da caverna.':'Aprenda a receita antes de fabricar.'):'';
     const capacity=(s.pack?.length||40)*(globalThis.Mochila||require('./mochila.js')).stackLimit(unit.output);
     const invalid=qty>2147483647||!Number.isSafeInteger(qty)||!Number.isSafeInteger(Math.ceil(duration*1000))||rows.some(row=>!Number.isSafeInteger(row.required));
-    const blocked=invalid?'Quantidade inválida.':v.jobs.some(j=>j.station===station)?'Estação ocupada.':lock||unit.error||
+    const blocked=machine?(v.homesBuilt.includes(annex)?'Use a estação da '+blueprint[annex].name+' na fazenda.':'Construa a '+blueprint[annex].name+' na fazenda.'):
+      station===3&&s.scene==='farm'&&!v.homesBuilt.includes('kitchen')?'Construa a cozinha ou use uma cozinha na cidade.':invalid?'Quantidade inválida.':v.jobs.some(j=>j.station===station)?'Estação ocupada.':lock||unit.error||
       (r.tier>v.tier?'Requer oficina nível '+r.tier+'.':unit.forge&&batches>1?'A Forja Viva transforma uma fabricação por dia.':qty>capacity?'O lote excede a capacidade total da mochila.':
       grilled&&!fish.length&&batches===1?'Falta 1 peixe.':rows.some(i=>i.missing)?'Falta '+fmt(Object.fromEntries(rows.filter(i=>i.missing).map(i=>[i.id,i.missing])))+'.':s.energy<energy?'Energia insuficiente.':'');
     return {id,station,batches,output:unit.output,qty,duration,energy,ingredients,rows,forge:!!unit.forge,grilled,blocked};
   }
   function orderCraft(s,plan){
     const v=s.village,originLots=provenance.deriveCraft(s,plan,input=>liquidation(s,input));
+    if(plan.station===3&&!v.archive.recipes.includes(plan.id))v.archive.recipes.push(plan.id);
     spend(s.bag,plan.ingredients);s.energy-=plan.energy;
     if(plan.forge)globalThis.Aventura.commitCraft(s,plan);
     v.serial=(v.serial||0)+1;v.jobs.push({id:plan.id,station:plan.station,key:v.serial,originLots,qty:plan.qty,output:plan.output,ready:Date.now()+plan.duration*1000});
@@ -1025,15 +1142,19 @@
     if(!q||q.blocked||craftSignature(s,q)!==stored.signature)return globalThis.Idioma?.escolher('A oficina mudou. Confira a receita novamente.','The workshop changed. Review the recipe again.')||'A oficina mudou. Confira a receita novamente.';
     return orderCraft(s,q);
   }
+  const atWell=s=>s.scene==='farm'&&!s.village?.anexo&&(s.village?.farmArea==='south'?!!globalThis.ValeSul?.atWell(s):Math.hypot(s.x*1500-620,s.y*1000-282)<=38&&s.y*1000>=270);
   function list(s,area,contact) {
     const v=init(s),out=[];
+    if(Object.hasOwn(rural().modules,area))return rural().actions(s,area);
     function opt(id,title,detail,blocked,run,documento,offer){out.push({id:'v:'+id,label:title,detail:detail||'',disabled:blocked||'',run,...(documento&&{documento}),...(offer&&{offer})});}
     function work(id,title,detail,energy,blocked,run){
       if(energy>0&&s.adv?.efficiencyUntil>s.adv?.clock&&/^(plots|workshop|pocket):/.test(id)){
         energy=workEnergy(s,energy);
         detail=detail.replace(/\d+ energia/,'').trim()+' · '+energy+' vigor com a marca';
       }
-      opt(id,title,detail,blocked||(s.energy<energy?'Energia insuficiente.':''),()=>{s.energy-=energy;return run();});}
+      opt(id,title,detail,blocked||(s.energy<energy?'Energia insuficiente.':''),()=>{s.energy-=energy;return run();});
+      if(area==='plots')out[out.length-1].energy=energy;
+    }
     const need=(cost)=>has(s.bag,cost)?'':'Falta '+fmt(cost)+'.';
     const once=(key)=>v.daily[key]?'Disponível novamente amanhã.':'';
     function offerVeil(blocked){
@@ -1049,16 +1170,23 @@
       opt('plots:next','Próximo canteiro','',null,()=>{v.index=(v.index+1)%v.plots.length;return 'Canteiro '+(v.index+1);});
       if(!p.tilled)work('plots:till','Preparar a terra','Enxada · 3 energia',3,'',()=>{p.tilled=true;return 'Terra preparada.';});
       if(!p.seed && p.tilled)for(const id of Object.keys(crops).filter(id=>count(s.bag,id)||id===wheat||id===carrot)){
-        work('plots:seed:'+id,'Plantar '+label(id),seasonText(crops[id])+' · '+crops[id].days+' dias regados',2,inSeason(s,id,v.index)?need({[id]:1}):'Fora de estação. Use a estufa.',()=>{add(s.bag,id,-1);p.seed=id;p.age=0;track(s,'Plant',id);return 'Semente plantada.';});
+        work('plots:seed:'+id,'Plantar '+label(id),seasonText(crops[id])+' · '+crops[id].days+' dias regados'+(id===orchid?' · sem adubo · pico D'+rural().get('lunar').nextBloom(s.day,0,p.zone==='greenhouse'):''),2,inSeason(s,id,v.index)?(id===orchid&&rural().get('lunar').reason(s,p)||need({[id]:1})):'Fora de estação. Use a estufa.',()=>{add(s.bag,id,-1);if(id===orchid)p.bloom=0;p.seed=id;p.age=0;track(s,'Plant',id);return 'Semente plantada.';});
       }
-      if(p.tilled&&(!p.seed||p.age<c.days))work('plots:water','Regar','Regador · '+v.water+'/5 cargas',2,p.watered?'Já regado.':v.water<=0?'Encha o regador no lago.':'',()=>{v.water--;p.watered=true;return 'A terra absorveu a água.';});
-      if(!p.fert&&p.seed&&c&&p.age<c.days)for(const [action,id,grade,name] of [['plots:fert',compost,true,'prata'],['plots:fert-improved','fertilizer_improved','improved','ouro']]){
+      if(p.tilled&&(!p.seed||p.age<c.days||p.giantId&&p.giant<2))work('plots:water','Regar','Regador · '+v.water+'/'+rural().capacity(v)+' cargas',2,p.watered?'Já regado.':v.water<=0?'Encha o regador no poço ou no lago.':'',()=>{v.water--;p.watered=true;return 'A terra absorveu a água.';});
+      if(p.seed!==orchid&&!p.fert&&!p.mulched&&!p.mulch&&p.seed&&c&&p.age<c.days)for(const [action,id,grade,name] of [['plots:fert',compost,true,'prata'],['plots:fert-improved','fertilizer_improved','improved','ouro']]){
         opt(action,'Adubar · '+name,'+1 unidade · qualidade '+name,need({[id]:1}),()=>{add(s.bag,id,-1);p.fert=grade;return 'Adubo incorporado ao solo.';});
       }
-      if(c&&p.age>=c.days){
+      if(c&&p.age>0&&!inSeason(s,p.seed,v.index)&&!p.giantId&&p.age<c.days){
+        opt('plots:clear','Remover planta dormente','Libera o solo e encerra o cultivo.','',()=>{
+          if(v.homesBuilt.includes('compostBin'))v.waste=Math.min(24,v.waste+1);
+          Object.assign(p,plot(),{tilled:true});delete p.mulch;delete p.mulched;delete p.trellisUsed;return 'Solo liberado.';
+        });
+      }
+      if(c&&p.age>=c.days&&!p.giantId&&(p.seed!==orchid||p.bloom)){
         const harvest=harvestYield(c,p);
         work('plots:harvest','Colher '+label(c.output),harvest.quantity+(harvest.quantity===1?' unidade':' unidades'),2,'',()=>{
           const seed=p.seed;
+          if(!c.regrow&&v.homesBuilt.includes('compostBin'))v.waste=Math.min(24,v.waste+1);
           const xp=cultivate(s,p)&&globalThis.Aventura?.firstHarvestXp(s,seed);
           return 'Colheita guardada na mochila.'+(xp?' +'+xp+' XP':'');
         });
@@ -1066,12 +1194,19 @@
       }
       break;
     }
+    case 'well':
     case 'water': {
+      const well=area==='well';
+      if(well&&!atWell(s))break;
       const spot=fishingSpot(s),season=calendar(s).season;
       if(s.scene==='farm'){
-        opt('water:fill','Encher o regador','5 cargas',v.water>=5?'Regador cheio.':'',()=>{v.water=5;return 'Regador cheio.';});
-        opt('water:bottle','Colher água para receitas','1 medida · sem valor comercial','',()=>{add(s.bag,water,1);return 'Água guardada para cozinhar.';});
+        const max=rural().capacity(v);
+        const remote=!well&&(v.anexo||v.farmArea==='south'||!(Math.hypot((s.x-.663)*1500,(s.y-.646)*1000)<=38));
+        opt(area+':fill','Encher o regador',v.water+'/'+max+' → '+max+'/'+max+' cargas',remote?'Aproxime-se do píer.':v.water>=max?'Regador cheio.':'',()=>{v.water=max;return 'Regador cheio.';});
+        opt(area+':bottle',well?'Encher o cantil':'Colher água para receitas',well?'1 medida de água para receitas':'1 medida · sem valor comercial',
+          remote?'Aproxime-se do píer.':globalThis.Mochila?.roomFor(s,water)<1?'Mochila cheia.':'',()=>{add(s.bag,water,1);return 'Água guardada para cozinhar.';});
       }else if(!spot||Math.hypot((s.x-spot.x)*1536,(s.y-spot.y)*1024)>(65/(globalThis.PisoCaverna?.escala||1)))break;
+      if(well)break;
       const table=spot?.table||(season==='Gelo'?'fishing_farm_pond_winter':'fishing_farm_pond');
       const place=spot?s.adv.run+'-'+s.adv.floor:'farm';
       const seasonId={Semeio:'Primavera',Brasa:'Verao','Véu':'Outono',Gelo:'Inverno'}[season];
@@ -1096,15 +1231,15 @@
       } break;
     }
     case 'forest': {
-      const available=v.trees.findIndex(day=>day<=s.day);
-      work('forest:tree','Derrubar árvore','4 madeiras · rebrota em 7 dias',6,available<0?'Os tocos ainda estão rebrotando.':'',()=>{v.trees[available]=s.day+7;add(s.bag,wood,4);return 'Árvore derrubada. Ficou um toco.';});
+      const available=forest().available(s);
+      work('forest:tree','Derrubar árvore','4 madeiras · rebrota em 7 dias',6,available<0?'Os tocos ainda estão rebrotando.':'',()=>{forest().chop(s,available);add(s.bag,wood,4);return 'Árvore derrubada. Ficou um toco.';});
       for(const [key,title,id,qty] of [['wood','Cortar lenha',wood,2],['stone','Quebrar rocha',stone,2],['forage','Recolher fibras','item_material_fiber',1],['fruit','Colher uvas silvestres',wildFruit,2]]){
         const fruitBlock=key==='fruit'?(calendar(s).season==='Gelo'?'A videira hiberna no Gelo.':s.day<(v.fruitReady||0)?'A videira volta a produzir no dia '+v.fruitReady+'.':''):'';
         work('forest:'+key,title,qty+' × '+label(id)+' · 4 energia'+(key==='fruit'?' · rebrota em 3 dias':''),4,fruitBlock||(v.resourceUses>=10?'Recursos se renovam amanhã.':''),()=>{
           add(s.bag,id,qty);v.resourceUses++;
           if(key==='fruit')v.fruitReady=s.day+3;
           if(key==='forage'&&Math.random()<.12+mark(s,'RareSeedChancePercent')){
-            const seeds=Object.keys(crops).filter(id=>inSeason(s,id,0)&&!['item_seed_shadowroot','item_seed_alihana_tear'].includes(id));
+            const seeds=Object.keys(crops).filter(id=>inSeason(s,id,0)&&![orchid,'item_seed_shadowroot','item_seed_alihana_tear'].includes(id));
             if(seeds.length){const seed=seeds[Math.floor(Math.random()*seeds.length)];add(s.bag,seed,1);return 'Você encontrou '+label(id)+' e '+label(seed)+'.';}
           }
           return 'Coletou '+qty+' × '+label(id)+'.';
@@ -1114,16 +1249,18 @@
     }
     case 'animals':{
       for(const [id,a] of Object.entries(D.animals)){
-        const cost=Math.max(10,D.items[a.purchase]?.value||35),shelter=shelterFor(id),capacity=shelter==='coop'?4:6;
-        const occupied=Object.keys(v.herd).filter(key=>shelterFor(key)===shelter).length;
-        opt('animals:buy:'+id,'Adotar · '+a.name,cost+' ouro · '+blueprint[shelter].name+' '+occupied+'/'+capacity+' · produção a cada '+animalCycles[id]+' dia(s)',!v.homesBuilt.includes(shelter)?'Construa '+blueprint[shelter].name+'.':occupied>=capacity?'Abrigo lotado.':s.gold<cost?'Ouro insuficiente.':'',()=>{
+        const cost=Math.max(10,D.items[a.purchase]?.value||35),shelter=shelterFor(id),capacity=shelter==='coop'?[0,4,8,12][v.buildingLevels?.coop||1]:[0,6,10,16][v.buildingLevels?.barn||1];
+        const occupied=Object.keys(v.herd).filter(key=>shelterFor(key)===shelter).length+rural().get('care').reserved(v,shelter);
+        opt('animals:buy:'+id,'Adotar · '+a.name,cost+' ouro · '+blueprint[shelter].name+' '+occupied+'/'+capacity+' · cresce em '+growingDays[id]+' dias alimentados · depois produz a cada '+animalCycles[id]+' dia(s)',!v.homesBuilt.includes(shelter)?'Construa '+blueprint[shelter].name+'.':(v.buildingLevels?.[shelter]||1)<a.level?'Requer '+blueprint[shelter].name+' II.':occupied>=capacity?'Abrigo lotado.':s.gold<cost?'Ouro insuficiente.':'',()=>{
           let key=id,number=1;while(v.herd[key])key=id+'#'+(++number);
-          s.gold-=cost;v.herd[key]={fed:0,neglect:0,days:0,stock:0};return a.name+' chegou à fazenda.';
+          s.gold-=cost;v.herd[key]={fed:0,neglect:0,days:0,stock:0,growing:growingDays[id],born:s.day};rural().get('care').prepare(s);return a.name+' chegou à fazenda.';
         });
         for(const [key,pet] of Object.entries(v.herd).filter(([key])=>species(key)===id)){
-          const name=a.name+' '+(key.split('#')[1]||1),care=pet.neglect?' · '+(a.neglect-pet.neglect)+' dia(s) até partir':' · '+(pet.bond||0)+' dia(s) de cuidado';
-          opt('animals:feed:'+key,'Alimentar · '+name,'1 ração'+care,pet.fed===s.day?'Já alimentado hoje.':need({[a.feed]:1}),()=>{add(s.bag,a.feed,-1);pet.fed=s.day;return name+' recebeu ração.';});
-          opt('animals:collect:'+key,name+' · recolher '+label(a.product),pet.stock+' disponível · '+(pet.premium||0)+' de primeira',!pet.stock?'Aguarde o ciclo de produção.':'',()=>{
+          const name=pet.name||a.name+' '+(key.split('#')[1]||1),care=pet.neglect?' · '+(a.neglect-pet.neglect)+' dia(s) até partir':' · '+(pet.bond||0)+' dia(s) de cuidado';
+          const left=pet.growing||Math.max(1,animalCycles[id]-(pet.days||0));
+          const progress=(pet.growing?'Crescimento':'Próxima produção')+' em '+left+(left===1?' dia alimentado':' dias alimentados');
+          opt('animals:feed:'+key,'Alimentar · '+name,'1 ração'+care+' · '+progress,pet.fed===s.day?'Já alimentado hoje.':grazing().covered(s,key)?'Alimentação garantida pelo pasto.':need({[a.feed]:1}),()=>{add(s.bag,a.feed,-1);pet.fed=s.day;return name+' recebeu ração.';});
+          opt('animals:collect:'+key,name+' · recolher '+productNames[id],pet.stock+' disponível · '+(pet.premium||0)+' de primeira',!pet.stock?progress+'.':'',()=>{
             const premium=Math.min(pet.stock,pet.premium||0);
             if(pet.stock>premium)add(s.bag,a.product,pet.stock-premium);
             if(premium)add(s.bag,a.product+'_premium',premium);
@@ -1135,7 +1272,7 @@
       break;
     }
     case 'chest':{
-      const hasChestSlot=Object.keys(v.chest).length<24;
+      const hasChestSlot=Object.keys(v.chest).length<chestPlan.capacity(s);
       const backpack=globalThis.Mochila||require('./mochila.js');
       for(const put of [true,false]){
         const source=put?s.bag:v.chest,destination=put?v.chest:s.bag;
@@ -1164,8 +1301,8 @@
       for(const [id,n] of Object.entries(s.bag)){
         if(n<=0||basePrice(id)===0||provenance.quote(s,'bag',id,1,0).invalid)continue;
         const full=!Object.hasOwn(bin,id)&&Object.keys(bin).length>=24;
-        const unit=provenance.quote(s,'bag',id,1,estimate(s,id)*nextShipmentBonus(s)).total;
-        out.push({id:'v:shipping:put:'+id,label:'Despachar · '+label(id),detail:Number(unit.toFixed(2))+' ouro amanhã',
+        const unit=provenance.quote(s,'bag',id,1,shipUnit(s,id,nextShipmentBonus(s))).total;
+        out.push({id:'v:shipping:put:'+id,label:'Despachar · '+label(id),detail:id.startsWith('item_animal_cow_milk')?'Leite · 6 por dia a preço integral, excedente a 35% · prioridade para primeira':Number(unit.toFixed(2))+' ouro amanhã',
           disabled:full?'Caixa cheia. Retire uma mercadoria para liberar espaço.':'',shipmentItem:id,
           run(quantity=1){
             provenance.move(s,'bag','shipment',id,quantity);add(s.bag,id,-quantity);add(bin,id,quantity);
@@ -1219,14 +1356,21 @@
     case 'buildings': {
       for(const [id,b] of Object.entries(blueprint)){
         if(v.homesBuilt.includes(id))continue;
-        const price=Math.ceil(b.gold*(v.flags.service_unlock_nimble_move_discount&&s.bag.nimble_pocket_level ? .8:1));
-        opt('buildings:'+id,'Construir · '+b.name,price+' ouro + '+b.wood+' madeiras · 1 dia',v.construction?'Obra em andamento.':s.gold<price?'Ouro insuficiente.':need({[wood]:b.wood}),()=>{s.gold-=price;add(s.bag,wood,-b.wood);v.construction={id,ready:s.day+1};return 'Obra iniciada.';});
+        const price=projectPrice(s,id);
+        const days=b.days||1,ready=s.day+days;
+        const blocked=v.construction?'Obra em andamento.':id==='pantry'&&!v.homesBuilt.includes('kitchen')?'Amplie a casa com a cozinha primeiro.':
+          s.gold<price?'Faltam '+(price-s.gold)+' de ouro.':need({[wood]:b.wood});
+        opt('buildings:'+id,(b.home?'Ampliar casa · ':'Construir · ')+b.name,
+          price+' ouro + '+b.wood+' madeiras · '+days+(days===1?' dia':' dias')+' · '+b.benefit,blocked,()=>{
+            s.gold-=price;add(s.bag,wood,-b.wood);v.construction={id,ready};
+            return b.name+' em obras até o dia '+ready+'.';
+          });
       }break;
     }
     case 'pocket':case 'workshop':{
       const pocket=area==='pocket',station=pocket?0:v.station;
       if(!pocket){
-        for(const k of [1,2,3,4,6])if(k!==station)opt('workshop:station:'+k,stationNames[k],'Escolher estação','',()=>{v.station=k;return stationNames[k];});
+        for(const k of [1,2,3,4,6])if(k!==station)opt('workshop:station:'+k,stationNames[k],'Escolher estação',k===3&&s.scene==='farm'&&!v.homesBuilt.includes('kitchen')?'Amplie a casa para cozinhar na fazenda.':'',()=>{v.station=k;return stationNames[k];});
         const cost=v.tier*25;
         if(v.tier<5)opt('workshop:upgrade','Ampliar oficina · nível '+(v.tier+1),cost+' ouro + 2 madeiras',s.gold<cost?'Ouro insuficiente.':need({[wood]:2}),()=>{s.gold-=cost;add(s.bag,wood,-2);v.tier++;return 'Oficina ampliada.';});
         opt('workshop:compost','Preparar adubo simples','2 fibras vegetais',need({item_material_fiber:2}),()=>{transformed(s,{item_material_fiber:2},compost);return 'Adubo preparado.';});
@@ -1250,9 +1394,24 @@
         out[out.length-1].recipe=plan;
       }
       if(!pocket)for(const [id,r] of Object.entries(processing)){
-        const job=v.process[id];
-        if(job)opt('workshop:finish:'+id,'Recolher · '+label(r.output),'×'+r.qty+' · dia '+job.ready,s.day<job.ready?'Processamento em andamento.':'',()=>{provenance.give(s,'bag',r.output,job.originLots||provenance.plain('invalid',r.qty));add(s.bag,r.output,r.qty);delete v.process[id];return 'Produto recolhido.';});
-        else opt('workshop:process:'+id,r.name+' · '+label(r.output),fmt(r.cost)+' → ×'+r.qty+' · '+r.days+' dia(s)',need(r.cost),()=>{const originLots=provenance.derive(s,r.cost,r.qty,input=>liquidation(s,input));spend(s.bag,r.cost);v.process[id]={originLots,ready:s.day+r.days};return 'Processamento iniciado.';});
+        if(!v.homesBuilt.includes(id))continue;
+        for(let slot=0;slot<rural().get('projects').nivel(v,id);slot++){
+        const key=slot?id+':'+slot:id,store=slot?v.stationJobs:v.process,job=store[key],post=slot?' · posto '+(slot+1):'';
+        if(job?.recipe)continue;
+        if(job){
+          const output=r.output+(id==='wine'&&job.quality===2?'_gold':id==='wine'&&job.quality===1?'_silver':'');
+          opt('workshop:finish:'+key,'Recolher · '+label(output)+post,'×'+r.qty+' · dia '+job.ready,s.day<job.ready?'Processamento em andamento.':'',()=>{
+            provenance.give(s,'bag',output,job.originLots||provenance.plain('invalid',r.qty));
+            add(s.bag,output,r.qty);delete store[key];return 'Produto recolhido.';
+          });
+        }else{
+          const {cost,quality,output}=processingBatch(s,r);
+          opt('workshop:process:'+key,r.name+' · '+label(output)+post,fmt(cost)+' → ×'+r.qty+' · '+r.days+' dia(s)',v.construction?.move===id?'Mudança em andamento.':need(cost),()=>{
+            const originLots=provenance.derive(s,cost,r.qty,input=>liquidation(s,input));
+            spend(s.bag,cost);store[key]={originLots,quality,ready:s.day+r.days};return 'Processamento iniciado.';
+          });
+        }
+        }
       }break;
     }
     case 'market': {
@@ -1281,7 +1440,8 @@
         for(const seed of ['item_seed_alihana_tear','item_seed_shadowroot'])opt('market:lunar:'+seed,'Banca lunar · '+label(seed),'25 ouro',blocked||(s.gold<25?'Ouro insuficiente.':''),()=>{s.gold-=25;paidItem(s,seed,1,25);return 'Compra na banca de Nyx concluída.';},null,{item:seed,quantity:1,price:25});
       }
       if(festivals[yearDay(s)]?.id==='festival_veus')offerVeil('');
-      if(shop.npc==='npc_sylveth')for(const id of Object.keys(crops).filter(id=>![wheat,carrot,'item_seed_shadowroot','item_seed_alihana_tear'].includes(id))){
+      if(shop.npc==='npc_renko')rural().get('crops').shop(s,opt,reason,paidItem);
+      if(shop.npc==='npc_sylveth')for(const id of Object.keys(crops).filter(id=>![orchid,wheat,carrot,'item_seed_sunbell','item_seed_veil_iris','item_seed_frost_turnip','item_seed_shadowroot','item_seed_alihana_tear'].includes(id))){
         if(!v.flags.service_unlock_sylveth_offseason_trade&&!inSeason(s,id,0))continue;
         const price=basePrice(id);opt('market:seed:'+id,'Semente especial · '+label(id),price+' ouro · '+seasonText(crops[id]),reason||(s.gold<price?'Ouro insuficiente.':''),()=>{s.gold-=price;paidItem(s,id,1,price);return 'Semente especial adquirida.';},null,{item:id,quantity:1,price,note:seasonText(crops[id])});
       }
@@ -1404,7 +1564,8 @@
       const requests=requestsFor(chosen),q=requests.find(q=>!v.chainLog[q.id]?.done);
       if(q){
         const st=v.chainLog[q.id],desc=describeChain(q)+(q.step===2?' · Prova de confiança':'');
-        if(!st)opt(area+':request:'+q.id,'Pedido pessoal '+q.step+'/'+requests.length+' · '+p.name,desc,blocked||(friendLevel(v,chosen)<q.friend?'Nível de amizade necessário: '+q.friend:q.act&&(s.adv?.chapter||1)<=q.act?'Conclua o ato '+q.act+'.':''),()=>{
+        const minFriend=q.id==='sq_pip_2'?1:q.friend;
+        if(!st)opt(area+':request:'+q.id,'Pedido pessoal '+q.step+'/'+requests.length+' · '+p.name,desc,blocked||(friendLevel(v,chosen)<minFriend?'Nível de amizade necessário: '+minFriend:q.act&&(s.adv?.chapter||1)<=q.act?'Conclua o ato '+q.act+'.':''),()=>{
           v.chainLog[q.id]={n:0,kills:{...(s.adv?.kills||{})},done:false};return 'Pedido pessoal aceito · '+desc;
         });
         else{
@@ -1551,22 +1712,27 @@
     if(v.previewAction)out.sort((a,b)=>Number(b.id===v.previewAction)-Number(a.id===v.previewAction));
     return out;
   }
-  // Valores do CanonicalItemCatalog para itens cujo asset legado ainda informa zero.
+  // Piso de venda da cozinha v2 acima dos ingredientes próprios, em passos de 5.
+  // Itens comprados continuam sujeitos ao teto de revenda da procedência.
+  for(const [dish,value] of Object.entries({grape_juice:60,goat_cheese:125,hearty_omelette:175,pepper_feast:160,thandra_loaf:85,miners_ration:55})){
+    D.items['item_consumable_food_'+dish].value=value;
+  }
   const standardValues={
-    item_consumable_food_bread:20,item_consumable_food_carrot_stew:35,item_consumable_food_moonbean_soup:50,
-    item_consumable_food_spicy_sunpepper:55,item_consumable_food_starroot_pie:70,item_consumable_food_crystal_jam:80,
-    item_consumable_potion_hp_small:40,item_crop_wheat:12,item_crop_carrot:14,
+    item_consumable_food_bread:30,item_consumable_food_carrot_stew:35,item_consumable_food_moonbean_soup:50,
+    item_consumable_food_spicy_sunpepper:70,item_consumable_food_starroot_pie:105,item_consumable_food_crystal_jam:115,
+    item_consumable_potion_hp_small:40,item_crop_wheat:12,item_crop_carrot:16,
     item_material_stone:2,item_material_wood:3,item_material_iron_ore:15
   };
   // Esses objetos têm uso próprio ou canal especial, inclusive quando o catálogo informa valor-base.
   const outsideOrdinaryTrade=new Set(['item_agua_viva','item_consumable_agua_viva','item_goddess_tear','item_fruto_mana','item_blackstone_corrupted_shard']);
   const protectedItem=id=>outsideOrdinaryTrade.has(id)||Object.hasOwn(keepsakes,id)||id.startsWith('item_quest_')||id.startsWith('item_key_');
-  const basePrice=id=>id===water||protectedItem(id)?0:(D.items[id]?.value||standardValues[id]||1);
+  const basePrice=id=>id===feed?1:id===water||protectedItem(id)?0:(D.items[id]?.value||standardValues[id]||1);
   const roomMap={shop:'Loja',bedroom:'Quarto particular',reception:'Recepção',chapel:'Capela',forge:'Forja',service:'Área de serviço',lab:'Laboratório',research:'Pesquisa',archive:'Arquivo',library:'Biblioteca',office:'Escritório',cell_01:'Cela 1',cell_02:'Cela 2',salon:'Salão público',kitchen:'Cozinha',bath:'Banho',corridor:'Corredor',pantry:'Despensa',entrance:'Entrada',visiting:'Sala de visitas',domestic:'Sala da família',workbench:'Bancada',display:'Mostruário',stock:'Estoque',equipment:'Equipamento'};
   const roomName=id=>roomMap[id]||id.replace(/_bedroom$/,' · quarto').replace('guest_','Quarto de hóspedes ').replaceAll('_',' ');
   function info(s,area){
+    if(Object.hasOwn(rural().modules,area))return rural().get(area).info?.(s)||[];
     const v=init(s),p=v.plots[v.index],crop=crops[p.seed],c=calendar(s),home=D.homes[s.house];
-    const plotLine='Canteiro '+(v.index+1)+' de '+v.plots.length+' · '+(crop?label(crop.output)+' · '+(p.age>=crop.days?'maduro':p.age+'/'+crop.days+' dias')+' · '+(p.watered?'regado':'seco'):(p.tilled?'terra preparada':'terra firme'));
+    const plotLine='Canteiro '+(v.index+1)+' de '+v.plots.length+' · '+(crop?label(crop.output)+' · '+(p.seed===orchid&&p.age>=6&&!p.bloom?'botão · pico D'+rural().get('lunar').nextBloom(s.day,p.age,p.zone==='greenhouse')+' às 18h':p.age>=crop.days?'maduro':p.age+'/'+crop.days+' dias')+' · '+(p.watered?'regado':'seco'):(p.tilled?'terra preparada':'terra firme'));
     switch(area){
       case 'festival':{
         const event=eventoNaPraca(s);
@@ -1574,19 +1740,27 @@
         const [id,title]=festivalMissions[event.id],mission=v.events[id+'_y'+c.year];
         return [event.name,...event.hosts.map(id=>D.people[id].name+' · '+routines.plan(s,id).intent),mission?.done?'Objetivo concluído neste ano.':title];
       }
-      case 'plots':return [plotLine+(greenhouse(v,v.index)?' · estufa':crop&&!inSeason(s,p.seed,v.index)&&p.age<crop.days?' · dormência até '+seasonText(crop):'')+(p.fert?' · adubado':'')];
+      case 'plots':{
+        const wait=Math.ceil((s.adv?.surfaceVigorReady||0)-(s.adv?.clock||0));
+        const line=plotLine+(greenhouse(v,v.index)?' · estufa':crop&&!inSeason(s,p.seed,v.index)&&p.age<crop.days?' · dormência até '+seasonText(crop):'')+(p.fert?' · adubado':'');
+        return wait>0?[line,'Recuperação de vigor em '+wait+' s de atividade fora do menu.']:[line];
+      }
       case 'forest':return ['Bosque e afloramentos · '+(10-v.resourceUses)+' coletas disponíveis hoje.'];
+      case 'well':return ['Regador · '+v.water+'/'+rural().capacity(v)+' cargas · Água na mochila · '+(s.bag[water]||0)];
       case 'water':return [(fishingSpot(s)?.name||'Lago da fazenda')+' · '+(v.lure?(Date.now()<v.lure.bite?'Boia na superfície':Date.now()<=v.lure.end?'Fisgada! Recolha agora.':'O peixe escapou.'):'Água tranquila')];
       case 'calendar':return ['Ano '+c.year+' · '+c.season+' '+c.day+' · Dia da semana '+c.week,'Lua '+c.moon+' · '+v.weather+' · Amanhã: '+climate(s.day+1),c.peak||'Alihana · Senya · Nyx',...(v.dreamMonth===Math.floor((s.day-1)/28)?['Sonho de Alihana · '+Object.entries(festivals).filter(([day])=>Math.floor((+day-1)/28)===Math.floor((yearDay(s)-1)/28)).map(([day,event])=>((+day-1)%28+1)+' · '+event.name).join(' / ')]:[]),c.festival||'Próxima festa · '+(Object.entries(festivals).find(([day])=>+day>yearDay(s))?.[1]||festivals[7]).name];
-      case 'chest':return [Object.keys(v.chest).length+' de 24 espaços ocupados.'];
+      case 'chest':return [Object.keys(v.chest).length+' de '+chestPlan.capacity(s)+' espaços ocupados.'];
       case 'shipping':return ['Caixa de remessas · '+Math.round(shipmentValue(s,nextShipmentBonus(s)))+' ouro previsto ao amanhecer.'];
-      case 'animals':return [Object.keys(v.herd).length+' animais · '+count(s.bag,feed)+' rações na mochila.'];
+      case 'animals':{
+        const n=Object.keys(v.herd).length,r=count(s.bag,feed);
+        return [n+(n===1?' animal':' animais')+' · '+r+(r===1?' ração':' rações')+' na mochila.'];
+      }
       case 'bed':{
         const tomorrow=s.day+1,visitor=scheduledVisitor(tomorrow);
         return ['Próxima manhã · '+climate(tomorrow)+(visitor?' · Visita de '+D.people[visitor].name:'')];
       }
       case 'tavern':return ['Estalagem Panela-Funda · o salão público abre 24 horas.'];
-      case 'buildings':return [v.construction?blueprint[v.construction.id].name+' ficará pronta no dia '+v.construction.ready+'.':'Escolha uma obra para a fazenda.',v.homesBuilt.map(id=>blueprint[id].name).join(' · ')||'Fazenda inicial'];
+      case 'buildings':return [v.construction?(blueprint[v.construction.id]?.name||v.construction.name||'Reserva de feno')+' ficará pronta no dia '+v.construction.ready+'.':'Escolha uma obra para a fazenda. Você tem '+s.gold+' de ouro e '+count(s.bag,wood)+' madeiras.',v.homesBuilt.map(id=>blueprint[id]?.name||id).join(' · ')||'Fazenda inicial'];
       case 'pocket':return ['Fabricação de bolso'];
       case 'workshop':return [stationNames[v.station]+' · Oficina nível '+v.tier];
       case 'market':return [(publicStalls.get(v.shop)||D.shops[v.shop]?.name||'Mercado')+' · '+(open(s,D.shops[v.shop]?.npc)&&shopLocal(s,v.shop)?'Aberto':'Fechado')+' · '+hours(D.shops[v.shop]?.npc)];
@@ -1603,7 +1777,8 @@
       case 'companions':return [
         'Caverna '+v.party.length+'/1 · '+(v.party.map(npcName).join('')||'Sem acompanhante'),
         'Fazenda '+farmWorkers(v).length+'/3 · '+(farmWorkers(v).map(id=>npcName(id)+' ('+roles[v.companions[id]]+')').join(' · ')||'Escolha um morador e atribua um trabalho ao amanhecer.'),
-        'Convite · 30 pontos e primeiro pedido concluído. Caverna · 60 pontos e segundo pedido concluído como prova de confiança.',
+        'Primeiro aliado · Pip Semente-Solta aceita o convite com 10 pontos e o primeiro pedido. Para a caverna, faça o segundo e alcance 20 pontos. Ele gosta de peixe comum (+3).',
+        'Outros moradores · 30 pontos e primeiro pedido para convidar. Caverna · 60 pontos e segundo pedido como prova de confiança.',
         'Por dia · conversa +1 e um presente. Favorito +4, apreciado +2, neutro 0, indesejado −2 ou detestado −6. Aniversário dobra o efeito. Pedido concluído +8.',
         ...Object.keys(routines.profiles).filter(id=>v.friend[id]>0&&v.friend[id]<10&&!Object.hasOwn(v.companions,id)).map(id=>npcName(id)+' · '+inviteHint(v,id))
       ];
@@ -1630,6 +1805,12 @@
   function act(s,id){
     if(typeof id!=='string'||!id.startsWith('v:'))return null;
     const parts=id.split(':'),v=init(s),[,area,key]=parts;
+    if(area==='care'&&key==='rename'&&s.scene==='farm'&&parts.length===5){
+      let name;try{name=decodeURIComponent(parts[4]);}catch{return 'Nome inválido.';}
+      return rural().get('care').rename(s,parts[3],name);
+    }
+    if(area==='stroke')return rural().get('tools').applyStroke(s,parts);
+    if(area==='land')return land().apply(s,parts,plot,list,n=>add(s.bag,wood,n));
     if((area==='workshop'||area==='pocket')&&key==='batch')return confirmCraft(s,area,parts[3]);
     if(area==='market'&&key==='basket')return sellReviewedStacks(s,parts[3]);
     if(area==='shipping'&&key==='put'){
@@ -1704,8 +1885,8 @@
     if(id==='v-colheita'){v.index=0;v.plots[0]={tilled:true,seed:wheat,age:3,fert:true,watered:true};}
     if(id==='v-pesca')v.lure=null;
     if(id==='v-animais'){v.homesBuilt=[...new Set([...v.homesBuilt,'barn','coop'])];for(const k of Object.keys(D.animals))v.herd[k]={fed:0,days:0,stock:1,neglect:0};}
-    if(id==='v-estufa'){s.gold+=100;add(s.bag,wood,10);}
-    if(id==='v-oficina'){v.tier=4;v.station=2;for(const id of ['item_material_iron_ore','item_animal_goat_milk','item_crop_brigandini_grape'])add(s.bag,id,6);}
+    if(id==='v-estufa'){s.gold+=blueprint.greenhouse.gold;add(s.bag,wood,blueprint.greenhouse.wood);}
+    if(id==='v-oficina'){v.homesBuilt=[...new Set([...v.homesBuilt,'cheese','wine'])];v.tier=4;v.station=2;for(const id of ['item_material_iron_ore','item_animal_goat_milk','item_crop_brigandini_grape'])add(s.bag,id,6);}
     if(id==='v-festival'){s.day=7;s.hour=10;s.x=308/1250;s.y=399/833;v.weather=climate(7);v.visitor=null;}
     if(id==='v-mercado'){enter(s,'House_Residential_2');v.shop='shop_renko';v.marketTab='buy';}
     if(id==='v-noite'){s.day=7;s.hour=23;v.flags.nyx=true;v.shop='shop_yael';v.marketTab='buy';}
@@ -1718,7 +1899,14 @@
   function preview(s,group,id){
     const v=init(s);s.x=.5;s.y=.6;s.hour=10;v.previewAction=null;
     if(group==='recipes'&&D.recipes[id]){
-      const r=D.recipes[id];s.scene='farm';v.station=r.station;v.tier=Math.max(r.tier,v.tier);v.jobs=v.jobs.filter(j=>j.station!==r.station);s.energy=100;
+      if(processorRecipes[id]){
+        const annex=processorRecipes[id],r=processing[annex];
+        s.scene='farm';if(!v.homesBuilt.includes(annex))v.homesBuilt.push(annex);
+        s.bag[r.input]=Math.max(r.needed,count(s.bag,r.input));
+        v.previewAction='v:workshop:'+(v.process[annex]?'finish:':'process:')+annex;
+        return 'workshop';
+      }
+      const r=D.recipes[id];s.scene='farm';if(r.station===3&&!v.homesBuilt.includes('kitchen'))v.homesBuilt.push('kitchen');v.station=r.station;v.tier=Math.max(r.tier,v.tier);v.jobs=v.jobs.filter(j=>j.station!==r.station);s.energy=100;
       if(r.unlock)v.unlocks[r.unlock]=true;
       for(const [item,n] of Object.entries(r.ingredients))s.bag[item]=Math.max(n,count(s.bag,item));
       const area=r.station===0?'pocket':'workshop';v.previewAction='v:'+area+':make:'+id;return area;
@@ -1740,8 +1928,14 @@
     if(group==='homes'&&D.homes[id]){s.scene='town';if(doorReason(s,id))s.hour=21;enter(s,id);return 'interior';}
     return null;
   }
-  const api={init,actions,act,info,journal,trackQuest,reviewCraft,chestStacks:chestPlan.chestStacks,reviewChest:chestPlan.reviewChest,reviewSale,stackSaleQuote,preset,preview,fishingSpot,shipmentQuote,pendingShipment:s=>Math.round(shipmentValue(s,nextShipmentBonus(s))),presets:Object.entries(scenarios).map(([id,[name]])=>[id,name]),presetArea:id=>scenarios[id]?.[1],
-    advanceHours,calendar,eventoNaPraca,visitante,shopLocal,cropDays:id=>crops[id]?.days,unlock:(s,id)=>{init(s).unlocks[id]=true;},label,homeName,roomName};
+  const api={workshopPlan,orderCraft,rest,projectPrice,init,actions,act,info,journal,trackQuest,reviewCraft,chestStacks:chestPlan.chestStacks,reviewChest:chestPlan.reviewChest,reviewSale,stackSaleQuote,preset,preview,fishingSpot,shipmentQuote,pendingShipment:s=>Math.round(shipmentValue(s,nextShipmentBonus(s))),presets:Object.entries(scenarios).map(([id,[name]])=>[id,name]),presetArea:id=>scenarios[id]?.[1],
+    animalCycles,growingDays,shelterFor,plotEnergy:workEnergy,
+    plotChoice(s,index,id){
+      const v=s.village,old=v.index;
+      try{v.index=index;return actions(s,'plots').find(a=>a.id==='v:plots:'+id);}
+      finally{v.index=old;}
+    },
+    blueprint,projectReturn,advanceHours,calendar,eventoNaPraca,visitante,shopLocal,cropDays:id=>crops[id]?.days,unlock:(s,id)=>{init(s).unlocks[id]=true;},label,homeName,roomName};
   // Inclui os itens concedidos por encontros e pedidos que não têm ficha de loja.
   const encounterItems=new Set(['item_accessory_wyrmling_charm','item_accessory_scrounger_ring','item_accessory_warchief_crest','item_agua_viva','item_veil_that_does_not_exist','item_material_iron','item_material_iron_bar','item_material_wheat',...D.chains.map(targetItem)]);
   encounterItems.add('item_festival_cake'); // Entrega obtida nos Serviços em partidas anteriores.
@@ -1754,7 +1948,7 @@
   api.farmWorkers=farmWorkers;api.assignment=assignment;
   api.companionRole=job=>roles[job]||'Disponível';
   api.protectedItem=protectedItem;
-  api.feicao=feicao;api.livingWaterId=livingWaterId;api.ashwingNest=ashwingNest;api.festivalCheckpoint=festivalCheckpoint;globalThis.Aldeia=api;
+  api.atWell=atWell;api.feicao=feicao;api.livingWaterId=livingWaterId;api.ashwingNest=ashwingNest;api.festivalCheckpoint=festivalCheckpoint;globalThis.Aldeia=api;
   if(typeof module!=='undefined')module.exports=api;
 })();
 

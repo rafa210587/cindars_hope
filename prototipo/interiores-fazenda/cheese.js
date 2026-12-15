@@ -53,20 +53,53 @@
     for(const pos of [-36,31]){ret(g,'#5d412f',x+pos,y-54,5,54);ret(g,'#a08057',x+pos,y-53,2,49);}
     ret(g,'#91704a',x-37,y-55,74,4);
   }
+  function latão(g,x,y){
+    oval(g,'#403b31',x,y-4,10,4);
+    ret(g,'#434b48',x-10,y-23,21,19);
+    for(const [dx,w,cor] of [[-9,16,'#728080'],[-7,10,'#acb9ac'],[-6,3,'#e0e1ce'],[5,2,'#8f9e94']])
+      ret(g,cor,x+dx,y-22,w,19);
+    oval(g,'#98a598',x,y-23,10,4);
+    ret(g,'#5b6964',x-6,y-31,13,9);ret(g,'#bdc7b7',x-5,y-30,8,7);
+    oval(g,'#4e574d',x,y-31,7,3);oval(g,'#dddec8',x,y-32,6,2);
+    for(const dx of [-14,9]){
+      ret(g,'#34423e',x+dx,y-25,6,8);ret(g,'#b4beb6',x+dx+1,y-24,4,5);
+    }
+    for(const dy of [-19,-5])ret(g,'#4c6057',x-10,y+dy,21,2);
+  }
+  function reserva(g,x,y){
+    g.save();g.translate(x,y);g.scale(.8,.8);
+    latão(g,10,-11);latão(g,-11,0);
+    g.restore();
+  }
+  function salga(g,x,y){
+    ret(g,'#403328',x-30,y-27,61,26);
+    for(let i=0;i<6;i++)ret(g,i%2?'#976b45':'#a67846',x-28+i*10,y-26,9,24);
+    for(const dy of [-24,-7])ret(g,'#5e5742',x-30,y+dy,61,3);
+    ret(g,'#614025',x-30,y-36,61,12);ret(g,'#bf985e',x-29,y-35,59,9);
+    ret(g,'#52847a',x-26,y-34,52,7);
+    for(const dx of [-16,0,16])queijo(g,x+dx,y-28,6);
+    ret(g,'#d2d9bf',x+14,y-27,10,16);ret(g,'#46726c',x+14,y-16,10,2);
+  }
+  function pronto(g,x,y,s){
+    if(!(s?.village?.process?.cheese?.ready<=s?.day))return;
+    queijo(g,x-14,y-50,10);queijo(g,x+7,y-51,9);
+  }
   function decorar(g,draw){
     // Rodapé de azulejos e canais de escoamento ao lado da cuba.
     for(let x=0;x<286;x+=13){
       ret(g,'#778e83',x,-11,12,10);ret(g,'#a8b9a5',x,-11,12,2);
     }
     draw(g,'window_wood',91,-13,24);
-    ret(g,'#697068',24,68,43,5);
-    for(let x=26;x<65;x+=5)ret(g,'#454e48',x,69,2,3);
+    ret(g,'#697068',25,76,43,5);
+    for(let x=27;x<66;x+=5)ret(g,'#454e48',x,77,2,3);
   }
   const planta={id:'cheese',nome:'Queijaria',largura:286,profundidade:164,piso:'pedra',parede:'#73664f',
     objetos:[
-      {x:45,y:55,h:46,w:58,base:[48,14],nome:'Cuba de leite',acao:'workshop',material:7,desenhar:cuba},
-      {x:231,y:55,h:55,w:74,base:[69,14],nome:'Prateleira de cura',material:9,desenhar:cura},
-      {x:207,y:119,h:56,w:64,base:[60,16],nome:'Prensar e moldar queijo',acao:'workshop',material:8,desenhar:prensa}
+      {x:45,y:55,h:46,w:58,base:[48,14],nome:'Cuba de leite',acao:'workshop',posto:'process',material:7,desenhar:cuba},
+      {x:231,y:55,h:55,w:74,base:[69,14],nome:'Retirar da prateleira de cura',acao:'workshop',posto:'finish',detalhar:pronto,material:9,desenhar:cura},
+      {x:45,y:132,h:38,base:[39,20],nome:'Latões de leite',desenhar:reserva},
+      {x:140,y:46,h:39,base:[61,19],nome:'Salmoura e formas',desenhar:salga},
+      {x:207,y:119,h:56,w:64,base:[60,16],nome:'Prensar e moldar queijo',acao:'workshop',posto:'process',material:8,desenhar:prensa}
     ],decorar};
   (globalThis.PlantasDaFazenda??={}).cheese=planta;
   if(typeof module!=='undefined')module.exports=planta;

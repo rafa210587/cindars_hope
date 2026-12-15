@@ -1,5 +1,11 @@
 # Jogar Cindar’s Hope
 
+## Fazenda de Vaalara · V5 a V13
+
+Use **M → Fazenda · organizar, produzir e ampliar**. A tecla **T** abre as ferramentas. Na caixa de remessas, consulte encomendas e o diário anual. O acesso ao Vale Sul fica na estrada ao sul da sede.
+
+[Temporada a pé no Chrome](evidencia/SEMEIO-NAVEGADOR.md) · [Livro de safras e vídeos](evidencia/safras.html) · [Campanhas, economia e limites da validação](evidencia/FAZENDA-V5-V13.md)
+
 ## Equipamento e forja no navegador
 
 Abra **Personagem → Forja e encantamentos** ou selecione uma peça na mochila. Confira a prévia, o preço e o saldo antes de confirmar. Os novos modelos estão na loja de armas e armaduras e com Brumdar, sujeitos ao horário e aos desbloqueios. Cada campanha registra as melhorias por modelo, inclusive ao trocar, perder ou readquirir a peça. A cor acompanha a roupa do personagem.
@@ -41,7 +47,27 @@ O arqueiro tem 12 poses em cada uma das oito direções. Os quatro arcos variam 
 
 Na caverna, as 30 armas foram equipadas e testadas com caminhada, ataque leve, ataque pesado e retorno ao porte. As capturas mostram um exemplar de cada família. [Espada, adaga e machado](evidencia/galeria-combate/campanha-laminas.webp) · [Lança, martelo e pá](evidencia/galeria-combate/campanha-hastes.webp) · [Arco, cajado e varinha](evidencia/galeria-combate/campanha-distancia.webp).
 
+## Cultivo livre e ferramentas
+
+Na fazenda, abra **Ferramentas** com **T**. Escolha **1** enxada, **2** sementes, **3** regador, **4** adubo, **5** colheita, **6** machado, **7** pá, **8** muda, **9** cerca ou **0** capim. Use **E** na direção do personagem ou clique no alvo. No celular, toque para mirar e confirme com o botão de ação. Feche com **T** ou **Esc**.
+
+Aproxime-se de uma clareira e procure o contorno verde. Em vermelho, a barra explica o bloqueio. A pá desfaz um sulco vazio. Os dez canteiros originais também continuam no menu.
+
+No poço ao norte da horta, pressione **E** para escolher o cantil (uma medida de água para receitas) ou o regador (até cinco cargas). Clique no poço para caminhar até ele com a barra fechada. Com o regador equipado, mire no poço para recarregar diretamente. [Veja o abastecimento](evidencia/terreno-poco.webm).
+
+Corte junto ao tronco para receber quatro madeiras. O toco rebrota em sete noites. Arranque-o com a pá para liberar o chão. Uma muda custa 12 de ouro e leva sete noites para crescer.
+
+Semeie capim nas duas clareiras do pasto. Depois da expansão, estenda a cerca ao norte e semeie nos novos espaços. O capim leva duas noites para crescer ou se recuperar. Confira os [vídeos e controles](evidencia/TERRENO-LIVRE.md) e a [economia da temporada](evidencia/TEMPORADA-LIVRE.md).
+
 ## Construções e interiores
+
+Na fazenda, abra **M → Construções** para comparar os oito projetos. O galinheiro custa 250 de ouro e 12 madeiras e leva duas noites. Reserve mais 80 para a primeira galinha e separe ração. Alimente a ave por três dias para que cresça e por mais um para o primeiro ovo. Entre no abrigo e use **E** junto à estação ou escolha o destino em **M**.
+
+Para cozinhar em casa, contrate a cozinha por 800 de ouro e 24 madeiras e durma três noites. Use o fogão ou **M → Cozinha da casa**. A despensa amplia o baú de 24 para 48 tipos. Em partidas novas, queijo e vinho exigem as instalações próprias.
+
+[Projetos e prazos](evidencia/FAZENDA-V2.md) · [Retorno das oito obras e diário de Semeio](evidencia/TEMPORADA.md) · [Animais em movimento](evidencia/REBANHO.md)
+
+Os animais ficam no pasto e no terreiro das 6h às 18h e descansam no abrigo até o amanhecer. A partir das 21h dormem. Depois de criar vínculo, aproxime-se com ração antes de alimentar para ver a reação. O cuidado continua no comedouro.
 
 Na cidade, a rotina de Renko pode ser acompanhada antes da abertura pelo lado do poço, das 8h às 9h. No armazém, a passagem lateral dá acesso ao posto de atendimento e ao estoque. [Ronda externa acelerada](evidencia/fachadas/renko-viela-dos-fundos.webp) · [Renko atrás da bancada](evidencia/fachadas/renko-balcao-e-estoque.webp).
 

@@ -28,11 +28,11 @@ module.exports=async function({load,evaluate,click,label,press,until,assert,erro
       await manifest.send({evaluate,label,until},'Pedra',stones);await note('Pedras despachadas',{stones});
     }
     if(!(await state()).building){
-      await place('Bosque','forest');while((await state()).wood<4)await btn('Derrubar árvore');
-      await place('Construções','buildings');const before=await state();await btn('Construir · Galinheiro');const order=await state();assert.equal(before.gold-order.gold,35);assert.equal(before.wood-order.wood,4);await note('Galinheiro encomendado');
+      await place('Bosque','forest');while((await state()).wood<12)await btn('Derrubar árvore');
+      await place('Construções','buildings');const before=await state();await btn('Construir · Galinheiro');const order=await state();assert.equal(before.gold-order.gold,250);assert.equal(before.wood-order.wood,12);await note('Galinheiro encomendado');
       await open();assert.deepEqual((await state()).building,order.building);
     }
-    await dawn();assert.ok((await state()).coop);await note('Galinheiro pronto');
+    await dawn();if(!(await state()).coop)await dawn();assert.ok((await state()).coop);await note('Galinheiro pronto');
   }
   if(!(await state()).chicken){
     await place('Criação de animais','animals');const before=await state();await btn('Adotar · Galinha');await btn('Comprar ração');const bought=await state();assert.equal(before.gold-bought.gold,85);assert.equal(bought.feed-before.feed,5);await note('Galinha e ração compradas');

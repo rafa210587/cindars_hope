@@ -69,10 +69,10 @@ const otherCases={
   mirela:s=>{M.sync(s,true);M.act(s,'pack:select:47');assert.equal(s.selectedItemSlot,s.pack.length===48?47:0);return s.pack.length;},
   tovin:s=>{s.scene='interior';s.house='House_Tovin';s.hour=12;const fee=charge(s,'services:license');assert.ok(s.village.flags.license);s.village.marketTab='sell';s.scene='town';Object.assign(s,require('../enderecos-cidade').feira);s.bag.item_crop_wheat_gold=1;return [fee,-charge(s,'market:stall:item_crop_wheat_gold')];},
   mara:s=>{s.scene='interior';s.house='House_Registry';const fee=charge(s,'services:registry');s.village.shipment.item_crop_wheat_gold=10;act(s,'bed:sleep');return [fee,s.village.lastReceipt];},
-  nimble:s=>{s.bag.item_material_wood=8;const fee=charge(s,'buildings:barn');act(s,'bed:sleep');assert.ok(s.village.homesBuilt.includes('barn'));return fee;},
+  nimble:s=>{s.bag.item_material_wood=24;const fee=charge(s,'buildings:barn');for(let i=0;i<3;i++)act(s,'bed:sleep');assert.ok(s.village.homesBuilt.includes('barn'));return fee;},
   yael:s=>{s.hour=21;meet(s,'npc_yael');const fee=charge(s,'residents:profession:service_yael_book_order'),days=s.village.book.ready-s.day;for(let i=0;i<days;i++)act(s,'bed:sleep');assert.equal(s.bag.tome_ice_studies,1);return [fee,days];}
 };
-const expected={thalindra:[80,40],sylveth:[0,1],zrix:[950,970],hund:[80,100],mirela:[40,48],tovin:[[200,24],[130,26]],mara:[[100,252],[65,264]],nimble:[70,56],yael:[[200,3],[100,1]]};
+const expected={thalindra:[80,40],sylveth:[0,1],zrix:[950,970],hund:[80,100],mirela:[40,48],tovin:[[200,24],[130,26]],mara:[[100,252],[65,264]],nimble:[650,520],yael:[[200,3],[100,1]]};
 for(const [name,exercise] of Object.entries(otherCases)){
   const npc='npc_'+name;
   test(final.find(q=>q.npc===npc).service,()=>{

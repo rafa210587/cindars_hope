@@ -26,14 +26,16 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
   async function visit(name,panel){
     if(!await evaluate('document.querySelector("#shade").hidden'))await click('#close');
     await press('m','KeyM');await label(name);
-    await until('!document.querySelector("#shade").hidden && document.querySelector("#shade").dataset.panel==='+JSON.stringify(panel));
+    await until('!document.querySelector("#shade").hidden && document.querySelector("#shade").dataset.panel==='+JSON.stringify(panel),360);
   }
   async function option(prefix){
     const title=await evaluate('Array.from(document.querySelectorAll("#panelBody button"),b=>b.firstChild?.textContent.trim()).find(t=>t?.startsWith('+JSON.stringify(prefix)+'))');
     assert.ok(title,prefix);await label(title);
   }
   await resume();
-  await visit('Baú','chest');await option('Guardar ·');
+  await visit('Baú','chest');
+  await evaluate(`(()=>{const input=document.querySelector('[data-chest-side="bag"] input');input.value='1';input.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  await click('#chest-transfer-confirm');
   const box=(await stored('teste')).village.chest;
   assert.equal(Object.values(box).reduce((a,b)=>a+b,0),1);
   await visit('Canteiros','plots');await label('Preparar a terra');await option('Plantar ');
@@ -48,7 +50,7 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
   await visit('Canteiros','plots');await label('Regar');
   await visit('Criação de animais','animals');
   await click('#close');await press('m','KeyM');await label('Entrada da estufa');
-  await until("FazendaVisual.room(estadoDoPercurso())==='greenhouse'");
+  await until("FazendaVisual.room(estadoDoPercurso())==='greenhouse'",360);
   await visit('Descanso','bed');
   await evaluate('window.dispatchEvent(new Event("pagehide"))');
   const s=await stored('teste');

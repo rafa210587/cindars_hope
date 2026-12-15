@@ -42,6 +42,27 @@
     for(const id of h.inside)(addresses[id]??={}).counter=house;
   }
   const night=id=>id==='npc_yael'||id==='npc_maelor';
+  // Hóspedes permanentes e viajantes sem casa própria. Deslocamentos na planta
+  // interna do dormitório, sem ocupar as duas camas alugáveis da estalagem.
+  const lodgings={
+    npc_liora:['House_Inn','orlan_bedroom',262,189],
+    npc_vaalara_wanderer_01:['House_Inn','gruta_bedroom',262,189],
+    npc_tibbet:['House_Temple','bedroom',242,157],
+    npc_nymiriano:['House_Archive','bedroom',258,118],
+    npc_zrix:['House_Residential_2','bedroom',451,89],
+    npc_yael:['House_Residential_4','bedroom',441,89],
+    npc_maelor:['House_CarvalhoTorto','hund_bedroom',300,138]
+  };
+  function addLodgings(house,geom){
+    for(const [id,[address,room,x,y]] of Object.entries(lodgings)){
+      if(house!==address)continue;
+      const name='bed_'+id;
+      const bounds=geom.rectangles.find(r=>r.id===room);
+      if(!bounds||geom.furniture.some(f=>f.name===name))continue;
+      // O piso do quarto já é privado. Não acrescente um segundo obstáculo.
+      geom.furniture.push({room,name,sprite:'bed',x:bounds.l+x,y:bounds.t+y,height:76,support:null,supplemental:true});
+    }
+  }
   const open=(s,id)=>night(id)?s.hour>=20||s.hour<2:s.hour>=9&&s.hour<22;
   // A cozinha da estalagem fica na outra ponta do salão. Gruta leva mais tempo na reposição.
   const stockEnd=id=>id==='npc_gruta'?17:16;
@@ -64,9 +85,18 @@
     const {home,counter}=addresses[id]||{},hour=s.hour,working=open(s,id),v=s.village;
     const rain=v?.weather==='Chuva'||v?.weather==='Tempestade';
     let place=home,action=profile.after,route=id,stage;
+    const host=hostOnDuty(s);
+    // O turno dos dois comerciantes noturnos acaba às 2h, inclusive em
+    // dias com encomendas depois da meia-noite. Mantêm oito horas de sono.
+    const resting=night(id)?hour>=2&&hour<10:hour>=22||hour<6;
+    const bedroom=home||lodgings[id]?.[0];
+    if(bedroom&&resting&&host?.[0]!==id&&
+      (id!=='npc_nymiriano'||v?.quests?.mq_act3_05_fragment_of_life?.done)){
+      return {place:bedroom,activity:'sleep',intent:'Descansa em casa.',anchor:'bed_'+id,route,speed:profile.speed,pause:profile.pause};
+    }
     if(id==='npc_nymiriano'){
       const unlocked=!!v?.quests?.mq_act3_05_fragment_of_life?.done;
-      place=unlocked&&hour>=8&&hour<20?(hour<14?'House_Temple':'House_Archive'):undefined;
+      place=unlocked?(hour>=8&&hour<14?'House_Temple':'House_Archive'):undefined;
       return {place,activity:hour<14?'listen':'read',intent:(hour<14?profile.work:profile.after)[1],route,speed:profile.speed,pause:profile.pause};
     }
     if(counter&&working){
@@ -79,7 +109,7 @@
         action=['read','Confere no registro o nome do servo que você recuperou.','authentication_table'];
     }
     else if(v?.visitor===id&&hour>=6&&hour<20&&!working){place='farm';action=['greet','Faz uma visita à fazenda.'];}
-    else if(hostOnDuty(s)?.[0]===id){const host=hostOnDuty(s);place='town';route='festival';action=host.slice(3);}
+    else if(host?.[0]===id){place='town';route='festival';action=host.slice(3);}
     else if(id==='npc_liora'&&hour>=18&&hour<22){place='House_Inn';action=['play','Canta no salão da estalagem.','table_02'];}
     else if((id==='npc_hund'||id==='npc_gurd')&&hour>=19&&hour<22){place=home;}
     else if(id==='npc_velorin'&&hour>=12&&hour<17){place='House_Chamber';}
@@ -95,10 +125,16 @@
       place='town';action=hour<18||night(id)?profile.work:profile.after;
       if(id==='npc_renko'&&hour>=8&&hour<9){route='renko_fundos';action=['examine','Confere o acesso aos fundos do armazém antes de abrir.'];}
       if(id==='npc_hund'&&hour>=14&&hour<16){route='npc_pip';action=['guard','Acompanha de perto o trajeto de entregas de Pip.'];}
-    }else if(home&&(hour>=22||hour<6))action=['sleep','Descansa em casa.','bed_'+id];
+    }
     return {place,activity:action[0],intent:action[1],anchor:action[2],stage,route,speed:profile.speed,pause:profile.pause};
   }
+  // O expediente controla a loja. Fora dele os dois plantonistas ainda
+  // percorrem a rua, sem oferecer atendimento.
+  function presence(s,id){
+    const p=plan(s,id);
+    return night(id)&&!p.place?{...p,place:'town',activity:'listen',intent:'Fora de serviço.'}:p;
+  }
   function peopleAt(s,space){return Object.keys(profiles).filter(id=>plan(s,id).place===space);}
-  const api={plan,peopleAt,profiles,open,night,stockEnd,hostOnDuty};globalThis.RotinasCidade=api;
+  const api={plan,presence,peopleAt,profiles,open,night,stockEnd,hostOnDuty,addLodgings};globalThis.RotinasCidade=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

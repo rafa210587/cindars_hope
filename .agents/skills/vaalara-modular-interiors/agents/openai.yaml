@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vaalara · Interiores modulares"
+  short_description: "Monte e revise interiores da prévia de Vaalara"
+  default_prompt: "Use $vaalara-modular-interiors para montar e validar os interiores da prévia por endereço."

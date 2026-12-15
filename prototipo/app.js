@@ -2,7 +2,7 @@
   'use strict';
   const $=id=>document.getElementById(id);
   const E=globalThis.Estado;
-  const labels={plots:'Canteiros',animals:'Criação de animais',water:'Pesca',chest:'Baú',workshop:'Oficina',
+  const labels={...Object.fromEntries(Object.entries(GestaoFazenda.modules).map(([id,row])=>[id,row[2]])),well:'Poço da fazenda',plots:'Canteiros',animals:'Criação de animais',water:'Pesca',chest:'Baú',workshop:'Oficina',
     farmhouse:'Porta da casa',greenhouse:'Entrada da estufa',farmLetter:'Carta da fazenda',pocket:'Produção de bolso',bed:'Descanso',shipping:'Caixa de remessas',forest:'Bosque',buildings:'Construções',
     market:'Mercado',tavern:'Hospedaria',residents:'Moradores',services:'Serviços da cidade',quests:'Missões',
     festival:'Barraca do festival',calendar:'Calendário',companions:'Companheiros',battle:'Combate',mine:'Mineração',descent:'Descer um andar',
@@ -43,7 +43,7 @@
     const minutes=Math.floor(h*60+.001)%1440;
     return String(Math.floor(minutes/60)).padStart(2,'0')+'h'+String(minutes%60).padStart(2,'0');
   }
-  const currentScene=()=>E.locais[s.scene]||'Dornécia';
+  const currentScene=()=>s.scene==='farm'&&s.village.farmArea==='south'?'Vale Sul':E.locais[s.scene]||'Dornécia';
   function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;}
   function button(label,run,detail,disabled){const b=node('button',label,'action'+(disabled?' blocked':''));b.type='button';
     b.dataset.actionText=label+(disabled||detail||'');
@@ -166,7 +166,7 @@
     if(s.adv?.festivalMatch){toast(Aventura.leaveFestival(s));persist();updateHud();return;}
     if(!Object.hasOwn(E.locais,scene))return;
     if(s.adv?.dead){open('corpse');return;}
-    if(s.scene==='farm'&&s.village)delete s.village.anexo;
+    if(s.scene==='farm'&&s.village){delete s.village.anexo;if(s.village.home)s.village.home.roomId='ground';s.village.farmArea='farm';s.village.glassRoom=0;}
     if(s.scene==='interior'&&scene==='town'){run('v:leave');return;}
     if(scene==='interior'&&!s.house){s.scene='town';E.dispatch(s,'v:enter:House_Inn');}
     if(scene!=='interior')s.house=null;
@@ -216,11 +216,24 @@
     if(s.scene==='cave'&&s.adv&&world)s.adv.heading=world.heading();
     const friendId=area==='visitors'?s.village?.visitor:s.village?.chosen;
     const bondBefore=s.village?.friend?.[friendId]||0;
+    const wellLevel=()=>id==='v:well:fill'?s.village.water:(s.bag.item_material_water||0);
+    const wellBefore=id.startsWith('v:well:')?wellLevel():null;
+    const care=/^v:(?:animals|care):(pet|brush|feed|collect|treat|tonic):(animal_[a-z]+(?:#\d+)?)$/.exec(id);
+    const careField=care&&({pet:'lastPet',brush:'lastBrush',feed:'fed',collect:'stock',treat:'lastTreat',tonic:'lastTonic'})[care[1]];
+    const careBefore=care&&s.village.herd[care[2]]?.[careField];
+    const dish=id.startsWith('v:domestic:eat:')?id.slice('v:domestic:eat:'.length):null;
+    const portions=dish&&s.bag[dish];
     const before=s.scene,floor=s.adv?.floor,origin={x:s.x,y:s.y},oldEffect=s.adv?.effect,msg=E.dispatch(s,id);lastAction=id;
+    const served=dish&&s.village.daily.meal===dish&&(s.bag[dish]||0)<portions;
+    if(served)globalThis.CasaAmpliada?.serve(s);
+    const tended=care&&s.village.herd[care[2]]?.[careField]!==careBefore;
+    if(tended)globalThis.ArteRebanho?.care(care[2],care[1]);
     if(id==='av:block'&&guardSource!=null&&s.adv?.effect!==oldEffect&&Aventura.holdGuard(s))guardInput=guardSource;
     const travelled=before!==s.scene||(s.scene==='cave'&&floor!==s.adv?.floor);
     if(travelled){nearLabel='';world?.effect('travel');}
-    if(!id.startsWith('av:')||s.adv?.effect!==oldEffect)world?.effect(id,origin);
+    const filled=wellBefore!==null&&wellLevel()>wellBefore;
+    if(filled)world?.effect(id,{...origin,level:wellBefore});
+    else if(wellBefore===null&&(!id.startsWith('av:')||s.adv?.effect!==oldEffect))world?.effect(id,origin);
     const browsing=id==='av:unselect'||id.startsWith('av:tree:')||id.startsWith('av:node:')||id.startsWith('pack:select:')||id==='av:equipMode';
     if(!browsing)Som.effect(id);
     const talking=/^v:(residents|visitors):(talk$|say:)/.test(id);
@@ -229,7 +242,8 @@
     if(spoken||msg==='Golpe no ar.'||id.startsWith('av:ending:')&&s.adv.confirm===id.slice(3))$('toast').hidden=true;
     else if(!browsing)toast(msg);
     if(s.hp<=0 && area!=='corpse')open('corpse');
-    else if(travelled||(area==='character'&&id==='av:cast'&&s.adv.pendingSpell)){close();}
+    else if(served)close();
+    else if(/^v:home:(visit:|wake:|sleep)/.test(id)||filled||id.startsWith('v:projects:room:')||tended&&id.startsWith('v:care:')||travelled||(area==='character'&&id==='av:cast'&&s.adv.pendingSpell)){close();}
     else if(id==='v:residents:selectshop'&&s.village.activeCounter===s.village.chosen)open('market','residents');
     else if(area){
       refresh();
@@ -242,6 +256,7 @@
     }
   }
   function close(focus=true){
+    if(area==='decor'||area==='move')GestaoFazenda.get(area).cancel?.(s);
     if(bagDiscard){Mochila.cancelDiscard(s);bagDiscard=null;}
     releaseMovie?.();physicalStation=null;
     if(s?.village?.activeCounter){s.village.activeCounter=null;persist();}
@@ -277,6 +292,7 @@
     }else $('close').focus({preventScroll:true});
   }
   function back(){
+    if(area==='decor'||area==='move')GestaoFazenda.get(area).cancel?.(s);
     if(area==='bagDiscard'){Mochila.cancelDiscard(s);bagDiscard=null;}
     if(area==='intro'){s.intro=-1;persist();}
     if(playing&&s.adv?.dead){open('corpse');return;}
@@ -715,6 +731,37 @@
     hint.update();
   }
   function actionPanel(body){
+    if(area==='plots'&&s.scene==='farm'){
+      const v=s.village;
+      const dry=v.plots.map((p,i)=>({p,i})).filter(({p,i})=>p.seed&&!p.watered&&
+        (p.age<Aldeia.cropDays(p.seed)||p.giantId&&p.giant<2)&&FazendaVisual.location(i,s));
+      if(dry.length){
+        const current=dry.some(a=>a.i===v.index);
+        const notice=node('strong',(current?'Solo seco · ':'')+dry.length+(dry.length===1?' canteiro precisa de água':' canteiros precisam de água'));
+        notice.style.cssText='display:block;color:#ffe599;padding:8px 10px;border-left:3px solid #eab858;background:#443620';
+        body.append(notice);
+        const next=dry.find(a=>a.i>v.index)||dry[0];
+        if(next.i!==v.index)body.append(button('Caminhar até o canteiro seco '+(next.i+1),()=>{
+          if(world.walkTo('plots',next.i))close();else toast('Sem passagem até este canteiro.');
+        }));
+      }
+    }
+    if(area==='ruralOrders')FeiraRural.panel?.(body,s,refresh);
+    if(area==='shipping'||area==='festival')body.append(button('Encomendas e livro de safras',()=>open('ruralOrders',area)));
+    if(area==='home')body.append(button('Geladeira, mesa, banho e biblioteca',()=>open('domestic','home')));
+    if(area==='decor'||area==='move')GestaoFazenda.get(area).panel?.(body,s,refresh,run);
+    if(area==='buildings')body.append(button('Projetos · ampliações e Vale Sul',()=>open('projects','buildings')));
+    if(area==='care'&&Object.keys(s.village.herd).length){
+      const select=node('select'),name=node('input'),form=node('div',null,'action-list');
+      select.setAttribute('aria-label','Animal');name.placeholder='Novo nome';name.maxLength=36;
+      for(const [key,pet] of Object.entries(s.village.herd))select.add(new Option(pet.name||key,key));
+      form.append(select,name,button('Renomear',()=>run('v:care:rename:'+select.value+':'+encodeURIComponent(name.value.trim()))));
+      body.append(form);
+    }
+    if(area==='plots'&&s.scene==='farm'&&s.village.water<GestaoFazenda.capacity(s.village)){
+      const sources=[['well',620,282,'Poço'],['water',.663*1500,646,'Píer']].map(([id,x,y,name])=>({id,name,d:Math.round(Math.hypot(x-s.x*1500,y-s.y*1000))})).sort((a,b)=>a.d-b.d);
+      body.append(button('Buscar água · '+sources[0].name,()=>{if(sources.some(p=>world.walkTo(p.id)))close();else toast('Sem acesso à água.');},sources[0].d+' px · Caminhar até a fonte'));
+    }
     if(area==='quests'){questPanel(body);return;}
     if(area==='services'&&physicalStation?.area===area&&physicalStation.id){
       const act=Aldeia.actions(s,area).find(a=>a.id===physicalStation.id&&a.documento);
@@ -780,8 +827,9 @@
     if(area==='character'&&s.adv.dead)body.append(node('p','Saciedade · '+Math.round(s.hunger??100)+' / 100   ·   Fadiga · '+Math.round(s.fatigue||0)+' / 100','info'));
     const marketOffers=[],marketSales=[];let selling=false;
     for(const g of all()){
-      const info=g.info(s,area)||[];
+      let info=g.info(s,area)||[];
       let acts=g.actions(s,area)||[];
+      if(g===Aldeia&&area==='buildings'){farmProjects(body,acts);continue;}
       if(g===Aventura&&area==='inventory'&&!s.adv.dead){
         if(!s.adv.equipMode)continue;
         acts=acts.filter(r=>r.id!=='av:equipMode');
@@ -798,9 +846,30 @@
       if(physicalStation?.area===area){
         if(area==='residents'&&physicalStation.id?.startsWith('npc:'))acts=acts.filter(a=>!a.id.startsWith('v:residents:choose:'));
         else if(physicalStation.id?.startsWith('anexo:')){
-          const id=physicalStation.id.slice(6);
-          if(area==='workshop')acts=acts.filter(a=>['v:workshop:process:'+id,'v:workshop:finish:'+id].includes(a.id));
-          else if(area==='animals')acts=acts.filter(a=>a.id==='v:animals:feedbag'||(id==='coop')===/:animal_chicken(?:#\d+)?$/.test(a.id));
+          if(g!==Aldeia)continue;
+          const id=physicalStation.id.slice(6),post=physicalStation.posto;
+          const spot=AnexosFazenda.pontos(AnexosFazenda.planos[id]).find(p=>p.posto===post);
+          $('panelTitle').textContent=spot?.label||Aldeia.blueprint[id].name;
+          if(area==='workshop'){
+            const job=s.village.process[id];
+            acts=acts.filter(a=>a.id==='v:workshop:'+post+':'+id||a.id.startsWith('v:workshop:'+post+':'+id+':'));
+            info=[ObrasRurais.plans[id][1]];
+            if(!acts.length)info.push(job?
+              (job.ready>s.day?'Lote em produção até o dia '+job.ready+'.':'Lote pronto. Retire na área de coleta.') :
+              (id==='wine'?'Leve cinco uvas Brigandini ao lagar.':'Leve leite de cabra à cuba.'));
+          }else if(area==='animals'){
+            acts=acts.filter(a=>{
+              if(a.id==='v:animals:feedbag')return post==='feed';
+              const kind=a.id.split(':')[2];
+              const chicken=/:animal_(?:chicken|rabbit|duck)(?:#\d+)?$/.test(a.id);
+              if((id==='coop')!==chicken)return false;
+              if(post==='feed')return kind==='feed'||kind==='buy';
+              const wool=/:animal_sheep(?:#\d+)?$/.test(a.id);
+              return kind==='collect'&&post===(wool?'shear':'collect');
+            });
+            const tools=post==='shear'?'Tesoura de tosquia e cesto de lã':id==='barn'&&post==='collect'?'Balde de ordenha':ObrasRurais.plans[id][1];
+            info=[tools,post==='feed'?(s.bag.item_animal_feed||0)+' rações na mochila.':acts.length?'Recolha a produção de cada animal.':'Adote um animal no comedouro.'];
+          }
         }else if(physicalStation.id)acts=acts.filter(a=>a.id===physicalStation.id||
           area==='mine'&&(a.id.startsWith('v:mine:explore:')||a.id.startsWith('mark:observe:')));
         if(area==='workshop')acts=acts.filter(a=>!/^v:workshop:(station:|upgrade|compost|improve-compost)/.test(a.id));
@@ -848,6 +917,7 @@
             const reply=['residents','visitors'].includes(area)&&a.id.includes(':say:');
             const shop=dialogue&&a.id.endsWith(':selectshop'),talk=dialogue&&a.id.endsWith(':talk');
             const control=button(a.label,()=>run(a.id),reply||shop||talk?'':a.detail,a.disabled);
+            if(a.id.startsWith('v:industry:install:')&&globalThis.ArteIndustria?.preview)control.prepend(ArteIndustria.preview(a.id.split(':').at(-1)));
             if(dialogue){
               if(reply)control.classList.add('talk-reply');
               const gift=/:gift(:|$)/.test(a.id);
@@ -1054,6 +1124,39 @@
     if(control.lastElementChild?.textContent!==line)control.lastElementChild.textContent=line;
     control.disabled=blocked;control.classList.toggle('blocked',blocked);
   }
+  function farmProjects(body,acts){
+    const v=s.village,job=v.construction,wood=s.bag.item_material_wood||0;
+    const summary=node('section',null,'farm-budget');
+    summary.append(node('strong',s.gold+' ouro   ·   '+wood+' madeiras'));
+    summary.append(node('span',job?(Aldeia.blueprint[job.id]?.name||job.name||'Reserva de feno')+' em obras · entrega no dia '+job.ready:
+      v.homesBuilt.length===Object.keys(Aldeia.blueprint).length?'Todas as obras estão prontas.':'Uma obra por vez. O preço inclui as ferramentas.'));
+    body.append(summary);
+    const cards=node('div',null,'farm-projects');
+    const active=new Map(acts.map(a=>[a.id.split(':')[2],a]));
+    const order=id=>id===job?.id?0:active.has(id)?1:2;
+    for(const id of Object.keys(Aldeia.blueprint).sort((a,b)=>order(a)-order(b))){
+      const b=Aldeia.blueprint[id],a=active.get(id),building=job?.id===id;
+      const [place,tools,color]=ObrasRurais.plans[id];
+      const card=a?button(a.label,()=>run(a.id),'',a.disabled):node('article',b.name);
+      if(a?.disabled)card.querySelector('small')?.remove();
+      card.classList.add('farm-project',building?'working':!a?'finished':a.disabled?'locked':'available');
+      const emblem=node('canvas');emblem.width=22;emblem.height=22;
+      emblem.style.backgroundColor=color;emblem.setAttribute('aria-hidden','true');
+      ObrasRurais.icon(emblem.getContext('2d'),id,5,5);
+      const price=a?.detail.split(' · ').slice(0,2).join(' · ');
+      card.append(emblem,node('strong',!a?'Concluída':building?'Entrega no dia '+job.ready:price));
+      card.append(node('span',b.benefit),node('small',place+' · '+tools));
+      if(id==='cheese'||id==='wine'){
+        const {input,output,days,batches}=Aldeia.projectReturn(s,id);
+        card.append(node('small',(id==='cheese'?'Leite de primeira':'Uvas comuns')+' · '+input+' → '+output+' ouro em '+days+(days===1?' noite':' noites'),'farm-value'));
+        if(a)card.append(node('small',batches+' lotes cobrem o ouro da obra com insumos próprios.'));
+      }
+      if(a&&!job)card.append(node('span',a.disabled||'Contratar obra','farm-reason'));
+      if(a&&a.disabled)card.setAttribute('aria-disabled','true');
+      cards.append(card);
+    }
+    body.append(cards);
+  }
   function chestPanel(body){
     const tr=bagText,controls=[],states={bag:s.pack,chest:Aldeia.chestStacks(s)},names={bag:tr('Mochila','Backpack'),chest:tr('Baú','Chest')};
     const group=node('section',null,'chest-ledger'),columns=node('div',null,'chest-columns'),receipt=node('section',null,'chest-receipt');
@@ -1062,7 +1165,7 @@
     for(const side of ['bag','chest']){
       const slots=states[side],deposit=side==='bag',section=node('section',null,'chest-pocket'),head=node('header'),list=node('div',null,'chest-stack-list');
       const used=deposit?slots.filter(Boolean).length:Object.keys(s.village.chest).length;
-      head.append(node('h3',names[side]),node('small',used+' / '+(deposit?slots.length+tr(' espaços',' slots'):'24 '+tr('tipos','types'))));
+      head.append(node('h3',names[side]),node('small',used+' / '+(deposit?slots.length+tr(' espaços',' slots'):BauPilhas.capacity(s)+' '+tr('tipos','types'))));
       section.append(head,list);columns.append(section);
       for(const [index,slot] of slots.entries()){
         if(!slot)continue;
@@ -1082,7 +1185,7 @@
     }
     const messages={quantity:tr('Escolha uma quantidade entre zero e o tamanho da pilha.','Choose a quantity between zero and the stack size.'),
       bagFull:tr('A mochila não comporta a retirada. Guarde outra pilha para liberar espaço.','The withdrawal will not fit. Deposit another stack to free space.'),
-      chestFull:tr('O baú comporta 24 tipos. Retire um tipo inteiro para liberar espaço.','The chest holds 24 item types. Withdraw an entire type to free space.'),
+      chestFull:tr('O baú comporta '+BauPilhas.capacity(s)+' tipos. Retire um tipo inteiro para liberar espaço.','The chest holds '+BauPilhas.capacity(s)+' item types. Withdraw an entire type to free space.'),
       origin:tr('A origem desta pilha mudou. Confira os itens novamente.','This stack’s origin changed. Review the items again.'),
       changed:tr('O conteúdo mudou. Confira as pilhas novamente.','Contents changed. Review the stacks again.'),
       overflow:tr('Quantidade acima do limite de armazenamento.','Storage quantity limit exceeded.')};
@@ -1955,6 +2058,10 @@
     actions.append(cancel,confirm);body.append(actions);
   }
   function bagPanel(body){
+    if(s.village?.lunar?.tea){
+      const tea=Aldeia.actions(s,'lunar').find(a=>a.id==='v:lunar:drink');
+      if(tea)body.append(button(tea.label,()=>run(tea.id),tea.detail,tea.disabled));
+    }
     Mochila.sync(s,true);const selected=s.pack[s.selectedItemSlot],grid=node('div',null,'pack');
     const deliveries=Object.entries(s.deliveries||{}).map(([id,n])=>{
       const full=Mochila.roomFor(s,id)<1;
@@ -2268,6 +2375,11 @@
       addGroup(body,'Partida',[button('Nova campanha',()=>saved?open('reset','menu'):play(E.novo(),'campanha')),button('Voltar ao título',()=>title())]);
     }else if(area==='reset'){body.append(node('p','Uma nova campanha substitui a partida principal salva neste navegador. As anotações ficam guardadas.','info'),button('Começar do primeiro dia',()=>play(E.novo(),'campanha')),button('Cancelar',back));}
     else if(area==='travel'){
+      if(s.scene==='farm'){
+        const south=s.village.farmArea==='south';
+        const farmMenu=document.createElement('details');farmMenu.append(node('summary','Fazenda · organizar, produzir e ampliar'));for(const id of Object.keys(GestaoFazenda.modules))farmMenu.append(button(labels[id],()=>open(id,'travel')));body.append(farmMenu);
+        body.append(button(south?'Voltar à sede':'Ir ao Vale Sul',()=>{if(world.walkTo(south?'farmGate':'southGate'))close();else toast('Caminho bloqueado.');}));
+      }
       $('panelTitle').textContent=bagText('Atlas de Dornécia','Atlas of Dornecia');
       $('panelTag').textContent='Vaalara';
       const currentPage=AtlasVaalara.local(s);
@@ -2380,7 +2492,7 @@
           close();if(!world.walkTo('ascent'))toast('Sem passagem até a escada de saída.');
         },'Caminhar até a escada para retornar à superfície.');
       }));
-      const destinos=routes[s.scene].map(id=>button(labels[id],()=>{close();world.walkTo(id);},id==='battle'?'Seguir criatura hostil alcançável. Na ausência dela, ir ao ponto de preparo.':''));
+      const destinos=routes[s.scene].map(id=>button(id==='greenhouse'&&!s.village.homesBuilt.includes(id)?bagText('Estufa · obras','Greenhouse · construction'):labels[id],()=>{close();world.walkTo(id);},id==='battle'?'Seguir criatura hostil alcançável. Na ausência dela, ir ao ponto de preparo.':''));
       if(s.scene==='interior'){
         for(const npc of RotinasCidade.peopleAt(s,s.house)){
           destinos.push(button(AldeiaDados.people[npc].name,()=>{close();world.walkTo('npc:'+npc);}));
@@ -2390,14 +2502,26 @@
         }
         if(s.house==='House_Workshop'&&s.village.flags.coldEgg)destinos.push(button('Incubadora de Nimble',()=>{close();world.walkTo('furniture:Station_Carpentry');}));
       }
+      if(s.scene==='town'||s.scene==='interior')destinos.push(button(labels.tools,()=>open('tools','travel')));
       if(s.scene==='cave')destinos.push(button('Preparar combate',()=>open('battle','travel'),'Consultar ações sem caminhar'));
       if(s.scene==='farm'){
+        destinos.unshift(...Object.keys(GestaoFazenda.modules).map(id=>button(labels[id],()=>open(id,'travel'))));
+
         destinos.push(button(labels.farmLetter,()=>{close();world.walkTo('farmLetter');}));
+        for(const id of ['kitchen','pantry']){
+          const point=FazendaVisual.innerTarget(id,s);
+          if(point)destinos.push(button(point.label,()=>{close();world.walkTo(id);}));
+        }
         for(const p of Object.values(AnexosFazenda.planos)){
-          if(['coop','barn'].includes(p.id)&&!s.village.homesBuilt.includes(p.id))continue;
+          if(!s.village.homesBuilt.includes(p.id))continue;
           destinos.push(button(p.nome,()=>{close();world.walkTo('anexo:'+p.id);}));
         }
-        if(AnexosFazenda.dentro(s))destinos.unshift(button('Sair da construção',()=>{close();world.walkTo('sair-anexo');}));
+        const annex=AnexosFazenda.dentro(s);
+        if(annex){
+          const targets=AnexosFazenda.pontos(annex).filter(p=>p.posto);
+          destinos.unshift(...targets.map(p=>button(p.label,()=>{close();world.walkTo('posto:'+p.label);})));
+          destinos.unshift(button('Sair da construção',()=>{close();world.walkTo('sair-anexo');}));
+        }
       }
       const festa=Aldeia.eventoNaPraca(s);
       if(festa)destinos.push(button(festa.name,()=>{close();world.walkTo('festival');}));
@@ -2453,7 +2577,7 @@
     $('tools').append(b);
   }
   world=globalThis.Mundo.mount($('world'),{state:()=>s,blocked:()=>!playing||!!area,
-    open:id=>open(id),travel,save:()=>{persist();updateHud();},atStation:(area,id)=>{physicalStation={area,id};open(area);},notice:toast,near:t=>{nearLabel=t||'';$('near').textContent=nearLabel||'Interagir';},action:run});
+    open:id=>open(id),travel,save:()=>{persist();updateHud();},atStation:(area,id,posto)=>{physicalStation={area,id,posto};open(area);},notice:toast,near:t=>{nearLabel=t||'';$('near').textContent=nearLabel||'Interagir';},action:run});
   const stick=$('moveStick'),touchDevice=matchMedia('(any-pointer: coarse)');
   let stickPointer=null;
   function resetStick(){
@@ -2577,6 +2701,13 @@
     if(area){
       if(ev.target.matches?.('video')&&ev.key!=='Tab')return;
       if(ev.key!=='Tab'&&ev.target.matches?.('input,textarea,select'))return;
+      if(area==='decor'||area==='move'){
+        const d={ArrowUp:['↑','n'],ArrowDown:['↓','s'],ArrowLeft:['←','w'],ArrowRight:['→','e']}[ev.key];
+        let cmd=d?(area==='decor'?'v:decor:'+d[0]:'v:move:step:'+d[1]):null;
+        if(area==='decor'&&ev.key.toLowerCase()==='r')cmd='v:decor:rotate';
+        if(ev.key==='Enter'&&!ev.target.matches?.('button,a'))cmd=area==='decor'?'v:decor:place:'+PaisagismoRural.selection(s):Aldeia.actions(s,'move').find(a=>a.id.startsWith('v:move:confirm:'))?.id;
+        if(cmd){ev.preventDefault();run(cmd);return;}
+      }
       const focusable=[...$('shade').querySelectorAll(modalFields)].filter(el=>{
         if(el.disabled||!el.getClientRects().length)return false;
         // Um details fechado pode devolver retângulos para controles que não aceitam foco.

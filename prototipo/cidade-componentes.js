@@ -72,6 +72,7 @@
       const tex=img(base+nome+'.webp');if(!tex)continue;
       // Borda no mesmo pixel físico entre setores, mesmo com câmera fracionária.
       ctx.drawImage(tex,c.x*sx,c.y*sy,c.w*sx,c.h*sy);
+      if(c.id==='terreno-1-1')globalThis.PavimentoUrbano?.caminhoTemplo(ctx,c);
     }
   }
   // Alguns componentes têm pintura reconstruída atrás de um piso vizinho para
@@ -113,10 +114,11 @@
       const planos=options.pessoas&&globalThis.PlanosBarreiras?.[c.id];
       const pano=planos&&img(base+'barreiras.webp');
       if(pano){
+        const fachada=globalThis.PavimentoUrbano?.paramento(c,pano,planos)??pano;
         for(const [pe,x,y,w,h,u,v] of planos){
           if(cam&&(x*sx>cam.right||(x+w)*sx<cam.left||y*sy>cam.bottom||(y+h)*sy<cam.top))continue;
           out.push({key:c.id,componentId:c.id,componente:c,x:(x+w/2)*sx,y:pe*sy,depthY:pe*sy,height:h*sy,
-            draw(ctx){ctx.drawImage(pano,u,v,w,h,x*sx,y*sy,w*sx,h*sy);}});
+            draw(ctx){ctx.drawImage(fachada,u,v,w,h,x*sx,y*sy,w*sx,h*sy);}});
         }
         continue;
       }
@@ -129,6 +131,7 @@
       const tile=options.pessoas&&!natural&&!familia?spriteSobreApoio(c,tex,escala):null;
       out.push({key:c.id,componentId:c.id,componente:c,x:(c.x+c.w/2)*sx,y:c.pe*sy,depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,
         draw(ctx){
+          if(options.pessoas&&familia==='canteiro-editavel'&&globalThis.PavimentoUrbano?.componente(ctx,c,tex,u,v))return;
           if(tile)ctx.drawImage(tile,c.x*sx,c.y*sy,c.w*sx,c.h*sy);
           else ctx.drawImage(tex,u*escala,v*escala,c.w*escala,c.h*escala,c.x*sx,c.y*sy,c.w*sx,c.h*sy);
         }});

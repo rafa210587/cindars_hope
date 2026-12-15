@@ -1,7 +1,7 @@
 /* Apoios elípticos medidos no plano do chão. Todas as posições estão em pixels de mundo. */
 (() => {
   'use strict';
-  const soles={cow:[14,7],goat:[10,5],sheep:[10,5],chicken:[5,3],gato:[5,3]};
+  const soles={cow:[14,7],goat:[10,5],sheep:[10,5],chicken:[5,3],duck:[5,3],rabbit:[5,3],pig:[11,5],gato:[5,3]};
   const habitantes=globalThis.HabitantesAnimados||(typeof require==='function'?require('./habitantes-animados.js'):null);
   const identity=a=>a.bodyId??a.key;
   const rx=a=>a.rx??soles[a.key]?.[0]??8,ry=a=>a.ry??soles[a.key]?.[1]??4;
@@ -116,11 +116,12 @@
           const dx=p.x-anterior.x,dy=p.y-anterior.y,desloc=Math.hypot(dx,dy);
           if(desloc>.001)movimentos.push({inicio:anterior,dx,dy});
           if(ator.kind==='npc')ator.passada=anterior.passada??0;
+          if(ator.restAmount!=null)ator.moving=false;
           if(desloc<.001&&ator.moving){
             ator.moving=false;ator.idle=0;
             if(ator.kind==='npc')Object.assign(ator,habitantes.gait(ator.key,anterior.sector??ator.sector??2,0));
           }
-          else if(ator.kind==='npc'&&desloc>.001){
+          else if(ator.kind==='npc'&&ator.restAmount==null&&desloc>.001){
             ator.moving=true;ator.idle=0;
             const setor=(Math.round(Math.atan2(p.y-anterior.y,p.x-anterior.x)/(Math.PI/4))+8)%8;
             ator.passada=(anterior.passada||0)+desloc;

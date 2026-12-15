@@ -79,7 +79,12 @@ function createVineyard(history) {
     if (s.scene !== 'farm') { await toFarm(); return false; }
     const regrown = plots.some(i => harvested.filter(r => r.index === i).length >= 2);
     let area, route, op;
-    if (production && s.wine) { area='shipping';route='Caixa de remessas';op='Despachar · Vinho do vale'; }
+    if (!s.homes.includes('wine')) {
+      if (s.construction || s.energy<6) { area='bed';route='Descanso';op='Dormir até amanhã'; }
+      else if (s.wood<40) { area='forest';route='Bosque';op=options.includes('Derrubar árvore')?'Derrubar árvore':'Cortar lenha'; }
+      else { area='buildings';route='Construções';op='Construir · Vinícola'; }
+    }
+    else if (production && s.wine) { area='shipping';route='Caixa de remessas';op='Despachar · Vinho do vale'; }
     else if (production && s.wineShipment) { area='bed';route='Descanso';op='Dormir até amanhã'; }
     else if (s.wineJob && s.wineJob.ready > s.day) { area='bed';route='Descanso';op='Dormir até amanhã'; }
     else if (s.wineJob || s.grapes >= 5 && regrown) {

@@ -4,6 +4,7 @@ const E=require('../estado'),A=require('../aldeia'),M=require('../mochila'),P=re
 const copper='item_material_copper_ore',water='item_material_water',charge='recipe_irrigator_charges';
 function station(id=charge){
   const s=E.novo();V.init(s);const r=AldeiaDados.recipes[id];
+  if(r.station===3)s.village.homesBuilt.push('kitchen');
   s.village.station=r.station;s.village.tier=5;s.village.unlocks[r.unlock]=true;
   s.bag=Object.fromEntries(Object.entries(r.ingredients).map(([k,n])=>[k,10*n]));s.pack=Array(40).fill(null);P.create(s);M.sync(s);return s;
 }

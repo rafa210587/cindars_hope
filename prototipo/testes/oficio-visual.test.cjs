@@ -18,7 +18,7 @@ test('cinco gestos de ofício seguram o objeto na empunhadura e retomam o repous
   assert.ok(craft.actions[bomb].release<craft.actions[bomb].contact);
 });
 test('irrigador lança água nos canteiros efetivamente regados',()=>{
-  const s={scene:'farm',x:.4,y:.4,day:1,hour:10,level:100,hp:50,energy:100,mana:100,bag:{item_consumable_irrigator_charge:1}};
+  const s={scene:'farm',x:.46,y:.4,day:1,hour:10,level:100,hp:50,energy:100,mana:100,bag:{item_consumable_irrigator_charge:1}};
   av.init(s);s.adv.slots[0]='skill_crafting_irrigador_portatil';
   s.village={plots:[{tilled:true,watered:true},{tilled:true},{tilled:false},{tilled:true}]};
   av.act(s,'av:slot:0');

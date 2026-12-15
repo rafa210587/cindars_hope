@@ -51,11 +51,31 @@
       bloco(g,'#a77c50',x-30,y+dy,60,3);
     }
   }
+  function garrafao(g,x,y){
+    bloco(g,'#352432',x-6,y-35,13,21);bloco(g,'#638665',x-4,y-33,9,14);
+    bloco(g,'#c7945b',x-5,y-38,11,5);
+    oval(g,'#342731',x,y-12,14,13);oval(g,'#436253',x,y-13,12,11);
+    oval(g,'#628266',x-3,y-16,8,6);bloco(g,'#a0c998',x-8,y-18,4,5);
+    bloco(g,'#342731',x-14,y-13,29,13);
+    for(let i=0;i<7;i++)bloco(g,i%2?'#946340':'#bc8c50',x-13+i*4,y-12,3,11);
+    for(let dy=-10;dy<0;dy+=6)bloco(g,'#735139',x-14,y+dy,29,2);
+  }
+  function coleta(g,x,y,s){
+    const job=s?.village?.process?.wine;
+    if(!job)return;
+    if(job.ready>s.day){
+      for(let i=0;i<5;i++)oval(g,'#eedca6',x-29+i%2*4,y-50-i*3,i%2+1,i%2+1);
+    }else for(const dx of [-32,0,32]){
+      bloco(g,'#182d29',x+dx-2,y-56,5,15);bloco(g,'#244f39',x+dx-4,y-49,9,11);
+      bloco(g,'#c2ab76',x+dx-3,y-46,7,5);bloco(g,'#e0ba64',x+dx-2,y-56,5,2);
+    }
+  }
   const planta={id:'wine',nome:'Vinícola',largura:320,profundidade:178,piso:'pedra',parede:'#664932',
     objetos:[
-      {x:59,y:80,w:70,h:66,base:[66,18],acao:'workshop',nome:'Prensar as uvas',material:10,desenhar:lagar},
-      {x:232,y:49,w:100,h:46,base:[100,20],acao:'workshop',nome:'Cuidar das barricas',material:11,desenhar:barricas},
+      {x:59,y:80,w:70,h:66,base:[66,18],acao:'workshop',posto:'process',nome:'Prensar as uvas',material:10,desenhar:lagar},
+      {x:232,y:49,w:100,h:46,base:[100,20],acao:'workshop',posto:'finish',detalhar:coleta,nome:'Recolher das barricas',material:11,desenhar:barricas},
       {x:47,y:137,w:55,h:27,base:[51,16],nome:'Caixotes de uvas',material:12,desenhar:estoque},
+      {x:121,y:46,w:29,h:38,base:[28,14],nome:'Garrafão para decantação',desenhar:garrafao},
       {x:269,y:137,w:60,h:42,base:[60,12],nome:'Estante de garrafas',material:13,desenhar:garrafas}
     ],
     decorar(g,draw){

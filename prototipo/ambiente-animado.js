@@ -190,13 +190,16 @@
     if(!f&&!requested){doorTimes.delete(s);return;}
     const entry=entrances.byId[track.id.replace('House_','')];if(!entry)return;
     const [x,y,w,h]=part?[part.x,part.y,part.w,part.h]:entry.leaf;
-    const angle=f*f*(3-2*f)*1.44,leaf=Math.max(2,w*Math.cos(angle));
+    renderLeaf(ctx,img,part,drawLeaf,entry,track.id,x,y,w,h,f*f*(3-2*f));
+  }
+  function renderLeaf(ctx,img,part,drawLeaf,entry,address,x,y,w,h,f){
+    const angle=f*1.44,leaf=Math.max(2,w*Math.cos(angle));
     if(drawLeaf&&angle===0)return;
     // O batente e a soleira não giram junto com a folha.
     const inset=drawLeaf?1:0;
     ctx.save();ctx.beginPath();ctx.roundRect(x+inset,y+inset,w-2*inset,h-2*inset,[w*.42,w*.42,0,0]);ctx.clip();
     const interiors=globalThis.InterioresUrbanos||require('./interiores-urbanos.js');
-    interiors.threshold(ctx,track.id,x,y,w,h);
+    interiors.threshold(ctx,address,x,y,w,h);
     if(drawLeaf){
       const curtain=entry.id==='MarketHall';
       const split=curtain||['Temple','Chamber','Manor'].includes(entry.id);
@@ -809,7 +812,12 @@
     }
     if(p.tipo==='porta'){
       const entry=entrances.byId[p.id.slice(6)],active=s.village?.door||doorTimes.get(s)?.id;
-      if(entry&&active==='House_'+entry.id)door(ctx,image,s,t,p,drawLeaf);
+      if(entry){
+        const address='House_'+entry.id;
+        const amount=globalThis.PercursoNoturno?.opening(s,address)||0;
+        if(active===address)door(ctx,image,s,t,p,drawLeaf);
+        else if(amount)renderLeaf(ctx,image,p,drawLeaf,entry,address,p.x,p.y,p.w,p.h,amount);
+      }
     }
     ctx.restore();
   }

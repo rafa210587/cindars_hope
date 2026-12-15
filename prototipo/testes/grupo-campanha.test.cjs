@@ -125,12 +125,13 @@ test('os 30 moradores exigem pontos e pedidos próprios concluídos, inclusive n
    v.friend[id]=150;
    v.chainLog[request(1)]={done:false};
    act(s,'recruit:'+id);assert.equal(v.companions[id],undefined,id);
-   v.chainLog[request(1)].done=true;v.friend[id]=29;
+   const invite=id==='npc_pip'?10:30,cave=id==='npc_pip'?20:60;
+   v.chainLog[request(1)].done=true;v.friend[id]=invite-1;
    act(s,'recruit:'+id);assert.equal(v.companions[id],undefined,id);
-   v.friend[id]=30;act(s,'recruit:'+id);assert.equal(v.companions[id],-1,id);
+   v.friend[id]=invite;act(s,'recruit:'+id);assert.equal(v.companions[id],-1,id);
    v.friend[id]=150;act(s,'follow:'+id);assert.deepEqual(v.party,[],id);
-   v.chainLog[request(2)]={done:true};v.friend[id]=59;act(s,'follow:'+id);assert.deepEqual(v.party,[],id);
-   v.friend[id]=60;act(s,'follow:'+id);assert.deepEqual(v.party,[id],id);
+   v.chainLog[request(2)]={done:true};v.friend[id]=cave-1;act(s,'follow:'+id);assert.deepEqual(v.party,[],id);
+   v.friend[id]=cave;act(s,'follow:'+id);assert.deepEqual(v.party,[id],id);
  }
 });
 test('Hess recebe materiais e só concede confiança ao concluir o segundo pedido',()=>{
@@ -169,4 +170,19 @@ test('os sete moradores sem cadeia do catálogo têm dois pedidos acessíveis no
      v.chainLog[q].done=true;
    }
  }
+});
+
+test('Pip pode acompanhar na primeira expedição com um peixe, conversa e os dois pedidos',()=>{
+ const s=state.novo(),v=s.village,id='npc_pip';
+ s.scene='town';s.hour=10;v.chosen=id;s.bag.item_fish_common=1;
+ const run=cmd=>village.act(s,'v:'+cmd);
+ run('residents:talk');run('residents:gift');assert.equal(v.friend[id],4);
+ run('residents:request:sq_pip_1');run('services:objective:sq_pip_1');
+ run('residents:deliver:sq_pip_1');assert.equal(v.friend[id],12);
+ act(s,'recruit:'+id);assert.equal(v.companions[id],-1);
+ act(s,'follow:'+id);assert.deepEqual(v.party,[]);
+ run('residents:request:sq_pip_2');run('residents:talk');
+ run('residents:deliver:sq_pip_2');assert.equal(v.friend[id],20);
+ act(s,'follow:'+id);assert.deepEqual(v.party,[id]);
+ assert.equal(s.day,1);assert.ok(!village.actions(s,'residents').some(row=>row.id.endsWith(':confess')));
 });

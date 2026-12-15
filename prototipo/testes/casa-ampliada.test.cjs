@@ -1,0 +1,51 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+require('../mundo-dados');const A=require('../aldeia'),E=require('../estado'),C=require('../casa-ampliada'),B=require('../interiores-fazenda'),W=require('../mundo'),M=require('../mochila');
+const stores=new WeakMap();
+function reload(s){
+ let data;
+ const storage=stores.get(s)||{getItem:()=>data,setItem:(_,val)=>{data=val;}};
+ assert.ok(E.salvar(s,'teste',storage));const saved=E.carregar('teste',storage);assert.ok(saved);stores.set(saved,storage);return saved;
+}
+function built(){
+ const s=E.novo(),v=s.village;
+ for(const id of ['kitchen','pantry','wine',...Object.keys(C.projects)]){
+   v.homesBuilt.push(id);v.buildingLevels[id]=1;
+ }
+ C.dawn(s);return s;
+}
+test('obras adicionais usam fila única e preservam todos os preços',()=>{
+ let s=E.novo();
+ s.village.homesBuilt.push('kitchen','pantry','wine');
+ s.gold=6300;s.bag.item_material_wood=134;M.sync(s);
+ for(const id of ['houseVeranda','houseLibrary','houseCellar','houseSuite']){
+   const q=C.quote(s,id);assert.equal(q.disabled,'');
+   E.dispatch(s,'v:home:build:'+id);assert.equal(s.village.construction?.id,id);
+   s=reload(s);while(s.day<q.ready)A.rest(s);
+   assert.ok(s.village.homesBuilt.includes(id));
+ }
+ assert.equal(s.day,14);assert.equal(s.gold,0);assert.ok(!s.bag.item_material_wood);assert.equal(s.village.cellarSlots,4);
+});
+test('casa · alcança todas as estações e retorna após recarregar',()=>{
+ let s=built();
+ for(const id of C.rooms(s).slice(1)){
+   assert.ok(C.enter(s,id));s=reload(s);
+   const p=B.dentro(s);assert.equal(p.id,id);assert.ok(B.livre(p,s.x,s.y));
+   for(const pt of B.pontos(p)){
+     const route=W.path('anexo:'+id,s,pt);
+     assert.ok(route.length&&route.at(-1).x===pt.x&&route.at(-1).y===pt.y,id+' '+pt.label);
+   }
+   assert.ok(C.enter(s,'hall'));assert.ok(C.enter(s,'ground'));
+ }
+});
+test('casa · cama alternativa, mobiliário em camadas e saídas livres',()=>{
+ const s=built();C.enter(s,'houseSuite');const h=s.village.home;
+ h.bedId='houseSuite';A.rest(s);assert.equal(h.roomId,'houseSuite');
+ assert.ok(B.livre(B.dentro(s),s.x,s.y));
+ const rug={room:'houseSuite',kind:'rug',c:2,r:8};
+ assert.ok(C.fits([],rug.room,rug.kind,rug.c,rug.r));
+ assert.ok(C.fits([rug],rug.room,'chair',2,8));
+ assert.ok(!C.fits([rug],rug.room,'chair',9,11));
+ assert.ok(!C.fits([rug],rug.room,'chair',3,4));
+ h.bedId='ground';A.rest(s);assert.equal(h.roomId,'ground');assert.equal(s.x,907/1500);
+});

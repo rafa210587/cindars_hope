@@ -5,7 +5,7 @@ module.exports=async function({load,viewport,evaluate,press,click,label,until,st
   await evaluate(`(()=>{
     const s=Estado.novo();Aldeia.init(s);const porta=FazendaVisual.portaAnexo('coop');
     Object.assign(s,{scene:'farm',x:porta.x,y:porta.y,hour:20,intro:-1,tutorial:false});
-    s.village.homesBuilt.push('barn','coop','greenhouse');
+    s.village.homesBuilt.push('barn','coop','greenhouse','cheese','wine');
     for(const tipo of ['cow','goat','sheep','chicken'])s.village.herd['animal_'+tipo]={fed:0,days:0,stock:0,neglect:0};
     s.bag.item_crop_brigandini_grape=5;s.bag.item_animal_goat_milk=2;
     Estado.salvar(s,'teste');
@@ -27,7 +27,18 @@ module.exports=async function({load,viewport,evaluate,press,click,label,until,st
       const acao=opcoes.find(n=>n.startsWith(id==='cheese'?'Queijaria ·':'Barril de vinho ·'));
       assert.ok(acao,opcoes.join());await label(acao);assert.ok((await stored('teste')).village.process[id]);
     }else assert.ok(opcoes.some(n=>n.startsWith('Alimentar ·')));
-    await click('#close');await ir('Sair da construção');
+    await click('#close');
+    if(id==='barn'){
+      for(const [station,count] of [['Ordenhar vacas e cabras',2],['Tosquiar ovelhas',1]]){
+        await ir(station);
+        await until('!document.querySelector("#shade").hidden&&document.querySelector("#shade").dataset.panel==="animals"');
+        const choices=await evaluate('Array.from(document.querySelectorAll("#panelBody button"),b=>b.firstChild.textContent.trim()).filter(t=>t.includes(" · recolher "))');
+        assert.equal(choices.length,count,choices.join());
+        assert.equal(choices.some(t=>t.includes('Lã')),count===1);
+        await click('#close');
+      }
+    }
+    await ir('Sair da construção');
     await until('document.querySelector("#place").textContent==="Fazenda"');
     const s=await stored('teste'),porta=await evaluate('FazendaVisual.portaAnexo('+JSON.stringify(id)+')');
     assert.equal(s.village.anexo,undefined);assert.equal(s.x,porta.x);assert.equal(s.y,porta.y);

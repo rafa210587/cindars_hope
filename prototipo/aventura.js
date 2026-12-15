@@ -3211,6 +3211,17 @@
     return contact(s,g.radial?g.radius:g.reach);
   }
   const travelsOnCast=(id,d)=>d.dash||d.leap||id.includes('avanco')||id.includes('investida');
+  function irrigationTargets(s){
+    if(s.scene!=='farm'||!s.village?.plots||s.village.anexo)return [];
+    const farm=globalThis.FazendaVisual||require('./fazenda-visual.js');
+    return s.village.plots.flatMap((plot,index)=>{
+      if(!plot.tilled||plot.watered||(plot.area||'farm')!==(s.village.farmArea||'farm'))return [];
+      const p=farm.location(index,s);
+      if(!p||farm.room(p)!==farm.room(s))return [];
+      const distance=Math.hypot((s.x-p.x)*1500,(s.y-p.y)*1000);
+      return distance<=96?[{plot,index,x:p.x,y:p.y,distance}]:[];
+    }).sort((a,b)=>a.distance-b.distance||a.y-b.y||a.x-b.x||a.index-b.index);
+  }
   function castBlock(s,id,d) {
     if(grim.actions[id])return grim.block(s,d,grimApi);
     if(grim.aliases[id]&&ready(s,grim.aliases[id]))return 'Em recarga.';
@@ -3226,7 +3237,7 @@
     }
     if(s.mana<powerMana(s,id,d)||(!D.spells[id]&&s.energy<(d.energy||0)))return 'Mana ou vigor insuficiente';
     if(supplies[id]&&!chargeItem(s,supplies[id]))return 'Requer '+itemName(supplies[id]);
-    if(id==='skill_crafting_irrigador_portatil'&&(s.scene!=='farm'||!s.village?.plots.some(p=>p.tilled&&!p.watered)))return 'Requer canteiros preparados e secos na fazenda';
+    if(id==='skill_crafting_irrigador_portatil'&&!irrigationTargets(s).length)return 'Requer canteiros preparados e secos na fazenda';
     if(id.includes('repair')||id.includes('field_patch')){
       const a=s.adv;if(a.repairJob)return 'Um reparo está em andamento';
       const cap=id==='skill_crafting_quick_repair'?.85:.60;
@@ -3694,7 +3705,7 @@
         }
         a.revealUntil=a.clock+duration;
       } else if(id.includes('irrigador')){
-        const beds=s.village.plots.map((plot,index)=>({plot,index})).filter(({plot})=>plot.tilled&&!plot.watered).sort((l,r)=>Math.abs(l.index-(s.village.index||0))-Math.abs(r.index-(s.village.index||0))).slice(0,magnitude||3);
+        const beds=irrigationTargets(s).slice(0,magnitude||3);
         castEvent.waterTargets=[];
         for(const {plot,index} of beds){
           plot.watered=true;

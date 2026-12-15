@@ -8,13 +8,16 @@ function fresh(){
   const s={scene:'farm',day:1,hour:8,gold:100,energy:100,hp:100,mana:100,bag:{}};
   A.init(s);return s;
 }
-const act=(s,cmd)=>A.act(s,'v:'+cmd);
+const act=(s,cmd)=>{
+  if(cmd==='water:fill'||cmd==='water:bottle'){s.x=.663;s.y=.646;}
+  return A.act(s,'v:'+cmd);
+};
 const option=(s,cmd)=>A.actions(s,cmd.split(':')[0]).find(o=>o.id==='v:'+cmd);
 const sleep=s=>act(s,'bed:sleep');
 function ship(s,id){while(s.bag[id]){assert.ok(option(s,'shipping:put:'+id));act(s,'shipping:put:'+id);}}
 
-test('remessa de pratos de ingredientes próprios paga o valor canônico mesmo com asset legado zerado',()=>{
-  const s=fresh(),foods={carrot_stew:35,moonbean_soup:50,spicy_sunpepper:55,starroot_pie:70,crystal_jam:80};
+test('remessa de pratos de ingredientes próprios paga a tabela rural mesmo com asset legado zerado',()=>{
+  const s=fresh(),foods={carrot_stew:35,moonbean_soup:50,spicy_sunpepper:70,starroot_pie:105,crystal_jam:115};
   for(const [meal,price] of Object.entries(foods)){
     const id='item_consumable_food_'+meal;s.bag[id]=1;
     assert.equal(A.shipmentQuote(s,id,1).added,price,id);
@@ -52,10 +55,11 @@ test('semana de forrageio e de trigo pagam no amanhecer; água não rende moeda'
   }
   for(let i=0;i<4;i++){field.village.index=i;act(field,'plots:harvest');}
   ship(field,'item_crop_wheat');while(field.day<8)sleep(field);
-  assert.equal(field.gold,244);
+  assert.equal(field.gold,196);
 });
 test('estufa mantém o solo seco na tempestade e permite cultivo no inverno',()=>{
-  const s=fresh();s.bag.item_material_wood=8;act(s,'buildings:greenhouse');sleep(s);
+  const s=fresh();s.bag.item_material_wood=60;s.gold=2800;act(s,'buildings:greenhouse');
+  for(let i=0;i<5;i++)sleep(s);
   let i=0;while(s.village.weather!=='Tempestade'&&i++<100)sleep(s);
   assert.equal(s.village.plots[0].watered,true);assert.equal(s.village.plots[10].watered,false);
   s.day=85;
@@ -64,14 +68,14 @@ test('estufa mantém o solo seco na tempestade e permite cultivo no inverno',()=
     s.village.index=i;act(s,'plots:till');act(s,'plots:seed:item_seed_wheat');s.bag.fertilizer_improved=1;
     act(s,grade==='gold'?'plots:fert-improved':'plots:fert');
     for(let d=0;d<3;d++){act(s,'water:fill');act(s,'plots:water');sleep(s);}
-    act(s,'plots:harvest');assert.equal(s.bag['item_crop_wheat_'+grade],4);
+    act(s,'plots:harvest');assert.equal(s.bag['item_crop_wheat_'+grade],3);
   }
 });
 test('vinícola entrega três garrafas após dois dias, uma vez mesmo após retomar',()=>{
-  let s=fresh();s.bag.item_crop_brigandini_grape=5;act(s,'workshop:process:wine');
+  let s=fresh();s.village.homesBuilt.push('wine');s.bag.item_crop_brigandini_grape=5;act(s,'workshop:process:wine');
   sleep(s);assert.ok(option(s,'workshop:finish:wine').disabled);s=JSON.parse(JSON.stringify(s));sleep(s);
   act(s,'workshop:finish:wine');act(s,'workshop:finish:wine');ship(s,'item_consumable_food_vale_wine');sleep(s);
-  assert.equal(s.gold,460);
+  assert.equal(s.gold,520);
 });
 test('pilhas antigas migram, Mirela abre oito espaços e cabe mais de um animal da espécie',()=>{
   const s=fresh();s.pack=Array(40).fill(null);s.pack[0]={id:'item_seed_wheat',n:1};s.pack[1]={...s.pack[0]};s.selectedItemSlot=1;
@@ -81,9 +85,9 @@ test('pilhas antigas migram, Mirela abre oito espaços e cabe mais de um animal 
   for(let i=0;i<5;i++)act(s,'animals:buy:animal_chicken');
   assert.equal(Object.keys(s.village.herd).length,4);assert.match(option(s,'animals:buy:animal_chicken').disabled,/lotado/);
   act(s,'animals:buy:animal_sheep');s.bag.item_animal_feed=30;
-  for(let day=0;day<9;day++){act(s,'animals:feed:animal_sheep');sleep(s);}
+  for(let day=0;day<13;day++){act(s,'animals:feed:animal_sheep');sleep(s);}
   act(s,'animals:collect:animal_sheep');
-  assert.equal(s.bag.item_animal_wool,8);assert.equal(s.bag.item_animal_wool_premium,1);
+  assert.equal(s.bag.item_animal_wool,undefined);assert.equal(s.bag.item_animal_wool_premium,3);
 });
 test('oficina de níveis 2–5 ensina as quatro bombas por compra persistente',()=>{
   let s=fresh();s.gold=1000;s.bag.item_material_wood=20;

@@ -5,7 +5,9 @@ const farm=require('../fazenda-visual.js'), village=require('../aldeia.js'),worl
 const state=()=>{const s={scene:'farm',x:.5,y:.6,hour:8,day:1,energy:100,bag:{},gold:100};village.init(s);return s;};
 test('as doze sementes usam uma linha de cinco desenhos e só atingem o último na colheita',()=>{
  const ids=Object.keys(AldeiaDados.items).filter(id=>id.startsWith('item_seed_')).sort();
- assert.deepEqual(farm.species.map(k=>'item_seed_'+k).sort(),ids);
+ const novas=['frost_turnip','sunbell','veil_iris'];
+ assert.deepEqual([...farm.species,...novas,'lunar_orchid'].map(k=>'item_seed_'+k).sort(),ids);
+ for(const k of novas){let strokes=0;require('../cultivos-rurais.js').drawCrop({fillRect(){strokes++;}},{seed:'item_seed_'+k,age:12},0,0,0);assert.ok(strokes>10,k);}
  for(const seed of ids){
    const days=village.cropDays(seed);
    assert.equal(farm.stage({seed,age:0},days),0);
@@ -135,9 +137,10 @@ test('regar o canteiro antes de plantar mantém a umidade; adubo exige uma plant
  assert.equal(run('fert'),'Ação indisponível neste estado.');assert.equal(p.fert,false);
 });
 test('obra completada não pode duplicar as parcelas da estufa',()=>{
- const s=state();s.bag.item_material_wood=40;s.gold=500;
+ const s=state();s.bag.item_material_wood=60;s.gold=2800;
  village.act(s,'v:buildings:greenhouse');assert.equal(s.village.construction.id,'greenhouse');
- village.act(s,'v:bed:sleep');assert.equal(s.village.plots.length,14);assert.ok(s.village.homesBuilt.includes('greenhouse'));
+ for(let i=0;i<5;i++)village.act(s,'v:bed:sleep');
+ assert.equal(s.village.plots.length,14);assert.ok(s.village.homesBuilt.includes('greenhouse'));
  assert.equal(village.act(s,'v:buildings:greenhouse'),'Ação indisponível neste estado.');
  village.act(s,'v:bed:sleep');assert.equal(s.village.plots.length,14);
 });

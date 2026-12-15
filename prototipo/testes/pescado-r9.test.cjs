@@ -35,7 +35,7 @@ test('a captura da mesma fisgada não muda na recarga ou em saves anteriores sem
   assert.ok(catches.size>1);assert.equal(s.village.fishingCasts,10);
 });
 test('peixe grelhado usa o peixe mostrado de menor valor; receitas que indicam uma espécie continuam específicas',()=>{
-  const s=structuredClone(saved);s.village.station=3;s.bag={};const used=()=>A.actions(s,'workshop').find(r=>r.id===recipe);
+  const s=structuredClone(saved);s.village.homesBuilt.push('kitchen');s.village.station=3;s.bag={};const used=()=>A.actions(s,'workshop').find(r=>r.id===recipe);
   assert.match(used().disabled,/Falta 1 peixe/);
   for(const id of Object.keys(D.items).filter(id=>id.startsWith('item_fish_'))){s.bag={[id]:1};const row=used();assert.ok(!row.disabled,id);assert.match(row.detail,new RegExp(A.label(id)));A.act(s,recipe);assert.ok(!s.bag[id]);s.village.jobs=[];}
   s.bag={item_fish_void_angler:1,item_fish_amber_trout:1};

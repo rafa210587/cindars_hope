@@ -35,9 +35,9 @@ test('a licença de Tovin libera a venda pelo preço da barraca junto à feira',
 test('cicloColheitaVenda',()=>{
   const s=fresh();act(s,'plots:till');act(s,'plots:seed:item_seed_wheat');
   for(let i=0;i<3;i++){act(s,'plots:water');act(s,'bed:sleep');}
-  assert.equal(s.village.plots[0].age,3);act(s,'plots:harvest');assert.equal(s.bag.item_crop_wheat,3);
+  assert.equal(s.village.plots[0].age,3);act(s,'plots:harvest');assert.equal(s.bag.item_crop_wheat,2);
   act(s,'shipping:put:item_crop_wheat');assert.equal(s.gold,100);act(s,'bed:sleep');assert.equal(s.gold,112);
-  act(s,'bed:sleep');assert.equal(s.gold,112);assert.equal(s.bag.item_crop_wheat,2);
+  act(s,'bed:sleep');assert.equal(s.gold,112);assert.equal(s.bag.item_crop_wheat,1);
 });
 test('lojaFechadaPreservaSaldo',()=>{
   const s=fresh();s.scene='town';s.hour=23;const before=JSON.stringify(s);
@@ -88,6 +88,7 @@ test('diálogo original, amizade, trabalho e missão concedem um efeito por aç�
 });
 test('estufa, processamento, animais e calendário sobrevivem à virada',()=>{
   const s=fresh();A.preset(s,'v-estufa');act(s,'buildings:greenhouse');assert.equal(s.village.plots.length,10);
+  for(let i=0;i<4;i++){act(s,'bed:sleep');assert.equal(s.village.plots.length,10);}
   act(s,'bed:sleep');assert.equal(s.village.plots.length,14);
   A.preset(s,'v-animais');act(s,'animals:collect:animal_cow');act(s,'animals:feed:animal_cow');act(s,'bed:sleep');
   assert.equal(s.village.herd.animal_cow.stock,1);
@@ -186,14 +187,19 @@ test('oito serviços urbanos e segredos preservam preço, efeito e datas',t=>{
   s.adv.visited['1-40']={enemies:[]}; // Andar salvo na versão com a provisão unitária.
   s.bag.item_material_glowcap=5;act(s,'battle:scq_merchant_list_1');const before=s.gold;act(s,'battle:merchant');assert.equal(s.gold,before-18);
 });
-test('150 fichas do catálogo abrem interações e cada receita prepara a ação exata',()=>{
+test('153 fichas do catálogo abrem interações e cada receita prepara a ação exata',()=>{
   let total=0;
   for(const group of ['homes','recipes','shops','people','animals'])for(const id of Object.keys(D[group])){
     const s=fresh(),area=A.preview(s,group,id),actions=A.actions(s,area);assert(actions.some(a=>!a.disabled),id);
-    if(group==='recipes'){assert.equal(actions[0].id,'v:'+area+':make:'+id);assert.equal(actions[0].disabled,'');A.act(s,actions[0].id);assert.equal(s.village.jobs[0].id,id);}
+    if(group==='recipes'){
+      const annex={recipe_vale_wine:'wine',recipe_goat_cheese:'cheese'}[id];
+      assert.equal(actions[0].id,annex?'v:workshop:process:'+annex:'v:'+area+':make:'+id);
+      assert.equal(actions[0].disabled,'');A.act(s,actions[0].id);
+      if(annex)assert.ok(s.village.process[annex]);else assert.equal(s.village.jobs[0].id,id);
+    }
     total++;
   }
-  assert.equal(total,150);
+  assert.equal(total,153);
 });
 
 test('a agenda respeita presença, banho e diária dependem do cômodo e cada balcão mantém seu comércio',()=>{

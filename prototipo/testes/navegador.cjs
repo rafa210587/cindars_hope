@@ -23,7 +23,7 @@ proc.stdio[4].on('data',d=>{
   }
 });
 function c(method,params={},sid=session){const id=++counter;return new Promise((resolve,reject)=>{
-  const timeout=process.env.PROTO_REPOSICAO_ARCO==='1'?60000:10000;
+  const timeout=process.env.PROTO_REPOSICAO_ARCO==='1'||process.env.PROTO_GRAVAR_REBANHO?60000:10000;
   waiting.set(id,{resolve,reject,timer:setTimeout(()=>{waiting.delete(id);reject(Error('Timeout '+method+' '+stderr));},timeout)});
   proc.stdio[3].write(JSON.stringify({id,method,params,sessionId:sid})+'\0');
 });}
@@ -724,6 +724,12 @@ async function main(){
   if(process.env.PROTO_COMPARAR_ITENS==='1'){await require('./comparar-itens.cjs')({load,viewport,evaluate,click,label,press,stored,capture,until,assert,errors});return;}
   if(process.env.PROTO_CONVIVIO_FAZENDA==='1'){await require('./convivio-fazenda.cjs')({c,load,viewport,evaluate,press,click,label,until,stored,assert,errors});return;}
   if(process.env.PROTO_ALVOS_FAZENDA==='1'){await require('./alvos-fazenda.cjs')({load,viewport,evaluate,press,click,label,until,stored,assert,errors});return;}
+  if(process.env.PROTO_GALINHEIRO_FAZENDA==='1'){await require('./galinheiro-fazenda.cjs')({load,viewport,evaluate,press,click,label,until,capture,stored,assert,errors});return;}
+  if(process.env.PROTO_TERRENO_FAZENDA==='1'){await require('./terreno-navegador.cjs')({load,viewport,evaluate,press,click,label,until,capture,stored,sleep,c,assert,errors,fs,path,out});return;}
+  if(process.env.PROTO_TEMPORADA_FAZENDA==='1'){await require('./temporada-navegador.cjs')({load,viewport,evaluate,press,click,label,until,capture,stored,assert,errors,fs,path,out});return;}
+  if(process.env.PROTO_REBANHO_FAZENDA==='1'){await require('./rebanho-navegador.cjs')({fs,path,out,c,load,viewport,evaluate,press,click,label,until,capture,sleep,assert,errors});return;}
+  if(process.env.PROTO_VISUAL_FAZENDA==='1'){await require('./visual-fazenda.cjs')({load,viewport,evaluate,press,click,label,until,capture,sleep,assert,errors});return;}
+  if(process.env.PROTO_OBRAS_FAZENDA==='1'){await require('./obras-fazenda.cjs')({load,viewport,evaluate,press,click,label,until,stored,capture,assert,errors});return;}
   if(process.env.PROTO_ANEXOS_FAZENDA==='1'){await require('./anexos-fazenda.cjs')({load,viewport,evaluate,press,click,label,until,stored,capture,fs,path,out,assert,errors});return;}
   if(process.env.PROTO_ESCALA_VALE==='1'){await require('./escala-vale.cjs')({load,c,viewport,evaluate,click,label,until,assert,errors});return;}
   if(process.env.PROTO_ESCALA_CAVERNA==='1'){await require('./escala-caverna.cjs')({load,c,viewport,evaluate,click,label,until,assert,errors,sleep,record,fs,path,out});return;}
@@ -751,6 +757,9 @@ async function main(){
   if(process.env.PROTO_PISO_FAZENDA==='1'){await require('./piso-fazenda.cjs')({c,viewport,load,evaluate,click,label,until,sleep,capture,assert,errors});return;}
   if(process.env.PROTO_CONTATO_CAMPO==='1'){await require('./contato-campo.cjs')({viewport,out,fs,path,c,load,evaluate,click,label,until,record,sleep,errors,assert});return;}
   if(process.env.PROTO_DOCUMENTOS==='1'){await require('./documentos-cidade.cjs')({load,evaluate,viewport,click,label,until,press,stored,capture,fs,path,out,assert,errors});return;}
+  if(process.env.PROTO_PRACA_ARTE==='1'||process.env.PROTO_CAMAS==='1'){await require('./percursos-navegador.cjs')({c,viewport,load,evaluate,click,label,until,capture,fs,path,out,assert,errors,sleep});return;}
+  if(process.env.PROTO_SONO_JOGO==='1'){await require('./sono-jogo.cjs')({viewport,load,evaluate,click,label,until,capture,fs,path,out,assert,errors});return;}
+  if(process.env.PROTO_INTERIORES_JOGO==='1'){await require('./interiores-jogo.cjs')({c,load,viewport,evaluate,press,click,label,until,capture,fs,path,out,assert,errors,sleep,walk});return;}
   if(process.env.PROTO_CASAS==='1'){await verifyTownInteriors();return;}
   if(process.env.PROTO_MORADORES==='1'){await verifyTownConversations();return;}
   await verifyFountain();

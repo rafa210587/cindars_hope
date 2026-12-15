@@ -84,7 +84,7 @@
       else if(!placeBag(s,bag,r.id,copy(r.lots)))return {error:'bagFull'};
     }
     const bagAfter=totals(bag),chestAfter=totals(chest);
-    if(Object.keys(chestAfter).length>Math.max(24,Object.keys(beforeChest).length))return {error:'chestFull'};
+    if(Object.keys(chestAfter).length>Math.max(capacity(s),Object.keys(beforeChest).length))return {error:'chestFull'};
     if([...Object.values(bagAfter),...Object.values(chestAfter)].some(n=>!Number.isSafeInteger(n)))return {error:'overflow'};
     for(const r of rows){
       const source=(r.side==='bag'?bag:chest)[r.index];
@@ -115,5 +115,6 @@
     }
     return local('Transferência concluída.','Transfer complete.');
   }
-  const api={chestStacks,reviewChest,apply};globalThis.BauPilhas=api;if(typeof module!=='undefined')module.exports=api;
+  function capacity(s){return s.village?.homesBuilt?.includes('pantry')?48:24;}
+  const api={capacity,chestStacks,reviewChest,apply};globalThis.BauPilhas=api;if(typeof module!=='undefined')module.exports=api;
 })();

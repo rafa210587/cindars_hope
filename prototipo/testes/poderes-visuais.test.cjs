@@ -10,7 +10,7 @@ function setup(id){
   for(const item of ['repair_kit_basic','repair_kit_standard','irrigator_charge','bomb_fire','improvised_lure','field_dressing','camp_supply'])s.bag['item_consumable_'+item]=2;
   if(id.startsWith('skill_ranged_')){a.right='weapon_bow_basic';a.durability[a.right]=80;a.left=null;s.bag.item_ammo_arrow_wood=6;}
   if(id.includes('kit_emergencia')||id.includes('campo_seguro')){foes.length=0;s.fatigue=25;}
-  if(id.includes('irrigador')){s.scene='farm';s.village={plots:[{tilled:true}]};}
+  if(id.includes('irrigador')){s.scene='farm';s.x=625/1500;s.y=.36;s.village={plots:[{tilled:true}]};}
   const spell=Object.hasOwn(data.spells,id);
   if(spell)a.spell=id;else a.slots[0]=id;
   const use=()=>av.act(s,spell?'av:magic':'av:slot:0');

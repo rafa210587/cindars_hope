@@ -6,7 +6,7 @@
     caveStaminaRate:4.5,
     attackSpeed:{perDexterity:.004,dexterityCap:.12,dualPerRank:.10},
     // PlayerNeedsBalance.asset e atraso de StaminaManager após gastar vigor.
-    surfaceStamina:{baseRate:15,delay:1,adequateHunger:30,warningHunger:10,warningFactor:.6,criticalFactor:.3,emptyRate:2},
+    surfaceStamina:{baseRate:15,delay:1,fieldDelay:12,adequateHunger:30,warningHunger:10,warningFactor:.6,criticalFactor:.3,emptyRate:2},
     // Elementos identificados nas fichas das bandas Fungal, Ice, Fire, Ruins, Deep e Void.
     // Stone descreve uma essência sem nome. Uma tabela de família pode ter seu próprio item.
     bandEssences:{2:"item_essence_toxic",3:"item_essence_ice",4:"item_essence_fire",5:"item_essence_arcane",6:"item_essence_void",7:"item_essence_void"},

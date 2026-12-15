@@ -37,7 +37,7 @@ module.exports=async function({c,viewport,load,evaluate,click,label,until,sleep,
   // A porcentagem é a fração do sprite que permanece no quadro final.
   // O toldo e a beirada do solar cobrem parcialmente o viajante na rua de trás.
   for(const [id,x,y,min,max] of [
-    ['pinheiro da praça',569,474,0,.30],['árvore atrás',270,232,0,.30],['árvore frente',270,250,.85,1],
+    ['passagem livre onde a copa da praça foi retirada do telhado',569,474,.85,1],['árvore atrás',270,232,0,.30],['árvore frente',270,250,.85,1],
     ['toldo atrás',411,412,0,.32],['banca frente',383,465,.80,1],
     ['solar atrás',735,474,0,.52],['solar frente',729,557,.75,1],
     ['carroça atrás',964,402,0,.55],['fonte frente',634,397,.80,1]
