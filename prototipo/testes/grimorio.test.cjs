@@ -68,7 +68,10 @@ test('30 companheiros executam suas seis técnicas em combate e abrem janela de 
    const techniques=new Set();
    for(let i=0;i<420;i++){
      av.tick(s,.1);
-     if(p.grimPair?.until>p.clock)techniques.add(p.grimPair.id);
+     if(p.grimPair?.until>p.clock){
+       assert.equal(p.grimPair.rank,g.allyRank(s,key,p.grimPair.id));
+       techniques.add(p.grimPair.id);
+     }
    }
    assert.deepEqual([...techniques],kit.ids.filter(id=>g.catalog[id].fx),key);
    assert.ok(e.hp<10000,key);
@@ -238,4 +241,55 @@ test('trocar de piso cancela a chuva e a sinergia, inclusive ao voltar imediatam
  assert.equal(p.grimCasts,undefined);assert.equal(p.grimPair,undefined);
  av.act(s,'av:up');assert.equal(p.floor,1);
  simulate(s,1);assert.ok(!av.effects(s).some(e=>e.kind==='grimPulse'));
+});
+
+test('270 habilidades progridem pelo XP individual, sem gastar pontos e sem treinar ausentes',()=>{
+ for(const [key,kit] of g.kits){
+  const {s,p}=setup();s.village.party=[key];p.ranks={};
+  for(let level=1;level<=100;level++){
+   if(level>1)av.rewardXp(s,12*(2*level-3));
+   assert.equal(g.allyLevel(s,key),level);
+   kit.ids.forEach((id,i)=>assert.equal(g.allyRank(s,key,id),
+     level>=[5,9,13,18,25,33,44,56,70][i]?2:level>=[1,3,6,10,15,22,30,40,55][i]?1:0));
+  }
+  assert.deepEqual(p.ranks,{});
+  const copy=JSON.parse(JSON.stringify(s));copy.village.party=[];
+  av.rewardXp(copy,200);assert.equal(copy.village.companionXp[key],12*99**2);
+  assert.ok(kit.ids.every(id=>g.allyRank(copy,key,id)===2));
+ }
+});
+test('potência relativa dos 30 parceiros por sequência, com e sem equipamento',()=>{
+ for(const [key,kit] of g.kits)for(const level of [1,36,100]){
+  const {s,p}=setup('M01',1,0,level);p.ranks={};
+  s.village.party=[key];s.village.companionXp={[key]:120000};
+  for(const weapon of ['','weapon_staff_meteoric','weapon_sword_iron']){
+   const m={key,gear:{id:weapon}};
+   const inRange=(x)=>assert.ok(x>=.799999&&x<=.880001,key+' '+x);
+   inRange(av.companionPower(s,m)/av.stats(s).find(x=>x.id==='lightDamage').value);
+   for(const id of kit.ids.filter(id=>g.catalog[id].fx))for(const r of [1,2]){
+    const ally=av.grimProfile(s,id,r,m),hero=av.grimProfile(s,id,r);
+    inRange(ally.power*ally.count/(hero.power*hero.count));
+    assert.equal(ally.heal,Math.floor(ally.factor*hero.heal));
+    p.ranks[g.catalog[id].storage]=1;
+    const capped=av.grimProfile(s,id,r,m),first=av.grimProfile(s,id,1);
+    assert.ok(capped.power*capped.count<=first.power*first.count*.880001);
+    p.ranks={};
+   }
+  }
+ }
+});
+test('pressões simultâneas de três monstros não acumulam dano no mesmo instante',()=>{
+ const {s,e,p}=setup();
+ p.grace=0;
+ const f=p.visited['1-1'];
+ for(let i=0;i<3;i++){
+   const o=i?{...e,id:'cinder-'+i}:e;
+   o.type='enemy_cinder_spitter';o.level=50;o.stun=0;
+   o.pending={id:'action_cinder_shade_melee',at:.1,pressure:43,element:'physical',areas:[{x:s.x,y:s.y,radiusPx:40}]};
+   if(i)f.enemies.push(o);
+ }
+ av.tick(s,.1);
+ assert.equal(s.hp,57);
+ assert.equal(f.enemies.filter(o=>o.pressureAt).length,1);
+ assert.ok(f.enemies.every(o=>!o.pending));
 });

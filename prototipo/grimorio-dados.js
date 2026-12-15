@@ -1464,6 +1464,7 @@ globalThis.GrimorioDados={
    "finish": "D08"
   }
  ],
+ "upgradeLevels": [5, 9, 13, 18, 25, 33, 44, 56, 70],
  "levels": [
   1,
   3,

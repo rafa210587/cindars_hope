@@ -72,6 +72,28 @@ function slotBlock(a,action){
  if(!d||!rank(a,d.id))return 'Treine esta habilidade primeiro.';
  return d.i===24&&a.slots.some(k=>k!==action&&actions[k]?.i===24)?'Retire a outra suprema primeiro.':'';
 }
+// Desbloqueios e melhorias são derivados do XP. Nenhum ponto ou atalho do herói é utilizado.
+function kitRank(level,index){
+ if(index<0||index>=data.levels.length||level<data.levels[index])return 0;
+ return level>=data.upgradeLevels[index]?2:1;
+}
+function allyRank(s,npc,id){
+ return kitRank(allyLevel(s,npc),kits.get(npc)?.ids.indexOf(id)??-1);
+}
+function companionFactor(s,m,api,school){
+ const level=allyLevel(s,m.key),weapon=m.gear?.id;
+ const weaponPower=D.weapons[weapon]?api.weaponDamage(weapon):0;
+ const skills=kits.get(m.key)?.ids||[];
+ const mastery=skills.reduce((sum,id,i)=>{
+   const d=catalog[id];
+   return sum+(!d.fx&&(school==null||d.k===school)?kitRank(level,i):0);
+ },0);
+ // No máximo +3 p.p. de equipamento, +2 de treino e +3 de afinidade.
+ return Math.min(.88,.8+Math.min(30,weaponPower)/1000+Math.min(1,level/Math.max(1,s.level))*.02+mastery*.005);
+}
+function basicPower(s,m,api){
+ return api.strike(s).damage*companionFactor(s,m,api);
+}
 function unlocked(s,npc){
  const kit=kits.get(npc);
  if(!kit)return [];
@@ -93,23 +115,30 @@ const reference=(d,r,level=1)=>profile({level,adv:{ranks:{}}},d,r,{
 });
 function profile(s,d,r,api,ally=null){
  r=Math.min(r,d.maxRank);
- const a=s.adv,k=d.k,id=d.id,up=r>=2,level=ally?allyLevel(s,ally.key):s.level;
- const weapon=ally?ally.gear.id:api.usable(a,a.right)?a.right:'';
+ const a=s.adv,k=d.k,id=d.id,up=r>=2,level=s.level;
+ if(ally){
+   // A técnica equivalente do herói define o teto, incluindo a sequência inteira.
+   const p=profile(s,d,r,api);
+   const learned=rank(a,id);
+   const hero=learned&&learned<r?profile(s,d,learned,api):p;
+   const factor=companionFactor(s,ally,api,k);
+   const power=hero.power*factor*hero.count/p.count;
+   const heal=Math.floor(hero.heal*factor);
+   return {...p,power,heal,repair:Math.floor(hero.repair*factor),factor,weapon:ally.gear.id,mana:0,energy:0};
+ }
+ const weapon=api.usable(a,a.right)?a.right:'';
  const w=D.weapons[weapon],staff=/^weapon_(wand|staff)_/.test(weapon);
  const attribute=['strength','dexterity','intelligence','constitution','intelligence'][k];
- const stat=ally?level*.4:a.attributes?.[attribute]||0;
+ const stat=a.attributes?.[attribute]||0;
  const affinity=weapon==='weapon_wand_fire'&&elements[id]==='fire'||weapon==='weapon_wand_frost'&&elements[id]==='ice';
- const tool=(w?api.weaponDamage(weapon):0)*(ally?1:api.reinforced(a,weapon))*(affinity?1.25:1);
- const bonus=k<2?(ally?tool:api.strike(s).damage)*.46:k===2&&staff?tool*.58:k===4&&weapon.includes('hammer')?tool*.45:0;
- // Afinidade de escola das três passivas do companheiro.
- const mastery=ally?unlocked(s,ally.key).filter(code=>!catalog[code].fx&&catalog[code].k===k).length:0;
- const factor=ally ? .44*(1+.06*mastery) : 1;
+ const tool=(w?api.weaponDamage(weapon):0)*api.reinforced(a,weapon)*(affinity?1.25:1);
+ const bonus=k<2?api.strike(s).damage*.46:k===2&&staff?tool*.58:k===4&&weapon.includes('hammer')?tool*.45:0;
  const base=(8+level*.23+stat*.48+bonus+(id==='M10'?rank(a,'M09'):0))*[1,1.14,1.29,1.46,1.66,1.9,2.22][d.tier]*[0,1,1.25,1.52][r];
  const raw=id==='M24'?[0,26,34,43][r]+(level*.18+stat*.34+bonus*.67)*[0,1,1.1,1.22][r]:base;
- const power=Math.max(1,Math.round(raw*factor*(k===2&&!ally?1+api.modifier(s,'MagicDamagePercent'):1)));
- const heal=Math.round(([0,22,30,41][r]+level*.18+stat*.27)*(1+.075*d.tier)*factor);
+ const power=Math.max(1,Math.round(raw*(k===2?1+api.modifier(s,'MagicDamagePercent'):1)));
+ const heal=Math.round(([0,22,30,41][r]+level*.18+stat*.27)*(1+.075*d.tier));
  const extraRadius=areas.has(id)?growth(level):0;
- const radius=extraRadius+(id==='M24'?[0,40,60,72][r]:(up?50:36)+2*d.tier)+(!ally&&k===2&&['M13','M11','M20'].includes(id)?rank(a,'M12')*3:0);
+ const radius=extraRadius+(id==='M24'?[0,40,60,72][r]:(up?50:36)+2*d.tier)+(k===2&&['M13','M11','M20'].includes(id)?rank(a,'M12')*3:0);
  const count=({C20:up?3:2,D10:up?20:14,M18:up?5:3,M21:up?5:3,M24:[0,8,14,20][r],S21:up?4:3,O20:up?5:3,M11:6,D24:3,O21:3,O18:3,C18:2,C21:2})[id]||1;
  const duration=id==='M24'?[0,4,6,8][r]:id==='M11'?5:count>1?Math.min(2.4,.38*(count-1)):0;
  const magic=k===2;
@@ -140,7 +169,8 @@ function block(s,d,api){
 }
 // Unidades de simulação em pixels de mundo, tempo em segundos do relógio de combate.
 function cast(s,d,api,ally=null,foe=null){
- const a=s.adv,id=d.id,r=ally?1:rank(a,id),up=r>=2,origin=ally||s;
+ const a=s.adv,id=d.id,r=ally?allyRank(s,ally.key,id):rank(a,id),up=r>=2,origin=ally||s;
+ if(ally&&!r)return '';
  if(!ally){const reason=block(s,d,api);if(reason)return reason;}
  const p=profile(s,d,r,api,ally),axis=api.direction(s);
  const ammo=!ally&&d.k===1&&d.damage?api.arrow(s):null;
@@ -160,7 +190,7 @@ function cast(s,d,api,ally=null,foe=null){
  const q={id,from:{x:origin.x,y:origin.y},x:aim.x,y:aim.y,start:a.clock,run:a.run,floor:a.floor,
    ally:ally?.key||'',rank:r,ammo,step:0,p,target:target?.id||null,impacts:{}};
  if(!ally)api.effect(s,'grim',s,aim,{art:d.action,rank:r});
- else api.visual(s,'grim',origin,aim,{art:d.action,ally:ally.key});
+ else api.visual(s,'grim',origin,aim,{art:d.action,ally:ally.key,rank:r});
  if(restore.has(id))api.healPlayer(s,p.heal*(a.linkUntil>a.clock?1.35:1));
  if(shield.has(id))api.grantBlessing(a,p.heal);
  switch(id){
@@ -189,7 +219,7 @@ function cast(s,d,api,ally=null,foe=null){
  }
  if(here){
    (a.grimCasts??=[]).push(q);
-   if(ally){a.grimPair={key:ally.key,id,run:a.run,floor:a.floor,until:a.clock+4};}
+   if(ally){a.grimPair={key:ally.key,id,rank:r,run:a.run,floor:a.floor,until:a.clock+4};}
  }
  return (ally?kits.get(ally.key).name+' · ':'')+d.name;
 }
@@ -279,7 +309,7 @@ function impact(s,q,api,index){
    if(id==='M10'||id==='O23')api.visual(s,'grimPulse',last,e,{art:d.action,code:'chain',radius:10});
    last=e;
    const status=id==='D06'?'bleed':id==='M11'?'poison':elements[id]==='fire'?'burn':null;
-   api.hit(s,e,raw,status,d.k===2,d.action,q.from,0,q.ammo,!q.ally);
+   api.hit(s,e,raw,status,d.k===2,d.action,q.from,0,q.ammo,!q.ally,0,q.ally?false:null);
    if(link>1&&index===0)api.visual(s,'grimPulse',q.from,e,{code:'link',radius:18});
  }
  if(!q.ally&&victims.length&&d.damage&&d.k===1&&rank(a,'D19')&&!q.vigorBack){refund('D19','energy',rank(a,'D19'));q.vigorBack=true;}
@@ -298,6 +328,6 @@ function advance(s,api){
  });
  if(!a.grimCasts.length)delete a.grimCasts;
 }
-const grim={areas,showers,growth,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
+const grim={kitRank,allyRank,basicPower,areas,showers,growth,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
 globalThis.Grimorio=grim;if(typeof module!=='undefined')module.exports=grim;
 })();

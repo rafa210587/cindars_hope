@@ -1178,7 +1178,7 @@
       const info=node('div');
       info.append(node('strong',canvas.getAttribute('aria-label')),
         node('p',Aldeia.assignment(v,key),'info'),
-        node('p','Nível '+Grimorio.allyLevel(s,key)+' · '+Grimorio.unlocked(s,key).length+'/9 · '+Grimorio.unlocked(s,key).map(id=>Grimorio.catalog[id].name).join(' · '),'info'),
+        node('p','Nível '+Grimorio.allyLevel(s,key)+' · '+Grimorio.unlocked(s,key).length+'/9 · '+Grimorio.unlocked(s,key).map(id=>Grimorio.catalog[id].name+' '+(Grimorio.allyRank(s,key,id)===2?'II':'I')).join(' · '),'info'),
         node('small',Mostruario.slots.weapons[(v.outfits?.[key]||GrupoCampanha.create(key).defaults).id].name),
         node('br'),
         button(bagText('Treinar e experimentar equipamento','Train and try equipment'),()=>open('training','companions')));

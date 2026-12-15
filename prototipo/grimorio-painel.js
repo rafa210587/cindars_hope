@@ -438,11 +438,13 @@ function paint(){
  if(t===2&&[8,16,18,21,24].includes(n)||passive&&t===4||t===0&&n===11||t===4&&s<-.5)actor(hx,hy,action,f);
 }
 function companion(){
- const k=kits[+$('npc').value];
- $('comp').innerHTML='<h3>'+k.role+' · Nível '+(live?.levels[k.key]||1)+'</h3><p class="tiny">'+k.combo+'</p><p class="tiny">Cada passiva liberada concede +4% ao ataque básico e +6% à potência e cura das técnicas da mesma árvore do companheiro.</p><div class="kit">'+k.ids.map((id,j)=>{
+ const k=kits[+$('npc').value],level=live?.levels[k.key]||1;
+ $('comp').innerHTML='<h3>'+k.role+' · Nível '+(live?.levels[k.key]||1)+'</h3><p class="tiny">'+k.combo+'</p><p class="tiny">O parceiro aprende e melhora sozinho. Cada patente passiva reforça o ataque básico e a afinidade da própria árvore. Potência bruta de 80% a 88% da sua em ações equivalentes.</p><div class="kit">'+k.ids.map((id,j)=>{
  const i=codes.indexOf(id[0]),a=trees[i].nodes[+id.slice(1)-1];
- return '<button data-id="'+id+'"><b>N'+levels[j]+'</b><span style="color:'+trees[i].color+'">'+id+'</span>'+(a.fx?'◆ ':'◇ ')+a.label+'</button>'}).join('')+'</div><p class="tiny muted">Sequência fixa por nível. Clique para localizar a habilidade do herói. O companheiro não gasta seus pontos.</p>';
- $('comp').querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=b.dataset.id;t=codes.indexOf(id[0]);n=+id.slice(1);render();$('map').querySelector('.selected').scrollIntoView({block:'nearest',inline:'center'})});
+ const r=Grimorio.kitRank(level,j);
+ const status=live?['N'+levels[j],'I · II no N'+data.upgradeLevels[j],'II · Máx.'][r]:'I no N'+levels[j]+' · II no N'+data.upgradeLevels[j];
+ return '<button data-id="'+id+'"><b>'+status+'</b><span style="color:'+trees[i].color+'">'+id+'</span>'+(a.fx?'◆ ':'◇ ')+a.label+'</button>'}).join('')+'</div><p class="tiny muted">Sequência fixa por nível. Clique para localizar a habilidade do herói. O companheiro não gasta seus pontos.</p>';
+ $('comp').querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=b.dataset.id;t=codes.indexOf(id[0]);n=+id.slice(1);render();if(live)compare(Grimorio.kitRank(level,k.ids.indexOf(id))||1);$('map').querySelector('.selected').scrollIntoView({block:'nearest',inline:'center'})});
 }
 $('npc').innerHTML=kits.map((k,i)=>'<option value="'+i+'">'+k.name+'</option>').join('');
 $('npc').value=kits.findIndex(k=>k.key==='pip');$('npc').onchange=companion;

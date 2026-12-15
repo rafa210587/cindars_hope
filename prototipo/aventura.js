@@ -1110,6 +1110,10 @@
         visual(s,'deflect',screen,e,{art:'ward',element:'ward'});
       }
     }
+    // Guardiões resistem à ofensiva conjunta até o grupo abrir a guarda.
+    const duoResistance=e.boss&&e.level&&a.grimPair?.until>a.clock&&a.grimPair.key===s.village?.party?.[0]&&
+      !(e.coreExposed>a.clock||e.recoverUntil>a.clock||e.postureStun>a.clock);
+    if(duoResistance)raw*=.84;
     if(e.boss&&e.level>=60&&e.level<=100&&e.coreExposed>a.clock)raw*=1.12;
     if(e.type==='enemy_abyssal_gatekeeper'&&e.pending?.gatePhase&&!(e.coreExposed>a.clock))raw*=.68;
     if(e.level&&pressureMoves[e.type]&&(e.boss||d.mini)&&!(e.coreExposed>a.clock||e.recoverUntil>a.clock)){
@@ -1708,7 +1712,8 @@
     if((e.type==='enemy_scrounger_king'||e.type==='enemy_burrow_matron'||e.type==='enemy_packlord_ruvash')&&close>78&&!(e.provokedUntil>a.clock))return false;
     const [id,element,duration,radiusPx,damage,cd]=move;
     const at=a.clock+duration;
-    if(group.some(o=>o!==e&&o.pending&&Math.abs(o.pending.at-at)<.38))return false;
+    // O alcance da ameaça pode ultrapassar o grupo de IA próximo do herói.
+    if(floorState(s).enemies.some(o=>o!==e&&o.hp>0&&!o.sealed&&o.pending&&Math.abs(o.pending.at-at)<.38))return false;
     const dx=(s.x-e.x)*caveWidth,dy=(s.y-e.y)*caveHeight,d=Math.hypot(dx,dy)||1;
     const areas=[{x:s.x,y:s.y,radiusPx}];
     const along=fire||ice&&(e.pressureCount||0)%2===0;
@@ -1718,7 +1723,11 @@
       const p={x:s.x+ux*offset/caveWidth,y:s.y+uy*offset/caveHeight,radiusPx:radiusPx-4};
       if(sight(s,e,p))areas.push(p);
     }
-    e.pending={id,element,form:D.enemyActions[id].kind,duration,at,areas,x:s.x,y:s.y,pressure:damage};
+    // Os dois primeiros guardiões dão margem para sobreviver a dois erros com 100 PV.
+    const pressure=e.boss&&a.floor===10?Math.min(40,damage):
+      e.boss&&a.floor===15?Math.min(43,damage):
+      fire?Math.min(56,damage):!e.boss&&!D.enemies[e.type].mini?Math.min(43,damage):damage;
+    e.pending={id,element,form:D.enemyActions[id].kind,duration,at,areas,x:s.x,y:s.y,pressure};
     e.contactAt=at;e.pressureCount=(e.pressureCount||0)+1;e.pressureReady=at+cd;
     visual(s,'windup',e,s,{art:id,element,areas,duration,creature:e.type});
     return true;
@@ -1830,7 +1839,16 @@
     if(e.pending){
       if(a.clock<e.pending.at)return '';
       const destination=e.pending,action=namedMoves[destination.id]||D.enemyActions[destination.id]||attack;e.pending=null;
-      if(destination.pressure)return resolvePressure(s,e,destination);
+      if(destination.pressure){
+        // Distração e atordoamento podem sincronizar golpes anunciados em momentos distintos.
+        // Cancele o excesso e exija outro aviso antes da próxima tentativa.
+        if(f.enemies.some(o=>o!==e&&o.pressureAt>a.clock-.38)){
+          e.riposte=false;e.pressureReady=a.clock+.6;e.next=e.pressureReady;
+          return '';
+        }
+        e.pressureAt=a.clock;
+        return resolvePressure(s,e,destination);
+      }
       if(destination.id==='action_cindershard_wyrm_special')e.breathed=true;
       const art={art:destination.id,element:destination.element||action.element,form:action.kind,creature:e.type};
       if(destination.follow&&destination.remaining)art.step=Math.max(0,(action.combo||action.projectiles||1)-destination.remaining);
@@ -2424,10 +2442,10 @@
         hit:(m,e,id)=>{
           if(e.markedUntil>a.clock&&grim.rank(a,'D22')){e.markedUntil+=.3*grim.rank(a,'D22');passive(s,'D22');}
           const assist=grim.assist(s,m,e,grimApi);
-          const power=D.weapons[id]?.damage||10;
-          const damage=Math.max(2,Math.round(.38*power+Math.min(12,s.level*.4)));
-          const passives=grim.unlocked(s,m.key).filter(id=>!grim.catalog[id].fx);
-          const result=hit(s,e,damage*(1+passives.length*.04),null,/^weapon_(staff|wand)_/.test(id),'companion',m,0,null,false,0,false);
+          // A técnica ofensiva ocupa esse ataque. Aplicar ambos dobrava o pico do turno.
+          if(assist&&grim.catalog[a.grimPair.id].damage)return assist;
+          const damage=grim.basicPower(s,m,grimApi);
+          const result=hit(s,e,damage,null,/^weapon_(staff|wand)_/.test(id),'companion',m,0,null,false,0,false);
           return assist||result;
         }
       });
@@ -4089,7 +4107,8 @@
       return forward.sort((a,b)=>dist(s,a)-dist(s,b))[0]||freeAim(s,range/1280);
     }
   };
-  const api={grimProfile:(s,id,r)=>grim.profile(s,grim.catalog[id],r,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
+  const api={grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
+    companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
   api.visualMove=id=>{
     if(id==='status_frenzy')return {kind:4,element:'arcane'};
     if(id==='wargolemOverheat')return {kind:9,element:'lightning'};
