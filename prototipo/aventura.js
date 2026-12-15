@@ -70,9 +70,9 @@
   function depthDefense(s,e){
     if(!e.level||s.adv.festivalMatch||s.scene!=='cave')return 1;
     const depth=num((e.level-10)/90,0,1);
-    const deficit=num((recommendedLevel(e.level)-s.level-3)/10,0,1);
+    const armor=depth*(e.boss?1.55:.95)+depth*depth*(e.boss?.55:.45);
     const open=e.coreExposed>s.adv.clock||e.recoverUntil>s.adv.clock||e.postureStun>s.adv.clock;
-    return 1/(1+(depth*(e.boss?1.55:.95)+deficit*1.3)*(open?.48:1));
+    return 1/(1+armor*(open?.48:1));
   }
   const attributes=[
     ['strength','Força','Strength','Ataque físico','Physical attack'],
@@ -917,8 +917,10 @@
     if(a.grace>a.clock)return 0;
     // Golpes de criaturas profundas pressionam também a barreira. Não multiplica
     // fome, armadilhas, efeitos periódicos ou dano de duelos da aldeia.
-    if(enemyAttack?.level&&s.scene==='cave'&&!a.festivalMatch)
-      damage=Math.round(damage*(1+.24*num((enemyAttack.level-50)/50,0,1)));
+    if(enemyAttack?.level&&s.scene==='cave'&&!a.festivalMatch){
+      const depth=num((enemyAttack.level-20)/80,0,1);
+      damage=Math.round(damage*(1+depth*(enemyAttack.boss?.40:.32)));
+    }
     if(a.spellBarrier){
       const absorbed=Math.min(a.spellBarrier.points,damage);
       a.spellBarrier.points-=absorbed;a.barrier-=absorbed;damage-=absorbed;
@@ -1326,7 +1328,7 @@
     shamblerRise:{name:'Reerguer do Morto',kind:4,element:'arcane'},
     whisperFear:{name:'Sussurro de Veyraath',kind:3,element:'arcane'},
     sparkBreath:{...D.enemyActions.action_draconic_wyrmling_special,name:'Sopro de Faísca',kind:3,range:2,cone:true,windup:.95,recovery:2,heavyPower:1.12},
-    doomVerse:{...D.enemyActions.action_dread_choir_special,name:'Verso da Perdição',kind:3,targetRadius:48,windup:2,recovery:.85,heavyPower:1.1,statuses:['status_fear','status_corruption']},
+    doomVerse:{...D.enemyActions.action_dread_choir_special,name:'Verso da Perdição',kind:3,targetRadius:48,windup:2,recovery:.85,heavyPower:1,statuses:['status_fear','status_corruption']},
     dreadHymn:{...D.enemyActions.action_dread_chorister_special,name:'Hino do Medo',kind:3,groundRadius:2.5,windup:1},
     echoTouch:{name:'Toque espectral',kind:0,element:'ice',damage:12,range:1.2,windup:.48,recovery:.48,cd:2,sweep:true,debuff:'status_chill'},
     echoWail:{name:'Lamento do Eco',kind:3,element:'arcane',damage:20,range:2.5,groundRadius:2.5,windup:1,recovery:.8,cd:3.6,debuff:'status_fear'},
@@ -1359,7 +1361,7 @@
     guardianBrood:{name:'Chamado dos filhotes',kind:10,range:6,windup:1,recovery:.85,cd:3,element:'fire',summon:'enemy_draconic_wyrmling',extra:2},
     action_draconic_ashspitter_ember_cloud:{...D.enemyActions.action_draconic_ashspitter_ember_cloud,name:'Sopro de Cinza',windup:.85,targetRadius:24,statusChance:.40,heavyPower:1.15},
     corruptedCleave:{...D.enemyActions.action_corrupted_bone_knight_special,name:'Talho Corrompido',kind:0,heavyPower:1.05,sweep:true},
-    voidGreatsword:{...D.enemyActions.action_veilkin_voidknight_special,name:'Combo do montante',combo:2,windup:.85,recovery:.8,heavyPower:1.05,sweep:true},
+    voidGreatsword:{...D.enemyActions.action_veilkin_voidknight_special,name:'Combo do montante',combo:2,windup:.85,recovery:.8,heavyPower:.95,sweep:true},
     action_deep_angler_special:{...D.enemyActions.action_deep_angler_special,name:'Bote da isca luminosa',windup:.85,heavyPower:1.2,landingRadius:24,missRecovery:1.65},
     wyvernBarbedSting:{name:'Ferrão Farpado',kind:6,range:4,windup:.9,recovery:.85,cd:4.5,element:'physical',damage:26,heavyPower:1.4,landingRadius:24,missRecovery:1.5,debuff:'status_poison'},
     action_reality_render_special:{...D.enemyActions.action_reality_render_special,name:'Rasgo de Fase',chargeWidth:16,tipReach:24,heavyPower:1.1},
@@ -2825,7 +2827,7 @@
     staff:[13,.95,18,2.50],tool:[6,.75,28,1.10],wand:[12,1.08,17,3.25]
   };
   const materials={
-    wood:[.55,.85],oak:[.55,.85],copper:[.70,.95],iron:[.88,1],steel:[1,1],
+    basic:[.65,1],apprentice:[.65,1],wood:[.55,.85],oak:[1,.85],copper:[.70,.95],iron:[.88,1],steel:[1,1],
     silver:[.95,1],mithril:[1.05,.88],bromecian:[1.10,1.05],blackstone:[1.18,1.08],meteoric:[1.12,.95]
   };
   const usable=(a,id)=>!!D.weapons[id]&&a.durability[id]>0;

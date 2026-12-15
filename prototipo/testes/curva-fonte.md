@@ -1,6 +1,6 @@
 # Dificuldade da Fonte no protótipo
 
-A primeira entrada exige nível 70, o Fragmento da Vida e a vitória sobre o Ancião. Um piso 101 já visitado na expedição continua acessível. A referência de preparo é 75% da profundidade, arredondada. A defesa aumenta com a profundidade e quando faltam mais de três níveis para a referência. Vulnerabilidade, recuperação e quebra de postura reduzem em 52% esse acréscimo de defesa. Golpes diretos de criaturas com nível acima de 50 ganham até 24% de dano adicional.
+A primeira entrada exige nível 70, o Fragmento da Vida e a vitória sobre o Ancião. Um piso 101 já visitado na expedição continua acessível. A referência de preparo é 75% da profundidade, arredondada. O nível recomendado orienta o jogador e a recompensa de XP. O nível do herói não altera a defesa nem o poder dos monstros. A resistência aumenta a partir do andar 10 e acelera nos andares profundos. Núcleo exposto, recuperação e quebra de postura reduzem em 52% esse acréscimo de defesa. Do andar 20 ao 100, os golpes diretos de criaturas ganham até 32% de dano adicional e os dos chefes até 40%. O bônus se estabiliza no 100. Consulte o [playtest por build](campanha-builds.md) para a curva atual.
 
 | Nível | XP até o próximo | XP acumulado | Referência de progresso | Tempo de combate solo aproximado |
 |---:|---:|---:|---|---|
@@ -14,7 +14,7 @@ A primeira entrada exige nível 70, o Fragmento da Vida e a vitória sobre o Anc
 
 A partir do andar 8, até a referência do andar, os abates concedem XP adicional ao herói. O cálculo usa até quatro níveis à frente e diminui perto da meta. Guardiões valem cinco cotas, elites e minichefes duas. Invocações ficam fora do bônus. A descoberta de andares, a colheita, as missões e o XP compartilhado conservam suas regras.
 
-## Simulação
+## Simulação histórica anterior ao ajuste de profundidade
 
 Execute `node prototipo/testes/grimorio-duplas.cjs ferraria`. A semente 713, o mago, os descansos, o recrutamento preparado e as caminhadas abreviadas seguem a bancada de duplas. A rota enfrenta criaturas comuns até atingir o nível recomendado de cada andar, com limite de tentativas. Sem concessão de XP pelo teste. Os tempos somam passos simulados, sem estimar duração de uma partida manual.
 

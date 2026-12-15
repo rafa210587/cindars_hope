@@ -16,8 +16,8 @@ function step(s,condition){
   for(let i=0;i<500&&!condition();i++)A.tick(s,.025);
   assert.ok(condition(),'Condição de combate não alcançada');
 }
-function estocada(resposta){
-  const {s,e}=duelo();
+function estocada(resposta,level=A.recommendedLevel(70)){
+  const {s,e}=duelo();s.level=level;
   step(s,()=>!!e.pending);
   assert.equal(e.pending.id,'guardianThrust');
   assert.equal(e.pending.duration,1.05);assert.equal(e.pending.chargeWidth,14);
@@ -34,8 +34,10 @@ function estocada(resposta){
 }
 test('a estocada comprometida tem dano alto, defesa frontal e janela para contra-atacar',()=>{
   const dano=estocada('parado');
-  assert.ok(dano>=60&&dano<80, String(dano));
+  assert.equal(dano,84);
   assert.equal(estocada('costas'),dano);
+  for(const level of [1,42,48,70,100])assert.equal(estocada('parado',level),dano);
+  assert.equal(estocada('esquiva',1),0);
   const guarda=estocada('guarda');assert.ok(guarda>0&&guarda<dano);
   for(const resposta of ['perfeita','esquiva','passo'])assert.equal(estocada(resposta),0);
 });

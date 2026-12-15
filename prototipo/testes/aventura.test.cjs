@@ -505,6 +505,9 @@ test('defesa por profundidade, preparação, abertura e XP sem bônus para invoc
  for(const suffix of ['-add3-0','-guardian-brood-1','-mite-1'])
    assert.equal(av.frontierXp(s,{...e,id:e.id+suffix}),0);
  s.level=78;assert.equal(av.frontierXp(s,e),0);
- s.level=48;assert.ok(av.depthDefense(s,e)<base);
+ for(const level of [1,48,68,100]){
+   s.level=level;assert.equal(av.depthDefense(s,e),base);
+   assert.equal(av.depthDefense(s,{...e,boss:true,level:100}),1/3.10);
+ }
  s.adv.festivalMatch={};assert.equal(av.frontierXp(s,e),0);assert.equal(av.depthDefense(s,e),1);
 });

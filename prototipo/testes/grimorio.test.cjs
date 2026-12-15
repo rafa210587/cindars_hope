@@ -289,7 +289,41 @@ test('pressões simultâneas de três monstros não acumulam dano no mesmo insta
    if(i)f.enemies.push(o);
  }
  av.tick(s,.1);
- assert.equal(s.hp,57);
+ assert.equal(s.hp,100-Math.round(43*1.12));
  assert.equal(f.enemies.filter(o=>o.pressureAt).length,1);
  assert.ok(f.enemies.every(o=>!o.pending));
+});
+
+test('compras e reforços mantêm as três escolas competitivas em profundidade',()=>{
+ for(const [id,attr,starter,upgrade] of [
+   ['C01','strength','weapon_sword_iron','weapon_sword_steel'],
+   ['D01','dexterity','weapon_bow_basic','weapon_bow_steel'],
+   ['M01','intelligence','weapon_staff_apprentice','weapon_staff_oak']
+ ]){
+   const {s,p}=setup(id,2,0,75);p.attributes={[attr]:49};
+   const power=()=>av.grimProfile(s,id,2);
+   p.right=starter;p.durability[starter]=80;
+   const original=power();assert.equal(original.mastery,.7);
+   p.upgrades={[starter]:{rank:5,runes:[],element:'none'}};
+   const forged=power();assert.equal(forged.mastery,1);assert.ok(forged.power>original.power);
+   p.right=upgrade;p.durability[upgrade]=80;assert.ok(power().power>original.power,id);
+   s.level=10;p.upgrades={};p.right=starter;assert.equal(power().mastery,1);
+ }
+});
+
+test('a barreira de magia e o disparo de arco respeitam o custo e o efeito exibidos',()=>{
+ const mage=setup('M06',1,0,10);
+ const shield=av.grimProfile(mage.s,'M06',1);
+ assert.equal(shield.cd,6);assert.equal(shield.heal,22);
+ av.act(mage.s,'av:slot:0');
+ assert.equal(mage.p.barrier,shield.heal);
+ assert.equal(mage.p.cooldowns[mage.d.action],shield.cd);
+ const bow=setup('D03',1,0,10);
+ bow.e.postureStun=100;bow.p.target=bow.e.id;
+ const shot=av.grimProfile(bow.s,'D03',1);
+ assert.equal(shot.energy,5);assert.equal(shot.power,25);
+ av.act(bow.s,'av:slot:0');
+ assert.equal(bow.s.energy,100-shot.energy);
+ assert.equal(bow.s.bag.item_ammo_arrow_wood,19);
+ simulate(bow.s,1);assert.ok(bow.e.hp<10000);
 });

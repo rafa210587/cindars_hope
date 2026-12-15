@@ -31,7 +31,7 @@ for(const [k,tree] of data.trees.entries())for(const node of tree.nodes){
  const tier=data.rows.findIndex(row=>row.includes(i));
  const cost=[6,7,8,10,12,15,21][tier];
  const d=catalog[id]={...node,id,i,k,storage,action,tier,maxRank:i===24?3:2,name:node.label,damage:attack[k].includes(i)?1:0,
-    mana:k===2?cost+(i===24?12:0):0,energy:k===2?0:cost,cd:[2,3,4,6,7,10,24][tier],
+    mana:k===2?cost+(i===24?12:0):0,energy:k===2?0:k===1?cost-2:cost,cd:id==='M06'?6:[2,3,4,6,7,10,24][tier],
     offensiveElement:elements[id],radius:self.has(id)||i>=10?2:0};
  if(action){
    actions[action]=d;
@@ -135,8 +135,12 @@ function profile(s,d,r,api,ally=null){
  const bonus=k<2?api.strike(s).damage*.46:k===2&&staff?tool*.58:k===4&&weapon.includes('hammer')?tool*.45:0;
  const base=(8+level*.23+stat*.48+bonus+(id==='M10'?rank(a,'M09'):0))*[1,1.14,1.29,1.46,1.66,1.9,2.22][d.tier]*[0,1,1.25,1.52][r];
  const raw=id==='M24'?[0,26,34,43][r]+(level*.18+stat*.34+bonus*.67)*[0,1,1.1,1.22][r]:base;
- const power=Math.max(1,Math.round(raw*(k===2?1+api.modifier(s,'MagicDamagePercent'):1)));
- const heal=Math.round(([0,22,30,41][r]+level*.18+stat*.27)*(1+.075*d.tier));
+ // Armas de entrada convertem menos do poder de níveis altos. Reforços recuperam a diferença.
+ const starter=!weapon||k===2&&!staff||/_(basic|apprentice|wood|copper|iron|simple)$/.test(weapon);
+ const reforco=weapon?Math.round(100*(api.reinforced(a,weapon)-1)):0;
+ const mastery=starter?1-Math.min(1,Math.max(0,(level-12)/40))*Math.max(0,30-2*reforco)/100:1;
+ const power=Math.max(1,Math.round(raw*(k===1&&d.damage?1.22:1)*(k<=2?mastery:1)*(k===2?1+api.modifier(s,'MagicDamagePercent'):1)));
+ const heal=Math.round(([0,22,30,41][r]+level*.18+stat*.27)*(1+.075*d.tier)*(id==='M06'?.8:1));
  const extraRadius=areas.has(id)?growth(level):0;
  const radius=extraRadius+(id==='M24'?[0,40,60,72][r]:(up?50:36)+2*d.tier)+(k===2&&['M13','M11','M20'].includes(id)?rank(a,'M12')*3:0);
  const count=({C20:up?3:2,D10:up?20:14,M18:up?5:3,M21:up?5:3,M24:[0,8,14,20][r],S21:up?4:3,O20:up?5:3,M11:6,D24:3,O21:3,O18:3,C18:2,C21:2})[id]||1;
@@ -146,7 +150,7 @@ function profile(s,d,r,api,ally=null){
  const vow=id==='C24'||id==='O24'?[0,18,24,32][r]:0;
  const seconds=id==='S24'?[0,10,13,16][r]:vow?(id==='C24'?8:10)+2*(r-1):0;
  const repair=Math.round(heal*(1+.1*rank(a,'O09')));
- return {power,heal,repair,vow,seconds,extraRadius,radius,count,duration,attribute,weapon,bonus,energy:Math.max(0,d.energy-(k===4?rank(a,'O07'):0)-(k===3&&s.village?.party?.length?rank(a,'S22'):0)),mana,cd:d.cd};
+ return {power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,extraRadius,radius,count,duration,attribute,weapon,bonus,energy:Math.max(0,d.energy-(k===4?rank(a,'O07'):0)-(k===3&&s.village?.party?.length?rank(a,'S22'):0)),mana,cd:d.cd};
 }
 function block(s,d,api){
  const a=s.adv,id=d.id;

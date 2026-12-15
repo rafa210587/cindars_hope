@@ -247,6 +247,7 @@ function sheet(d,q){
    const first=['M24','D10','O20','O21'].includes(id);
    row(first?'Dano base inicial':'Dano base por acerto',Math.round(Grimorio.perHit(d,base)));
    if(liveProfile||level>1)row(liveProfile?'Com seu herói':'Nível '+level+' sem bônus',Math.round(Grimorio.perHit(d,p))+(first?' no primeiro acerto':' por acerto'));
+   if(liveProfile&&p.mastery<1)note('Equipamento atual reduz o dano em '+Math.round(100*(1-p.mastery))+'%. Use uma arma adequada de grau superior ou reforce a sua.');
    if(first)note('No mesmo alvo, cada repetição conserva '+(id==='M24'?76:60)+'% do acerto anterior, até o mínimo de 20% do inicial.');
  }else row('Dano direto','Nenhum');
  if(Grimorio.restore.has(id))row('Cura direta',p.heal+' PV');
