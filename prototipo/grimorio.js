@@ -140,7 +140,8 @@ function profile(s,d,r,api,ally=null){
  const reforco=weapon?Math.round(100*(api.reinforced(a,weapon)-1)):0;
  const mastery=starter?1-Math.min(1,Math.max(0,(level-12)/40))*Math.max(0,30-2*reforco)/100:1;
  const power=Math.max(1,Math.round(raw*(k===1&&d.damage?1.22:1)*(k<=2?mastery:1)*(k===2?1+api.modifier(s,'MagicDamagePercent'):1)));
- const heal=Math.round(([0,22,30,41][r]+level*.18+stat*.27)*(1+.075*d.tier)*(id==='M06'?.8:1));
+ const ward=id==='M06'&&r===1 ? .80 : 1;
+ const heal=Math.round(([0,22,30,41][r]+level*.18+stat*.27)*(1+.075*d.tier)*ward);
  const extraRadius=areas.has(id)?growth(level):0;
  const radius=extraRadius+(id==='M24'?[0,40,60,72][r]:(up?50:36)+2*d.tier)+(k===2&&['M13','M11','M20'].includes(id)?rank(a,'M12')*3:0);
  const count=({C20:up?3:2,D10:up?20:14,M18:up?5:3,M21:up?5:3,M24:[0,8,14,20][r],S21:up?4:3,O20:up?5:3,M11:6,D24:3,O21:3,O18:3,C18:2,C21:2})[id]||1;

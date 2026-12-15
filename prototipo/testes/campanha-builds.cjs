@@ -16,10 +16,17 @@ const dist=(p,q)=>Math.hypot((p.x-q.x)*3072,(p.y-q.y)*2048);
 const potion='item_consumable_potion_hp_small',pack=require('../mochila');
 const medium='item_consumable_potion_hp_medium',classic=process.argv[6]==='pequenas';
 const parry=process.argv.includes('aparar');
+const profile=process.argv.slice(6).find(x=>['humano','lento'].includes(x));
+const human=!!profile;
+const reaction=human&&require('./reacao-combate.cjs')(Number(seed),profile==='lento');
 let sleepsLeft=0;
 const armor='item_shop_armor_leather';
 const data={job,seed,mode,route,potions:0,rests:0,repairs:0,arrows:0,spent:0,hurt:0,ticks:0,casts:{},stages:{},boss:{},start:new Date()};
 function stop(reason){
+ if(human){
+  data.profile=profile;data.reaction=reaction.stats;
+  if(a.dead)data.lastImpact=A.effects(s).findLast(ev=>ev.target==='player'&&ev.kind==='impact')?.art;
+ }
  console.log(JSON.stringify({...data,end:new Date(),reason,floor:a.floor,lvl:s.level,hp:s.hp,xp:s.xp,gold:s.gold,weapon:a.right,durability:a.durability[a.right],kills:Object.values(a.kills).reduce((x,y)=>x+y,0)}));
  process.exitCode=0;throw finished;
 }
@@ -72,7 +79,8 @@ const plan=[1,3,6,1,3,6,10,10,17,17,20,20,22,24,24,24,22,2,5,5,12,12,11,15,15,21
 let stats=0,learned=0;
 function train(){
  if(mode==='sem-treino')return;
- while(stats<99&&act('attribute:'+(stats%3===1?'constitution':mode==='desalinhado'?(job==='M'?'dexterity':'intelligence'):attr)).includes('+1'))stats++;
+ const cycle=mode==='vitalidade'?2:3;
+ while(stats<99&&act('attribute:'+(stats%cycle===1?'constitution':mode==='desalinhado'?(job==='M'?'dexterity':'intelligence'):attr)).includes('+1'))stats++;
  while(a.points&&learned<plan.length){
   const id=plan[learned++],d=G.catalog[id],r=G.rank(a,id);
   if(G.check(a,d))continue;
@@ -112,7 +120,7 @@ function rest(){
  surface();V.act(s,'v:bed:sleep');sleepsLeft--;data.rests++;supply();enter();return true;
 }
 const dirs=['right','downright','down','downleft','left','upleft','up','upright'];
-function fight(e){
+function fight(e,resume){
  const room=f(),start=data.ticks,initial=e.hp;
  if(e.elderPhase){
   data.elder??={level:s.level,rests:data.rests,potions:data.potions,attempts:0};
@@ -128,19 +136,41 @@ function fight(e){
   if(spot)break;
  }
  if(!spot)return false;
- Object.assign(s,spot);act('target:'+e.id);
+ if(!resume)Object.assign(s,spot);
+ act('target:'+e.id);
+ const decide=human&&reaction.encounter();
+ let last=human&&A.effects(s).at(-1);
  for(let i=0;i<400&&e.hp>0;i++){
   if(!A.sight(s,s,e)||dist(s,e)>218||s.hp<.40*A.limits(s).hp||!a.durability[a.right]||job==='D'&&!ammo())break;
   a.heading=dirs[(Math.round(Math.atan2((e.y-s.y)*2048,(e.x-s.x)*3072)*4/Math.PI)+8)%8];
-  const guard=parry&&e.pending?.sweepPx&&s.energy>=1&&!(a.guardRearmAt>a.clock);
-  if(guard){
-   if(e.pending.at-a.clock<=.1+1e-8){
-    act('block');data.blocks=(data.blocks||0)+1;
-    tick();A.endGuard(s);continue;
+  if(human){
+   const events=A.effects(s),signals=[];
+   for(let j=events.length-1;j>=0&&events[j]!==last;j--){
+    const {actor,kind,art,form}=events[j];
+    if(actor===e.id&&(kind==='windup'||kind==='release'))signals.unshift({kind,art,shape:form});
    }
-  }else if(e.pending&&e.pending.at-a.clock<.32&&!(a.cooldowns.dodge>a.clock)&&s.energy>=20)act('dodge');
-  // Use o alcance do arco. Recue entre disparos, mantendo a linha de visão e as colisões.
-  if(job==='D'&&dist(s,e)<95&&!(a.rootUntil>a.clock)&&a.cooldowns.weapon>a.clock){
+   last=events.at(-1);
+   const input=decide(data.ticks,signals);
+   if(input==='block')act('block');
+   if(input==='block'||input==='hold'){tick();continue}
+   if(A.guardActive(s))A.endGuard(s);
+   if(input==='dodge'&&!(a.cooldowns.dodge>a.clock)&&s.energy>=A.dodgeCost(s)){
+    // Saia de lado da trajetória. Não procure o lado livre consultando o mapa.
+    a.heading=dirs[(dirs.indexOf(a.heading)+(reaction.stats.dodges%2?2:6))%8];
+    act('dodge');tick();continue;
+   }
+  }else{
+   const guard=parry&&e.pending?.sweepPx&&s.energy>=1&&!(a.guardRearmAt>a.clock);
+   if(guard){
+    if(e.pending.at-a.clock<=.1+1e-8){
+     act('block');data.blocks=(data.blocks||0)+1;
+     tick();A.endGuard(s);continue;
+    }
+   }else if(e.pending&&e.pending.at-a.clock<.32&&!(a.cooldowns.dodge>a.clock)&&s.energy>=20)act('dodge');
+  }
+  // O mago também tenta manter distância enquanto recupera mana, sem atravessar obstáculos.
+  const kite=job==='D'&&a.cooldowns.weapon>a.clock||human&&job==='M'&&!(a.pendingSpell||A.guardActive(s));
+  if(kite&&dist(s,e)<95&&!(a.rootUntil>a.clock)){
    const k=9/Math.max(1,dist(s,e));
    const p={x:s.x+(s.x-e.x)*k,y:s.y+(s.y-e.y)*k};
    if(A.sight(s,p,e))P.move(s,p.x,p.y,room.nodes,room.enemies.filter(o=>o.hp>0&&!o.sealed));
@@ -155,6 +185,7 @@ function fight(e){
  }
  if(e.boss)data.boss[a.floor]=(data.boss[a.floor]||0)+data.ticks-start;
  if(e.elderPhase)Object.assign(data.elder,{hp:e.hp,phase:e.elderPhase});
+ if(human&&A.guardActive(s)&&(!e.hp||!e.boss))A.endGuard(s);
  return e.hp<initial;
 }
 // Corredor geométrico entre as escadas. A seleção usa apenas as posições de entrada.
@@ -176,12 +207,14 @@ function main(){
   const list=encounters();
   // Um descanso por andar, acumulável. Cada guardião concede mais duas tentativas.
   sleepsLeft+=1+2*f().enemies.filter(o=>o.boss&&o.hp>0).length;
+  let previous;
   for(let turn=0;turn<150;turn++){
    const e=list.shift()||f().enemies.find(o=>o.hp>0&&o.boss&&!o.sealed);
    if(!e)break;
    if(e.hp<=0||e.sealed)continue;
    train();
    if(a.durability[a.right]<=2||job==='D'&&!ammo()){
+    previous=null;
     surface();supply();enter();
     if(job==='D'&&!ammo()&&sleepsLeft)rest();
     if(job==='D'&&!ammo())stop('sem flechas');
@@ -189,15 +222,24 @@ function main(){
    if(job==='D'&&!ammo())stop('sem flechas');
    const dose=s.hp<A.limits(s).hp*(e.boss?.55:.45)&&s.bag[medium]&&!classic?medium:potion;
    if(s.hp<A.limits(s).hp*.65&&s.bag[dose]){
+    // Ainda no confronto, perceber a queda de vida e escolher a dose custa uma reação.
+    if(human&&previous===e){
+     for(let i=0;i<(profile==='lento'?4:3);i++)tick();
+     if(A.guardActive(s))A.endGuard(s);
+    }
     const count=s.bag[dose];pack.act(s,'pack:food:'+dose);
     if((s.bag[dose]||0)<count){
      data.potions++;
      if(dose===medium)data.medium=(data.medium||0)+1;
     }
    }
-   if(s.hp<A.limits(s).hp*.40&&!rest())stop('recuo por vida baixa');
-   const hit=fight(e);
-   if(!hit&&e.boss&&s.hp>=A.limits(s).hp*.4&&a.durability[a.right]>2&&(job!=='D'||ammo()))rest();
+   if(s.hp<A.limits(s).hp*.40){
+    if(!rest())stop('recuo por vida baixa');
+    previous=null;
+   }
+   const hit=fight(e,human&&previous===e&&A.sight(s,s,e)&&dist(s,e)<=218);
+   previous=e;
+   if(!hit&&e.boss&&s.hp>=A.limits(s).hp*.4&&a.durability[a.right]>2&&(job!=='D'||ammo())&&rest())previous=null;
   }
   if(a.carried.length){const id=a.carried[0];surface();s.scene='town';act('integrate:'+id);enter()}
   if(depth===101)return stop(a.fragments.includes('hope')?'Fonte vencida':'guardiões vivos');

@@ -79,18 +79,18 @@ test('Encontrão acerta em cone, empurra três tiles e para antes do próximo co
 });
 
 test('pulso e hino ficam presos à criatura e param na borda anunciada',()=>{
-  for(const [type,id,uses] of [['enemy_void_husk','huskPulse',1],['enemy_dread_chorister','dreadHymn',2]]){
-    for(const gap of [79,81]){
-      const t=prepare(type,72);
+  for(const [type,id,uses,radius] of [['enemy_void_husk','huskPulse',1,64],['enemy_dread_chorister','dreadHymn',2,80]]){
+    for(const gap of [radius-1,radius+1]){
+      const t=prepare(type,radius-8);
       t.e.pending=null;t.e.uses=uses;t.e.next=t.a.clock;A.tick(t.s,.025);
       const mark=t.e.pending;
-      assert.equal(mark?.id,id);assert.equal(mark.x,t.e.x);assert.equal(mark.y,t.e.y);assert.equal(mark.radiusPx,80);
+      assert.equal(mark?.id,id);assert.equal(mark.x,t.e.x);assert.equal(mark.y,t.e.y);assert.equal(mark.radiusPx,radius);
       const copy=E.carregar('teste',{getItem:()=>JSON.stringify(t.s)}),enemy=copy.adv.visited['1-75'].enemies[0];
       copy.x=enemy.x+gap/3072;
       release({s:copy,e:enemy});
-      assert.equal(copy.hp<100,gap===79);
-      if(id==='huskPulse')assert.equal(copy.adv.corruption||0,gap===79?1:0);
-      else assert.equal(copy.adv.fearUntil>copy.adv.clock,gap===79);
+      assert.equal(copy.hp<100,gap<radius);
+      if(id==='huskPulse')assert.equal(copy.adv.corruption||0,gap<radius?1:0);
+      else assert.equal(copy.adv.fearUntil>copy.adv.clock,gap<radius);
     }
   }
 });

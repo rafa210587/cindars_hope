@@ -1,5 +1,92 @@
 # Campanha solo por build
 
+## Combate com atraso e erro de reação
+
+| Distribuição e rota | Perfil | Espada | Arco | Magia |
+|---|---|---:|---:|---:|
+| 2 ofensivos para 1 Constituição · trilha | 200–400 ms | 2/6 | 1/6 | 1/6 |
+| 2 ofensivos para 1 Constituição · trilha | 300–500 ms | 0/6 | 1/6 | 0/6 |
+| 1 ofensivo para 1 Constituição · trilha | 200–400 ms | 2/6 | 0/6 | 4/6 |
+| 2 ofensivos para 1 Constituição · atalho | 200–400 ms | — | 0/3 | — |
+| 2 ofensivos para 1 Constituição · atalho | 300–500 ms | — | 0/3 | — |
+
+Os perfis são hipóteses de teste. O simulador amostra a cada 100 ms os eventos de animação do alvo em linha de visão. O controlador recebe início ou execução, identificação da animação e tipo de golpe. Não recebe o relógio de impacto, duração, quadro futuro, posição futura ou semente da próxima ação. Os eventos são dados do jogo usados pelo renderizador. Não há reconhecimento de imagem. As reações usam uma sequência pseudoaleatória reproduzível, com atrasos de 2 a 4 passos ou de 3 a 5 passos, mais prováveis no centro. Há 6% ou 12% de chance de perder o aviso. Um golpe ignorado não ensina o ritmo ao controlador.
+
+Para prever quando agir, o controlador usa uma estimativa inicial por tipo de ataque e depois faz a média entre a estimativa aprendida e a última preparação observada. Acrescenta erro de −200 a +100 ms e respeita o atraso mínimo daquele comando. O tempo de reação é o mínimo para responder, não o tempo entre aviso e comando em todos os casos. A coluna Atrasos conta execuções vistas antes do comando planejado, inclusive disparos que ainda vão viajar. Não representa acertos recebidos.
+
+O plano de guarda dura cinco passos e a esquiva tenta sair lateralmente. O mago procura distância entre conjurações. Ao voltar a enfrentar o mesmo chefe ainda próximo e visível, o herói mantém a posição. Para beber em pleno combate, espera 300 ou 400 ms. O roteiro abstrai caminhadas entre encontros, seleção de alvos, compras e uso de habilidades. O teste não mede reflexos de pessoas, latência do dispositivo ou a chance real de um jogador concluir a campanha. A primeira derrota encerra a partida.
+
+Para reproduzir, use `node prototipo/testes/campanha-builds.cjs C 192 loja trilha humano` e substitua os parâmetros pelos da linha desejada. C representa espada, D arco e M magia. Os testes de atalho usam só o arqueiro nas sementes 192, 441 e 713. As sementes foram reutilizadas durante o ajuste, portanto esta é uma checagem de regressão. Os modos antigos sem perfil continuam disponíveis para comparação histórica.
+
+| Build | Modo | Rota | Perfil | Semente | Andar | Nível | Abates | Noites | Poções | Avisos | Perdidos | Atrasos | Resultado |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Arco | loja | atalho | humano | 192 | 100 | 60 | 482 | 54 | 217 | 277 | 15 | 28 | KO |
+| Arco | loja | atalho | humano | 441 | 100 | 58 | 491 | 55 | 209 | 251 | 16 | 27 | KO |
+| Arco | loja | atalho | humano | 713 | 100 | 62 | 532 | 51 | 214 | 324 | 15 | 37 | KO |
+| Arco | loja | atalho | lento | 192 | 30 | 19 | 167 | 5 | 15 | 44 | 5 | 5 | KO |
+| Arco | loja | atalho | lento | 441 | 75 | 44 | 376 | 23 | 88 | 151 | 13 | 18 | KO |
+| Arco | loja | atalho | lento | 713 | 70 | 42 | 380 | 15 | 60 | 161 | 15 | 28 | KO |
+| Espada | loja | trilha | humano | 192 | 101 | 77 | 1676 | 84 | 338 | 1129 | 73 | 189 | KO |
+| Espada | loja | trilha | humano | 305 | 100 | 76 | 1585 | 82 | 335 | 1120 | 65 | 199 | KO |
+| Espada | loja | trilha | humano | 441 | 101 | 77 | 1650 | 90 | 360 | 1163 | 76 | 208 | KO |
+| Espada | loja | trilha | humano | 528 | 101 | 78 | 1661 | 85 | 343 | 1147 | 72 | 186 | Vitória |
+| Espada | loja | trilha | humano | 713 | 90 | 68 | 1392 | 66 | 267 | 997 | 55 | 199 | KO |
+| Espada | loja | trilha | humano | 907 | 101 | 78 | 1526 | 84 | 338 | 1124 | 72 | 181 | Vitória |
+| Arco | loja | trilha | humano | 192 | 100 | 75 | 1273 | 105 | 432 | 639 | 40 | 73 | KO |
+| Arco | loja | trilha | humano | 305 | 1 | 2 | 10 | 1 | 0 | 3 | 0 | 0 | recuo por vida baixa |
+| Arco | loja | trilha | humano | 441 | 80 | 60 | 1004 | 53 | 222 | 403 | 27 | 58 | KO |
+| Arco | loja | trilha | humano | 528 | 100 | 75 | 1246 | 96 | 406 | 641 | 37 | 69 | KO |
+| Arco | loja | trilha | humano | 713 | 101 | 77 | 1258 | 104 | 429 | 631 | 36 | 68 | Vitória |
+| Arco | loja | trilha | humano | 907 | 75 | 56 | 878 | 41 | 170 | 327 | 26 | 39 | KO |
+| Magia | loja | trilha | humano | 192 | 101 | 77 | 1590 | 81 | 325 | 1127 | 73 | 106 | Vitória |
+| Magia | loja | trilha | humano | 305 | 90 | 69 | 1426 | 71 | 270 | 803 | 43 | 106 | KO |
+| Magia | loja | trilha | humano | 441 | 100 | 75 | 1548 | 88 | 349 | 1021 | 69 | 91 | KO |
+| Magia | loja | trilha | humano | 528 | 30 | 22 | 394 | 10 | 37 | 139 | 6 | 17 | KO |
+| Magia | loja | trilha | humano | 713 | 1 | 1 | 3 | 1 | 4 | 6 | 0 | 1 | recuo por vida baixa |
+| Magia | loja | trilha | humano | 907 | 90 | 68 | 1390 | 60 | 239 | 761 | 48 | 78 | KO |
+| Espada | loja | trilha | lento | 192 | 90 | 68 | 1379 | 71 | 287 | 956 | 105 | 233 | KO |
+| Espada | loja | trilha | lento | 305 | 30 | 22 | 396 | 10 | 43 | 292 | 34 | 66 | KO |
+| Espada | loja | trilha | lento | 441 | 30 | 22 | 374 | 10 | 42 | 285 | 38 | 72 | KO |
+| Espada | loja | trilha | lento | 528 | 100 | 76 | 1619 | 81 | 321 | 1106 | 138 | 248 | KO |
+| Espada | loja | trilha | lento | 713 | 90 | 68 | 1435 | 63 | 261 | 985 | 113 | 234 | KO |
+| Espada | loja | trilha | lento | 907 | 70 | 52 | 897 | 33 | 137 | 642 | 73 | 144 | KO |
+| Arco | loja | trilha | lento | 192 | 30 | 22 | 386 | 5 | 28 | 102 | 13 | 11 | KO |
+| Arco | loja | trilha | lento | 305 | 1 | 2 | 10 | 1 | 0 | 3 | 0 | 0 | recuo por vida baixa |
+| Arco | loja | trilha | lento | 441 | 100 | 74 | 1296 | 105 | 420 | 581 | 73 | 99 | KO |
+| Arco | loja | trilha | lento | 528 | 30 | 22 | 413 | 5 | 31 | 122 | 14 | 26 | KO |
+| Arco | loja | trilha | lento | 713 | 101 | 77 | 1314 | 98 | 413 | 650 | 77 | 87 | Vitória |
+| Arco | loja | trilha | lento | 907 | 100 | 75 | 1198 | 92 | 386 | 617 | 73 | 90 | KO |
+| Magia | loja | trilha | lento | 192 | 75 | 57 | 1080 | 41 | 160 | 563 | 64 | 77 | KO |
+| Magia | loja | trilha | lento | 305 | 80 | 60 | 1151 | 44 | 161 | 607 | 73 | 101 | KO |
+| Magia | loja | trilha | lento | 441 | 75 | 57 | 1087 | 41 | 156 | 574 | 73 | 84 | KO |
+| Magia | loja | trilha | lento | 528 | 50 | 38 | 672 | 22 | 83 | 321 | 40 | 37 | KO |
+| Magia | loja | trilha | lento | 713 | 1 | 1 | 3 | 1 | 4 | 6 | 1 | 1 | recuo por vida baixa |
+| Magia | loja | trilha | lento | 907 | 90 | 68 | 1384 | 61 | 235 | 766 | 80 | 125 | KO |
+| Espada | vitalidade | trilha | humano | 192 | 100 | 76 | 1656 | 85 | 338 | 1201 | 74 | 212 | KO |
+| Espada | vitalidade | trilha | humano | 305 | 100 | 76 | 1661 | 84 | 341 | 1206 | 70 | 202 | KO |
+| Espada | vitalidade | trilha | humano | 441 | 100 | 75 | 1663 | 84 | 339 | 1237 | 79 | 205 | KO |
+| Espada | vitalidade | trilha | humano | 528 | 101 | 78 | 1704 | 87 | 354 | 1280 | 81 | 210 | Vitória |
+| Espada | vitalidade | trilha | humano | 713 | 101 | 77 | 1674 | 82 | 333 | 1226 | 69 | 227 | Vitória |
+| Espada | vitalidade | trilha | humano | 907 | 100 | 75 | 1537 | 78 | 316 | 1164 | 76 | 189 | KO |
+| Arco | vitalidade | trilha | humano | 192 | 100 | 75 | 1248 | 107 | 434 | 672 | 43 | 73 | KO |
+| Arco | vitalidade | trilha | humano | 305 | 1 | 2 | 10 | 1 | 0 | 3 | 0 | 0 | recuo por vida baixa |
+| Arco | vitalidade | trilha | humano | 441 | 100 | 74 | 1245 | 106 | 441 | 682 | 43 | 72 | KO |
+| Arco | vitalidade | trilha | humano | 528 | 100 | 75 | 1224 | 96 | 412 | 673 | 39 | 73 | KO |
+| Arco | vitalidade | trilha | humano | 713 | 70 | 52 | 835 | 34 | 150 | 360 | 17 | 60 | KO |
+| Arco | vitalidade | trilha | humano | 907 | 100 | 74 | 1169 | 92 | 385 | 649 | 45 | 70 | KO |
+| Magia | vitalidade | trilha | humano | 192 | 101 | 78 | 1669 | 95 | 368 | 1282 | 76 | 129 | Vitória |
+| Magia | vitalidade | trilha | humano | 305 | 101 | 77 | 1579 | 89 | 348 | 1247 | 72 | 141 | Vitória |
+| Magia | vitalidade | trilha | humano | 441 | 101 | 77 | 1586 | 92 | 360 | 1188 | 77 | 113 | Vitória |
+| Magia | vitalidade | trilha | humano | 528 | 101 | 77 | 1598 | 91 | 353 | 1256 | 79 | 121 | Vitória |
+| Magia | vitalidade | trilha | humano | 713 | 1 | 1 | 3 | 1 | 4 | 6 | 0 | 1 | recuo por vida baixa |
+| Magia | vitalidade | trilha | humano | 907 | 100 | 75 | 1503 | 83 | 334 | 1061 | 67 | 113 | KO |
+
+### Ajustes testados
+
+O Ancião alterna saltos marcados com raios de 48 e 76 pixels. A defesa é mais forte na preparação do salto da segunda fase e a recuperação dura 1,05 s. O sopro cobre 48 pixels. A caudada prepara por pelo menos 0,85 s. O pulso de corrupção e a pancada do campeão orc passaram de 2,5 para 2 células de raio. A recuperação de fôlego continua arriscada perto de inimigos livres. Durante uma ação comprometida, o alvo não aplica outro golpe instantâneo de reação. Guarda Elemental II usa a absorção integral sem mudança no custo ou na recarga.
+
+## Histórico com tempo de impacto conhecido
+
 A bancada histórica de duplas buscava o nível recomendado em cada andar. Nesta comparação, nenhum nível define a lista de encontros ou a decisão de descer. O teste termina no primeiro nocaute, na falta de recursos, no bloqueio da escada ou na integração do quarto fragmento. Não inclui as três escolhas de epílogo.
 
 ## Defesa contra chefes e minichefes

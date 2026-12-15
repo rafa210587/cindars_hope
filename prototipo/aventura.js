@@ -72,7 +72,7 @@
     const depth=num((e.level-10)/90,0,1);
     const armor=depth*(e.boss?1.55:.95)+depth*depth*(e.boss?.55:.45);
     const open=e.coreExposed>s.adv.clock||e.recoverUntil>s.adv.clock||e.postureStun>s.adv.clock;
-    const scales=e.elderPhase&&!open?2.8:0;
+    const scales=e.elderPhase&&!open?(e.elderPhase===2&&e.pending?.id==='pounce'?5.6:2.8):0;
     return 1/(1+armor*(open?.48:1)+scales);
   }
   const attributes=[
@@ -1319,7 +1319,7 @@
   const namedMoves={
     wardenBash:{name:'Encontrão do Véu',kind:0,damage:30,element:'physical',range:1.5,cone:true,windup:.85,recovery:.8,cd:4,heavyPower:1.05,pushTiles:3,debuff:'status_stun'},
     wardenCleave:{...D.enemyActions.action_drow_shadow_warden_guardian_slam,name:'Maça do Véu',sweep:true},
-    huskPulse:{...D.enemyActions.action_void_husk_special,name:'Pulso de Corrupção',groundRadius:2.5,windup:1.4,heavyPower:1},
+    huskPulse:{...D.enemyActions.action_void_husk_special,name:'Pulso de Corrupção',groundRadius:2,windup:1.4,heavyPower:1},
     shadowSentinelBeam:{...D.enemyActions.action_silence_warden_special,name:'Feixe-Olho',kind:2,range:7,windup:1,recovery:.8,cd:4.5,damage:26,beamWidth:12,heavyPower:1.25},
     whisperLitany:{...D.enemyActions.action_whisper_of_veyraath_special,name:'Litania do Silêncio',kind:3,range:2.5,windup:1.3,recovery:.7,cd:5,damage:28,cone:true,debuff:'status_silence'},
     action_undead_shambler_special:{...D.enemyActions.action_undead_shambler_special,name:'Agarrão do Morto',debuff:'status_root',statusChance:.20},
@@ -1373,7 +1373,7 @@
     action_reality_render_special:{...D.enemyActions.action_reality_render_special,name:'Rasgo de Fase',chargeWidth:16,tipReach:24,heavyPower:1.1},
     voidWyrmBreathBeam:{name:'Feixe de Sopro-Vazio',kind:2,range:6,windup:1.05,recovery:.75,cd:4.5,element:'arcane',damage:24,heavyPower:1.35,beamWidth:12,debuff:'status_corruption'},
     action_ashwing_matriarch_special:{...D.enemyActions.action_ashwing_matriarch_special,windup:.85,heavyPower:2},
-    action_corrupted_orc_champion_special:{name:'Pancada enfurecida',kind:3,range:2.5,windup:1.35,recovery:1.05,cd:5.2,element:'physical',damage:32,heavyPower:1.55,groundRadius:2.5},
+    action_corrupted_orc_champion_special:{name:'Pancada enfurecida',kind:3,range:2,windup:1.35,recovery:1.05,cd:5.2,element:'physical',damage:32,heavyPower:1.55,groundRadius:2},
     action_construct_sentry_special:{name:'Feixe de sobrecarga',kind:2,range:5,windup:1.2,recovery:.9,cd:4.8,element:'physical',damage:23,heavyPower:1.8,beamWidth:13},
     artificerOverload:{name:'Sobrecarga da exo-forja',kind:3,range:7,windup:1.2,recovery:1.5,cd:6,element:'lightning',damage:32,beamWidth:12},
     wargolemSteam:{...D.enemyActions.action_gnome_wargolem_melee,name:'Investida a vapor',kind:11,range:4,windup:1.1,recovery:.9,cd:5,chargeWidth:24,heavyPower:1.4},
@@ -1624,7 +1624,7 @@
       if(e.phase>=2&&(e.airborneUntil>s.adv.clock||n%2===0))return 'action_cindershard_wyrm_special';
       return n%2?'action_draconic_void_wyrm_tail_swipe':'action_cindershard_wyrm_melee';
     }
-    if(e.elderPhase===1)return dist(s,e)>.09?'action_draconic_elder_kin_elder_breath':
+    if(e.elderPhase===1)return dist(s,e)>.09?(n%2?'claw':'action_draconic_elder_kin_elder_breath'):
       ['action_draconic_elder_melee','action_draconic_void_wyrm_tail_swipe','action_draconic_elder_kin_elder_breath'][n%3];
     if(e.elderPhase===2)return 'pounce';
     if(e.elderPhase===3&&summonId&&!(e.summonReady>s.adv.clock))return summonId;
@@ -1920,6 +1920,10 @@
       if(destination.id==='lichRaiseBones')e.next=a.clock+action.recovery;
       if(e.elderPhase===3&&destination.id===summonId)e.coreExposed=e.landedUntil=a.clock+5;
       e.recoverUntil=a.clock+(action.recovery||.45);
+      if(e.elderPhase&&destination.id==='pounce'){
+        e.recoverUntil=a.clock+1.05;
+        e.next=Math.max(e.next,e.recoverUntil);
+      }
       if(duel&&destination.sweepPx&&action.kind===0){
         e.recoverUntil=Math.max(e.recoverUntil,a.clock+.72);
         e.next=Math.max(e.next,e.recoverUntil);
@@ -2062,7 +2066,8 @@
         }
         return '';
       }
-      const guardSource=destination.chargeWidth||action.landingRadius||destination.id==='action_ashwing_matriarch_special'?{x:e.x,y:e.y}:e;
+      const elderArea=e.elderPhase&&destination.radiusPx&&(destination.id==='pounce'||destination.id==='action_draconic_elder_kin_elder_breath');
+      const guardSource=destination.chargeWidth||action.landingRadius||elderArea||destination.id==='action_ashwing_matriarch_special'?{x:e.x,y:e.y}:e;
       if(destination.flank&&(destination.id===voidBlink||action.blink)){
         e.blinkReady=a.clock+action.cd;e.lastBlinkUse=e.uses;
         if(!blinkLanding(s,e,destination))return '';
@@ -2155,7 +2160,7 @@
         const forwardX=(destination.x-e.x)*caveWidth,forwardY=(destination.y-e.y)*caveHeight;
         const dx=(s.x-e.x)*caveWidth,dy=(s.y-e.y)*caveHeight;
         if(Math.hypot(dx,dy)>destination.sweepPx||dx*forwardX+dy*forwardY<0)return '';
-      }else if((action.groundRadius||action.targetRadius)&&destination.radiusPx){
+      }else if(elderArea||(action.groundRadius||action.targetRadius)&&destination.radiusPx){
         if(dist(destination,s)*1280>destination.radiusPx)return '';
       }else if(destination.conePx){
         const dx=(destination.x-e.x)*caveWidth,dy=(destination.y-e.y)*caveHeight,len=Math.hypot(dx,dy)||1;
@@ -2208,7 +2213,8 @@
       const frontal=duel&&(attack.kind===0||actId==='echoBlade')&&!attack.sweep&&!attack.cone&&!attack.zone&&!attack.groundRadius&&!attack.targetRadius;
       const windup=attack.heavyPower||attack.zone||attack.pullTiles||actId==='artificerOverload'||actId==='heraldLance'||actId==='action_ember_tick_burning_bite'?attack.windup:creatureMotion.prepare(attack,e.boss)/(e.eliteAffix==='Frenzied'?1.3:1);
       // A cada terceiro ataque, uma preparação mais longa pune a esquiva por reflexo.
-      const duration=frontal?Math.max(windup,(e.uses||0)%3===2?1.04:.68):windup;
+      const sweepTime=e.elderPhase&&actId==='action_draconic_void_wyrm_tail_swipe' ? .85 : .68;
+      const duration=frontal?Math.max(windup,(e.uses||0)%3===2?1.04:sweepTime):windup;
       if(attack.kind!==4&&attack.kind!==10){
         const contactAt=contactTime(a.clock,duration,distance,attack);
         // Espaçar o primeiro impacto de atacantes distintos antes de anunciar o golpe.
@@ -2248,6 +2254,9 @@
       }
       if(attack.groundRadius)Object.assign(e.pending,{x:e.x,y:e.y,radiusPx:range*1280});
       if(attack.targetRadius)e.pending.radiusPx=attack.targetRadius;
+      // O salto amplo exige sair antes ou esquivar no impacto. A marca já nasce com o raio final.
+      if(e.elderPhase&&actId==='pounce')e.pending.radiusPx=e.uses%2===1?76:48;
+      if(e.elderPhase&&actId==='action_draconic_elder_kin_elder_breath')e.pending.radiusPx=48;
       if(attack.landingRadius)e.pending.radiusPx=attack.landingRadius;
       if(attack.meteorRain){
         const dx=(s.x-e.x)*caveWidth,dy=(s.y-e.y)*caveHeight,len=Math.hypot(dx,dy)||1,px=-dy/len,py=dx/len;
@@ -3918,7 +3927,9 @@
       case 'breathe':{
         const e=target(s);a.cooldowns.breathe=a.clock+5;
         s.energy=Math.min(maxEnergy(a),s.energy+16);s.mana=Math.min(maxMana(a),s.mana+6);
-        const damage=e&&dist(e,s)<.1?suffer(s,Math.ceil(enemyDamage(e,D.enemies[e.type].damage)*.35),'physical',e):0;
+        // Quem já se comprometeu com o golpe não ganha um segundo ataque instantâneo.
+        const busy=e&&(e.pending||e.recoverUntil>a.clock||e.postureStun>a.clock||e.landedUntil>a.clock);
+        const damage=e&&!busy&&dist(e,s)<.1&&sight(s,e,s)?suffer(s,Math.ceil(enemyDamage(e,D.enemies[e.type].damage)*.35),'physical',e):0;
         return a.dead?'Você caiu. Escolha seu retorno.':'Fôlego recuperado.'+(damage?' Reação do inimigo: −'+damage+' PV.':'');
       }
       case 'mine':{
