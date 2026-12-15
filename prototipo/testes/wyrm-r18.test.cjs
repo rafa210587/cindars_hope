@@ -5,7 +5,7 @@ const id='enemy_cindershard_wyrm';
 function setup(){
   const s=E.novo();A.preview(s,'enemies',id);
   const f=s.adv.visited[s.adv.run+'-50'],e=f.enemies[0];f.trap=false;
-  assert.equal(e.maxHp,396);
+  assert.equal(e.maxHp,541);
   s.adv.grace=0;s.x=e.x-.011;s.y=e.y;s.adv.target=e.id;
   return {s,e};
 }
@@ -24,10 +24,10 @@ test('vida dos guardiões cresce a cada marco entre a Rainha e o Ancião',()=>{
   for(let floor=10;floor<=100;floor+=10){
     s.adv.floor=floor;const guardian=A.view(s).enemies.find(e=>e.boss);
     assert.ok(guardian&&guardian.maxHp>last,'marco '+floor);
-    if(floor===10)assert.equal(guardian.maxHp,49);
+    if(floor===10)assert.equal(guardian.maxHp,110);
     last=guardian.maxHp;
   }
-  assert.equal(last,830);
+  assert.equal(last,1080);
 });
 test('bando perto do jogador não suspende o guardião visível nem interrompe preparações já iniciadas',()=>{
   const {s,e}=setup(),a=s.adv,f=a.visited[a.run+'-50'];

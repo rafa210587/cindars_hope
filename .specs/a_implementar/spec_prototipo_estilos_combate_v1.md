@@ -4,9 +4,36 @@
 
 ## Objetivo e decisões
 
-### Revisão aprovada · sustentação do mago e duração de encontros
+### Críticos aprovados · herói
 
-Regra vigente para o protótipo de navegador, substituindo os números da calibração anterior. Vitória comum na caverna recupera 45% dos PV máximos, com modificadores de cura e teto de 95%. Valem as mesmas exclusões anteriores. Cajado ou varinha com durabilidade também recupera 9 de mana até o máximo, mesmo com PV cheios.
+Destreza determina a chance de crítico de ataques físicos e magias ofensivas. Fôlego determina o multiplicador físico e Vontade o mágico. Força e Inteligência continuam na potência base. Interpolar linearmente os pontos investidos, com saturação em 75.
+
+| Pontos | Chance base com DES | Dano com FÔL ou VON |
+|---|---|---|
+| 0 | 5% | 150% |
+| 10 | 8% | 160% |
+| 20 | 11% | 170% |
+| 30 | 14% | 180% |
+| 50 | 19% | 195% |
+| 75 | 25% | 210% |
+
+Aplicar aos golpes e técnicas diretas do herói. Limitar a chance final a 50% e o multiplicador total a 300% com os modificadores existentes. Não transferir atributos do herói a companheiros, dano periódico ou cura. Preservar o sorteio compartilhado nas magias preparadas que atingem vários alvos. Atualizar ficha e prévias. Validar as quatro distribuições anteriores e híbridas físicas e mágicas com reação humana simulada.
+
+As técnicas físicas e mágicas recebem a chance integral. Aplicar o multiplicador uma vez ao dano depois da defesa, antes de limitar pela vida disponível. A runa Precisão acrescenta três pontos percentuais de chance nas magias com cajado ou varinha funcional. A ficha mostra valores sem bônus condicionais do alvo. Sem equipamento, testando um atributo por vez com todos os pontos disponíveis, os níveis 1, 50 e 100 dão 5%, 18,75% e 25% de chance ou 150%, 194,25% e 210% de dano, respectivamente.
+
+Ver [comparação de builds](../../prototipo/testes/criticos-builds.md) e [dados por semente](../../prototipo/testes/criticos-builds.csv). Passaram 1.042 testes isolados, 1.103 na pasta compartilhada e a ficha em 360 e 1.280 px no Chromium. Validação manual pendente no navegador. Conferir na ficha a transição de 29 para 30 pontos investidos em DES, FÔL e VON, equipar Precisão, alternar golpes e magia e reabrir o save. A chance passa de 13,7% para 14% e o multiplicador de 179% para 180% antes da runa. Estado DEFERRED_TO_FINAL_HUMAN_VALIDATION.
+
+### Regra vigente aprovada por Rafa · desafio e recursos
+
+Esta revisão substitui todas as regras de recompensa de recursos por vitória descritas abaixo. Um abate por si só concede zero vida, mana, vigor ou barreira, inclusive com um cajado ou varinha comum. Recuperações de combate vinculadas a talentos, magias, efeitos de equipamento e ações deliberadas mantêm seus gatilhos e custos. Preservar a regeneração temporal independente de vitórias, consumíveis, sono e as janelas de vulnerabilidade dos chefes. Retirar da ficha e do combate a indicação de recuperação automática.
+
+Reforçar os PV dos chefes de marcos novos e os encontros finais. Preservar minichefes, monstros comuns, snapshots e fases de andares já visitados. Conferir abates com e sem foco, continuidade de save e campanhas com reação simulada. As medições anteriores são históricas.
+
+Curva linear de 110 PV no 10 a 1.080 no 100. No 101 aplicar 1,25 ao valor anterior antes do arredondamento, preservando o duelo cerimonial. [Relatório e reprodução](../../prototipo/testes/desafio-chefes.md) com 135 novas simulações. Passaram 1.038 testes isolados e 1.099 na pasta compartilhada. Pendente validação humana de dificuldade e ritmo. Verificar PV e mana antes e depois de um abate sem efeitos, repetir com Cura Menor deliberada, confirmar a ausência de bônus no abate e salvar e voltar durante uma fase do Ancião. Estado DEFERRED_TO_FINAL_HUMAN_VALIDATION.
+
+### Histórico · sustentação do mago e duração de encontros
+
+Regra removida na revisão de desafio. Vitória comum na caverna recuperava 45% dos PV máximos, com modificadores de cura e teto de 95%. Cajado ou varinha com durabilidade também recuperava 9 de mana até o máximo, mesmo com PV cheios.
 
 Um foco em condições de uso permite à magia direta do herói ignorar 35% da parcela de defesa por profundidade. Contra chefe em recuperação, com postura quebrada ou núcleo exposto, o bônus de dano cresce linearmente de zero no andar 10 até 75% no 100, usando o nível da criatura. Não depende do nível recomendado do jogador. A ficha exibe o máximo. Preservados os PV, ataques, cadência e imunidades dos chefes.
 
@@ -18,13 +45,13 @@ Avaliar bônus de magia direta com foco durante a recuperação, quebra de postu
 
 Recalibrar a recuperação por vitória comum para reduzir simultaneamente doses e descansos. Permitir ao mago recuperar mana com foco mágico funcional. Preservar risco contra chefes e medir os segundos de combate por alvo, separando o grupo do andar 101, antes de rever PV. Repetir a rota humana nas quatro builds e comparar custos nas sementes que alcançam o andar 100 nas duas versões. Registrar o resultado, incluindo desistências e mortes.
 
-### Revisão solicitada por Rafa · espada e consumo de poções
+### Histórico · espada e consumo de poções
 
 Reduzir a vantagem da espada de Força e a dependência de cura consumível. Calibrar a parcela plana da Força na espada de uma mão e a recuperação de vida por vitória sobre inimigos regulares. Preservar progressão de XP, atributos das demais armas, tempos das poções e janelas de defesa. Excluir da recuperação duelos, ilusões, invocações e lutas de chefe. Comparar as mesmas 15 sementes das quatro distribuições da rodada G, reação humana simulada e sem alterar o controlador entre rodadas. Registrar chegadas, vitórias, consumo e descansos para identificar substituições de custo. Critério de aceite conjunto com os testes do protótipo e comparação das campanhas.
 
 Um herói pode combinar árvores, atributos e equipamento sem escolher uma classe. O custo de especializar é o ponto que deixa de ser gasto em outra área. Um ponto por nível a partir do segundo, até 99. A ficha mostra o valor inicial 1, as tabelas contam só investimentos. Preservar XP, desbloqueios, equipamentos, 120 talentos e os nove talentos fixos de cada companheiro. Não alterar geração da caverna, snapshots, dano dos inimigos ou regras de recrutamento.
 
-Revisão aprovada em 15/12/2026. A caminhada ganha até 45% por Destreza. Fora da caverna, multiplicar a velocidade por 1,20 uma vez, inclusive sem investimento. Sem peso ou outros efeitos, o máximo de caminhada na superfície é 174% da base anterior. Preservar cadência, crítico, esquiva e curvas dos demais atributos. Comparar as três especializações com uma espada ágil nas mesmas sementes, com reação simulada.
+Revisão aprovada em 15/12/2026. A caminhada ganha até 45% por Destreza. Fora da caverna, multiplicar a velocidade por 1,20 uma vez, inclusive sem investimento. Sem peso ou outros efeitos, o máximo de caminhada na superfície é 174% da base anterior. Preservar cadência, esquiva e curvas de deslocamento. Comparar as três especializações com uma espada ágil nas mesmas sementes, com reação simulada.
 
 | Destreza investida | Caminhada | Cadência de arma | Recarga base da esquiva |
 |---:|---:|---:|---:|
@@ -35,7 +62,7 @@ Revisão aprovada em 15/12/2026. A caminhada ganha até 45% por Destreza. Fora d
 | 50 | 37% | 16% | 0,82 s |
 | 75–99 | 45% | 19% | 0,75 s |
 
-Interpolar entre marcos. A precisão dá até 4,75 pontos percentuais de crítico nos ataques básicos com arma. A esquiva mantém 0,35 s de proteção e recarga mínima de 0,70 s com capa. Não empilhar bônus duas vezes. Aumentar a velocidade não atravessa raízes nem remove penalidades de guarda.
+Interpolar entre marcos. Usar a tabela de críticos acima. A esquiva mantém 0,35 s de proteção e recarga mínima de 0,70 s com capa. Não empilhar bônus duas vezes. Aumentar a velocidade não atravessa raízes nem remove penalidades de guarda.
 
 | Equipamento sem reforço | Caminhada | Distância da esquiva | Regeneração de vigor |
 |---|---:|---:|---:|
@@ -107,7 +134,7 @@ Implementado no protótipo e na campanha de navegador. Critério conjunto de ace
 
 Passaram 1.047 testes na pasta compartilhada, 91 testes focados na cópia isolada e a ficha no Chromium. Das 120 campanhas finais, 25 venceram nos níveis 77 e 78. O consumo de poções, a dependência de Constituição, o valor de Vontade no suporte e a sensação de controle seguem em avaliação. Estado DEFERRED_TO_FINAL_HUMAN_VALIDATION. Sem promoção da spec. Unity fora do escopo.
 
-## Calibração de espada e cura · 15/12/2026
+## Histórico de calibração de espada e cura · 15/12/2026
 
 Na espada de uma mão, os cinco primeiros pontos investidos em Força mantêm o bônus plano. Somar 35% do excedente, arredondado, à parcela inicial. Preservar a escala própria da arma. Com 50 pontos investidos, a espada de aço sem reforços passa de 99 para 70 de dano leve bruto. A espada pesada de pedra negra conserva o cálculo anterior.
 

@@ -14,6 +14,12 @@ module.exports=async function({c,load,viewport,evaluate,click,press,stored,captu
       await evaluate(row+".scrollIntoView({block:'center'})");
       assert.match(await evaluate(row+'.textContent'),/26,2% → 27%/);
       assert.match(await evaluate(row+'.textContent'),/11,7% → 12%/);
+      assert.match(await evaluate(row+'.textContent'),/13,7% → 14%/);
+      for(const [id,expected] of [['breath',/151% → 152%/],['willpower',/150% → 151%/]]){
+        const stat="document.querySelector('#attribute-"+id+"').closest('.char-attr-row')";
+        assert.match(await evaluate(stat+'.textContent'),expected);
+        assert.ok(await evaluate(stat+'.scrollWidth<='+stat+'.clientWidth+1'));
+      }
       assert.ok(await evaluate(row+'.scrollWidth<='+row+'.clientWidth+1'));
       await capture('estilos-atributos-'+width,'png');
       await click('#attribute-dexterity');

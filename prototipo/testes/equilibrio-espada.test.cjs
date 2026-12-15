@@ -30,9 +30,9 @@ function victory(hp,props={},boss=false){
   return [s.hp,A.effects(s).filter(ev=>ev.kind==='recovery').map(ev=>ev.amount)];
 }
 
-test('vitória comum cura uma vez, respeita o teto e exibe apenas os PV efetivos',()=>{
-  assert.deepEqual(victory(25),[70,[45]]);
-  assert.deepEqual(victory(90),[95,[5]]);
+test('vitória comum não cura nem mostra ganho de PV mesmo com pouca vida',()=>{
+  assert.deepEqual(victory(25),[25,[]]);
+  assert.deepEqual(victory(90),[90,[]]);
   assert.deepEqual(victory(99),[99,[]]);
 });
 
@@ -60,18 +60,22 @@ test('foco mágico reduz apenas a defesa de profundidade e exige durabilidade',(
   assert.equal(A.stats(s).find(x=>x.id==='focusPierce').value,35);
   p.durability[p.right]=0;
   assert.equal(A.depthDefense(s,e,true),A.depthDefense(s,e));
-  assert.equal(A.stats(s).find(x=>x.id==='victoryMana').value,0);
+  assert.ok(!A.stats(s).some(x=>x.id.startsWith('victory')));
 });
 
-test('vitória comum com cajado devolve mana mesmo com vida cheia e respeita o máximo',()=>{
-  function after(mana,id){
+test('matar com foco comum não devolve recursos em relação ao mesmo golpe sem abate',()=>{
+  function after(weapon,hp){
     const {s,e}=arena('M01',2);
-    s.mana=mana;e.hp=1;e.id=id;
+    s.adv.right=weapon;s.adv.durability[weapon]=40;
+    s.mana=60;s.hp=30;s.energy=45;e.hp=hp;
+    assert.ok(!A.stats(s).some(x=>x.id.startsWith('victory')));
     A.act(s,'av:slot:0');
     for(let i=0;i<9;i++)A.tick(s,.1);
-    assert.equal(e.hp,0);
-    return s.mana;
+    assert.ok(e.hp<hp);
+    assert.equal(e.hp===0,hp===1);
+    return [s.hp,s.mana,s.energy,s.adv.barrier];
   }
-  assert.equal(after(60,'bat')-after(60,'b-add2-0'),9);
-  assert.ok(after(100,'bat')<=100);
+  for(const id of ['weapon_staff_apprentice','weapon_wand_simple']){
+    assert.deepEqual(after(id,1),after(id,10000));
+  }
 });

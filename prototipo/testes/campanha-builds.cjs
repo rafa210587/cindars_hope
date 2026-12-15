@@ -20,7 +20,9 @@ const profile=process.argv.slice(6).find(x=>['humano','lento'].includes(x));
 const human=!!profile;
 const preferDodge=process.argv.includes('esquivar');
 const weave=human&&job==='M'&&process.argv.includes('intercalar');
+const healThreshold=human&&process.argv.includes('curar-cedo') ? .85:human&&process.argv.includes('curar') ? .65:0;
 const reaction=human&&require('./reacao-combate.cjs')(Number(seed),profile==='lento',preferDodge);
+const smith=process.argv.includes('forjar')?require('../equipamento-jogo'):null;
 let sleepsLeft=0;
 const armor='item_shop_armor_leather';
 const data={job,seed,mode,route,potions:0,rests:0,repairs:0,arrows:0,spent:0,hurt:0,ticks:0,casts:{},stages:{},boss:{},start:new Date()};
@@ -30,7 +32,7 @@ function stop(reason){
   data.profile=profile;data.reaction=reaction.stats;data.preferDodge=preferDodge;
   if(a.dead)data.lastImpact=A.effects(s).findLast(ev=>ev.target==='player'&&ev.kind==='impact')?.art;
  }
- console.log(JSON.stringify({...data,end:new Date(),reason,floor:a.floor,lvl:s.level,hp:s.hp,xp:s.xp,gold:s.gold,weapon:a.right,durability:a.durability[a.right],kills:Object.values(a.kills).reduce((x,y)=>x+y,0)}));
+ console.log(JSON.stringify({...data,attributes:a.attributes,end:new Date(),reason,floor:a.floor,lvl:s.level,hp:s.hp,xp:s.xp,gold:s.gold,weapon:a.right,durability:a.durability[a.right],kills:Object.values(a.kills).reduce((x,y)=>x+y,0)}));
  process.exitCode=0;throw finished;
 }
 const finished=Symbol();
@@ -59,6 +61,16 @@ function supply(){
  const id=Object.hasOwn(a.durability,better)?better:base;
  if(a.right!==id)act('right:'+id);
  if(a.durability[id]<=10&&act('repair:'+id)==='Reparo concluído.')data.repairs++;
+ if(smith&&id===better){
+  // Comprar na ferraria com o saldo da campanha, reservando a próxima reposição.
+  for(const cmd of ['focus',...(job==='M'?[]:['leech']),...Array(10).fill('plus')]){
+   const q=smith.quote(s,id,cmd);
+   if(q.active)continue;
+   if(q.disabled||s.gold<q.price+400)break;
+   smith.act(s,q.id);
+   data.forge=smith.read(a,id);
+  }
+ }
  if(job==='D')while(ammo()<60&&s.gold>=20){
   const prev=ammo();shop('buy:item_ammo_arrow_wood');
   if(ammo()===prev)break;
@@ -83,7 +95,15 @@ let stats=0,learned=0;
 function train(){
  if(mode==='sem-treino')return;
  const primary=mode==='desalinhado'?(job==='M'?'dexterity':'intelligence'):attr;
- const cycle=mode==='agil'?['dexterity','constitution','dexterity','strength','constitution','dexterity']:
+ const cycle=mode==='critico-vital'?
+  (job==='M'?['intelligence','constitution','dexterity','intelligence','constitution','willpower']:
+   job==='D'?['dexterity','constitution','dexterity','breath','constitution','dexterity']:
+   ['dexterity','constitution','strength','dexterity','constitution','breath']):
+  mode==='critico'?
+  (job==='M'?['intelligence','constitution','dexterity','willpower','intelligence','constitution','dexterity','willpower']:
+   job==='D'?['dexterity','constitution','dexterity','breath','dexterity','constitution','breath','dexterity']:
+   ['dexterity','constitution','strength','breath','dexterity','constitution','breath','dexterity']):
+  mode==='agil'?['dexterity','constitution','dexterity','strength','constitution','dexterity']:
   mode==='vitalidade'?[primary,'constitution']:mode==='hibrido'?
   [primary,'constitution',job==='D'?'breath':'dexterity',primary,'constitution',job==='M'?'willpower':'breath']:
   [primary,'constitution',primary];
@@ -127,6 +147,18 @@ function rest(){
  surface();V.act(s,'v:bed:sleep');sleepsLeft--;data.rests++;supply();enter();return true;
 }
 const dirs=['right','downright','down','downleft','left','upleft','up','upright'];
+// Variante de teste: reservar a magia preparada para Cura Menor.
+function tryHeal(){
+ if(!healThreshold||a.pendingSpell||s.hp>=healThreshold*A.limits(s).hp||a.cooldowns.spell_minor_heal>a.clock)return;
+ if(!a.grimoire.includes('spell_minor_heal'))return;
+ if(f().enemies.some(e=>e.hp>0&&!e.sealed&&dist(s,e)<150&&A.sight(s,s,e)))return;
+ if(a.spell!=='spell_minor_heal')act('spell:spell_minor_heal');
+ for(let i=0;i<3;i++)tick();
+ act('magic');
+ if(a.pendingSpell?.id!=='spell_minor_heal')return;
+ data.casts.spell_minor_heal=(data.casts.spell_minor_heal||0)+1;
+ while(a.pendingSpell)tick();
+}
 function castBetweenSkills(e){
  // Reserva de mana para proteção. Usa a magia preparada (F/RB) nas brechas.
  if(!weave||s.mana<32||a.pendingSpell||a.grimReady>a.clock||a.cooldowns[a.spell]>a.clock||dist(s,e)>150)return false;
@@ -248,6 +280,7 @@ function main(){
     if(job==='D'&&!ammo())stop('sem flechas');
    }
    if(job==='D'&&!ammo())stop('sem flechas');
+   if(previous!==e&&job!=='M')tryHeal();
    const dose=s.hp<A.limits(s).hp*(e.boss?.55:.51)&&s.bag[medium]&&!classic?medium:potion;
    if(s.hp<A.limits(s).hp*.65&&s.bag[dose]&&!pack.useInfo(s,dose).blocked){
     // Ainda no confronto, perceber a queda de vida e escolher a dose custa uma reação.

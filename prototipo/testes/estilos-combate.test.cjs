@@ -20,7 +20,7 @@ test('marcos e limites da Destreza, sem aumentar invulnerabilidade',()=>{
   if(anchors.has(n)){const [move,base]=anchors.get(n);near(speed*100,move);near(cd,base)}
   lastSpeed=speed;lastCd=cd;
  }
- assert.equal(sheet(s).baseCrit,9.75);
+ assert.equal(sheet(s).baseCrit,25);
  a.worn.cape='cape_2';near(A.dodgeRecovery(s),.7);
  a.rootUntil=a.clock+2;assert.equal(A.speed(s),0);
  a.rootUntil=0;a.grace=0;A.act(s,'av:dodge');

@@ -101,7 +101,9 @@
   const stabilityBonus=a=>training(a,'constitution')*build.stability;
   const staminaCost=a=>1-training(a,'breath')*build.staminaSaving;
   const buffDuration=a=>1+training(a,'willpower')*build.duration;
-  const precision=a=>training(a,'dexterity')*build.precision;
+  const critChance=(a,bonus=0)=>Math.min(build.critCap,curve(invested(a,'dexterity'),4)+(a.meals?.crit?.value||0)+bonus);
+  const critDamage=(a,magic,bonus=0)=>Math.min(build.critDamageCap,
+    (curve(invested(a,magic?'willpower':'breath'),5)+bonus)*(1+.1*pendant(a,'kanthor')));
   function attributePoints(s){
     return Math.max(0,Math.min(100,s.level)-1-attributes.reduce((sum,[id])=>sum+invested(s.adv,id),0));
   }
@@ -523,7 +525,9 @@
     if(!f.hazards.length)delete f.hazards;
   }
   const guardianHpShare={boss_vel_karaum:.15,boss_cindrathel:.20,boss_archivist_of_silence:.11,boss_ithryndor:.11};
-  const milestoneHealth=level=>49+(level-10)*(830-49)/90;
+  // O orçamento dos minichefes independe da vida dos chefes de marco.
+  const miniBudget=level=>49+(level-10)*(830-49)/90;
+  const milestoneHealth=level=>build.bossHp.first+(level-10)*(build.bossHp.elder-build.bossHp.first)/90;
   function makeEnemy(type,id,x,y,level,boss=false) {
     const d=D.enemies[type];
     // Um golpe leve inicial deve permitir que o restante da ninhada reaja.
@@ -536,15 +540,15 @@
     // apagava a diferença entre o campeão de 260 PV e os membros comuns da escolta.
     const speciesBase=d.elite?Math.max(commonBase,d.hp||0):commonBase;
     const base=boss?Math.max(legacyBossBase,(d.hp||0)*authoredFraction):speciesBase;
-    // A curva dos marcos liga a Rainha do 10 (49 PV) ao Ancião do 100 (830 PV).
     // Aplica-se só ao gerar um guardião. Um andar revisitado mantém os PV do snapshot.
     const gateHealth=boss&&level>=10&&level<=100?milestoneHealth(level):0;
-    let hp=Math.round(Math.max(gateHealth,base+(boss?(level-1)*.50:tactics.vitality(level))));
+    const factor=boss&&level===101?build.bossHp.finalFactor:1;
+    let hp=Math.round(factor*Math.max(gateHealth,base+(boss?(level-1)*.50:tactics.vitality(level))));
     if(d.mini&&!boss){
       // O desafio intermediário usa a ficha da espécie até o orçamento do marco anterior.
       // A dupla divide esse orçamento, pois os dois combatentes chegam juntos.
       const previousGate=Math.max(10,Math.floor((level-1)/10)*10);
-      const cap=milestoneHealth(previousGate)/(type==='enemy_gravelborn_twins'?2:1);
+      const cap=miniBudget(previousGate)/(type==='enemy_gravelborn_twins'?2:1);
       hp=Math.round(Math.min((d.hp||commonBase)+tactics.vitality(level),cap));
     }
     return {id,type,level,x,y,hp,maxHp:hp,boss,phase:1,next:0,burn:0,slow:0,dead:false,...(elder?{elderPhase:1}:{})};
@@ -1019,8 +1023,8 @@
     }
     return foe.periodic;
   }
-  const baseCritChance=.05;
   const weaponCrit=gear=>gear.runes.includes('focus') ? .03 : 0;
+  const focusCrit=a=>magicFocus(a)?weaponCrit(upgrade(a,a.right)):0;
   const enchantedTags={fire:'fire',frost:'ice',storm:'shock',venom:'poison'};
   const enchantedStatus={fire:'burn',ice:'chill',shock:'stun',poison:'poison'};
   function rollCritical(a,chance){
@@ -1177,23 +1181,22 @@
       if(ranged){
         const nyx=lunarRank(s,'nyx',e),radius=2.5*16*caveFloor.escala;
         const isolated=nyx&&living(s).every(o=>o===e||neutral(s,o)||!a.lunarEncounter.members.includes(o.id)||dist(o,e)*1280>radius);
-        const chance=baseCritChance+(D.weapons[art]?precision(a):0)+weaponCrit(gear)+(isolated?[0,.08,.12,.15][nyx]:0)+(a.meals?.crit?.value||0);
+        const chance=critChance(a,weaponCrit(gear)+(isolated?[0,.08,.12,.15][nyx]:0));
         didCrit=rollCritical(a,chance);
-        if(didCrit)critical=1.5+(isolated&&nyx===3?.15:0);
-      }else{
-        if(spellCrit===null){
-          const basicMelee=melee&&!art.startsWith('skill_');
-          const chance=(basicMelee?baseCritChance+(D.weapons[art]?precision(a):0):0)+weaponCrit(gear)+(a.meals?.crit?.value||0)+extraCrit;
-          didCrit=chance>0&&rollCritical(a,chance);
-        }
-        if(didCrit)raw*=1.5+(melee?[0,.15,.20,.25][rhythmRank(a,'kaand')]:0);
+        if(didCrit)critical=critDamage(a,false,isolated&&nyx===3?.15:0);
+      }else if(primary){
+        if(spellCrit===null)didCrit=rollCritical(a,critChance(a,(magical?focusCrit(a):weaponCrit(gear))+extraCrit));
+        if(didCrit)critical=critDamage(a,magical,melee?[0,.15,.20,.25][rhythmRank(a,'kaand')]:0);
+      }else if(extraCrit>0&&spellCrit===null){
+        // Uma zona persistente conserva apenas a chance concedida pelo próprio efeito.
+        didCrit=rollCritical(a,Math.min(build.critCap,extraCrit));
+        if(didCrit)critical=curve(0,5);
       }
     }
     const vulnerability=Math.max(e.coreExposed>a.clock?1.30:1,e.phaseExposedUntil>a.clock?1.5:1,
       e.recoverUntil>a.clock?1.20:1,e.mirrorBrokenUntil>a.clock?1.5:1);
     const prey=D.skills.skill_ranged_marked_prey;
     const marked=(ranged&&e.markedUntil>a.clock?1+prey.rangedBonus+prey.rangedBonusPerRank*(num(e.markedRank||1,1,3)-1):1)*vulnerability*(a.fearUntil>a.clock?.8:1);
-    if(didCrit)critical*=1+.1*pendant(a,'kanthor');
     const dealt=Math.round(critical*Math.max(1,Math.round(raw*marked*(1+mark(s,'DamageDealtAndTakenPercent'))-eliteDefense(e)*.2*(e.wounded>a.clock?.85:1))));
     const echoRank=ranged&&a.lastOffensiveElement&&!(wyrm&&a.lastOffensiveElement==='fire')?lunarRank(s,'senya',e):0;
     const before=e.hp;reveal(s,e);
@@ -1289,19 +1292,6 @@
     ritualDeath(s,e,true);
     if(e.eliteAffix==='Volatile'||deathMoves[e.type])armDeathBlasts(s,floorState(s),e);
     a.kills[e.type]=(a.kills[e.type]||0)+1;a.target=null;
-    if(s.scene==='cave'&&!a.dead&&s.hp>0&&!e.boss&&!d.boss&&!d.mini&&
-       !/-(?:mite-|guardian-brood-|add\d)/.test(e.id)&&!ritualHere(s)&&
-       !living(s).some(other=>(other.boss||D.enemies[other.type]?.mini)&&(other.pending||dist(s,other)*1280<=build.recovery.bossRadius))){
-      const hp=maxHP(a),{share,cap,mana}=build.recovery;
-      if(magicFocus(a)){
-        s.mana=Math.min(maxMana(a),s.mana+mana);
-      }
-      const gain=Math.min(healingReceived(s,share*hp),Math.floor(cap*hp)-s.hp);
-      if(gain>0){
-        s.hp+=gain;
-        visual(s,'recovery',s,s,{amount:gain,delay});
-      }
-    }
     const levelGap=(e.level||a.floor)-s.level;
     const frontier=frontierXp(s,e);
     const xp=rewardXp(s,(d.xp||10)*num(1+.08*levelGap,.25,2)*(magical?1+mark(s,'MagicXpPercent'):1),frontier);
@@ -2978,7 +2968,10 @@
     add('Ataque','lightDamage','Dano leve bruto',Math.round(atk.damage*raw*weaponFactor));
     add('Ataque','heavyDamage','Dano pesado bruto',Math.round(atk.damage*atk.heavyScale*raw*weaponFactor));
     const gear=upgrade(a,atk.id);
-    add('Ataque','baseCrit','Chance básica de crítico',(baseCritChance+weaponCrit(gear)+(atk.intact?precision(a):0))*100,'%');
+    add('Ataque','baseCrit','Chance básica de crítico',critChance(a,weaponCrit(gear))*100,'%');
+    add('Ataque','physicalCritDamage','Dano crítico físico',critDamage(a,false)*100,'%');
+    add('Magia','magicCrit','Chance de crítico mágico',critChance(a,focusCrit(a))*100,'%');
+    add('Magia','magicCritDamage','Dano crítico mágico',critDamage(a,true)*100,'%');
     add('Ataque','extraCrit','Bônus de dano crítico do colar',10*pendant(a,'kanthor'),'%');
     add('Ataque','echo','Réplica de dano',gear.runes.includes('echo')?25:0,'%');
     add('Ataque','leech','Dano convertido em cura',gear.runes.includes('leech')?3:0,'%');
@@ -3002,12 +2995,9 @@
     if(support.barrier) add('Magia','spellBarrier','Barreira da magia preparada',support.barrier);
     add('Magia','spellMana','Mana por conjuração',powerMana(s,a.spell,spell),'',true);
     add('Vitais','hp','Vida máxima',maxHP(a));
-    add('Vitais','victoryHp','Cura por vitória comum na caverna',healingReceived(s,build.recovery.share*maxHP(a)),' PV');
-    add('Vitais','victoryCap','Limite da cura por vitória',Math.floor(build.recovery.cap*maxHP(a)),' PV');
     add('Vitais','mana','Mana máxima',maxMana(a));
     add('Magia','focusPierce','Penetração da defesa de profundidade',magicFocus(a)?Math.round(build.focusPierce*100):0,'%');
     add('Magia','focusOpening','Magia com guarda de chefe aberta (máx.)',magicFocus(a)?Math.round(build.focusOpening*100):0,'%');
-    add('Magia','victoryMana','Mana por vitória comum na caverna',magicFocus(a)?build.recovery.mana:0);
     add('Vitais','manaRegen','Recuperação de mana',manaRegen(a),'/s');
     add('Vitais','energy','Vigor máximo',maxEnergy(a));
     add('Vitais','vigorRegen','Recuperação de vigor na caverna',vigorRegen(s),'/s');
@@ -3442,12 +3432,15 @@
           };
           const bonus=cap=>n=>+(100*curve(n)*cap/build.curve[build.curve.length-1][1]).toFixed(2);
           if(id==='dexterity'){
+            preview+=progress('Crítico físico e mágico','Physical and magic critical chance',n=>+(curve(n,4)*100).toFixed(2));
             preview+=progress('Movimento','Movement',n=>+(curve(n,3)*100).toFixed(2));
             preview+=progress('Cadência','Attack rate',n=>+(curve(n)*100).toFixed(2));
             preview+=progress('Esquiva','Dodge',n=>+dodgeRecovery(s,n).toFixed(3),' s');
           }
           if(id==='strength')preview+=progress('Pressão de postura','Posture pressure',bonus(build.posture))+progress('Economia com armas pesadas','Heavy weapon savings',bonus(build.heavySaving));
           if(id==='constitution')preview+=progress('Estabilidade','Stability',bonus(build.stability));
+          if(id==='breath')preview+=progress('Dano crítico físico','Physical critical damage',n=>+(curve(n,5)*100).toFixed(2));
+          if(id==='willpower')preview+=progress('Dano crítico mágico','Magic critical damage',n=>+(curve(n,5)*100).toFixed(2));
           if(id==='breath')preview+=progress('Economia de vigor','Stamina savings',bonus(build.staminaSaving));
           if(id==='willpower')preview+=progress('Regeneração de mana','Mana regeneration',bonus(build.manaRegen));
           if(id==='intelligence')preview+=progress('Economia de mana','Mana savings',bonus(build.manaSaving));
@@ -3717,7 +3710,7 @@
       const impactDelay=delay(0);
       const offensive=d.discipline===2?(plan.seedRank||0):0;
       const directPower=power*(1+seedOutput[offensive]);
-      const spellCrit=D.spells[id]?rollCritical(a,baseCritChance+(a.meals?.crit?.value||0)+seedCrit[offensive]):null;
+      const spellCrit=D.spells[id]?rollCritical(a,critChance(a,focusCrit(a)+seedCrit[offensive])):null;
       if(D.spells[id]&&d.shape===2){
         // Uma única onda atinge o grupo presente quando a conjuração termina.
         const targets=[e,...living(s).filter(foe=>foe!==e&&!neutral(s,foe)&&dist(caster,foe)<=radius&&sight(s,caster,foe))];

@@ -9,7 +9,7 @@ function choose(branch){
 }
 test('Proteger termina em aliança, Selar oferece duelo cerimonial e Usar desperta o dragão completo',()=>{
   const ally=choose('protect');assert.ok(ally.adv.branchDone);assert.equal(ally.scene,'town');
-  for(const [branch,max] of [['seal',32],['use',1590]]){
+  for(const [branch,max] of [['seal',32],['use',1988]]){
     const s=choose(branch),a=s.adv;
     const e=A.view(s).enemies.find(e=>e.type==='boss_ithryndor');assert.equal(e.maxHp,max);assert.equal(e.hp,max);
     const floor=a.visited[a.run+'-101'];const original=floor.enemies.find(i=>i.id===e.id);original.hp--;
