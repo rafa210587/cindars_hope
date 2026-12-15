@@ -6,9 +6,24 @@
 *{box-sizing:border-box}body{margin:auto;max-width:1160px;background:#12221d;color:#f4e8c9;padding:clamp(14px,4vw,46px);font:16px/1.5 system-ui}
 a,b,small{color:#f3c76f}a{float:right}h1,h2{font-family:Georgia,serif;line-height:1.05}h1{font-size:clamp(32px,6vw,60px);margin:22px 0 10px}p{color:#d0dbc8}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0}button,select{background:#233b31;color:#faedcf;border:1px solid #55705a;border-radius:7px;padding:11px 15px;font:inherit;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#f1c26e;color:#16261f}section{display:grid;grid-template-columns:1fr 1fr;gap:22px}img,video{width:100%;border-radius:10px;image-rendering:pixelated}small{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}#rows{overflow:auto;max-height:450px}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:9px;border-bottom:1px solid #335243}th{position:sticky;top:0;background:#233b31}canvas{width:100%;margin-top:10px}strong{font-size:1.35rem;display:block}label{display:block;margin:16px 0 5px}#figures{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}#figures div{min-width:85px}#note{min-height:3em}@media(max-width:740px){section{grid-template-columns:1fr}nav button{padding:10px}h2{margin:5px 0}}
+details{margin:20px 0;padding:16px;border:1px solid #55705a;border-radius:10px}summary{color:#f3c76f;cursor:pointer}details a{float:none}figure{margin:0}figcaption{margin:4px 0 12px}
 </style>
 <a href="../">Jogar ↗</a><small>Vaalara · Fazenda</small>
 <h1>Livro de safras</h1>
+<p><a href="../atlas-lunar.html" style="float:none">Abrir Atlas lunar · Comparar lugares, estações e luas ↗</a></p>
+<details id="luas" open>
+<summary>Ano lunar · 112 dias no navegador · 100 → 5.929 de ouro</summary>
+<p>Lenha, galinheiro e quatro galinhas. Em 290 percursos automáticos pelo mapa, a rotina terminou entre 8h50 e 9h30. Saldos ao fim de cada estação em ouro.</p>
+<section><div><b>Semeio · 836</b>　 Brasa · 2.517</div><div><b>Véu · 4.223</b>　 Gelo · 5.929</div></section>
+<p>Em simulações separadas com lavoura e duas galinhas, produzir ração rendeu mais 288 de ouro ao ano e custou 50 trigos e 100 de vigor extra.</p>
+<p><a href="ano-rural-navegador.json">Diário do navegador</a> · <a href="safras-progressivas/sustento-v19.json">Comparar estratégias</a></p>
+<small>Cenas de teste preparadas para comparar o luar</small>
+<section><figure><a href="atmosfera-praca.webp"><img loading="lazy" src="atmosfera-praca.webp" alt="Dia 7 · Alihana na praça"></a><figcaption>Dia 7 · Alihana na praça</figcaption></figure>
+<figure><a href="atmosfera-senya.webp"><img loading="lazy" src="atmosfera-senya.webp" alt="Dia 14 · Mutações de Senya"></a><figcaption>Dia 14 · Mutações de Senya</figcaption></figure>
+<figure><a href="atmosfera-nyx.webp"><img loading="lazy" src="atmosfera-nyx.webp" alt="Dia 21 · Vigília de Nyx"></a><figcaption>Dia 21 · Vigília de Nyx</figcaption></figure>
+<figure><a href="atmosfera-convergencia.webp"><img loading="lazy" src="atmosfera-convergencia.webp" alt="Dia 28 · Convergência"></a><figcaption>Dia 28 · Convergência</figcaption></figure></section>
+</details>
+<h2>Arquivo das safras anteriores</h2>
 <p>55 rotas com 100 de ouro inicial. Os dias foram simulados com ações do jogo e trajetos abreviados. Os vídeos mostram partidas de teste separadas.</p>
 <nav id="nav"></nav>
 <section><div><small id="version"></small><h2 id="title"></h2><div id="media"></div></div>

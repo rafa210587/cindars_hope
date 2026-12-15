@@ -21,11 +21,12 @@
    if(p&&(p.area==='greenhouse'?![0,1,2].includes(p.room)||p.room>=(v.buildingLevels?.greenhouse||1):!['farm','south'].includes(p.area)||!nat(p.x)||!nat(p.y)||p.x>1500||p.y>1000))return false;
    return plots(v).every(a=>p&&nat(a.age)&&a.age<=6&&nat(a.bloom)&&(!a.bloom||a.bloom%7===0&&a.bloom<=v.lastDay&&a.age===6)&&!a.fert);
  }
- function nextBloom(day,age=0,indoors=true){
+ function nextBloom(day,age=0,indoors=true,progress=0){
+   let units=age*100+progress;
    for(let i=0;i<120;i++,day++){
      if(!indoors&&!growing(day))continue;
-     if(age>=6&&day%7===0)return day;
-     age+=(day%28===13?2:1);
+     if(units>=600&&day%7===0)return day;
+     units+=(globalThis.CicloLunar||require('./ciclo-lunar.js')).advance(day+1,indoors);
    }
    return null;
  }
@@ -77,6 +78,13 @@
      });
    }
    if(s.scene!=='farm')return out;
+   for(const k of Object.keys(s.bag)){
+     if(!/^item_crop_.*_senya[123]$/.test(k))continue;
+     const n=1+Number(k.at(-1));
+     opt('infuse:'+k,'Infusão de Senya ×'+n,Aldeia.label(k)+' ×1 e água ×1',!s.bag[water]?'Falta água.':'',()=>{
+       use(s,k);use(s,water);l.tea+=n;return 'Infusões guardadas.';
+     });
+   }
    if(!l.lens){
      for(const craft of [false,true]){
        const q=quoteLens(s,craft);
@@ -117,7 +125,7 @@
    return ['Orquídea lunar · '+l.harvestCount+' colhidas · '+(l.lens?l.lens.area==='greenhouse'?'estufa '+(l.lens.room+1):'suporte exterior':l.order?'entrega D'+l.order.ready:'lente em Dagna'),
    'Picos às 18h nos dias 7, 14, 21 e 28. Sem bônus de adubo. Venda por 225 ou destile com mel.',
    'Prata · 26–70 · picareta 3. Cristal arcano · a partir de 56 · picareta 4. Sem garantia de veio.',
-   ...plots(s.village).map(p=>p.bloom?'Flor aberta · D'+p.bloom:p.age+'/6 · próximo pico D'+nextBloom(s.day,p.age,p.zone==='greenhouse'))];
+   ...plots(s.village).map(p=>p.bloom?'Flor aberta · D'+p.bloom:p.age+'/6 · próximo pico D'+nextBloom(s.day,p.age,p.zone==='greenhouse',p.progress))];
  }
  const draw=(g,s,t)=>globalThis.ArteLunar?.draw(g,s,t);
  const api={seed,prepare,valid,check,dawn,actions,info,reason,occupied,lensCells,nextBloom,bonusFor,bonusAxe,quoteLens,drawFarm:draw,drawSouth:draw};

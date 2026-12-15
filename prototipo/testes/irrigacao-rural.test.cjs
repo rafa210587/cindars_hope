@@ -63,3 +63,43 @@ test('aspersores de alas diferentes com coordenadas iguais irrigam somente seus 
   assert.equal(I.components(v.irrigation).length,2);
   v.irrigation.pieces[1].room=0;assert.equal(I.valid(v),false);
 });
+
+test('uva madura usa saldo do aspersor uma vez e mantém a água ao colher na estufa',()=>{
+  const s=E.novo(),v=s.village;
+  v.homesBuilt.push('greenhouse');v.buildingLevels.greenhouse=1;
+  ProjetosRurais.completeGlass(v);
+  v.index=v.plots.findIndex(p=>p.zone==='greenhouse');
+  const p=v.plots[v.index];
+  Object.assign(p,{seed:'item_seed_brigandini_grape',age:7,tilled:true,watered:false});
+  const h=Object.assign(piece(v,'iron',736,456,2),{area:'greenhouse',room:0});
+  I.dawn(s);I.dawn(s);
+  assert.equal(h.stock,1);assert.equal(h.served,1);
+  let raw;
+  const store={getItem:()=>raw,setItem:(_,data)=>raw=data};
+  assert.ok(E.salvar(s,'teste',store));
+  const loaded=E.carregar('teste',store);
+  I.dawn(loaded);
+  E.dispatch(loaded,'v:plots:harvest');
+  assert.equal(loaded.village.plots[v.index].watered,true);
+  assert.equal(loaded.village.irrigation.pieces[0].stock,1);
+  E.dispatch(s,'v:plots:harvest');
+  assert.equal(p.age,2);assert.equal(p.watered,true);
+  assert.equal(s.bag.item_crop_brigandini_grape,2);
+  assert.equal(s.energy,98);
+  E.dispatch(s,'v:plots:water');assert.equal(s.energy,98);
+  E.dispatch(s,'v:bed:sleep');assert.ok(p.age>2||p.progress>0);
+});
+
+test('reserva curta prioriza crescimento e não gasta água em colheita única nem videira dormente',()=>{
+  const s=E.novo(),v=s.village;
+  s.day=29;v.weather='Sol';
+  const h=piece(v,'simple',640,312,1);
+  for(const [x,y,seed,age] of [[608,312,'brigandini_grape',7],[640,288,'wheat',2],[672,312,'wheat',3]]){
+    plot(v,x,y);Object.assign(v.plots.at(-1),{seed:'item_seed_'+seed,age});
+  }
+  I.dawn(s);
+  assert.deepEqual(v.plots.slice(-3).map(p=>p.watered),[false,true,false]);
+  assert.equal(h.stock,0);assert.equal(h.shortage,1);
+  s.day=85;h.stock=2;I.dawn(s);
+  assert.equal(h.stock,2);assert.equal(h.served,0);
+});

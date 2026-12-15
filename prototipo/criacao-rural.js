@@ -72,13 +72,18 @@
     const amount=Math.min(n,4-p.gained,100-p.affection);
     p.affection+=amount;p.gained+=amount;
   }
+  function senya(day){
+    const {moon,strength}=(globalThis.CicloLunar||require('./ciclo-lunar.js')).phase(day);
+    return moon!=='senya'||strength<2?0:strength===3?.5:.25;
+  }
   function feedDay(s,grazed,bonus,previousWeather){
     prepare(s);
     const v=s.village,h=v.husbandry,day=s.day-1;
     if(h.lastClosedDay>=day)return;
     h.lastClosedDay=day;h.notices=[];
+    const extra=senya(day);
     for(const [key,p] of Object.entries(v.herd)){
-      const a=profile(key),fed=p.fed===day||v.pastureUntil>=s.day||grazed.has(key);
+      const a=profile(key),fed=p.fed===day||(globalThis.Pastagem||require('./pastagem.js')).boarded(v,key,day)||grazed.has(key);
       p.mealsWeek=((p.mealsWeek||0)*2+Number(fed))&127;
       if(!fed){
         p.neglect++;p.bond=0;p.affection=Math.max(0,p.affection-6);p.recovery=0;
@@ -103,6 +108,15 @@
       }
       if(p.growing>0){p.growing--;continue;}
       if(kind(key)==='pig'&&(previousWeather==='Tempestade'||Math.floor((day-1)/28)%4===3))continue;
+      // A fração já persistida permite beneficiar também espécies de ciclo longo.
+      if(extra&&p.bond>=7){
+        const portion=(p.remainder||0)+extra;
+        p.remainder=portion%1;
+        if(portion>=1){
+          p.stock++;
+          h.notices.push('Senya · '+p.name+' produziu uma unidade extra.');
+        }
+      }
       if(++p.days>=a.cycle){
         const raised=1+bonus(s,'AnimalProductPercent')+(p.remainder||0);
         p.stock+=Math.floor(raised);p.remainder=raised%1;p.days=0;
@@ -130,6 +144,8 @@
   function info(s){
     const v=s.village,h=v.husbandry;
     const list=['Rebanho · '+Object.keys(v.herd).length+' animais · afeto até +4 por dia'];
+    const extra=senya(s.day);
+    if(extra)list.push('Senya · +'+(extra===.5?'½':'¼')+' unidade por adulto com 7 dias seguidos de alimentação. Frações se acumulam.');
     if(warning(v))list.push(warning(v));
     for(const j of Object.values(h.breeding))list.push(names[kind(j.type)]+' · vaga reservada · '+j.left+' noite(s) de cuidado');
     return list;

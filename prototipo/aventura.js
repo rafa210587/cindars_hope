@@ -385,6 +385,7 @@
       const a=s.adv;
       if(!checkedLoadouts.has(a)){
         checkedLoadouts.add(a);
+        a.pick??=1;
         if(!Number.isInteger(a.deepestXpFloor)){
           // No save anterior só os marcos e snapshots comprovam a profundidade atingida.
           const floors=Object.values(a.visited||{}).map(f=>f.depth).filter(Number.isInteger);
@@ -592,6 +593,29 @@
     }
     return f;
   }
+  // Apenas uma previsão por partida. A visita e seus efeitos continuam em floorState.
+  const pendingFloors=new WeakMap();
+  function acceptPreview(a,world,run,floor){
+    const key=run+'-'+floor.depth;
+    if(a.world!==world||a.run!==run||a.visited[key]||floor.depth===101||a.festivalMatch)return false;
+    // O clone recebido do worker precisa voltar aos índices de colisão locais.
+    caveFloor.attachSites(floor,key,null);
+    pendingFloors.set(a,{world,key,floor});
+    return true;
+  }
+  function previewFloor(s,depth){
+    const a=s.adv;
+    if(!a||a.festivalMatch||depth<1||depth>101||!Number.isInteger(depth))return;
+    const key=a.run+'-'+depth;
+    if(a.visited[key])return a.visited[key];
+    if(depth===101)return; // O guardião espelha a ficha no instante da entrada.
+    let next=pendingFloors.get(a);
+    if(!next||next.world!==a.world||next.key!==key){
+      next={world:a.world,key,floor:buildFloor(s,depth,key)};
+      pendingFloors.set(a,next);
+    }
+    return next.floor;
+  }
   function floorState(s) {
     const a=s.adv, depth=a.floor, key=a.run+'-'+depth;
     if(a.festivalMatch)return caveFloor.attachSites(a.festivalMatch.arena,'festival',s);
@@ -615,6 +639,12 @@
       }
       return bindSoulVessels(f);
     }
+    const fresh=previewFloor(s,depth)||buildFloor(s,depth,key);
+    pendingFloors.delete(a);
+    return a.visited[key]=bindSoulVessels(fresh);
+  }
+  function buildFloor(s,depth,key){
+    const a=s.adv;
     const random=rng(a.world+'|'+a.run+'|'+depth);
     const band=Math.min(7,bandFor(depth)+1);
     const all=entries(D.enemies);
@@ -694,7 +724,7 @@
     }
     const fresh=caveFloor.attachSites({depth,enemies,nodes,chest:false,trap:true,layout},key,null,true,definirElenco);
     fresh.merchant=caveMerchant.firstVisit(a,fresh,caveFloor);
-    return a.visited[key]=bindSoulVessels(fresh);
+    return fresh;
   }
   function moveOnFloor(s,body,x,y){
     const floor=floorState(s),others=floor.enemies.filter(e=>e!==body&&e.hp>0&&!e.sealed);
@@ -788,7 +818,8 @@
     const phase=archivistPhase(s);
     const hiddenHUD=['minimap','bossHp','damage'].slice(0,phase);
     const sensed=p=>a.revealUntil>a.clock&&dist(s,p)<.45&&sight(s,s,p);
-    const nodes=f?caveFloor.orePositions(f.nodes).map(({node,x,y})=>({...node,x,y,sensed:sensed({x,y}),name:D.ores[node.type].name})):[];
+    const nodes=f?caveFloor.orePositions(f.nodes).map(({node,x,y})=>({...node,x,y,sensed:sensed({x,y}),
+      remaining:hitsLeft(s,node,D.ores[node.type]),pedraRetirada:!!f.pedrasRetiradas?.includes(node.id),name:D.ores[node.type].name})):[];
     const band=bandFor(a.floor);
     const nest=globalThis.Aldeia?.ashwingNest?.(s);
     const sites=(f?.sites||[]).map(p=>({...p,band,ashwingNest:p===nest,sensed:sensed(p),broken:p.kind==='breakable'&&!p.hp,opened:p.kind==='treasure'&&!!f.chest}));
@@ -819,8 +850,20 @@
     return visual(s,kind,from,to,details);
   }
   function add(s,id,n=1) {if(id&&n>0){s.bag[id]=(s.bag[id]||0)+n;provenance.changed(s.bag,id);}}
+  const pickUpgrades={
+    2:{gold:40,item:'item_material_copper_ore',count:2},
+    3:{gold:120,item:'item_material_iron_ore',count:3},
+    4:{gold:300,item:'item_material_silver_ore',count:3},
+    5:{gold:600,item:'item_material_arcane_crystal',count:3},
+    6:{gold:1000,item:'item_material_mithril_ore',count:3}
+  };
+  // O bônus só é aplicado no primeiro golpe de extração. Não se ajusta o
+  // snapshot ao comprar a ferramenta, visitar outro andar ou abrir o painel.
+  function hitsLeft(s,node,ore){
+    return node.remaining-Number(s.adv.pick>=6&&ore.hits>=3&&node.remaining===ore.hits);
+  }
   function miningYield(s,node,ore){
-    if(s.adv.pick<ore.tier)return {[ore.fallback||'item_material_stone']:ore.amount||1};
+    if(s.adv.pick<ore.tier)return {item_material_stone:1};
     if(node.remaining!==1)return {};
     const items={[ore.item]:ore.count||1};
     const extra=rng(s.adv.world+'|'+node.id+'|material')()<.05*(s.adv.ranks.crafting_material_eye||0);
@@ -2370,7 +2413,9 @@
 
     const pursuit=e.pack&&!ranged&&distance>range;
     const stride=creatureMotion.pace(e.type,d);
-    const pace=tactics.speed(e,intent,stride,a.clock,pursuit)*a.step/1280;
+    const lunarPace=s.scene==='cave'&&!duel&&advance>0&&distance>range&&!a.festivalMatch
+      ?(globalThis.CicloLunar||require('./ciclo-lunar.js')).pursuit(s.day):1;
+    const pace=tactics.speed(e,intent,stride,a.clock,pursuit)*a.step*lunarPace/1280;
     const fromX=e.x,fromY=e.y,speed=pace/Math.max(1,Math.hypot(advance,lateral));
     const stepX=(dx*advance-dy*lateral*caveHeight/caveWidth)*speed;
     const stepY=(dy*advance+dx*lateral*caveWidth/caveHeight)*speed;
@@ -3389,13 +3434,21 @@
         if(s.scene!=='cave')return [];
         const f=floorState(s);
         for(const n of f.nodes){
-          const ore=D.ores[n.type],loot=miningYield(s,n,ore);
-          const full=Object.keys(loot).length&&s.pack&&!(globalThis.Mochila||require('./mochila.js')).fitsItems(s,loot);
+          const ore=D.ores[n.type],hits=hitsLeft(s,n,ore),auxiliary=a.pick<ore.tier;
+          let reason=hits<=0?'Veio esgotado':a.pick<ore.tier-1?'Exige pelo menos picareta grau '+(ore.tier-1):
+            auxiliary&&f.pedrasRetiradas?.includes(n.id)?'Pedra já retirada nesta incursão. O veio exige picareta grau '+ore.tier+'.':
+            s.energy<ore.energy?'Vigor insuficiente':'';
+          if(!reason&&s.pack){
+            const loot=miningYield(s,n,ore);
+            if(Object.keys(loot).length&&!(globalThis.Mochila||require('./mochila.js')).fitsItems(s,loot))
+              reason='Libere espaço na mochila para o material extraído.';
+          }
           const dx=(n.x-s.x)*caveWidth,dy=(n.y-s.y)*caveHeight;
           const sector=['leste','sudeste','sul','sudoeste','oeste','noroeste','norte','nordeste'][(Math.round(Math.atan2(dy,dx)*4/Math.PI)+8)%8];
           const steps=Math.round(Math.hypot(dx,dy)/caveTilePixels);
           const position=steps?sector+' · '+steps+(steps===1?' bloco':' blocos'):'aqui';
-          rows.push(A('mine:'+n.id,ore.name,position+' · '+n.remaining+(n.remaining===1?' golpe restante':' golpes restantes')+' · ferramenta grau '+ore.tier+' · '+ore.energy+' de vigor',n.remaining===0?'Veio esgotado':a.pick<ore.tier-1?'Exige pelo menos picareta grau '+(ore.tier-1):s.energy<ore.energy?'Vigor insuficiente':full?'Libere espaço na mochila para o material extraído.':''));
+          const cost=auxiliary&&!reason?'Retirar 1 pedra · minério preservado':hits+(hits===1?' golpe restante':' golpes restantes');
+          rows.push(A('mine:'+n.id,ore.name,position+' · '+cost+' · ferramenta grau '+ore.tier+' · '+ore.energy+' de vigor',reason));
         }
         const cache=f.sites.find(p=>p.kind==='treasure'),reward=chestSupplies(s,f);
         const risk=['','Risco baixo','Risco médio','Risco alto'][reward.tier];
@@ -3504,7 +3557,13 @@
         return rows;
       }
       case 'services':case 'workshop':{
-        rows.push(A('pick','Melhorar picareta · grau '+Math.min(6,a.pick+1),'20 moedas e 2 pedras',a.pick>=6?'Grau máximo':s.gold<20||!(s.bag.item_material_stone>=2)?'Requer 20 moedas e 2 pedras':''));
+        const upgrade=pickUpgrades[a.pick+1];
+        const bonus='Um golpe a menos em veios intactos de três golpes ou mais.';
+        if(upgrade){
+          const {gold,item,count}=upgrade,cost=gold+' moedas e '+count+' × '+oreNames[item];
+          rows.push(A('pick','Melhorar picareta · grau '+(a.pick+1),cost+(a.pick===5?' · Opcional. '+bonus:''),
+            s.gold>=gold&&s.bag[item]>=count?'':'Requer '+cost));
+        }else rows.push(A('pick','Picareta · grau '+a.pick,bonus,'Grau máximo'));
         const rank=a.ranks.crafting_capstone_master_artisan||0;
         if(rank>0){
           rows.push(A('forge:quality','Forja Viva · qualidade','Aplicar à próxima receita elegível',a.forgeDay===s.day?'Já usada hoje':''));
@@ -3559,7 +3618,7 @@
         if(a.confluence?.until>a.clock)rows.push((a.variants.magic==='anya'?'Semente de Anya · cura ou barreira':'Semente de Senya · magia ofensiva')+' · '+Math.ceil(a.confluence.until-a.clock)+' s');
         return rows;
       }
-      case 'mine':return ['Picareta grau '+a.pick+' · um grau abaixo do veio rende pedra e preserva o veio.'];
+      case 'mine':return ['Picareta grau '+a.pick+' · '+(a.pick>=6?'Um golpe a menos em veios intactos de três golpes ou mais.':'Um grau abaixo permite retirar uma pedra por veio a cada incursão, sem gastar o minério.')];
       case 'ascent':case 'descent':return ['Andar '+a.floor+' · '+a.checkpoints.length+' marcos descobertos.'];
       case 'shrine':return ['Ato '+a.chapter+' · '+(a.fragments.map(id=>names[id]).join(' / ')||'Fonte adormecida'),a.ending?endings[a.ending][1]:'Fragmentos guardados: '+(a.carried.map(id=>names[id]).join(', ')||'nenhum')];
       case 'skills':return [a.points+' pontos disponíveis · '+trees[a.tree]+' · grau '+treeTier(a,a.tree),'Atalhos: '+a.slots.map((id,i)=>(i+1)+' '+(D.skills[id]?.name||'—')).join(' / ')];
@@ -4007,12 +4066,15 @@
         return a.dead?'Você caiu. Escolha seu retorno.':'Fôlego recuperado.'+(damage?' Reação do inimigo: −'+damage+' PV.':'');
       }
       case 'mine':{
-        const n=floorState(s).nodes.find(n=>n.id===arg),ore=D.ores[n.type];s.energy-=ore.energy;
+        const f=floorState(s),n=f.nodes.find(n=>n.id===arg),ore=D.ores[n.type];s.energy-=ore.energy;
         effect(s,'mine',s,n);
         const loot=miningYield(s,n,ore);
         for(const [id,count] of entries(loot))add(s,id,count);
-        if(a.pick<ore.tier)return 'Pedra recuperada. O veio exige picareta grau '+ore.tier+'.';
-        n.remaining=Math.max(0,n.remaining-1);
+        if(a.pick<ore.tier){
+          (f.pedrasRetiradas??=[]).push(n.id);
+          return 'Pedra recuperada. O veio exige picareta grau '+ore.tier+'.';
+        }
+        n.remaining=hitsLeft(s,n,ore)-1;
         if(n.remaining>0)return ore.name+(n.remaining===1?' · falta 1 golpe.':' · faltam '+n.remaining+' golpes.');
         rewardXp(s,5);return 'Veio extraído · '+itemName(ore.item);
       }
@@ -4030,7 +4092,7 @@
         return 'Baú aberto · '+suppliesText(coins,items)+'.';
       }
       case 'up':if(a.floor>1)return go(s,a.floor-1,caveFloor.patamar('descent'));
-      case 'surface':globalThis.Mochila?.cancelUse?.(s);delete a.grimCasts;delete a.grimPair;cancelSwings(a);cancelSpell(s);a.charge=null;a.chargingSkill=null;a.zone=null;s.scene='farm';s.x=.50;s.y=.6;a.target=null;return 'Você retornou à fazenda.';
+      case 'surface':globalThis.Mochila?.cancelUse?.(s);delete a.grimCasts;delete a.grimPair;cancelSwings(a);cancelSpell(s);a.charge=null;a.chargingSkill=null;a.zone=null;land(s,'mine');a.target=null;return 'Você retornou à fazenda.';
       case 'down':return go(s,a.floor+1,caveFloor.patamar('ascent'));
       case 'check':return go(s,Number(arg));
       case 'recover':return recover(s);
@@ -4041,7 +4103,7 @@
       }
       case 'respawn':{
         a.run++;a.visited={};a.floor=1;a.target=null;a.dead=false;a.grace=a.clock+3;s.hp=maxHP(a);s.energy=maxEnergy(a);s.mana=maxMana(a);
-        s.scene='town';s.x=.5;s.y=.60;return 'Você despertou na Fonte de Anya. Seus marcos sobreviveram.';
+        land(s,'anya');return 'Você despertou na Fonte de Anya. Seus marcos sobreviveram.';
       }
       case 'integrate':{
         a.carried=a.carried.filter(x=>x!==arg);a.fragments.push(arg);a.points++;a.chapter=Math.min(5,a.fragments.length+1);
@@ -4149,7 +4211,11 @@
       case 'spell':a.spell=arg;return D.spells[arg].name+' preparada.';
       case 'bestiaryFilter':a.filter=a.filter==='all'?'known':'all';return 'Filtro atualizado.';
       case 'entry':a.chosenBestiary=arg;return D.enemies[arg].name;
-      case 'pick':s.gold-=20;s.bag.item_material_stone-=2;a.pick++;return 'Picareta grau '+a.pick+'.';
+      case 'pick':{
+        const {gold,item,count}=pickUpgrades[a.pick+1];
+        s.gold-=gold;s.bag[item]-=count;provenance.changed(s.bag,item);
+        a.pick++;return 'Picareta grau '+a.pick+'.';
+      }
       case 'armsPage':{
         const pages=Math.ceil(saleArms(s).length/4);
         a.shopPage=((a.shopPage||0)+1)%pages;return 'Arsenal · página '+(a.shopPage+1);
@@ -4256,7 +4322,26 @@
       return forward.sort((a,b)=>dist(s,a)-dist(s,b))[0]||freeAim(s,range/1280);
     }
   };
-  const api={recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
+  // Pés no lado transitável da soleira. A praça de Kanthor não é a fonte rural de Anya.
+  const arrivals={
+    cave:['cave',.5,.6,'up'], // arrive calcula o patamar livre no andar carregado.
+    town:['town',.505,.848,'up'],
+    farm:['farm',1336/1500,.446,'left'],
+    mine:['farm',348/1500,152/1000,'down'],
+    anya:['farm',255/1500,460/1000,'down']
+  };
+  function land(s,destination){
+    const [scene,x,y,facing]=arrivals[destination];
+    Object.assign(s,{scene,x,y,house:null});
+    const v=s.village;
+    if(v){
+      delete v.anexo;delete v.inGreenhouse;delete v.returnPose;
+      v.room=null;v.door=null;v.activeCounter=null;v.farmArea='farm';v.glassRoom=0;
+      if(v.home)v.home.roomId='ground';
+    }
+    return {x,y,facing};
+  }
+  const api={land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
     companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
   api.aimable=grimApi.foes;
   api.aimLanding=(s,axis,range)=>{
@@ -4269,7 +4354,7 @@
     const move=namedMoves[id]||D.enemyActions[id]||(id==='blackstoneBurst'?blackstoneBurst:null);
     if(move)return {kind:move.kind,element:move.element,projectiles:move.projectiles};
   };
-  Object.assign(api,{attributePoints,startFestival,leaveFestival,weaponTargetInReach,holdGuard,endGuard,guardActive});globalThis.Aventura=api;
+  Object.assign(api,{acceptPreview,previewFloor,attributePoints,startFestival,leaveFestival,weaponTargetInReach,holdGuard,endGuard,guardActive});globalThis.Aventura=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();
 

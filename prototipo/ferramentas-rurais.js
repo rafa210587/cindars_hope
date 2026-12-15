@@ -49,8 +49,9 @@
     if(!tools.includes(id)||!level(tier)||tier!==(v.tools?.[id]??0)+1||!['ore','full'].includes(mode))return {reason:'Nível indisponível.'};
     const row=catalog[tier],order=v.tools?.order||v.lunar?.order;
     const reason=order?'Dagna está trabalhando até o dia '+order.ready+'.':'';
-    const benefit=id==='axe'?row.vigor+' vigor por corte'+(tier===4?' · envio ao baú':''):
-      (id==='water'?row.capacity+' cargas · ':'')+row.shape;
+    const prior=catalog[tier-1];
+    const benefit=id==='axe'?prior.vigor+' → '+row.vigor+' vigor por corte'+(tier===4?' · envio ao baú':''):
+      (id==='water'?prior.capacity+' → '+row.capacity+' cargas · ':'')+prior.shape+' → '+row.shape;
     return {reason,...price(row,mode),id,tier,benefit,name:terrain().tools[id]+' · '+row.name,nights:row.nights};
   }
   function actions(s){

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101e1c">
+<title>Atlas lunar · Cindar’s Hope</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="atlas-lunar.css">
+<body>
+<header><nav><a href="index.html" class="brand"><span>✧</span> Cindar’s Hope</a><a href="evidencia/safras.html">Livro de safras ↗</a></nav></header>
+<main>
+  <div class="intro">
+    <div><small>Dornécia &nbsp; / &nbsp; Vaalara</small><h1>Atlas lunar</h1></div>
+    <div class="location">
+      <button id="prev" aria-label="Lugar anterior">‹</button>
+      <select id="place" aria-label="Lugar"></select>
+      <button id="next" aria-label="Próximo lugar">›</button>
+    </div>
+  </div>
+  <div class="layout">
+    <article>
+      <div id="stage">
+        <canvas id="right" aria-label="Paisagem B"></canvas>
+        <canvas id="left" aria-label="Paisagem A"></canvas>
+        <div id="line"><span>‹ ›</span></div>
+        <input id="split" type="range" min="0" max="100" value="50" aria-label="Divisor entre as duas paisagens">
+        <div class="tags"><span id="a"></span><span id="b"></span></div>
+        <div id="loading" role="status">Preparando a paisagem…</div>
+      </div>
+      <div class="bar">
+        <label><input type="checkbox" checked id="compare"> Comparar</label>
+        <span id="hint">Arraste o divisor</span>
+        <button id="link">Copiar link</button>
+        <button id="full" aria-label="Ampliar paisagem" title="Ampliar paisagem">⛶</button>
+      </div>
+      <div id="notes" aria-live="polite"></div>
+    </article>
+    <aside>
+      <div id="sides" class="choices"></div>
+      <h2>Estação</h2>
+      <div class="choices" id="season"></div>
+      <h2>Calendário lunar</h2>
+      <div id="moon" class="choices"></div>
+      <div class="pair">
+        <label>Hora<select id="hour"></select></label>
+        <label>Clima<select id="weather"></select></label>
+      </div>
+    </aside>
+  </div>
+  <nav class="examples" aria-label="Comparações prontas">
+    <small>Experimente</small>
+    <a href="?p=0&as=2&bs=2&am=1&bm=3">Praça · Alihana e Nyx</a>
+    <a href="?p=1&as=0&bs=3&am=0&bm=0&ah=11&bh=11&bw=4">Canteiros · Semeio e Gelo</a>
+    <a href="?p=3&as=1&bs=1&am=2&bm=4">Lago · Senya e Convergência</a>
+    <a href="?p=2&as=2&bs=2&am=3&bm=3&ah=11&bh=21">Mina · Dia e noite</a>
+  </nav>
+  <footer><span>Prévia animada · Sem alterações na campanha</span><span>O luar aparece das 18h às 6h. O clima é livre nesta prévia.</span></footer>
+</main>
+<script src="atlas-lunar.js?v=2&v20=1"></script>
+</body></html>

@@ -18,6 +18,14 @@ function unlock(s,npc){
 }
 const act=(s,id)=>V.act(s,'v:'+id),opt=(s,id)=>V.actions(s,id.split(':')[0]).find(a=>a.id==='v:'+id);
 const favor=npc=>'residents:favor:'+npc;
+test('remessa expressa de Pip só reduz a procura a partir de amanhã',()=>{
+  const s=unlock(fresh(),'npc_pip'),id='item_crop_wheat';
+  s.village.shipment[id]=24;meet(s,'npc_pip');
+  act(s,favor('npc_pip'));
+  assert.deepEqual(s.village.cropSales,[{day:1,sold:{[id]:24}}]);
+  assert.equal(DemandaRural.quote(s,id).discount,0);
+  s.day++;assert.equal(DemandaRural.quote(s,id).discount,5);
+});
 function charge(s,id){const gold=s.gold;act(s,id);return gold-s.gold;}
 function rejected(s,id){const state=JSON.stringify([s.gold,s.bag,s.village.daily]);act(s,id);assert.equal(JSON.stringify([s.gold,s.bag,s.village.daily]),state);}
 const dailyCases={
@@ -27,7 +35,14 @@ const dailyCases={
   gruta:[s=>{s.hunger=1;},s=>{assert.ok(s.bag.item_consumable_food_hearty_omelette);M.act(s,'pack:food:item_consumable_food_hearty_omelette');assert.ok(s.hunger>1);}],
   dagna:[s=>{s.adv.visited={'1-9':{depth:9,nodes:[{remaining:2}]},'1-14':{depth:14,nodes:[{remaining:0}]},'2-26':{depth:26,nodes:[{remaining:5}]}};},s=>assert.equal(s.village.oreHint,9)],
   corvus:[s=>{s.adv.barrier=0;},s=>assert.equal(s.adv.barrier,15)],
-  gurd:[s=>{s.village.resourceUses=10;},s=>{assert.equal(s.village.resourceUses,7);for(let n=0;n<4;n++)act(s,'forest:wood');assert.equal(s.village.resourceUses,10);assert.equal(s.bag.item_material_wood,6);}],
+  gurd:[s=>{s.village.resourceUses=10;},s=>{
+    assert.equal(s.village.resourceUses,7);
+    act(s,'forest:wood');act(s,'forest:wood');
+    const energy=s.energy;
+    act(s,'forest:wood');
+    assert.equal(s.energy,energy);assert.equal(s.village.resourceUses,9);assert.equal(s.bag.item_material_wood,4);
+    act(s,'forest:forage');assert.equal(s.village.resourceUses,10);assert.equal(s.bag.item_material_fiber,1);
+  }],
   pip:[s=>{s.gold=0;s.village.shipment.item_crop_wheat=3;s.village.flags.registry=true;},s=>{assert.equal(s.gold,33);assert.equal(s.village.sales,3);act(s,'bed:sleep');assert.equal(s.gold,33);}],
   alaric:[()=>{},s=>{
     assert.equal(s.adv.patrolNextTrap,true);s.scene='cave';
@@ -45,7 +60,7 @@ const dailyCases={
   liora:[s=>{s.energy=s.mana=2;},s=>{assert.equal(s.energy,27);assert.equal(s.mana,27);}],
   orlan:[s=>{s.hp=1;},s=>{assert.equal(s.day,2);assert.equal(s.hp,A.limits(s).hp);assert.equal(s.gold,1000);}],
   savra:[s=>{s.bag.item_material_rot_gland=1;s.adv.dot={end:10,status:'poison'};},s=>{assert.ok(!s.bag.item_material_rot_gland);M.act(s,'pack:food:item_consumable_potion_antidote');assert.ok(!s.adv.dot);}],
-  maelor:[s=>{s.day=7;s.hour=21;},s=>assert.ok(s.village.flags.nyx)]
+  maelor:[s=>{s.day=21;s.hour=21;},s=>assert.ok(s.village.flags.nyx)]
 };
 for(const [name,[setup,verify]] of Object.entries(dailyCases)){
   const npc='npc_'+name;

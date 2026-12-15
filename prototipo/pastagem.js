@@ -2,6 +2,10 @@
 (()=>{
   'use strict';
   const steps=[[0,-24],[32,0],[0,24],[-32,0]];
+  function nights(day){
+    const phase=(globalThis.CicloLunar||require('./ciclo-lunar.js')).phase(day);
+    return (day-1)%112<84&&phase.moon==='alihana'&&phase.strength>=2?1:2;
+  }
   const gate=(x,y)=>y===528&&(x===256||x===288);
   const meadow=(x,y)=>y===624&&(x===224||x===352);
   const valid=(x,y)=>x>=192&&x<=352&&y>=480&&y<=528&&x%32===0&&y%24===0;
@@ -87,7 +91,7 @@
         return result('Escolha uma das duas clareiras do pasto ou uma célula cercada.');
       const p=grass(s).find(p=>p.x===x&&p.y===y);
       if(p)return result(p.ready<=s.day?'Capim maduro · 1 porção disponível.':'Capim baixo · cresce em '+(p.ready-s.day)+' dia(s).');
-      return result('','Semear capim · 2 noites para crescer e rebrotar · 1 porção do celeiro.');
+      return result('',nights(s.day)===1?'Alihana · semeie hoje para servir amanhã.':'Capim · 1 porção a cada 2 noites fora do Gelo · 4 touceiras por vaca, 2 por cabra ou ovelha.');
     }
     if(!valid(x,y))return result('Amplie pelo lado norte do pasto do celeiro.');
     const {remove,after,added}=change(s,x,y);
@@ -107,42 +111,52 @@
   function apply(s,tool,x,y){
     const p=s.village.paddock??={cells:[],grass:[]};
     if(tool==='grass'){
-      p.grass.push({x,y,ready:s.day+2});
-      return 'Capim semeado · primeira porção no dia '+(s.day+2)+'.';
+      const ready=s.day+nights(s.day);
+      p.grass.push({x,y,ready});
+      return 'Capim semeado · cresce no dia '+ready+'.'+((ready-1)%112>=84?' Sem pastejo no Gelo.':'');
     }
     const {remove,next}=change(s,x,y);
     p.cells=next;
     if(remove)p.grass=p.grass.filter(g=>g.x!==x||g.y!==y);
     return remove?'Cerca recuada.':'Pasto ampliado · semeie capim no novo trecho.';
   }
+  // Uma porção de forragem é uma touceira inteira ou um fardo do silo.
+  const portions=id=>({animal_cow:2,animal_goat:1,animal_sheep:1})[id.split('#')[0]]||0;
+  const rations=id=>({animal_cow:3,animal_pig:3,animal_goat:2,animal_sheep:2,animal_duck:2})[id.split('#')[0]]||1;
+  // O contrato cobre o grupo cadastrado. Saves anteriores ao cadastro de UIDs mantêm o prazo.
+  const boarded=(v,id,day)=>v.pastureUntil>=day+1&&(v.hay?.eiranUid==null||v.herd[id]?.uid<=v.hay.eiranUid);
   function meals(s,day){
     if((day-1)%112>=84)return new Map();
     const available=grass(s).filter(p=>p.ready<=day).sort((a,b)=>a.ready-b.ready);
     const served=new Map();
-    if(!available.length||s.village.pastureUntil>=day+1)return served;
+    if(!available.length)return served;
     const ids=Object.keys(s.village.herd).filter(id=>/^animal_(cow|goat|sheep)(#|$)/.test(id));
     for(let i=0;i<ids.length&&available.length;i++){
       const id=ids[(i+day)%ids.length];
-      if(s.village.herd[id].fed!==day)served.set(id,available.shift());
+      const n=portions(id);
+      if(!boarded(s.village,id,day)&&s.village.herd[id].fed!==day&&available.length>=n)served.set(id,available.splice(0,n));
     }
     return served;
   }
   function covered(s,id){
-    return s.village.pastureUntil>=s.day+1||meals(s,s.day).has(id);
+    if(s.village.hay&&(s.village.hay.reserved||s.village.hay.auto)&&globalThis.ReservaFeno)
+      return globalThis.ReservaFeno.plan(s).meals.has(id);
+    return boarded(s.village,id,s.day)||meals(s,s.day).has(id);
   }
   function dawn(s){
     const p=s.village.paddock;
     if(!p?.grass.length)return new Set();
     if(p.lastDawn===s.day)return new Set(p.served);
     const served=meals(s,s.day-1);
-    for(const g of served.values())g.ready=s.day+1;
+    const ready=s.day-1+nights(s.day-1);
+    for(const bundle of served.values())for(const g of bundle)g.ready=ready;
     p.lastDawn=s.day;p.served=[...served.keys()];
     return new Set(p.served);
   }
   function route(s,id,slot){
     const {paths}=geometry(cells(s));
     const p=meals(s,s.day).get(id);
-    if(p)return paths.get(key(p.x,p.y))||[p];
+    if(p)return paths.get(key(p[0].x,p[0].y))||[p[0]];
     if(!paths.size)return [];
     return [...paths.values()][slot%paths.size];
   }
@@ -166,6 +180,7 @@
         if(!(i%5))rect('#abba47',u+1,v-1,1,2);
       }
     }
+    const silver=nights(s.day)===1;
     for(const {x,y,ready} of grass(s)){
       const tall=ready<=s.day;
       for(let i=0;i<20;i++){
@@ -177,7 +192,11 @@
         rect('#769426',u-1,v-h+3,2,h-2);
         rect('#aec735',u+1,v-h,1,h-1);
         rect('#cad351',u+lean+1,v-h-1,1,2);
-        if(tall&&i%3===0)rect('#f4d36b',u+lean,v-h-3,2,3);
+        if(tall&&i%3===0)rect(silver?'#c2ecf7':'#f4d36b',u+lean,v-h-3,2,3);
+        if(silver&&i%5===0){
+          const phase=(t*.55+i*.13+x*.017)%1;
+          rect('#edffff',u+Math.sin(phase*6)*2,v-h-2-phase*9,1,2);
+        }
       }
     }
     const posts=new Set();
@@ -209,7 +228,7 @@
     }
     ctx.restore();
   }
-  const api={preview,apply,dawn,meals,covered,contains,blocked,opening,revision,route,outline,draw};
+  const api={preview,apply,dawn,nights,meals,portions,rations,boarded,covered,contains,blocked,opening,revision,route,outline,draw};
   globalThis.Pastagem=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

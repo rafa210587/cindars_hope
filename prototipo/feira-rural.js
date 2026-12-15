@@ -2,14 +2,15 @@
  'use strict';
  const D=globalThis.AldeiaDados||require('./aldeia-dados.js'),P=globalThis.Procedencia||require('./procedencia.js');
  const catalog={
+   bells:['Renko','item_crop_sunbell',4,20],peppers:['Estalagem','item_crop_sunpepper',4,33],pumpkins:['Pip','item_crop_vale_pumpkin',4,49],frost:['Estalagem','item_crop_frost_turnip',4,20],
    renko:['Renko','item_crop_wheat',6,12],pip:['Pip','item_crop_carrot',4,16],inn:['Estalagem','item_crop_frost_turnip',4,18],
    eiran:['Eiran','item_animal_egg',4,12],cheese:['Estalagem','item_consumable_food_goat_cheese',2,125],hess:['Hess','item_artisan_wool_cloth',2,110]};
  const events={7:'Plantio',21:'Caravana',63:'Colheita',112:'Ano Novo'};
- const clients={renko:'renko',pip:'pip',inn:'orlan',eiran:'eiran',cheese:'orlan',hess:'hess'};
+ const clients={bells:'renko',peppers:'orlan',pumpkins:'pip',frost:'orlan',renko:'renko',pip:'pip',inn:'orlan',eiran:'eiran',cheese:'orlan',hess:'hess'};
  const decor={crest:'Brasão da propriedade',scarecrow:'Espantalho de festa',tile:'Ladrilho de colheita'};
  const selection=new WeakMap();
  const day=d=>(d-1)%112+1,year=d=>Math.ceil(d/112),week=d=>Math.ceil(d/7);
- const grade=k=>k.endsWith('_gold')?10:/_(silver|premium)$/.test(k)?5:0,base=k=>k.replace(/_(gold|silver|premium)$/,'');
+ const grade=k=>/_(gold|senya[23])$/.test(k)?10:/_(silver|premium|senya1)$/.test(k)?5:0,base=k=>k.replace(/_(gold|silver|premium|senya[123])$/,'');
  const family=k=>k.includes('honey')?'Mel':k.startsWith('item_crop_')?'Campo':k.startsWith('item_fruit_')?'Pomar':k.startsWith('item_animal_')&&k!=='item_animal_feed'?'Animal':/^item_artisan_|goat_cheese|vale_wine/.test(k)?'Artesanato':'';
  const client=id=>id.replace(/Quality$/,'');
  function offer(id){
@@ -22,7 +23,7 @@
    return n>=12||n>=6&&Object.keys(f.awards).length>=2;
  }
  function offers(s,w){
-   const v=s.village,main=['renko','renko','pip','inn'][Math.floor(((w-1)%16)/4)],other=[];
+   const v=s.village,main=(w%4===3?['bells','peppers','pumpkins','frost']:['renko','renko','pip','inn'])[Math.floor(((w-1)%16)/4)],other=[];
    const herd=kind=>Object.keys(v.herd).some(k=>k.split('#')[0]==='animal_'+kind);
    if(herd('chicken')||eligibleLots(s,'item_animal_egg')>=4)other.push('eiran');
    if(eligibleLots(s,'item_consumable_food_goat_cheese')>=2||v.homesBuilt.includes('cheese')&&(herd('goat')||s.bag.item_animal_goat_milk>=2))other.push('cheese');
@@ -93,6 +94,15 @@
  function actions(s){
    const f=s.village.fair,out=[],o=f.offers.find(k=>k.id===f.chosen);
    const opt=(key,label,detail,disabled,run)=>out.push({id:'v:ruralOrders:'+key,label,detail,disabled,run});
+   if(f.mutationWeek!==f.week)for(const k of Object.keys(s.bag)){
+     if(!/^item_crop_.*_senya[123]$/.test(k)||!eligibleLots(s,k))continue;
+     const price=D.items[k].value+15;
+     opt('senya:'+k,'Maelor · '+Aldeia.label(k),'Entregar 1 por '+price+' ouro · um exemplar por semana','',()=>{
+       consume(s,k,1);s.gold+=price;f.mutationWeek=f.week;
+       const p=page(f,s.day);p.received+=price;p.bonus+=15;p.orders++;
+       return 'Maelor recebeu o exemplar de Senya.';
+     });
+   }
    if(!f.locked&&f.paid!==f.week){
      if(!f.chosen)for(const a of f.offers)opt('accept:'+a.id,'Aceitar · '+a.name+' · '+((a.minimum?D.items[a.item+'_silver'].value:a.price)*a.qty+a.bonus)+' ouro'+(a.minimum?' ou mais':''),a.qty+' × '+Aldeia.label(a.item)+(a.minimum?' · prata ou superior':' · comum ou superior')+' · prêmio '+a.bonus+' · até D'+f.week*7,'',()=>{f.chosen=a.id;return 'Encomenda aceita.';});
      if(o){
@@ -134,7 +144,7 @@
        const next={day:d,items:[...items,k]};
        opt('exhibit:'+k,event+' · doar '+Aldeia.label(k),'1 unidade · projeção '+score(next)+'/90 · vale '+(Aldeia.shipmentQuote(s,k,1)?.added||0)+' ouro','',()=>{f.donation=k;return 'Confirme a doação.';});
        if(f.donation===k){
-         const last=mode===63&&family(k)==='Campo'&&grade(k)===10&&Object.keys(s.bag).reduce((n,x)=>n+(family(x)==='Campo'&&grade(x)===10?s.bag[x]:0),0)===1;
+         const last=mode===63&&family(k)==='Campo'&&k.endsWith('_gold')&&Object.keys(s.bag).reduce((n,x)=>n+(family(x)==='Campo'&&x.endsWith('_gold')?s.bag[x]:0),0)===1;
          opt('donate','Confirmar doação · '+Aldeia.label(k),(last?'Última colheita dourada da missão! ':'')+'Doar 1 · perde '+(Aldeia.shipmentQuote(s,k,1)?.added||0)+' ouro em remessa.','',()=>{consume(s,k,1);f.entry=next;delete f.donation;return 'Mostruário atualizado.';});
          opt('keep','Cancelar doação','Guardar o item na mochila','',()=>{delete f.donation;return 'Item preservado.';});
        }
@@ -180,7 +190,7 @@
        const pic=el('img','',row);pic.src='retratos/'+file;pic.alt=D.people['npc_'+npc].name;
        pic.style.cssText='width:54px;height:60px;object-fit:cover;object-position:top;border-radius:5px;image-rendering:pixelated';
      }
-     const key=f.preview||[o.item,o.item+'_silver',o.item+'_premium',o.item+'_gold'].find(k=>grade(k)>=(o.minimum||0)&&eligibleLots(s,k)>=o.qty)||(o.minimum?o.item+'_silver':o.item);
+     const key=f.preview||[o.item,o.item+'_silver',o.item+'_premium',o.item+'_gold',o.item+'_senya1',o.item+'_senya2',o.item+'_senya3'].find(k=>grade(k)>=(o.minimum||0)&&eligibleLots(s,k)>=o.qty)||(o.minimum?o.item+'_silver':o.item);
      const left=f.week*7-s.day+1;
      const data=el('div','',row);
      el('strong',o.name+' · '+(left===1?'último dia':left+' dias'),data);
@@ -192,7 +202,7 @@
  const nat=n=>Number.isSafeInteger(n)&&n>=0;
  function valid(v){
    const f=v.fair;if(f===undefined)return true;
-   if(!f||!nat(f.week)||!f.week||!nat(f.paid)||f.paid>f.week||!Array.isArray(f.offers)||!f.offers.length||f.offers.length>2||
+   if(!f||f.mutationWeek!==undefined&&(!nat(f.mutationWeek)||f.mutationWeek>f.week)||!nat(f.week)||!f.week||!nat(f.paid)||f.paid>f.week||!Array.isArray(f.offers)||!f.offers.length||f.offers.length>2||
      !f.offers.every(o=>o&&typeof o.id==='string'&&Object.hasOwn(catalog,client(o.id))&&
        (!o.id.endsWith('Quality')?o.minimum===undefined:f.week>16&&!!D.items[o.item+'_silver'])&&
        Object.entries(offer(o.id)).every(([k,n])=>o[k]===n))||

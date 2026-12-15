@@ -79,6 +79,7 @@
     return !!(crop&&globalThis.Aldeia?.knownItem(crop[1]));
   }
   function validLand(v){
+    if(v.outcrops!=null&&!(globalThis.Afloramentos||require('./afloramentos.js')).valid(v.outcrops))return false;
     const seen=new Set();
     function cell(p){
       if(record(p)&&p.area==='south'){
@@ -96,6 +97,10 @@
     if(v.orchard!=null&&(!record(v.orchard)||!Object.entries(v.orchard).every(([id,t])=>
       record(t)&&(id.startsWith('muda-')?cell(t)&&id==='muda-'+t.x+'-'+t.y&&positive(t.planted):
         t.removed===true||positive(t.ready)))))return false;
+    if(v.treeSeed!=null&&(!Number.isInteger(v.treeSeed)||v.treeSeed<0||v.treeSeed>0xffffffff))return false;
+    if(v.treeHarvest!=null&&(!record(v.treeHarvest)||!Object.entries(v.treeHarvest).every(([id,n])=>
+      /^(?:(?:pinheiro|macieira)-[a-z-]+|(?:muda|farm|south)-\d+-\d+)$/.test(id)&&positive(n))))return false;
+    if(v.daily?.looseWood!=null&&![0,1,2].includes(v.daily.looseWood))return false;
     const pasture=v.paddock;
     if(pasture!=null){
       if(!record(pasture)||!Array.isArray(pasture.cells)||!Array.isArray(pasture.grass)||
@@ -109,6 +114,7 @@
   function validInventory(s,loading=false){
     const v=s.village||{},a=s.adv||{};
     if(v.landVersion===1&&!validLand(v))return false;
+    if(!(globalThis.DemandaRural||require('./demanda-rural.js')).valid(v))return false;
     if(v.tools&&!(globalThis.GestaoFazenda||require('./gestao-fazenda.js')).valid(v))return false;
     if(v.party!=null||v.outfits!=null){
       const party=v.party??[],outfits=v.outfits??{};
@@ -224,7 +230,7 @@
         }
         if(s.adv&&s.energy<fromEnergy){
           const rules=globalThis.AventuraDados.surfaceStamina;
-          const field=s.scene==='farm'&&/^v:(plots|stroke|land|crops):/.test(id);
+          const field=s.scene==='farm'&&/^v:(plots|stroke|land|crops|animals:feed):/.test(id);
           s.adv.surfaceVigorReady=Math.max(s.adv.surfaceVigorReady||0,s.adv.clock+(field?(rules.fieldDelay??rules.delay):rules.delay));
         }
         if(s.village?.lunar&&s.energy<fromEnergy&&fromDay===s.day)s.village.lunar.work=s.day;

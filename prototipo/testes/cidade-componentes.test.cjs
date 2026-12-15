@@ -5,6 +5,28 @@ const pecas=require('../cidade-componentes.js');
 const enderecos=require('../enderecos-cidade.js');
 const tela={left:0,top:0,right:1536,bottom:1024};
 const imagem=src=>({src});
+test('vento desenha as faixas contíguas sem repetir a textura completa',()=>{
+  const vento=require('../vento-cidade');
+  let vistos=0;
+  for(const a of pecas.atores(tela,imagem)){
+    const c=a.componente;
+    if(!vento.perfis[c.tipo])continue;
+    const calls=[],ctx={save(){},restore(){},transform(){},drawImage(...args){calls.push(args);}};
+    a.draw(ctx);
+    const [,u,v,w,h,x,y,width,height]=calls.pop();
+    vento.desenhar(ctx,c,a.draw,1.2,1536/1250,1024/833,a.faixa);
+    calls.sort((a,b)=>a[2]-b[2]);
+    let source=v,dest=y;
+    for(const [,sx,sy,sw,sh,dx,dy,dw,dh] of calls){
+      assert.deepEqual([sx,sw,dx,dw],[u,w,x,width]);
+      assert.ok(Math.abs(sy-source)<1e-6&&Math.abs(dy-dest)<1e-6,c.id);
+      source+=sh;dest+=dh;
+    }
+    assert.ok(Math.abs(source-v-h)<1e-6&&Math.abs(dest-y-height)<1e-6,c.id);
+    vistos++;
+  }
+  assert.ok(vistos>0);
+});
 test('as duas oficinas seguem o contorno novo no inspetor, na porta e na base de colisão',()=>{
   for(const [x,y,id] of [[407,287,'predio-padaria'],[813,316,'predio-alquimia'],
     [451,361,'porta-Bakery'],[846,396,'porta-AlchemyLab']])assert.equal(pecas.at(x,y).id,id);

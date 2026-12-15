@@ -8,13 +8,65 @@
   const grove=['pinheiro-leste','macieira-oeste','macieira-centro'];
   // O primeiro corte equivale ao custo da muda (4 madeiras de 3). A margem vem das rebrotas.
   const DAYS=7,WOOD=4,PRICE=12,scale=1536/1500;
+  // A data do plantio fixa o prazo. A rebrota de um toco já tem a própria data.
+  function nights(day,base=DAYS){
+    const phase=(globalThis.CicloLunar||require('./ciclo-lunar.js')).phase(day);
+    return phase.moon==='alihana'&&phase.strength>=2?base-1:base;
+  }
+  function spark(g,t,x,y){
+    const u=(t*.68+x*.017)%1;
+    const dx=Math.round(7*Math.sin(u*6.28)),dy=-Math.round(u*13);
+    rect(g,'#77cce9',dx-1,dy+y,3,1);
+    rect(g,'#77cce9',dx,dy+y-1,1,3);
+    rect(g,'#ebffff',dx,dy+y,1,1);
+  }
+  const cone='item_tree_pinecone',appleSeed='item_tree_apple_seed',wood='item_material_wood';
+  const pack=()=>globalThis.Mochila||require('./mochila.js');
+  const origin=()=>globalThis.Procedencia||require('./procedencia.js');
   const cache=new WeakMap(),falls=new WeakMap();
   let serial=0;
-  function init(s){
+  function init(s,fresh=false){
     const v=s.village;
     // Os três dias de rebrota legados continuam sendo a fonte de verdade.
     v.trees??=[0,0,0];
     v.orchard??={};
+    v.treeHarvest??={};
+    // Um save antigo sem semente deve repetir o mesmo resultado mesmo antes de ser salvo novamente.
+    v.treeSeed??=fresh&&globalThis.crypto?.getRandomValues?globalThis.crypto.getRandomValues(new Uint32Array(1))[0]:0;
+  }
+  function axeCost(s){
+    const tier=s.village.tools?.axe||0;
+    return (globalThis.FerramentasRurais||require('./ferramentas-rurais.js')).catalog[tier].vigor;
+  }
+  function destination(s){
+    if(pack().roomFor(s,wood)>=WOOD)return {};
+    const v=s.village,limit=(globalThis.BauPilhas||require('./bau-pilhas.js')).capacity(s);
+    if(v.tools?.axe===4&&(v.chest[wood]||Object.keys(v.chest).length<limit))return {toChest:true};
+    return {reason:'Mochila cheia. Libere espaço para 4 madeiras.'};
+  }
+  // O índice do corte só avança quando a árvore cai. Não depende do horário nem da ordem das outras árvores.
+  function sample(seed,id,cycle){
+    let n=(seed^Math.imul(cycle,0x9e3779b1))>>>0;
+    for(const ch of id)n=Math.imul(n^ch.charCodeAt(0),0x01000193);
+    n=Math.imul(n^(n>>>16),0x7feb352d);
+    n=Math.imul(n^(n>>>15),0x846ca68b);
+    return ((n^(n>>>16))>>>0)/4294967296;
+  }
+  function reward(s,id,kind,toChest=false,quantity=WOOD){
+    if(kind!=='apple'&&kind!=='pine')return '';
+    const v=s.village,counts=v.treeHarvest,pine=kind==='pine';
+    const first=pine&&!Object.keys(counts).some(k=>k.startsWith('pinheiro-')||k.startsWith('muda-'));
+    const cycle=counts[id]=(counts[id]||0)+1;
+    if(!first&&sample(v.treeSeed,id,cycle)>=(pine ? .35 : .10))return '';
+    const item=pine?cone:appleSeed;
+    const fits=pack().fitsItems(s,toChest?{[item]:1}:{[wood]:quantity,[item]:1});
+    const dest=fits?s.bag:(s.deliveries??={});
+    dest[item]=(dest[item]||0)+1;origin().changed(dest,item);
+    return ' Encontrou 1 '+(pine?'pinha':'semente de maçã')+(fits?' na mochila.':' em Entregas (mochila cheia).');
+  }
+  function consume(s,id){
+    if(--s.bag[id]===0)delete s.bag[id];
+    origin().changed(s.bag,id);
   }
   function index(s){
     const v=s.village,days=v.trees,prev=cache.get(v);
@@ -26,7 +78,7 @@
       if(status?.removed){hidden.add(id);return;}
       const nativeStump=p?.tipo==='toco',ready=slot<0?status?.ready:days?.[slot];
       const age=s.day-status?.planted;
-      const stage=nativeStump||ready>s.day?'stump':age<3?'sprout':age<DAYS?'young':'adult';
+      const stage=nativeStump||ready>s.day?'stump':age<3?'sprout':age<DAYS&&age<nights(status.planted)?'young':'adult';
       const stump=stage==='stump';
       // Dimensionar pela base adulta desde a muda. O crescimento jamais prende o jogador.
       const rx=(stump?3:p?.rx||5)+8/2/scale,ry=(stump?1.5:p?.ry||3)+4/2/scale;
@@ -81,31 +133,41 @@
   function available(s){
     return index(s).groveTrees.findIndex(t=>t?.stage==='adult');
   }
-  function cut(s,t){
+  function cut(s,t,toChest,quantity){
     const v=s.village;
-    if(t.slot>=0)v.trees[t.slot]=s.day+DAYS;
-    else (v.orchard[t.id]??={}).ready=s.day+DAYS;
+    const ready=s.day+nights(s.day);
+    if(t.slot>=0)v.trees[t.slot]=ready;
+    else (v.orchard[t.id]??={}).ready=ready;
+    const apple=v.fruitTrees?.[t.id];
+    if(apple)Object.assign(apple,{ready,fruit:0,progress:0});
     cache.delete(v);
     const dir=s.x*1500>t.x?-1:1;
     falls.set(v,{t,dir,start:performance.now()/1000});
+    return reward(s,t.id,t.apple?'apple':/^pinheiro-|^muda-/.test(t.id)?'pine':'',toChest,quantity);
   }
-  function chop(s,i){
+  function chop(s,i,quantity=WOOD){
     init(s);
     const t=index(s).groveTrees[i];
     if(t?.stage!=='adult')return false;
-    cut(s,t);return true;
+    cut(s,t,false,quantity);return true;
   }
-  function preview(s,tool,x,y,free){
-    const plant=tool==='sapling',energy=plant?3:tool==='axe'?6:4,gold=plant?PRICE:0;
+  function fellFromMenu(s,i,toChest,addWood){
+    const t=index(s).groveTrees[i];
+    return apply(s,'axe',t.x,t.y,addWood,{toChest});
+  }
+  function preview(s,tool,x,y,free,item=''){
+    const plant=tool==='sapling',energy=plant?3:tool==='axe'?axeCost(s):4,gold=plant&&!item?PRICE:0;
     const result=(reason='',detail='')=>({reason,detail,energy,gold});
     if(plant){
+      if(item&&item!==cone)return result('Selecione uma muda válida.');
+      if(item&&!(s.bag[cone]>0))return result('Sem pinhas na mochila.');
       if(!(x>0&&x<1500&&y>0&&y<1000)||x%32||y%24)return result('Escolha uma célula da fazenda.');
       if(occupied(s,x,y))return result('Já há uma árvore ou um toco aqui.');
       if(index(s).all.some(t=>Math.abs(x-t.x)<48&&Math.abs(y-t.y)<36))return result('Reserve espaço para a copa adulta.');
       if(typeof free!=='function'||![[0,0],[-11,0],[11,0],[0,-7],[0,7]].every(([a,b])=>free(x+a,y+b)))
         return result('O pinheiro adulto precisa de chão livre.');
       if(Math.abs(s.x*1500-x)<10&&Math.abs(s.y*1000-y)<6)return result('Afaste-se um passo da muda.');
-      return result('','Comprar e plantar pinheiro · '+PRICE+' ouro · cresce em '+DAYS+' dias');
+      return result('',(item?'Plantar pinheiro · 1 pinha':'Comprar e plantar pinheiro · '+PRICE+' ouro')+' · cresce em '+nights(s.day)+' dias');
     }
     const t=nearest(s,x,y,tool);
     if(!t)return result(tool==='axe'?'Selecione uma árvore próxima.':'Selecione um toco.');
@@ -116,22 +178,26 @@
     }
     if(tool!=='axe')return result('Use o machado.');
     if(t.stage==='stump')return result(t.ready?'Toco · rebrotará no dia '+t.ready+'.':'Toco seco · use a pá.');
-    if(t.stage!=='adult')return result('Pinheiro em crescimento · corte no dia '+(s.day+DAYS-t.age)+'.');
-    return result('','Cortar '+(t.apple?'macieira':'árvore')+' · '+WOOD+' madeiras · rebrota em '+DAYS+' dias');
+    if(t.stage!=='adult')return result('Pinheiro em crescimento · corte no dia '+(s.day+nights(s.day-t.age)-t.age)+'.');
+    return result('','Cortar '+(t.apple?'macieira':'árvore')+' · '+WOOD+' madeiras · rebrota em '+nights(s.day)+' dias');
   }
   // O dispatcher valida alcance, saldo, mochila e energia e efetua a cobrança.
-  function apply(s,tool,x,y,addWood){
+  function apply(s,tool,x,y,addWood,q={}){
     init(s);
     const v=s.village;
     if(tool==='sapling'){
-      if(preview(s,tool,x,y,()=>true).reason)return 'Área ocupada.';
+      if(preview(s,tool,x,y,()=>true,q.item).reason)return 'Área ocupada.';
+      if(q.item===cone)consume(s,cone);
       v.orchard['muda-'+x+'-'+y]={x,y,planted:s.day};
-      cache.delete(v);return 'Pinheiro plantado. Corte no dia '+(s.day+DAYS)+'.';
+      cache.delete(v);return 'Pinheiro plantado. Corte no dia '+(s.day+nights(s.day))+'.';
     }
     const t=nearest(s,x,y,tool);
     if(!t||t.x!==x||t.y!==y||edge.has(t.id))return 'Alvo indisponível.';
     if(tool==='axe'&&t.stage==='adult'){
-      cut(s,t);addWood(WOOD);return 'Árvore derrubada · '+WOOD+' madeiras. Use a pá ou aguarde a rebrota.';
+      const bonus=cut(s,t,q.toChest);
+      if(q.toChest){v.chest[wood]=(v.chest[wood]||0)+WOOD;origin().changed(v.chest,wood);}
+      else addWood(WOOD);
+      return 'Árvore derrubada · '+WOOD+' madeiras'+(q.toChest?' no baú':'')+' · rebrota D'+(s.day+nights(s.day))+'.'+bonus;
     }
     if(tool==='shovel'&&t.stage==='stump'){
       if(t.p)v.orchard[t.id]={removed:true};
@@ -188,13 +254,13 @@
   function drawAdult(g,p,atlas){
     if(atlas)g.drawImage(atlas,p.u,p.v,p.w,p.h,-p.cx,p.y-p.pe,p.w,p.h);
   }
-  function falling(g,t,dir,atlas,dt){
-    const u=Math.min(1,dt/.6),angle=u*u*1.52;
-    g.save();g.globalAlpha=Math.min(1,(.94-dt)*4);g.rotate(dir*angle);
+  function falling(g,t,dir,atlas,dt,behind){
+    const motion=dt-.41,u=Math.max(0,Math.min(1,motion/.43)),angle=u*u*1.52;
+    g.save();g.globalAlpha*=Math.min(behind ? .06+u*u : 1,(.94-dt)*4);g.rotate(dir*angle);
     drawAdult(g,t.p||pieces.porId.get('pinheiro-leste'),atlas);
     g.restore();
     for(let i=0;i<17;i++){
-      const leaf=i%3,age=dt-(i%5)*.026;
+      const leaf=i%3,age=motion-(i%5)*.026;
       if(age<0)continue;
       const x=(i%2?-1:1)*(3+age*(12+i%7*6))+dir*18*u;
       const y=-(leaf?39:4)-age*(18+i%4*8)+age*age*75;
@@ -215,7 +281,10 @@
         g.fillStyle='#1a201957';g.beginPath();g.ellipse(1,1,height>35?15:10,4,0,0,2*Math.PI);g.fill();
         if(a.stage==='stump')stump(g,a,s.day);
         else if(a.stage==='adult')drawAdult(g,pieces.porId.get('pinheiro-leste'),atlas);
-        else pine(g,a.stage,a.age,t+a.x);
+        else {
+          pine(g,a.stage,a.age,t+a.x);
+          if(nights(s.day-a.age)<DAYS)spark(g,t,a.x,a.stage==='sprout'?-12:-30);
+        }
         g.restore();
       }});
     }
@@ -227,13 +296,13 @@
         const x=fall.t.x*scale,y=fall.t.y*scale;
         list.push({x,y,height:130,draw(g){
           g.save();g.translate(x,y);g.scale(scale,scale);g.imageSmoothingEnabled=false;
-          falling(g,fall.t,fall.dir,atlas,dt);g.restore();
+          falling(g,fall.t,fall.dir,atlas,dt,s.y*1000<fall.t.y);g.restore();
         }});
       }
     }
     return list;
   }
-  const api={init,preview,apply,available,chop,blocked,occupied,target,actors,
+  const api={nights,spark,init,preview,apply,available,chop,blocked,occupied,target,actors,cone,appleSeed,consume,reward,axeCost,destination,fellFromMenu,
     hidden:s=>s?.village?index(s).hidden:undefined,revision:s=>s?.village?index(s).revision:'0'};
   globalThis.ArvoresRurais=api;
   if(typeof module!=='undefined')module.exports=api;

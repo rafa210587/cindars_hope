@@ -22,8 +22,15 @@ test('quatro moagens simultâneas e teto de ração mesmo com registro',()=>{
  for(let i=0;i<=4;i++)act(s,'industry:start:mill:'+i+':feed');
  assert.equal(s.bag.item_crop_wheat,1);act(s,'bed:sleep');s=reload(s);
  for(let i=0;i<4;i++)act(s,'industry:take:mill:'+i);
- assert.equal(s.bag.item_animal_feed,60);
- s.village.flags.registry=true;assert.equal(ship(s,'item_animal_feed'),60);act(s,'bed:sleep');assert.equal(s.gold,160);
+ assert.equal(s.bag.item_animal_feed,24);
+ s.village.flags.registry=true;assert.equal(ship(s,'item_animal_feed'),24);act(s,'bed:sleep');assert.equal(s.gold,124);
+});
+test('encomenda antiga do moinho preserva o lote contratado de quinze rações',()=>{
+ let s=E.novo();s.village.homesBuilt.push('mill');s.bag.item_crop_wheat=1;
+ act(s,'industry:start:mill:0:feed');
+ s.village.stationJobs['mill:0'].qty=15;
+ s=reload(s);act(s,'bed:sleep');act(s,'industry:take:mill:0');
+ assert.equal(s.bag.item_animal_feed,20);
 });
 test('maturação reserva a última cuba mesmo depois de recarregar na noite 13',()=>{
  let s=E.novo();s.village.homesBuilt.push('cheese');s.village.buildingLevels.cheese=3;

@@ -62,7 +62,7 @@
     const [accent,bright,warm]=s.profile?.theme||themes[index],mid=(l+r)/2,entry=index?mid:393;
     const on=name=>mode==='montagem'&&!disabled.has(name);
     const {box,line,wood,stone,grain,shade}=ModulosCenario.brush(g);
-    const local=s.profile&&OficinaBairros.kit({g,box,line,wood,stone,shade,ellipse,books,lantern,glow,on,t,profile:s.profile});
+    const local=s.profile&&OficinaBairros.kit({g,box,line,wood,stone,shade,ellipse,books,lantern,glow,on,t,profile:s.profile,geo});
     function ellipse(c,x,y,w,h){g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,0,0,Math.PI*2);g.fill();}
     function glow(x,y,r,a){
       const f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,'rgba(255,188,62,'+a+')');f.addColorStop(1,'#ffad3200');box(f,x-r,y-r,2*r,2*r);
@@ -202,6 +202,13 @@
           box(deep,u-4,y-7,9,10);box(i%2?'#398573':'#bb6432',u-3,y-6,7,8);
           box('#fad28a',u-2,y-9,5,4);box(cream,u-2,y-3,4,3);
         }
+      }else if(index===2&&f.type==='stores'){
+        for(const x of [-27,0]){
+          wood(x,-83,26,20);box(deep,x+3,-81,20,15);
+          line(gold,x+3,-81,x+22,-66,3);line(gold,x+3,-66,x+22,-81,3);
+          box(cream,x+9,-78,8,5);
+        }
+        fabric(-20,-81,3);
       }
     }
     function embroidery(x,y){
@@ -243,7 +250,7 @@
                 for(const d of [-1,1])line(d<0?'#46522d':'#829443',x+j,y+8,x+j+d*4,y+14,2);
                 ellipse('#ab7694',x+j,y+14,3,3);
               }
-            }else for(const j of [-19,2,20])pot(x+j,y,0);
+            }else{pot(x-20,y,1);pot(x+19,y);box(gold,x-6,y-12,12,12);ellipse(cream,x,y-12,6,3);}
           }else if(index===3){
             for(let j=0;j<5;j++){
               box(dark,x-25+10*j,y-16,9,16);
@@ -320,7 +327,13 @@
           ellipse(dark,0,-31,14,7);ellipse('#a5a297',0,-33,12,6);ellipse('#678636',0,-34,9,4);
           line(cream,3,-34,14,-47,4);pot(-18,-33,1);
         }
-        else if(name.includes('seed')){pot(0,-28);pot(19,-32,1);}
+        else if(name.includes('seed')){
+          wood(-29,-43,36,17);box(deep,-26,-40,30,10);
+          for(const u of [-21,-12,-3]){
+            line('#71943b',u,-33,u,-45,2);ellipse('#a5be65',u-3,-43,5,3);ellipse('#63862f',u+4,-46,5,3);
+          }
+          pot(19,-32,1);
+        }
         else if(key==='workbench'){
           box('#312a28',-19,-34,38,5);box('#30312e',6,-57,10,24);
           box('#262423',-13,-59,27,9);box('#382924',-15,-56,6,12);
@@ -328,6 +341,22 @@
           box('#9d4f3b',-22,-35,22,10);
         }else if(name.includes('cutting')){fabric(-24,-27,3);box('#f1cd87',8,-40,18,14);}
         else{ellipse(cream,-8,-30,12,6);ellipse('#ad5228',-8,-31,8,4);box('#efe0b2',12,-41,8,10);}
+      }else if(name==='decor_dried_herbs'){
+        for(const u of [-23,16])wood(u,-53,7,54);
+        wood(-27,-58,54,8);
+        for(const u of [-15,0,15]){
+          box(gold,u-1,-53,3,10);
+          for(let j=-2;j<=2;j++){
+            const d=-23+Math.abs(j)*4;
+            line('#40592c',u,-44,u+j*3,d,3);line('#9fb04d',u,-40,u+j*3,d,1);
+            ellipse(u?'#bd86a8':'#e0ac53',u+j*3,d,2,4);
+          }
+        }
+      }else if(name==='decor_seed_labels'){
+        wood(-24,-17,48,17);box(deep,-21,-16,42,9);
+        for(const u of [-14,0,14]){
+          box(gold,u,-28,2,17);box(cream,u-5,-33,12,9);box('#67934b',u-3,-30,7,3);
+        }
       }else if(name.includes('herb')||name.includes('seed')){pot(-9,-1);pot(9,-4,1);}
       else{
         shadow(52);wood(-24,-31,48,32);wood(-26,-35,52,14);
@@ -344,6 +373,7 @@
     function divider(w){
       if(w.top!=null)wood(w.x1,w.top-23,10,w.y-w.top+25);
       else wall(w.x1,w.y,w.x2-w.x1,w.privateWall?54:34);
+      if(local&&on(s.profile.motif))local.partition(w);
     }
     function backdrop(split){
       if(on('Assoalho'))floor();

@@ -38,6 +38,7 @@
     if(!actor)return false;
     const {x,y,height,clock}=actor,water=actor.key==='duck';
     ctx.save();
+    if(part.id==='animal-4')ctx.translate(-7,0);
     if(water){
       const u=Math.round(x),v=Math.round(y)-1;
       ctx.fillStyle='#13546380';ctx.beginPath();ctx.ellipse(u,v,height*.66,2,0,0,Math.PI*2);ctx.fill();

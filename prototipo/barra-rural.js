@@ -48,6 +48,25 @@
     const active=s=>can(s)&&!box.hidden;
     const busy=()=>!!anim&&performance.now()-anim.start<850;
     function inputs(s){
+      if(tool==='sapling'){
+        const {cone,appleSeed}=ArvoresRurais;
+        const key=[tool,s.bag[cone]||0,s.bag[appleSeed]||0,s.village.farmArea].join('/');
+        if(key===options)return;
+        const last=options.startsWith('sapling/')?select.value:'';
+        options=key;
+        const choices=[new Option('Comprar pinheiro · 12 ouro',''),
+          ...Object.entries(PomarRural.catalog).map(([id,f])=>new Option('Comprar · '+f.name+' · '+f.price+' ouro',id))];
+        for(const id of [cone,appleSeed]){
+          const count=s.bag[id]||0;
+          if(!count&&last!==id)continue;
+          const option=new Option(count?'Usar '+Aldeia.label(id)+' ×'+count:Aldeia.label(id)+' · esgotada',id);
+          option.disabled=!count||id===cone&&s.village.farmArea==='south';
+          choices.push(option);
+        }
+        select.replaceChildren(...choices);
+        // Manter a escolha esgotada evita transformar um segundo clique numa compra.
+        select.value=last;select.hidden=false;cacheKey='';return;
+      }
       const ids=Object.keys(s.bag).filter(k=>s.bag[k]>0&&(tool==='seed'?k.startsWith('item_seed_'):k.startsWith('fertilizer_')));
       const key=tool+ids.map(k=>k+s.bag[k]).join();
       if(key===options)return;
@@ -64,11 +83,7 @@
       label.textContent=TerrenoLivre.tools[tool];
       for(const b of row.children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));
       select.hidden=true;
-      if(tool==='sapling'){
-        select.replaceChildren(new Option('Pinheiro · 12',''),...Object.entries(PomarRural.catalog).map(([id,f])=>new Option(f.name+' · '+f.price,id)));
-        select.hidden=false;
-      }
-      if(tool==='seed'||tool==='fert'){options='';inputs(api.state());}
+      if(tool==='seed'||tool==='fert'||tool==='sapling'){options='';inputs(api.state());}
       canvas.focus({preventScroll:true});
     }
     function show(open){
@@ -155,8 +170,9 @@
     let consumed=false;
     if(interact){
       interact.addEventListener('pointerdown',ev=>{
+        if(pointer!==null)return;
         consumed=false;
-        if(ev.button!==0||!ev.isPrimary||api.blocked()||!active(api.state()))return;
+        if(ev.button!==0||api.blocked()||!active(api.state()))return;
         consumed=begin(api.state(),lastDir,'touch');
         if(consumed){pointer=ev.pointerId;interact.setPointerCapture(pointer);}
       },{signal:events.signal});
@@ -168,9 +184,13 @@
         if(consumed&&ev.detail>0){ev.preventDefault();ev.stopImmediatePropagation();}
         consumed=false;
       },{signal:events.signal,capture:true});
-      window.addEventListener('pointerdown',ev=>{if(!ev.isPrimary)cancel();},{signal:events.signal,capture:true});
-      window.addEventListener('pointercancel',cancel,{signal:events.signal});
-      window.addEventListener('blur',cancel,{signal:events.signal});
+      // O direcional e a ferramenta têm dedos independentes. Perder o primeiro não solta o segundo.
+      function abandon(ev){
+        if(ev.type!=='blur'&&ev.pointerId!==pointer)return;
+        pointer=null;cancel();
+      }
+      for(const type of ['pointercancel','lostpointercapture'])interact.addEventListener(type,abandon,{signal:events.signal});
+      window.addEventListener('blur',abandon,{signal:events.signal});
     }
     function use(s,dir){
       if(!active(s))return false;
@@ -181,9 +201,9 @@
       if(q.reason){api.notice(q.reason);return true;}
       stop();face(q.x-s.x*1500,q.y-s.y*1000);
       if(q.well){show(false);api.action('v:well:fill');return true;}
-      const before=s.energy;
+      const before=s.energy,stock=s.bag[q.item]||0;
       api.action(q.id||['v','land',tool,q.x,q.y,q.item].join(':'));
-      if(before>s.energy)anim={...q,start:performance.now(),tier:tier(s,tool)};
+      if(before>s.energy||stock>(s.bag[q.item]||0))anim={...q,start:performance.now(),tier:tier(s,tool),result:tool==='axe'?s.history[0]?.msg:''};
       cacheKey='';return true;
     }
     function status(s,dir,blocked,dx,dy){
@@ -194,15 +214,15 @@
       if(!root.hidden)refreshIcons(s);
       if(root.hidden||box.hidden)return '';
       if(dx||dy)pointed=null;
-      if(tool==='seed'||tool==='fert')inputs(s);
+      if(tool==='seed'||tool==='fert'||tool==='sapling')inputs(s);
       const q=busy()?anim:inspect(s,dir);
       const extra=tool==='water'?' · '+s.village.water+'/'+capacity(s):tool==='fence'?' · estoque '+(s.bag.item_material_wood||0):'';
       if(!gauge.hidden){
         meter.value=held?Math.min(1,(performance.now()-held.start)/(350+220*(charged(s)-1))):0;
-        const message=held?sizes[shape(s)]+' · solte para usar · Esc cancela':'Segure para ampliar ou escolha o tamanho';
+        const message=held?sizes[shape(s)]+' · solte para usar'+(held.source==='key'||held.source==='mouse'?' · Esc cancela':''):'Segure para ampliar ou escolha o tamanho';
         if(caption.textContent!==message)caption.textContent=message;
       }
-      const text=(q.reason||q.detail+(q.wood?' · '+q.wood+' madeira':'')+(q.energy?' · '+q.energy+' vigor':''))+extra;
+      const text=(q.result||q.reason||q.detail+(q.wood?' · '+q.wood+' madeira':'')+(q.energy?' · '+q.energy+' vigor':''))+extra;
       if(prev!==text){hint.textContent=prev=text;hint.classList.toggle('invalid',!!q.reason);}
       return TerrenoLivre.tools[tool];
     }
@@ -213,6 +233,10 @@
       if(!q)return;
       ctx.save();ctx.scale(1536/1500,1024/1000);
       const color=q.reason?'#ff9678':'#bcfa90';
+      if(tool==='sapling'&&(Object.hasOwn(PomarRural.catalog,select.value)||select.value===ArvoresRurais.appleSeed)){
+        ctx.strokeStyle=color;ctx.lineWidth=1;ctx.setLineDash([4,3]);
+        ctx.strokeRect(q.x-48,q.y-36,96,72);ctx.setLineDash([]);
+      }
       if(tool==='grass'||tool==='fence'){
         const sites=tool==='grass'?[[224,624],[352,624],...(s.village.paddock?.cells||[]).map(p=>[p.x,p.y])]:[[256,528],[288,528]];
         for(const [x,y] of sites){ctx.strokeStyle='#fbe69c';ctx.lineWidth=.85;ctx.strokeRect(x-14,y-10,28,20);}
@@ -240,17 +264,12 @@
         ctx.lineTo(i*15,j*11);ctx.lineTo(i*15,j*5);ctx.stroke();
       }
       ctx.restore();
-      if(anim&&hit>=0&&hit<1)GestosRurais.draw(ctx,q.tool,s.x*1536,s.y*1024,q.x*1.024,q.y*1.024,hit,q.tier,q.targets,s.village.lunar?.active);
+      if(anim&&hit>=0&&hit<1)GestosRurais.draw(ctx,q.tool,s.x*1536,s.y*1024,q.x*1.024,q.y*1.024,hit,q.tier,q.targets,s.village.lunar?.active,q.item,q.tip);
     }
-    function lean(ctx,x,y,t){
-      if(!anim)return false;
-      const p=(t*1000-anim.start)/850;
-      if(p<0||p>1)return false;
-      const weight=Math.sin(p*Math.PI),side=anim.x*1.024<x?-1:1;
-      ctx.save();ctx.translate(x,y);ctx.transform(1,0,-side*weight*.15,1-.085*weight,0,0);ctx.translate(-x,-y);
-      return true;
+    function tip(tool,x,y){
+      if(anim?.tool===tool)anim.tip=[x,y];
     }
-    return {key,status,draw,use,point,busy,lean,begin,release,cancel,charging,equipped:()=>!root.hidden&&!box.hidden,dispose:()=>{events.abort();root.remove();}};
+    return {key,status,draw,use,point,busy,tip,begin,release,cancel,charging,equipped:()=>!root.hidden&&!box.hidden,dispose:()=>{events.abort();root.remove();}};
   }
   globalThis.BarraRural={create};
 })();

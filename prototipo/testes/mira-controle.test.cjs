@@ -5,6 +5,23 @@ const arena=require('./grimorio-arena.cjs')(A,G);
 const W=3072,H=2048;
 const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' ≠ '+y);
 const floor=s=>s.adv.visited['1-1'];
+test('mira com mouse usa ponto do mundo e limita distância sem alterar o custo',()=>{
+ for(const dx of [85,400]){
+  const {s,p}=arena('M24',3);
+  assert.ok(T.begin(s,0));T.pointAt(s,{x:s.x+dx/W,y:s.y});
+  assert.equal(s.mana,100);release(s);
+  close((p.grimCasts[0].x-s.x)*W,Math.min(dx,218));
+ }
+});
+test('arrastar junto à borda alcança o raio integral dos dois lados e mantém a direção',()=>{
+ for(const gap of [34,39,43,44,46,78])for(const sign of [-1,1]){
+  const {s,p}=arena('M24',3);
+  const x=sign>0?844-gap:gap;
+  assert.ok(T.begin(s,0));T.move(s,...T.drag(x,210,sign*(gap-6),0,844,390));release(s);
+  close((p.grimCasts[0].x-s.x)*W,sign*218);
+ }
+ assert.deepEqual(T.drag(150,200,36,0,390,844),[.5,0]);
+});
 function release(s,assist=true){
  let msg;
  const warning=T.release(s,id=>{msg=A.act(s,id)},assist);

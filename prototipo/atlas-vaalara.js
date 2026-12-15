@@ -151,17 +151,23 @@
     const hint=el('p','atlas-hint'),jump=btn(tr('Ver destino','Show destination'),()=>changePage(s.mapDestination.page));
     dest.append(hint,jump);
     let placing=false,cursor=null;
-    function toggle(){placing=!placing;cursor=null;redraw();if(placing)map.focus({preventScroll:true});}
+    function toggle(){
+      if(!placing)body.querySelector('[data-pad-cursor]')?.click();
+      placing=!placing;cursor=placing?(page===current?{x:s.x,y:s.y}:{x:.5,y:.5}):null;
+      redraw();
+      if(placing){map.focus({preventScroll:true});map.scrollIntoView({block:'nearest'});}
+    }
     function redraw(){
       const p=destination(s);const canJump=p&&[current,'farm','town'].includes(p.page);
       layer.querySelectorAll('.atlas-destination,.atlas-cursor').forEach(n=>n.remove());
       if(p?.page===page)marker('destination',p,tr('Destino','Destination'));
       if(cursor)marker('cursor',cursor,'');
       frame.classList.toggle('atlas-placing',placing);pin.setAttribute('aria-pressed',String(placing));
+      pin.toggleAttribute('data-pad-cursor',placing);
       pin.textContent=placing?tr('Cancelar','Cancel'):p?tr('Mudar destino','Move marker'):tr('Marcar destino','Mark destination');
       clear.hidden=!p;jump.hidden=!canJump||p.page===page;
       status.textContent=p?name(p.page)+' · '+cell(p.x,p.y):tr('Nenhum destino marcado','No destination marked');
-      hint.hidden=!placing;hint.textContent=tr('Toque no mapa ou use as setas e Enter.','Tap the map or use the arrows and Enter.');
+      hint.hidden=!placing;hint.textContent=tr('Toque no mapa ou use as setas e Enter. Controle · direcional, A confirma e B cancela.','Tap the map or use arrows and Enter. Gamepad · D-pad, A confirms and B cancels.');
     }
     function set(x,y){if(mark(s,page,x,y)){placing=false;cursor=null;persist();redraw();pin.focus({preventScroll:true});}}
     map.addEventListener('click',e=>{
@@ -169,12 +175,20 @@
       e.stopImmediatePropagation();const r=map.getBoundingClientRect();
       set(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));
     });
+    function move(dx,dy){
+      cursor.x=Math.min(1,Math.max(0,cursor.x+dx*.05));
+      cursor.y=Math.min(1,Math.max(0,cursor.y+dy*.05));redraw();
+    }
+    pin.addEventListener('padcursor',({detail:{cmd,step}})=>{
+      if(step)move(...step);
+      if(cmd==='a')set(cursor.x,cursor.y);
+      if(cmd==='b'){toggle();pin.focus();}
+    });
     map.addEventListener('keydown',e=>{
       if(!placing||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(e.key))return;
       e.preventDefault();e.stopPropagation();cursor??=page===current?{x:s.x,y:s.y}:{x:.5,y:.5};
       if(e.key==='Enter'||e.key===' '){set(cursor.x,cursor.y);return;}
-      cursor.x=Math.min(1,Math.max(0,cursor.x+({ArrowLeft:-.05,ArrowRight:.05}[e.key]||0)));
-      cursor.y=Math.min(1,Math.max(0,cursor.y+({ArrowUp:-.05,ArrowDown:.05}[e.key]||0)));redraw();
+      move(({ArrowLeft:-1,ArrowRight:1}[e.key]||0),({ArrowUp:-1,ArrowDown:1}[e.key]||0));
     });
     redraw();book.append(chart,rail);body.append(book);return map;
   }

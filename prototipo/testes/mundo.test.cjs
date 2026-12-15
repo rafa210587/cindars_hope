@@ -94,6 +94,10 @@ test('cada fachada devolve à mesma soleira ao sair de um interior recarregado',
     }
     assert.equal(s.village.door,id);
     A.act(s,'v:cross:'+id);assert.equal(s.house,id);assert.ok(collision('interior:'+id,s.x,s.y));
+    for(const pose of [undefined,{x:-1,y:.6}]){
+      const old=JSON.parse(JSON.stringify(s));old.village.returnPose=pose;
+      A.init(old);A.act(old,'v:leave');assert.equal(meters(old,door),0,id);
+    }
     s=JSON.parse(JSON.stringify(s));A.init(s);A.act(s,'v:leave');
     assert.equal(s.scene,'town');assert.equal(s.village.door,null);assert.equal(meters(s,door),0);
     assert.ok(collision('town',s.x,s.y),id);

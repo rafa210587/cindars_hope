@@ -10,10 +10,15 @@ test('Semeio fecha o caixa de 28 dias sem crédito, insumos injetados ou vendas 
     assert.equal(s.day,row.dia+1);
     if(row.dia===28){assert.ok(Estado.salvar(s,'teste',store));saved=Estado.carregar('teste',store);}
   }});
-  assert.deepEqual([x.dia,x.estacao,x.ouro],[29,'Brasa',672]);
-  // A chuva conserva a umidade em 14 replantios, poupando 28 de vigor.
-  assert.deepEqual(x.totais,{custos:2330,remessa:2902,sementes:470,construcoes:1300,racao:40,adocoes:520,vigor:1022});
-  assert.deepEqual([saved.gold,saved.day,saved.village.plots.length],[672,29,14]);
+  assert.deepEqual([x.dia,x.estacao,x.ouro],[29,'Brasa',380]);
+  // No fim da estação faltam duas coletas de lenha para a cozinha (8 de vigor).
+  // As três obras financiadas mantêm os prazos da rota anterior.
+  assert.equal(x.diario.flatMap(d=>d.acoes).filter(k=>k.startsWith('v:animals:feed:')).length,41);
+  assert.deepEqual(x.totais,{custos:2480,remessa:2760,sementes:460,construcoes:1300,racao:200,adocoes:520,vigor:1005});
+  assert.deepEqual(x.obras,{coop:{inicio:8,entrega:10},expansion:{inicio:17,entrega:19},barn:{inicio:24,entrega:27}});
+  assert.equal(x.diario.at(-1).madeira,20);
+  assert.ok(x.diario.every(d=>d.acoes.filter(id=>id==='v:forest:wood').length<=2));
+  assert.deepEqual([saved.gold,saved.day,saved.village.plots.length],[380,29,14]);
   assert.deepEqual(saved.village.homesBuilt,['coop','expansion','barn']);
   assert.deepEqual(Object.keys(saved.village.herd),['animal_chicken','animal_chicken#2','animal_goat','animal_goat#2']);
   assert.equal(x.diario.length,28);
@@ -35,7 +40,7 @@ test('sementes de Semeio têm ritmos distintos e Thandra fica próxima das outra
     assert.equal(x.totais.custos,x.totais.sementes);
     assert.deepEqual(x.obras,{});
   }
-  assert.deepEqual(values,{wheat:1818,carrot:1924,moonbean:2692,crystal_berry:2720,thandra_wheat:2812});
+  assert.deepEqual(values,{wheat:1806,carrot:1844,moonbean:2572,crystal_berry:2936,thandra_wheat:2924});
 });
 
 test('comparação anual mantém uma rota rural lucrativa sem cozinha e remunera o processamento',()=>{

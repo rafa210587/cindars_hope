@@ -183,7 +183,7 @@
     // As novas poses têm altura de referência própria, diferente da folha antiga.
     const k=height/(tex.bodyHeight||fichas[type][1]);
     ctx.scale(tex.authoredSides?1:facing,1);
-    const single=tex.width===cell||tex.width===160,side=single?tex.width:cell;
+    const single=tex.width===cell||tex.width===160||tex.singlePose===true,side=single?tex.width:cell;
     ctx.drawImage(tex,single?0:frame[1]*cell,single?0:frame[0]*cell,side,side,Math.round(-40*k),Math.round(-67*k),Math.round(cell*k),Math.round(cell*k));
   }
   const api={pace,prepare,texture,sequence,draw,direction,limparFranjaRGBA,limparImagem};

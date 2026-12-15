@@ -146,6 +146,9 @@
    function point(e){
      const b=canvas.getBoundingClientRect(),x=t.x+(Math.floor(9*(e.clientX-b.left)/b.width)-4)*32,y=t.y+(Math.floor(5*(e.clientY-b.top)/b.height)-2)*24;
      if(Math.abs(x-t.x)>128||Math.abs(y-t.y)>48)return;
+     extend(x,y);
+   }
+   function extend(x,y){
      if(trail.length&&!(floor(selector.value)||selector.value==='fence'))trail=[];
      const last=trail.at(-1)||{x,y};let u=last.x,v=last.y;
      do{
@@ -155,12 +158,41 @@
    }
    canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);trail=[];point(e);};
    canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))point(e);};
-   canvas.onpointerup=e=>{
+   function preview(){
      if(!trail.length)return;
      cursor.set(s,{...t,...trail[0],n:trail.length,trail,selected:selector.value});refresh();
-   };
+   }
+   canvas.onpointerup=preview;
    canvas.onpointercancel=()=>{trail=[];refresh();};
-   const group=document.createElement('div');group.append(canvas,confirm);body.append(group);
+   const group=document.createElement('div');group.append(canvas);body.append(group);
+   if(floor(selector.value)||selector.value==='fence'){
+     const trace=document.createElement('button');
+     trace.id='decor-trace';trace.type='button';trace.className='action';
+     trace.textContent='Traçar por pontos · direcional ou setas';
+     function label(){trace.textContent=trail.length+'/10 · A ou Enter para prévia · B ou Esc para cancelar';}
+     function command(cmd,step){
+       if(cmd==='b'){refresh();return;}
+       if(cmd==='a'){preview();return;}
+       if(!step||trail.length>=10)return;
+       const last=trail.at(-1),x=last.x+step[0]*32,y=last.y+step[1]*24;
+       if(Math.abs(x-t.x)>128||Math.abs(y-t.y)>48)return;
+       if(trail.some(p=>p.x===x&&p.y===y))return;
+       extend(x,y);label();
+     }
+     trace.onclick=()=>{
+       if(trace.hasAttribute('data-pad-cursor')){preview();return;}
+       trace.setAttribute('data-pad-cursor','');extend(t.x,t.y);label();
+       canvas.scrollIntoView({block:'nearest'});
+     };
+     trace.addEventListener('padcursor',({detail:{cmd,step}})=>command(cmd,step));
+     trace.onkeydown=e=>{
+       if(!trace.hasAttribute('data-pad-cursor'))return;
+       const step={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+       if(step||e.key==='Escape'){e.preventDefault();e.stopPropagation();command(step?'':'b',step);}
+     };
+     group.append(trace);
+   }
+   group.append(confirm);
  }
  const api={prepare,valid,actions,plan,selection:s=>target(s).selected||'path',cells,occupied:at,blocked,drawFarm:draw,drawSouth:draw,panel,cancel:s=>cursor.delete(s),info:s=>['Toque na grade para posicionar. Escolha uma peça para instalar.','Depósito · '+(Object.entries(s.village.decorStock).filter(([,n])=>n).map(([k,n])=>catalog[k][0]+' ×'+n).join(', ')||'vazio')]};
  globalThis.PaisagismoRural=api;if(typeof module!=='undefined')module.exports=api;

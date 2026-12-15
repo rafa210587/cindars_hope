@@ -36,7 +36,7 @@ test('vinho misto divide uma única vez o orçamento entre todas as garrafas e a
   s.village.homesBuilt.push('wine');buy(s,grape,4,12);s.bag[grape]++;s.village.flags.registry=true;M.sync(s);
   E.dispatch(s,'v:workshop:process:wine');assert.ok(s.village.process.wine);s=reload(s);
   E.dispatch(s,'v:bed:sleep');E.dispatch(s,'v:bed:sleep');E.dispatch(s,'v:workshop:finish:wine');
-  const normal=Math.round(require('../aldeia-dados').items[grape].value*1.05);
+  const normal=Math.round(require('../aldeia-dados').items[grape].value*1.12*1.05);
   assert.equal(quote(s,'bag',wine,3),8+normal);assert.equal(s.bag[wine],3);
 });
 test('repetir confirmação parcial não retira outra unidade, mesmo se o lote vale zero',()=>{

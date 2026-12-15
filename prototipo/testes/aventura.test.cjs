@@ -233,7 +233,8 @@ test('parede protege o baú e as marcas preservam frações de ouro e cristal se
 });
 test('recuperacaoSemDuplicarItens',()=>{
   const s=game();av.preset(s,'av-death');av.act(s,'av:respawn');
-  assert.equal(s.adv.run,2);assert.ok(s.adv.checkpoints.includes(5));assert.equal(s.scene,'town');
+  assert.equal(s.adv.run,2);assert.ok(s.adv.checkpoints.includes(5));assert.equal(s.scene,'farm');
+  assert.deepEqual([s.x,s.y],[.17,.46]);
   av.act(s,'av:recoverPaid');assert.equal(s.bag.item_material_stone,2);assert.equal(s.gold,50);
   av.act(s,'av:recoverPaid');assert.equal(s.bag.item_material_stone,2);assert.equal(s.gold,50);
 });

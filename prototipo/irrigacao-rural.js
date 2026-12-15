@@ -125,9 +125,17 @@
       });
       return out;
     }
+    const covered=new Set();
+    for(const piece of net.pieces){
+      if(piece.area!==at||!sameRoom(v,piece)||!sprinklers.includes(piece.kind))continue;
+      for(const cell of coverage(s,piece))covered.add(cell.index);
+    }
     for(const [kind,row] of Object.entries(catalog)){
       const pos={x,y,kind,area:at,...(at==='greenhouse'?{room:v.glassRoom??0}:{})},reason=placement(s,pos),stored=net.stored.find(p=>p.kind===kind);
-      const detail=sprinklers.includes(kind)?coverage(s,pos).length+' canteiro(s) em alcance · até '+row.capacity:
+      const targets=sprinklers.includes(kind)?coverage(s,pos):null;
+      const extra=targets?.filter(c=>!covered.has(c.index)).length;
+      const detail=targets?targets.length+' canteiro(s) em alcance · '+extra+' novos · '+row.capacity+' cargas'+
+        (at==='greenhouse'?' · recarga manual':''):
         ({tank:'Até 40 medidas · chuva +20, tempestade +40',pump:'Até 32 medidas por manhã',channel:'Liga peças vizinhas na horizontal e vertical'})[kind];
       for(const mode of stored?['stored']:['full','ore']){
         const q=stored?{items:{},gold:0,cost:'guardado · '+stored.stock+' medidas'}:tools().price(row,mode);
@@ -174,21 +182,32 @@
       if(!heads.length)continue;
       const pumps=group.filter(p=>p.kind==='pump').map(p=>({piece:p,remaining:32}));
       const rows=tools().plots(s,group[0].area,group[0].room??0),dry=new Set();
+      // A rebrota usa apenas o saldo da rede depois de atender a lavoura em crescimento.
+      const mature=[];
+      function supply(h,index,regrowth=false){
+        const plot=v.plots[index];
+        if(plot.watered)return;
+        const tank=tanks.find(t=>t.stock>0),pump=pumps.find(p=>p.remaining>0);
+        if(h.stock)h.stock--;
+        else if(tank){tank.stock--;tank.lastUse=s.day;}
+        else if(pump){pump.remaining--;pump.piece.lastUse=s.day;}
+        else {dry.add(index);return;}
+        if(regrowth)plot.regrowWaterDay=s.day;
+        plot.watered=true;h.lastUse=s.day;h.served++;dry.delete(index);
+      }
       for(let i=0;i<heads.length;i++){
         const h=heads[(i+net.rotation)%heads.length];
         h.shortage=0;h.served=0;
         if(rain&&h.area!=='greenhouse')continue;
-        for(const c of coverage(s,h,rows)){
-          const plot=v.plots[c.index];
-          if(!plot.tilled||plot.watered||plot.seed&&plot.age>=globalThis.Aldeia.cropDays(plot.seed))continue;
-          const tank=tanks.find(t=>t.stock>0),pump=pumps.find(p=>p.remaining>0);
-          if(h.stock)h.stock--;
-          else if(tank){tank.stock--;tank.lastUse=s.day;}
-          else if(pump){pump.remaining--;pump.piece.lastUse=s.day;}
-          else {dry.add(c.index);continue;}
-          plot.watered=true;h.lastUse=s.day;h.served++;dry.delete(c.index);
+        for(const {index} of coverage(s,h,rows)){
+          const plot=v.plots[index];
+          if(!plot.tilled||plot.watered)continue;
+          if(plot.seed&&plot.age>=globalThis.Aldeia.cropDays(plot.seed)){
+            if(globalThis.Aldeia.canRegrow(s,index))mature.push([h,index]);
+          }else supply(h,index);
         }
       }
+      for(const [h,index] of mature)supply(h,index,true);
       if(dry.size)for(const h of heads)h.shortage=coverage(s,h,rows).filter(c=>dry.has(c.index)).length;
     }
     net.rotation++;

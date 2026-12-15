@@ -490,9 +490,11 @@ globalThis.ElencoArticulado=(()=>{
   }
   // Uma superfície por identidade. A pose só é redesenhada quando o
   // quadro muda. A posição no mundo não entra na chave da animação.
-  const last=new Map();
+  const byContext=new WeakMap();
   function draw(ctx,a,work,sheet,load){
     const {opt,frame,height,width}=options(a,work,sheet,load);
+    let last=byContext.get(ctx);
+    if(!last){last=new Map();byContext.set(ctx,last);}
     if(!last.has(a.key))last.set(a.key,{buffer:Object.assign(document.createElement('canvas'),{width:320,height:288}).getContext('2d')});
     const entry=last.get(a.key),buffer=entry.buffer;
     const tick=work||a.key==='npc_tibbet'?Math.floor(a.clock*24):0;
@@ -507,7 +509,7 @@ globalThis.ElencoArticulado=(()=>{
       entry.sheet=sheet;entry.stamp=complete?stamp:null;
     }
     const z=height*a.height/72,k=z*width;
-    ctx.save();ctx.imageSmoothingEnabled=false;
+    ctx.save();if(!a.world)ctx.imageSmoothingEnabled=false;
     if(a.activity==='sleep'&&work){const amount=a.restAmount??1;ctx.rotate(-.88*amount);ctx.scale(1-.22*amount,1-.22*amount);}
     ctx.drawImage(buffer.canvas,Math.round(-80*k),Math.round(-107*z),Math.round(160*k),Math.round(144*z));
     ctx.restore();

@@ -1,8 +1,8 @@
 (()=>{
  'use strict';
  const plans={
-  coop:['Galinheiro',[620,22,6,3,'8 vagas · incubadora'],[1500,42,16,4,'12 vagas · coleta em lote']],
-  barn:['Celeiro',[1300,40,16,4,'10 vagas · maternidade'],[3200,70,30,5,'16 vagas · manjedoura automática']],
+  coop:['Galinheiro',[620,22,6,3,'8 vagas · incubadora'],[1500,42,16,4,'12 vagas · alimentação automática e coleta em lote']],
+  barn:['Celeiro',[1300,40,16,4,'10 vagas · maternidade'],[3200,70,30,5,'16 vagas · manjedoura automática e coleta em lote']],
   greenhouse:['Estufa',[4100,72,24,5,'16 canteiros · ala oeste'],[8400,96,48,7,'32 canteiros · ala leste']],
   cheese:['Queijaria',[1300,32,12,3,'2 cubas'],[3000,54,24,5,'3 cubas']],
   wine:['Vinícola',[2200,44,16,4,'2 prensas'],[4600,68,32,6,'3 prensas']]
@@ -79,7 +79,7 @@
    for(const id of [...Object.keys(plans),...Object.keys(south)]){
      const level=nivel(v,id)+1,q=quote(s,id,level);if(!q)continue;
      out.push({id:'v:projects:upgrade:'+id+':'+level,label:q.name+' · '+q.cost+' ouro',
-       detail:q.benefit+' · '+q.wood+' madeiras · '+q.stone+' pedras · '+q.days+' noites · saldo '+(s.gold-q.cost),
+       detail:q.benefit+' · '+q.wood+' madeiras · '+q.stone+' pedras · '+q.days+' noites · entrega em '+globalThis.Aldeia.farmDate(q.ready)+' · '+(s.gold<q.cost?'faltam '+(q.cost-s.gold)+' de ouro':'saldo '+(s.gold-q.cost)),
        disabled:q.disabled,run(){
          const now=quote(s,id,level);if(!now||now.disabled)return now?.disabled||'Orçamento expirado.';
          s.gold-=now.cost;
@@ -90,9 +90,21 @@
    }
    for(const shelter of ['coop','barn'])if(nivel(v,shelter)===3){
      const flag=shelter==='coop'?'autoCoop':'auto';
-     out.push({id:'v:projects:auto:'+shelter,label:plans[shelter][0]+' · alimentação '+(v.hay[flag]?'automática':'manual'),detail:'Usar a reserva autorizada e depois a ração da mochila',run:()=>{v.hay[flag]=!v.hay[flag];return 'Distribuição alterada.';}});
-     const pets=Object.keys(v.herd).filter(k=>globalThis.Aldeia.shelterFor(k)===shelter&&v.herd[k].stock>0);
-     out.push({id:'v:projects:collect:'+shelter,label:'Recolher tudo · '+plans[shelter][0],detail:pets.length+' animais',disabled:pets.length?'':'Sem produção disponível.',run:()=>{
+     const residents=Object.keys(v.herd).filter(k=>globalThis.Aldeia.shelterFor(k)===shelter);
+     const hay=globalThis.ReservaFeno||require('./reserva-feno.js');
+     const portions=residents.reduce((n,key)=>n+hay.quantity(key),0);
+     out.push({id:'v:projects:auto:'+shelter,label:plans[shelter][0]+' · alimentação '+(v.hay[flag]?'automática':'manual'),detail:portions+' rações/dia sem pasto ou feno · estoque compartilhado de '+(s.bag.item_animal_feed||0)+' · a manutenção continua',run:()=>{v.hay[flag]=!v.hay[flag];return 'Distribuição alterada.';}});
+     const pets=residents.filter(k=>v.herd[k].stock>0);
+     const items={},data=globalThis.AldeiaDados||require('./aldeia-dados.js');
+     const add=(key,n)=>{if(n)items[key]=(items[key]||0)+n;};
+     for(const key of pets){
+       const pet=v.herd[key],premium=Math.min(pet.stock,pet.premium||0);
+       const id=data.animals[key.split('#')[0]].product;
+       add(id,pet.stock-premium);add(id+'_premium',premium);
+     }
+     const fits=(globalThis.Mochila||require('./mochila.js')).fitsItems(s,items);
+     const units=Object.values(items).reduce((a,b)=>a+b,0);
+     out.push({id:'v:projects:collect:'+shelter,label:'Recolher tudo · '+plans[shelter][0],detail:units+' produtos de '+pets.length+' animais',disabled:!pets.length?'Sem produção disponível.':fits?'':'Falta espaço para o lote. Recolha por animal ou libere a mochila.',run:()=>{
        for(const key of pets)globalThis.Aldeia.act(s,'v:animals:collect:'+key);
        return 'Coleta concluída.';
      }});

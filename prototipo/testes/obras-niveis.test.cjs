@@ -2,6 +2,25 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const E=require('../estado'),A=require('../aldeia');require('../mochila');
 const act=(s,id)=>E.dispatch(s,'v:'+id);
+test('Véu mostra prazo, orçamento e rebrota real no interior da estufa',()=>{
+ const s=E.novo(),v=s.village;
+ s.day=69;v.homesBuilt.push('greenhouse');v.buildingLevels.greenhouse=1;
+ A.init(s);v.inGreenhouse=true;v.water=0;
+ v.index=v.plots.findIndex(p=>p.zone==='greenhouse');
+ const p=v.plots[v.index],seed='item_seed_brigandini_grape';
+ p.tilled=true;s.bag[seed]=1;
+ const option=id=>A.actions(s,'plots').find(a=>a.id==='v:plots:'+id);
+ assert.match(option('water').disabled,/reservatório da estufa/);
+ assert.match(option('seed:'+seed).detail,/todas as estações.*5 dias regados/);
+ p.seed=seed;p.age=7;
+ assert.match(option('harvest').detail,/5 dias regados/);
+ p.trellis=true;
+ assert.match(option('harvest').detail,/4 dias regados/);
+ act(s,'plots:harvest');assert.equal(p.age,3);
+ p.age=7;assert.match(option('harvest').detail,/5 dias regados/);
+ const upgrade=A.actions(s,'projects').find(a=>a.id==='v:projects:upgrade:greenhouse:2');
+ assert.match(upgrade.detail,/18 de Véu.*faltam 4000 de ouro/);
+});
 const sleep=(s,n)=>{for(let i=0;i<n;i++)act(s,'bed:sleep');};
 test('entrega da estufa usa a data da estação e mantém o prazo absoluto',()=>{
  const s=E.novo();s.day=47;s.gold=2842;s.bag.item_material_wood=72;

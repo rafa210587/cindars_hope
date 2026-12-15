@@ -17,11 +17,34 @@
   if(!Array.isArray(prefs.bind)||!buttons.every(v=>prefs.bind.includes(v))||prefs.bind.length!==16)prefs.bind=[...buttons];
   if(!Array.isArray(prefs.belt)||prefs.belt.length!==2)prefs.belt=[null,null];
   const game=$('game'),stage=$('stage');
+  // Mesmo gradiente radial até o canto mais distante. Compartilhe o perfil entre
+  // as doses e a roda sem rasterizar gradientes CSS ao equipar o cinto.
+  const disk=document.createElement('canvas');
+  disk.width=disk.height=256;
+  const g=disk.getContext('2d',{willReadFrequently:true});
+  if(g?.createRadialGradient&&disk.toDataURL){
+    const shade=g.createRadialGradient(128,128,0,128,128,128*Math.SQRT2);
+    shade.addColorStop(0,'#534130');shade.addColorStop(1,'#201b1a');
+    g.fillStyle=shade;g.fillRect(0,0,256,256);
+    const url=disk.toDataURL();
+    const texture=new Image();texture.src=url;
+    texture.decode?.().catch(()=>{});
+    stage.style.setProperty('--fundo-dose','url('+url+')');
+  }
   const belt=element(stage,'div','','cinto'),wheel=element(stage,'div','','roda-itens');
   const hint=element(stage,'div','','pad-hint');
   const shortcuts=element(stage,'div','','pad-skills');shortcuts.hidden=true;
   const lock=element($('touchActions'),'button','Mira','travar');
   lock.onclick=()=>toggleLock();
+  const switchHand=element(belt,'button','Trocar','troca-maos');
+  switchHand.type='button';
+  switchHand.onclick=()=>{
+    if(!playing()||area()||state().scene!=='cave'||blocked()||slotButton||gesture||pick)return;
+    const a=state().adv,sets=a.handSets||[];
+    const next=sets.findIndex(pair=>pair&&(pair.right!==a.right||pair.left!==(a.left||null)));
+    swap(next===0||next<0&&sets[1]?-1:1);
+  };
+  switchHand.setAttribute('aria-label','Alternar conjunto de armas ou percorrer arsenal');
   wheel.hidden=belt.hidden=hint.hidden=true;
   const parts=[0,1].map(i=>{
     const b=element(belt,'button','','dose');
@@ -46,6 +69,11 @@
   });
   let pick=null,gesture=null,padIndex=null,last=new Set(),repeatAt=0,lastHud=0,activePad=false;
   let slotButton=null,charge=null,steering=false,holding=false,rightActive=false,combo=false;
+  let keyboardAim=null,cursor=null;
+  const key=cmd=>{
+    const physical=buttons[prefs.bind.indexOf(cmd)];
+    return ({up:'↑',down:'↓',left:'←',right:'→',ls:'L3',rs:'R3'})[physical]||physical.toUpperCase();
+  };
   const blocked=()=>!!pick?.open||focus.ativo();
   const save=()=>{
     Estado.salvarExtra('controles-v1',prefs);
@@ -105,21 +133,24 @@
     belt.hidden=!cave||!!s.adv.dead;
     hint.hidden=!activePad||!!area();
     if(!hint.hidden){
-      const key=cmd=>buttons[prefs.bind.indexOf(cmd)].toUpperCase();
-      const text=cave?key('rt')+' + A B X Y · Técnicas   '+key('rs')+' · Mira':key('a')+' · '+$('near').textContent+'   '+key('view')+' · Painéis';
+      const text=cave?key('rt')+' + '+['a','b','x','y'].map(key).join(' ')+' · Técnicas   '+key('rs')+(slotButton?' · Cancelar':' · Mira'):key('a')+' · '+$('near').textContent+'   '+key('view')+' · Painéis';
       if(hint.textContent!==text)hint.textContent=text;
     }
     shortcuts.hidden=!activePad||belt.hidden||!!area()||!s.adv.slots.some(Boolean);
     if(belt.hidden)return;
     parts.forEach((b,i)=>{
+      const labelKey=activePad?key(i?'down':'up'):matchMedia('(any-pointer:coarse)').matches?(i?'↓':'↑'):(i?'V':'Z');
+      if(b.firstChild.textContent!==labelKey)b.firstChild.textContent=labelKey;
       const id=resolve(i),valid=id&&Mochila.consumable(id),info=valid?Mochila.useInfo(s,id):null;
       if(b.dataset.item!==(id||'')){
         b.dataset.item=id||'';b.children[1].replaceChildren(valid?bagIcon(id):'＋');
         b.title=(valid?Mochila.nome(id):'Sem consumível')+' · Segure para trocar';
       }
-      b.children[2].textContent=String(s.bag[id]||0);
-      b.setAttribute('aria-label',b.title+' · '+b.children[2].textContent+' · '+(info?.blocked||'Pronto'));
-      b.children[3].textContent=info?.remaining>0?Math.ceil(info.remaining)+'s':'';
+      const count=String(s.bag[id]||0),time=info?.remaining>0?Math.ceil(info.remaining)+'s':'';
+      const label=b.title+' · '+count+' · '+(info?.blocked||'Pronto');
+      if(b.children[2].textContent!==count)b.children[2].textContent=count;
+      if(b.getAttribute('aria-label')!==label)b.setAttribute('aria-label',label);
+      if(b.children[3].textContent!==time)b.children[3].textContent=time;
       b.classList.toggle('indisponivel',!info||!!info.blocked);
       b.style.setProperty('--tempo',info?.remaining?360*info.remaining/info.cooldown+'deg':'0deg');
     });
@@ -130,14 +161,15 @@
       if(!shortcuts.hidden){
         const n=Number(b.dataset.touchSlot);
         const cell=shortcuts.children[n]||element(shortcuts,'span');
-        if(cell.dataset.key!==id){
-          cell.dataset.key=id;cell.replaceChildren();
+        const binding=key('abxy'[n]);
+        if(cell.dataset.key!==id+binding){
+          cell.dataset.key=id+binding;cell.replaceChildren();
           const glyph=b.querySelector('canvas');
           if(glyph){
             const icon=element(cell,'canvas');icon.width=icon.height=22;
             icon.getContext('2d').drawImage(glyph,0,0);
           }else element(cell,'small',b.textContent.slice(0,6));
-          element(cell,'kbd','ABXY'[n]);
+          element(cell,'kbd',binding);
         }
         cell.dataset.tempo=time;
       }
@@ -149,7 +181,7 @@
   skills.addEventListener('pointerdown',e=>{
     const b=e.target.closest('[data-touch-slot]');
     if(!b||e.button||b.disabled||!playing()||area()||state().scene!=='cave')return;
-    if(gesture||slotButton||pick){e.stopImmediatePropagation();return}
+    if(gesture||slotButton||keyboardAim||pick){e.stopImmediatePropagation();return}
     if(!aim.begin(state(),Number(b.dataset.touchSlot),prefs.assist))return;
     e.preventDefault();e.stopImmediatePropagation();b.setPointerCapture(e.pointerId);
     gesture={pointer:e.pointerId,x:e.clientX,y:e.clientY,b};
@@ -159,7 +191,7 @@
     const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
     gesture.abort=Math.hypot(dx,dy)>135;
     gesture.b.classList.toggle('cancelando',gesture.abort);
-    if(!gesture.abort)aim.move(state(),dx/72,dy/72);
+    if(!gesture.abort)aim.move(state(),...aim.drag(gesture.x,gesture.y,dx,dy,innerWidth,innerHeight));
   });
   function finishTouch(e){
     if(gesture?.pointer!==e.pointerId)return;
@@ -181,7 +213,7 @@
       aim.cancel(state());
       if(charge&&state().adv.chargingSkill===charge)state().adv.chargingSkill=null;
     }
-    slotButton=charge=null;combo=false;
+    slotButton=charge=keyboardAim=null;combo=false;
   }
   function reset(){
     cancel();focus.limpar();if(state()?.adv)aim.reset(state());
@@ -201,6 +233,17 @@
     if(!ids.length)return;
     const id=ids[(ids.indexOf(a.right)+delta+ids.length)%ids.length];
     if(id!==a.right)run('av:right:'+id);
+  }
+  function handSets(body){
+    const sets=state().adv.handSets;
+    if(!sets?.some(Boolean))return;
+    for(const [i,pair] of sets.entries()){
+      if(!pair)continue;
+      const names=[pair.right,pair.left].filter(Boolean).map(id=>AventuraDados.weapons[id]?.name||id);
+      const button=element(body,'button','Equipar conjunto '+(i+1)+' · '+names.join(' + '),'equipar-conjunto');
+      button.type='button';button.disabled=state().adv.dead;
+      button.onclick=()=>swap(i?1:-1);
+    }
   }
   function farmCycle(delta){
     const row=document.querySelector('.rural-box:not([hidden]) [role=group]');
@@ -246,7 +289,7 @@
     }
     const slot=['a','b','x','y'].indexOf(cmd);
     if(combo&&slot>=0){
-      if(slotButton||gesture)return;
+      if(slotButton||gesture||keyboardAim)return;
       slotButton=cmd;
       if(!aim.begin(s,slot,prefs.assist)){
         const before=s.adv.chargingSkill;run('av:slot:'+slot);
@@ -254,7 +297,7 @@
       }
       return;
     }
-    if(slotButton){if(cmd==='b')cancel();return}
+    if(slotButton){if(cmd==='b'||cmd==='rs')cancel();return}
     switch(cmd){
       case 'a':world.interact();break;
       case 'b':run('av:dodge');break;
@@ -275,6 +318,11 @@
     if(activePad===on)return;
     activePad=on;document.body.classList.toggle('usando-pad',on);
     if(!on){focus.limpar();hint.hidden=shortcuts.hidden=true}
+    if(on)padTutorial();
+    else api.adaptTouch();
+  }
+  function padTutorial(){
+    $('tutorial').querySelector('p').textContent='Analógico esquerdo para andar. '+key('x')+' abre ferramentas. '+key('a')+' interage. '+key('b')+' dá impulso.';
   }
   function disconnect(){
     if(padIndex!==null){reset();padIndex=null;last.clear();activate(false)}
@@ -282,6 +330,9 @@
   let blurred=false,waitNeutral=false;
   function frame(now){
     if(playing()&&!document.hidden){
+      if(keyboardAim&&cursor&&now-keyboardAim.start>=150){
+        keyboardAim.manual=true;aimCursor();
+      }
       if(now-lastHud>85){hud();lastHud=now}
       if(pick&&!pick.open&&now-pick.start>350)openWheel();
     }
@@ -299,12 +350,18 @@
     }
     let [x,y]=axis(pad.axes[0]||0,pad.axes[1]||0);
     const [rx,ry]=axis(pad.axes[2]||0,pad.axes[3]||0);
-    if(curr.size||x||y||rx||ry)activate(true);
+    if(curr.size||x||y||rx||ry){
+      if(!activePad&&(keyboardAim||gesture||pick))cancel();
+      activate(true);
+    }
     if(!activePad)return;
     focus.atualizar();
     if(focus.ativo()&&Math.max(Math.abs(x),Math.abs(y))>.52)
       curr.add(Math.abs(x)>Math.abs(y)?x<0?'left':'right':y<0?'up':'down');
     combo=curr.has('rt');
+    if(!menu&&playing()&&!pick&&curr.has('lt')){
+      for(const dir of ['up','down'])if(curr.has(dir)&&!last.has(dir))world.zoomBy(dir==='up'?1:-1);
+    }
     if(pick?.open&&curr.has(pick.source))wheelVector(rx||x,ry||y,.35);
     if(focus.ativo()||pick?.open)stopMotion();
     else if(playing()){
@@ -316,8 +373,11 @@
         rightActive=!!(rx||ry);
       }
     }
+    // Cancelar tem precedência mesmo se o botão da técnica for solto no mesmo quadro.
+    if(slotButton&&curr.has('rs')&&!last.has('rs')){cancel();last=curr;return}
     for(const cmd of last)if(!curr.has(cmd))press(cmd,false);
     for(const cmd of curr){
+      if(!menu&&curr.has('lt')&&(cmd==='up'||cmd==='down'))continue;
       const fresh=!last.has(cmd);
       if(fresh||focus.ativo()&&['up','down','left','right','lb','rb'].includes(cmd)&&now>=repeatAt){
         press(cmd,true);repeatAt=now+(fresh?380:135);
@@ -338,18 +398,66 @@
   }
   addEventListener('blur',suspend);addEventListener('focus',()=>{blurred=false});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else blurred=false});
+  const canvas=$('world');
+  function aimCursor(){
+    if(keyboardAim&&cursor&&aim.active(state()))aim.pointAt(state(),world.pointer(cursor));
+  }
+  canvas.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    cursor={clientX:e.clientX,clientY:e.clientY};
+    if(keyboardAim){keyboardAim.manual=true;aimCursor()}
+  });
+  canvas.addEventListener('pointerleave',()=>{cursor=null});
+  canvas.addEventListener('contextmenu',e=>{if(playing()&&!area())e.preventDefault()});
+  addEventListener('pointermove',e=>{
+    if(!pick?.open||!['KeyZ','KeyV'].includes(pick.source)||e.pointerType!=='mouse')return;
+    const r=wheel.getBoundingClientRect();
+    wheelVector(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2,22);
+  });
   for(const type of ['keydown','pointerdown'])addEventListener(type,e=>{
     if(activePad){cancel();activate(false)}
-    if(type==='keydown'&&playing()&&!area()&&state().scene==='cave'&&!e.repeat){
+    if(keyboardAim&&(e.button===2||e.key==='Escape'||e.target===canvas&&type==='pointerdown')){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(e.button===2||e.key==='Escape')cancel();
+      return;
+    }
+    if(type==='keydown'&&playing()&&!area()&&state().scene==='cave'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      if(state().adv.dead)return;
+      if(/^[1-4]$/.test(e.key)){
+        const slot=Number(e.key)-1;
+        if(!keyboardAim&&!gesture&&!slotButton&&!pick){
+          if(!aim.begin(state(),slot,prefs.assist))return; // técnicas com carga própria
+          keyboardAim={code:e.code,slot,start:performance.now(),manual:false};
+        }
+        e.stopImmediatePropagation();e.preventDefault();return;
+      }
+      if(keyboardAim||pick)return;
+      if(e.key==='5'||e.key==='6'){swap(e.key==='5'?-1:1);e.preventDefault();return}
       if(e.code==='KeyZ'||e.code==='KeyV')startDose(e.code==='KeyZ'?0:1,e.code);
       if(e.code==='KeyR')toggleLock();
     }
   },true);
-  addEventListener('keyup',e=>endDose(e.code));
+  addEventListener('keyup',e=>{
+    endDose(e.code);
+    if(!keyboardAim||keyboardAim.code!==e.code)return;
+    const held=keyboardAim;
+    keyboardAim=null;
+    if(!playing()||area()||!aim.active(state()))return;
+    if(held.manual)shoot();
+    else{aim.cancel(state());run('av:slot:'+held.slot)}
+  });
   function settings(body){
     const box=element(body,'div','','preferencias-pad');
-    element(box,'p','Use o direcional ou o analógico para navegar. A confirma, B volta, LB/RB percorrem opções e X/Y rolam a página. Na fazenda, X abre ferramentas, LB/RB trocam a ferramenta e ↑/↓ mudam o insumo.');
-    element(box,'p','Na caverna, segure RT e um botão de técnica, mire com o analógico direito e solte o botão. No toque, arraste e solte. Para cancelar, arraste até o botão ficar vermelho. Segure uma dose para escolher um dos seis atalhos. Z e V usam as doses e R trava a mira. A dose automática prioriza a poção média abaixo de 51% de vida. Escolha um atalho fixo para controlar o tamanho.');
+    element(box,'p','Use o direcional ou o analógico para navegar. A confirma, B volta, LB/RB percorrem opções e X/Y rolam a página.');
+    const tips=element(box,'p');
+    function syncHints(){
+      const doses=key('up')+'/'+key('down');
+      tips.textContent='Na fazenda, '+key('x')+' abre ferramentas, '+key('lb')+'/'+key('rb')+' trocam a ferramenta e '+doses+' mudam o insumo. Na caverna, segure '+key('rt')+' com '+['a','b','x','y'].map(key).join('/')+', mire com o analógico direito e solte a técnica. '+key('rs')+' cancela a mira da técnica. Use '+key('lt')+' + '+doses+' para zoom e '+key('left')+'/'+key('right')+' para trocar armas.';
+      if(activePad)padTutorial();
+    }
+    syncHints();
+    element(box,'p','Segure 1–4 para mirar com o mouse e solte para usar. Esc ou botão direito cancela. No toque, arraste a técnica até ficar vermelha para cancelar. Ajuste o zoom com a roda ou pinça. Use 5/6 ou Trocar ao lado dos frascos para alternar armas. A ficha permite equipar um conjunto salvo.');
+    element(box,'p','Z e V usam as doses e R trava a mira. Segure uma dose e mova o mouse, o dedo ou o analógico para selecionar um atalho. A dose automática prioriza a poção média abaixo de 51% de vida.');
     function choose(label,opts,current,update){
       const line=element(box,'label',label),sel=element(line,'select');
       for(const [id,text] of opts)sel.add(new Option(text,id));
@@ -382,10 +490,11 @@
       const j=prefs.bind.indexOf(cmd);
       [prefs.bind[j],prefs.bind[v]]=[prefs.bind[v],cmd];
       selectors.forEach((sel,k)=>sel.value=prefs.bind.indexOf(buttons[k]));
+      syncHints();
     }));
     element(box,'button','Restaurar padrões').onclick=()=>{Object.assign(prefs,defaults());save();box.remove();settings(body)};
   }
-  return {reset,cancel,settings,blocked};
+  return {reset,cancel,settings,blocked,handSets};
  }
  function drawUse(ctx,s,w,h){
   const p=Mochila.pendingUse(s);if(!p)return;

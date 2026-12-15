@@ -1,5 +1,16 @@
 # Campanha por controle ou toque · protótipo de navegador
 
+## Adendo aprovado por Rafa em 15/12/2026 após a auditoria dos três modos
+
+Corrigir no protótipo web todos os pontos da auditoria. Preservar as alterações locais já presentes em app, mundo, controles e demais arquivos. Não editar Unity, regras de progressão, economia ou formato dos saves.
+
+- Controles de campanha gerencia gestos temporários, confirma pela ação existente e limpa ao cancelar, perder foco ou abrir painel. PC mantém uso rápido, ganha prévia e mira manual de 1–4, cancelamento e seleção com mouse na roda iniciada por Z/V. Controle cancela inclusive RT+B e mostra botões remapeados. Toque alcança a borda com qualquer técnica.
+- Permitir aplicar conjuntos de mãos no PC e toque. Impulso rural/urbano no toque, carga rural simultânea com direcional, zoom da câmera por controle e toque.
+- Foco do controle permite posicionar destino e peças no Atlas, traçar caminhos de paisagismo por pontos e reduzir navegação repetitiva no comércio.
+- Executar testes de regressão e percursos separados por entrada, registrar alcance efetivo, limitações e uso de saves preparados separadamente. Não considerar simulação de domínio equivalente a jogar pelos comandos.
+
+Resultado do adendo em 15/12/2026 — ajustes implementados no navegador. [Evidências dos três modos](../../prototipo/testes/controle-campanha.md). 1.128 testes Node aprovados. Plantio, venda, recuperação e recarga verificados pelas três entradas. Nove desfechos isolados confirmados em checkpoint anterior. Tentativas de descida desde o início interrompidas por derrota. Validação integral e hardware físico pendentes, mantido DEFERRED_TO_FINAL_HUMAN_VALIDATION.
+
 Aprovada por Rafa em 15/12/2026 na conversa. Complementa spec_prototipo_estilos_combate_v1. Escopo de campanha de navegador. Não alterar geração da caverna, dados Unity, recrutamento ou o inventário de seis atalhos.
 
 ## Contrato

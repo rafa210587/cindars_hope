@@ -30,7 +30,7 @@
   const accent=['#d4ab73','#9adcc7','#c7eff6','#ff9553','#e3ce92','#a2bdc8','#eba6cf','#dfb1d9','#e7cf8d'];
   const bandFor=floor=>[10,25,40,55,70,85,99,100,Infinity].findIndex(limit=>floor<=limit);
   function load(file){
-    if(typeof Image==='undefined')return null;
+    if(typeof Image==='undefined')return globalThis.texturasPiso?.[file]||null;
     const img=new Image();
     img.src='arte/'+file;
     return img;
@@ -38,7 +38,7 @@
   const terrain=load('biomas-terreno.png'),props=load('biomas-marcos.png'),clues=load('biomas-vestigios.png');
   const unityKit=load('sprites-1.png'),oreSheet=load('caverna-minerios-unity.png');
   const biomeOres=load('caverna-minerios-biomas.png');
-  const ready=img=>!!img?.naturalWidth;
+  const ready=img=>!!(img?.naturalWidth??img?.width);
   function unitySprite(ctx,id,x,y,width,height){
     const frame=globalThis.QuadrosMundo?.[id]?.[0];
     if(!frame||frame[0]!==1||!ready(unityKit))return;
@@ -793,7 +793,7 @@
     ctx.save();ctx.translate(Math.round(trap.x*W),Math.round(trap.y*H));
     const scale=globalThis.PisoCaverna.escala;
     ctx.scale(1/scale,1/scale);
-    if(active&&trap.revealed)light(ctx,0,0,34,accent[band],.17+pulse*.08);
+    if(active&&trap.revealed)pulseLight(ctx,0,0,34,accent[band],.17+pulse*.08);
     lens(ctx,0,2,16,9,shadowInk);
     if([0,4,7,8].includes(band)){
       // Laje do tamanho da área de gatilho; o fio tenso relaxa após disparar.
@@ -864,12 +864,71 @@
     ctx.restore();
   }
 
-  let background;
+  // Três pisos estáticos (atual e vizinhos). O desenho animado fica fora do cache.
+  const floors=[],jobs=new Map();
+  let worker,serial=0,disabled=false;
+  function cached({plan,seed,band,w,h,kitReady}){
+    return floors.find(b=>b.plan===plan&&b.seed===seed&&b.band===band&&b.w===w&&b.h===h&&b.kitReady===kitReady);
+  }
+  function keep(b){
+    if(floors.length===3)floors.shift().image.close?.();
+    floors.push(b);
+    return b;
+  }
+  function stopWorker(){
+    worker?.terminate();worker=null;disabled=true;jobs.clear();
+  }
+  // Uma margem de 96 px permite acompanhar a câmera sem redesenhar a luz.
+  function buildHalo({w,h,scale,cx,cy}){
+    const image=globalThis.texturasPiso?new OffscreenCanvas(w+192,h+192):document.createElement('canvas');
+    image.width=w+192;image.height=h+192;
+    const g=image.getContext('2d',{willReadFrequently:true});
+    const glow=g.createRadialGradient(cx+96,cy+96,55*scale,cx+96,cy+96,Math.max(w*.66,410*scale));
+    glow.addColorStop(0,'#12101d00');glow.addColorStop(.53,'#14122420');glow.addColorStop(1,'#101024ae');
+    g.fillStyle=glow;g.fillRect(0,0,image.width,image.height);
+    return image;
+  }
+  function prepareHalo(view,receive){
+    if(!worker||disabled)return;
+    jobs.set(++serial,{receive});
+    try{worker.postMessage({id:serial,view});}catch{jobs.delete(serial);}
+  }
+  function prepare(s,depth,w,h){
+    if(disabled||typeof Worker==='undefined'||typeof OffscreenCanvas==='undefined'||location.protocol==='file:')return;
+    if(!worker){
+      try{worker=new Worker('piso-visual-worker.js?mina=3');}catch{stopWorker();return;}
+      worker.onerror=stopWorker;
+      worker.onmessage=({data:{id,image,floor,error}})=>{
+        const task=jobs.get(id);jobs.delete(id);
+        if(task?.receive){if(image)task.receive(image);return;}
+        if(error){console.warn('Piso da caverna',error);stopWorker();return;}
+        if(!task){image.close();return;}
+        const {job,owner,run,world,depth}=task;
+        if(floor){
+          if(floor.depth!==depth||!Aventura.acceptPreview(owner,world,run,floor)){image.close();return;}
+          job.seed=floor.layout;job.plan=floor.terrain;
+        }
+        if(cached(job)){image.close();return;}
+        const actors=floor||owner.visited[run+'-'+depth];
+        for(const type of new Set(actors?.enemies.map(e=>e.type))){
+          globalThis.LotesIso?.load(type)?.decode?.().catch(()=>{});
+        }
+        keep({...job,image});
+      };
+    }
+    const a=s.adv,{world,run}=a;
+    const floor=a.visited[run+'-'+depth];
+    if((floor&&!floor.terrain?.mine)||(!floor&&depth===101))return;
+    const job={seed:floor?.layout,band:bandFor(depth),w,h,plan:floor?.terrain,kitReady:3};
+    if(cached(job)||[...jobs.values()].some(b=>b.owner===a&&b.run===run&&b.depth===depth&&b.world===world))return;
+    jobs.set(++serial,{owner:a,world,run,depth,job});
+    try{worker.postMessage({...job,id:serial,world,run,depth});}catch{stopWorker();}
+  }
   function buildGround(band,seed,W,H,hash,terrainPlan){
-    const canvas=document.createElement('canvas');
+    const canvas=globalThis.texturasPiso?new OffscreenCanvas(1,1):document.createElement('canvas');
     const scale=.75*globalThis.PisoCaverna.escala;
     canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(H*scale);
-    const ctx=canvas.getContext('2d');
+    const ctx=canvas.getContext('2d',globalThis.texturasPiso?{willReadFrequently:true}:undefined);
     ctx.scale(scale,scale);ctx.imageSmoothingEnabled=false;
     if(terrainPlan?.mine){
       const mine=terrainPlan.mine;
@@ -934,15 +993,19 @@
     const band=cv.band??bandFor(s.adv?.floor||1),seed=cv.floor??1;
     if(!ready(terrain)){ctx.fillStyle=base[band];ctx.fillRect(0,0,W,H);return;}
     const kitReady=(ready(unityKit)&&!!globalThis.QuadrosMundo?1:0)+(ready(oreSheet)?2:0);
-    if(!background||background.seed!==seed||background.band!==band||background.w!==W||background.h!==H||background.plan!==cv.terrain||background.kitReady!==kitReady){
-      background={seed,band,w:W,h:H,plan:cv.terrain,kitReady,image:buildGround(band,seed,W,H,hash,cv.terrain)};
+    const key={seed,band,w:W,h:H,plan:cv.terrain,kitReady};
+    let background=cached(key);
+    if(!background){
+      background=keep({...key,image:buildGround(band,seed,W,H,hash,cv.terrain)});
+    }else if(floors.at(-1)!==background){
+      floors.splice(floors.indexOf(background),1);floors.push(background);
     }
     ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(background.image,0,0,W,H);
     const time=performance.now()/1000;
     trapMechanism(ctx,cv.trap,band,W,H,time);
     for(const [x,y] of cv.terrain?.mine?.lamps||[]){
       if(x+90<cv.left||x-90>cv.right||y+90<cv.top||y-90>cv.bottom)continue;
-      light(ctx,x,y-18,56,'#ffb45c',.05+.025*Math.sin(time*4+x)+.012*Math.cos(time*7+y));
+      pulseLight(ctx,x,y-18,56,'#ffb45c',.05+.025*Math.sin(time*4+x)+.012*Math.cos(time*7+y));
     }
     for(const p of cv.terrain?.formations||[]){
       if(p.kind!=='rift'||p.x+p.rx<cv.left||p.x-p.rx>cv.right||p.y+p.ry<cv.top||p.y-p.ry>cv.bottom)continue;
@@ -961,16 +1024,40 @@
     }
     ctx.restore();
   }
-  function light(ctx,x,y,r,color,power){
+  // Rasterize o perfil de luz uma vez por cor e escala. A pulsação continua por quadro.
+  const halos=new Map();
+  function pulseLight(ctx,x,y,r,color,power,inner=0,outer=color+'00'){
+    if(!ctx.getTransform||typeof document==='undefined')return light(ctx,x,y,r,color,power,inner,outer);
+    const scale=Math.abs(ctx.getTransform().a);
+    if(!scale)return;
+    const size=Math.ceil(2*r*scale)+2;
+    const key=[color,r,inner,outer].join('/');
+    let halo=halos.get(key);
+    if(halo?.scale!==scale){
+      const image=document.createElement('canvas');
+      image.width=image.height=size;
+      light(image.getContext('2d',{willReadFrequently:true}),size/2,size/2,r*scale,color,1,inner*scale,outer);
+      halo={image,scale};
+      if(halos.size>=8&&!halos.has(key))halos.delete(halos.keys().next().value);
+      halos.set(key,halo);
+    }
+    const side=size/scale;
     ctx.save();ctx.globalAlpha=power;
-    const g=ctx.createRadialGradient(x,y,0,x,y,r);
-    g.addColorStop(0,color);g.addColorStop(1,color+'00');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();
+    ctx.drawImage(halo.image,x-side/2,y-side/2,side,side);ctx.restore();
+  }
+  function light(ctx,x,y,r,color,power,inner=0,outer=color+'00'){
+    ctx.save();ctx.globalAlpha=power;
+    const g=ctx.createRadialGradient(x,y,inner,x,y,r);
+    g.addColorStop(0,color);g.addColorStop(1,outer);ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();
+  }
+  function altarLight(ctx){
+    pulseLight(ctx,0,-29,27,'#f4d181b3',1,1,'#edc26100');
   }
   function vistaLight(ctx,band,t){
     const x=[-17,0,6,-11,0,30,0,0,0][band];
     const y=[-41,-55,-48,-15,-71,-25,-47,-49,-49][band];
     const wave=(Math.sin(t*(band===3?7:2))+1)/2;
-    if(band!==5)light(ctx,x,y,band===1?48:27,accent[band],.065+wave*.09);
+    if(band!==5)pulseLight(ctx,x,y,band===1?48:27,accent[band],.065+wave*.09);
     for(let k=0;k<(band===1?7:3);k++){
       const phase=(t*(band===3?.48:.18)+k*.37)%1, side=Math.sin(k*7.1+phase*4);
       const spread=band===1?32:8;
@@ -1010,5 +1097,106 @@
     ctx.drawImage(props,262,band*118,80,70,Math.round(x)-48,Math.round(y)-74,96,84);
     ctx.restore();
   }
-  globalThis.BiomasCaverna={catalog,bandFor,ground,landmark,obstacle,ore,trapBurst};
+  // O snapshot já contém o estado do baú. Somente uma transição observada
+  // de fechado para aberto inicia o movimento, nunca a primeira visita visual.
+  const openings=new WeakMap(),chestFrames=[],lastFrame=14;
+  function lidFrame(owner,site,t){
+    if(!openings.has(owner))openings.set(owner,new Map());
+    const times=openings.get(owner),id=site.id??(site.x+','+site.y);
+    if(!site.opened){times.set(id,null);return 0;}
+    if(!times.has(id))return lastFrame;
+    if(times.get(id)===null)times.set(id,t);
+    const elapsed=t-times.get(id);
+    if(elapsed>=.42||elapsed<0){times.delete(id);return lastFrame;}
+    return Math.round(lastFrame*elapsed/.42);
+  }
+  function chestFrame(frame){
+    if(chestFrames[frame])return chestFrames[frame];
+    const tile=document.createElement('canvas');
+    tile.width=44;tile.height=60;
+    const g=tile.getContext('2d');
+    g.translate(22,60);
+    const edge='#251614',oak='#70381c',gold='#c47c25',bright='#ffcb62';
+    function box(c,x,y,w,h){
+      if(h<=0||w<=0)return;
+      g.fillStyle=c;g.fillRect(x,y,w,h);
+    }
+    function brass(x,y,w,h){
+      box(edge,x,y,w,h);box('#824415',x+1,y+1,w-2,h-2);
+      box(gold,x+1,y+1,w-3,h-3);box(bright,x+1,y+1,w-2,1);
+      box('#f1a93f',x+1,y+1,1,h-2);
+      if(w>=6&&h>=5){box('#713b1b',x+2,y+2,1,2);box(bright,x+2,y+3,1,1);}
+    }
+    function boards(y,h,inside){
+      box(edge,-20,y,40,h);
+      for(let j=1;j<h-1;j++){
+        const c=(inside?['#321b16','#542817','#462117','#452419','#351a12']:
+          ['#442012','#a05a2a','#844518',oak,'#642c16'])[j%5];
+        box(c,-18,y+j,36,1);
+        const x=-15+(j*7)%19;
+        box(j%2?'#ec9a4233':'#28100d42',x,y+j,6+j%7,1);
+      }
+    }
+    // A base e as sapatas mantêm a mesma largura de 44 pixels nos 15 quadros.
+    boards(-19,18,false);
+    for(const x of [-21,15]){
+      brass(x,-18,6,15);
+      brass(x<0?-22:14,-6,8,6);
+    }
+    box(edge,-21,-29,42,11);
+    box('#824521',-19,-28,38,10);box('#1b1010',-16,-27,32,9);
+    box('#482213',-16,-21,32,3);
+    for(const x of [-21,17]){
+      box('#9e5921',x,-28,4,10);box(gold,x+1,-28,2,10);
+      box(bright,x+1,-28,1,10);
+    }
+    // Rotação no plano profundidade × altura em torno do eixo de trás.
+    // A face interna aparece ao ultrapassar o ângulo de visão da câmera.
+    const u=frame/lastFrame,theta=1.84*u*u*(3-2*u);
+    const depth=.5*Math.cos(theta)-Math.sin(theta),up=-Math.cos(theta)-.5*Math.sin(theta);
+    const hinge=-29,front=Math.round(hinge+22*depth);
+    const crown=Math.round(hinge+22*depth+7*up);
+    const rear=Math.round(hinge+9*up);
+    if(depth<0){
+      boards(front,hinge-front+2,true);
+      for(const x of [-21,16])brass(x,front,5,hinge-front+2);
+      for(const x of [-14,9])brass(x,hinge-1,5,4);
+    }else{
+      const length=crown-rear+1;
+      boards(rear,length+1,false);
+      for(let j=0;j<length;j++){
+        const radius=Math.min(3,Math.floor(j*4/length));
+        const w=17+radius;
+        for(const x of [-w,w-6]){
+          box(edge,x,rear+j,6,1);
+          if(j){
+            box(j<length*.36?'#e9a135':gold,x+1,rear+j,4,1);
+            box(j<length*.2?'#ffe79a':bright,x+1,rear+j,1,1);
+            box('#8a4e1d',x+4,rear+j,1,1);
+          }
+        }
+        // A silhueta arredondada da tampa afina junto à dobradiça.
+        g.clearRect(-20,rear+j,20-w,1);g.clearRect(w,rear+j,20-w,1);
+      }
+      brass(-3,rear,6,length);
+      if(length>6)brass(-5,rear+Math.floor(length*.28),10,5);
+    }
+    boards(crown,front-crown+1,false);
+    for(const x of [-21,15])brass(x,crown,6,front-crown+1);
+    brass(-22,front-3,44,5);
+    brass(-4,front-5,8,7);
+    // Fechadura fixa na caixa, separada da lingueta da tampa.
+    brass(-22,-19,44,5);
+    brass(-5,-20,10,10);box('#392016',-2,-17,4,3);box(edge,-1,-14,2,3);
+    chestFrames[frame]=tile;
+    return tile;
+  }
+  function treasure(ctx,site,x,y,t,owner){
+    const tile=chestFrame(lidFrame(owner,site,t));
+    ctx.save();
+    ctx.fillStyle='#17191154';ctx.beginPath();ctx.ellipse(x,y-1,38*.39,38*.105,0,0,Math.PI*2);ctx.fill();
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(tile,x-22,y-60);ctx.restore();
+  }
+  globalThis.BiomasCaverna={catalog,bandFor,prepare,prepareHalo,buildHalo,buildGround,ground,altarLight,landmark,obstacle,ore,trapBurst,treasure};
 })();

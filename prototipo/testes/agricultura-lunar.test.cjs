@@ -30,12 +30,12 @@ test('lente em duas vias, fila única, limite semanal e recarga',()=>{
    assert.equal(s.bag[L.seed],4);
  }
 });
-test('botão sete · seis regas abrem às 18h, perder um dia adia até D14',()=>{
+test('botão sete · Alihana acelera a última rega e perder duas adia até D14',()=>{
  for(const dry of [false,true]){
    const s=setup(),v=s.village;v.lunar.lens={area:'greenhouse',room:0};
    act(s,'lunar:seed');act(s,'plots:seed:'+L.seed);
    const p=v.plots[10];assert.equal(p.seed,L.seed);
-   for(let i=0;i<6;i++){if(i||!dry)p.watered=true;act(s,'bed:sleep');}
+   for(let i=0;i<6;i++){p.watered=!dry||i>=2;act(s,'bed:sleep');}
    assert.equal(p.age,dry?5:6);act(s,'plots:harvest');assert.equal(p.seed,L.seed);
    A.advanceHours(s,10);assert.equal(p.bloom,dry?0:7);
    if(dry){p.watered=true;while(s.day<=14)act(s,'bed:sleep');assert.equal(p.bloom,14);}

@@ -23,7 +23,7 @@
  recipe('essence','lunar_essence','Essência lunar',297,{item_crop_lunar_orchid:1,item_artisan_honey:1},1,2);
  recipe('essence','essence','Essência de íris',70,{item_crop_veil_iris:2});
  recipe('mill','flour','Farinha',36,{item_crop_wheat:2});
- recipe('mill','feed','Ração',1,{item_crop_wheat:1},15,1,'item_animal_feed');
+ recipe('mill','feed','Ração',1,{item_crop_wheat:1},6,1,'item_animal_feed');
  recipe('compostBin','compost','Composto vegetal',25,{},1,1,'fertilizer_simple');
  recipe('compostBin','turnip','Adubo de nabo',25,{item_material_fiber:1,item_crop_frost_turnip:1},1,1,'fertilizer_simple');
  recipe('kitchen','butter_bread','Pão amanteigado',110,{item_artisan_flour:1,item_artisan_butter:1});
@@ -45,7 +45,8 @@
      if(!j?.recipe)return true;
      const r=recipes[j.recipe];if(!r)return false;
      const [where,i]=key.split(':');
-     return Number.isInteger(j.start)&&j.start>0&&j.start+r.days===j.ready&&j.output===r.output&&j.qty===r.qty&&
+     // O moinho antigo já descontou um trigo por lote de 15. Honrar só as encomendas pendentes.
+     return Number.isInteger(j.start)&&j.start>0&&j.start+r.days===j.ready&&j.output===r.output&&(j.qty===r.qty||j.recipe==='feed'&&j.qty===15)&&
        (where==='shed'?v.machines[i]===r.kind:where==='cellar'?['wine','cheese'].includes(r.kind)&&Number(i)<(v.cellarSlots||0):r.kind===where);
    });
  }
@@ -68,7 +69,8 @@
        const needs=inputs.map(([k,n])=>n+' × '+Aldeia.label(k)).join(' + ')||'3 resíduos';
        const blocked=v.construction?.move===where?'Mudança em andamento.':code==='compost'&&v.waste<3?'Faltam resíduos.':inputs.some(([k,n])=>(s.bag[k]||0)<n)?'Requer '+needs+'.':'';
        const diff=unit(r.output)*r.qty-cost;
-       opt('start:'+key+':'+code,label+r.title+' ×'+r.qty,needs+' · '+r.days+' noite(s) · margem base '+(diff>0?'+':'')+diff,blocked,()=>{
+       const value=code==='feed'?'evita '+(r.qty*globalThis.ReservaFeno.prices[1])+' de compra avulsa · venda do trigo '+cost:'margem base '+(diff>0?'+':'')+diff;
+       opt('start:'+key+':'+code,label+r.title+' ×'+r.qty,needs+' · '+r.days+' noite(s) · '+value,blocked,()=>{
          const originLots=P.derive(s,r.inputs,r.qty,unit);
          for(const [k,n] of inputs)if(!(s.bag[k]-=n))delete s.bag[k];
          if(code==='compost')v.waste-=3;

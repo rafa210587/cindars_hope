@@ -64,8 +64,10 @@
   }
   function state(a,day){
     if(a.ready>day)return 'stump';
-    if(a.native||a.ready||day-a.planted>=catalog[a.kind].days)return 'adult';
-    return ['sprout','sapling','young'][Math.floor(3*(day-a.planted)/catalog[a.kind].days)];
+    if(a.native||a.ready)return 'adult';
+    const days=forest().nights(a.planted,catalog[a.kind].days);
+    if(day-a.planted>=days)return 'adult';
+    return ['sprout','sapling','young'][Math.floor(3*(day-a.planted)/days)];
   }
   function timber(s){return forest().available(s)===0?0:-1;}
   function blocked(v,x,y,map=area(v)){
@@ -74,8 +76,8 @@
   function occupied(v,x,y,map=area(v)){
     return Object.values(v.fruitTrees||{}).some(a=>!a.native&&a.area===map&&Math.abs(a.x-x)<18&&Math.abs(a.y-y)<14);
   }
-  function canopy(v,x,y,map=area(v)){
-    return Object.values(v.fruitTrees||{}).some(a=>a.area===map&&Math.abs(a.x-x)<48&&Math.abs(a.y-y)<36);
+  function canopy(v,x,y,map=area(v),plantedOnly=false){
+    return Object.values(v.fruitTrees||{}).some(a=>(!plantedOnly||!a.native)&&a.area===map&&Math.abs(a.x-x)<48&&Math.abs(a.y-y)<36);
   }
   function target(s,x,y){
     let best=null,d=Infinity;
@@ -89,34 +91,39 @@
   function preview(s,tool,x,y,item=''){
     const v=s.village,map=area(v),plant=tool==='sapling';
     const a=plant?null:Object.values(v.fruitTrees||{}).find(t=>t.area===map&&t.x===x&&t.y===y);
-    if(plant?!Object.hasOwn(catalog,item):(!a||!['axe','harvest','shovel'].includes(tool)))return null;
+    const fromSeed=plant&&item===forest().appleSeed,kind=fromSeed?'apple':item;
+    if(plant?!Object.hasOwn(catalog,kind):(!a||!['axe','harvest','shovel'].includes(tool)))return null;
     const q={orchard:true,tool,x,y,item,reason:'',detail:'',energy:0,gold:0};
     const no=reason=>({...q,reason});
     if(s.scene!=='farm'||v.anexo||visuals().room(s)||!near(s,x,y))return no('Aproxime-se do alvo.');
     if(plant){
-      const south=map==='south',c=catalog[item];
+      const south=map==='south',c=catalog[kind];
+      if(fromSeed&&!(s.bag[item]>0))return no('Sem sementes de maçã na mochila.');
       if(!Number.isInteger(x)||!Number.isInteger(y)||x%32!==(south?16:0)||y%24!==(south?12:0))return no('Escolha uma célula.');
       if(Math.hypot(s.x*1500-x,s.y*1000-y)<17)return no('Afaste-se um passo da muda.');
+      // As árvores da ilustração não ocupam lotes de 3 × 3. Conferir a base nativa
+      // nas nove células, sem exigir outras nove ao redor de cada uma.
+      const homeApple=!south&&kind==='apple';
+      if(homeApple&&canopy(v,x,y,map))return no('Reserve 3 × 3 células livres para a copa.');
       for(const dx of [-32,0,32])for(const dy of [-24,0,24]){
-        if(!ground().openSoil(s,x+dx,y+dy)||canopy(v,x+dx,y+dy,map))return no('Reserve 3 × 3 células livres para a copa.');
+        if(homeApple&&ground().passage(x+dx,y+dy))return no('Deixe a passagem livre.');
+        if(!ground().openSoil(s,x+dx,y+dy)||canopy(v,x+dx,y+dy,map,homeApple))return no('Reserve 3 × 3 células livres para a copa.');
       }
-      q.gold=c.price;q.energy=3;q.detail=c.name+' · '+c.price+' ouro · '+c.days+' noites · frutos em '+seasons[c.season];
+      q.gold=fromSeed?0:c.price;q.energy=3;q.kind=kind;
+      q.detail=c.name+' · '+(fromSeed?'1 semente':c.price+' ouro')+' · '+forest().nights(s.day,c.days)+' noites · frutos em '+seasons[c.season];
     }else{
       const phase=state(a,s.day),c=catalog[a.kind];
       if(tool==='harvest'){
-        if(phase!=='adult')return no('Aguarde o crescimento até D'+(a.ready||a.planted+c.days)+'.');
+        if(phase!=='adult')return no('Aguarde o crescimento até D'+(a.ready||a.planted+forest().nights(a.planted,c.days))+'.');
         if(!a.fruit)return no(c.name+' · sem frutos · produção em '+seasons[c.season]+'.');
         if(pack().roomFor(s,'item_fruit_'+a.kind)<a.fruit)return no('Mochila cheia.');
         q.energy=1;q.detail='Sacudir '+c.name+' · '+a.fruit+' fruto(s)';
       }else if(tool==='axe'){
         if(phase!=='adult')return no(phase==='stump'?'Toco · rebrota D'+a.ready:'Aguarde a árvore crescer.');
-        const grade=v.tools?.axe||0;
-        q.energy=(globalThis.FerramentasRurais||require('./ferramentas-rurais.js')).catalog[grade].vigor;
-        if(pack().roomFor(s,wood)<4){
-          if(grade!==4||!v.chest[wood]&&Object.keys(v.chest).length>=(globalThis.BauPilhas||require('./bau-pilhas.js')).capacity(s))return no('Mochila cheia.');
-          q.toChest=true;
-        }
-        q.detail='Cortar '+c.name+' · 4 madeiras · rebrota em 7 dias'+(a.fruit?' · perderá '+a.fruit+' fruto(s)':'');
+        q.energy=forest().axeCost(s);
+        Object.assign(q,forest().destination(s));
+        if(q.reason)return q;
+        q.detail='Cortar '+c.name+' · 4 madeiras · rebrota em '+forest().nights(s.day)+' dias'+(a.fruit?' · perderá '+a.fruit+' fruto(s)':'');
       }else{
         if(phase==='adult')return no('Derrube a árvore antes de remover o toco.');
         q.energy=4;q.detail=phase==='stump'?'Arrancar toco · cancela a rebrota':'Retirar muda sem reembolso';
@@ -131,8 +138,9 @@
     const a=target(s,x,y),id=a?.native||key(map,x,y);
     s.energy-=q.energy;s.gold-=q.gold;
     if(tool==='sapling'){
-      v.fruitTrees[key(map,x,y)]={x,y,area:map,kind:item,fruit:0,progress:0,ready:0,planted:s.day};
-      return catalog[item].name+' plantada.';
+      if(item===forest().appleSeed)forest().consume(s,item);
+      v.fruitTrees[key(map,x,y)]={x,y,area:map,kind:q.kind,fruit:0,progress:0,ready:0,planted:s.day};
+      return catalog[q.kind].name+' plantada. Cresce no dia '+(s.day+forest().nights(s.day,catalog[q.kind].days))+'.';
     }
     if(tool==='harvest'){
       const fruit='item_fruit_'+a.kind;
@@ -143,13 +151,15 @@
       const bag=q.toChest?v.chest:s.bag;bag[wood]=(bag[wood]||0)+n;
       if(q.toChest)(globalThis.Procedencia||require('./procedencia.js')).changed(bag,wood);
     };
-    if(a.native)forest().apply(s,tool,x,y,addWood);
+    let result='',bonus='';
+    if(a.native)result=forest().apply(s,tool,x,y,addWood,q);
     if(tool==='shovel'){delete v.fruitTrees[id];return 'Terreno liberado.';}
     if(!a.native){
+      bonus=forest().reward(s,id,a.kind,q.toChest);
       addWood(4);falls.set(v,{...a,start:performance.now()/1000,dir:s.x*1500>x?-1:1});
     }
-    a.ready=s.day+7;a.fruit=0;a.progress=0;
-    return 'Quatro madeiras · rebrota D'+a.ready+'.';
+    a.ready=s.day+forest().nights(s.day);a.fruit=0;a.progress=0;
+    return result||'Quatro madeiras'+(q.toChest?' no baú':'')+' · rebrota D'+a.ready+'.'+bonus;
   }
   function hives(v){
     return valley().lots(v).filter(l=>idBox.test(l.id)&&l.built).sort((a,b)=>a.id.localeCompare(b.id));
@@ -210,7 +220,7 @@
     for(const [item,c] of Object.entries(catalog)){
       const q=preview(s,'sapling',point.x,point.y,item);
       out.push({id:'v:orchard:plant:'+item,label:'Plantar ao norte · '+c.name,
-        detail:c.price+' ouro · 3 vigor · '+c.days+' noites · '+seasons[c.season],disabled:q.reason,run:()=>apply(s,q)});
+        detail:c.price+' ouro · 3 vigor · '+forest().nights(s.day,c.days)+' noites · '+seasons[c.season],disabled:q.reason,run:()=>apply(s,q)});
     }
     for(const [id,a] of Object.entries(v.fruitTrees)){
       if(a.area!==area(v)||!near(s,a.x,a.y))continue;
@@ -289,7 +299,10 @@
       }
       g.restore();
     }
-    if(phase!=='adult')return;
+    if(phase!=='adult'){
+      if(forest().nights(a.planted)<7)forest().spark(g,t,a.x,-58*size);
+      return;
+    }
     if(!a.fruit&&season(s.day)===catalog[a.kind].season){
       for(const [x,y] of [[-14,-34],[10,-42],[2,-26],[-3,-49],[18,-31]]){
         px(g,'#ffbd9f',x-2+sway,y-1,5,3);px(g,cream,x-1+sway,y-2,3,5);px(g,honey,x+sway,y);
@@ -309,7 +322,7 @@
     }
     const drop=falls.get(v);
     if(drop&&drop.area===map){
-      const u=(t-drop.start)/.8;
+      const u=Math.max(0,(t-drop.start-.41)/.53);
       if(u>=1)falls.delete(v);
       else if(u>=0){g.save();g.translate(drop.x,drop.y);g.rotate(drop.dir*u*u*1.55);
         g.globalAlpha*=Math.min(1,4*(1-u));tree(g,drop,s,t,true);g.restore();}

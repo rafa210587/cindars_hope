@@ -70,6 +70,20 @@
       if(scope==='dock')return [...document.querySelectorAll('#tools button,#settings,#journal,#dismiss,#testBack,.calendar,#quest-hud')].filter(visible);
       const host=embedded?document:$(scope==='title'?'title':'panelBody');
       const items=[...host.querySelectorAll(fields)].filter(visible);
+      if(scope==='market'){
+        // Manter todos os comandos acessíveis, inclusive se o balcão estiver fechado.
+        const priority=el=>Number(el.dataset.padPriority||0);
+        items.sort((a,b)=>priority(b)-priority(a));
+        // Um único desvio por edição. O próximo RB continua na lista das pilhas.
+        const confirm=$('market-sell-confirm');
+        if(items.includes(confirm)){
+          const anchor=items.find(el=>el.hasAttribute('data-pad-receipt'));
+          if(anchor){
+            items.splice(items.indexOf(confirm),1);
+            items.splice(items.indexOf(anchor)+1,0,confirm);
+          }
+        }
+      }
       if(!items.length&&!embedded&&scope!=='title')items.push($('close'));
       return items;
     }
@@ -105,6 +119,10 @@
       if(field?.isConnected&&!field.disabled&&!field.closest('[hidden],[inert]'))return;
       const items=list(),active=document.activeElement;
       const same=field?.id&&$(field.id);
+      if(scope==='market'&&!dialog&&(!field||field.id==='market-switch'||field.id==='market-wait')){
+        const entry=items.find(el=>el.matches('.sale-stack input'))||items[0];
+        if(entry){mark(entry,items);return;}
+      }
       const first=field?items[Math.min(position,items.length-1)]:items.find(el=>!el.hasAttribute('data-folio'))||items[0];
       mark(items.includes(active)?active:items.includes(same)?same:first,items);
     }
@@ -196,6 +214,14 @@
     function acao(cmd){
       if(!controls.has(cmd)||!ativo())return false;
       atualizar();
+      if(!embedded&&!dialog&&!frame&&(scope==='travel'||scope==='decor')){
+        const target=$('panelBody').querySelector('[data-pad-cursor]');
+        if(target){
+          target.dispatchEvent(new CustomEvent('padcursor',{detail:{cmd,step:directions[cmd]}}));
+          if(!target.hasAttribute('data-pad-cursor'))atualizar();
+          return true;
+        }
+      }
       if(frame){
         if(!frameReady&&(cmd==='b'||cmd==='view'||cmd==='start')){frame=null;return true;}
         frame.contentWindow?.postMessage({focoComando:cmd},'*');

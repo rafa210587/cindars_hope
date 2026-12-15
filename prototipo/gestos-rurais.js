@@ -222,47 +222,50 @@
     }
     g.restore();
   }
-  function golpe(g,tipo,x,y,tx,ty,t,lado,tier){
-    const martelo=tipo==='fence',pa=tipo==='shovel',corta=tipo==='axe',colhe=tipo==='harvest';
-    const alvoY=ty-(corta?9:martelo?8:colhe?5:1);
-    const segundo=martelo&&t>.60,contato=martelo?(segundo?.70:.48):.52;
-    const preparo=segundo?.60:.23,queda=intervalo(t,preparo,contato);
-    const volta=curva(intervalo(t,contato+(martelo?.021:.055),segundo?.96:martelo?.60:.92));
-    const impulso=segundo?1:curva(intervalo(t,0,preparo));
-    const mãoX=x+lado*(segundo?5+3*queda-3*volta:5-impulso*2+5*queda-3*volta);
-    const mãoY=y-14+(segundo?-1+4*queda-4*volta:-5*impulso+(pa?11:8)*queda-(pa?7:4)*volta);
-    const dx=(tx-mãoX)*lado,dy=alvoY-mãoY;
-    const ponta=Math.atan2(dy,Math.max(1,dx))+PI/2-(tipo==='hoe'?.54:corta?.33:colhe?.31:0);
-    const alcance=Math.max(7,Math.min(23,hypot(dx,dy)-(pa||colhe?6:martelo?3:1)));
-    const angulo=u=>misturar(segundo?.60:.45-impulso*1.28,ponta,u*u)-volta*(ponta-.60);
-    const ang=angulo(queda),tamanho=misturar(martelo?10:13,alcance,queda*(1-volta));
-    if(queda>.25&&t<contato+.05){
-      for(let i=0;i<15;i++){
-        const a=angulo(Math.max(.1,queda-i*.024));
-        const r=tamanho+(colhe?6:3);
-        px(g,i<5?'#fff7c5d5':i<10?'#ffd4879b':'#f7bb5c4f',
-          mãoX+lado*S(a)*r,mãoY-C(a)*r,2,i<7?2:1);
-      }
+  // Referencial do corpo de 66 px. A distância à célula só afeta as partículas.
+  function held(ctx,g,h,dx,dy){
+    const {tool,tier,pulse}=g,side=dx<-.01?-1:1;
+    if(tool==='sapling')return [h[0],h[1]];
+    if(tool==='water'){
+      const angle=.88*pulse+.36*dy;
+      const d=desenho(ctx,h[0]+side*3,h[1]+5,angle,.77,side);
+      regador(d,tier);
+      return d.ponto(15,-5);
     }
-    ferramenta(desenho(g,mãoX,mãoY,ang,.88,lado),tipo,tamanho/.88,tier);
-    impacto(g,tipo,tx,alvoY,(t-contato)/(martelo?.26:.44));
-    if(colhe&&t>contato){
-      const u=intervalo(t,contato,.96),cx=misturar(tx,mãoX,u),cy=misturar(ty,mãoY,u)-45*u*(1-u);
-      estrela(g,cx,cy,ouro,2);estrela(g,cx+3,cy-4,luz,1);
+    if(golpes.has(tool)){
+      // Em vista frontal a lâmina sobe ao lado da cabeça.
+      const lateral=Math.abs(dx)<.01 ? -dy*.82*Math.max(0,S(g.pitch)) : 0;
+      const a=Math.atan2(C(g.pitch)*Math.abs(dx)+.31*Math.abs(dy)+lateral,S(g.pitch)-C(g.pitch)*dy*.34);
+      const length=tool==='hoe'?20:tool==='shovel'?17:tool==='fence'?14:12;
+      const d=desenho(ctx,h[0],h[1],a,1,side);
+      ferramenta(d,tool,length,tier);
+      return d.ponto(0,-length);
     }
+    const d=desenho(ctx,h[0],h[1],1.8*pulse,.62,side);
+    planta(d,tool);
+    return d.ponto(0,-10);
   }
-  function distribuir(g,tipo,x,y,tx,ty,t,lado,tier,targets){
+  function distribuir(g,tipo,x,y,tx,ty,t,lado,tier,targets,item,tip){
     const agua=tipo==='water',muda=tipo==='sapling',adubo=tipo==='fert',capim=tipo==='grass';
     const alcance=curva(intervalo(t,.09,.38))*(1-curva(intervalo(t,.70,.96)));
-    const mãoX=x+lado*(6+4*alcance),mãoY=y-14+alcance*2;
+    const [mãoX,mãoY]=tip||[x+lado*(6+4*alcance),y-14+alcance*2];
     if(muda){
       const u=curva(intervalo(t,.23,.58));
-      planta(desenho(g,misturar(mãoX,tx,u),misturar(mãoY,ty-6,u)-16*u*(1-u),.3*(1-u),.64,lado),tipo);
+      const d=desenho(g,misturar(mãoX,tx,u),misturar(mãoY,ty-6,u)-16*u*(1-u),.3*(1-u),.34,lado);
+      if(u<1&&item==='item_tree_pinecone'){
+        d.forma(borda,-7,4,-5,-6,0,-11,5,-6,7,4,3,10,-4,10);
+        for(let i=0;i<4;i++){
+          const w=i===0?3:i===3?4:6,v=i*4-6;
+          d.traço(couro,4,-w,v,w,v);d.traço(mel,2,-w,v-1,-1,v);
+          d.traço(pau,2,2,v,w,v-1);
+        }
+      }else if(u<1&&item==='item_tree_apple_seed'){
+        d.forma(borda,0,-8,5,0,4,5,0,7,-5,4,-4,-1);
+        d.traço(couro,4,0,-3,-1,4);d.traço(mel,1,-2,0,-2,3);
+      }else planta(d,tipo);
       impacto(g,tipo,tx,ty,(t-.57)/.41);return;
     }
-    const d=desenho(g,mãoX,mãoY,agua?.91*alcance:1.97*alcance,.62,lado);
-    if(agua)regador(d,tier);else planta(d,tipo);
-    const [u,v]=agua?d.ponto(16,-5):d.ponto(0,-10);
+    const [u,v]=[mãoX,mãoY];
     if(agua&&targets?.length){
       targets.forEach((cell,i)=>{
         const a=cell.x*1.024,b=cell.y*1.024;
@@ -308,18 +311,24 @@
       }
     }
   }
-  function draw(g,tipo,x,y,tx,ty,t,tier=0,targets,enchantment){
+  function draw(g,tipo,x,y,tx,ty,t,tier=0,targets,enchantment,item,tip){
     if(!(t>=0&&t<1))return;
     g.save();
     g.globalAlpha*=Math.min(intervalo(t,0,.07),1-intervalo(t,.89,1));
     const lado=tx<x?-1:1;
-    if(golpes.has(tipo)){
-      golpe(g,tipo,x,y,tx,ty,t,lado,tier);
+    // O corpo articulado já desenha o machado preso à mão.
+    if(tipo==='axe')impacto(g,tipo,tx,ty-(ty>y+8?17:7),(t-.485)/.42);
+    else if(golpes.has(tipo)){
+      impacto(g,tipo,tx,ty-(tipo==='fence'?8:tipo==='harvest'?5:1),(t-.49)/.4);
+      if(tipo==='harvest'&&tip&&t>.49){
+        const u=intervalo(t,.49,.94);
+        estrela(g,misturar(tx,tip[0],u),misturar(ty,tip[1],u)-36*u*(1-u),ouro,1);
+      }
       if(tipo==='hoe')targets?.forEach((cell,i)=>{
         if(cell.x*1.024===tx&&cell.y*1.024===ty)return;
         impacto(g,tipo,cell.x*1.024,cell.y*1.024,(t-.51-.23*i/targets.length)/.26);
       });
-    }else distribuir(g,tipo,x,y,tx,ty,t,lado,tier,targets);
+    }else distribuir(g,tipo,x,y,tx,ty,t,lado,tier,targets,item,tip);
     if(enchantment===tipo&&tier===4)lunar(g,tipo,tx,ty,t);
     g.restore();
   }
@@ -354,9 +363,9 @@
     if(pour<1)l('#5bdcf5',2,-5+pour*9,-4,5,-4);
     g.restore();
     if(show>0){
-      const u=31,v=15+R(7*(1-show)),lip=v-(can?5:8);
+      const u=31,v=15+R(7*(1-show)),lip=v-(can?2:8);
       g.save();g.globalAlpha=show;
-      if(can)regador(desenho(g,u,v,0),state.village.tools?.water);
+      if(can)regador(desenho(g,u,v,0,.38),state.village.tools?.water);
       else{
         const d=desenho(g,u,v,0);
         d.traço(couro,2,-3,-5,-9,1);d.traço(mel,1,-9,1,-6,6);
@@ -494,6 +503,6 @@
     }
     g.restore();
   }
-  const api={icon,draw,overWell,wellSurface,fillWell,network};globalThis.GestosRurais=api;
+  const api={icon,draw,held,liga:tier=>ligas[tier]||ligas[0],overWell,wellSurface,fillWell,network};globalThis.GestosRurais=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

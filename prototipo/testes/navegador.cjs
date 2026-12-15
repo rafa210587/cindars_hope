@@ -7,10 +7,10 @@ const exe=process.env.CHROME_PATH||['C:/Program Files/Google/Chrome/Application/
 if(!exe)throw Error('Defina CHROME_PATH para um navegador Chromium.');
 const base=path.resolve(__dirname,'..'),out=path.join(base,'evidencia');
 fs.mkdirSync(out,{recursive:true});
-const resumeProfile=(process.env.PROTO_REABRIR_GUARDIAO||process.env.PROTO_ROTA_SALVA==='1'||process.env.PROTO_CONTINUAR_TALENTO==='1')?process.env.PROTO_PERFIL_DE_TESTE:'';
+const resumeProfile=(process.env.PROTO_REABRIR_GUARDIAO||process.env.PROTO_ROTA_SALVA==='1'||process.env.PROTO_CONTINUAR_TALENTO==='1'||process.env.PROTO_PERCURSO_TRES==='1')?process.env.PROTO_PERFIL_DE_TESTE:'';
 if(resumeProfile&&!/^cindar-playtest-[a-zA-Z0-9]{6}$/.test(resumeProfile))throw Error('Perfil de teste inválido');
 const profile=resumeProfile?path.join(os.tmpdir(),resumeProfile):fs.mkdtempSync(path.join(os.tmpdir(),'cindar-playtest-'));
-const proc=spawn(exe,['--headless',...(process.env.PROTO_PEIXARIA==='1'||process.env.PROTO_VISIBILIDADE_RUAS==='1'||process.env.PROTO_EDITAR_FAZENDA==='1'?['--allow-file-access-from-files']:[]),'--disable-gpu','--disable-background-networking','--disable-extensions','--no-first-run','--disable-sync','--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe','pipe','pipe']});
+const proc=spawn(exe,['--headless',...(process.env.PROTO_PEIXARIA==='1'||process.env.PROTO_VISIBILIDADE_RUAS==='1'||process.env.PROTO_EDITAR_FAZENDA==='1'?['--allow-file-access-from-files']:[]),...(process.env.PROTO_ATLAS_LUNAR==='1'&&process.env.PROTO_RENDER_NATIVO==='1'?[]:['--disable-gpu']),'--disable-background-networking','--disable-extensions','--no-first-run','--disable-sync','--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe','pipe','pipe']});
 const waiting=new Map(),errors=[];let counter=0,buf=Buffer.alloc(0),session,stderr='';
 proc.stderr.on('data',d=>stderr=(stderr+d).slice(-3000));
 proc.on('exit',()=>{for(const f of waiting.values()){clearTimeout(f.timer);f.reject(Error('Navegador encerrou. '+stderr));}waiting.clear();});
@@ -18,12 +18,14 @@ proc.stdio[4].on('data',d=>{
   buf=Buffer.concat([buf,d]);let end;
   while((end=buf.indexOf(0))>=0){const msg=JSON.parse(buf.subarray(0,end));buf=buf.subarray(end+1);
     if(msg.id){const cb=waiting.get(msg.id);if(cb){waiting.delete(msg.id);clearTimeout(cb.timer);if(msg.error)cb.reject(Error(msg.error.message));else cb.resolve(msg.result);}}
+    if(msg.method==='Tracing.dataCollected')require('./ritmo-cenas.cjs').events?.(msg.params.value);
+    if(msg.method==='Tracing.tracingComplete')require('./ritmo-cenas.cjs').finish?.();
     if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails.exception?.description||msg.params.exceptionDetails.text);
-    if(msg.method==='Log.entryAdded'&&msg.params.entry.level==='error')errors.push(msg.params.entry.text);
+    if(msg.method==='Log.entryAdded'&&msg.params.entry.level==='error')errors.push(msg.params.entry.text+((process.env.PROTO_ATLAS_LUNAR||process.env.PROTO_PINHA)&&msg.params.entry.url?' · '+msg.params.entry.url:''));
   }
 });
 function c(method,params={},sid=session){const id=++counter;return new Promise((resolve,reject)=>{
-  const timeout=process.env.PROTO_REPOSICAO_ARCO==='1'||process.env.PROTO_GRAVAR_REBANHO?60000:10000;
+  const timeout=process.env.PROTO_ANO_V20==='1'||process.env.PROTO_REPOSICAO_ARCO==='1'||process.env.PROTO_GRAVAR_REBANHO?60000:10000;
   waiting.set(id,{resolve,reject,timer:setTimeout(()=>{waiting.delete(id);reject(Error('Timeout '+method+' '+stderr));},timeout)});
   proc.stdio[3].write(JSON.stringify({id,method,params,sessionId:sid})+'\0');
 });}
@@ -692,6 +694,10 @@ async function main(){
   if(process.env.PROTO_CADERNO==='1'){await require('./caderno.cjs')({load,viewport,evaluate,click,press,capture,until,assert,errors});return;}
   if(process.env.PROTO_RECORTE_MATRIZ==='1'){await require('./recorte-matriz.cjs')({base,out,evaluate,assert,errors});return;}
   if(process.env.PROTO_REFINO==='1'){await require('./refino-dornecia.cjs')({c,load,viewport,evaluate,click,label,press,walk,capture,until,stored,sleep,assert,errors});return;}
+  if(process.env.PROTO_PERCURSO_TRES)return require('./percurso-tres-modos.cjs')({c,load,viewport,evaluate,press,until,sleep,stored,errors});
+  if(process.env.PROTO_FOCO_MAPA)return require('./foco-mapa.cjs')({evaluate,until,stored,assert,errors});
+  if(process.env.PROTO_TOQUE_RURAL_CONTROLE==='1')return require('./toque-rural-controle.cjs')({c,load,viewport,evaluate,until,sleep,assert,errors});
+  if(process.env.PROTO_PARIDADE_CONTROLE)return require('./paridade-controle.cjs')({c,load,viewport,evaluate,press,until,sleep,stored,assert,errors});
   if(process.env.PROTO_FOCO_CONTROLE)return require('./foco-controle.cjs')({c,load,viewport,evaluate,click,press,until,sleep,assert,errors});
   if(process.env.PROTO_CONTROLES)return require('./controles-campanha.cjs')({c,load,viewport,evaluate,click,press,stored,capture,until,sleep,assert,errors});
   if(process.env.PROTO_FICHA_VAALARA==='1'){await require('./ficha-vaalara.cjs')({c,load,viewport,evaluate,click,press,stored,capture,until,assert,errors});return;}
@@ -728,6 +734,10 @@ async function main(){
   if(process.env.PROTO_CONVIVIO_FAZENDA==='1'){await require('./convivio-fazenda.cjs')({c,load,viewport,evaluate,press,click,label,until,stored,assert,errors});return;}
   if(process.env.PROTO_ALVOS_FAZENDA==='1'){await require('./alvos-fazenda.cjs')({load,viewport,evaluate,press,click,label,until,stored,assert,errors});return;}
   if(process.env.PROTO_GALINHEIRO_FAZENDA==='1'){await require('./galinheiro-fazenda.cjs')({load,viewport,evaluate,press,click,label,until,capture,stored,assert,errors});return;}
+  if(process.env.PROTO_ANO_RURAL==='1'){await require('./ano-rural.cjs')({load,viewport,evaluate,click,label,press,until,stored,capture,assert,errors,c,fs,out,path});return;}
+  if(process.env.PROTO_NOITES_NYX==='1'){await require('./noites-nyx.cjs')({load,viewport,evaluate,click,label,press,until,stored,capture,assert,errors});return;}
+  if(process.env.PROTO_ATLAS_LUNAR==='1'){await require('./atlas-lunar.cjs')({viewport,evaluate,click,label,until,capture,sleep,c,assert,errors});return;}
+  if(process.env.PROTO_ATMOSFERA_RURAL==='1'){await require('./atmosfera-rural.cjs')({viewport,evaluate,click,label,until,capture,sleep,c,assert,errors});return;}
   if(process.env.PROTO_TERRENO_FAZENDA==='1'){await require('./terreno-navegador.cjs')({load,viewport,evaluate,press,click,label,until,capture,stored,sleep,c,assert,errors,fs,path,out});return;}
   if(process.env.PROTO_TEMPORADA_FAZENDA==='1'){await require('./temporada-navegador.cjs')({load,viewport,evaluate,press,click,label,until,capture,stored,assert,errors,fs,path,out});return;}
   if(process.env.PROTO_REBANHO_FAZENDA==='1'){await require('./rebanho-navegador.cjs')({fs,path,out,c,load,viewport,evaluate,press,click,label,until,capture,sleep,assert,errors});return;}
@@ -762,6 +772,13 @@ async function main(){
   if(process.env.PROTO_DOCUMENTOS==='1'){await require('./documentos-cidade.cjs')({load,evaluate,viewport,click,label,until,press,stored,capture,fs,path,out,assert,errors});return;}
   if(process.env.PROTO_PRACA_ARTE==='1'||process.env.PROTO_CAMAS==='1'){await require('./percursos-navegador.cjs')({c,viewport,load,evaluate,click,label,until,capture,fs,path,out,assert,errors,sleep});return;}
   if(process.env.PROTO_SONO_JOGO==='1'){await require('./sono-jogo.cjs')({viewport,load,evaluate,click,label,until,capture,fs,path,out,assert,errors});return;}
+  if(process.env.PROTO_ATLAS_FAUNA==='1'){await require('./atlas-fauna.cjs')({c,viewport,evaluate,click,label,until,assert,errors,fs,path,out});return;}
+  if(process.env.PROTO_FAUNA==='1'){await require('./harmonia-fauna.cjs')({c,load,viewport,evaluate,click,label,until,assert,errors,sleep,fs,path,out});return;}
+  if(process.env.PROTO_HARMONIA==='1'){await require('./harmonia.cjs')({c,load,viewport,evaluate,press,click,label,until,capture,assert,errors,sleep,walk,fs,path,out});return;}
+  if(process.env.PROTO_GESTOS_CAMPO==='1'){await require('./gestos-campo.cjs')({c,load,viewport,evaluate,press,click,label,until,assert,errors,sleep,fs,path,out});return;}
+  if(process.env.PROTO_PINHA==='1'){await require('./pinha.cjs')({c,load,viewport,evaluate,press,click,label,until,capture,assert,errors,sleep});return;}
+  if(process.env.PROTO_AFLORAMENTOS==='1'){await require('./afloramentos.cjs')({c,load,viewport,evaluate,press,click,label,until,capture,assert,errors,sleep,walk,fs,path,out});return;}
+  if(process.env.PROTO_CHEGADAS==='1'){await require('./chegadas.cjs')({c,load,viewport,evaluate,press,click,label,until,capture,fs,path,out,assert,errors,sleep,walk});return;}
   if(process.env.PROTO_INTERIORES_JOGO==='1'){await require('./interiores-jogo.cjs')({c,load,viewport,evaluate,press,click,label,until,capture,fs,path,out,assert,errors,sleep,walk});return;}
   if(process.env.PROTO_CASAS==='1'){await verifyTownInteriors();return;}
   if(process.env.PROTO_MORADORES==='1'){await verifyTownConversations();return;}

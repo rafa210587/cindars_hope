@@ -4,7 +4,7 @@
   'use strict';
   const ink='#251f23',deep='#393941',steel='#60616a',mid='#898a89',light='#c4c2ae',pearl='#eee4c6';
   const bronze='#805023',gold='#daa142',shine='#ffdf86',dark='#29232a';
-  let relief;
+  let relief,cutaway;
   function tools(g){
     function dot(x,y,c,w=1,h=1){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);}
     function line(x,y,u,v,c,w=1){
@@ -162,11 +162,24 @@
     g.putImageData(pixels,0,0);
     return cv;
   }
-  function draw(g,p,t){
+  function draw(g,p,t,hero){
     relief??=build();
     g.save();g.scale(1536/1250,1024/833);g.translate(p.x,p.y);g.scale(.5,.5);
     g.imageSmoothingEnabled=true;
-    g.drawImage(relief,0,0);g.translate(104,0);
+    // Recorte suave só na camada da estátua, na altura do herói atrás dela.
+    const x=hero&&(hero.x*1250-p.x)*2,y=hero&&(hero.y*833-p.y)*2;
+    if(hero&&x>12&&x<192&&y>0&&y<232){
+      cutaway??=relief.cloneNode(false);
+      const c=cutaway.getContext('2d');
+      c.clearRect(0,0,204,320);c.drawImage(relief,0,0);
+      c.save();c.beginPath();c.rect(0,0,204,206);c.clip();
+      c.translate(x,y-33);c.scale(.7,1);
+      const mask=c.createRadialGradient(0,0,34,0,0,57);
+      mask.addColorStop(0,'rgba(0,0,0,1)');mask.addColorStop(1,'transparent');
+      c.globalCompositeOperation='destination-out';c.fillStyle=mask;c.fillRect(-58,-58,116,116);c.restore();
+      g.drawImage(cutaway,0,0);
+    }else g.drawImage(relief,0,0);
+    g.translate(104,0);
     for(const [x,y,h,w] of [[0,195,32,5],[-22,206,18,3],[22,206,18,3],[-47,256,19,3],[47,256,19,3]]){
       for(let i=0;i<h;i++){
         const u=x+Math.round(Math.sin(i*.34-t*6)),k=(i-Math.floor(t*42))%11;

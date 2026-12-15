@@ -70,9 +70,38 @@
     }
     return atual;
   }
-  function criar(escala=1){
+  // Busca local em parcelas pequenas para não construir a malha inteira da cidade
+  // no primeiro encontro com um obstáculo. Mesma sola e mesma varredura do passo.
+  function* contornar(inicio,alvo,ocupados,livre){
+    const fila=[{...inicio,custo:0}],vistos=new Set([0]);
+    const livreAte=(a,b)=>passagem(a,b,ocupados)&&piso(a,b,livre,inicio);
+    const distancia=p=>Math.hypot(p.x-alvo.x,p.y-alvo.y);
+    const ocupado=!passagem({...inicio,x:alvo.x,y:alvo.y},alvo,ocupados);
+    let limite=performance.now()+1.5;
+    for(let i=0;fila.length&&i<900;i++){
+      if(i&&(!(i%12)||performance.now()>=limite)){yield;limite=performance.now()+1.5;}
+      let k=0;
+      for(let j=1;j<fila.length;j++)if(fila[j].peso<fila[k].peso)k=j;
+      const [p]=fila.splice(k,1);
+      if((distancia(p)<=16&&livreAte(p,alvo))||(ocupado&&distancia(p)<20&&piso(p,alvo,livre,inicio))){
+        const passos=[];
+        for(let q=p;q.anterior;q=q.anterior)passos.push({x:q.x,y:q.y});
+        return passos.reverse();
+      }
+      for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++){
+        const q={x:p.x+x*10,y:p.y+y*10,rx:inicio.rx,ry:inicio.ry};
+        const id=Math.round(q.x-inicio.x)*65536+Math.round(q.y-inicio.y);
+        if(vistos.has(id)||!livreAte(p,q))continue;
+        vistos.add(id);
+        q.anterior=p;q.custo=p.custo+(x&&y?14:10);q.peso=q.custo+distancia(q);
+        fila.push(q);
+      }
+    }
+    return [];
+  }
+  function criar(escala=1,contorno=false){
     if(escala!==1){
-      const sim=criar();
+      const sim=criar(1,contorno);
       const fisico=p=>({...p,x:p.x*escala,y:p.y*escala,
         rx:p.rx===undefined?undefined:p.rx*escala,ry:p.ry===undefined?undefined:p.ry*escala});
       const logico=p=>({...p,x:p.x/escala,y:p.y/escala,rx:rx(p)/escala,ry:ry(p)/escala});
@@ -86,6 +115,53 @@
         }
       };
     }
+    // Observe o avanço em direção a um alvo fixado por uma janela curta.
+    // Pés andando em círculos também contam como bloqueio.
+    const desvios=new Map();
+    let buscou=false;
+    const distancia=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
+    function orientar(id,atual,alvo,ocupados,livre,dt){
+      let d=desvios.get(id);
+      if(distancia(atual,alvo)<2){desvios.delete(id);return alvo;}
+      if(!d){
+        d={tempo:0,inicio:atual,meta:alvo,passos:[]};
+        desvios.set(id,d);
+      }
+      while(d.passos.length&&distancia(atual,d.passos[0])<.1){
+        d.passos.shift();d.tempo=0;d.inicio=atual;d.meta=d.passos[0]||alvo;
+      }
+      if((d.busca||d.passos.length)&&distancia(d.destino,alvo)>90){
+        desvios.delete(id);return alvo;
+      }
+      // O corredor pode abrir enquanto a busca está repartida entre quadros.
+      if((d.busca||d.passos.length)&&distancia(atual,alvo)<36&&
+          passagem(atual,alvo,ocupados)&&piso(atual,alvo,livre,atual)){
+        desvios.delete(id);return alvo;
+      }
+      if(d.busca){
+        if(!buscou){
+          buscou=true;
+          const parte=d.busca.next();
+          if(parte.done){
+            d.busca=null;d.passos=parte.value;
+            d.inicio=atual;d.meta=d.passos[0]||alvo;
+          }
+        }
+        return d.passos[0]||atual;
+      }
+      d.tempo+=dt;
+      if(d.tempo>=.48){
+        const preso=distancia(d.inicio,d.meta)-distancia(atual,d.meta)<4;
+        if(preso&&buscou)return d.passos[0]||alvo;
+        if(preso){
+          buscou=true;
+          d.tempo=0;d.destino=alvo;d.busca=contornar(atual,alvo,ocupados,livre);d.passos=[];
+          return atual;
+        }
+        d.tempo=0;d.inicio=atual;d.meta=d.passos[0]||alvo;
+      }
+      return d.passos[0]||alvo;
+    }
     let antigos=new Map(),cedencias=new Map(),passos=new Map(),ultimoJogador=null,rumo=null,memoria=0;
     function resolver(propostas,jogador,livre,delta){
       const dt=Math.max(0,Math.min(.1,delta||0));
@@ -98,6 +174,8 @@
 
       const reservas=new Map(),resultado=new Map(),proximasCedencias=new Map(),movimentos=[];
       for(const a of propostas){const anterior=antigos.get(identity(a));if(anterior&&anterior.privateRoom===a.privateRoom&&(anterior.activity==='sleep')===(a.activity==='sleep'))reservas.set(identity(a),anterior);}
+      buscou=false;
+      for(const key of desvios.keys())if(!reservas.has(key))desvios.delete(key);
       const ordenadas=[...propostas].sort((a,b)=>{const i=identity(a),j=identity(b);return i<j?-1:i>j?1:0;});
       for(const proposta of ordenadas){
         const id=identity(proposta),anterior=reservas.get(id);
@@ -108,7 +186,10 @@
           const atual={...proposta,x:anterior.x,y:anterior.y};
           const ceder=proposta.activity==='sleep'?null:desvioDoJogador(atual,jogador,rumo,ocupados,livre,cedencias.get(id));
           if(ceder)proximasCedencias.set(id,ceder);
-          p=avancar(atual,ceder?.alvo||proposta,ocupados,movimentos,livre,dt);
+          const desviar=contorno&&!ceder&&proposta.activity!=='sleep'&&proposta.restAmount==null;
+          if(!desviar)desvios.delete(id);
+          const alvo=desviar?orientar(id,atual,proposta,ocupados,livre,dt):ceder?.alvo||proposta;
+          p=avancar(atual,alvo,ocupados,movimentos,livre,dt);
         }else p=nascimento(proposta,ocupados,livre);
         if(!p)continue; // Aguarda espaço para entrar. Reservas de quem já está na cena têm prioridade.
         const ator={...proposta,x:p.x,y:p.y};

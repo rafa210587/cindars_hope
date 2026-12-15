@@ -71,9 +71,9 @@ test('as quatro bancas recortam teto, pés e mercadoria em partes com a profundi
   }
 });
 
-test('cada entrada em movimento usa o recorte da fachada e preserva as dobradiças ou o movimento do tecido',()=>{
+test('as portas de madeira preservam as dobradiças e o desenho da fachada',()=>{
   const catalog=require('../cidade-componentes.js');
-  for(const [name,halves] of [['Temple',2],['Chamber',2],['Manor',2],['MarketHall',2],['Fishery',1]]){
+  for(const [name,halves] of [['Temple',2],['Chamber',2],['Manor',2],['Fishery',1]]){
     const part=catalog.porId.get('porta-'+name);
     const state={village:{door:'House_'+name}},ctx=context();
     let paints=0;
@@ -84,8 +84,25 @@ test('cada entrada em movimento usa o recorte da fachada e preserva as dobradiç
     assert.ok(!ctx.events.some(([op,tex])=>op==='drawImage'&&tex===img));
     const swings=ctx.events.filter(([op])=>op==='transform');
     assert.ok(swings.every(([,scale])=>scale>0&&scale<1));
-    if(name==='MarketHall')assert.ok(swings.every(([,,shear])=>shear===0));
-    else if(halves===2)assert.equal(swings[0][2],-swings[1][2]);
+    if(halves===2)assert.equal(swings[0][2],-swings[1][2]);
+  }
+});
+test('o mercado recolhe os dois panos e a portinhola da guarda gira sem fechar a rua',()=>{
+  const catalog=require('../cidade-componentes.js');
+  for(const name of ['GateKeeper','MarketHall']){
+    const part=catalog.porId.get('porta-'+name),state={village:{door:'House_'+name}};
+    function sample(t){
+      const ctx=context();
+      env.townPiece(ctx,state,part,img,t,()=>assert.fail('não reutilizar imagem da rua'));
+      if(name==='GateKeeper')return Math.abs(ctx.events.filter(([op])=>op==='transform').at(-1)[1]);
+      const strips=ctx.events.filter(([op,x,y,width])=>op==='fillRect'&&y===10&&width>1&&(x===0||x+width===part.w)).slice(-2);
+      assert.equal(strips[0][1],0);assert.equal(strips[1][1]+strips[1][3],part.w);
+      assert.equal(strips[0][3],strips[1][3]);
+      return strips[0][3];
+    }
+    const closed=sample(0),middle=sample(.24),open=sample(.5);
+    assert.ok(closed>middle&&middle>open&&open>0,name);
+    state.village.door=null;sample(.6);assert.equal(sample(1.2),closed);
   }
 });
 test('o casco acompanha a água com pivô próprio e a luz do lampião responde à hora',()=>{

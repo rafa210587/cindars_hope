@@ -32,7 +32,7 @@
     const fracao=(a,b)=>Math.min(1,Math.max(0,(y-a)/(b-a)||0));
     return galho*fracao(apoio,junta)+(extremo-galho)*fracao(junta,ponta);
   }
-  function desenhar(ctx,p,draw,t,sx,sy){
+  function desenhar(ctx,p,draw,t,sx,sy,recorte,cam){
     if(!perfis[p.tipo])return false;
     const q=pose(p,t),pendente=q.pendente;
     const x=p.x*sx,y=p.y*sy,w=p.w*sx,h=p.h*sy;
@@ -40,17 +40,32 @@
     const galho=q.galho*sx,extremo=q.extremo*sx;
     // As três faixas compartilham limites em Y e o mesmo deslocamento na
     // junção. A bandeira usa a corda superior como apoio; plantas usam o pé.
+    const k=recorte&&cam?.scale;
+    const tx=k?-cam.left*k:0,ty=k?-cam.top*k:0;
     function faixa(a,b,dxA,dxB){
       if(a===b)return;
-      ctx.save();
       const inclinacao=(dxB-dxA)/(b-a);
+      if(k){
+        // As faixas já são recortadas na origem. Só a matriz varia entre elas.
+        if(dxA||dxB)ctx.setTransform(k,0,k*inclinacao,k,tx+k*(dxA-inclinacao*a),ty);
+        else if(a!==y&&a!==y+h)ctx.setTransform(k,0,0,k,tx,ty);
+        recorte(ctx,Math.min(a,b),Math.abs(b-a));
+        return;
+      }
+      if(recorte&&!dxA&&!dxB)return recorte(ctx,Math.min(a,b),Math.abs(b-a));
+      ctx.save();
       ctx.transform(1,0,inclinacao,1,dxA-inclinacao*a,0);
-      ctx.beginPath();ctx.rect(x,Math.min(a,b),w,Math.abs(b-a));ctx.clip();
-      draw(ctx);ctx.restore();
+      if(recorte)recorte(ctx,Math.min(a,b),Math.abs(b-a));
+      else{
+        ctx.beginPath();ctx.rect(x,Math.min(a,b),w,Math.abs(b-a));ctx.clip();
+        draw(ctx);
+      }
+      ctx.restore();
     }
     faixa(pendente?y:y+h,apoio,0,0);
     faixa(apoio,junta,0,galho);
     faixa(junta,ponta,galho,extremo);
+    if(k)ctx.setTransform(k,0,0,k,tx,ty);
     return true;
   }
   const api={perfis,quadro,desenhar,deslocamento};

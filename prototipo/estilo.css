@@ -232,7 +232,9 @@ canvas.map-view{height:auto;aspect-ratio:1250/833;object-fit:contain}
   #touchSkills button:disabled{opacity:.45}
   #touchDeck:not(.in-cave) #touchActions{display:flex;justify-content:flex-end}
   #touchDeck:not(.in-cave) #interact{min-width:98px;padding:3px 9px}
-  #touchDeck:not(.in-cave) #touchActions>button:not(#interact){display:none}
+  #touchDeck:not(.in-cave) #touchActions>button:where(:not(#interact)){display:none}
+  #touchDeck.free-dash:not(.in-cave) #touchActions>button[data-touch-action=dodge]{display:flex;min-width:54px;background:#245454;border-color:#83c8bc}
+  #touchDeck #touchActions :is(#interact,[data-touch-action=dodge]){touch-action:none}
   #touchStatus{display:grid;place-items:center;min-height:29px;flex:none;background:#17251e}
   #touchStatus #toast,.dialog #toast{position:static;transform:none;box-sizing:border-box;width:100%;
     max-width:100%;padding:4px 10px;font-size:14px;line-height:21px;text-align:center;overflow-wrap:anywhere;
@@ -721,3 +723,6 @@ main[inert] #quest-hud{visibility:hidden}
  #panelBody .farm-project{padding-left:68px;min-height:120px}
  .farm-project canvas{width:42px;height:42px}
 }
+
+#nyxAlert{position:absolute;z-index:6;bottom:16%;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;pointer-events:none;background:#160f2eef;border:1px solid #db9dfc;border-radius:7px;box-shadow:0 3px 14px #260b4680,inset 0 0 10px #b460ed30;color:#fff1cb;font:bold 14px/1.45 system-ui;padding:6px 13px;text-align:center}
+@media(max-width:640px){#nyxAlert{font-size:12px;bottom:29%}}

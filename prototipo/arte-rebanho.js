@@ -51,7 +51,7 @@
     const t=Math.floor((a.clock||0)*12)/12,b=a.behavior||'idle';
     const sono=b==='sleep',deitado=sono||b==='rest',anda=a.moving||b==='walk'||b==='follow';
     const passo=t*(a.key==='chicken'?15:a.young?12:9);
-    const respira=S(t*(sono?2:3.3)),salto=b==='hop'||a.key==='rabbit'&&anda?R(8*M(0,S(t*7))):0;
+    const respira=S(t*(a.lunarMood==='serene'?1.5:sono?2:a.lunarMood==='alert'?5:3.3)),salto=b==='hop'||a.key==='rabbit'&&anda?R(8*M(0,S(t*7))):0;
     const baixa=b==='graze'||b==='drink'||b==='peck';
     const bico=b==='peck'?M(0,S(t*11)):baixa?.87+.13*S(t*5):0;
     const sobe=anda?R(Math.abs(S(passo))):R(M(0,respira));
@@ -386,6 +386,14 @@
     }else if(a.focused){
       const h=y+R(S(4*p.t)*2);
       for(let i=0;i<4;i++)bloco(g,'#ffe582',i-4,h+i,9-i*2);
+    }else if(a.lunarMood==='serene'){
+      const x=R(5*S(p.t)),h=y-2-R(2*C(p.t*2));
+      bloco(g,'#82bad9',x-2,h,5);bloco(g,'#b3e7fa',x,h-2,1,5);bloco(g,luz,x,h);
+    }else if(a.lunarMood==='alert'&&!p.sono&&S(p.t*4)>.15){
+      for(const side of [-1,1]){
+        const x=side*8;bloco(g,'#514276',x-1,y-3,3,5);
+        bloco(g,'#e0ccff',x,y-2,1,3);bloco(g,'#fff6cf',x+side,y-4);
+      }
     }
   }
   const sprites={chicken:galinha,duck:pato,rabbit:coelho,pig:porco};
@@ -396,13 +404,16 @@
     const desenhar=sprites[a.key]||quadrupede;
     ctx.save();ctx.translate(R(a.x),R(a.y));ctx.scale(a.dx<0?-escala:escala,escala);
     if(typeof document!=='undefined'){
-      // Compõe a pose na resolução nativa antes do zoom, evitando frestas nas cores.
+      // A grade dupla limita a suavização nas bordas, inclusive no focinho e nos olhos.
       if(!tela){
-        const canvas=document.createElement('canvas');canvas.width=72;canvas.height=56;
-        tela=canvas.getContext('2d');tela.translate(36,52);
+        const canvas=document.createElement('canvas');canvas.width=144;canvas.height=112;
+        tela=canvas.getContext('2d');tela.scale(2,2);tela.translate(36,52);
       }
       tela.clearRect(-36,-52,72,56);desenhar(tela,a,p);aviso(tela,a,p);
-      ctx.imageSmoothingEnabled=false;ctx.drawImage(tela.canvas,-36,-52);
+      // Suavizar apenas a pose completa na escala do mapa.
+      ctx.imageSmoothingEnabled=!!a.world;
+      if(a.world)ctx.imageSmoothingQuality='low';
+      ctx.drawImage(tela.canvas,-36,-52,72,56);
     }else {desenhar(ctx,a,p);aviso(ctx,a,p);}
     ctx.restore();return true;
   }

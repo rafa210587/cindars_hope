@@ -49,8 +49,9 @@
   }
   function stage(p,days){
     if(!p.seed||!days)return null;
-    if(!(p.age>0))return 0;
-    return p.age>=days?4:Math.min(3,Math.ceil(3*p.age/days));
+    const age=p.age+(p.progress||0)/100;
+    if(!(age>0))return 0;
+    return p.age>=days?4:Math.min(3,Math.ceil(3*age/days));
   }
   const supports=[
     [922,257,1100,301],[1118,269,1197,308], // moradia, estufa
@@ -444,6 +445,7 @@
         if(c.soilY!==undefined){crop.depthY=y;crop.y=Math.round(c.y*H);}
         actors.push(crop);
       }
+      if(p.seed&&p.mutation)actors.push({x,y:y+.5,height:32,draw:g=>globalThis.AtmosferaRural?.fruit(g,p,x,y,t)});
     }
     if(room(s)==='greenhouse'&&s.village?.lunar?.lens){
       ctx.save();ctx.scale(W/SW,H/SH);globalThis.ArteLunar?.draw(ctx,s,t);ctx.restore();

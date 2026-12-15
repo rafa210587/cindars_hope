@@ -49,14 +49,15 @@
     return [Math.max(590,595-(y-464)*.077),Math.min(855,845+(y-464)*.34,852+(y-485)*.1)];
   }
   const blades=[],leaves=new Map();
-  function sway(ctx,x,y,h,flower,lean){
+  function sway(ctx,s,x,y,h,flower,lean){
     const id=(flower?30:0)+h*3+lean;
     if(!leaves.has(id)){
       const leaf=surface(10,10);
       tuft(leaf.getContext('2d'),4,8,h,lean,flower);
       leaves.set(id,leaf);
     }
-    ctx.drawImage(leaves.get(id),x-4,y-8);
+    const leaf=leaves.get(id);
+    ctx.drawImage(globalThis.AtmosferaRural?.terrain(s,leaf)||leaf,x-4,y-8);
   }
   function pebble(g,x,y){
     dot(g,x-2,y+1,'#62391c',6);dot(g,x-2,y,'#73502c',4);
@@ -158,8 +159,8 @@
       channel(g);
       previous=stage;
     }
-    ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(land,580,318);
-    for(const [x,y,h,bloom] of blades)sway(ctx,x,y,h,bloom,round(sin(t*2.2-x*.09-y*.04)));
+    ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(globalThis.AtmosferaRural?.terrain(s,land)||land,580,318);
+    for(const [x,y,h,bloom] of blades)sway(ctx,s,x,y,h,bloom,round(sin(t*2.2-x*.09-y*.04)));
     for(let i=0;i<16;i++){
       const v=(t*10+i*23)%59,x=710+(i*13)%6+round(sin(v*.42+i));
       const y=487+floor(v);

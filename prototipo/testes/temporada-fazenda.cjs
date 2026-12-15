@@ -2,7 +2,7 @@
 
 // A função também é enviada por valor ao navegador. Os trajetos são abreviados.
 // Seleção de canteiro, espera, estoque, vigor, custos e liquidação usam o dispatcher.
-module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar,antes,aposCampo,projetos,pasto,escolherEstufa,metaCeleiro=2,metaGalinheiro=2}={}){
+module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar,antes,aposCampo,projetos,pasto,escolherEstufa,metaCeleiro=2,metaGalinheiro=2,prepararTrato}={}){
   const planos={
     base:[],coop:['coop'],barn:['barn'],expansion:['expansion'],kitchen:['kitchen'],
     pantry:['kitchen','pantry'],cabras:['barn'],cheese:['barn','cheese'],
@@ -12,6 +12,8 @@ module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar
   if(!Object.hasOwn(planos,rota)||!Number.isInteger(dias)||dias<1||dias>224)throw Error('Rota ou horizonte inválido.');
   if(!['wheat','carrot','moonbean','crystal_berry','thandra_wheat'].includes(semente))throw Error('Semente de Semeio desconhecida.');
   const s=Estado.novo(),v=s.village,plano=projetos||planos[rota],diario=[],obras={},totais={custos:0,remessa:0,sementes:0,construcoes:0,racao:0,adocoes:0,vigor:0};
+  // Mesma semente de mundo para comparar danos de Nyx entre estratégias.
+  if(s.adv)s.adv.world=19;
   const wood='item_material_wood',feed='item_animal_feed',grape='item_crop_brigandini_grape';
   const byId=id=>Aldeia.actions(s,id.split(':')[0]).find(a=>a.id==='v:'+id);
   const bag=id=>s.bag[id]||0;
@@ -92,13 +94,16 @@ module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar
       const id='animal_'+species,buy='animals:buy:'+id;
       const missing=count-herd().filter(k=>k.split('#')[0]===id).length;
       for(let n=0;n<missing;n++){
-        if(s.gold<AldeiaDados.items[AldeiaDados.animals[id].purchase].value+65||!available(buy))break;
+        // Duas vacas podem consumir seis rações/dia entre duas remessas.
+        const reserva=species==='cow'?120:65;
+        if(s.gold<AldeiaDados.items[AldeiaDados.animals[id].purchase].value+reserva||!available(buy))break;
         act(buy,'adocoes');row.eventos.push('Adoção '+species);
       }
     }
+    prepararTrato?.(s,row,act);
     for(const key of herd()){
       if(pasto?.(s,key))continue;
-      if(!bag(feed))act('animals:feedbag','racao');
+      if(bag(feed)<Pastagem.rations(key))act('animals:feedbag','racao');
       act('animals:feed:'+key);
       if(v.herd[key].fed!==s.day)throw Error('Ração insuficiente '+key);
     }

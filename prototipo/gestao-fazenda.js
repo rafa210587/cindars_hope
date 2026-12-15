@@ -2,6 +2,7 @@
 (()=>{
   'use strict';
   const modules={
+    nyx:["NoitesNyx","noites-nyx","Vigília de Nyx · proteção da lavoura"],
     lunar:["AgriculturaLunar","agricultura-lunar","Jardim lunar · Dagna e Maelor"],
     ruralOrders:["FeiraRural","feira-rural","Encomendas e livro de safras"],
     domestic:["VidaDomestica","vida-domestica","Atividades da casa"],

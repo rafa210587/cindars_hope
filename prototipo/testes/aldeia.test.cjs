@@ -13,7 +13,7 @@ test('dois cuidadores alimentam cada animal uma única vez na mesma manhã',()=>
   v.herd={animal_chicken:{fed:0,days:0,stock:0,neglect:0},animal_goat:{fed:0,days:0,stock:0,neglect:0}};
   s.bag.item_animal_feed=5;
   act(s,'bed:sleep');
-  assert.equal(s.bag.item_animal_feed,3);
+  assert.equal(s.bag.item_animal_feed,2); // Galinha 1 e cabra 2, mesmo com dois cuidadores.
   assert.equal(v.herd.animal_chicken.fed,s.day);assert.equal(v.herd.animal_goat.fed,s.day);
 });
 function meet(s,id){

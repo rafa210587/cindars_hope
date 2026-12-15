@@ -12,23 +12,29 @@ function run(rota,dias=28){
 }
 test('plantio livre aumenta caixa e trabalho, com 18 parcelas comparáveis dentro e fora da faixa',()=>{
   const base=run('base'),intensivo=run('intensivo'),norte=run('norte'),externo=run('externo');
-  assert.equal(base.ouro,1818);assert.equal(intensivo.resumo.parcelas,22);
+  assert.equal(base.ouro,1806);assert.equal(intensivo.resumo.parcelas,22);
   assert.ok(intensivo.ouro>base.ouro&&intensivo.totais.vigor>base.totais.vigor);
   assert.equal(norte.resumo.parcelas,18);assert.equal(externo.resumo.parcelas,18);
   assert.equal(norte.totais.sementes,externo.totais.sementes);
   assert.equal(norte.totais.remessa,externo.totais.remessa);
   assert.equal(externo.ouro-norte.ouro,Aldeia.blueprint.expansion.gold);
 });
-test('quatro touceiras sustentam duas vacas sem ração extra',()=>{
+test('oito touceiras sustentam duas vacas sem ração extra',()=>{
   const r=run('racao'),p=run('pasto'),c=run('clareiras');
-  assert.deepEqual(p.obras,r.obras);
+  assert.ok(Math.abs(p.obras.barn.entrega-r.obras.barn.entrega)<=1);
   assert.deepEqual(p.animais,['animal_cow','animal_cow#2']);
-  assert.equal(p.totais.remessa,r.totais.remessa);
-  assert.equal(p.resumo.madeirasCerca,5);
-  assert.equal(p.resumo.capim,r.resumo.racoes);
+  assert.equal(p.resumo.madeirasCerca,15);
+  // Com pasto a segunda adoção pode vir antes. Cada vaca precisa comer desde a compra.
+  for(const route of [p,r,c]){
+    const meals=route.diario.reduce((total,row,i)=>total+
+      row.acoes.filter(id=>id==='v:animals:buy:animal_cow').length*(route.diario.length-i),0);
+    assert.equal(route.resumo.capim+route.resumo.racoes,meals);
+  }
   assert.ok(c.resumo.capim>0&&c.resumo.racoes>0);
   assert.equal(p.resumo.racoes,0);
-  assert.equal(p.ouro-r.ouro,r.totais.racao);
+  const custoOportunidade=r.totais.remessa-p.totais.remessa-(r.totais.sementes-p.totais.sementes);
+  assert.ok(p.ouro>r.ouro);
+  assert.equal(p.ouro-r.ouro,r.totais.racao-custoOportunidade);
 });
 test('mudas empatam na primeira remessa e dão lucro na segunda',()=>{
   const m=run('mudas'),n=run('madeira');

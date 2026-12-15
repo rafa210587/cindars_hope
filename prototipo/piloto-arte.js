@@ -533,12 +533,20 @@ const Oficina = (() => {
         const unit=QuadrosPersonagem[old.key].height/66;
         const draw=old.oficio?OficioVisual.tool:SobrevivenciaVisual.held;
         draw(ctx,{...old,hand:[h[0]*unit,h[1]*unit]},66);
+      }else if(g.tool&&!['axe','pick'].includes(g.tool)&&globalThis.GestosRurais?.held){
+        g.tip=GestosRurais.held(ctx,g,h,dx,dy);
+        if(kind==='water'&&old.action==='water'&&!g.targeted&&t>.27&&t<.83){
+          for(let j=0;j<6;j++){
+            const r=(t*4+j/6)%1;
+            rect(j%2?'#a5ecff':'#6fbedd',g.tip[0]+dx*r*6+j%3,g.tip[1]+r*r*16,2,2);
+          }
+        }
       }else if(['pick','axe','hoe','shovel'].includes(kind)){
         const u=cos(g.pitch)*dx+(dx<0?-.31:.31)*Math.abs(dy);
         const v=cos(g.pitch)*dy*.34-sin(g.pitch);
         const at=(d,k=0)=>dot(h,u*d-v*k,v*d+u*k);
-        const end=at(27);
-        line(ink,at(-5),end,5);line(hide[2],at(-5),end,3);line(hide[4],at(-4,-1),at(26,-1));
+        const length=kind==='axe'?20:kind==='pick'?22:27,end=at(length);
+        line(ink,at(-5),end,5);line(hide[2],at(-5),end,3);line(hide[4],at(-4,-1),at(length-1,-1));
         if(kind==='shovel'){
           for(let i=-4;i<6;i++){
             const r=5-Math.max(0,i);
@@ -546,14 +554,21 @@ const Oficina = (() => {
             line(silver[i<2?2:4],at(27+i,-r),at(27+i,r));
           }
         }else if(kind==='pick'){
-          for(const s of [-1,1])for(let i=0;i<=10;i++){
-            const q=at(27-i*i*.042,i*s);oval(ink,...q,3-Math.floor(i/5),3-Math.floor(i/5));
-            line(silver[3],q,dot(q,1,0),2);
+          for(const edge of [true,false])for(let i=-9;i<=9;i++){
+            const d=length-i*i*.05,w=Math.max(0,2-Math.floor(Math.abs(i)/4));
+            line(edge?ink:silver[i<0?3:2],at(d-w,i),at(d+w,i),edge?3:1);
+            if(!edge)rect(silver[4],...at(d+w,i),1,1);
           }
         }else{
-          const axe=kind==='axe';
-          for(let i=-4;i<=8;i++){
-            const w=axe?2+Math.floor((i+4)*.25):i<4?1:5;
+          if(kind==='axe'){
+            const metal=globalThis.GestosRurais?.liga(g.tier)??[silver[1],silver[3],silver[4]];
+            // Contornar antes de preencher preserva o fio claro nos dois sentidos.
+            for(const edge of [true,false])for(let i=-3;i<=9;i++){
+              const w=2+Math.floor(Math.max(0,i)*.42),k=u<0?-i:i;
+              line(edge?ink:metal[i>=7?2:i<2?0:1],at(length-1-w,k),at(length-1+w,k),edge?3:1);
+            }
+          }else for(let i=-4;i<=8;i++){
+            const w=i<4?1:5;
             line(ink,at(26-w,i),at(26+w,i),3);line(silver[i>5?4:2],at(26-w,i),at(26+w,i));
           }
         }

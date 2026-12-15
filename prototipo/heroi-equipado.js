@@ -1,7 +1,7 @@
 /* Uma pose para o mapa, a ficha e a forja. Nenhum cache visual entra no save. */
 globalThis.HeroiEquipado=(()=>{
   const trails=new WeakMap(),equipped=new WeakMap();
-  let buffer;
+  const poses=new WeakMap();
   function look(a,input){
     const worn=a.worn||{},catalog=Mostruario.slots;
     const weapon=input.id??a.right;
@@ -69,22 +69,34 @@ globalThis.HeroiEquipado=(()=>{
       }
     }
     const frame=motion(opt,input);if(frame==null)return false;
-    if(!buffer){
-      buffer=document.createElement('canvas');buffer.width=160;buffer.height=144;
+    let entry=poses.get(ctx);
+    if(!entry){
+      const buffer=document.createElement('canvas');buffer.width=160;buffer.height=144;
+      entry={buffer};poses.set(ctx,entry);
     }
+    const {buffer}=entry;
     const scale=height/66;
     const [stepX,stepY]=Piloto.rootStep(opt,frame);
     x+=stepX*scale;y+=stepY*scale;
-    if(!trails.has(ctx))trails.set(ctx,new Map());
-    Object.assign(opt,{sparkTime:input.time??0,trails:trails.get(ctx),worldX:x/scale,worldY:y/scale});
-    const c=buffer.getContext('2d');c.clearRect(0,0,160,144);
-    const side=a.left&&Mostruario.slots.weapons[a.left];
-    if(side&&!side.two&&!Mostruario.slots.weapons[opt.id]?.two&&!opt.shield){
-      const second=look(a,{...input,id:a.left});
-      Oficina.paint(c,base,{...opt,...second,action:'idle'},0,'secundaria');
+    // Efeitos contínuos, gestos e poses com equipamento secundário sempre repintam.
+    const stable=input.world&&!a.left&&!opt.level&&!opt.element&&!input.dead&&
+      (opt.action==='idle'||opt.action==='walk')&&!opt.inHand&&opt.carry==='back';
+    const stamp=stable?JSON.stringify([frame,opt]):null;
+    if(!stable||entry.stamp!==stamp||entry.base!==base){
+      if(!trails.has(ctx))trails.set(ctx,new Map());
+      Object.assign(opt,{sparkTime:input.time??0,trails:trails.get(ctx),worldX:x/scale,worldY:y/scale});
+      const c=buffer.getContext('2d');c.clearRect(0,0,160,144);
+      const side=a.left&&Mostruario.slots.weapons[a.left];
+      if(side&&!side.two&&!Mostruario.slots.weapons[opt.id]?.two&&!opt.shield){
+        const second=look(a,{...input,id:a.left});
+        Oficina.paint(c,base,{...opt,...second,action:'idle'},0,'secundaria');
+      }
+      Oficina.paint(c,base,opt,frame);
+      entry.stamp=stamp;entry.base=base;
     }
-    Oficina.paint(c,base,opt,frame);
-    ctx.save();ctx.imageSmoothingEnabled=false;
+    const tip=opt.gesture?.tip;
+    if(tip&&input.tool)input.onTip?.(input.tool,x+tip[0]*scale,y+tip[1]*scale);
+    ctx.save();if(!input.world)ctx.imageSmoothingEnabled=false;
     ctx.drawImage(buffer,x-80*scale,y-(104+(opt.lift||0))*scale,160*scale,144*scale);
     ctx.restore();return true;
   }

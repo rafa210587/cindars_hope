@@ -13,6 +13,7 @@
  const world=({x,y})=>({x:x/1500,y:y/1000});
  const active=s=>s?.scene==='farm'&&!s.village?.anexo&&s.village?.farmArea==='south';
  const forage=(c,r)=>c>=19&&c<=26&&r>=11&&r<=14;
+ const grassNights=day=>(globalThis.Pastagem||require('./pastagem.js')).nights(day);
  const road=(c,r)=>c===15||c===16||r===8||r===9||r===16||r===17;
  const terrace=(c,r)=>c>=18&&c<=29&&r>=18&&r<=22;
  const built=(v,id)=>id==='southWell'||v.buildingLevels?.[id]>0||v.homesBuilt?.includes(id);
@@ -110,7 +111,7 @@
  function info(s){return ['Vale Sul · estrada gratuita ao sul do celeiro','Campo de feno a leste · '+s.village.forage.length+'/32 semeados. Use capim e foice.'];}
  function field(s,x,y){
    const v=s.village;
-   return {x,y,field:true,energy:2,detail:'Semear forragem',reason:!forage(x>>5,Math.floor(y/24))?'Use o campo de forragem a leste.':
+   return {x,y,field:true,energy:2,detail:grassNights(s.day)===1?'Alihana · semeie forragem para amanhã.':'Semear forragem',reason:!forage(x>>5,Math.floor(y/24))?'Use o campo de forragem a leste.':
     v.forage.some(p=>p.x===x&&p.y===y)?'Já semeado.':(s.day-1)%112>=84?'Capim dormente no Gelo.':s.energy<2?'Sem vigor.':''};
  }
  function chop(s,x,y){
@@ -123,7 +124,7 @@
  }
  function apply(s,q,addWood){
    const v=s.village;
-   if(q.field){v.forage.push({x:q.x,y:q.y,ready:s.day+2});return 'Capim semeado.';}
+   if(q.field){v.forage.push({x:q.x,y:q.y,ready:s.day+grassNights(s.day)});return 'Capim semeado.';}
    v.logCuts[q.log]=q.finish?2:1;
    if(q.finish){
      if(q.toChest){v.chest.item_material_wood=(v.chest.item_material_wood||0)+6;(globalThis.Procedencia||require('./procedencia.js')).changed(v.chest,'item_material_wood');}
@@ -302,7 +303,8 @@
  }
  function draw(g,s,t,cam,img){
    const v=s.village;
-   g.save();g.scale(1.024,1.024);box(g,'#304527',-700,-700,2600,2000);g.drawImage(floor(),0,0);
+   g.save();g.scale(1.024,1.024);box(g,'#304527',-700,-700,2600,2000);
+   g.drawImage(globalThis.AtmosferaRural?.terrain(s,floor())||floor(),0,0);
    const crops=img?.('arte/fazenda-culturas.png');
    for(const p of v.plots)if(p.area==='south'){
      globalThis.SoloVivo?.cell(g,s,p,p.x,p.y,t);
@@ -310,6 +312,7 @@
      const row=FazendaVisual.species.indexOf(p.seed.replace('item_seed_','')),stage=FazendaVisual.stage(p,Aldeia.cropDays(p.seed));
      if(crops&&row>=0&&stage!==null)g.drawImage(crops,stage*32,row*36,32,36,p.x-16,p.y-32,32,36);
      else globalThis.CultivosRurais?.drawCrop(g,p,p.x,p.y,t);
+     if(p.mutation)globalThis.AtmosferaRural?.fruit(g,p,p.x,p.y,t);
    }
    for(let c=19;c<=26;c++)for(let r=11;r<=14;r++){
      const {x,y}=point(c,r),p=v.forage.find(a=>a.x===x&&a.y===y),mature=p&&p.ready<=s.day;

@@ -8,10 +8,10 @@ const stores=new WeakMap();
 test('prévia do investimento segue o desconto e o preço real do lote',()=>{
   const s=E.novo();
   assert.deepEqual(A.projectReturn(s,'cheese'),{input:75,output:125,days:1,batches:20});
-  assert.deepEqual(A.projectReturn(s,'wine'),{input:260,output:420,days:2,batches:12});
+  assert.deepEqual(A.projectReturn(s,'wine'),{input:180,output:360,days:2,batches:10});
   s.village.flags.service_unlock_nimble_move_discount=true;s.bag.nimble_pocket_level=1;
   assert.equal(A.projectReturn(s,'cheese').batches,16);
-  assert.equal(A.projectReturn(s,'wine').batches,9);
+  assert.equal(A.projectReturn(s,'wine').batches,8);
 });
 test('vinhos de qualidade mostram o nome correto sem deslocar o atlas de itens',()=>{
   const items=require('../itens-vaalara'),id='item_consumable_food_vale_wine';
@@ -44,7 +44,7 @@ test('cada projeto exige preço e madeira integrais e entrega apenas no amanhece
     sleep(s);assert.equal(v.homesBuilt.filter(key=>key===id).length,1);
   }
 });
-test('filhotes só crescem alimentados e cada adulto entrega uma unidade por ciclo',()=>{
+test('filhotes só crescem alimentados e cada adulto entrega uma unidade por ciclo mais o bônus de Senya',()=>{
   for(const [species,maturity,cycle] of [['chicken',3,1],['cow',5,1],['goat',5,2],['sheep',4,3]]){
     let s=E.novo();s.gold=500;s.bag.item_animal_feed=30;s.village.homesBuilt=['coop','barn'];M.sync(s);
     const animal='animal_'+species,feed=()=>{act(s,'animals:feed:'+animal);sleep(s);};
@@ -53,9 +53,11 @@ test('filhotes só crescem alimentados e cada adulto entrega uma unidade por cic
     for(let i=1;i<maturity;i++)feed();
     assert.equal(s.village.herd[animal].growing,0);
     for(let i=0;i<cycle*3;i++){assert.equal(s.village.herd[animal].stock,Math.floor(i/cycle));feed();}
-    const pet=s.village.herd[animal];assert.equal(pet.stock,3);
+    // A ovelha termina o terceiro ciclo no dia 14, completando ¼ + ¼ + ½.
+    const total=species==='sheep'?4:3;
+    const pet=s.village.herd[animal];assert.equal(pet.stock,total);
     assert.equal(pet.premium||0,[1,2,3].filter(i=>maturity+cycle*i>=7).length);
-    delete pet.growing;pet.days=cycle-1;s=reload(s);feed();assert.equal(s.village.herd[animal].stock,4);
+    delete pet.growing;pet.days=cycle-1;s=reload(s);feed();assert.equal(s.village.herd[animal].stock,total+1);
   }
 });
 test('a cozinha não transforma queijo ou vinho instantaneamente, mesmo após construir',()=>{
@@ -71,7 +73,7 @@ test('a cozinha não transforma queijo ou vinho instantaneamente, mesmo após co
   }
 });
 test('28 dias com um animal, obra e ração comprada liquidam as remessas uma vez',()=>{
-  const routes=[['chicken',false,72],['cow',false,261],['goat',false,-35],['sheep',false,44],['goat',true,-485]];
+  const routes=[['chicken',false,-36],['cow',false,-99],['goat',false,-255],['sheep',false,-151],['goat',true,-755]];
   for(const [species,dairy,net] of routes){
     const s=E.novo(),v=s.village,animal='animal_'+species,product=AldeiaDados.animals[animal].product;
     // Capital e material separados para comparar a mesma janela a partir da adoção.
@@ -81,7 +83,7 @@ test('28 dias com um animal, obra e ração comprada liquidam as remessas uma ve
     }
     act(s,'animals:buy:'+animal);assert.ok(v.herd[animal]);
     for(let day=1;day<=28;day++){
-      if(!s.bag.item_animal_feed)act(s,'animals:feedbag');
+      if((s.bag.item_animal_feed||0)<Pastagem.rations(animal))act(s,'animals:feedbag');
       act(s,'animals:feed:'+animal);sleep(s);act(s,'animals:collect:'+animal);
       if(dairy&&v.process.cheese)act(s,'workshop:finish:cheese');
       if(dairy&&(s.bag[product]||s.bag[product+'_premium']))act(s,'workshop:process:cheese');
@@ -106,7 +108,7 @@ test('duas cabras sustentam a queijaria e superam a venda direta no segundo cicl
     assert.equal(keys.length,2);
     for(let day=1;day<=56;day++){
       for(const key of keys){
-        if(!s.bag.item_animal_feed)act(s,'animals:feedbag');
+        if((s.bag.item_animal_feed||0)<Pastagem.rations(key))act(s,'animals:feedbag');
         act(s,'animals:feed:'+key);
       }
       sleep(s);
@@ -122,8 +124,8 @@ test('duas cabras sustentam a queijaria e superam a venda direta no segundo cicl
     }
     return balances;
   }
-  assert.deepEqual(revenue(false),[580,2625]);
-  assert.deepEqual(revenue(true),[430,3875]);
+  assert.deepEqual(revenue(false),[165,1815]);
+  assert.deepEqual(revenue(true),[-85,2865]);
 });
 test('leite de primeira e uvas de diferentes qualidades preservam a origem e a produção ao recarregar',()=>{
   const grape='item_crop_brigandini_grape',milk='item_animal_goat_milk_premium';
@@ -134,7 +136,7 @@ test('leite de primeira e uvas de diferentes qualidades preservam a origem e a p
   assert.deepEqual(s.bag,{item_consumable_food_goat_cheese:1});
   sleep(s);act(s,'workshop:finish:wine');act(s,'workshop:finish:wine');
   const wine='item_consumable_food_vale_wine_silver';
-  s=reload(s);assert.equal(s.bag[wine],3);assert.equal(A.shipmentQuote(s,wine,3).added,630);
+  s=reload(s);assert.equal(s.bag[wine],3);assert.equal(A.shipmentQuote(s,wine,3).added,540);
   P.give(s,'bag',grape+'_gold',P.purchased(5,100));s.bag[grape+'_gold']=5;M.sync(s);
   act(s,'workshop:process:wine');sleep(s);s=reload(s);sleep(s);act(s,'workshop:finish:wine');
   const gold='item_consumable_food_vale_wine_gold';

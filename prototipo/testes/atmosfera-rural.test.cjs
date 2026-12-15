@@ -1,0 +1,106 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const motion={matches:false};
+globalThis.matchMedia=()=>motion;
+const atmosphere=require('../atmosfera-rural');
+delete globalThis.matchMedia;
+require('../ciclo-lunar');
+
+test('o mapa acompanha os quatro períodos de 28 dias e reinicia no próximo ano',()=>{
+  assert.deepEqual([1,28,29,56,57,84,85,112,113].map(atmosphere.season),[0,0,1,1,2,2,3,3,0]);
+  const original=[88,146,55,255,20,68,149,255,120,69,32,255,88,146,55,0];
+  const colors=new Set();
+  for(let period=0;period<4;period++){
+    const pixels=new Uint8ClampedArray(original);
+    atmosphere.foliage(pixels,period);
+    assert.deepEqual([...pixels.slice(3)],original.slice(3),'preserva transparência, água e madeira');
+    colors.add(pixels.slice(0,3).join());
+  }
+  assert.equal(colors.size,4);
+});
+
+test('cache usa a imagem original, respeita a escala HD e exclui interiores e cultivos',()=>{
+  const image={width:4,height:6},get=()=>image,hd=new WeakMap([[image,2]]);
+  globalThis.document={createElement:()=>({getContext:()=>({
+    drawImage(){},getImageData:()=>({data:new Uint8ClampedArray(4)}),putImageData(){}
+  })})};
+  try{
+    const s={day:1,scene:'farm',village:{}},src='arte/fazenda/pecas.png';
+    const texture=atmosphere.images(s,get,hd)(src);
+    assert.notEqual(texture,image);
+    assert.equal(hd.get(texture),2);
+    assert.equal(texture.width,image.width);
+    s.day=28;
+    assert.equal(atmosphere.images(s,get,hd)(src),texture);
+    s.day=29;
+    const second=atmosphere.images(s,get,hd)(src);
+    assert.notEqual(second,texture);
+    for(const day of [1,29,1,29]){
+      s.day=day;
+      assert.equal(atmosphere.images(s,get,hd)(src),day===1?texture:second);
+    }
+    s.day=85;
+    const winter=atmosphere.images(s,get,hd)(src);
+    assert.equal(hd.get(winter),2);
+    assert.equal(atmosphere.images({...s,day:29},get,hd)(src),second);
+    assert.equal(atmosphere.images(s,get,hd)(src),winter);
+    assert.equal(atmosphere.images(s,get,hd)('arte/fazenda-culturas.png'),image);
+    s.village.inGreenhouse=true;
+    assert.equal(atmosphere.images(s,get,hd)(src),image);
+    s.scene='town';
+    assert.notEqual(atmosphere.images(s,get,hd)('arte/cidade/terreno-2.png'),image);
+  }finally{delete globalThis.document;}
+});
+
+function frame(draw){
+  let depth=0;
+  const trace=[];
+  const g={save(){depth++;},restore(){depth--;},translate(){},scale(){},
+    createRadialGradient(){return {addColorStop:(p,c)=>trace.push([p,c])};},
+    fillRect(...rect){assert.ok(rect.every(Number.isFinite));trace.push([this.fillStyle,...rect]);}
+  };
+  draw(g);
+  assert.equal(depth,0);
+  return JSON.stringify(trace);
+}
+test('luar começa às 18h, preserva estado, diferencia os eventos e respeita movimento reduzido',()=>{
+  const cam={left:390,top:260,right:790,bottom:510,width:400,height:250};
+  const draw=(day,hour,t)=>{
+    const s={day,hour,scene:'farm',x:.4,y:.4,village:{weather:'Chuva'}};
+    const before=structuredClone(s);
+    const result=frame(g=>atmosphere.draw(g,s,cam,t));
+    assert.deepEqual(s,before);
+    return result;
+  };
+  const days=[1,7,14,21,28];
+  assert.equal(new Set(days.map(d=>draw(d,17,0))).size,1);
+  assert.equal(new Set(days.map(d=>draw(d,18,0))).size,5);
+  assert.notEqual(draw(21,20,0),draw(21,20,1));
+  motion.matches=true;
+  try{for(const day of days)assert.equal(draw(day,20,0),draw(day,20,1));}
+  finally{motion.matches=false;}
+});
+test('cada grau de mutação soma uma gema e uma faísca à planta',()=>{
+  const counts=[0,1,2,3].map(mutation=>JSON.parse(frame(g=>atmosphere.fruit(g,{mutation},32,32,1))).length);
+  assert.equal(counts[0],0);
+  assert.ok(counts[1]>0&&counts[2]>counts[1]&&counts[3]>counts[2]);
+});
+test('Nyx mostra a incursão no alvo e acende as proteções existentes na área',()=>{
+  const cam={left:390,top:260,right:790,bottom:510,width:400,height:250};
+  const s={day:49,hour:22,scene:'farm',x:.4,y:.4,village:{
+    landscape:[{x:611,y:330,area:'farm',kind:'fence'},{x:623,y:362,area:'farm',kind:'lamp'}],
+    scarecrows:[{x:640,y:350,area:'farm'}]
+  }};
+  const scene={active:true,kind:'rare',targets:[2],shields:[],stopped:false};
+  globalThis.NoitesNyx={scene:()=>scene};
+  globalThis.FazendaVisual={location:i=>{assert.equal(i,2);return {x:.41,y:.35};}};
+  try{
+    const draw=()=>frame(g=>atmosphere.draw(g,s,cam,0));
+    assert.match(draw(),/#e8559e/);
+    scene.stopped=true;scene.shields=['dog','bell','lamp','scarecrow','fence','crystal'];
+    const protectedView=draw();
+    for(const color of ['#73f4f0','#d99255','#eead42','#ffcd6c86','#b4e5ff','#74f8fa','#8cffff'])
+      assert.ok(protectedView.includes(color),color);
+  }finally{delete globalThis.NoitesNyx;delete globalThis.FazendaVisual;}
+});

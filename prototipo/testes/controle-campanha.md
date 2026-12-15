@@ -2,7 +2,45 @@
 
 [Spec](../../.specs/a_implementar/spec_prototipo_controle_toque_v1.md) · [Campanhas por semente](controle-pocoes.csv) · [Paisagem](../evidencia/controle-toque.png) · [Retrato](../evidencia/controle-retrato.png) · [Cinto](../evidencia/controle-roda.png)
 
+## Reteste dos três modos · 15/12/2026
+
+**A campanha inteira ainda não foi comprovada com uma única entrada.** O teste de progressão começa do zero em perfil vazio, percorre o Atlas, desce pela caverna e usa ataques leves e doses disponíveis. Não compra provisões nem faz manutenção de equipamento. Os três percursos terminaram em derrota. Não houve troca de dispositivo para despertar na Fonte, voltar à fazenda ou retomar o save. As diferenças de andar entre tentativas não medem a qualidade de cada dispositivo.
+
+| Entrada no Chromium | Andar na derrota da repetição | Nível | Abates | Reabertura na fazenda |
+|---|---:|---:|---:|---|
+| Teclado e mouse | 8 | 2 | 4 | 100 de vida, nível 2 |
+| Controle padrão simulado | 10 | 3 | 8 | 100 de vida, nível 3 |
+| Toque emulado | 6 | 2 | 5 | 100 de vida, nível 2 |
+
+As tentativas iniciais haviam alcançado 10, 10 e 9 respectivamente. Após um toque durante a transição de derrota abrir Anotações, a tela de recuperação passou a ignorar cliques de ponteiro nos primeiros 350 ms. A repetição por toque entrou diretamente em Recuperação. Os registros locais ficam em `.tmp/percurso/{pc,pad,touch}-integrado.log`.
+
+Em três outras partidas novas, os três métodos plantaram e regaram trigo, viajaram à cidade e venderam uma semente. O ouro subiu de 100 para 103. No mercado, usando RB para avançar, o percurso de aguardar, abrir venda, aumentar a quantidade e confirmar passou de 45 avanços para 2. A contagem exclui os botões A de confirmação e o caminho até a loja.
+
+Separadamente, nove cópias do checkpoint anterior do Arquivista (cidade, andar 101 já visitado, nível 59, Esperança integrada) permitiram confirmar Proteger, Selar e Usar em cada dispositivo. As nove escolhas persistiram após recarga. Outro teste desse checkpoint aplicou pontos de Força e treinou Pegada de Ferro até a patente 3 em cada modo. No telefone, o teste girou para paisagem para usar a lista no lugar do seletor nativo de retrato. Não foram testados todos os encontros intermediários, a chegada ao 101 pelas regras atuais ou o pós-jogo de cada final.
+
+Passaram 1.128 testes Node e o percurso geral de navegador. Os testes focados cobrem mira, cancelamento, conjuntos, remapeamento, Atlas, edição de peças, caminho em L, pinça, impulso e as duas ordens de toque ao carregar a enxada. O teste de pinça não moveu o personagem. A carga de cobre atingiu 100% nas duas ordens e abriu três canteiros por execução.
+
+### Repetição
+
+Em PowerShell, em uma sessão sem outras variáveis PROTO, execute na raiz do projeto. O roteiro informa a razão de término. Uma execução que reporta derrota ou limite de tempo não comprova vitória.
+
+```powershell
+$env:PROTO_PERCURSO_TRES='1'
+foreach ($modo in 'pc','pad','touch') {
+    $env:MODE=$modo
+    node prototipo/testes/navegador.cjs
+}
+```
+
+Para repetir somente a venda, defina `PROTO_VENDA_ISOLADA=1` antes do laço. Para o final, em outra sessão, use `PROTO_DESFECHO_ISOLADO=1` com `PROTO_DESTINO=protect`, `seal` ou `use`. Se o checkpoint local não estiver presente, o roteiro identifica o uso do cenário preparado av-end. Os testes específicos usam uma variável por execução com valor 1 entre `PROTO_PARIDADE_CONTROLE`, `PROTO_TOQUE_RURAL_CONTROLE`, `PROTO_FOCO_MAPA`, `PROTO_CONTROLES`, `PROTO_FOCO_CONTROLE` e `PROTO_CONTROLES_TOQUE`.
+
 ## Comandos
+
+No PC, pressione 1–4 rapidamente para a ação direta ou segure para mirar técnicas do grimório com o mouse. Solte para usar, cancele com Esc ou botão direito. Segure Z ou V, mova o mouse na roda e solte para escolher. Use 5 e 6 na caverna para os conjuntos de armas e a roda do mouse para zoom.
+
+No controle, R3 cancela uma técnica em preparação, inclusive RT+B. LT com ↑/↓ ajusta o zoom. No Atlas, escolha Marcar destino e use o direcional, A confirma e B cancela. Para mover peças, X alterna o ajuste fino. Em pisos e cercas, Traçar por pontos cria uma prévia antes da instalação.
+
+No celular, use pinça no chão para zoom. É possível carregar a ferramenta com um dedo e manter o outro no direcional. Use Dash também na fazenda e na cidade. O arrasto para mirar leva em conta a distância até a borda.
 
 Use um controle de mapeamento padrão reconhecido pelo navegador. Ative a janela do jogo e aperte um botão. Em um telefone, abra o jogo em paisagem para manter o mapa maior. As opções ficam em **Jogo pausado → Controles**. O navegador guarda posição, escala, opacidade, zona morta, mira assistida, atribuições dos botões e preferências de dose neste dispositivo. Os conjuntos de armas pertencem à partida.
 
@@ -19,7 +57,7 @@ Use um controle de mapeamento padrão reconhecido pelo navegador. Ative a janela
 | Usar os quatro talentos | RT com A, B, X ou Y. Soltar o botão da técnica para confirmar | Segurar e arrastar. Soltar para confirmar, afastar até a borda vermelha para cancelar |
 | Doses | ↑ ou ↓ na caverna | Frascos rápidos |
 | Escolher outro atalho | Segurar a direção e apontar com um analógico, depois soltar | Segurar o frasco, arrastar até o item e soltar |
-| Conjuntos de armas | ← ou →. Sem conjunto, percorre as armas do arsenal | Equipar na ficha |
+| Conjuntos de armas | ← ou →. Sem conjunto, percorre as armas do arsenal | Trocar junto aos frascos ou Equipar conjunto na ficha |
 | Painéis e mapa | View, Menu para mochila, L3 para mapa | Menus do jogo |
 | Preferências | View e depois Menu | Menu superior |
 | Navegar | Direcional ou analógico, LB/RB em ordem, X/Y rolam, A confirma, B retorna | Tocar e rolar |

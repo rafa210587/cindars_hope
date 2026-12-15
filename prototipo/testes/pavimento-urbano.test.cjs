@@ -33,6 +33,14 @@ test('pavimento mantém o pé dos lotes e das muretas e acompanha edições sem 
     assert.ok(Math.abs(y+h-(c.y+c.h)*1024/833)<1e-6);
   }
   assert.equal(destinos.length,40);
+  const muro=city.catalogo.find(p=>p.tipo==='mureta'),gelo={...src};
+  const desenhar=textura=>{componente(ctx,muro,textura,...muro.atlas.slice(1));return destinos.at(-1)[0];};
+  const original=desenhar(src),inverno=desenhar(gelo),total=criadas;
+  assert.notEqual(original,inverno);
+  for(let i=0;i<3;i++){
+    assert.equal(desenhar(src),original);assert.equal(desenhar(gelo),inverno);
+  }
+  assert.equal(criadas,total,'alternar as duas estações não deve recriar o piso');
   let revestidas=0;
   for(const c of city.catalogo.filter(p=>p.tipo==='muro')){
     const planos=global.PlanosBarreiras[c.id];

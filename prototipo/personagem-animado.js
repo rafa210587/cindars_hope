@@ -19,10 +19,16 @@
     }
     if(/^av:(magic|cast)$/.test(id))return globalThis.PoderesVisuais?.pose(s.adv?.spell)||'cast';
     if(id==='av:block')return 'guard';if(id==='av:dodge')return 'dodge';
-    if(id.startsWith('av:mine:')||id.startsWith('av:smash:'))return 'pick';
+    if(id.startsWith('v:outcrop:')||id.startsWith('av:mine:')||id.startsWith('av:smash:'))return 'pick';
     if(id==='v:plots:till')return 'hoe';if(id==='v:plots:water')return 'water';
     if(id.startsWith('v:plots:seed:')||id==='v:plots:fert')return 'sow';
     if(id==='v:plots:harvest')return 'harvest';
+    if(id.startsWith('v:land:')||id.startsWith('v:stroke:')){
+      const tool=id.split(':')[2];
+      if(tool==='water'||tool==='axe')return tool;
+      if(['hoe','shovel','fence','harvest'].includes(tool))return 'hoe';
+      if(['grass','sapling','seed','fert'].includes(tool))return 'sow';
+    }
     if(id==='v:forest:tree')return 'axe';if(id.startsWith('v:forest:'))return 'gather';
     if(id==='v:water:cast'||id==='v:water:reel')return id.endsWith('cast')?'fish':'reel';
     return '';

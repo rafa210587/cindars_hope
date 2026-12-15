@@ -3,9 +3,9 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 require('../mundo-dados.js');
 const farm=require('../fazenda-visual.js'), village=require('../aldeia.js'),world=require('../mundo.js');
 const state=()=>{const s={scene:'farm',x:.5,y:.6,hour:8,day:1,energy:100,bag:{},gold:100};village.init(s);return s;};
-test('as doze sementes usam uma linha de cinco desenhos e só atingem o último na colheita',()=>{
+test('todas as sementes têm desenho e só atingem o estágio final na colheita',()=>{
  const ids=Object.keys(AldeiaDados.items).filter(id=>id.startsWith('item_seed_')).sort();
- const novas=['frost_turnip','sunbell','veil_iris'];
+ const novas=['frost_turnip','sunbell','veil_iris','snow_radish','winter_leek','ember_berry'];
  assert.deepEqual([...farm.species,...novas,'lunar_orchid'].map(k=>'item_seed_'+k).sort(),ids);
  for(const k of novas){let strokes=0;require('../cultivos-rurais.js').drawCrop({fillRect(){strokes++;}},{seed:'item_seed_'+k,age:12},0,0,0);assert.ok(strokes>10,k);}
  for(const seed of ids){

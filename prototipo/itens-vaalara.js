@@ -404,8 +404,53 @@
 
   const index = new Map(entries.map((entry, i) => [entry[0], i]));
   const cols = 16, rows = Math.ceil((entries.length + 1) / cols);
+  // Ícones locais ocupam a primeira célula de uma folha com as mesmas proporções do atlas.
+  const localItems=new Map([
+    ['item_tree_pinecone',['Pinha','Pine cone',[
+      'M7 1h2v2h2v2h2v4h1v3h-2v2H4v-2H2V9h1V5h2V3h2z',
+      'M6 4h4v2h2v3h1v2h-2v2H5v-2H3V9h1V6h2z',
+      'M6 4h3v1H6zM4 6h3v2H5V7H4zm5 0h2v2H9zM3 9h3v2H4v-1H3zm4 0h3v2H8v-1H7zm4 0h2v1h-2zM6 12h3v1H6z']]],
+    ['item_tree_apple_seed',['Semente de maçã','Apple seed',[
+      'M8 2h2v4h2v2h1v4h-2v2H5v-1H3V9h1V7h2V5h2z',
+      'M8 5h1v2h2v2h1v2h-2v2H6v-1H4V9h1V8h2V6h1z',
+      'M7 7h1v2H7v2H5V9h1V8h1z']]]
+  ]);
+  function localIcon(shapes){
+    return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+16*cols+' '+16*rows+'" shape-rendering="crispEdges">'+shapes+'</svg>');
+  }
+  for(const item of localItems.values()){
+    const shapes=item[2].map((d,i)=>'<path fill="'+['#321c19','#924721','#f3b150'][i]+'" d="'+d+'"/>').join('');
+    item[2]=localIcon(shapes);
+  }
+  // O pacote exibe uma miniatura da própria colheita.
+  const packet='<path fill="#462936" d="M2 1h12v14H2z"/><path fill="#e6a052" d="M3 2h10v12H3z"/><path fill="#ffeda4" d="M3 4h10v9H3zM3 2h10v1H3z"/>';
+  for(const [key,pt,en,colors,pixels] of [
+    ['snow_radish','Rabanete nevado','Snow Radish',['#963b62','#f56775','#fff4dd'],[
+      '......##','..###.#g#.###','..#gg#Gh##gg#','...#hG#G#Gh#','....###G###',
+      '....######','...#bwwbba#','..#bwwbbbba#','..#bbbbbbaa#','..#abbbaaaa#',
+      '...#awwwwa#','....#wwwa#','.....##w#','.......##']],
+    ['winter_leek','Alho-poró de inverno','Winter Leek',['#699588','#b6d9b0','#fffce3'],[
+      '.........##','......###g#','......#h#G#.##','......#gGg##h#','....###Ggg#G#',
+      '....#hgGgGG#','.....#ggg##','.....#hba#','....#bba#','...#wwba#',
+      '..#wwba#','.#wwba#','.#wba#','..###']],
+    ['ember_berry','Baga de brasa','Ember Berry',['#932442','#f44933','#ffca57'],[
+      '.......##','.####..#g#.##','.#hgg##G##gh#','..#hgg#G#gg#','...###G####',
+      '..#bwb##bwb#','.#bwbb#bwbbb#','.#bbba#bbbaa#','.#baa###baaa#','..###bwb####',
+      '...#bwbbb#','...#bbbaa#','....#aaa#','.....###']]
+  ]){
+    const palette={'#':'#402437',G:'#20635b',g:'#48a574',h:'#badf71',a:colors[0],b:colors[1],w:colors[2]};
+    const sprite=Object.entries(palette).map(([pixel,color])=>{
+      const d=pixels.map((row,y)=>Array.from(row,(c,x)=>c===pixel?'M'+(x+1)+' '+(y+1)+'h1v1h-1z':'').join('')).join('');
+      return '<path fill="'+color+'" d="'+d+'"/>';
+    }).join('');
+    localItems.set('item_seed_'+key,['Semente de '+pt,en+' Seed',localIcon(packet+'<g transform="translate(4 5) scale(.5)">'+sprite+'</g>')]);
+    const icon=localIcon(sprite);
+    for(const [suffix,br,us] of [['','',''],['_silver',' (prata)',' (Silver)'],['_gold',' (ouro)',' (Gold)']])
+      localItems.set('item_crop_'+key+suffix,[pt+br,en+us,icon]);
+  }
   const api = {
     name(id, language) {
+      if(localItems.has(id))return localItems.get(id)[language==='en'?1:0];
       const wine=/^item_consumable_food_vale_wine_(silver|gold)$/.exec(id);
       if(wine)return language==='en'?(wine[1]==='gold'?'Vale Wine (Gold)':'Vale Wine (Silver)'):
         (wine[1]==='gold'?'Vinho do vale (ouro)':'Vinho do vale (prata)');
@@ -416,8 +461,9 @@
         (language === 'en' ? ' · Living Forge ' : ' · Forja Viva ') + (forge[2] === '1' ? 'I' : 'II');
       return language === 'en' ? 'Unknown item' : 'Item desconhecido';
     },
-    icon() { return 'arte/itens-vaalara.png'; },
+    icon(id) { return localItems.get(id)?.[2]||'arte/itens-vaalara.png'; },
     position(id) {
+      if(localItems.has(id))return '0% 0%';
       if(/^item_consumable_food_vale_wine_(silver|gold)$/.test(id))id='item_consumable_food_vale_wine';
       const i = index.get(id) ?? index.get(String(id).split('_living_forge_')[0]) ?? entries.length;
       return (100 * (i % cols) / (cols - 1)) + '% ' + (100 * Math.floor(i / cols) / (rows - 1)) + '%';

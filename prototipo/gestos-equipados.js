@@ -80,6 +80,26 @@ globalThis.GestosEquipados=(()=>{
       if(Piloto.profile(opt.id).family!=='bow')opt.gesture=gesture({...p,action:'cast'});
     }else if(p?.action&&['axe','hoe','pick','sow','harvest','gather','water','fish','reel','cast','oficio','survive','arcana'].includes(p.action)){
       opt.dir=p.dir;opt.gesture=gesture(p,action);
+      if(input.tool||['hoe','water','axe','pick'].includes(p.action)){
+        const g=opt.gesture;
+        opt.dir=input.dir;
+        g.tool=input.tool||p.action;
+        g.targeted=!!input.tool;
+        g.tier=input.toolTier||0;
+        if(p.action==='axe'||p.action==='hoe')g.push+=4*g.pulse;
+        if(p.action==='hoe'){
+          const stroke=Math.max(0,-g.pitch)/.54;
+          g.hand[2]-=6*stroke;
+          g.sink+=3*stroke;
+          g.hand[1]+=6*Math.max(0,Math.sin(g.pitch));
+          if(input.tool==='harvest')g.pitch+=.34*g.pulse;
+        }
+      }
+      // O veio fica acima do apoio dos pés. A picareta encontra a face da rocha.
+      if(input.outcrop&&p.action==='pick'){
+        opt.dir=input.dir;
+        opt.gesture.pitch+=.94*opt.gesture.pulse;
+      }
     }else if(opt.shovel&&['sword','heavy','released'].includes(action)&&age<(input.recovery||.6)){
       opt.gesture=gesture({action:'hoe',t:age/(input.recovery||.6)});
       opt.gesture.kind='shovel';

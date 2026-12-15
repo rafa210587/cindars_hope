@@ -1,8 +1,7 @@
 (()=>{
  'use strict';
  const area=p=>p.area||'farm';
- const price={sunbell:8,veil_iris:12,frost_turnip:10};
- const seasons={sunbell:[0,1],veil_iris:[2],frost_turnip:[3]};
+ const seasons={sunbell:[0,1],veil_iris:[2],frost_turnip:[3],snow_radish:[3],winter_leek:[3],ember_berry:[3]};
  const season=d=>Math.floor((d-1)/28)%4;
  const seed='item_seed_',pumpkin=seed+'vale_pumpkin';
  const maturity=p=>p.seed&&p.age>=Aldeia.cropDays(p.seed);
@@ -13,10 +12,10 @@
  }
  function shop(s,opt,reason,pay){
    const v=s.village;
-   for(const [k,cost] of Object.entries(price)){
+   for(const k of Object.keys(seasons)){
      const id=seed+k,n=seasons[k].includes(season(s.day))?12:(s.day-1)%28>=25&&seasons[k].includes(season(s.day+3))?4:0;
      if(!n)continue;
-     const left=n-(v.stock[id]||0);
+     const left=n-(v.stock[id]||0),cost=AldeiaDados.items[id].value;
      opt('market:buy:'+id,Aldeia.label(id),cost+' ouro · '+left+' disponíveis',reason||(left<=0?'Esgotado.':s.gold<cost?'Ouro insuficiente.':''),()=>{
        s.gold-=cost;v.stock[id]=(v.stock[id]||0)+1;pay(s,id,1,cost);return 'Semente adquirida.';
      },null,{item:id,quantity:1,price:cost});
@@ -39,7 +38,7 @@
    });
    const target=v.plots.find(a=>a.birds>=s.day);
    if(target)opt('shoo','Espantar pássaros · canteiro '+(v.plots.indexOf(target)+1),'Antes das 17h do dia '+target.birds,s.day===target.birds&&s.hour>=17?'Tarde demais.':'',()=>{delete target.birds;return 'Bando afastado.';});
-   const nearPlots=v.plots.filter(a=>a.zone==='free'&&area(a)===here&&a.seed===pumpkin&&maturity(a)&&!a.fert);
+   const nearPlots=v.plots.filter(a=>a.zone==='free'&&area(a)===here&&a.seed===pumpkin&&maturity(a)&&!a.fert&&!a.mutation);
    for(const a of nearPlots.filter(near)){
      const group=nearPlots.filter(b=>Math.abs(b.x-a.x)<=32&&Math.abs(b.y-a.y)<=24);
      if(group.length!==9||group.some(b=>b.giant!=null)&&a.giantCenter!==true)continue;
@@ -77,16 +76,71 @@
    function value(p){return AldeiaDados.items[p.seed.replace('_seed_','_crop_')].value;}
    if(target)target.birds=s.day+1;
  }
+ // Raízes presas à terra, folhas ao vento e frutos balançando com cada galho.
+ function winterCrop(rect,key,age,t,phase){
+   const radish=key==='snow_radish',leek=key==='winter_leek';
+   const progress=Math.min(1,age/Aldeia.cropDays(seed+key));
+   const ripe=progress===1;
+   for(const side of [-1,1]){
+     const x=side*5,y=side*2;
+     const wind=Math.round(Math.sin(t*2.1+phase+side*.46));
+     rect('#49302d',x-5,y,10,2);
+     if(!age){
+       rect('#856048',x-3,y-1,6,2);rect('#e6b774',x-1,y-2,2,2);
+       continue;
+     }
+     const height=3+Math.round((leek?18:radish?10:20)*progress);
+     const top=y-height;
+     rect('#1a3940',x-2,top+2,4,height-1);
+     rect('#508571',x-1,top+1,2,height-1);
+     for(const d of [-1,1]){
+       const length=Math.max(2,Math.round(height*(leek?.58:.38)));
+       for(let j=0;j<length;j++){
+         const u=x+d*Math.round((leek?.44:.9)*j)+Math.round(wind*j/length);
+         const v=top+length-j+(d===side?2:0);
+         rect('#193740',u-2,v-1,5,3);
+         rect(d===side?'#418073':'#6da462',u-1,v-1,3,2);
+         if(j===length-1)rect(ripe?'#d6f8cf':'#b6e28d',u-1,v-1,3);
+       }
+     }
+     if(leek){
+       const n=Math.floor(height*.45);
+       rect('#36494c',x-3,y-n,6,n+2);rect('#a0c7a0',x-2,y-n-1,4,n+2);
+       rect('#f9f3d9',x-2,y-n+2,2,n-1);
+       if(ripe){rect('#3e8076',x+wind-1,top-2,2,7);rect('#a4d7c6',x+wind-1,top-2);}
+     }else if(radish&&progress>=.5){
+       const r=ripe?5:3;
+       rect('#50203f',x-r+1,y-r-2,r*2-2,r+4);
+       rect('#50203f',x-r,y-r,2*r,r+1);
+       rect('#c13756',x-r+1,y-r,2*r-2,r);
+       rect('#ff6976',x-r+2,y-r-1,r+1,3);rect('#ffe0b6',x-2,y-r,2);
+       rect('#f6ede2',x-2,y,4,2);rect('#dbbfc4',x,y+2,1,2);
+     }else if(!radish&&progress>=.625){
+       const u=x+wind,v=top+4;
+       for(const [dx,dy] of [[-3,1],[2,0],[0,4]]){
+         rect('#44233a',u+dx-2,v+dy-2,5,5);
+         rect(ripe?'#db442a':'#cc92a1',u+dx-1,v+dy-2,3,4);
+         rect(ripe?'#ff993b':'#fff4dd',u+dx-1,v+dy-1,3,2);
+         if(ripe)rect('#fff4a6',u+dx-1,v+dy-1,2);
+       }
+       if(ripe&&Math.sin(t*3+phase+side)>.8){
+         rect('#fff4ba',u+2,v-5,3);rect('#fff4ba',u+3,v-6,1,3);
+       }
+     }
+   }
+ }
  function drawCrop(g,p,x,y,t){
    if(!p.seed)return;
    if(p.seed==='item_seed_lunar_orchid'&&globalThis.ArteLunar)return ArteLunar.orchid(g,p,x,y,t);
-   const key=p.seed.slice(10),f=maturity(p),h=f?15:Math.floor(12*p.age/Aldeia.cropDays(p.seed));
+   const age=p.age+(p.progress||0)/100;
+   const key=p.seed.slice(10),f=maturity(p),h=f?15:Math.floor(12*age/Aldeia.cropDays(p.seed));
    const rect=(c,u,v,w=1,l=1)=>{g.fillStyle=c;g.fillRect(Math.round(x+u),Math.round(y+v),w,l);};
    if(p.trellis)for(const a of [-9,8]){rect('#592b1b',a,-17,3,21);rect('#e1ac69',a,-17,1,20);rect('#92532b',-9,a-8,19,2);}
    if(p.mulch)for(let i=0;i<8;i++)rect('#e9c47b',-11+3*i,4+i%3,3,1);
    if(p.birds){rect('#342738',-2,-29,5,6);rect('#ffe197',0,-28,1,3);rect('#fff2ba',0,-24);}
    if(p.giantCenter){for(let j=-2;j<=2;j++){const d=16-Math.abs(j)*3;rect('#77341d',j*10-7,-d,15,2*d);rect('#eb7922',j*10-6,1-d,12,2*d-2);rect('#ffbc39',j*10-4,3-d,3,d);}rect('#5e7e28',-3,-21,6,10);return;}
-   if(!price[key]&&key!=='lunar_orchid'||!p.age)return;
+   if(key==='snow_radish'||key==='winter_leek'||key==='ember_berry')return winterCrop(rect,key,age,t,x*.03+y*.05);
+   if(!seasons[key]&&key!=='lunar_orchid'||!age)return;
    for(const a of [-7,1,8]){
      const k=a+Math.round(Math.sin(t*2+a)),z=-h+(a===1?-2:1);
      rect('#254b28',a,z,2,h);rect('#75a131',a-3,z+5,4,2);rect('#a9c954',a+1,z+2,4,2);

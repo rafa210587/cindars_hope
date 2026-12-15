@@ -130,6 +130,12 @@
       if(!tex)continue;
       const tile=options.pessoas&&!natural&&!familia?spriteSobreApoio(c,tex,escala):null;
       out.push({key:c.id,componentId:c.id,componente:c,x:(c.x+c.w/2)*sx,y:c.pe*sy,depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,
+        // Bandas do vento leem somente a faixa necessária do atlas.
+        faixa(ctx,y,h){
+          const offset=y/sy-c.y,rows=h/sy;
+          if(tile)ctx.drawImage(tile,0,offset*escala,c.w*escala,rows*escala,c.x*sx,y,c.w*sx,h);
+          else ctx.drawImage(tex,u*escala,(v+offset)*escala,c.w*escala,rows*escala,c.x*sx,y,c.w*sx,h);
+        },
         draw(ctx){
           if(options.pessoas&&familia==='canteiro-editavel'&&globalThis.PavimentoUrbano?.componente(ctx,c,tex,u,v))return;
           if(tile)ctx.drawImage(tile,c.x*sx,c.y*sy,c.w*sx,c.h*sy);

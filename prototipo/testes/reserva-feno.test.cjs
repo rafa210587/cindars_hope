@@ -12,7 +12,9 @@ test('tulha é entregue uma vez, foice corta só a sobra e não duplica refeiç�
  act(s,'hay:cut');act(s,'hay:cut');assert.equal(v.hay.n,1);
  v.herd.animal_cow={fed:2,neglect:0,stock:0,days:0};
  act(s,'hay:reserve:1');act(s,'bed:sleep');assert.equal(v.hay.n,1);
- act(s,'hay:reserve:1');act(s,'bed:sleep');assert.equal(v.hay.n,0);
+ act(s,'hay:reserve:1');act(s,'bed:sleep');assert.equal(v.hay.n,1);
+ act(s,'hay:cut');assert.equal(v.hay.n,2);
+ act(s,'hay:reserve:2');act(s,'bed:sleep');assert.equal(v.hay.n,0);
  assert.equal(v.herd.animal_cow.stock,2);
  act(s,'hay:cut');assert.equal(v.hay.n,0);
 });

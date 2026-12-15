@@ -2,10 +2,14 @@
 body.usando-pad :focus{outline:3px solid #ffcf77!important;outline-offset:-3px}
 .cinto,.roda-itens,.pad-hint{position:absolute;z-index:6;user-select:none;touch-action:none}
 .cinto{display:flex;gap:6px;bottom:16px;left:50%;transform:translateX(-50%);opacity:var(--control-opacity)}
+.troca-maos{display:none}
+@media(any-pointer:coarse){
+ .troca-maos{display:block;order:1;min-width:46px;min-height:46px;padding:3px;border:2px solid #bdab7e;border-radius:12px;background:#213936;color:#ffedc7;font:bold 13px Georgia,serif;touch-action:manipulation}
+}
 #game:has(.in-cave) #quickHud{display:none}
-.dose,.roda-itens>span{position:relative;display:grid;place-items:center;width:54px;height:54px;border:2px solid #c49d63;border-radius:50%;background:radial-gradient(#534130,#201b1a);box-shadow:inset 0 0 0 2px #171417,0 2px 0 #0f1311;padding:0;color:#ffecb5}
+.dose,.roda-itens>span{position:relative;display:grid;place-items:center;width:54px;height:54px;border:2px solid #c49d63;border-radius:50%;background:var(--fundo-dose,radial-gradient(#534130,#201b1a)) center / 100% 100% no-repeat;box-shadow:inset 0 0 0 2px #171417,0 2px 0 #0f1311;padding:0;color:#ffecb5}
 .dose.indisponivel .bag-icon{filter:saturate(.38) brightness(.8)}
-.dose:after{content:'';position:absolute;inset:0;background:conic-gradient(#131323bc var(--tempo),transparent 0);border-radius:50%}
+.dose:has(small:not(:empty)):after{content:'';position:absolute;inset:0;background:conic-gradient(#131323bc var(--tempo),transparent 0);border-radius:50%}
 .dose kbd,.dose b,.roda-itens b,.dose small{position:absolute;font:bold 14px Georgia,serif;z-index:1;background:#231e1b;padding:0 3px;border-radius:4px}
 .dose b,.roda-itens b{right:0;bottom:-1px}
 .dose kbd{top:-4px;left:0}
@@ -26,6 +30,7 @@ body.usando-pad :focus{outline:3px solid #ffcf77!important;outline-offset:-3px}
 @media(any-pointer:coarse){.pad-skills{display:none}}
 .preferencias-pad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:9px}
 .preferencias-pad :is(p,h3,button){grid-column:1/-1;margin:4px 0}
+.char-readout .equipar-conjunto{grid-column:1/-1;min-height:44px;padding:5px 9px;border:1px solid #b69b6d;overflow-wrap:anywhere}
 .preferencias-pad label{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .preferencias-pad select{min-width:0;max-width:64%}
 #touchSkills canvas{width:28px;height:28px;pointer-events:none;image-rendering:pixelated}

@@ -10,7 +10,7 @@ test('saída pela escada rejeita comandos remotos e conserva a incursão no pata
     s.scene='cave';s.x=.5;s.y=.6;
     assert.match(adventure.act(s,cmd),/Aproxime-se/);assert.equal(s.scene,'cave');
     Object.assign(s,floor.patamar('ascent'));adventure.act(s,cmd);
-    assert.equal(s.scene,'farm');assert.equal(s.adv.run,run);assert.deepEqual(s.adv.visited[run+'-1'].layout,layout);
+    assert.equal(s.scene,'farm');assert.deepEqual([s.x,s.y],[.232,.152]);assert.equal(s.adv.run,run);assert.deepEqual(s.adv.visited[run+'-1'].layout,layout);
   }
 });
 

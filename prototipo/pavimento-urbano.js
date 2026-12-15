@@ -78,9 +78,14 @@
       for(let t=2*y;t<2*y+35;t+=12)bloco(g,l,t,8,11,'#9a856b','#d6bf97','#5a4b40');
     }
   }
+  const revestimentos=new WeakMap();
   function revestir(ctx,c,src,u,v,lote){
-    let p=cache.get(c);
-    if(!p||p.src!==src){
+    // Duas vistas podem usar máscaras de estações diferentes no mesmo quadro.
+    // Quando a textura sai do cache sazonal, o revestimento pode ser coletado.
+    let variantes=revestimentos.get(c);
+    if(!variantes){variantes=new WeakMap();revestimentos.set(c,variantes);}
+    let p=variantes.get(src);
+    if(!p){
       const norte=(lote?.patamar||0)*2;
       const w=c.w*2,h=c.h*2+norte,g=tela(w,h),r=gerador(c.id);
       const muro=c.tipo==='mureta',tampa=c.id.endsWith('-coroamento');
@@ -130,8 +135,8 @@
       g.globalAlpha=1;
       g.globalCompositeOperation='destination-in';
       g.drawImage(mascara.canvas,0,0);
-      p={src,canvas:g.canvas,norte:norte/2};
-      cache.set(c,p);
+      p={canvas:g.canvas,norte:norte/2};
+      variantes.set(src,p);
     }
     ctx.save();
     ctx.imageSmoothingEnabled=true;

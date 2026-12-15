@@ -90,3 +90,51 @@ test('porco precisa de um dia sem tempestade e fora do Gelo, pato e coelho usam 
   }
   assert.equal(A.animalCycles.animal_pig,3);
 });
+
+test('trato manual custa um vigor por animal e preserva estoque e vigor nas recusas',()=>{
+  require('../aventura');
+  let s=fixture();buy(s);buy(s,'animal_chicken');s.energy=1;
+  const hay=require('../reserva-feno');
+  assert.match(hay.budget(s).join(' '),/16,80 por dia.*2 de vigor/);
+  act(s,'animals:feed:animal_cow');
+  assert.equal(s.energy,0);assert.equal(s.bag.item_animal_feed,47);
+  assert.equal(s.adv.surfaceVigorReady,s.adv.clock+AventuraDados.surfaceStamina.fieldDelay);
+  s=reload(s);act(s,'animals:feed:animal_chicken');
+  assert.equal(s.bag.item_animal_feed,47);assert.equal(s.energy,0);
+  assert.match(hay.budget(s).join(' '),/1 de vigor/);
+  s.energy=2;act(s,'animals:feed:animal_cow');
+  assert.equal(s.energy,2);assert.equal(s.bag.item_animal_feed,47);
+  act(s,'animals:feed:animal_chicken');assert.equal(s.energy,1);
+  assert.match(hay.budget(s).join(' '),/0 de vigor/);
+});
+test('feno reservado cobre o trato sem cobrar vigor nem ração da mochila',()=>{
+  const s=fixture();buy(s);s.village.hay.capacity=60;s.village.hay.n=2;
+  act(s,'hay:reserve:2');const before=s.energy;
+  assert.match(require('../reserva-feno').budget(s).join(' '),/0 de vigor/);
+  act(s,'animals:feed:animal_cow');assert.equal(s.energy,before);
+  sleep(s);assert.equal(s.bag.item_animal_feed,50);
+  assert.equal(s.village.herd.animal_cow.bond,1);assert.equal(s.village.hay.n,0);
+});
+
+test('manutenção preserva quatro vagas familiares, escala e é cobrada só uma vez por dia',()=>{
+  const s=fixture(),hay=require('../reserva-feno');
+  for(let i=0;i<4;i++)buy(s,'animal_chicken');
+  assert.equal(hay.upkeep(s.village),0);
+  for(const id of ['animal_goat','animal_goat','animal_sheep','animal_sheep','animal_cow','animal_cow'])buy(s,id);
+  assert.equal(hay.upkeep(s.village),60);
+  assert.match(A.info(s,'bed').join(' '),/Manutenção.*60 ouro/);
+  const before=s.gold;
+  assert.match(sleep(s),/Manutenção.*60 ouro/);
+  const next=reload(s);assert.equal(next.gold,before-60);
+  A.advanceHours(next,16);assert.equal(next.gold,before-120);
+});
+test('a remessa paga a manutenção antes do teto de caixa, sem dívida ou cobrança no reload',()=>{
+  const s=fixture();
+  for(let i=0;i<5;i++)buy(s,'animal_chicken');
+  s.gold=0;s.bag.item_crop_wheat=1;M.sync(s);
+  act(s,'shipping:put:item_crop_wheat');
+  const due=A.pendingShipment(s);assert.ok(due>10);
+  sleep(s);assert.equal(s.gold,due-10);
+  const available=s.gold;assert.ok(available<10);
+  assert.ok(sleep(s).includes('−'+available+' ouro'));assert.equal(reload(s).gold,0);
+});

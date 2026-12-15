@@ -81,6 +81,10 @@
   function openSoil(s,x,y){
     return free(s,x,y)&&(s.village.farmArea==='south'||!trees().occupied(s,x,y));
   }
+  function passage(x,y){
+    return within(x,y,590,445,862,466)||within(x,y,597,300,838,322)||within(x,y,400,520,588,720)||within(x,y,440,572,936,610)||
+      within(x,y,870,325,1220,540)||within(x,y,240,515,304,550);
+  }
   function preview(s,tool,x,y,item=''){
     const v=s.village,wood=s.bag.item_material_wood||0;
     const reject=reason=>({reason,detail:'',x,y,tool});
@@ -108,14 +112,8 @@
     if(tree&&tree.x===x&&tree.y===y){
       q=trees().preview(s,tool,x,y,()=>false);
       if(!q.reason&&tool==='axe'){
-        const level=v.tools?.axe||0;
-        q.energy=(globalThis.FerramentasRurais||require('./ferramentas-rurais.js')).catalog[level].vigor;
-        if((globalThis.Mochila||require('./mochila.js')).roomFor(s,'item_material_wood')<4){
-          const limit=(globalThis.BauPilhas||require('./bau-pilhas.js')).capacity(s);
-          if(level!==4||!v.chest.item_material_wood&&Object.keys(v.chest).length>=limit)
-            return reject('Mochila cheia. Libere espaço para 4 madeiras.');
-          q.toChest=true;q.detail+=' · enviar ao baú';
-        }
+        Object.assign(q,trees().destination(s));
+        if(q.toChest)q.detail+=' · enviar ao baú';
       }
     }else if(tool==='axe')return reject('Mire na base de uma árvore.');
     else if(existing){
@@ -141,9 +139,8 @@
       }else if(tool==='hoe'||tool==='sapling'){
         if(!openSoil(s,x,y))return reject('Espaço reservado ou ocupado.');
         if(tool==='sapling'){
-          if(reach<17||within(x,y,400,520,588,720)||within(x,y,440,572,936,610)||
-            within(x,y,870,325,1220,540)||within(x,y,240,515,304,550))return reject('Deixe a passagem livre.');
-          q=trees().preview(s,tool,x,y,(a,b)=>free(s,a,b));
+          if(reach<17||passage(x,y))return reject('Deixe a passagem livre.');
+          q=trees().preview(s,tool,x,y,(a,b)=>free(s,a,b),item);
         }else q={detail:'Abrir sulco',energy:village().plotEnergy(s,3),create:true};
       }else return reject(tool==='shovel'?'Mire num toco ou sulco vazio.':'Prepare a terra com a enxada.');
     }
@@ -172,19 +169,18 @@
       return 'Terra preparada.';
     }
     if(q.remove){
-      if(v.plots[q.index].zone==='free')v.plots.splice(q.index,1);
+      if(v.plots[q.index].zone==='free'){
+        if(v.nyx?.watch)(globalThis.NoitesNyx||require('./noites-nyx.js')).retire(v,q.index,true);
+        v.plots.splice(q.index,1);
+      }
       else v.plots[q.index].tilled=false;
       v.index=Math.min(q.index,v.plots.length-1);
       return 'Sulco desfeito.';
     }
     if(tool==='fence'||tool==='grass')return grass().apply(s,tool,x,y);
-    if(q.toChest)return trees().apply(s,tool,x,y,n=>{
-      v.chest.item_material_wood=(v.chest.item_material_wood||0)+n;
-      (globalThis.Procedencia||require('./procedencia.js')).changed(v.chest,'item_material_wood');
-    });
-    return trees().apply(s,tool,x,y,addWood);
+    return trees().apply(s,tool,x,y,addWood,q);
   }
-  const api={tools,grid,zone,migrate,strip,soil,openSoil,preview,cursor,apply};
+  const api={tools,grid,zone,migrate,strip,soil,openSoil,passage,preview,cursor,apply};
   globalThis.TerrenoLivre=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

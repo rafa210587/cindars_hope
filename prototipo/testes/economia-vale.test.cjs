@@ -75,7 +75,7 @@ test('vinícola entrega três garrafas após dois dias, uma vez mesmo após reto
   let s=fresh();s.village.homesBuilt.push('wine');s.bag.item_crop_brigandini_grape=5;act(s,'workshop:process:wine');
   sleep(s);assert.ok(option(s,'workshop:finish:wine').disabled);s=JSON.parse(JSON.stringify(s));sleep(s);
   act(s,'workshop:finish:wine');act(s,'workshop:finish:wine');ship(s,'item_consumable_food_vale_wine');sleep(s);
-  assert.equal(s.gold,520);
+  assert.equal(s.gold,460);
 });
 test('pilhas antigas migram, Mirela abre oito espaços e cabe mais de um animal da espécie',()=>{
   const s=fresh();s.pack=Array(40).fill(null);s.pack[0]={id:'item_seed_wheat',n:1};s.pack[1]={...s.pack[0]};s.selectedItemSlot=1;

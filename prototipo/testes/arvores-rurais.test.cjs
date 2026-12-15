@@ -66,7 +66,7 @@ test('machado entrega uma vez, encolhe colisão, muda só a campanha e rebrota n
   assert.ok(trees.blocked(s,459,440));assert.equal(s.bag[wood],4);
 });
 test('plantio pago, reserva de copa, recarga durante crescimento, remoção e replantio',()=>{
-  const reload=saveSlot(),x=608,y=456;let s=near(x,y);
+  const reload=saveSlot(),x=672,y=288;let s=near(x,y);
   act(s,'sapling',x,y);act(s,'sapling',x,y);act(s,'axe',x,y);
   assert.equal(s.gold,88);assert.equal(s.energy,97);
   assert.ok(trees.blocked(s,x,y));assert.ok(!s.bag[wood]);
@@ -82,11 +82,11 @@ test('plantio pago, reserva de copa, recarga durante crescimento, remoção e re
   assert.equal(s.gold,76);
 });
 test('distância, saldo, energia e mochila cheia não cobram nem removem a árvore',()=>{
-  const s=near(608,456);
+  const s=near(672,288);
   act(s,'axe',451,440);assert.equal(s.energy,100);assert.ok(!s.bag[wood]);
-  s.gold=11;act(s,'sapling',608,456);assert.equal(s.gold,11);assert.equal(s.energy,100);
-  s.gold=100;s.energy=2;act(s,'sapling',608,456);assert.equal(s.gold,100);assert.equal(s.energy,2);
-  assert.equal(trees.target(s,608,456),null);
+  s.gold=11;act(s,'sapling',672,288);assert.equal(s.gold,11);assert.equal(s.energy,100);
+  s.gold=100;s.energy=2;act(s,'sapling',672,288);assert.equal(s.gold,100);assert.equal(s.energy,2);
+  assert.equal(trees.target(s,672,288),null);
   const full=near(451,440);
   full.bag={item_seed_wheat:40*M.stackLimit('item_seed_wheat')};M.sync(full);
   assert.match(act(full,'axe',451,440),/Mochila cheia/);
@@ -94,13 +94,13 @@ test('distância, saldo, energia e mochila cheia não cobram nem removem a árvo
   assert.equal(trees.target(full,451,440).stage,'adult');
 });
 test('uma muda em Semeio se paga no primeiro corte e gera 24 de saldo sem capital extra',()=>{
-  const s=near(608,456),receipts=[];
+  const s=near(672,288),receipts=[];
   let spent=0;
   for(let day=1;day<=28;day++){
     const start=s.energy;
-    if(day===1)act(s,'sapling',608,456);
-    if(trees.target(s,608,456).stage==='adult'){
-      act(s,'axe',608,456);
+    if(day===1)act(s,'sapling',672,288);
+    if(trees.target(s,672,288).stage==='adult'){
+      act(s,'axe',672,288);
       assert.equal(s.bag[wood],4);
       for(let i=0;i<4;i++)E.dispatch(s,'v:shipping:put:'+wood);
     }
@@ -110,7 +110,7 @@ test('uma muda em Semeio se paga no primeiro corte e gera 24 de saldo sem capita
   }
   assert.deepEqual(receipts,[[9,100],[16,112],[23,124]]);
   assert.equal(spent,21);
-  assert.equal(s.day,29);assert.equal(trees.target(s,608,456).stage,'adult');
+  assert.equal(s.day,29);assert.equal(trees.target(s,672,288).stage,'adult');
 });
 test('o desenho de queda se encerra sem apagar o toco e a pá libera o chão da campanha',()=>{
   require('../mundo-dados');require('../pastagem');
@@ -130,7 +130,9 @@ test('o desenho de queda se encerra sem apagar o toco e a pá libera o chão da 
   };
   act(s,'axe',451,440);
   const t=performance.now()/1000;
-  assert.equal(draw(t+.3),2);
+  assert.equal(draw(t+.2),2);
+  assert.equal(Math.abs(draws[0]),0,'a copa permanece de pé até o contato');
+  assert.equal(draw(t+.68),2);
   assert.ok(Math.abs(draws[0])>.3);assert.equal(draws[1],'copa');
   assert.equal(draw(t+1),1);assert.deepEqual(draws,[]);
   assert.notDeepEqual(destination(),foot);

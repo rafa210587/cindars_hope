@@ -76,10 +76,24 @@
   }
   function updateHud(){
     $('touchDeck').classList.toggle('in-cave',s.scene==='cave');
+    $('touchDeck').classList.toggle('free-dash',(s.scene==='farm'||s.scene==='town')&&!AnexosFazenda.dentro(s));
     syncTouchSkills();
     updateQuestTracker();
     $('place').textContent=s.adv?.festivalMatch?(s.adv.festivalMatch.escort?'Estrada da caravana':'Arena do portão'):s.scene==='cave'?Aventura.biomeName(s.adv.floor)+' · '+s.adv.floor:s.scene==='interior'?Aldeia.homeName(s.house):AnexosFazenda.dentro(s)?.nome||currentScene();
     $('date').textContent='Dia '+((s.day-1)%28+1)+Idioma.escolher(' de ',' of ')+season[Math.floor((s.day-1)/28)%4];
+    const moon=$('moonHud'),lunarText=CicloLunar.hud(s);
+    const alert=$('nyxAlert');
+    if(alert){
+      const a=NoitesNyx.threat(s),watch=s.village?.nyx?.watch;
+      let message='';
+      if(a){
+        const action=!a.pos?(a.area==='south'?'Vá ao Vale Sul':'Volte à fazenda'):!a.near?'Aproxime-se':a.remaining?'Recarregando…':'F ou toque na sombra · 2 vigor';
+        message='✦ Nyx · canteiro '+(a.index+1)+' · '+Math.ceil(a.left)+' s · '+action+' · '+a.hits+'/2';
+      }else if(watch&&NoitesNyx.scene(s)?.lost.length)message='Nyx alcançou a lavoura · confira as proteções na vigília';
+      alert.hidden=!message;
+      if(alert.textContent!==message)alert.textContent=message;
+    }
+    if(moon){moon.hidden=!lunarText;moon.textContent=lunarText;}
     $('time').textContent=fmtHour(s.hour);$('gold').textContent=s.gold;
     const pontos=s.adv.points;
     $('rank').textContent=(mode==='teste'?'Cópia de teste · ':'')+'Nível '+s.level+
@@ -165,19 +179,23 @@
     document.querySelector('.top').hidden=false;
     updateHud();persist();if(s.adv?.dead)open('corpse');else if(kind==='campanha'&&Number.isInteger(s.intro)&&s.intro>=0)open('intro');else $('world').focus({preventScroll:true});
   }
-  function travel(scene,byRoad=false){
+  function travel(scene){
     if(s.adv?.festivalMatch){toast(Aventura.leaveFestival(s));persist();updateHud();return;}
     if(!Object.hasOwn(E.locais,scene))return;
     if(s.adv?.dead){open('corpse');return;}
-    if(s.scene==='farm'&&s.village){delete s.village.anexo;delete s.village.inGreenhouse;if(s.village.home)s.village.home.roomId='ground';s.village.farmArea='farm';s.village.glassRoom=0;}
+    if(scene===s.scene){close();return;}
     if(s.scene==='interior'&&scene==='town'){run('v:leave');return;}
-    if(scene==='interior'&&!s.house){s.scene='town';E.dispatch(s,'v:enter:House_Inn');}
-    if(scene!=='interior')s.house=null;
-    if(s.scene==='cave'&&scene!=='cave'){s.adv.charge=null;s.adv.chargingSkill=null;s.adv.zone=null;}
-    const road=byRoad&&s.scene==='farm'&&scene==='town'?{x:.505,y:.848,facing:'up'}:
-      byRoad&&s.scene==='town'&&scene==='farm'?{x:1336/1500,y:.446,facing:'left'}:null;
-    s.scene=scene;s.x=road?.x??.5;s.y=road?.y??.6;let discoveryXp=0;
-    if(scene==='cave'){
+    const from=s.scene;
+    if(from==='cave'){s.adv.charge=null;s.adv.chargingSkill=null;s.adv.zone=null;}
+    let road,discoveryXp=0;
+    if(scene==='interior'){
+      Aventura.land(s,'town');
+      const inn=EnderecosCidade.byId.Inn;
+      s.x=inn.x;s.y=inn.y;E.dispatch(s,'v:enter:House_Inn');
+    }else if(scene==='town'||scene==='farm'){
+      road=Aventura.land(s,scene==='farm'&&from==='cave'?'mine':scene);
+    }else if(scene==='cave'){
+      Aventura.land(s,'cave');
       const mine=Aventura.view(s).terrain?.mine;
       const mouth=mine?.rail[0],forward=mine?.rail[1];
       const length=mouth?Math.hypot(forward[0]-mouth[0],forward[1]-mouth[1]):1;
@@ -204,6 +222,12 @@
       else toast('Sem passagem até este canteiro.');
       return;
     }
+    if(id==='v:forest:stone'&&s.scene==='farm'){
+      const rock=Afloramentos.stones(s)[0];
+      if(!rock.ready&&world.walkTo('outcrop:'+rock.id))close();
+      else toast(rock.ready?'A rocha volta no dia '+rock.ready+'.':'Sem passagem até a encosta.');
+      return;
+    }
     if(area==='services'&&s.scene==='town'&&id.startsWith('v:find:')){
       if(world.walkTo('npc:'+id.slice(7)))close();else toast('Morador indisponível neste local.');return;
     }
@@ -226,16 +250,19 @@
     const careBefore=care&&s.village.herd[care[2]]?.[careField];
     const dish=id.startsWith('v:domestic:eat:')?id.slice('v:domestic:eat:'.length):null;
     const portions=dish&&s.bag[dish];
-    const before=s.scene,floor=s.adv?.floor,origin={x:s.x,y:s.y},oldEffect=s.adv?.effect,msg=E.dispatch(s,id);lastAction=id;
+    const ruralItem=id.startsWith('v:land:')?id.split(':')[5]:null;
+    const stockBefore=s.bag[ruralItem]||0;
+    const before=s.scene,energyBefore=s.energy,floor=s.adv?.floor,origin={x:s.x,y:s.y},oldEffect=s.adv?.effect,msg=E.dispatch(s,id);lastAction=id;
     const served=dish&&s.village.daily.meal===dish&&(s.bag[dish]||0)<portions;
     if(served)globalThis.CasaAmpliada?.serve(s);
     const tended=care&&s.village.herd[care[2]]?.[careField]!==careBefore;
     if(tended)globalThis.ArteRebanho?.care(care[2],care[1]);
     if(id==='av:block'&&guardSource!=null&&s.adv?.effect!==oldEffect&&Aventura.holdGuard(s))guardInput=guardSource;
     const travelled=before!==s.scene||(s.scene==='cave'&&floor!==s.adv?.floor);
-    if(travelled){nearLabel='';world?.effect('travel');}
+    if(travelled){nearLabel='';world?.effect('travel',s.scene==='farm'&&before==='cave'?{facing:'down'}:null);}
     const filled=wellBefore!==null&&wellLevel()>wellBefore;
-    if(filled)world?.effect(id,{...origin,level:wellBefore});
+    if(id.startsWith('v:outcrop:')||id.startsWith('v:land:')||id.startsWith('v:stroke:')){if(s.energy<energyBefore||stockBefore>(s.bag[ruralItem]||0))world?.effect(id,origin);}
+    else if(filled)world?.effect(id,{...origin,level:wellBefore});
     else if(wellBefore===null&&(!id.startsWith('av:')||s.adv?.effect!==oldEffect))world?.effect(id,origin);
     const browsing=id==='av:unselect'||id.startsWith('av:tree:')||id.startsWith('av:node:')||id.startsWith('pack:select:')||id==='av:equipMode';
     if(!browsing)Som.effect(id);
@@ -267,12 +294,20 @@
     for(const el of document.querySelectorAll('.top,main'))el.inert=false;
     if(focus){if(playing)$('world').focus({preventScroll:true});else if(lastFocus?.isConnected)lastFocus.focus();}
   }
+  // Um toque de combate já iniciado pode terminar sobre um botão da recuperação.
+  let recoveryReady=0;
+  $('shade').addEventListener('click',ev=>{
+    if(area==='corpse'&&ev.detail>0&&performance.now()<recoveryReady){
+      ev.preventDefault();ev.stopImmediatePropagation();
+    }
+  },true);
   function open(id,origin=''){
     controls?.cancel();
     releaseGuard();
     resetStick();
     cancelTouchSlot();
     if(id===area)return;
+    if(id==='corpse'&&s.adv.dead)recoveryReady=performance.now()+350;
     if(id!=='battle'&&(s?.adv?.pendingSpell||s?.adv?.chargingSkill)){Aventura.cancelSpell(s);s.adv.chargingSkill=null;persist();}
     if(id==='inventory'){bagPage=0;bagSelection=-1;bagShowEmpty=false;}
     if(id==='character'){
@@ -475,9 +510,14 @@
     bookFrame=node('iframe');bookFrame.title='Grimório de Vaalara';
     bookFrame.id='grimorio';bookFrame.src='grimorio.html';
     bookFrame.style.cssText='display:block;width:100%;height:clamp(560px,75vh,920px);border:0';
-    body.append(bookFrame,legacy);
+    legacy.id='treinos-anteriores';
+    if(touchDevice.matches)body.append(legacy,bookFrame);
+    else body.append(bookFrame,legacy);
     trainingPanel(legacy,acts);
-    legacy.ontoggle=()=>{bookFrame.hidden=legacy.open;bookFrame.style.display=legacy.open?'none':'block'};
+    const frame=bookFrame;
+    legacy.open=body.dataset.legacyOpen==='true';
+    const sync=()=>{frame.hidden=legacy.open;frame.style.display=legacy.open?'none':'block'};
+    legacy.ontoggle=sync;sync();
   }
   function trainingPanel(body,acts){
     const a=s.adv,book=AventuraDados.nodes,tr=bagText;
@@ -864,7 +904,7 @@
               (id==='wine'?'Leve cinco uvas Brigandini ao lagar.':'Leve leite de cabra à cuba.'));
           }else if(area==='animals'){
             acts=acts.filter(a=>{
-              if(a.id==='v:animals:feedbag')return post==='feed';
+              if(/^v:animals:(feedbag|supply|mix)\b/.test(a.id))return post==='feed';
               const kind=a.id.split(':')[2];
               const chicken=/:animal_(?:chicken|rabbit|duck)(?:#\d+)?$/.test(a.id);
               if((id==='coop')!==chicken)return false;
@@ -873,7 +913,7 @@
               return kind==='collect'&&post===(wool?'shear':'collect');
             });
             const tools=post==='shear'?'Tesoura de tosquia e cesto de lã':id==='barn'&&post==='collect'?'Balde de ordenha':ObrasRurais.plans[id][1];
-            info=[tools,post==='feed'?(s.bag.item_animal_feed||0)+' rações na mochila.':acts.length?'Recolha a produção de cada animal.':'Adote um animal no comedouro.'];
+            info=post==='feed'?[tools,...Aldeia.info(s,'animals')]:[tools,acts.length?'Recolha a produção de cada animal.':'Adote um animal no comedouro.'];
           }
         }else if(physicalStation.id)acts=acts.filter(a=>a.id===physicalStation.id||
           area==='mine'&&(a.id.startsWith('v:mine:explore:')||a.id.startsWith('mark:observe:')));
@@ -922,6 +962,11 @@
             const reply=['residents','visitors'].includes(area)&&a.id.includes(':say:');
             const shop=dialogue&&a.id.endsWith(':selectshop'),talk=dialogue&&a.id.endsWith(':talk');
             const control=button(a.label,()=>run(a.id),reply||shop||talk?'':a.detail,a.disabled);
+            if(area==='market'&&(a.id==='v:market:switch'||a.id==='v:market:wait')){
+              const wait=a.id==='v:market:wait';
+              control.id=wait?'market-wait':'market-switch';
+              control.dataset.padPriority=wait?(acts.some(item=>item.offer&&!item.disabled)?1:3):2;
+            }
             if(a.id.startsWith('v:industry:install:')&&globalThis.ArteIndustria?.preview)control.prepend(ArteIndustria.preview(a.id.split(':').at(-1)));
             if(dialogue){
               if(reply)control.classList.add('talk-reply');
@@ -981,7 +1026,7 @@
     const header=node('div',null,'manifest-header'),art=node('img');
     art.src='arte/fazenda/remessas.png';art.alt='';
     const heading=node('div');heading.append(node('h3','Manifesto da fazenda'),node('p','Pagamento ao amanhecer do dia '+Aldeia.farmDate(s.day+1)));
-    header.append(art,heading);body.append(header);
+    header.append(art,heading);body.append(header,node('p',DemandaRural.bulletin(s),'info'));
     const form=node('div',null,'manifest-form'),receipt=node('dl',null,'manifest-receipt');
     function line(title,cls){
       const row=node('div',null,cls),value=node('dd');
@@ -1005,6 +1050,8 @@
       maximum.type='button';controls.append(quantity,maximum);form.append(qtyLabel,controls);
     }else form.append(node('p','A mochila está sem mercadorias disponíveis para envio.','info'));
     const remaining=line('Fica na mochila'),previous=line('Já na caixa'),added=line('Este envio'),total=line('Total previsto amanhã','manifest-total');
+    const upkeep=ReservaFeno.upkeep(s.village);
+    const fee=upkeep&&line('Manutenção dos abrigos'),balance=upkeep&&line('Saldo ao amanhecer','manifest-total');
     previous.textContent=coins(pending);
     const status=node('p',null,'manifest-status');status.setAttribute('role','status');
     receipt.setAttribute('aria-live','polite');receipt.setAttribute('aria-atomic','true');
@@ -1015,9 +1062,15 @@
       quote=row&&!row.disabled?Aldeia.shipmentQuote(s,row.shipmentItem,n):null;
       remaining.textContent=quote?quote.remaining+' un.':'—';
       added.textContent=quote?'+'+coins(quote.added):'—';
-      total.textContent=quote?coins(quote.total):coins(pending);
+      const gross=quote?.total??pending;
+      total.textContent=coins(gross);
+      if(upkeep){
+        const debit=Math.min(s.gold+gross,upkeep);
+        fee.textContent='−'+coins(debit);balance.textContent=coins(s.gold+gross-debit);
+      }
       status.textContent=row?.disabled||(!row?'':!Number.isSafeInteger(n)||n<1||n>available?'Escolha de 1 a '+available+' unidades.':
         !quote?'Este lote não pode ser cotado. Tente uma quantidade menor.':quote.limited?'A estimativa já inclui o limite de revenda de '+quote.limited+' un.':'');
+      if(quote&&row){const note=DemandaRural.quote(s,row.shipmentItem).text;if(note)status.textContent=[status.textContent,note].filter(Boolean).join(' · ');}
       submit.disabled=!quote;
     }
     if(offers.length){
@@ -1487,6 +1540,7 @@
       stats.scrollIntoView({block:'start'});stats.querySelector('summary').focus({preventScroll:true});
     };
     readout.append(keyStats,viewStats);
+    controls?.handSets(readout);
     const attributeRows=Aventura.actions(s,'character').filter(r=>r.id.startsWith('av:attribute:'));
     // Atributos sempre visíveis: valor atual, efeito e um botão para investir o ponto livre.
     const attributePanel=node('details',null,'char-attributes'),choices=node('div',null,'char-attr-list'),available=Aventura.attributePoints(s);
@@ -1650,6 +1704,9 @@
       }
       const submit=node('button',bagText('Confirmar venda','Confirm sale')),clear=node('button',bagText('Limpar seleção','Clear selection'));
       const token=review?.token;submit.id='market-sell-confirm';submit.disabled=!review;submit.onclick=()=>{if(submit.isConnected&&token){submit.disabled=true;run('v:market:basket:'+token);}};
+      list.querySelector('[data-pad-receipt]')?.removeAttribute('data-pad-receipt');
+      const selected=document.activeElement?.closest('.sale-stack.selected');
+      if(review&&selected&&list.contains(selected))document.activeElement.setAttribute('data-pad-receipt','');
       clear.disabled=!picks.length&&valid;clear.onclick=()=>{for(const c of controls)c.input.value='0';update();controls.find(c=>!c.disabled)?.input.focus({preventScroll:true});};
       receipt.append(totals,submit,clear);
     }
@@ -2010,6 +2067,8 @@
     section.append(label,result);container.append(section);return picker;
   }
   function bagIcon(id){
+    const rare=id?.match?.(/^(item_crop_.+)_senya([123])$/);
+    if(rare){const badge=bagIcon(rare[1]);badge.style.filter='drop-shadow(0 0 3px '+['','#f3c349','#ed554b','#ae74ed'][rare[2]]+')';badge.style.borderBottom='2px solid '+['','#f3c349','#ed554b','#ae74ed'][rare[2]];return badge;}
     const icon=node('span',null,'bag-icon');icon.setAttribute('aria-hidden','true');
     const model=globalThis.ForjaJogo?.model(id);
     if(model?.proposed){
@@ -2206,6 +2265,7 @@
     releaseMovie?.();
     const body=$('panelBody'),previous=body.scrollTop;
     const focused=body.dataset.area===area?[...body.querySelectorAll(modalFields)].indexOf(document.activeElement):-1;
+    body.dataset.legacyOpen=String(area==='skills'&&body.dataset.area==='skills'&&!!body.querySelector('#treinos-anteriores[open]'));
     body.dataset.area=area;body.replaceChildren();$('panelTitle').textContent=area==='well'&&s.village?.inGreenhouse?'Reservatório da estufa':labels[area]||(area.startsWith('door:')?Aldeia.homeName(area.slice(5)):area);
     $('shade').dataset.panel=area;
     const pages=[['inventory','Mochila','Backpack'],['character','Personagem','Character'],['skills','Talentos','Talents']];
@@ -2428,9 +2488,36 @@
         const edicao=node('div',null,'city-piece-actions');
         const instrucao=node('p','Toque em uma peça no mapa ou escolha pelo nome.');
         const selecionada=()=>db.porId.get(choose.value);
+        const flag=node('span',null,'atlas-marker atlas-cursor');
+        let px,py,preciso;
+        function posicionar(){
+          flag.style.left=100*px/map.width+'%';flag.style.top=100*py/map.height+'%';
+          flag.title=px+' × '+py;
+        }
         const mover=button('Mover peça',()=>{
+          if(!movendo){
+            body.querySelector('[data-pad-cursor]')?.click();
+            const p=selecionada();
+            px=p.x+(urbana?Math.floor(p.w/2):p.cx);py=p.pe<0?p.y+p.h-1:p.pe;preciso=false;
+            map.parentElement.querySelector('.atlas-markers').append(flag);posicionar();
+            map.scrollIntoView({block:'center'});
+          }
           movendo=!movendo;atualizar();
-          if(movendo)map.scrollIntoView({block:'center'});
+        });
+        function moverPara(x,y){
+          const p=selecionada(),base=p.pe<0?p.h-1:p.pe-p.y;
+          aplicar({x:x-(urbana?Math.floor(p.w/2):p.cx),y:y-base});
+        }
+        mover.addEventListener('padcursor',({detail:{cmd,step}})=>{
+          if(step){
+            const d=preciso?1:12;
+            px=Math.max(0,Math.min(map.width-1,px+d*step[0]));
+            py=Math.max(0,Math.min(map.height-1,py+d*step[1]));posicionar();
+          }
+          if(cmd==='x'){preciso=!preciso;atualizar();}
+          if(cmd==='a')moverPara(px,py);
+          if(cmd==='b'){movendo=false;atualizar();}
+          if(!movendo)mover.scrollIntoView({block:'nearest'});
         });
         function aplicar(valor){
           const salvo=db.editar(choose.value,valor);
@@ -2451,7 +2538,9 @@
           retirar.textContent=fora?'Recolocar na '+lugar:'Retirar da '+lugar;
           restaurar.disabled=!db.alterada(choose.value);
           show.disabled=fora||!choose.value;show.checked=!!choose.value&&!fora&&family().every(id=>!hidden.has(id));
-          instrucao.textContent=movendo?'Toque no chão onde a base da peça deve ficar.':'Toque em uma peça no mapa ou escolha pelo nome.';
+          mover.toggleAttribute('data-pad-cursor',movendo);
+          if(!movendo)flag.remove();
+          instrucao.textContent=movendo?'Toque no chão ou use o direcional. X muda o passo ('+(preciso?'1 px':'12 px')+'), A confirma e B cancela.':'Toque em uma peça no mapa ou escolha pelo nome.';
         }
         choose.onchange=()=>{movendo=false;atualizar();};
         busca.oninput=()=>{listar();choose.onchange();};
@@ -2464,11 +2553,7 @@
           const bounds=map.getBoundingClientRect();
           const x=Math.floor((event.clientX-bounds.left)*map.width/bounds.width);
           const y=Math.floor((event.clientY-bounds.top)*map.height/bounds.height);
-          if(movendo){
-            const p=selecionada(),base=p.pe<0?p.h-1:p.pe-p.y;
-            aplicar({x:x-(urbana?Math.floor(p.w/2):p.cx),y:y-base});
-            return;
-          }
+          if(movendo){moverPara(x,y);return;}
           const piece=db.pecaNoMapa(x,y,hidden,map.tempoDaCidade);
           if(!piece)return;
           if(busca.value){busca.value='';listar();}
@@ -2498,7 +2583,7 @@
           close();if(!world.walkTo('ascent'))toast('Sem passagem até a escada de saída.');
         },'Caminhar até a escada para retornar à superfície.');
       }));
-      const destinos=routes[s.scene].map(id=>button(id==='greenhouse'&&!s.village.homesBuilt.includes(id)?bagText('Estufa · obras','Greenhouse · construction'):labels[id],()=>{close();world.walkTo(id);},id==='battle'?'Seguir criatura hostil alcançável. Na ausência dela, ir ao ponto de preparo.':''));
+      const destinos=routes[s.scene].map(id=>button(id==='shrine'&&s.scene==='town'?bagText('Santuário','Sanctuary'):id==='greenhouse'&&s.village.inGreenhouse?bagText('Sair da estufa','Leave greenhouse'):id==='greenhouse'&&!s.village.homesBuilt.includes(id)?bagText('Estufa · obras','Greenhouse · construction'):labels[id],()=>{close();world.walkTo(id);},id==='battle'?'Seguir criatura hostil alcançável. Na ausência dela, ir ao ponto de preparo.':''));
       if(s.scene==='interior'){
         for(const npc of RotinasCidade.peopleAt(s,s.house)){
           destinos.push(button(AldeiaDados.people[npc].name,()=>{close();world.walkTo('npc:'+npc);}));
@@ -2511,8 +2596,25 @@
       if(s.scene==='town'||s.scene==='interior')destinos.push(button(labels.tools,()=>open('tools','travel')));
       if(s.scene==='cave')destinos.push(button('Preparar combate',()=>open('battle','travel'),'Consultar ações sem caminhar'));
       if(s.scene==='farm'){
-        destinos.unshift(...Object.keys(GestaoFazenda.modules).map(id=>button(labels[id],()=>open(id,'travel'))));
+        // Os atalhos de gestão já ficam no menu Fazenda. Aqui entram somente trajetos físicos.
+        if(s.village.inGreenhouse){
+          const local=EstufaVisual.spots(s.village).filter(p=>p.area==='well'||p.area.startsWith('glass:'));
+          destinos.unshift(...local.map(p=>button(p.label,()=>{
+            if(world.walkTo(p.area))close();else toast('Sem passagem até este ponto da estufa.');
+          })));
+        }
 
+        if(!s.village.inGreenhouse&&!s.village.anexo&&s.village.farmArea!=='south'&&!FazendaVisual.room(s)){
+          for(const spot of Afloramentos.spots(s)){
+            const p=spot.outcrop;
+            const title=p.copper?bagText('Cobre da encosta','Hillside copper'):p.id==='west'?bagText('Rocha oeste','West rock'):bagText('Rocha leste','East rock');
+            const detail=p.ready?bagText('Volta no dia ','Returns on day ')+p.ready:
+              bagText('Ir e minerar · ','Walk and mine · ')+Afloramentos.energy(p)+bagText(' vigor por golpe',' stamina per strike');
+            destinos.push(button(title,()=>{
+              if(world.walkTo(spot.area))close();else toast('Sem passagem até a encosta.');
+            },detail));
+          }
+        }
         destinos.push(button(labels.farmLetter,()=>{close();world.walkTo('farmLetter');}));
         for(const id of ['kitchen','pantry']){
           const point=FazendaVisual.innerTarget(id,s);
@@ -2619,13 +2721,17 @@
     if(touchDevice.matches)$('touchActions').prepend($('interact'));
     else document.querySelector('.world-foot').append($('interact'));
     $('tutorial').querySelector('p').textContent=touchDevice.matches?
-      'Toque no chão ou arraste o direcional para andar. Use Interagir perto dos canteiros para cultivar.':
+      'Toque no chão ou arraste o direcional para andar. Use Interagir para cultivar e dois dedos no mapa para ajustar o zoom.':
       'Use WASD ou as setas para caminhar. Aproxime-se dos canteiros e pressione E para cultivar.';
   }
   touchDevice.addEventListener('change',adaptTouch);adaptTouch();
   function touchCombat(ev){
     const button=ev.target.closest('[data-touch-action]'),cmd=button?.dataset.touchAction;
-    if(!cmd||!playing||area||s.scene!=='cave')return;
+    if(!cmd||!playing||area)return;
+    if(s.scene!=='cave'){
+      if(cmd==='dodge'&&$('touchDeck').classList.contains('free-dash'))world.startDash();
+      return;
+    }
     if(cmd==='block'&&ev.type==='pointerdown'){
       if(guardInput!==null)return;
       button.setPointerCapture(ev.pointerId);run('av:block',ev.pointerId);
@@ -2773,7 +2879,7 @@
       if(id){ev.preventDefault();if(id!=='av:block'||guardInput===null)run(id,id==='av:block'?ev.code:null);}
     }
   });
-  controls=globalThis.ControlesCampanha?.mount({state:()=>s,playing:()=>playing,area:()=>area,run,open,back,toast,world,releaseGuard,bagIcon,resetStick,persist});
+  controls=globalThis.ControlesCampanha?.mount({state:()=>s,playing:()=>playing,area:()=>area,run,open,back,toast,world,releaseGuard,bagIcon,resetStick,persist,adaptTouch});
   window.addEventListener('pagehide',persist);document.addEventListener('visibilitychange',()=>{lastTick=performance.now();if(document.hidden)persist();});
   let lastInterfaceTick=performance.now();
   setInterval(()=>{
@@ -2785,6 +2891,7 @@
     const refreshInterface=now-lastInterfaceTick>=140;
     if(refreshInterface)lastInterfaceTick=now;
     if(!area){clockCarry+=dt;saveTimer+=dt;
+      NoitesNyx.tick(s,dt);
       if(clockCarry>=4){const report=E.tempo(s,1/6);if(report){world.effect('travel');toast(report);}clockCarry-=4;updateHud();}
       if(saveTimer>=4){persist();saveTimer=0;}
     }

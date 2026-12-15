@@ -95,6 +95,19 @@ function begin(s,slot,assist=true){
 function move(s,x,y){
  if(active(s))session(s).held.dir=vector(x,y);
 }
+function pointAt(s,point){
+ if(!point||!active(s))return;
+ const v=axis(s,point),range=G.aimRange(session(s).held.d);
+ move(s,v.x/range,v.y/range);
+}
+// Use o raio disponível na direção do gesto, inclusive nas bordas e no modo canhoto.
+function drag(x,y,dx,dy,width,height){
+ const len=Math.hypot(dx,dy);
+ if(len<4)return [0,0];
+ const spaceX=dx>0?width-x:x,spaceY=dy>0?height-y:y;
+ const radius=Math.max(4,Math.min(72,dx?(spaceX-6)*len/Math.abs(dx):Infinity,dy?(spaceY-6)*len/Math.abs(dy):Infinity));
+ return [dx/radius,dy/radius];
+}
 function fallback(s){
  const i=Math.max(0,compass.indexOf(s.adv.heading)),angle=i*Math.PI/4;
  return {x:Math.cos(angle),y:Math.sin(angle)};
@@ -195,7 +208,7 @@ function draw(ctx,s,w,h,view){
  }
  ctx.restore();
 }
-const api={begin,move,release,cancel,reset,active,stick,lock,heading,draw};
+const api={begin,move,pointAt,drag,release,cancel,reset,active,stick,lock,heading,draw};
 globalThis.MiraControle=api;
 if(typeof module!=='undefined')module.exports=api;
 })();

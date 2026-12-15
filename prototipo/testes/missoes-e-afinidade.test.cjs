@@ -130,7 +130,7 @@ test('o catálogo lista 23 serviços; pergaminho, prato, antídoto e descoberta 
     const before=s.bag[id]||0;V.act(s,'v:residents:favor:'+npc);assert.equal(s.bag[id]-before,supplies[id]);
     V.act(s,'v:residents:favor:'+npc);assert.equal(s.bag[id]-before,1);
   }
-  const s=fresh();s.day=7;s.hour=21;meet(s,'npc_maelor');s.village.flags.service_unlock_maelor_night_guide=true;
+  const s=fresh();s.day=21;s.hour=21;meet(s,'npc_maelor');s.village.flags.service_unlock_maelor_night_guide=true;
   assert.ok(!s.village.flags.nyx);V.act(s,'v:residents:favor:npc_maelor');assert.ok(!s.village.flags.nyx);
   s.bag.luandil_lens=1;V.act(s,'v:residents:favor:npc_maelor');assert.ok(s.village.flags.nyx);
 });

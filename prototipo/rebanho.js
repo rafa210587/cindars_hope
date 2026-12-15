@@ -13,6 +13,25 @@
     pig:{height:43,speed:10,reach:32,actions:['sniff','dig','chew','rest'],pause:2.5}
   };
   const inCoop=k=>k==='chicken'||k==='duck'||k==='rabbit';
+  function lunarMood(s){
+    if(s.hour>=6&&s.hour<17)return '';
+    const day=s.hour<6?s.day-1:s.day;
+    const moon=globalThis.CicloLunar?.event(day);
+    if(moon==='alihana')return 'serene';
+    if(moon!=='nyx')return '';
+    const kind=globalThis.NoitesNyx?.omen(s,day);
+    return kind==='raid'||kind==='rare'?'alert':'';
+  }
+  function returnHome(b,key,mood,t){
+    const bird=inCoop(key);
+    // Aves junto à rampa, animais maiores junto à saída leste do pasto.
+    b.tx=bird?487+b.slot%4*14:358-Math.floor(b.slot/4)*34;
+    b.ty=bird?715+Math.floor(b.slot/4)*9:612+b.slot%4*18;
+    b.follow=false;b.action=mood==='alert'?'look':'rest';
+    if(Math.abs(b.tx-b.x)>1)b.dx=b.tx>b.x?1:-1;
+    b.until=Infinity;
+    b.arrive=t+Math.hypot(b.tx-b.x,b.ty-b.y)/(profiles[key].speed*1.6);
+  }
   const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
   const bounds={chicken:[489,525,715,734],pasture:[199,369,607,673]};
   function seed(id){
@@ -60,7 +79,7 @@
       b.attention=t+7;
       b.dx=px<b.x?-1:1;
       x=b.x;y=b.y;action=key==='goat'||key==='pig'||key==='rabbit'?'sniff':bird?'flap':'look';duration=1.35;
-      if(hungry&&s.bag?.item_animal_feed&&pet.bond>0){
+      if(hungry&&s.bag?.item_animal_feed>=grazing().rations(b.id)&&pet.bond>0){
         x=px-b.dx*(bird?14:26);y=py+7;b.follow=true;
       }
     }else if(key==='duck'&&action==='splash'){
@@ -121,6 +140,7 @@
   }
   function field(s,t,body){
     const herd=s.village?.herd||{},entries=[],flock=[];
+    const mood=lunarMood(s);
     const coop=Object.keys(herd).filter(id=>inCoop(id.slice(7).split('#')[0])).length;
     const barn=Object.keys(herd).length-coop;
     let birds=0,large=0;
@@ -138,15 +158,23 @@
     }
     return entries.map(({id,pet,key,profile,b})=>{
       const dt=clamp(t-b.last,0,.25);b.last=t;
+      if((b.mood||'')!==mood){
+        b.mood=mood;b.until=t;
+        // Percorrer a volta do trajeto simétrico, sem cortar as cercas do pasto ampliado.
+        if(mood==='alert'&&b.trip?.length>b.stop)b.trip=b.trip.slice(2*(b.trip.length-b.stop));
+      }
       if(t>=b.until&&(!b.trip?.length||Math.hypot(b.tx-b.x,b.ty-b.y)<.01)){
-        if(inCoop(key)||key==='pig'||!s.village.paddock||!pastureWalk(b,s,t,profile)){
+        if(mood==='alert'&&!b.trip?.length)returnHome(b,key,mood,t);
+        else if(mood==='serene'&&!b.trip?.length){
+          b.tx=b.x;b.ty=b.y;b.follow=false;b.action='rest';b.until=Infinity;b.arrive=t;
+        }else if(inCoop(key)||key==='pig'||!s.village.paddock||!pastureWalk(b,s,t,profile)){
           decide(b,key,pet,s,flock,t,birds);
           const reserved=entries.some(e=>e.b!==b&&Math.abs(e.b.tx-b.tx)<(inCoop(key)?10:22)&&Math.abs(e.b.ty-b.ty)<(inCoop(key)?6:11));
           if(reserved){b.tx=b.x;b.ty=b.y;b.until=t+profile.pause;}
         }
       }
       const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy);
-      const step=Math.min(d,dt*profile.speed);
+      const step=Math.min(d,dt*profile.speed*(mood==='alert'?1.6:1));
       if(d){b.x+=dx*step/d;b.y+=dy*step/d;b.distance+=step;}
       const moving=d>step+.01,young=pet.growing>0;
       const pose={x:b.x*1536/1500,y:b.y*1024/1000,dx:b.dx,dy:0,moving,distance:b.distance,
@@ -155,7 +183,7 @@
       return {...body(key,'animal',pose,height,t+b.phase),bodyId:id,dx:!moving&&b.action==='drink'?1:b.dx,young,
         uid:pet.uid,focused:!!pet.uid&&s.village.husbandry?.focus===pet.uid,affection:pet.affection,tired:pet.tired,
         wool:key==='sheep'?(pet.stock?2:Math.min(2,pet.days||0)):undefined,
-        behavior:moving?(b.follow?'follow':'walk'):b.action};
+        lunarMood:mood,behavior:moving?(b.follow?'follow':'walk'):b.action};
     });
   }
   function shelter(a,s,x,y,dx,pair){
@@ -163,7 +191,9 @@
     const phase=a.clock%8;
     let behavior='sleep';
     if(!late){
-      if(pet?.fed!==s.day&&phase<2)behavior=a.key==='chicken'?'peck':a.key==='cow'?'chew':'sniff';
+      if(a.lunarMood==='alert')behavior=phase<5?'look':'rest';
+      else if(a.lunarMood==='serene')behavior=phase<3?'rest':'sleep';
+      else if(pet?.fed!==s.day&&phase<2)behavior=a.key==='chicken'?'peck':a.key==='cow'?'chew':'sniff';
       else if(phase<5)behavior=a.key==='cow'?'chew':a.key==='sheep'?'rest':'look';
       else behavior='rest';
     }

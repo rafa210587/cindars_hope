@@ -10,7 +10,7 @@ module.exports=function temporadaLivre(temporada,rota='base',dias=28){
   };
   if(!Object.hasOwn(routes,rota))throw Error('Rota livre desconhecida.');
   const wood='item_material_wood',feed='item_animal_feed';
-  const arvores=[[413,492],[482,490],[365,449]],novas=[[608,456],[672,456],[768,456]];
+  const arvores=[[413,492],[482,490],[365,449]],novas=[[672,288],[608,528],[768,528]];
   const resumo={capim:0,racoes:0,cortes:0,madeiraEnviada:0,madeirasCerca:0,parcelas:0};
   function antes(s,row,act){
     const v=s.village;
@@ -41,8 +41,11 @@ module.exports=function temporadaLivre(temporada,rota='base',dias=28){
     if(rota==='pasto'||rota==='clareiras'){
       if(s.day===1)for(const x of [224,352])land('grass',x,624);
       if(rota==='pasto'&&v.homesBuilt.includes('expansion')&&!v.paddock.cells.length){
-        for(const point of arvores.slice(0,2))land('axe',...point);
-        for(const x of [256,288]){land('fence',x,528);land('grass',x,528);}
+        for(const point of arvores)land('axe',...point);
+        for(const y of [528,504])for(const x of [256,288,320]){
+          if((s.bag[wood]||0)<3)act('forest:wood');
+          land('fence',x,y);land('grass',x,y);
+        }
       }
     }
     if(rota==='madeira'||rota==='mudas'){

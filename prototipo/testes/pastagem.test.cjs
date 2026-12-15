@@ -38,11 +38,12 @@ test('perímetro não captura o jogador nem fecha o portão original',()=>{
   assert.equal(P.blocked(s,403,650),false);
   assert.equal(F.clearance(403/1500,650/1000,false,7,s),true);
 });
-test('pasto recupera em duas noites e não consome capim com ração, aves ou premium',()=>{
+test('pasto recupera em uma noite sob Alihana forte e em duas depois, sem consumir com ração, aves ou premium',()=>{
   const s=state();
   assert.ok(P.preview(s,'grass',256,528).reason);
   assert.equal(P.preview(s,'grass',224,624).energy,2);
   P.apply(s,'grass',224,624);
+  P.apply(s,'grass',352,624);
   const next=()=>{s.day++;return [...P.dawn(s)];};
   assert.deepEqual(next(),[]);assert.deepEqual(next(),[]);
   assert.equal(P.covered(s,'animal_cow'),true);
@@ -54,6 +55,9 @@ test('pasto recupera em duas noites e não consome capim com ração, aves ou pr
   assert.deepEqual(next(),[]);
   assert.deepEqual(next(),['animal_cow']);
   assert.deepEqual([...P.dawn(s)],['animal_cow']);
+  assert.equal(s.day,6);
+  assert.equal(P.covered(s,'animal_cow'),true);
+  for(let day=6;day<=8;day++)assert.deepEqual(next(),['animal_cow']);
   assert.equal(P.covered(s,'animal_cow'),false);
   assert.deepEqual(next(),[]);
   assert.deepEqual(next(),['animal_cow']);
@@ -61,7 +65,7 @@ test('pasto recupera em duas noites e não consome capim com ração, aves ou pr
 test('o save preserva cerca, capim e a transição visual depois da alimentação',()=>{
   const s=E.novo();s.village.homesBuilt.push('expansion');
   s.village.herd.animal_cow={fed:0,stock:0,bond:0,neglect:0,days:0};
-  add(s,256,528);P.apply(s,'grass',256,528);s.day=3;
+  add(s,256,528);P.apply(s,'grass',256,528);P.apply(s,'grass',224,624);s.day=3;
   let raw;
   const storage={getItem:()=>raw,setItem:(_,v)=>{raw=v;}};
   assert.ok(E.salvar(s,'pasto',storage));
@@ -80,11 +84,14 @@ test('o save preserva cerca, capim e a transição visual depois da alimentaçã
   assert.equal(loaded.village.herd.animal_cow.stock,1);
   assert.ok(draw().size<tall.size);
   E.dispatch(loaded,'v:bed:sleep');
-  assert.deepEqual(draw(),tall);
+  const silver=draw();
+  assert.ok(tall.delete('#f4d36b'));
+  assert.ok(silver.delete('#c2ecf7')&&silver.delete('#edffff'));
+  assert.deepEqual(silver,tall);
 });
 test('a vaca pisa na extensão e volta sem saltos ou cruzamento de cercas',()=>{
   const s=state();add(s,256,528);add(s,256,504);add(s,224,504);
-  P.apply(s,'grass',224,504);s.day=3;
+  P.apply(s,'grass',224,504);P.apply(s,'grass',256,504);s.day=3;
   let last,arrived=false,returned=false;
   const initial=JSON.stringify(s);
   for(let i=0;i<600;i++){

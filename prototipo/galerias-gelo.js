@@ -81,8 +81,8 @@
     const chambers=[vestibule,near,far,choir,hub,exit,altar,north,south,organ];
     return {cell,rows,rail,lamps:[],chambers,lake:l,overlook:near,organ};
   }
-  const terrain=typeof Image==='undefined'?null:new Image();
-  if(terrain)terrain.src='arte/biomas-terreno.png';
+  const terrain=typeof Image==='undefined'?globalThis.texturasPiso?.['biomas-terreno.png']:new Image();
+  if(terrain&&typeof Image!=='undefined')terrain.src='arte/biomas-terreno.png';
   function polygon(ctx,a,ink){
     ctx.beginPath();ctx.moveTo(...a[0]);for(let i=1;i<a.length;i++)ctx.lineTo(...a[i]);ctx.closePath();ctx.fillStyle=ink;ctx.fill();
   }
@@ -111,12 +111,15 @@
       ctx.strokeStyle=ink;ctx.lineWidth=width;ctx.stroke(cavern);
     }
     ctx.clip(cavern,'evenodd');ctx.fillStyle='#667f8c';ctx.fillRect(0,0,W,H);
-    if(terrain?.naturalWidth){
+    if(terrain?.naturalWidth||terrain?.width&&globalThis.texturasPiso){
       ctx.globalAlpha=.41;
-      for(let j=0;j<H;j+=172)for(let i=0;i<W;i+=172){
-        const flipX=!!(i%344),flipY=!!(j%344);
-        ctx.save();ctx.translate(i+(flipX?172:0),j+(flipY?172:0));ctx.scale(flipX?-1:1,flipY?-1:1);
-        ctx.drawImage(terrain,0,2*192,192,192,0,0,173,173);ctx.restore();
+      // A mesma largura limita cada cópia e o passo. Sobrepor um pixel
+      // escurecia a emenda porque a textura é translúcida.
+      const step=172;
+      for(let j=0;j<H;j+=step)for(let i=0;i<W;i+=step){
+        const flipX=!!(i/step%2),flipY=!!(j/step%2);
+        ctx.save();ctx.translate(i+(flipX?step:0),j+(flipY?step:0));ctx.scale(flipX?-1:1,flipY?-1:1);
+        ctx.drawImage(terrain,0,2*192,192,192,0,0,step,step);ctx.restore();
       }
       ctx.globalAlpha=1;
     }

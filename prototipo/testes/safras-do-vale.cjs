@@ -14,6 +14,7 @@ function ship(s,act,id){
 function stock(s,act,wood,stone){
  for(const [key,n] of [['wood',wood],['stone',stone]]){
    while((s.bag['item_material_'+key]||0)<n&&s.energy>=4&&s.village.resourceUses<10){
+     if(!Aldeia.actions(s,'forest').some(a=>a.id==='v:forest:'+key&&!a.disabled))break;
      const prev=s.energy;act('forest:'+key);assert.ok(s.energy<prev);
    }
  }
@@ -103,7 +104,7 @@ function pond(dias,process){
    }
    if(!process||!six)return;
    if(!v.homesBuilt.includes('pond'))return build(s,row,act,'pond');
-   if(!p.feed&&!s.bag.item_animal_feed&&s.gold>=5)act('animals:feedbag','racao');
+   if(!p.feed&&!s.bag.item_animal_feed&&s.gold>=ReservaFeno.prices[5])act('animals:feedbag','racao');
    south(s,()=>{
      const door=ValeSul.lots(v).find(l=>l.id==='pond').door;go(s,door.x,door.y);
      if(!p.count){act('pond:stock:'+fish+':6');assert.equal(p.count,6);start=s.day;}

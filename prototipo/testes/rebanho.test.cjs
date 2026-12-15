@@ -32,7 +32,7 @@ test('decisões individuais respeitam cercas, companhia, manejo e o save',()=>{
 });
 test('animal com vínculo e fome segue o jogador com ração, alimentado apenas olha',()=>{
   for(const fed of [6,7]){
-    const s=scenario(['cow']);s.village.herd.animal_cow.fed=fed;
+    const s=scenario(['cow']);s.village.herd.animal_cow.fed=fed;s.bag.item_animal_feed=3;
     s.x=266/1500;s.y=627/1000;
     const seen=new Set();
     for(let i=0;i<=20;i++)seen.add(people.farm(s,i/10)[0].behavior);
