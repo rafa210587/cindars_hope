@@ -104,7 +104,7 @@
         rect(telha[0],u,v,w+.4,l+.3);
         rect(telha[dir===1?1:2],u,v,w-.55,l-.38);
         rect(telha[dir===1?2:3],u+.68,v+.55,w-1.6,l-1.3);
-        rect(telha[4],u+w-1.6,v+.45,.65,l-1.4);
+        rect(telha[4],u+w-1.45,v+.45,.48,l-1.4);
         rect('#341d1a77',u,v,.9,l);
         if(rnd(5)===0)rect('#fce8ad6b',u+1,v+1,1.6,.85);
       }
@@ -114,12 +114,32 @@
       viga(0,base+3,s*(a-3),base+d,1.6);
     }
     viga(0,base-2,desvio,base-2-prof,3.3);
-    janela(0,-h-5,10,erva?15:12,false);
+    janela(0,-h-5,10,erva?15:12,erva);
+    for(const s of [-1,1]){
+      viga(s*10,-h,s*10,-h-altura*.48,1.6);
+      viga(s*9,-h+4,s*14,-h+10,2);
+      for(const v of [-h+9,-13])bloco(s*r-2.6,v,5.2,4);
+    }
     if(forno){
+      rect('#38241a',-47,-78,13,52);
+      for(let j=0;j<8;j++)bloco(-46,-68+j*4,12,4.1);
       cheminee(-46,-91);
       for(let j=0;j<10;j++)bloco(-48,-50+j*5,15,5.2);
-      oval('#3a1710',-40,-14,9,13);oval('#bc4114',-40,-13,7,10);
-      oval('#ffb818',-40,-12,5,6);
+      oval('#392017',-40,-14,11,14);
+      for(let j=0;j<9;j++){
+        g.save();g.translate(-40,-14);g.rotate((j-4)*Math.PI/9);
+        bloco(-2,-13,4,6);g.restore();
+      }
+      rect('#471710',-47,-14,14,7);
+      for(let j=-6;j<=6;j++){
+        const z=2+rnd(5)+6*(1-Math.abs(j)/6);
+        rect('#d8470b',-40+j,-8-z,1,z);rect('#ff9910',-40+j,-8-z*.65,1,z*.65);
+        rect('#fff58d',-40+j,-8-z*.37,1,z*.37);
+      }
+      for(let j=0;j<3;j++)bloco(-51+j*7,-8,7,4);
+      for(let j=0;j<4;j++)bloco(-51+j*5.5,-4,5.5,4);
+      viga(-11,-36,11,-36,3);
+      for(const s of [-1,1])viga(s*10,-36,s*10,-4,2);
       viga(19,-57,48,-57,2.8);
       for(const a of [27,44])risco('#37231c',1,[a,-58],[a,-49]);
       rect(tinta,22,-52,27,19);rect('#a4672e',23,-51,25,17);rect('#482611',24,-50,23,15);
@@ -127,7 +147,8 @@
       oval('#c25b19',0,0,10,4.6);oval('#ffb94c',0,-1,9,3.6);
       for(const a of [-4,0,4])risco('#fff0a1',1.6,[a-1,-3],[a+1,0]);
       g.restore();
-      for(let i=0;i<3;i++)oval('#c18434',20+i*4,-9,2.6,3.4);
+      for(let i=0;i<3;i++)oval('#efac42',18+i*4,-10,2.6,3.4);
+      for(let i=0;i<3;i++)viga(14,-8+i*2,29,-8+i*2,1.4);
     }else if(erva){
       for(let i=0;i<6;i++){
         const u=-15+i*5;
@@ -140,9 +161,17 @@
         oval('#281633',u+5,-34,4,6);oval('#d060ff',u+5,-34,2.4,4);
         rect('#ffdaff',u+4,-36,1.4,2);
       }
+      for(let i=0;i<5;i++)viga(41+i*3,-44-i*4,41+i*3,-9-i*4,1.8);
       rect('#23172a',40,-56,16,33);rect('#552064',41,-55,14,31);
+      viga(38,-56,57,-56,1.8);viga(39,-23,57,-23,1.8);
       oval('#b466db',48,-34,4.5,5);rect('#f0b8ff',46,-48,4,12);rect('#f5d576',45,-49,6,2);
       for(let i=0;i<12;i++)flor(36+rnd(7),-8-i*3,5);
+      for(const s of [-1,1])for(let j=0;j<5;j++){
+        const a=s*(15+j*4);
+        rect('#321923',a-1.5,-16,3.5,5);
+        rect(['#eb9d49','#cd75ea','#73c9cb'][rnd(3)],a-1,-15,2,3.5);
+        rect(ouro,a-1,-17,2,1);
+      }
     }else{
       viga(-10,-28,10,-28,2.5);
       for(let i=-2;i<=2;i++){

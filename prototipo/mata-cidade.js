@@ -60,39 +60,44 @@
       }
     }
     function raiz(d,topo){
-      for(const lado of [-1,1])for(let i=1;i<=2;i++)
-        ramo(cx,h-d,cx+lado*d*i*.64,h-2-r(4),Math.ceil(d*.54));
-      ramo(cx,h-2,cx+inclinacao*w,topo,d);
-      for(const lado of [-1,1])if(p.tipo==='arvore'){
-        for(let j=0;j<5;j++){
-          const x=cx+lado*(d*.55+r(6)),y=h-2-r(4);
+      const base=h-4;
+      ramo(cx,base,cx+inclinacao*w,topo,d);
+      for(const lado of [-1,1]){
+        for(let i=1;i<=2;i++){
+          const x=cx+lado*d*(.15+i*.25);
+          ramo(cx+lado*d*.2,base-d*.78,x,base-3+r(5),Math.ceil(d*.52));
+        }
+        if(p.tipo!=='arvore')continue;
+        for(let j=0;j<7;j++){
+          const x=cx+lado*(d*.42+r(9)),y=h-2-r(4);
           risco(x,y,x+lado*2,y-2-r(4),tom(2+r(3)),2);
         }
       }
+      ramo(cx-1,base-d*.5,cx+2,h-2,Math.ceil(d*.4));
     }
     // Os cachos se sobrepõem da base ao topo. Cada folha tem barriga,
     // sombra e reflexo na face voltada para cima e à esquerda.
     function tufo(x,y,a,b,luz){
       a=Math.max(2,Math.round(a));b=Math.max(2,Math.round(b));
       disco(x,y+1,a,b,verde[0]);
-      const passo=a>=9?5:3;
+      const passo=a>=13?7:a>=7?5:3;
       for(let j=b-1;j>=-b;j-=passo-1){
         const delta=a*Math.sqrt(Math.max(0,1-(j/b)**2));
         for(let i=-delta+1+r(2);i<=delta;i+=passo){
           const px=x+i+r(2),py=y+j+r(2)-1;
-          const luzFolha=luz-(i/a)*.86-(j/b)*1.35-(i*i/a/a+j*j/b/b)*1.17+r(3)*.44;
-          const ra=passo===5?3+r(2):2,rb=passo===5?3:2;
+          const luzFolha=luz-(i/a)*1.05-(j/b)*1.77-(i*i/a/a+j*j/b/b)*1.43+r(3)*.46;
+          const ra=passo>3?Math.ceil(passo*.62)+r(2):2,rb=Math.ceil(passo*.55);
           disco(px,py+1,ra,rb,tom(luzFolha-2));
           disco(px-.5,py,ra-1,rb,tom(luzFolha-.5));
           risco(px-ra+1,py-1,px-1,py-rb+1,tom(luzFolha+.75),2);
-          if(luzFolha>4)risco(px-1,py-rb,px,py-rb,tom(luzFolha+1.2));
+          if(luzFolha>3.8)risco(px-1,py-rb,px,py-rb+1,tom(luzFolha+1.45),2);
         }
       }
     }
     function copa(altura){
       const a=Math.max(2,Math.floor(w*.46)),b=Math.max(2,Math.floor(altura*.47));
       disco(cx,b+1,Math.round(a*.81),Math.round(b*.83),verde[0]);
-      const raio=Math.max(2,Math.min(a,b,Math.round(Math.min(a,b)*.36+r(3))));
+      const raio=Math.max(2,Math.min(a,b,Math.round(Math.min(a,b)*.32+r(3))));
       const linhas=Math.max(1,Math.ceil(2*(b-raio)/raio));
       for(let j=0;j<=linhas;j++){
         const y=Math.round((b-raio)*(1-j*2/linhas));
@@ -100,8 +105,9 @@
         const n=Math.max(1,Math.round(2*limite/(raio*1.43)));
         for(let i=0;i<=n;i++){
           const x=Math.round(limite*(2*i/n-1));
-          const d=Math.max(1,Math.floor(raio*.22));
-          tufo(cx+x+r(2*d)-d,b+y+3+r(2*d)-d,raio-r(d),raio-r(d),3.76-x/a*.69-y/b*.89);
+          const d=Math.max(1,Math.floor(raio*.28));
+          const u=cx+x+r(2*d)-d,v=b+y+3+r(2*d)-d;
+          tufo(u,v,raio-r(d),raio-r(d),3.98-x/a*.64-y/b*.71+(r(3)-1)*.32);
         }
       }
       if(estacao<2&&(frutos.has(p.id)||p.id.includes('groselha'))){
@@ -119,23 +125,23 @@
       for(let j=n;j>0;j--){
         const y=Math.round(h*.73*(j-1)/n),a=Math.round((cx-3)*Math.pow(j/n,.68));
         const b=Math.round(h/n*1.6),pontas=Math.max(2,Math.round(a/9));
-        const centro=cx+Math.round(inclinacao*w*(1-j/n));
+        const centro=cx+Math.round(inclinacao*w*(1-j/n))+r(3)-1;
         for(let i=pontas;i>=0;i--)for(const lado of i?[-1,1]:[1]){
-          const d=i/pontas,lateral=lado*a*d;
+          const d=i/pontas,lateral=lado*a*d+r(5)-2;
           const altura=Math.round(b*(1-.16*d))+r(4);
-          const largura=Math.round(a/pontas*.76)+r(3);
+          const largura=Math.round(a/pontas*.85)+r(3);
           const brilho=(j===1?1.08:.51)-.67*lado*d+r(3)*.28;
           for(let k=0;k<altura;k++){
             const f=k/altura,u=centro+lateral*Math.pow(f,1.16),v=y+k;
             const raio=Math.max(1,Math.ceil(largura*Math.min(1,f*2,(1-f)*3.2)));
             for(let m=-raio;m<=raio;m++){
               const vale=Math.abs(m/raio),sombra=vale>.89||f>.93;
-              const reluz=4.38+brilho-f*1.87-vale*1.29-m/raio*.86;
+              const reluz=4.57+brilho-f*1.68-vale*1.42-m/raio*.75;
               ponto(u+m,v,sombra?verde[0]:tom(reluz+(m===-2?.8:0)));
             }
-            if(k%5===2&&f>.32&&f<.86){
-              risco(u-raio+1,v,u-raio-1,v+3,tom(4+brilho-f),2);
-              risco(u+raio-1,v,u+raio+1,v+3,tom(3+brilho-f),2);
+            if(k%6===2&&f>.32&&f<.86){
+              risco(u-raio+3,v,u-raio-1,v+4,tom(5+brilho-f),2);
+              risco(u+raio-2,v,u+raio+1,v+4,tom(4+brilho-f),2);
             }
           }
         }
@@ -205,7 +211,7 @@
     else if(p.tipo==='arvore'){
       if(pinheiro)abeto();
       else{
-        const d=Math.max(5,Math.round(w*.18));
+        const d=Math.max(5,Math.round(w*.16));
         raiz(d,h*.36);
         for(const lado of [-1,1])ramo(cx,h*.82,cx+lado*w*.28,h*.55,Math.ceil(d*.58));
         copa(h*.82);
