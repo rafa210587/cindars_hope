@@ -24,5 +24,6 @@ test('Retirada cobra o custo exibido no início mesmo ao passar ao lado do alvo'
   f.enemies.push(mob);s.adv.target=mob.id;s.adv.retreatUntil=s.adv.clock+5;
   const cost=()=>A.stats(s).find(row=>row.id==='dodgeCost').value;
   const before=cost();assert.equal(before,6);
-  A.act(s,'av:dodge');assert.ok(s.x>mob.x);assert.equal(cost(),4.2);assert.equal(100-s.energy,before);
+  A.act(s,'av:dodge');assert.ok(s.x>mob.x);assert.equal(cost(),5.25);assert.equal(100-s.energy,before);
+  s.adv.clock+=2.61;assert.equal(cost(),4.2);
 });

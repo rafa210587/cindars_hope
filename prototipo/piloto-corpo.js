@@ -63,7 +63,7 @@ const Piloto = (() => {
     // na projeção. A passada precisa cobrir essa diferença perto do contato.
     return [stride*cos(a)*phase,(stride+13)*sin(a)*phase];
   }
-  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance},frame){
+  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance,sprint=false},frame){
     const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
     const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
     const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
@@ -93,9 +93,9 @@ const Piloto = (() => {
       cut?track([[0,.52],[.21,1.44],[.45,0],[.635,-1.26],[.8,-.74],[1,.52]],t):0;
     const block=guard?track([[0,0],[.25,1],[.72,1],[1,0]],t):0;
     const recoil=guard?track([[0,0],[.455,0],[.535,1],[.68,0]],t):0;
-    const ev=dodge?track([[0,0],[.14,.5],[.38,1],[.64,.84],[.81,.55],[1,0]],t):0;
-    const flight=dodge?track([[0,0],[.16,0],[.45,1],[.78,0]],t):0;
-    const travel=dodge?ease((t-.1)/.78)-.5:0;
+    const ev=dodge?track([[0,0],[.14,.62],[.36,1],[.61,.85],[.78,.58],[1,0]],t):0;
+
+    const travel=dodge?ease((t-.08)/.65)-.5:0;
     const shift=[(forward*dx-lateral*dy)*travel*42,(forward*dy+lateral*dx)*travel*23];
     const pull=aim?1:shot?ease((t-.16)/(w.wind-.16)):0;
     const release=shot?ease((t-w.wind)/.074):0;
@@ -103,11 +103,17 @@ const Piloto = (() => {
     const readyCarry=inHand&&!bow&&!change&&!cut&&!guard;
     const armed=readyCarry||cut||guard||aim||shot||change;
     const ready=readyCarry?0:pickup?gripPhase:change?ease((draw-.27)/.73):armed?1:0;
-    let sink=(walk?1.08*cos(2*phase-.73):0)+breath*.8+ev*7-flight*5+block*3+recoil*2+anticipation*(heavy?-1:1)+hit*(heavy?6:2);
-    let push=(walk?1:0)+hit*(heavy?10:7)-anticipation*(heavy?6:4)+block*2-recoil*3+ev*forward*6-raised;
+    let sink=(walk?1.08*cos(2*phase-.73):0)+breath*.8+block*3+recoil*2+anticipation*(heavy?-1:1)+hit*(heavy?6:2);
+    let push=(walk?1:0)+hit*(heavy?10:7)-anticipation*(heavy?6:4)+block*2-recoil*3-raised;
 
     let twist=arc*(heavy?.32:.49)+step*.24+raised*1.06+block*.59;
     if(move)({push,sink,twist}=move);
+    if(dodge){
+      // O pé de apoio empurra, o quadril atravessa a passada e o joelho absorve a chegada.
+      sink=track([[0,0],[.13,sprint?3:7],[.42,sprint?-2:1],[.72,sprint?4:8],[1,0]],t);
+      push=forward*track([[0,0],[.13,-2],[.38,sprint?10:7],[.72,3],[1,0]],t);
+      twist=(lateral||forward)*track([[0,0],[.15,-.22],[.5,.38],[.8,-.12],[1,0]],t);
+    }
     // O cotovelo abre, o pulso cruza a linha da testa e o peso passa ao pé da frente.
     const rise=overhead?track(heavy?[[0,0],[.28,.86],[.46,1],[.57,.96],[.7,.36],[.85,0],[1,0]]:
       [[0,0],[.19,.53],[.38,1],[.51,.86],[.7,.16],[.86,0],[1,0]],t):0;
@@ -172,10 +178,10 @@ const Piloto = (() => {
       const lift=walk?track([[0,0],[.22,3],[.44,4.5],[.76,2],[1,0]],swing):0;
       const roll=walk?track([[0,-1],[.12,0],[.43,0],[.58,2],[.74,1],[.94,-1],[1,-1]],gait):0;
       const lead=lateral?s===lateral:s===-forward;
-      const stretch=dodge?track([[0,0],[.18,.2],[lead?.42:.6,1],[.8,.54],[1,0]],t):0;
+      const stretch=dodge?track([[0,0],[.15,lead?.06:.38],[lead?.55:.37,1],[.73,lead?.92:.44],[1,0]],t):0;
       const spread=(walk?4.3:5)+(stance?.spread??0)+ready*(raised?1:2)+stretch*(lateral?9:2);
       const footF=stride*(stance?.compact?.78:1)-s*(ready*(cut?6:3)+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
-      const up=lift+flight*(lead?6:4)+stretch*(lead?1:3)+extension*(1-extension)*(s<0?14:5);
+      const up=lift+(dodge?track(lead?[[0,0],[.32,8],[.68,0],[1,0]]:[[0,0],[.21,0],[.55,9],[.88,0]],t):0)+extension*(1-extension)*(s<0?14:5);
       const foot=point(footF,spread*s,2+up);
       if(stance?.equipped)foot[1]+=stance.hip-25;
       if(stance?.compact&&walk)foot[1]-=round(foot[2]*.16);

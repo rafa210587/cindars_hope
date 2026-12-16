@@ -272,10 +272,12 @@ test('campanhaComTodosOsFragmentosEAtoFinal',()=>{
         av.act(s,'av:node:'+id);
         for(let n=0;n<3&&enabled(s,'skills','av:buy:'+id);n++)av.act(s,'av:buy:'+id);
       }
-      s.adv.grace=s.adv.clock+60;
+      // A bancada de progressão permite até dois minutos por chefe.
+      const segundos=120;
+      s.adv.grace=s.adv.clock+segundos;
       av.act(s,'av:target:'+boss.id);
       const geometry=require('../piso-caverna.js'),nodes=s.adv.visited[s.adv.run+'-'+floor].nodes;
-      for(let j=0;j<80&&av.view(s).enemies.some(x=>x.id===boss.id);j++){
+      for(let j=0;j<segundos/.75&&av.view(s).enemies.some(x=>x.id===boss.id);j++){
         const target=av.view(s).enemies.find(x=>x.id===boss.id),points=[];
         for(let k=0;k<16;k++)points.push({x:target.x+Math.cos(k*Math.PI/8)*30/3072,y:target.y+Math.sin(k*Math.PI/8)*30/2048});
         const approach=points.find(p=>geometry.clear(p.x,p.y,nodes)&&geometry.separado(p,target)&&av.sight(s,p,target));

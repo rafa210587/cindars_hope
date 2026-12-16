@@ -7,6 +7,8 @@
 
 ## Experiência e fontes
 
+Na caverna, o mercador errante percorre devagar o piso livre do andar, para ao alcance de negociação e retoma a caminhada quando o jogador se afasta. A revisita preserva a posição e as ofertas.
+
 Abrir `prototipo/index.html` por duplo clique, iniciar uma campanha, caminhar pelos espaços, interagir, progredir até a escolha final e retomar o save no navegador. O seletor “Ir direto para” também abre cada situação difícil de alcançar em uma cópia de teste. O jogador pode comparar a mesma situação em dois layouts, ver uma captura identificada do projeto quando disponível e registrar observações por local, ação e layout.
 
 A referência usa scripts locais, estado compartilhado e telas interligadas. Em Cindar’s Hope as quatro cenas habilitadas em `ProjectSettings/EditorBuildSettings.asset` são Farm, Town, Cave e TownInterior. Usar as imagens e sequências do próprio jogo, com transparência, direção, proporção e leitura em escala nativa. Consultar `Assets/_Game/Data`, os consumidores em `Assets/_Game/Scripts`, `docs/game_rules` e as specs de cada domínio para preservar IDs, custos, pré-condições e efeitos. Marcar conteúdo proposto e sua origem. Divergências entre regra publicada e implementação entram na matriz para decisão.

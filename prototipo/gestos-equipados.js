@@ -74,6 +74,11 @@ globalThis.GestosEquipados=(()=>{
       const impact=mode==='heavy'?.65:mode==='guard'?.49:.45;
       phase=age<m.prep?impact*.55*load:age<m.contact?impact*(.55+.45*travel):impact+(1-impact)*recover;
       opt.lift=air*29;opt.drive=push*(['dash','thrust','bash'].includes(m.style)?7:2);
+      if(m.style==='dash'){
+        const impulso=Math.sin(Math.PI*travel);
+        opt.drive+=impulso*6-load*3;
+        opt.lift=impulso*3-load*2-push*2;
+      }
       opt.offhand=m.style==='offhand';
     }else if(p?.action==='archery'&&(skill||action==='bowReleased'||action==='bowMark')){
       mode=action==='bowMark'?'aim':'shot';phase=p.t;

@@ -1685,6 +1685,10 @@
       return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
     }
     function clearTouches(){fingers.clear();pinch=null;}
+    let cursorMira=null;
+    function limparCursor(){
+      cursorMira=null;globalThis.MiraControle?.mouse?.(state(),null);
+    }
     on(canvas,'pointermove',ev=>{
       if(ev.pointerType==='touch'){
         if(!fingers.has(ev.pointerId))return;
@@ -1692,9 +1696,15 @@
         if(pinch&&fingers.size===2&&!api.blocked())zoom=clamp(pinch.zoom*gap()/pinch.gap,.72,1.8);
         return;
       }
-      const s=state(),p=pointer(ev);if(!api.blocked()&&tools?.point(s,p))return;hover=s&&p&&!api.blocked()?hit(s,p):null;canvas.style.cursor=hover?'pointer':'crosshair';
+      const s=state(),p=pointer(ev);
+      if(s?.scene==='cave'&&!api.blocked()&&ev.pointerType==='mouse'){
+        cursorMira={clientX:ev.clientX,clientY:ev.clientY};
+        globalThis.MiraControle?.mouse?.(s,p);
+      }
+      if(!api.blocked()&&tools?.point(s,p))return;hover=s&&p&&!api.blocked()?hit(s,p):null;canvas.style.cursor=hover?'pointer':'crosshair';
     });
-    on(canvas,'pointerleave',()=>{hover=null;});
+    on(canvas,'pointerleave',()=>{hover=null;limparCursor();});
+    on(window,'blur',limparCursor);
     function selectGround(ev){
       if(ev.button!==0||api.blocked())return;
       const s=state(),p=pointer(ev);if(!s||!p)return;
@@ -1721,6 +1731,7 @@
       if(!route.length){if(dst&&dist(s,dst)*mapScale(s)<60&&reachableInteraction(s,s,dst))activate(dst);arrival=null;}
     }
     on(canvas,'pointerdown',ev=>{
+      limparCursor();
       if(ev.pointerType!=='touch')return selectGround(ev);
       if(api.blocked())return;
       canvas.setPointerCapture(ev.pointerId);
@@ -1772,28 +1783,34 @@
         if(hasBody&&placeCorpse(s,nav(s)))api.save?.();
       }
     }
-    // Impulso fora da caverna: mesma distância, custo e recarga da esquiva, sem invulnerabilidade.
+    // Impulso de exploração, sem invulnerabilidade nem fadiga acumulada.
     function startDash(){
       const s=state(),A=globalThis.Aventura;if(!s||impacto||api.blocked()||anexos.dentro(s)||tools?.charging()||tools?.busy()||filling)return;
       const now=performance.now();if(now<dashReadyAt||dash)return;
-      const cost=A?.dodgeCost?.(s)??6;
+      const cost=Math.max(1,(A?.dodgeCost?.(s)??6)*2/3);
       if(s.energy<cost){api.notice?.('Vigor insuficiente para o impulso.');return;}
       s.energy-=cost;dashReadyAt=now+1000*(A?.dodgeRecovery?.(s)??1.2)*.5;
       const keyAim=movementInput(),len=Math.hypot(keyAim.dx,keyAim.dy);
       const aim=len?{x:keyAim.dx/len,y:keyAim.dy/len}:lastAim;
-      route=[];arrival=null;dash={x:aim.x,y:aim.y,left:(A?.dodgeDistance?.(s)??54)};
+      route=[];arrival=null;dash={x:aim.x,y:aim.y,distance:A?.dodgeDistance?.(s)??54,at:now,done:0};
       fx={action:'dodge',before:dir,aimDir:player.heading(aim.x,aim.y,dir),at:now,x:s.x,y:s.y,freeDash:true};
       api.save?.();
     }
-    function dashStep(s,step){
-      const move=Math.min(dash.left/mapScale(s),step*3.4);
+    function dashStep(s){
+      const progress=CorpoGolpes.impulso((performance.now()-dash.at)/310);
+      let left=(progress-dash.done)*dash.distance;
+      dash.done=progress;
       const tryMove=(nx,ny)=>{const p={x:nx,y:ny};if(passage(s,p)&&clearPassage(nav(s),s,p)){s.x=nx;s.y=ny;return true;}return false;};
-      const nx=s.x+dash.x*move/W,ny=s.y+dash.y*move/H;
-      const moved=tryMove(nx,ny)||(dash.x&&tryMove(nx,s.y))||(dash.y&&tryMove(s.x,ny));
-      dash.left-=move*mapScale(s);
-      if(!moved||dash.left<=.5)dash=null;
-      const hx=dash?dash.x:lastAim.x,hy=dash?dash.y:lastAim.y;dir=player.heading(hx,hy,dir);
-      walk=moved;
+      dir=player.heading(dash.x,dash.y,dir);walk=false;
+      while(left>0){
+        const step=Math.min(4,left),move=step/mapScale(s);
+        const nx=s.x+dash.x*move/W,ny=s.y+dash.y*move/H;
+        if(!(tryMove(nx,ny)||(dash.x&&tryMove(nx,s.y))||(dash.y&&tryMove(s.x,ny)))){
+          dash=null;return;
+        }
+        walk=true;left-=step;
+      }
+      if(progress>=1)dash=null;
     }
     function update(s,dt,blocked){
       const {scene,x,y}=s;
@@ -1854,7 +1871,7 @@
         else step*=1.3;
       }
       if(dx||dy){const l=Math.hypot(dx,dy);lastAim={x:dx/l,y:dy/l};}
-      if(dash&&s.scene!=='cave'){dashStep(s,step);return;}
+      if(dash&&s.scene!=='cave'){dashStep(s);return;}
       const auto=!dx&&!dy&&route.length>0;
       // O ponto central da feira pode estar ocupado. Aplique o mesmo alcance
       // do clique, sem atravessar uma banca ou exigir os pés sobre o vendedor.
@@ -1877,11 +1894,13 @@
       if(auto&&(arrival?.area==='trap'||arrival?.node)&&dist(s,arrival)*mapScale(s)<=52&&reachableInteraction(s,s,arrival)){
         const target=arrival;route=[];arrival=null;walk=false;activate(target);return;
       }
-      if(auto&&(arrival?.npc&&!arrival.atDesk||arrival?.enemy)){
-        const entity=arrival.npc?occupants.find(a=>a.key===arrival.npc):obstacles.find(a=>a.key===arrival.enemy);
+      const seguirMercador=arrival?.area==='wandering-merchant';
+      if(auto&&(arrival?.npc&&!arrival.atDesk||arrival?.enemy||seguirMercador)){
+        const entity=seguirMercador?globalThis.MercadorCaverna.current(s):
+          arrival.npc?occupants.find(a=>a.key===arrival.npc):obstacles.find(a=>a.key===arrival.enemy);
         if(!entity){route=[];arrival=null;return;}
-        const live={...arrival,x:entity.x/W,y:entity.y/H};
-        const ready=arrival.enemy?globalThis.Aventura.weaponTargetInReach(s,arrival.enemy):dist(s,live)*mapScale(s)<35;
+        const live=seguirMercador?{...arrival,x:entity.x,y:entity.y}:{...arrival,x:entity.x/W,y:entity.y/H};
+        const ready=arrival.enemy?globalThis.Aventura.weaponTargetInReach(s,arrival.enemy):dist(s,live)*mapScale(s)<(seguirMercador?62:35);
         if(ready&&reachableInteraction(s,s,live)){
           route=[];arrival=null;activate(live);return;
         }
@@ -1928,7 +1947,13 @@
         }
       }
     }
-    function cameraFor(s,dt){
+    function atrasoVisual(age){
+      if(!fx||fx.freeDash||age>=1)return 0;
+      if(fx.action==='dodge')return 1-CorpoGolpes.impulso(age/.31);
+      if(CorpoGolpes.travel(fx.skill))return 1-(CorpoGolpes.sample(fx.skill,Math.max(0,age))?.travel??1);
+      return 0;
+    }
+    function cameraFor(s,dt,now){
       const box=canvas.getBoundingClientRect();
       if(!box.width||!box.height)return null;
       const resolution=Math.min(window.devicePixelRatio||1,1.5);
@@ -1960,7 +1985,10 @@
       const texelW=s.scene==='farm'&&!farmRoom&&!anexo?W/1500:s.scene==='town'?W/1250:0;
       const scale=texelW?Math.max(1,Math.round(rawScale*texelW))/texelW:rawScale;
       const width=cw/scale,height=ch/scale;
-      let x=clamp(s.x*W-width/2,0,W-width),y=clamp(s.y*H-height*.54,0,H-height);
+      // A física já resolveu o destino. A câmera segue a pose, sem saltar antes do impulso.
+      const atraso=s.scene==='cave'&&fx?atrasoVisual((now-fx.at)/1000):0;
+      const cx=atraso?s.x+(fx.x-s.x)*atraso:s.x,cy=atraso?s.y+(fx.y-s.y)*atraso:s.y;
+      let x=clamp(cx*W-width/2,0,W-width),y=clamp(cy*H-height*.54,0,H-height);
       if(farmRoom==='greenhouse'){
         const center=H/2-25;
         x=width>=526?(W-width)/2:clamp(x,W/2-263,W/2+263-width);
@@ -2110,7 +2138,7 @@
         const cart=caveFloor.cart,art=globalThis.BiomasCaverna;
         const merchant=globalThis.MercadorCaverna.current(s);
         if(merchant&&!merchant.legacy){
-          const pose={x:merchant.x*W,y:merchant.y*H,dx:0,dy:1,moving:false};
+          const pose={x:merchant.x*W,y:merchant.y*H,...globalThis.MercadorCaverna.pose(merchant)};
           const vendor=HabitantesAnimados.body('npc_vaalara_wanderer_01','npc',pose,57,t);
           actors.push({...pose,draw:g=>{
             shadow(pose.x,pose.y,57);
@@ -2192,7 +2220,7 @@
       const pose=player.pose({skill:fx?.skill,equipment:s.adv,weapon:(!s.adv?.charge&&fx?.weapon)||s.adv?.right,dir:facing,distance:stride,walking:walk,idleTime,action:recoiling?'hurt':action,age:recoiling?hit:showGuard?Math.min(.8,elapsed):elapsed,
         charge:charging?{age:s.adv.clock-charging.start,bow:!!s.adv.chargingSkill||globalThis.AventuraDados?.weapons?.[s.adv.right]?.type===4}:null,
         deadTime:fallenAt==null?null:t-fallenAt});
-      const slide=pose.action==='dodge'&&!fx?.freeDash?Math.pow(1-pose.t,3):globalThis.CorpoGolpes?.travel(fx?.skill)&&pose.travel!=null?1-pose.travel:0;
+      const slide=atrasoVisual(elapsed);
       if(s.scene==='cave'&&s.village?.party?.length)for(const ally of GrupoCampanha.members(s))actors.push({ally,x:ally.x*W,y:ally.y*H,height:55});
       actors.push({x:(s.x+((fx?.x??s.x)-s.x)*slide)*W,y:(s.y+((fx?.y??s.y)-s.y)*slide)*H,pose,height:s.scene==='interior'?52:42,player:true});
       const escalaEfeitos=s.scene==='farm'||s.scene==='cave'?mapScale(s):1;
@@ -2254,6 +2282,21 @@
           if(actor.player){
             const h=height*actorScale(s)/mapScale(s),base=img('arte/personagem.png');
             const unarmed=fx?.weapon==='unarmed'&&elapsed<.58;
+            if(action==='dodge'&&elapsed>.035&&elapsed<.31){
+              const dx=x-fx.x*W,dy=y-fx.y*H,len=Math.hypot(dx,dy);
+              if(len>2){
+                const u=(elapsed-.035)/.275,pixel=h/38;
+                ctx.save();ctx.globalAlpha*=.75*(1-u);
+                ctx.fillStyle=s.scene==='cave'?'#cfccc2':'#ebc17c';
+                for(let i=0;i<5;i++){
+                  const side=(i%2?1:-1)*(2+i)*u,back=(5+2*i)*u;
+                  const px=fx.x*W-(dx*back+dy*side)*pixel/len;
+                  const py=fx.y*H+(dx*side-dy*back)*pixel/len;
+                  ctx.fillRect(px,py-Math.sin(u*Math.PI)*(2+i%3)*pixel,pixel*(1+i%2),pixel);
+                }
+                ctx.restore();
+              }
+            }
 
             const crossing=portal?.cross&&s.scene==='town';
             if(crossing){
@@ -2269,7 +2312,7 @@
             composeSprite(ctx,()=>{
               const shown=globalThis.HeroiEquipado?.draw(ctx,base,x,y,h,s.adv,{
                 world:true,rural:s.scene==='farm'||s.scene==='town'||s.scene==='interior',tool:fx?.tool,toolTier:s.village?.tools?.[fx?.tool||action]||0,onTip:tools?.tip,outcrop:fx?.id?.startsWith('v:outcrop:'),dir:facing,time:t,age:fx?t-fx.at/1000:Infinity,walking:walk,distance:stride,action,
-                aim:fx?.aimDir,before:fx?.before,guard:showGuard,recovery:fx?.recovery,
+                aim:fx?.aimDir,before:fx?.before,freeDash:fx?.freeDash,guard:showGuard,recovery:fx?.recovery,
                 charge:charging?{age:s.adv.clock-charging.start}:null,dead:fallenAt!=null,deadTime:fallenAt==null?0:t-fallenAt,pose,skill:fx?.skill,unarmed
               });
               if(!shown)player.draw(ctx,base,x,y,h,actor.pose);
@@ -2436,7 +2479,7 @@
         if(s.scene==='cave')s.adv.heading=dir;
       }
       else idleTime+=dt;
-      camera=cameraFor(s,dt);if(!camera)return;
+      camera=cameraFor(s,dt,now);if(!camera)return;
       const v=cave(s),residents=occupants,points=hotspots(s,v,residents);
       const near=nearest(s,v,points),label=near?(near.area.startsWith('door:')?(s.village?.door===near.area.slice(5)?'Entrar · ':'Abrir · '):'')+near.label:'';
       const currentLabel=tools?.status(s,dir,blocked,dx,dy)||label;
@@ -2477,6 +2520,7 @@
       }
       tools?.draw(ctx,s,now,img);
       if(s.scene==='cave'){
+        if(cursorMira&&globalThis.MiraControle?.usaMouse?.(s))MiraControle.mouse(s,pointer(cursorMira));
         globalThis.MiraControle?.draw(ctx,s,W,H,v);
         globalThis.ControlesCampanha?.drawUse(ctx,s,W,H);
       }

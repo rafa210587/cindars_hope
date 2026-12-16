@@ -3,6 +3,33 @@ const E=require('../estado'),A=require('../aventura'),V=require('../aldeia'),M=r
 const start=()=>structuredClone(require('../evidencia/pos-correcoes/campanha-45-r9/partida-final.json'));
 function floor(s,depth){s.adv.floor=depth;A.view(s);return s.adv.visited[s.adv.run+'-'+depth];}
 const offers=s=>V.actions(s,'wanderingMerchant').filter(o=>o.id.includes(':merchant'));
+test('mercador caminha pelo piso, espera o cliente e conserva posição e estoque',()=>{
+  const P=require('../piso-caverna'),s=start(),f=floor(s,26),m=f.merchant;
+  const estoque=structuredClone(m.offers),inicio={...m};
+  s.x=.1;s.y=.85;
+  const distancia=p=>Math.hypot((p.x-m.x)*3072,(p.y-m.y)*2048);
+  A.tick(s,.1);
+  assert.ok(M.pose(m).moving&&Math.abs(distancia(inicio)-2.2)<.01);
+  let caminho=0;
+  for(let i=0;i<600;i++){
+    const antes={...m};
+    M.caminhar(s,f,.1,P);
+    assert.ok(P.clear(m.x,m.y,f.nodes)&&distancia(antes)<=2.201);
+    caminho+=distancia(antes);
+  }
+  assert.ok(caminho>1000);
+  assert.ok(Math.abs(M.pose(m).distance-caminho-2.2)<.01);
+  s.x=m.x;s.y=m.y;
+  const pausa=structuredClone(m);
+  M.caminhar(s,f,.2,P);
+  assert.equal(M.pose(m).moving,false);assert.deepEqual(m,pausa);
+  assert.deepEqual(m.offers,estoque);
+  floor(s,27);const volta=JSON.parse(JSON.stringify(s));
+  assert.deepEqual(floor(volta,26).merchant,pausa);
+  volta.x=.1;volta.y=.85;
+  M.caminhar(volta,floor(volta,26),.1,P);
+  assert.ok(M.pose(M.current(volta)).moving);
+});
 test('mercador sorteado só na primeira visita, três ofertas da banda e pagamento no próprio encontro',()=>{
   const s=start(),old=structuredClone(s.adv.visited['18-84']);floor(s,84);
   assert.deepEqual(s.adv.visited['18-84'],old);assert.equal(M.current(s).legacy,true);

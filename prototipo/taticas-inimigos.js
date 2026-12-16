@@ -18,6 +18,8 @@
     return profiles.get(key);
   }
   const depth=e=>Math.min(100,Math.max(0,(e.level||1)-1));
+  // O andar atual governa as decisões inclusive para invocações e espécies recorrentes.
+  const leitura=andar=>Math.max(0,Math.min(1,((andar||1)-1)/100));
   // Crescimento adicional gradual, sem saltos na troca de bioma.
   function vitality(level){const n=depth({level});return n*(.9+.006*n)}
   function power(e){const n=depth(e);return n*(.16+(e.boss?.0004:.00115)*n)}
@@ -27,6 +29,73 @@
     const combo=(assisted||e.enraged) ? .70 : 1;
     const speed=e.eliteAffix==='Frenzied'?1.3:e.frenzyUntil>clock?1.15:1;
     return Math.max(.55,move.recovery||0,(move.cd||1.2)*combo*haste/speed);
+  }
+  // Só observamos deslocamento dentro da mesma batalha. O aviso nunca acompanha o alvo.
+  const deslocamentos=new WeakMap();
+  function observar(s,dt,w,h){
+    const a=s.adv,prev=deslocamentos.get(a);
+    if(s.scene!=='cave'||a.festivalMatch||a.dead){deslocamentos.delete(a);return;}
+    if(!prev||prev.floor!==a.floor||prev.run!==a.run){
+      deslocamentos.set(a,{floor:a.floor,run:a.run,x:s.x,y:s.y,ox:s.x,oy:s.y,vx:0,vy:0,desde:a.clock});return;
+    }
+    if(!dt)return;
+    const dx=(s.x-prev.x)*w,dy=(s.y-prev.y)*h;
+    const passo=Math.hypot(dx,dy),peso=Math.min(1,dt*10);
+    // Duas inversões no mesmo eixo revelam um vaivém. Ignorar tremores e saltos da esquiva.
+    if(passo>dt*20&&passo<=dt*290){
+      const eixo=Math.abs(dx)>Math.abs(dy)?'x':'y',sentido=Math.sign(eixo==='x'?dx:dy);
+      if(prev.eixo!==eixo||a.clock-prev.ultima>1.6){
+        prev.inversoes=0;prev.ultima=a.clock;
+      }else if(prev.sentido!==sentido){
+        prev.inversoes++;prev.ultima=a.clock;
+      }
+      prev.eixo=eixo;prev.sentido=sentido;
+    }
+    prev.vx=passo>dt*290?0:prev.vx*(1-peso)+dx/dt*peso;
+    prev.vy=passo>dt*290?0:prev.vy*(1-peso)+dy/dt*peso;
+    prev.x=s.x;prev.y=s.y;
+    if(Math.hypot((s.x-prev.ox)*w,(s.y-prev.oy)*h)>=24){
+      prev.ox=s.x;prev.oy=s.y;prev.desde=a.clock;
+    }
+  }
+  function parado(a){
+    const m=deslocamentos.get(a);
+    return !!m&&a.clock-m.desde>=1.2;
+  }
+  function vaivem(a){
+    const m=deslocamentos.get(a);
+    const nivel=leitura(a.floor);
+    return m?.inversoes>=(nivel<.15?3:2)&&a.clock-m.ultima<1.15+1.25*nivel?m.eixo:null;
+  }
+  function antecipar(a,duration,w,h){
+    const m=deslocamentos.get(a);
+    if(!m)return null;
+    const speed=Math.hypot(m.vx,m.vy);
+    if(speed<30)return null;
+    const nivel=leitura(a.floor);
+    const lead=Math.min((12+48*nivel)/speed,duration*(.18+.58*nivel));
+    return {x:m.x+m.vx*lead/w,y:m.y+m.vy*lead/h};
+  }
+  // Durante a aproximação, cortar a rota pelo componente transversal da velocidade.
+  // Nunca corrigir a mira depois de anunciar um golpe.
+  function interceptar(a,e,intent,distance,range,ranged,w,h){
+    const m=deslocamentos.get(a);
+    if(!m||distance<=range||a.festivalMatch||e.pending||e.slow>a.clock)return 0;
+    const perfil=intent.profile;
+    if(/guard_stationary|treasure_idle_ambush|burrow_ambush|hazard_lure/.test(perfil))return 0;
+    const transversal=((m.x-e.x)*w*m.vy-(m.y-e.y)*h*m.vx)/(distance*1280);
+    const peso=ranged?.22:/flanker|blink|leaper|strafe|swarm/.test(perfil)?.74:
+      /tank|slow|protect/.test(perfil)?.32:.50;
+    return Math.max(-1,Math.min(1,transversal/120))*peso*leitura(a.floor);
+  }
+  function intervalo(e,action,assisted,a){
+    const base=recovery(e,action,assisted,a.clock);
+    if(a.festivalMatch||!e.level||e.illusion||action.kind===10||action.heavyPower)return base;
+    const pesado=action.chargeWidth||action.sweep;
+    const min=Math.max(action.recovery||0,pesado?1.1:e.boss?.78:.64);
+    const nivel=leitura(a.floor);
+    const ritmo=(parado(a)?(e.boss?.60:.53):.83)+.06-.14*nivel;
+    return Math.min(base,Math.max(min,Math.min(base*ritmo,(e.boss?3:2.35)+.22-.42*nivel)));
   }
   function choose(e,move,set,actions,distance,reach){
     if(!['kite_ranged','caster_keep_away','retreat_and_call'].includes(role(e,move)))return;
@@ -80,7 +149,7 @@
     if(e.type==='enemy_meteor_ooze_king'&&e.boss)speed*=1+.15*(e.phase-1);
     return e.frenzyUntil>clock?Math.min(165,speed*1.3):speed;
   }
-  function intent(e,move,distance,range,ranged,clock,group,duel=false){
+  function intent(e,move,distance,range,ranged,clock,group,duel=false,andar=e.level){
     const profile=role(e,move);
     let seed=0;for(const ch of e.id)seed=(seed*31+ch.charCodeAt(0))|0;
     const side=seed&1?1:-1;
@@ -89,9 +158,16 @@
       allies:!!e.pack&&group.some(o=>o!==e&&o.hp>0&&o.pack===e.pack)};
     if(e.gravityPullUntil>clock||!e.uses&&ctx.cooling&&distance<=range)
       return {forward:0,lateral:0,side,profile};
+    const nivel=leitura(andar);
+    // Assassinos saem da linha do contra-ataque e voltam pelo outro lado.
+    if(!duel&&!ranged&&ctx.acted&&e.next-clock>.28&&distance<range*(1.1+.65*nivel)&&
+        (profile==='circle_strafe'||profile==='phase_short_blink')){
+      return {forward:-.18-.54*nivel,lateral:side*(e.uses%2?1:-1)*(.40+.38*nivel),
+        side,profile,seed:ctx.seed,allies:ctx.allies,recuando:true};
+    }
     // Após recuperar o equilíbrio, buscar o flanco. Encerrar a volta antes do novo golpe.
     if(duel&&!ranged&&ctx.acted&&e.next-clock>.28&&distance<range*2.4){
-      const lateral=side*(e.uses%2?1:-1)*.82;
+      const lateral=side*(e.uses%2?1:-1)*(.66+.32*nivel);
       return {forward:distance<range*.8?-.42:distance>range*1.25?.65:0,lateral,side,profile,seed:ctx.seed,allies:ctx.allies};
     }
     const [forward,lateral]=(tactics[profile]||chase)(ctx);
@@ -114,19 +190,19 @@
   // A ordem estável evita a troca de lado quando dois aliados se cruzam.
   // O defensor intercepta a aproximação ao conjurador e os flancos se revezam.
   function formation(e,group,hero,catalog,clock,range,ranged,base,W,H){
-    if(!e.pack||e.boss||!base.allies||catalog[e.type].mini)return null;
+    if(!e.pack||e.boss||base.recuando||!base.allies||catalog[e.type].mini)return null;
     const peers=group.filter(o=>o.pack===e.pack&&o.hp>0&&!o.boss&&!o.sealed&&!o.illusion);
     if(peers.length<2)return null;
     const back=o=>/kite_ranged|caster_keep_away|retreat_and_call/.test(role(o,catalog[o.type].move||''));
     const tank=o=>/tank_slow_push|protect_anchor/.test(role(o,catalog[o.type].move||''));
     const line=peers.filter(o=>!back(o)).sort((a,b)=>Number(tank(b))-Number(tank(a))||(a.id<b.id?-1:a.id>b.id?1:0));
     const x=(hero.x-e.x)*W,y=(hero.y-e.y)*H,d=Math.hypot(x,y)||1;
-    const slot=line.indexOf(e),reach=range*1280;
+    const slot=line.indexOf(e),reach=range*1280,nivel=leitura(hero.adv?.floor);
     if(back(e)){
       if(!line.length)return null;
       const ally=line[0],side=(ally.x-e.x)*W*y-(ally.y-e.y)*H*x>0?1:-1;
-      if(d<78)return [-.84,side*.52];
-      if(ranged&&d<reach)return [d<reach*.65?-.38:0,side*.41];
+      if(d<64+38*nivel)return [-.84,side*(.34+.34*nivel)];
+      if(ranged&&d<reach)return [d<reach*(.54+.20*nivel)?-.38:0,side*(.24+.32*nivel)];
       return [.94,side*.23];
     }
     if(slot<0||ranged||d<=reach*.87||base.profile==='guard_stationary')return null;
@@ -143,8 +219,8 @@
     const allyBusy=line.some(o=>o!==e&&o.pending&&o.pending.at>clock);
     const opening=allyBusy||e.next>clock;
     if(d<reach*1.24)return [opening?.2:1,opening?flank*.8:0];
-    if(d>155)return [.92,flank*.38];
-    return [opening?.54:.84,flank*(opening?.94:.65)];
+    if(d>115+100*nivel)return [.92,flank*(.18+.36*nivel)];
+    return [opening?.54:.84,flank*(opening?.82+.26*nivel:.38+.42*nivel)];
   }
   // Os dois focos ficam presos ao corpo do rei. Não ocupam vagas da população
   // nem geram XP, itens ou recompensas de chefe adicionais.
@@ -181,7 +257,7 @@
     for(const foe of enemies)if(foe.hp>0&&!foe.sealed&&/-add\d+-\d+$/.test(foe.id))free--;
     return Math.max(0,free);
   }
-  const api={formation,speed,resistance,role,tactics,intent,choose,vitality,power,armor,recovery,addDot,
+  const api={leitura,interceptar,observar,parado,vaivem,antecipar,intervalo,formation,speed,resistance,role,tactics,intent,choose,vitality,power,armor,recovery,addDot,
     focusMask,breakFocus,armorScale,summonRoom};
   globalThis.TaticasInimigos=api;
   if(typeof module!=='undefined')module.exports=api;

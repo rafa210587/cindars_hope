@@ -194,7 +194,11 @@
     const foe=target(s);if(!foe)return false;
     const axis=direction(s);return axis.x*(s.x-foe.x)*caveWidth+axis.y*(s.y-foe.y)*caveHeight>0;
   }
-  const dodgeCost=s=>Math.max(1,6*staminaCost(s.adv)*(retreating(s)?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)]));
+  const sequenciaEsquiva=a=>a.fadigaEsquiva?.ate>a.clock&&a.fadigaEsquiva.andar===a.floor&&a.fadigaEsquiva.run===a.run?a.fadigaEsquiva.acumulos:0;
+  const dodgeCost=s=>{
+    const sequencia=s.scene==='cave'&&!s.adv.festivalMatch?sequenciaEsquiva(s.adv):0;
+    return Math.max(1,6*staminaCost(s.adv)*(retreating(s)?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)])*(1+.25*sequencia));
+  };
   const healingReceived=(s,n)=>Math.round(n*(1+modifier(s,'HealingReceivedPercent')));
   const healPlayer=(s,n)=>{s.hp=Math.min(maxHP(s.adv),s.hp+healingReceived(s,n));};
   const wandProfiles={
@@ -1059,6 +1063,7 @@
       const pressure=enemyAttack.elderPhase?1.8:enemyAttack.boss?.40:.32;
       damage=Math.round(damage*(1+depth*pressure));
     }
+    const protegido=!!a.spellBarrier;
     if(a.spellBarrier){
       const absorbed=Math.min(a.spellBarrier.points,damage);
       a.spellBarrier.points-=absorbed;a.barrier-=absorbed;damage-=absorbed;
@@ -1075,7 +1080,22 @@
       if(a.wardHits>0&&a.wardUntil>a.clock)a.wardHits--;
     }
     
-    damage-=defense(s);
+    const protecao=defense(s);
+    // Contra chefes, a defesa absorve uma fração do impacto e uma parcela fixa.
+    // Usar o valor efetivo da ficha, incluindo reforços, escudo e desgaste.
+    const golpeChefe=enemyAttack?.boss&&s.scene==='cave'&&!a.festivalMatch;
+    const absorcao=golpeChefe?damage*protecao/(18+protecao)+.245*protecao:protecao;
+    damage-=absorcao;
+    if(enemyAttack&&s.scene==='cave'&&!a.festivalMatch&&tactics.parado?.(a)&&!enemyAttack.boss&&
+       !protegido&&!enemyAttack.grazing&&D.enemies[enemyAttack.type||enemyAttack.creature]&&
+       !D.enemies[enemyAttack.type||enemyAttack.creature].mini&&incoming>0){
+      // Um golpe comum não vira só 1 PV por causa da defesa plana. Manter a vantagem
+      // de voltar a andares fáceis e não amplificar restos de barreiras ou raspões.
+      const nivel=recommendedLevel(enemyAttack.level||a.floor);
+      const escala=num((nivel+6)/(s.level+6),.18,1);
+      const minimo=26*escala/(1+protecao*.09);
+      damage=Math.max(damage,a.floor<5?Math.min(incoming*1.35,minimo):minimo);
+    }
     if(!element||element==='physical')damage*=1-(armorProfile(s).resist||0);
     damage=Math.max(1,Math.round(damage*(1+mark(s,'DamageDealtAndTakenPercent'))));
     if(guardActive(s)&&(!enemyAttack||facingAttack(s,source))){
@@ -1311,6 +1331,12 @@
         raw*=e.pending?.pressure?(early?.20:.39):early?.39:.74;
     }
     const aimed=ranged&&e.markedUntil>a.clock&&(guardOpen(a,e)&&e.boss||longMark(a,e,sourcePoint||origin));
+    // A guarda adicional diminui até o Abismo, onde os chefes já têm defesas
+    // próprias por fase. Foco e perfuração continuam atuando na profundidade.
+    if(e.boss&&e.level&&e.level<80&&!e.illusion&&!a.festivalMatch&&s.scene==='cave'){
+      const guarda=Math.min((100-e.level)/90,(80-e.level)/50);
+      raw/=1+guarda*(guardOpen(a,e)?.88:1.35);
+    }
     raw*=depthDefense(s,e,primary&&magical&&art!=='periodic',aimed);
     if(e.boss&&e.level>15&&!a.festivalMatch){
       const mask=tactics.focusMask(e);
@@ -1887,7 +1913,7 @@
     const projectile=(attack.kind===1||attack.kind===2)&&!attack.beamWidth;
     return clock+duration+(projectile?Math.max(0,distance*1280-13)/380:0);
   }
-  function clashesWithPack(other,first,move,step){
+  function clashesWithPack(other,first,move,step,intervalo){
     const pending=other.pending;
     const theirFirst=pending?.follow?pending.at:(other.contactAt??pending?.at);
     if(!Number.isFinite(theirFirst))return false;
@@ -1899,7 +1925,7 @@
       // A volta começa no tick que entrega o primeiro corte. Uma marca nova deve
       // comportar também essa quantização, sem deslocar um corte já anunciado.
       const tolerance=i||j||pending?.follow&&theirMove?.sweep?Math.min(.15,step):0;
-      if(Math.abs(oursAt-theirsAt)<.38+tolerance)return true;
+      if(Math.abs(oursAt-theirsAt)<(other.boss||D.enemies[other.type]?.mini ? .38:intervalo)+tolerance)return true;
     }
     return false;
   }
@@ -1922,6 +1948,18 @@
     const a=s.adv,allies=e.pack&&group.filter(o=>o!==e&&o.pack===e.pack&&o.hp>0&&!o.sealed);
     const close=dist(s,e)*1280;
     let move=pressureMoves[e.type];
+    // Marcar uma área fixa durante uma espera longa, sem interromper fases ou exposições.
+    if(!move&&e.level&&!e.pending&&e.next>a.clock+.8&&tactics.parado?.(a)&&
+       !(e.coreExposed>a.clock)&&!(e.pressureReady>a.clock)&&close<225&&sight(s,e,s)){
+      const def=D.enemies[e.type],caster=def.move==='movement_caster_keep_away';
+      const gate=e.boss&&e.type==='enemy_abyssal_gatekeeper'&&e.phase===1;
+      const pesado=!e.boss&&/golem|bulwark/.test(e.type)&&close<105;
+      if(gate||caster&&!e.boss||pesado){
+        const id=D.sets[def.actionset]?.actions.find(k=>D.enemyActions[k]?.kind===(caster?2:0));
+        if(id)move=[id,gate?'arcane':D.enemyActions[id].element||'physical',pesado?1.1:.87,
+          gate?48:36,gate?46:Math.round(18+e.level*.27),gate?3.8:4.5];
+      }
+    }
     if(!move&&e.level&&a.floor<=50&&allies?.length&&!e.boss&&!D.enemies[e.type].mini&&
        !(e.next>a.clock)&&!(e.pressureReady>a.clock)&&!e.pending){
       // O arqueiro cobre a aproximação. O aliado próximo aproveita a abertura.
@@ -1947,7 +1985,8 @@
     const dx=(s.x-e.x)*caveWidth,dy=(s.y-e.y)*caveHeight,d=Math.hypot(dx,dy)||1;
     const areas=[{x:s.x,y:s.y,radiusPx}];
     const along=fire||ice&&(e.pressureCount||0)%2===0;
-    const ux=(along?dx:-dy)/d,uy=(along?dy:dx)/d;
+    const eixo=(e.boss||D.enemies[e.type].mini)&&tactics.vaivem?.(a);
+    const ux=eixo?Number(eixo==='x'):(along?dx:-dy)/d,uy=eixo?Number(eixo==='y'):(along?dy:dx)/d;
     if(ice||fire)for(const side of [-1,1]){
       const offset=radiusPx*1.72*side;
       const p={x:s.x+ux*offset/caveWidth,y:s.y+uy*offset/caveHeight,radiusPx:radiusPx-4};
@@ -1957,7 +1996,8 @@
     const pressure=e.boss&&a.floor===10?Math.min(40,damage):
       e.boss&&a.floor===15?Math.min(43,damage):
       fire?Math.min(56,damage):!e.boss&&!D.enemies[e.type].mini?Math.min(43,damage):damage;
-    e.pending={id,element,form:D.enemyActions[id].kind,duration,at,areas,x:s.x,y:s.y,pressure};
+    e.pending={id,element,form:D.enemyActions[id].kind,duration,at,areas,x:s.x,y:s.y,pressure,
+      ...(eixo&&(ice||fire)&&!e.riposte?{encadear:true}:{})};
     e.contactAt=at;e.pressureCount=(e.pressureCount||0)+1;e.pressureReady=at+cd;
     enemyCue(s,e,'especial');
     visual(s,'windup',e,s,{art:id,element,areas,duration,creature:e.type});
@@ -1970,14 +2010,21 @@
     const before=s.hp;
     if(caught)suffer(s,p.pressure,p.element,e,art);
     const avoided=s.hp===before;
-    if(!avoided&&!art.guarded&&(e.boss||D.enemies[e.type].mini)){
+    if(p.encadear&&!art.guarded&&!e.riposte){
+      e.riposte=true;e.pressureReady=a.clock+.62;
+    }else if(!avoided&&!art.guarded&&(e.boss||D.enemies[e.type].mini)){
       // Um erro permite uma réplica anunciada. O segundo golpe encerra a sequência.
-      if(!e.riposte&&e.type!=='enemy_glacier_maw'&&e.type!=='enemy_fungal_patriarch'){e.riposte=true;e.pressureReady=a.clock+.62;}
+      if(!e.riposte&&e.type!=='enemy_glacier_maw'&&(e.type!=='enemy_fungal_patriarch'||tactics.parado?.(a))){e.riposte=true;e.pressureReady=a.clock+.62;}
       else e.riposte=false;
     }else e.riposte=false;
-    e.recoverUntil=a.clock+(avoided?1.38:.52);
+    if(e.boss&&!e.riposte&&!avoided&&!art.guarded&&tactics.parado?.(a)){
+      // Ao terminar a dupla, abrir uma janela antes de marcar outra área.
+      e.pressureReady=Math.min(e.pressureReady,a.clock+1.5);
+      e.coreExposed=a.clock+1.15;
+    }
+    e.recoverUntil=a.clock+(e.riposte?.52:avoided?1.38:e.coreExposed>a.clock?1.15:.52);
     e.next=e.recoverUntil;
-    if(avoided||art.guarded)e.coreExposed=a.clock+(avoided?2.1:1.3);
+    if(!e.riposte&&(avoided||art.guarded))e.coreExposed=a.clock+(avoided?2.1:1.3);
     if(caught)visual(s,avoided?'deflect':'impact',e,s,{...art,amount:before-s.hp,down:a.dead});
     return a.dead?'Você caiu. Escolha como retornar.':'';
   }
@@ -2100,7 +2147,7 @@
       visual(s,'release',e,destination,art);
       const apoiado=e.pack&&f.enemies.some(outro=>outro!==e&&outro.pack===e.pack&&outro.hp>0&&
         !outro.sealed&&!neutral(s,outro)&&dist(outro,e)<.13&&sight(s,outro,e));
-      e.next=a.clock+tactics.recovery(e,action,apoiado,a.clock);
+      e.next=a.clock+(tactics.intervalo?.(e,action,apoiado,a)??tactics.recovery(e,action,apoiado,a.clock));
       if(!destination.follow)e.uses=(e.uses||0)+1;
       if(destination.beamWidth)e.lastBeamUse=e.uses;
       if(e.type==='boss_ithryndor'&&!destination.follow)e.openedPhase=destination.phase||1;
@@ -2312,7 +2359,13 @@
       const phasePower=meteor?1+.15*(e.phase-1):1+.10*e.phase;
       // Avisos de versões anteriores já assumiam a curva linear, inclusive em combos salvos.
       const depthBonus=destination.depthBonus??Math.max(0,(e.level||1)-1)*.16;
-      let raw=Math.max(1,enemyDamage(e,action.damage||d.damage||4,depthBonus)*.65*phasePower+echo*.3);
+      const potencia=enemyDamage(e,action.damage||d.damage||4,depthBonus);
+      const direto=e.boss&&e.level&&!a.festivalMatch&&action.kind===0&&!action.heavyPower;
+      // A ficha dos guardiões finais já traz golpes fortes. A curva converge
+      // para o multiplicador original sem inverter a ordem de força dos golpes.
+      const reforco=direto?Math.min(potencia*.77,Math.max(0,(62-potencia)*.40)):0;
+      const impacto=potencia*.65+reforco;
+      let raw=Math.max(1,impacto*phasePower+echo*.3);
       // Especial já em preparação num save antigo conserva o impacto anterior.
       const marked=destination.duration>=action.windup&&(!(action.groundRadius||action.targetRadius||action.landingRadius)||destination.radiusPx)&&(!action.beamWidth||destination.beamWidth)&&(!action.chargeWidth||destination.chargeWidth);
       if(action.heavyPower&&(marked||destination.sweepPx&&destination.id!=='mirrorRiposte')){
@@ -2437,7 +2490,7 @@
         const contactAt=contactTime(a.clock,duration,distance,attack);
         // Espaçar o primeiro impacto de atacantes distintos antes de anunciar o golpe.
         // Guardiões conservam a prioridade e as sequências já anunciadas seguem até o fim.
-        if(!e.boss&&!d.mini&&group.length>=3&&group.some(other=>other!==e&&clashesWithPack(other,contactAt,attack,a.step))){
+        if(!e.boss&&!d.mini&&group.length>=3&&group.some(other=>other!==e&&clashesWithPack(other,contactAt,attack,a.step,.52-.14*(tactics.leitura?.(a.floor)??1)))){
           // Cede a janela já anunciada e volta a se posicionar enquanto espera.
           e.next=a.clock+.16;
           return '';
@@ -2445,6 +2498,10 @@
         e.contactAt=contactAt;
       }
       e.pending={id:actId||'',depthBonus:tactics.power(e),form:attack.kind,element:attack.element,at:a.clock+duration,duration,x:s.x,y:s.y};
+      if((!duel||tactics.vaivem?.(a))&&!attack.beamWidth&&(attack.kind===1||attack.kind===2)){
+        const ponto=tactics.antecipar?.(a,duration,caveWidth,caveHeight);
+        if(ponto&&caveFloor.clear(ponto.x,ponto.y,f.nodes)&&sight(s,e,ponto))Object.assign(e.pending,ponto);
+      }
       if(actId==='doomVerse'){
         const pack=e.pack?f.enemies.filter(other=>other.pack===e.pack&&other.type===e.type):[e];
         const first=Math.floor(pack.indexOf(e)/3)*3;
@@ -2534,16 +2591,26 @@
     const lureCooling=angler&&e.lureReady>a.clock;
     if(angler&&distance>range&&!(lureCooling&&distance<60/1280||e.provokedUntil>a.clock||e.lureRevealedUntil>a.clock))return '';
     const dx=(s.x-e.x)/(distance||1),dy=(s.y-e.y)/(distance||1);
-    const intent=tactics.intent(e,move,distance,range,ranged,a.clock,group,duel);
+    const intent=tactics.intent(e,move,distance,range,ranged,a.clock,group,duel,a.floor);
     let {forward:advance,lateral}=intent;
     const formation=tactics.formation(e,group,s,D.enemies,a.clock,range,ranged,intent,caveWidth,caveHeight);
     if(formation)[advance,lateral]=formation;
+    if(!duel&&!formation&&!crowded&&e.next>a.clock&&distance<.1){
+      if(/bat$/.test(e.type)){advance=distance<.04?-.7:.12;lateral=intent.side*.84;}
+      else if(e.type.includes('goblin')&&!ranged)lateral=intent.side*.75;
+    }
+    if(!formation&&ranged&&advance<=0&&lateral&&!a.festivalMatch)
+      lateral*=.72+.68*(tactics.leitura?.(a.floor)??.4);
     if(lureCooling&&distance<60/1280)advance=-1;
     if(crowded&&advance>=0){
       advance=num((distance*1280-approach.hold)/60,-.35,.50);
       lateral=intent.side*.56;
     }
     if(!advance&&!lateral)return '';
+    if(advance>0&&!crowded&&!a.festivalMatch){
+      const corte=tactics.interceptar?.(a,e,intent,distance,range,ranged,caveWidth,caveHeight)??0;
+      lateral=num(lateral+corte*(formation ? .55 : 1),-1,1);
+    }
     // Movimento do perfil em pixels, convertido para o espaço normalizado da caverna.
 
     const pursuit=e.pack&&!ranged&&distance>range;
@@ -2662,6 +2729,8 @@
     if(s.village?.duel?.outcome==='active'&&!ritualHere(s))s.village.duel.outcome='abandoned';
     const previousSecond=Math.floor(a.clock+1e-8);
     dt=num(Number(dt)||0,0,.25);a.clock+=dt;
+    // Uma aba com as táticas anteriores deve continuar processando vigor e inimigos.
+    tactics.observar?.(s,dt,caveWidth,caveHeight);
     const consumed=globalThis.Mochila?.tickUse?.(s);
     grim.advance(s,grimApi);
     if(a.dead)return 'Você caiu.';
@@ -2701,6 +2770,7 @@
     }
     crisis(s);if(crisisRank(s)===3)s.hp=Math.min(maxHP(a),s.hp+dt);
     const f=floorState(s);
+    caveMerchant.caminhar?.(s,f,dt,caveFloor);
     const guardSeconds=heldGuards.has(s)?dt:num((a.guard||0)-(a.clock-dt),0,dt);
     if(guardSeconds>0){
       s.energy=Math.max(0,s.energy-18*guardSeconds);
@@ -3297,6 +3367,17 @@
   }
   function contact(s,range){
     const near=living(s).filter(e=>!neutral(s,e)&&dist(s,e)<=range);
+    const mira=globalThis.MiraControle?.vetor?.(s);
+    if(mira){
+      let alvo,melhor=-1;
+      for(const e of near){
+        const dx=(e.x-s.x)*caveWidth,dy=(e.y-s.y)*caveHeight,d=Math.hypot(dx,dy);
+        const cos=(dx*mira.x+dy*mira.y)/(d||1);
+        const nota=cos-.04*d/(range*1280||1);
+        if(cos>=.91&&nota>melhor&&sight(s,s,e)){alvo=e;melhor=nota;}
+      }
+      return alvo;
+    }
     const marked=near.find(e=>e.id===s.adv.target);
     if(marked&&sight(s,s,marked))return marked;
     return near.sort((a,b)=>dist(s,a)-dist(s,b)).find(e=>sight(s,s,e));
@@ -3309,7 +3390,7 @@
     return {x:dx/length,y:dy/length};
   }
   function freeAim(s,range){
-    const axis=direction(s),pixels=range*1280;
+    const axis=globalThis.MiraControle?.vetor?.(s)||direction(s),pixels=range*1280;
     let end={x:s.x,y:s.y};
     for(let i=1,steps=Math.ceil(pixels/12);i<=steps;i++){
       const point={x:s.x+axis.x*pixels*i/(caveWidth*steps),y:s.y+axis.y*pixels*i/(caveHeight*steps)};
@@ -3524,7 +3605,7 @@
     return {cone,radial,radius:Math.max(.13,(d.radius||1)*.06),reach:Math.max(.105,((d.range||4)+(d.dash||d.leap||0))*units)*launch};
   }
   function bowPaths(s,id,reach){
-    const fan=id==='skill_ranged_multishot_fan',heading=direction(s),base=Math.atan2(heading.y,heading.x);
+    const fan=id==='skill_ranged_multishot_fan',heading=globalThis.MiraControle?.vetor?.(s)||direction(s),base=Math.atan2(heading.y,heading.x);
     const f=floorState(s),foes=f.enemies.filter(e=>e.hp>0&&!e.sealed&&!neutral(s,e));
     const contacts=[],ends=[];
     // The visual fan orders its arrows center, left, right. The authored total spread is 28°.
@@ -3551,6 +3632,7 @@
   function castTarget(s,id,d){
     const g=geometry(id,d,s);
     if(id==='skill_ranged_marked_prey'){
+      if(globalThis.MiraControle?.vetor?.(s))return contact(s,g.reach);
       return living(s).filter(e=>!neutral(s,e)&&dist(s,e)<=g.reach&&sight(s,s,e))
         .sort((left,right)=>dist(s,left)-dist(s,right)||String(left.id).localeCompare(String(right.id)))[0];
     }
@@ -4276,6 +4358,8 @@
         const from={x:s.x,y:s.y},axis=direction(s);
         const distance=dodgeDistance(s),cost=dodgeCost(s);
         dodgeOnFloor(s,axis,distance);
+        if(s.scene==='cave'&&!a.festivalMatch)
+          a.fadigaEsquiva={ate:a.clock+2,andar:a.floor,run:a.run,acumulos:Math.min(2,sequenciaEsquiva(a)+1)};
         s.energy-=cost;a.grace=Math.max(a.grace||0,a.clock+.35);a.cooldowns.dodge=a.clock+dodgeRecovery(s);
         const triggered=stepTrap(s,from);
         effect(s,'dodge',from,s,{actor:'player'});return triggered?'Esquiva. '+triggered:'Esquiva.';

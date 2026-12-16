@@ -34,7 +34,9 @@ globalThis.HeroiEquipado=(()=>{
       mode='guard';phase=Math.min(.53,age/1.12);
     }else if(action==='dodge'&&age<.31){
       mode='dodge';phase=age/.31;
-      if(input.before&&input.aim){
+      opt.sprint=!!input.freeDash;
+      if(opt.sprint)opt.dir=input.aim||opt.dir;
+      else if(input.before&&input.aim){
         const turn=(Piloto.dirs.indexOf(input.aim)-Piloto.dirs.indexOf(input.before)+8)%8;
         mode=['dodge','dodge','rightstep','backstep','backstep','backstep','leftstep','dodge'][turn];
         opt.dir=mode==='dodge'?input.aim:input.before;

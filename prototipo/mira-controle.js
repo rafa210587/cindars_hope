@@ -75,12 +75,30 @@ function vector(x,y){
 function stick(s,x,y,assist=true){
  if(!playing(s)){reset(s);return;}
  const m=session(s),prev=m.stick;
+ m.mouse=null;m.cursor=false;
  m.stick=vector(x,y);
  if(!m.stick)return;
  if(m.held){m.held.dir=m.stick;return;}
  if(prev&&sector(x,y)===sector(prev.x,prev.y))return;
  const enemy=(assist||m.locked)&&nearest(s,320,m.stick);
  if(enemy||!m.locked)select(s,m,enemy);
+}
+function mouse(s,point){
+ if(!playing(s))return;
+ const m=session(s);
+ m.cursor=!!point;
+ if(!point){m.mouse=null;return;}
+ const v=axis(s,point),len=Math.hypot(v.x,v.y);
+ m.mouse=len>10?{x:v.x/len,y:v.y/len}:null;
+}
+function vetor(s){
+ if(!playing(s)||!memory.has(s))return null;
+ const m=session(s);
+ if(m.locked||m.held)return null;
+ const v=m.mouse||m.stick;
+ if(!v)return null;
+ const len=Math.hypot(v.x,v.y);
+ return {x:v.x/len,y:v.y/len};
 }
 function begin(s,slot,assist=true){
  if(!playing(s))return false;
@@ -142,7 +160,7 @@ function heading(s){
  const m=memory.get(s);
  if(!m)return null;
  if(m.held)return aim(s,m).direction;
- const e=locked(s,m),dir=e?axis(s,e):m.stick;
+ const e=locked(s,m),dir=e?axis(s,e):m.mouse||m.stick;
  return dir?compass[sector(dir.x,dir.y)]:null;
 }
 function release(s,run,assist){
@@ -167,7 +185,7 @@ function draw(ctx,s,w,h,view){
  if(!playing(s)){reset(s);return;}
  if(m!==session(s))return;
  const enemy=locked(s,m,view);
- if(!enemy&&!m.held&&!m.stick)return;
+ if(!enemy&&!m.held&&!m.stick&&!m.mouse)return;
  ctx.save();
  ctx.scale(w/W,h/H);
  ctx.lineWidth=2;
@@ -180,8 +198,8 @@ function draw(ctx,s,w,h,view){
   ctx.restore();
  }
  if(!m.held){
-  if(!enemy&&m.stick){
-   const angle=Math.atan2(m.stick.y,m.stick.x);
+  if(!enemy&&(m.mouse||m.stick)){
+   const v=m.mouse||m.stick,angle=Math.atan2(v.y,v.x);
    ctx.translate(s.x*W,s.y*H);ctx.rotate(angle);
    ctx.strokeStyle='#ffde96';ctx.beginPath();ctx.moveTo(27,-5);ctx.lineTo(34,0);ctx.lineTo(27,5);ctx.stroke();
   }
@@ -208,7 +226,7 @@ function draw(ctx,s,w,h,view){
  }
  ctx.restore();
 }
-const api={begin,move,pointAt,drag,release,cancel,reset,active,stick,lock,heading,draw};
+const api={begin,move,pointAt,drag,release,cancel,reset,active,stick,mouse,vetor,usaMouse:s=>playing(s)&&session(s).cursor,lock,heading,draw};
 globalThis.MiraControle=api;
 if(typeof module!=='undefined')module.exports=api;
 })();

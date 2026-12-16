@@ -510,6 +510,29 @@ async function main(){
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);await load();
   if(process.env.PROTO_ACOES_GPU)return require('./acoes-gpu.cjs')({c,evaluate,until,viewport,click,label,press,sleep,assert,errors,fs,path,out,graphics});
+  if(process.env.PROTO_PRIMEIRO_ANDAR){
+    if(process.env.PROTO_PRIMEIRO_ANDAR==='anterior')
+      await evaluate("['observar','parado','antecipar','intervalo'].forEach(k=>delete TaticasInimigos[k])");
+    assert.ok(await evaluate(`(()=>{
+      const s=Estado.novo();s.intro=-1;s.scene='cave';s.adv.floor=1;s.adv.world=713;s.energy=2;
+      Aventura.view(s);
+      const f=s.adv.visited[s.adv.run+'-1'];
+      for(const e of f.enemies)for(const side of [-1,1]){
+        const p={x:e.x+side*85/3072,y:e.y};
+        if(!PisoCaverna.clear(p.x,p.y,f.nodes)||!Aventura.sight(s,p,e))continue;
+        Object.assign(s,p);
+        const tick=Aventura.tick;
+        Aventura.tick=(live,dt)=>{window.campanhaTeste=live;return tick(live,dt)};
+        return Estado.salvar(s);
+      }
+    })()`));
+    await click('#start');await sleep(4800);
+    const result=await evaluate(`(()=>{const s=window.campanhaTeste,a=s?.adv;
+      return [a?.clock,s?.energy,s?.hp,a?.visited[a.run+'-1'].enemies.filter(e=>e.pending||e.uses).map(e=>e.type)]})()`);
+    console.log(result,errors.slice(0,1));
+    assert.ok(result[0]>1&&result[1]>2&&(result[2]<100||result[3].length));
+    return;
+  }
   if(process.env.PROTO_FILME_SOM)return require('./filme-som.cjs')({evaluate,press,click,until,assert,errors,c,base,walk,sleep,viewport});
   if(process.env.PROTO_SOM_VAALARA)return require('./som-navegador.cjs')({evaluate,press,click,until,assert,errors,c,base});
   if(process.env.PROTO_GRIMORIO)return require('./grimorio-navegador.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});

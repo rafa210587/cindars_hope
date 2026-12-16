@@ -13,6 +13,8 @@
   const dirs=['right','downright','down','downleft','left','upleft','up','upright'];
   function clamp(v){return Math.max(0,Math.min(1,v));}
   function smooth(v){v=clamp(v);return v*v*(3-2*v);}
+  // Apoio, impulso e contato do pé da frente nos mesmos tempos do corpo.
+  const impulso=t=>smooth((t-.08)/.65);
   function sample(id,age){
     const m=moves[id];if(!m||age<0||age>=m.end)return null;
     const prep=smooth(age/m.prep),travel=smooth((age-m.prep)/(m.contact-m.prep));
@@ -79,6 +81,6 @@
     }
     ctx.restore();
   }
-  const api={moves,sample,pose,draw,travel:id=>!!moves[id]?.travel};
+  const api={moves,sample,pose,draw,impulso,travel:id=>!!moves[id]?.travel};
   globalThis.CorpoGolpes=api;if(typeof module!=='undefined')module.exports=api;
 })();
