@@ -38,6 +38,12 @@ module.exports=async({evaluate,press,walk,sleep,scene,c,click})=>{
  const abrir=async(nome,...args)=>{
   await evaluate('preparar(...'+JSON.stringify([nome,...args])+')');await scene(nome);await sleep(900);
  };
+ if(parte==='florada'){
+  await abrir('cidadeFlores',3,480,400);
+  // Aguarda o próximo voo natural, sem adiantar o relógio da animação.
+  await sleep(await evaluate('23000-performance.now()%23000'));
+  await marca('voo');await sleep(6100);return;
+ }
  if(parte==='calendario'){
   for(const i of [0,1,2,3]){
    await abrir('cidadeAno'+i,3+28*i,480,400);

@@ -90,9 +90,9 @@
       bunch(x,y+offset,Math.max(6,round(w*r)),Math.max(6,round(h*s)),u+v<1.16?4:3);
     }
     for(const [u,v] of [[.43,.2],[.22,.43],[.73,.37],[.47,.6],[.75,.68],[.3,.73]]){
-      if(rnd(3)===0||season===3&&variation===1)continue;
+      if(rnd(3)===0&&season!==0||season===3&&variation===1)continue;
       const x=round(u*w),y=round(v*h);
-      if(season===0&&variation!==2)bloom(x,y,variation===1);
+      if(season===0)bloom(x,y,variation===1);
       else{fruit(x,y);fruit(x+4,y+3);}
     }
   }

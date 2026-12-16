@@ -85,6 +85,29 @@ function frame(draw){
   assert.equal(depth,0);
   return JSON.stringify(trace);
 }
+test('bandos, folhas e cristais acompanham estação, horário, clima e movimento reduzido',()=>{
+  const cam={left:0,top:0,right:480,bottom:300,width:480,height:300};
+  const sample=(day,hour=12,weather='Sol',t=2)=>JSON.parse(frame(g=>atmosphere.draw(g,
+    {scene:'town',day,hour,village:{weather}},cam,t)));
+  const count=(trace,color)=>trace.filter(([ink])=>ink===color).length;
+  const birds=trace=>count(trace,'#292333');
+  assert.equal(birds(sample(1)),3);
+  for(const args of [[1,21],[1,12,'Chuva'],[1,12,'Sol',10],[29],[57],[85]])
+    assert.equal(birds(sample(...args)),0);
+  const leaves=t=>sample(57,12,'Sol',t).filter(([ink])=>ink==='#88351edb');
+  assert.ok(leaves(2).length>0);
+  assert.notDeepEqual(leaves(2),leaves(2.4));
+  const crystals=trace=>count(trace,'#84c9f8ae');
+  assert.ok(crystals(sample(85))>0);
+  assert.ok(crystals(sample(85,12,'Neve'))>crystals(sample(85)));
+  assert.equal(crystals(sample(85,12,'Chuva')),0);
+  motion.matches=true;
+  try{
+    assert.equal(birds(sample(1)),0);
+    assert.deepEqual(leaves(2),leaves(3));
+    assert.deepEqual(sample(85),sample(85,12,'Sol',5));
+  }finally{motion.matches=false;}
+});
 test('pétalas continuam caindo e não ficam presas à câmera durante a caminhada',()=>{
   for(const scene of ['farm','town']){
     const s={day:1,hour:12,scene};

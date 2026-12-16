@@ -189,26 +189,64 @@
       }
     }
   }
+  // As andorinhas atravessam o quadro em voos curtos, com pausas para planar.
+  function aves(g,cam,t){
+    const ciclo=Math.floor(t/23),fase=(t%23)/5.8;
+    if(fase>1)return;
+    const dir=ciclo%2?-1:1;
+    for(let i=0;i<3;i++){
+      const u=fase*(cam.width+102)-20-i*28;
+      const x=dir===1?cam.left+u:cam.right-u;
+      const y=cam.top+cam.height*(.36-.12*fase)+Math.sin(t*2+i)*4+[0,16,-11][i];
+      const asa=Math.sin(4*t+i)>.6?0:Math.round(4*Math.sin(21*t+i*2));
+      dot(g,'#292333',x-4,y-1,9,4);dot(g,'#fff1cf',x-2,y+1,5,2);
+      dot(g,'#382535',x+3*dir-1,y-2,3,3);dot(g,'#f5bc62',x+6*dir,y,2,1);
+      for(const lado of [-1,1]){
+        dot(g,'#262237',x-6*dir,y+2*lado,3,1);
+        for(let j=0;j<4;j++){
+          const v=y+lado*(1+j)-asa*j*.48;
+          dot(g,'#262237',x-j*dir-1,v,4-Math.floor(j*.5),2);
+          if(lado<0)dot(g,'#6591ad',x-j*dir,v,2,1);
+        }
+      }
+    }
+  }
   // A névoa e as faíscas se movem em coordenadas da câmera. Nada consome o RNG de jogo.
   function sky(g,cam,t,period,weather,moon){
-    const rain=weather==='Tempestade'||weather==='Chuva',snow=weather==='Neve';
-    const count=weather==='Tempestade'?119:snow?156:rain?80:moon?44:period===2?36:16;
+    const rain=weather==='Tempestade'||weather==='Chuva',snow=weather==='Neve'||period===3&&!rain;
+    const count=weather==='Tempestade'?119:rain?80:weather==='Neve'?216:snow?94:period===2?38:moon?44:16;
     const wind=rain?55:snow?12:period===2?16:8;
     // Partículas próximas acompanham o vento, com paralaxe em relação ao terreno.
     const drift=rain?.25:snow?.55:.78;
     const wrap=(v,n)=>v-Math.floor(v/n)*n;
     for(let i=0;i<count;i++){
       const drop=(i*.61803399%1),a=t+i;
-      const x=cam.left+wrap(i*793.11+t*wind+Math.sin(a)*4+10-cam.left*drift,cam.width);
-      const y=cam.top+wrap(i*151.57+t*(rain?245:snow?31:12)*(drop+.55)-cam.top*drift,cam.height);
+      const folha=period===2&&!snow&&!rain;
+      const x=cam.left+wrap(i*793.11+t*wind+Math.sin(a*(1+drop))*(folha?13:4)+10-cam.left*drift,cam.width);
+      const y=cam.top+wrap(i*151.57+t*(rain?245:snow?31:folha?22:12)*(drop+.55)+(folha?3*Math.cos(a*3):0)-cam.top*drift,cam.height);
       if(rain){
         dot(g,'#c3e3f673',x,y,1,4);dot(g,'#e2f5fc82',x+1,y+4,1,4);
       }else if(snow){
-        if(i%6)dot(g,'#eff9ffcd',x,y,2,2);else star(g,x,y,'#e8f6ffda',1);
+        if(i%9){
+          const size=drop<.25?1:drop>.86?3:2;
+          dot(g,drop<.4?'#dceeffaf':'#f6fcffde',x,y,size,size);
+        }else{
+          const d=Math.sin(a*2)>.35?3:2;
+          dot(g,'#84c9f8ae',x-1,y-1,3,3);
+          dot(g,'#ecfbffef',x-d,y,d*2+1,1);
+          dot(g,'#ecfbffef',x,y-d,1,d*2+1);
+          if(d===3)for(const k of [-2,2])for(const j of [-2,2])dot(g,'#b3e9ffdf',x+k,y+j);
+        }
+      }else if(folha){
+        const virada=Math.sin(a*3.1),lado=virada>0?1:-1;
+        dot(g,'#88351edb',x-lado,y+1,3,1);
+        dot(g,i%3?'#e66b24':'#c53f25',x,y-1,Math.abs(virada)>.45?4:2,2);
+        dot(g,i%3?'#ffba42':'#ff8451',x+lado+1,y-2,2,2);
+        dot(g,'#803719',x-lado,y+2);
       }else if(!moon){
-        if(period===2||period===0){
-          dot(g,period?'#943523b0':'#fdaccca0',x,y,3,1);
-          dot(g,period?'#ffb02b':'#fff4fc',x+(Math.sin(a)>0?0:2),y-1,2,1);
+        if(period===0){
+          dot(g,'#fdaccca0',x,y,3,1);
+          dot(g,'#fff4fc',x+(Math.sin(a)>0?0:2),y-1,2,1);
         }else dot(g,period===1?'#ffe78ca0':'#ecf7ffbc',x,y,1,2);
       }
       if(!moon||i>31)continue;
@@ -418,7 +456,7 @@
       g.restore();g.fillStyle=mask;g.fillRect(cam.left+l/k,cam.top+u/k,(r-l)/k,(b-u)/k);
     }
     if(!night){
-      wash(['#d2f9ba08','#ffae2312','#ec74230a','#a1d0f919'][period]);
+      wash(['#d2f9ba08','#ffde7218','#f2643617','#79b9fa1c'][period]);
       if(weather==='Tempestade'||weather==='Nublado'||weather==='Chuva')wash(weather==='Tempestade'?'#15244452':'#35496a24');
     }else if(moon==='alihana'){
       g.globalCompositeOperation='multiply';shade('#7499fca0');
@@ -462,6 +500,7 @@
         for(let j=0;j<12;j++)star(g,x+32*Math.cos(j*.55+t*.19),y-6+14*Math.sin(j*.55+t*.19),'#bdffff',1);
       }
     }
+    if(period===0&&!night&&!reduce?.matches&&!['Tempestade','Chuva','Neve'].includes(weather))aves(g,cam,t);
     sky(g,cam,t,period,weather,moon);
     g.restore();
   }

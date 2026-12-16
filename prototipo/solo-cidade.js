@@ -170,7 +170,12 @@
       }
       if(k>0)continue;
       const X=2*x,Y=2*y;
-      if(d<=0&&r<.052&&y>2&&x>2){
+      if(estacao===0&&d<-3&&r<.014&&v>.5&&x>2&&y>4){
+        const flor=p<.35?0xffacca:p<.7?0xfff4dc:0xd6b0ff;
+        dot(X,Y,0x315326);dot(X,Y-1,0x44752c);dot(X+1,Y-1,0x85bf48);
+        dot(X-1,Y-3,flor);dot(X+1,Y-3,flor);dot(X,Y-2,flor);dot(X,Y-4,flor);
+        dot(X,Y-3,0xffbd42);
+      }else if(d<=0&&r<.052&&y>2&&x>2){
         const a=idx(grass+2);
         dot(X,Y,folha[idx(grass-2)]);dot(X,Y-1,folha[a]);dot(X+1,Y-2,folha[a]);
         if(p<.55){dot(X-1,Y-1,folha[a]);dot(X-2,Y-2,folha[idx(a+1)]);}
