@@ -49,7 +49,7 @@
     // As duas águas mantêm a densidade das telhas, inclusive nas mansardas.
     function roof(a,b,c,d,low=false){
       g.save();path([a,b,c,d]);g.closePath();g.clip();box('#121829',p.x,p.y,p.w,p.h);
-      const tiles=low?['#12233d','#163057','#203965','#152d50']:['#20457d','#23518d','#28568e','#1a3b70'];
+      const tiles=low?['#12233d','#163057','#203965','#152d50']:['#1a3a67','#234883','#28538a','#16345f'];
       const lerp=(u,v,f)=>[u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f];
       const n=Math.max(2,Math.round((c[1]+d[1]-a[1]-b[1])/9));
       for(let j=0;j<n;j++){
@@ -59,12 +59,18 @@
           const t=(i+j%2*.5)/m,q=t+.96/m;
           const u=lerp(left,right,t),v=lerp(left,right,q),s=lerp(l,r,t),e=lerp(l,r,q);
           poly(tiles[(i+5+j*7+(i*j%3))%4],u,v,e,s);
-          stroke('#0b1428',.67,s,e);stroke('#0a1329',.44,u,s);
-          stroke(low?'#355679':'#4776a3',.63,lerp(u,s,.72),lerp(v,e,.72));
+          stroke('#0b1428',.77,s,e);stroke('#0a1329',.44,u,s);
+          stroke('#09152a88',.96,u,v);
+          stroke(low?'#375a7c':'#4976aa',.63,lerp(u,s,.72),lerp(v,e,.72));
           if((i+j)%4===0)stroke('#7095aa',.53,lerp(u,s,.65),lerp(u,s,.46));
         }
       }
-      g.restore();beam(d,a,b,c);beam(d,c);
+      const veil=g.createLinearGradient(a[0],a[1],d[0],d[1]);
+      veil.addColorStop(0,'#95c7f42b');veil.addColorStop(.65,'#01091d08');veil.addColorStop(1,'#040f26a5');
+      box(veil,p.x,p.y,p.w,p.h);
+      g.restore();
+      stroke('#150d0d99',3.2,[d[0],d[1]+2.6],[c[0],c[1]+2.6]);
+      beam(d,a,b,c);beam(d,c);
     }
     function spire(x,y){
       block(x-3,y-4,6,5,3);poly(ink,[x-3,y-4],[x,y-14],[x+3,y-4]);
@@ -76,6 +82,7 @@
       poly('#dec290',a,b,c);beam(a,c);beam(b,[x,y+h]);
       for(const s of [-1,1])beam([x,y+h],[x+s*w*.48,y+h*.52]);
       stroke(ink,7,a,b,c);stroke('#1e3d69',5,a,b,c);beam(a,b,c);
+      stroke('#321609a8',1.5,[a[0]+5,a[1]-1],[x,y+6],[c[0]-5,c[1]-1]);
     }
     function window(x,y,w,h){
       const r=w/2;
@@ -113,6 +120,9 @@
     function lamp(x,y){
       box(ink,x-2.8,y,5.6,8);box('#aa5021',x-2,y+1,4,6);box('#ffbe33',x-1.5,y+1,3,4);
       box('#fffac4',x-.7,y+1,1.4,3);circle(brass,x,y-1,1);
+      const halo=g.createRadialGradient(x,y+3,0,x,y+3,10);
+      halo.addColorStop(0,'#ffe485ae');halo.addColorStop(.34,'#ff8d2464');halo.addColorStop(1,'#ec6b0a00');
+      box(halo,x-10,y-7,20,20);
     }
     function belfry(x,y,w,h){
       wall(x-w/2,y,w,h);box(ink,x-w*.29,y+6,w*.58,h-8);circle(ink,x,y+7,w*.29);
@@ -127,9 +137,17 @@
       circle(brass,x,y+17,1.6);
     }
     if(chapel){
-      wall(303,125,164,83);wall(442,160,35,48);
+      wall(293,121,174,87);wall(442,160,35,48);
+      for(const x of [293,341,360,443,475])pillar(x,126,208,6);
       for(let i=0;i<16;i++)block(302+i*11,206,11,4.5,i);
-      roof([336,69],[398,87],[362,157],[292,127]);
+      roof([336,69],[398,87],[362,146],[292,120]);
+      // As pilastras e os vitrais seguem a perspectiva do telhado da nave.
+      for(let i=0;i<5;i++){
+        const x=300+i*14,y=128+i*5;
+        window(x,y,8,Math.max(17,163-y));
+        box('#08154451',x-4,y+3,8,162-y);
+        if(i<4)pillar(x+7,y+1,167,3.5);
+      }
       roof([396,87],[443,79],[475,144],[417,157],true);
       roof([420,139],[462,140],[485,168],[442,173]);
       window(467,174,10,26);
@@ -143,7 +161,7 @@
       for(const s of [-1,1]){
         pillar(400+23*s,124,215,10);
         block(394+23*s,151,12,4,3);
-        lamp(400+23*s,186);lamp(400+23*s,205);
+        lamp(400+23*s,186);
         roof([400+33*s-5,148],[400+33*s+5,148],[400+47*s+9,178],[400+47*s-9,178],s>0);
         banner(400+48*s,179,17,32);
       }
@@ -162,7 +180,15 @@
       for(const [x,y] of [[774,84],[955,91]])spire(x,y);
       for(const x of [781,956])pillar(x,152,221,7);
       for(const x of [809,930]){
-        window(x,151,14,22);gable(x,126,19,26);spire(x,129);
+        gable(x,119,23,31);spire(x,122);
+        for(const d of [-1,1]){
+          pillar(x+d*21,149,176,4);
+          beam([x+d*9,169],[x+d*18,153]);
+        }
+        window(x,144,14,22);
+        for(const d of [-1,1])beam([x+d*10,168],[x+d*10,149]);
+        block(x-20,166,40,4,3);
+        for(let i=-3;i<=3;i++)block(x+i*5-1.5,170,3,6,3);
       }
       wall(840,94,60,130);
       roof([866,12],[875,12],[897,68],[844,68]);
@@ -173,16 +199,19 @@
       for(const s of [-1,1]){
         pillar(870+27*s,115,224,9);
         beam([871+20*s,136],[871+20*s,118]);
-        lamp(869+24*s,212);
       }
       beam([848,138],[892,138]);window(870,143,16,22);
+      for(const s of [-1,1]){
+        beam([870+10*s,163],[870+21*s,142]);
+        block(869+18*s,157,4,7,2);
+      }
       block(846,165,48,4,2);
       for(let x=848;x<895;x+=5)block(x,169,3.5,8,3);
       block(846,177,48,4,3);banner(870,163,18,18);
       banner(949,180,15,32);box(ink,857,189,24,36);
       for(const [r,c] of [[16,ink],[15,brass],[14,sun],[13,oak]])circle(c,871.5,124.5,r);
     }
-    return cv;
+    return globalThis.SoloCidade?.relevo?.(cv)??cv;
   }
   function desenhar(ctx,p){
     if(!cache.has(p.id))cache.set(p.id,construir(p));

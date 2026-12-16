@@ -182,7 +182,7 @@
         g.restore();
       }else dupla(b,p.id==='predio-solar');
       for(const id of p.enderecos)batente(b,CidadeComponentes.porId.get('porta-'+id));
-      cache.set(p.id,cv);
+      cache.set(p.id,globalThis.SoloCidade?.relevo?.(cv)??cv);
     }
     ctx.drawImage(cache.get(p.id),x*sx,y*sy,w*sx,h*sy);
   }

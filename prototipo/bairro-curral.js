@@ -6,7 +6,9 @@
     if(!canvas){
       canvas=document.createElement('canvas');canvas.width=w*2;canvas.height=h*2;
       const g=canvas.getContext('2d');g.translate(-x*2,-y*2);
-      paint(ModulosCenario.brush(g));tiles.set(key,canvas);
+      paint(ModulosCenario.brush(g));
+      if(key==='cortume'||key==='abrigo-do-curral')globalThis.SoloCidade?.relevo?.(canvas);
+      tiles.set(key,canvas);
     }
     ctx.save();ctx.scale(1536/2500,1024/1666);
     ctx.drawImage(canvas,x*2,y*2);ctx.restore();

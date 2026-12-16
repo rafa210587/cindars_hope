@@ -76,8 +76,8 @@
     b.box('#fff3ad',-2,top+2,2,1);
   }
   function lampLight(g,p,hour,time){
-    const dusk=hour>=17?Math.min(1,hour-17):Math.max(0,Math.min(1,7-hour));
-    if(!dusk)return;
+    const dusk=.42+.58*(hour>=17?Math.min(1,hour-17):Math.max(0,Math.min(1,7-hour)));
+
     const flame=.88+.08*Math.sin(time*3.1+p.x)+.04*Math.sin(time*7.6+p.y);
     const y=p.y-p.pe+8.8;
     if(p.pe-p.y>=45){

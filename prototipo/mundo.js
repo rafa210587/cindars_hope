@@ -1022,10 +1022,10 @@
       if(globalThis.PocoLampioes?.handles(record)){actor.draw=ctx=>PocoLampioes.draw(ctx,record,s.hour,t);continue;}
       if(record.tipo==='predio'&&record.id!=='predio-peixaria'&&record.id!=='portao-sul'){
         uprights.push({y:-5*H/833,componentId:record.id,draw(ctx){
-          const x=(record.x+record.w*.51)*W/1250,y=(record.pe-4)*H/833;
-          ctx.save();ctx.translate(x,y);ctx.scale(record.w*.61*W/1250,15*H/833);
+          const x=(record.x+record.w*.535)*W/1250,y=(record.pe-7)*H/833;
+          ctx.save();ctx.translate(x,y);ctx.scale(record.w*.64*W/1250,Math.min(27,record.h*.23)*H/833);
           const cor=ctx.createRadialGradient(0,0,0,0,0,1);
-          cor.addColorStop(0,'#24131885');cor.addColorStop(.65,'#26181b63');cor.addColorStop(1,'#20122000');
+          cor.addColorStop(0,'#190e11ad');cor.addColorStop(.67,'#1f12147b');cor.addColorStop(1,'#20122000');
           ctx.fillStyle=cor;ctx.fillRect(-1,-1,2,2);ctx.restore();
         }});
       }
@@ -1033,10 +1033,10 @@
         // Um único gradiente por apoio. A transição contínua evita o disco
         // escuro sobre o gramado e não escurece os pés dos personagens.
         const cx=(record.x+record.w/2)*W/1250,cy=(record.pe-1)*H/833;
-        const rx=Math.max(6,record.w*.53)*W/1250;
+        const rx=Math.max(6,record.w*.61)*W/1250;
         uprights.push({y:(record.pe-.6)*H/833,componentId:record.id,draw(ctx){
           ctx.save();
-          ctx.translate(cx,cy);ctx.scale(1,.36);
+          ctx.translate(cx+rx*.16,cy);ctx.scale(1,.43);
           const g=ctx.createRadialGradient(0,0,0,0,0,rx);
           g.addColorStop(0,'rgba(10,16,6,.53)');g.addColorStop(.45,'rgba(12,18,8,.22)');g.addColorStop(1,'rgba(18,24,12,0)');
           ctx.fillStyle=g;ctx.fillRect(-rx,-rx,rx*2,rx*2);ctx.restore();

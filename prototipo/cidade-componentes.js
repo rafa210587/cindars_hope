@@ -109,15 +109,11 @@
     }
     recortesDeJogo.set(c,{tex,tile});return tile;
   }
-  // Somente as três fachadas isoladas têm transparência limpa. A camada de
-  // terreno e os demais componentes do jogo não usam os recortes da ilustração.
-  const isoladas=new Set(['predio-padaria','predio-alquimia','predio-pip']);
+  // O modo modular usa só geometria e IDs da cidade, sem recortes dos atlas.
   const vazio=()=>{};
-  function desenhoLocal(c,img){
-    if(isoladas.has(c.id)){
-      const [page,u,v]=c.atlas,tex=img(base+'fachadas-'+page+'.webp');
-      return ctx=>{if(tex)ctx.drawImage(tex,u*2,v*2,c.w*2,c.h*2,c.x*sx,c.y*sy,c.w*sx,c.h*sy);};
-    }
+  function desenhoLocal(c){
+    if(c.id==='predio-padaria'||c.id==='predio-alquimia'||c.id==='predio-pip')
+      return ctx=>FachadasVila.desenhar(ctx,c);
     if(c.id==='predio-taverna'||c.id==='predio-tovin')return ctx=>globalThis.CasasOeste?.desenhar(ctx,c);
     if(c.id==='predio-templo'||c.id==='predio-camara')return ctx=>globalThis.MonumentosCidade?.desenhar(ctx,c);
     if(c.id==='predio-ferraria')return ctx=>BairroOficinas.fachada(ctx);
@@ -139,7 +135,7 @@
       if(options.modular){
         if(globalThis.MuralhasCidade?.atores(c,cam,out))continue;
         if(['piso-pintado','solo-bosque'].includes(c.tipo))continue;
-        const draw=desenhoLocal(c,img);
+        const draw=desenhoLocal(c);
         if(draw)out.push({key:c.id,componentId:c.id,componente:c,x:(c.x+c.w/2)*sx,y:c.pe*sy,
           depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,draw});
         continue;

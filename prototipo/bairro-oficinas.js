@@ -223,7 +223,7 @@
       box('#332528',2281,674,24,30);
       line('#eabd6c',2286,679,2299,691,4);
       line('#dfa657',2287,697,2295,686,3);
-      tiles.set('oficina',cv);
+      tiles.set('oficina',globalThis.SoloCidade?.relevo?.(cv)??cv);
     }
     ctx.drawImage(cv,965*1536/1250,255*1024/833,199*1536/1250,157*1024/833);
   };

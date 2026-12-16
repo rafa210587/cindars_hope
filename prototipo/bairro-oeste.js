@@ -59,14 +59,6 @@
       }
     });
     const frente=camada(x-55,y-87,110,105,g=>{
-      // Remate do telhado mais alto de Pip e a trepadeira sobre o anexo.
-      if(pip){
-        for(const [cor,d] of [['#281710',2.9],['#7f441e',1.9],['#c58a44',.65]]){
-          risco(g,cor,d,453,515,453,500);
-          risco(g,cor,d,453,500,471,480);
-        }
-        for(let i=0;i<6;i++)mato(g,430+Math.sin(i)*1.7,559-i*5,i%3===0?'#f7a64a':null);
-      }
       for(const lado of [-1,1]){
         const inicio=x+(lado<0?-36:12);
         for(let i=0;i<4;i++){

@@ -36,10 +36,10 @@ test('a camada de chão é opaca mesmo sem imagens, com grama, calçada e passag
   }finally{if(anterior)global.document=anterior;else delete global.document;}
 });
 
-test('o jogo só consulta as fachadas independentes, inclusive com a cidade toda visível',()=>{
+test('o jogo dispensa os atlas da pintura, inclusive com a cidade toda visível',()=>{
   const fontes=[];
   const atores=cidade.atores(null,src=>{fontes.push(src);return null;},{modular:true,pessoas:[]});
-  assert.deepEqual(fontes.sort(),['arte/cidade/fachadas-0.webp','arte/cidade/fachadas-0.webp','arte/cidade/fachadas-1.webp']);
+  assert.deepEqual(fontes,[]);
   assert.deepEqual(atores.filter(a=>['solo-bosque','piso-pintado'].includes(a.componente.tipo)),[]);
   assert.equal(atores.filter(a=>a.componente.tipo==='porta').length,24);
 });

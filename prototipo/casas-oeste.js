@@ -98,7 +98,7 @@
       }
       wood(81,47,37,10);box('#281818',86,49,27,4);
     }
-    return cv;
+    return globalThis.SoloCidade?.relevo?.(cv)??cv;
   }
   function desenhar(ctx,p){
     if(!telas.has(p.id))telas.set(p.id,fachada(p));

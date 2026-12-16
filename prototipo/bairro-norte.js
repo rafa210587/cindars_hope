@@ -3,14 +3,14 @@
 (()=>{
   'use strict';
   const anexos={
-    'predio-templo':[['Archive',323,210,-33,17,74]],
-    'predio-camara':[['Registry',815,218,-26,19,68],['Prison',928,218,-27,16,78]]
+    'predio-templo':[['Archive',323,210,-31,17]],
+    'predio-camara':[['Registry',815,218,-26,19],['Prison',928,218,-27,16]]
   };
   const cache=new Map();
-  function construir(id,l,r,h){
+  function construir(id,l,r){
     const cv=document.createElement('canvas'),g=cv.getContext('2d');
     cv.width=240;cv.height=300;g.scale(3,3);g.translate(44,90);
-    const arquivo=id==='Archive',prisao=id==='Prison',m=(l+r)/2;
+    const arquivo=id==='Archive',prisao=id==='Prison';
     const ink='#261b19',ouro='#d19a42',luz='#ffdf94',sombra='#694028';
     function box(c,x,y,w,b){g.fillStyle=c;g.fillRect(x,y,w,b);}
     function poly(c,...pts){
@@ -54,32 +54,32 @@
     }
     box('#1c1312',-7,-22,14,22);g.beginPath();g.arc(0,-22,7,Math.PI,2*Math.PI);g.fillStyle='#1c1312';g.fill();
     for(const x of [-11.8,6.3]){viga(x,-23,5.5);bloco(x,-4,5.5,4,0);}
+    // Os anexos agora dividem a cornija com a fachada, mantendo a leitura
+    // contínua da nave e do andar nobre da Câmara.
     const wx=(l-8)/2;
-    box(ink,wx-4,-29,8,16);box(prisao?'#283340':'#e88d23',wx-3,-28,6,13);
-    if(!prisao)box('#ffdb69',wx-2,-26,4,8);
-    for(const d of prisao?[-1.6,1.6]:[0])box('#3a2517',wx+d-.6,-28,1.2,13);
-    box(ink,wx-3,-22,6,1.25);viga(wx-5,-15,10);
-    // Cada telha segue a queda do espigão, com a aba em sombra na água lateral.
-    const a=l-4,b=r+4,k=prisao?21:arquivo?15:12;
-    const azul=prisao?['#142845','#1f3b64','#315687']:arquivo?['#123462','#24558c','#3671ad']:['#112c55','#224577','#315e96'];
-    const n=Math.ceil((h-40)/4);
-    for(let j=0;j<n;j++){
-      const y=-h+j*(h-40)/n,z=-h+(j+1)*(h-40)/n;
-      const left=f=>m-k+(a-m+k)*f/n,right=f=>m+k+(b-m-k)*f/n;
-      poly('#091529',[left(j),y],[right(j),y],[right(j+1),z],[left(j+1),z]);
-      const count=5+2*j;
-      const at=(i,f)=>left(f)+(right(f)-left(f))*i/count;
-      for(let i=0;i<count;i++){
-        const u=at(i,j+1),v=at(i+1,j+1);
-        poly(azul[(i+2*j)%3===0?0:1],[at(i,j)+.3,y+.4],[at(i+1,j)-.2,y+.4],[v-.3,z-.6],[u+.25,z-.6]);
-        box(azul[2],u+.35,z-1.45,v-u-.8,.68);
+    for(const [a,b,c] of [[6,22,ink],[5,21,'#e3c28e'],[4,20,'#241c2c']]){
+      box(c,wx-a,-10-b+a,2*a,b-a);
+      g.beginPath();g.arc(wx,-10-b+a,a,Math.PI,Math.PI*2);g.fillStyle=c;g.fill();
+    }
+    for(let x=0;x<2;x++)for(let j=0;j<4;j++){
+      const v=-26+4*j,u=wx-3.45+x*3.8;
+      box(prisao?'#143354':arquivo?['#2463bd','#3e2782'][j%2]:'#e88d23',u,v,3,3.5);
+      box(prisao?'#527594':arquivo?'#94b7ff':'#fff095',u+.4,v+.5,1.1,2.6);
+    }
+    for(const d of prisao?[-1.6,1.6]:[0])box('#3a2517',wx+d-.6,-29,1.2,19);
+    box(ink,wx-4,-22,8,1);viga(wx-6,-11,12);
+    if(arquivo){
+      for(let i=0;i<6;i++)bloco(l+8*i,-44,8,4.7,i);
+      for(const u of [-25,-16,-7,2,11]){
+        bloco(u,-39.8,4.5,4.5,1);box('#4a24187a',u,-35.3,5,1.5);
       }
+    }else{
+      for(let i=l+2;i<r-2;i+=5){
+        bloco(i,-46,3.5,6,2);box('#6f4f39',i+.5,-42,2,.7);
+      }
+      viga(l-1,-48,r-l+2);
     }
-    for(const [x,u] of [[a,m-k],[b,m+k],[a+(b-a)*.22,m-k],[b-(b-a)*.22,m+k]]){
-      line(ink,2.7,x,-40,u,-h);line(ouro,1.55,x,-40,u,-h);line(luz,.5,x-.3,-40,u-.3,-h);
-    }
-    viga(m-k-1,-h-1,k*2+2);viga(a,-41,b-a);
-    for(const x of [m-k,m+k]){box(ink,x-1.3,-h-4,2.6,4);box(luz,x-.7,-h-4,1.4,3);}
+    viga(l-1,-41,r-l+2);
     // Brasões do livro, do registro selado e da chave.
     const escudo=(w,y,b,c)=>poly(c,[-w,y],[w,y],[w,y+b-3],[0,y+b],[-w,y+b-3]);
     escudo(6,-48,14,ink);escudo(5.35,-47.5,12.7,ouro);escudo(4.5,-46.6,10.5,prisao?'#822938':'#16386e');
@@ -90,7 +90,7 @@
     }else{
       box(luz,-2.4,-45,4.8,6);box(sombra,-1.5,-44,3,.7);box(sombra,-1.5,-42.5,3,.7);box('#cf421d',.6,-41,2,2);
     }
-    return cv;
+    return globalThis.SoloCidade?.relevo?.(cv)??cv;
   }
   // O patamar superior é a origem. Os degraus acompanham o ator da escada
   // ou do prédio, nunca um passe de primeiro plano sobre os pedestres.
@@ -139,8 +139,11 @@
       box('#ec8a1a',x-2,-11,4,6);box('#ffdc54',x-1,-13,2,8);
       box('#fff4a6',x-1,-9,2,3);box('#e7ac47',x-3.4,-5,6.8,1);
       box('#ffea91',x-2,-5,2,1);
+      const halo=g.createRadialGradient(x,-8,0,x,-8,10);
+      halo.addColorStop(0,'#ffef95bb');halo.addColorStop(.4,'#ff961860');halo.addColorStop(1,'#ff610000');
+      box(halo,x-10,-18,20,20);
     }
-    return cv;
+    return globalThis.SoloCidade?.relevo?.(cv)??cv;
   }
   function degraus(ctx,id,x,y,w,n,h){
     if(!cache.has(id))cache.set(id,escadaria(id,w,n,h));
@@ -157,10 +160,27 @@
       box('#68523e',x+w-1.6,y+1,1,h-1.5);
       box('#58453599',x+2+i%3,y+h-2,1.8,.5);
     };
-    box('#130f11',8,16,47,43);
+    // As faces laterais e a segunda arcada convergem na boca escura do túnel.
+    box('#0b080c',8,16,47,43);
+    for(let j=0;j<6;j++){
+      for(const x of [15,43]){
+        pedra(x,21+j*4.6,5,4.7,j+1);box('#24120dc4',x,21+j*4.6,5,4.7);
+      }
+    }
+    for(const x of [19,41]){
+      box('#361f14',x,27,3,18);box('#724725',x,28,.75,16);
+      box('#110d0b',x,31,3,2);box('#64381a',x,31,2,.5);
+    }
+    for(let i=0;i<11;i++){
+      const a=Math.PI*(i+.5)/11;
+      g.save();g.translate(31.5-13.7*Math.cos(a),35-12*Math.sin(a));g.rotate(a-Math.PI/2);
+      pedra(-2.1,-3.5,4.4,7,i);box('#230f0e8c',-2.1,-3.5,4.4,7);
+      g.restore();
+    }
     for(let j=0;j<5;j++){
       box(['#302520','#46352a','#604835','#846747','#ab8962'][j],16-j,44+j*3,30+j*2,3);
       box('#241c19',22+j%2*9,44+j*3,1,2);
+      box('#b89a7548',17-j,44+j*3,28+j*2,.5);
     }
     for(const x of [6,46]){
       for(let j=0;j<5;j++)pedra(x,20+j*7,11,7,j);
@@ -170,13 +190,24 @@
       const halo=g.createRadialGradient(x+5,37,1,x+5,37,14);
       halo.addColorStop(0,'#ffad1ae8');halo.addColorStop(1,'#ff911000');
       box(halo,x-9,23,28,28);
-      box('#e85c15',x+2,34,7,6);box('#ffba14',x+3,31,4,9);
-      box('#fff3a4',x+4,34,3,5);box('#ffda4a',x+6,28,1,3);
+      for(let i=0;i<6;i++){
+        box('#e85c15',x+2+i,34-(i%3),1,6+i%3);
+        box('#ffba14',x+3+i*.65,32+i%3,1,8-i%3);
+      }
+      box('#fff3a4',x+4,34,3,5);box('#ffda4a',x+6,29,1,3);
+      box('#ffd580',x+2,28,1,1);box('#ff9713',x+6,25,1,1);
     }
     for(let j=0;j<5;j++)pedra(4+j*11,12,11,9,j);
     pedra(26,9,11,14,1);
     box('#352722',29,12,5,8);box('#e2af4d',31,13,1,6);box('#ffe096',30,15,3,2);
-    return cv;
+    for(const [u,v] of [[4,57],[57,56],[8,13],[51,13],[4,20],[57,19]]){
+      for(let i=0;i<7;i++){
+        const x=u+Math.sin(i*2.3)*4,y=v+Math.cos(i*3.7)*2;
+        box('#263717',x-1,y,3.5,2.6);box('#547021',x-1,y-.6,3,1.6);
+        box('#a4aa3e',x,y-.6,1.3,.7);
+      }
+    }
+    return globalThis.SoloCidade?.relevo?.(cv)??cv;
   }
   globalThis.BairroNorte=(ctx,p,draw)=>{
     draw(ctx);
@@ -187,8 +218,8 @@
     }
     if(p.id==='escada-do-templo')degraus(ctx,p.id,403,215,51,6,4.5);
     if(p.id==='predio-camara')degraus(ctx,p.id,870,225,46,7,5);
-    for(const [id,x,y,l,r,h] of anexos[p.id]||[]){
-      if(!cache.has(id))cache.set(id,construir(id,l,r,h));
+    for(const [id,x,y,l,r] of anexos[p.id]||[]){
+      if(!cache.has(id))cache.set(id,construir(id,l,r));
       ctx.drawImage(cache.get(id),x-44,y-90,80,100);
     }
     ctx.restore();

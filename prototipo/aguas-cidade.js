@@ -34,7 +34,7 @@
     }
   }
   function leito(g,l){
-    const r=seed(l===rio?37:61),cores=['#153d46','#135260','#12677a','#117a8a','#118a9a','#168ba4','#198fa9'];
+    const r=seed(l===rio?37:61),cores=['#0a2d36','#0d3f50','#08516c','#0a6383','#0b7493','#1584a1','#258eab'];
     for(let i=1;i<l.length;i++){
       const [y,a,b]=l[i-1],[v,u,w]=l[i];
       for(let j=y;j<v;j++){

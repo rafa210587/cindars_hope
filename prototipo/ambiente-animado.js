@@ -47,9 +47,9 @@
     ],
     chimneys:[[143,249,.58],[1026,270,1],[894,482,.6],[757,591,.44],[959,597,.54],[1026,453,.4]],
     windows:[[121,322,6,9],[158,335,6,9],[190,325,7,10],[157,366,6,9],[217,354,6,9],
-      [434,351,5,8],[466,351,5,8],[817,349,4,7],[1082,363,5,9],[1100,312,6,9],
+      [434,351,5,8],[466,351,5,8],[817,349,4,7],[1050,355,6,9],[1126,355,6,9],[1082,305,6,9],[1031,369,9,10],
       [473,532,6,8],[457,553,5,8],[489,554,5,8],[574,537,6,8],[739,507,6,8],[759,532,6,8],
-      [914,527,6,8],[890,552,6,8],[938,552,6,8],[728,622,6,8],[749,647,5,8],[929,636,6,8]],
+      [914,527,6,8],[890,552,6,8],[938,552,6,8],[728,622,6,8],[749,647,5,8],[929,636,6,8],[811,378,6,6]],
     falls:[[57,251,14,49],[75,463,20,21]],fountain:[634,351,29],
     boats:[[134,614,45,22]],forge:[1031,372,8],
     wheel:[302,577,16,20],
@@ -850,11 +850,14 @@
     if(p.tipo==='predio'){
       const belongs=(x,y)=>x>=p.x&&x<p.x+p.w&&y>=p.y-2&&y<p.y+p.h;
       for(const [x,y,k] of town.chimneys)if(belongs(x,y))smoke(ctx,x,y,k,t+x*.121,.35+Math.sin(t*.24));
-      if(s.hour>=18||s.hour<6){
-        ctx.fillStyle='rgba(255,197,100,.35)';
-        for(const [x,y,w,h] of town.windows)if(belongs(x,y)){
-          ctx.fillRect(x-w*.45,y-h*.4,w*.37,h*.8);ctx.fillRect(x+w*.10,y-h*.4,w*.37,h*.8);
-        }
+      const noite=s.hour>=18||s.hour<6;
+      for(const [x,y,w] of town.windows)if(belongs(x,y)){
+        const raio=w*(noite?4:2.8);
+        const halo=ctx.createRadialGradient(x,y,0,x,y,raio);
+        halo.addColorStop(0,noite?'#ffcc53b0':'#ffbf414d');
+        halo.addColorStop(.36,noite?'#ff941957':'#ff8b142b');
+        halo.addColorStop(1,'#ff760000');
+        ctx.fillStyle=halo;ctx.fillRect(x-raio,y-raio,2*raio,2*raio);
       }
       if(p.id==='predio-ferraria')forgeTongues(ctx,t);
       if(p.id==='predio-padaria'){
