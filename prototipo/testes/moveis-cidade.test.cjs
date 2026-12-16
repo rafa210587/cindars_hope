@@ -58,6 +58,14 @@ for(const [id,dados] of Object.entries(casas)){
     for(const p of geo.furniture){
       const q=iso.ponto(p.x,p.y),r=iso.inversa(q.x,q.y);
       assert.ok(Math.hypot(r.x-p.x,r.y-p.y)<1e-6);
+      if(p.approach){
+        // As cadeiras em primeiro plano podem ocultar uma parte do tampo.
+        const height=dados[1][p.room+'/'+p.name]?.[2]||dados[1][p.name]?.[2]||p.height;
+        assert.ok([.15,.35,.55,.75,.88].some(h=>{
+          const hit=iso.inversa(q.x,q.y-height*h);
+          return iso.aproximar(hit.x,hit.y,dados[1])===p.approach;
+        }),p.room+'/'+p.name+' · toque na peça');
+      }
       if(!geo.program.actions?.[p.name])continue;
       const hit=iso.inversa(q.x,q.y-(dados[1][p.name]?.[2]||p.height)*.55);
       assert.equal(iso.alvo(hit.x,hit.y,spots,dados[1])?.furniture,p.name);

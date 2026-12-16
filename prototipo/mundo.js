@@ -706,10 +706,6 @@
     const locked=id=>program.privateRooms?.includes(id)||/^cell_/.test(id);
     const rectangles=layout.rooms.map(([id,x,y,w,h])=>({id,l:X(x),r:X(x+w),t:Y(y+h),b:Y(y)}));
     const frame={l:X(-width/2),r:X(width/2),t:Y(height/2),b:Y(-height/2)};
-    const windows=rectangles.filter(r=>Math.abs(r.t-frame.t)<1).flatMap(r=>{
-      if(program.template==='detention'&&/^cell/.test(r.id))return [];
-      const us=r.r-r.l>460?[.27,.73]:[.52];return us.map(u=>({x:r.l+(r.r-r.l)*u,y:frame.t-30}));
-    });
     const furniture=[];
     for(const [i,[room,x,y,w,h]] of layout.rooms.entries()){
       const bounds=rectangles[i];
@@ -723,9 +719,14 @@
         const narrow=sprite==='room_lamp'||sprite==='tool_rack_keyart_v4';
         const support=sprite==='rug'?null:sprite==='bed'?{width:62,depth:62}:
           {width:visualWidth*(['counter','fishBench'].includes(fixture?.type)?.97:narrow?.36:.78),depth:fixture?.depth||heightPx*(sprite==='table'||sprite==='workbench'?.34:.21)};
+        // O fundo do armário coincide com o rodapé. A face e o alvo de caminhada
+        // acompanham a profundidade do apoio, independentemente do tamanho da sala.
+        const againstWall=sprite==='cupboard'||name==='personal_archive'||name==='decor_specimens';
+        if(againstWall)support.depth=20;
         const [u,v]=urban.place(s.house,room,names,j);
         const px=clamp(bounds.l+(bounds.r-bounds.l)*u,bounds.l+visualWidth/2+5,bounds.r-visualWidth/2-5);
-        const py=clamp(bounds.t+(sprite==='bed'?89:(bounds.b-bounds.t)*v),bounds.t+(support?.depth||0)+9,bounds.b-10);
+        const py=againstWall?bounds.t+support.depth:
+          clamp(bounds.t+(sprite==='bed'?89:(bounds.b-bounds.t)*v),bounds.t+(support?.depth||0)+9,bounds.b-10);
         furniture.push({name,sprite,x:px,y:py,height:heightPx,support,room,fixture});
       }
     }
@@ -749,6 +750,17 @@
         }
       }
     }
+    const windows=rectangles.filter(r=>Math.abs(r.t-frame.t)<1).flatMap(r=>{
+      if(program.template==='detention'&&/^cell/.test(r.id))return [];
+      const tall=furniture.filter(p=>p.room===r.id&&p.sprite==='cupboard');
+      const us=r.r-r.l>460?[.27,.73]:[.52];
+      return us.map(u=>{
+        const center=r.l+(r.r-r.l)*u;
+        const x=[0,-72,72,-108,108].map(dx=>center+dx).find(px=>
+          px>r.l+38&&px<r.r-38&&tall.every(p=>Math.abs(px-p.x)>=65));
+        return {x:x??center,y:frame.t-30};
+      });
+    });
     const roomAt=(x,y)=>rectangles.find(r=>x*W>=r.l&&x*W<=r.r&&y*H>=r.t&&y*H<=r.b)?.id;
     const walls=[],doors=[],gaps=[];
     function partition(vertical,line,lo,hi,restricted){

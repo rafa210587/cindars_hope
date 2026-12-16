@@ -30,6 +30,21 @@ for(const house of Object.keys(InterioresMundo)){
     }
     const entry={x:.5,y:.832},exit=spots.find(p=>p.area==='leave');
     for(const item of g.furniture){
+      if(item.sprite==='cupboard'||['personal_archive','decor_specimens'].includes(item.name)){
+        const room=g.rectangles.find(r=>r.id===item.room);
+        const id=house+'/'+item.name;
+        assert.ok(Math.abs(item.y-item.support.depth-room.t)<.01,id+' · fundo no rodapé');
+        if(room.t===g.frame.t){
+          assert.ok(g.windows.every(w=>Math.abs(w.x-item.x)>=65),id+' · janela livre');
+        }else{
+          // Um rodapé contínuo pode ser formado por duas divisórias adjacentes.
+          const half=Math.max(24,item.support.width/2);
+          for(let x=item.x-half;x<=item.x+half;x++){
+            assert.ok(g.walls.some(w=>w.top==null&&w.y===room.t&&x>=w.x1&&x<=w.x2),id+' · vão livre');
+          }
+          assert.ok(g.doors.every(d=>d.y!==room.t||Math.abs(d.x-item.x)>60),id+' · porta livre');
+        }
+      }
       if(g.locked(item.room)||!item.support)continue;
       const label=item.room+'/'+item.name;
       assert.ok(item.approach,label);

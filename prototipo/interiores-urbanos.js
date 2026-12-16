@@ -89,20 +89,23 @@
     'House_Chamber/council':[[.49,.57],[.36,.57],[.62,.57],[.49,.35],[.49,.76]],
     'House_Manor/visiting':[[.25,.40],[.17,.67],[.33,.67],[.25,.65]],
     'House_Inn/bath':[[.35,.52],[.79,.41],[.69,.72]],
-    'House_Manor/domestic':[[.52,.67],[.40,.69],[.65,.69],[.13,.27],[.30,.29],[.72,.25],[.16,.77],[.90,.27]],
+    'House_Manor/domestic':[[.52,.67],[.40,.69],[.65,.69],[.13,.27],[.29,.29],[.42,.25],[.16,.77],[.90,.27]],
     'House_Residential_2/shop':[[.65,.32],[.83,.32],[.74,.69],[.25,.45]],
     'House_Temple/nave':[[.32,.52],[.68,.52],[.32,.78],[.68,.78],[.5,.26],[.15,.24],[.85,.24]],
-    'House_Bakery/bakery':[[.29,.68],[.62,.48],[.15,.32],[.84,.66]],
-    'House_Registry/reception':[[.15,.60],[.24,.60],[.14,.27],[.80,.73],[.69,.36],[.86,.36]]
+    'House_Bakery/bakery':[[.29,.68],[.62,.48],[.15,.32],[.91,.66]],
+    'House_Registry/reception':[[.15,.60],[.24,.60],[.26,.27],[.80,.73],[.69,.36],[.86,.36]]
   };
   const slots=[[.20,.33],[.79,.38],[.23,.76],[.76,.77],[.50,.29],[.50,.69],[.12,.54],[.88,.55]];
   function place(house,room,names,index){
     const name=names[index],plan=plans[house+'/'+room];
     if(plan?.[index])return plan[index];
+    if(name==='book_shelf_w')return [.15,0];
+    if(name==='book_shelf_e')return [.85,0];
+    if(name==='decor_specimens')return [.38,0];
     if(/bedroom|guest_/.test(room)){
       if(/^(bed_|GuestBed)/.test(name))return [.24,.53];
       if(name.includes('lamp'))return [.24+52/(house==='House_Inn'?324:486),.21];
-      if(house==='House_Inn'&&room.endsWith('_bedroom'))return [.83,.67];
+      if(house==='House_Inn'&&room.endsWith('_bedroom'))return [.55,0];
       return [.79,.39];
     }
     if(room==='domestic'||room==='pantry'){
