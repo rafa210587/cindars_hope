@@ -2799,7 +2799,7 @@
     difusao.globalCompositeOperation='copy';
     difusao.drawImage(canvas,0,0,w,h);
     ctx.save();ctx.resetTransform();ctx.imageSmoothingEnabled=true;
-    ctx.globalAlpha=.28;
+    ctx.globalAlpha=.33;
     ctx.drawImage(layer,0,0,canvas.width,canvas.height);
     ctx.restore();
   }

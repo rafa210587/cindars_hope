@@ -25,18 +25,18 @@
     p.line=p.rails;
     if(id.startsWith('divisa-')||id==='estufa'||id==='curral-leste'||id==='curral-oeste')p.under=true;
   }
-  fence('curral-oeste','curral oeste',[[475,687],[475,708],[475,739],[480,739]]);
-  fence('curral-leste','curral leste',[[511,741],[537,741],[537,710]]);
+  fence('curral-oeste','curral oeste',[[459,690],[459,711],[463,733],[478,741]]);
+  fence('curral-leste','curral leste',[[513,741],[536,741],[539,713],[536,690]]);
   fence('pasto-norte','pasto norte',[[91,607],[115,594],[138,583],[162,574],[186,574],[211,574],[226,570],[251,560],[280,560],[309,560],[336,573],[362,582],[386,593],[403,605],[403,630]]);
   fence('pasto-sul','pasto sul',[[159,724],[181,731],[207,727],[232,727],[264,726],[296,726],[323,727],[342,726],[368,722],[390,714],[403,701],[403,668]]);
   fence('pomar-norte','pomar norte',[[478,361],[502,353],[528,353],[552,363]]);
   fence('pomar-leste','pomar leste',[[554,403],[554,426],[553,448],[547,470]]);
-  fence('pomar-sul','pomar sul',[[350,469],[359,484],[382,503],[419,521],[443,537],[472,537],[481,537],[508,537]]);
+  fence('pomar-sul','pomar sul',[[350,469],[359,484],[382,503],[419,521],[443,537],[476,537],[508,537]]);
   fence('poco','poço',[[658,233],[684,233],[712,234],[720,244],[733,256]]);
   fence('trilha','trilha do poço',[[386,241],[411,246],[442,246]]);
   fence('varanda','entrada da casa',[[839,292],[839,267],[840,247],[860,234],[870,230]]);
   fence('horta','horta',[[1068,186],[1092,194]]);
-  fence('estufa','estufa',[[1218,223],[1218,244],[1218,266],[1218,288],[1218,310],[1218,331],[1238,339],[1251,335]]);
+  fence('estufa','estufa',[[1208,326],[1231,327],[1252,324],[1257,293]]);
   const fixed={fixed:true};
   // A travessia é desenhada sob os pés e o corrimão na frente do caminhante.
   piece('ponte-leste','Ponte do rio','ponte',[[1245,423],[1333,423],[1333,453],[1245,453]],{...fixed,under:true,water:true});
@@ -109,8 +109,9 @@
   piece('musgo-pasto','Trevos do pasto','flores',[[139,655],[192,671],[289,683],[388,661],[405,708],[300,738],[131,699]],{under:true});
   piece('flor-porta','Canteiro da varanda','flores',[[938,303],[994,303],[1014,337],[941,344]],{wind:'flores'});
   piece('degraus-casa','Lajes da entrada','laje',[[1027,329],[1069,286],[1097,282],[1099,312],[1052,345],[1028,345]],{under:true});
-  for(const [i,[x,y]] of [[562,748],[677,745],[784,739],[891,746]].entries())
-    fence('divisa-'+i,'divisa '+(i+1),[[x,y-55],[x,y-36],[x,y-18],[x,y]]);
+  // Divisas entre lotes, fora das fundações e dos acessos frontais.
+  for(const [i,[x,y,d]] of [[497,658,32],[623,662,50],[754,670,38],[877,655,43]].entries())
+    fence('divisa-'+i,'divisa '+(i+1),[[x-d-7,y+8],[x-d,y],[x-Math.round(d/3),y],[x+Math.round(d/3),y],[x+d,y],[x+d+7,y+8]]);
   for(const [i,name] of ['Estrutura','Plataforma','Acesso norte','Passarela oeste','Cabeços','Cordas'].entries()){
     piece('cais-'+i,'Cais · '+name,'cais',[[920,530],[1044,530],[1044,707],[920,707]],{under:true,fixed:true,dock:i});
   }
@@ -133,22 +134,29 @@
     for(let i=1;i<p.rails.length;i++){
       const [a,b]=p.rails[i-1],[x,y]=p.rails[i],n=Math.max(Math.abs(x-a),Math.abs(y-b));
       // Pinte cada faixa completa antes do veio, mesmo nas diagonais.
-      for(const [k,c,h] of [[0,'#281c1380',3],[-16,'#412218',5],[-15,'#ad6531',3],[-15,winter?'#e4f3ff':'#ecac5a',1],[-8,'#412218',5],[-7,'#ae662e',3],[-7,'#e29448',1]]){
+      for(const [k,c,h] of [[0,'#281c1380',3],[-16,'#412218',5],[-15,'#8d4c22',3],[-15,winter?'#e4f3ff':'#ecac5a',1],[-8,'#412218',5],[-7,'#81441f',3],[-7,'#bc7934',1]]){
         for(let j=0;j<=n;j++){
           const u=Math.round(a+(x-a)*j/n),v=Math.round(b+(y-b)*j/n);
           const side=Math.abs(y-b)>Math.abs(x-a);
-          if(side)px(c,u-2+(k===-15||k===-7?1:0),v+k,h,1);
+          if(side){
+            if(k===0)px('#251d1640',u-2,v,5,1);
+            if(k===-15){
+              px('#352215',u-2,v-12,4,1);
+              px(j%7?'#975629':'#794720',u-1,v-12,2,1);
+              px(winter?'#e4f3ff':'#d59649',u-1,v-12,1,1);
+            }
+          }
           else px(c,u,v+k,1,h);
         }
       }
     }
     if(travessa)return;
     for(const [x,y] of p.rails){
-      px('#342117',x-4,y-20,8,21);px('#613319',x-3,y-19,6,19);
-      px('#b56d2a',x-3,y-18,4,17);px('#dd9541',x-3,y-18,1,16);
-      px('#754019',x-1,y-10,1,6);px('#321f19',x-4,y-21,8,5);
-      px(winter?'#eaf9ed':'#f1be65',x-3,y-21,6,3);px('#a66029',x-1,y-20,3,1);
-      for(const k of [14,6]){px('#513023',x-2,y-k,4,3);px('#ffd775',x-1,y-k,2,1);}
+      px('#261b1466',x-4,y-1,10,3);px('#342117',x-4,y-18,8,19);px('#613319',x-3,y-17,6,17);
+      px('#975926',x-3,y-17,4,16);px('#cb893e',x-3,y-16,1,14);
+      px('#754019',x-1,y-10,1,6);px('#321f19',x-4,y-19,8,4);px('#321f19',x-3,y-20,6,6);
+      px(winter?'#eaf9ed':'#d99342',x-3,y-18,6,2);px('#f3c070',x-2,y-19,4,1);px('#804823',x-1,y-18,2,1);
+      for(const k of [14,6]){px('#452918',x-1,y-k,2,2);px('#d89b52',x-1,y-k,1,1);}
       px('#493020',x-3,y-2,6,2);
     }
   }
@@ -219,7 +227,7 @@
     }
     p.rails.forEach(([x,y],i)=>push(x,y,g=>{
       madeira(g,[x,y],null,winter);
-      if(!i){
+      if(!i&&p.id.startsWith('cerca-pasto-')){
         const swing=fixedMotion?.matches?0:Math.sin(t*1.8+p.x*.09);
         g.fillStyle='#234141';g.fillRect(x-4,y-16,8,3);
         g.fillStyle='#62c1a4';g.fillRect(x-3,y-16,6,1);

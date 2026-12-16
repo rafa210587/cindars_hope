@@ -122,7 +122,7 @@
           const rx=Math.min(13,Math.round(w*.25)),ry=2+rnd(4);
           for(let k=0;k<rx*2;k++){
             const u=a+rx-rnd(2*rx),v=b+rnd(ry);
-            const d=rnd(4)===0?rnd(10):0;
+            const d=rnd(4)===0?rnd(p.rio?3:10):0;
             r(tons[0],u,v,2,4+d);
             r(tons[1],u,v,2,3+d);
             r(tons[2],u,v-1,3,3);
@@ -131,6 +131,21 @@
           }
         }
         g.restore();
+      }
+      if(p.rio){
+        // Líquen rente às fendas laterais e cascalho na linha úmida da base.
+        const lado=rnd(2)?1:-1;
+        for(let j=0;j<Math.floor(w*.45);j++){
+          const a=x+lado*(Math.round(w*.22)+rnd(5)),b=y-2-rnd(5);
+          r('#222918',a,b,3,3);r(inverno?'#77949a':'#526121',a,b,2,2);
+          if(j%2)r(inverno?'#d4e7ec':'#a2a344',a,b-1);
+        }
+        for(let j=0;j<4;j++){
+          const a=x+Math.round(w*(j-1.5)*.26),b=y-1+rnd(3);
+          r('#112a28ab',a-2,b,5,2);
+          r(j%2?'#756e50':'#424839',a-1,b,3);
+          if(j%2)r('#a69c76',a-1,b-1);
+        }
       }
       if(w<=76&&inverno){
         const cx=x-(grande?Math.round(w*.1):0),cy=grande?8:3;
@@ -169,9 +184,21 @@
         if(inverno)r('#e6f5ff',2,2,53,3);
         return;
       }
-      mancha('#21161978',40,76,39,7);
-      r('#100e11',9,16,64,53);
-      for(let i=0;i<13;i++)r(['#221712','#362117','#51341b','#6f4826','#865929'][Math.min(4,i>>1)],23-i,60+i*2,34+2*i,2);
+      // A trilha continua entre as ombreiras e escurece para dentro da galeria.
+      r('#0e0b0b',9,16,64,43);
+      for(let y=54;y<84;y++){
+        const d=y-54,w=20+Math.min(6,d>>1);
+        for(let x=40-w;x<=40+w;x++){
+          const fade=Math.min(1,(30-d)/11)*(1-Math.max(0,Math.abs(x-40)-20)/7);
+          if(rnd(100)>=fade*100)continue;
+          const k=Math.min(6,Math.floor((d+rnd(5))/5));
+          r(['#110d0b','#21150f','#352114','#503118','#78491f','#9c642d','#c38d42'][k],x,y);
+        }
+      }
+      for(let i=0;i<24;i++){
+        const x=22+rnd(35),y=67+rnd(14);
+        r('#49271277',x,y,2,1);r('#ffd07755',x,y-1);
+      }
       for(const side of [1,-1]){
         g.save();if(side<0){g.translate(81,0);g.scale(-1,1);}
         face(esc,[10,42],[10,17],[35,17]);face('#724423',[11,36],[11,18],[30,18]);

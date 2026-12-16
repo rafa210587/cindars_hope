@@ -167,46 +167,31 @@
       }
       if(has(1))for(const q of [[-18,-33,10,14],[-7,-30,11,17],[4,-36,12,14],[8,-21,9,10]])paper(...q);
     }else if(i===3){
-      // Uma arca, com aba de correio e lacre. A tampa e o flanco direito
-      // sobem juntos em direção ao fundo, com a base no eixo do caminho.
+      // Caixa postal de tábuas, tampa abaulada e ferragens curtas.
       if(has(0)){
-        for(let j=0;j<4;j++)wood(-27,-25+j*6,47,7,j);
-        for(let j=0;j<9;j++){
-          const y=-Math.floor(j*.65);
-          box(outline,20+j,-26+y,1,26);
-          for(let u=0;u<4;u++)box(j===8?'#3f2419':'#75401d',20+j,-25+y+u*6,1,5);
-          box(outline,-28+j,-26+y,48,2);
-          box(j===8?'#4a2513':j%3===0?'#a56428':'#e49d45',-27+j,-26+y,46,1);
+        for(const x of [-22,14])wood(x,-12,8,13,3);
+        for(let j=0;j<4;j++)wood(-25,-24+j*5,49,6,j);
+        for(let i=0;i<49;i++){
+          const x=i-25,h=Math.round(8*Math.sqrt(1-((i-24)/24)**2));
+          box(outline,x,-25-h,1,8+h);
+          box(i%6?'#83431d':'#512b18',x,-24-h,1,4+h);
+          box('#d89341',x,-24-h,1,2);
         }
-        wood(-29,-26,50,5,3);
-        for(const x of [-25,11]){
-          box(outline,x,-25,6,25);box('#5d4a37',x+1,-24,4,23);box('#b19a73',x+1,-24,1,22);
-          line(outline,x,-26,x+8,-31,5);line('#74634a',x+1,-26,x+9,-31,3);
-          line('#b9ac8a',x+1,-26,x+9,-31);
-          for(const y of [-23,-17,-4]){
-            box('#372014',x+2,y,2,2);box(cream,x+2,y,1,1);
-          }
+        wood(-27,-21,53,5,3);
+        for(const x of [-22,16]){
+          box(outline,x,-27,5,23);box('#64513a',x+1,-26,3,21);box('#938057',x+1,-25,1,19);
+          for(const y of [-24,-18,-8]){box(outline,x+1,y,3,3);box(cream,x+2,y,1,1);}
         }
-        wood(-18,-20,28,15,4);
-        box('#dc9447',-16,-17,24,5);box('#2c1715',-16,-17,24,4);
-        box('#47200c',-7,-24,6,5);box('#edb459',-6,-23,4,3);
-        for(const x of [-26,12])box(outline,x,-2,7,3);
+        box('#eab162',-11,-16,21,4);box('#2d1812',-11,-16,21,3);
+        box('#442012',-3,-10,5,5);box('#dd9c47',-2,-10,3,4);
       }
-      if(has(1)){
-        // Levar uma encomenda é diferente de receber correspondência.
-        box('#512a12',-10,-39,18,11);box('#c48032',-9,-38,16,9);
-        box('#f5c671',-9,-38,16,4);box('#f9dc96',-3,-38,3,9);
-        box('#7c2620',-4,-36,5,5);box('#d34927',-3,-35,3,3);box('#ffb449',-3,-35,1,1);
-        if(nova){
-          box(outline,-14,-16,20,12);box('#ffe7af',-13,-15,18,10);
-          line('#ba7e49',-13,-15,-4,-9);line('#ba7e49',4,-15,-4,-9);
-          line('#ba7e49',-13,-6,-8,-11);line('#ba7e49',4,-6,0,-11);
-          box('#8a251a',-6,-11,4,4);box('#ea5532',-5,-11,2,2);
-          // Bandeirola levantada à esquerda da abertura.
-          wood(-25,-44,4,19);box('#5e281f',-23,-44,12,8);
-          box('#b93523',-22,-43,11,6);box('#ff9650',-22,-43,11,1);
-          box('#e6ae58',-24,-45,2,2);
-        }
+      if(has(1)&&nova){
+        wood(-21,-43,4,18);box(outline,-20,-43,15,10);
+        box('#b93523',-19,-42,13,8);box('#ff9650',-19,-42,13,1);
+        box('#b47734',-21,-46,4,4);box('#f2c574',-20,-46,2,3);
+        box(outline,-9,-16,17,10);box('#ffe7af',-8,-15,15,8);
+        line('#b87a43',-8,-15,0,-10);line('#b87a43',6,-15,0,-10);
+        box('#96281b',-2,-12,4,3);box('#eb6141',-1,-12,2,1);
       }
     }else if(i===4){
       if(has(0)){

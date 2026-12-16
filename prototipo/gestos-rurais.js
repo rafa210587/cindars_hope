@@ -356,7 +356,10 @@
       px(g,y<0?'#112e39':y<3?'#185063':'#317787',-w,y,2*w);
     }
     for(let i=0;i<5;i++)px(g,i%2?'#528d98':'#96d3d0',i*4-10+S(now*.002+i)*2,2*C(now*.003+i)+1,3);
-    if(!busy){linha(g,couro,0,-16,0,3,2);linha(g,mel,-1,-16,-1,3);}
+    if(!busy){
+      linha(g,couro,0,-16,0,0,2);linha(g,mel,-1,-16,-1,0);
+      px(g,'#17252a',-3,0,7,3);px(g,'#839497',-2,0,5,1);
+    }
     g.restore();
   }
   function fillWell(g,{can,level,state},t){

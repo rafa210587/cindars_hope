@@ -69,7 +69,17 @@
         g.fillRect(x,y,random(4)+1,random(2)+1);
       }
     }
+    if(!stage){
+      // Marcas de terra rala e capim na área reservada. O caminho entra pela frente.
+      for(let j=0;j<w*h/10;j++){
+        const x=(j*73+j*j*7)%997%w,y=(j*41+j*j*11)%991%h;
+        if(((x-m)/m)**2+((y-h*.55)/(h*.6))**2>1)continue;
+        g.fillStyle=['#b0813438','#f3c26444','#58372233','#ffe19930'][j%4];
+        g.fillRect(x,y,2+j%5,1+j%2);
+      }
+    }
     for(const dy of [0,h-3]){
+      if(!stage&&id!=='greenhouse'&&(!dy||id==='coop'))continue;
       if(stage){
         for(let x=0;x<w-3;x+=8){
           g.fillStyle='#3f3028';g.fillRect(x,dy,8,5);
@@ -77,12 +87,17 @@
           g.fillStyle='#d5b387';g.fillRect(x+1,dy,5,1);
         }
       }else{
-        g.fillStyle='#f1d397';g.fillRect(0,dy-5,w,1);
+        // Estacas de canto com laços, sem desenhar uma caixa sobre a relva.
+        for(const x of [0,w-4]){
+          g.fillStyle='#30231455';g.fillRect(x-2,dy+2,11,3);
+          g.fillStyle='#92602c';g.fillRect(x===0?x+4:x-8,dy-5,9,2);
+        }
       }
       for(const x of [0,w-4]){
         const rise=stage?(stage===2?42:23):10;
         beam(g,x,dy-rise,5,rise+5);
-        g.fillStyle='#d9984d';g.fillRect(x,dy-rise+3,5,2);
+        g.fillStyle=stage?'#d9984d':'#f3c375';g.fillRect(x,dy-rise+3,5,2);
+        if(!stage){g.fillStyle='#a83f26';g.fillRect(x,dy-rise+5,5,2);}
       }
       if(stage===2){
         beam(g,0,dy-43,w,5);
@@ -90,7 +105,7 @@
       }
     }
     for(const x of [0,w-4]){
-      if(stage)beam(g,x,0,5,h);else{g.fillStyle='#ebcc88';g.fillRect(x+2,-5,1,h-2);}
+      if(stage)beam(g,x,0,5,h);
     }
     if(stage){
       beam(g,0,1,w,5);

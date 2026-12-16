@@ -10,8 +10,8 @@
   }
   // Silhuetas medidas pelos pés dos troncos da referência, excluindo o pomar interativo.
   function adicionar(tipo,lista){
-    for(const [x,pe,w,h] of lista){
-      const cx=w>>1,id='vale-'+tipo+'-'+x+'-'+pe;
+    for(const [x,pe,w,h,origem] of lista){
+      const cx=w>>1,id='vale-'+tipo+'-'+(origem||x+'-'+pe);
       const p={id,tipo,x:x-cx,y:pe-h+4,w,h,cx,pe};
       extras.push(p);
 
@@ -52,7 +52,9 @@
     [1418,693,44,50],[1475,722,61,62],[1402,617,45,39],[1362,526,44,49],[1438,386,47,48],
     [1307,204,48,53],[1199,78,37,40],[1099,109,42,40],[972,118,46,48],
     [944,87,62,53],[881,131,35,53],[765,202,38,25],[562,163,28,33],
-    [210,509,36,33],[399,545,31,25],[1225,443,43,41]
+    [210,509,36,33],[399,545,31,25],[1215,432,36,32,'1225-443'],
+    [292,142,31,31],[376,147,20,18],[566,244,42,32],[495,259,36,33],
+    [585,285,26,24],[1228,485,43,36],[1346,484,37,31],[641,178,42,38]
   ]);
   adicionar('flores',[
     [235,277,32,27],[302,409,27,25],[213,455,28,23],[273,515,31,28],[194,568,21,18],
@@ -61,7 +63,9 @@
     [1001,806,47,36],[1241,821,39,40],[1371,733,38,28],[1462,425,30,35],[1420,397,25,28],
     [1273,350,34,36],[1246,269,37,37],[1101,152,29,21],[1037,129,36,31],[934,146,32,36],
     [783,203,29,24],[720,180,33,31],[628,175,34,31],[527,184,34,22],[298,152,26,25],
-    [466,238,34,22],[402,252,25,20],[389,513,27,28],[337,364,25,25],[949,683,31,32]
+    [466,238,34,22],[402,252,25,20],[389,513,27,28],[337,364,25,25],[949,683,31,32],
+    [1025,563,35,23],[1057,553,42,21],[1089,561,34,22],[1124,551,38,20],
+    [1156,553,37,19],[1198,550,43,25],[1215,529,35,26],[938,569,36,27]
   ]);
   adicionar('cogumelo',[[57,469,19,19],[118,492,19,19],[165,528,18,21],[1096,935,21,25],[970,32,22,18]]);
   const temTronco=p=>p.tipo==='folhosa'||p.tipo==='conifera'||(p.tipo==='arbusto'&&p.h>69);
@@ -199,8 +203,8 @@
       folhaEm(cx-1,0,8,-1,6);folhaEm(cx,1,7,1,4);
     }
     const musgo=p.id.startsWith('musgo-');
-    if(!musgo&&p.tipo!=='nenufar'){
-      const rx=p.tipo==='flores'?w*.35:w*.31;
+    if(!musgo&&!['nenufar','flores','junco'].includes(p.tipo)){
+      const rx=w*.31;
       oval('#131b1178',cx,Math.min(h-3,foot-1),rx,Math.min(h*.06,5));
     }
     if(pine)conifera();
@@ -212,10 +216,29 @@
       for(let i=-round(r);i<=r;i++)rect(tronco[i%3===0?1:2+int(3)],cx+i,h*.32,1,round(h*.43));
       for(let i=0;i<6;i++)oval(tronco[[0,6,4,5,3,5][i]],cx,h*.32,r*(1-i*.16),r*(.5-i*.08));
     }else if(p.tipo==='junco'){
-      for(let i=0;i<32;i++){
-        const x=cx+rand(w*.5)-w*.25,y=foot-int(7),X=rand(w),Y=y-(.2+rand(.66))*h;
-        linha(c(0),x,y,X,Y,2);linha(c(4+int(4)),x,y-2,X,Y);
-        if(i%5===0){rect('#714321',X,Y,3,7);rect('#d39437',X,Y,1,5);}
+      // As touceiras abrem em leque a partir de raízes distintas na água.
+      const tons=season===3?gelo:season===2?outono:
+        ['#1b2312','#333918','#49501c','#6d7226','#919636','#bfab4c','#e3c370'];
+      const altura=h*(.58+rand(.24));
+      for(let j=-1;j<=1;j++){
+        const bx=cx+j*w*.19,by=foot-2+int(4);
+        oval('#10251e88',bx,by,w*.17,2);
+        rect('#80c4af70',bx-3,by+2,5);
+        for(let i=0;i<10;i++){
+          const x=bx+rand(6)-3,y=by-int(4),d=w*(j*.11+rand(.32)-.16);
+          const espiga=i===2||i===5,len=round(altura*(espiga?.84+rand(.16):.23+rand(.61)));
+          const luz=2+int(3);
+          for(let k=0;k<len;k++){
+            const f=k/len,u=x+d*f*f;
+            rect(tons[f<.3?0:1],u,y-k,f>.82?1:2);
+            if(k%6&&f>.12)rect(tons[f>.75?luz+1:luz],u,y-k);
+          }
+          if(espiga){
+            rect('#4c3217',x+d-1,y-len-3,3,6);
+            rect('#a1752f',x+d-1,y-len-3,2,4);
+            rect(season===3?'#e0edee':'#e2b959',x+d-1,y-len-3,1,2);
+          }
+        }
       }
     }else if(p.tipo==='nenufar'){
       for(let i=0;i<Math.ceil(w/16);i++){
@@ -229,12 +252,14 @@
       oval('#511b18',cx,h-12,8,5);oval('#aa261f',cx,h-14,7,4);
       for(const [x,y] of [[-4,-1],[1,-2],[3,1],[-1,1]])rect('#ffcf8d',cx+x,h-14+y,2,2);
     }else{
+      const beira=p.x>885&&p.y>450&&p.y<620;
       const n=musgo?Math.floor(w*h*.0018):Math.max(6,Math.floor(w/3)),k=int(4);
       for(let i=0;i<n;i++){
         const x=musgo?rand(w):cx+rand(w*.77)-w*.38;
         const y=musgo?rand(h):h*.8+rand(h*.16)-Math.sin(x/w*Math.PI)*h*.16;
+        if(!musgo)oval('#1a271338',x,y+1,3+i%3,2);
         for(let j=0;j<4;j++)folhaEm(x+int(7)-3,y-3-int(5),4+int(4),j%2?1:-1,2+int(4));
-        if(season!==3&&(i%3===0||season===0))flor(x,y-5-int(6),i%3?k:int(4),!musgo&&i%3===0);
+        if(season!==3&&(i%3===0||season===0))flor(x,y-5-int(6),i%3?k:int(4),!beira&&!musgo&&i%3===0);
       }
     }
     cache.set(p,{season,canvas});return canvas;

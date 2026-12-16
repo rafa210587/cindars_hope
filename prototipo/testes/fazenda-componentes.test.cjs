@@ -143,3 +143,13 @@ test('árvores e rochas da borda são peças móveis, sem colisão ou imagem res
     }finally{db.editar(p.id,null);}
   }
 });
+
+test('as divisas não cruzam os projetos nem fecham a frente dos lotes',()=>{
+  const layers=require('../camadas-vale.js');
+  const lotes=[[455,671,540,705],[563,675,684,732],[708,683,801,731],[824,668,930,730],[1120,194,1243,305]];
+  for(const [i,[l,t,r,b]] of lotes.entries()){
+    const p=db.porId.get(i===4?'cerca-estufa':'cerca-divisa-'+i);
+    for(let y=t;y<=b+15;y+=2)for(let x=l;x<=r;x+=2)
+      assert.equal(layers.collision(p,x,y,0,0),false,p.id+' em '+[x,y]);
+  }
+});

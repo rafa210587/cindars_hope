@@ -26,8 +26,12 @@ test('posto do rebanho deixa livres os canteiros e tem um acesso frontal contín
   assert.equal(livre(675,541),true);
   assert.equal(p.x,x/1500);
   for(let py=p.y*1000;py<=610;py++)assert.ok(livre(x,py));
-  const end=world.path('farm',{x:.51,y:.588},p).at(-1);
-  assert.ok(Math.hypot((end.x-p.x)*1536,(end.y-p.y)*1024)<10);
+  assert.ok(livre(560,563),'a base antiga do posto deve ficar livre');
+  for(const [px,py] of [[765,588],[396,650],[497,750]]){
+    assert.ok(livre(px,py));
+    const end=world.path('farm',{x:px/1500,y:py/1000},p).at(-1);
+    assert.ok(end&&Math.hypot((end.x-p.x)*1536,(end.y-p.y)*1024)<10,'acesso desde '+[px,py]);
+  }
 });
 test('a cerca externa é recortada antes do desenho e o recorte abrange a cama',()=>{
   const calls=[],ctx={save(){calls.push('inicio')},beginPath(){},rect(...r){calls.push(r)},

@@ -87,7 +87,7 @@
   // Áreas abertas medidas sobre vale.webp: quintal das bancadas (abaixo dos barris e vasos
   // da frente da casa), entorno dos canteiros e a faixa entre canteiros e celeiros.
   // Silhuetas inteiras medidas em vale.webp (caixa, banca, quadro, chaleiras; bancada, forja, caldeirão).
-  const posto={x:560,y:572};
+  const posto={x:429,y:595};
   const corposBancadas=[[900,352,942,400],[963,352,1013,400],[1063,352,1120,398],[1142,352,1197,400],
     [927,433,995,487],[1028,423,1073,488],[1097,432,1150,487]];
   const clareira=[
