@@ -48,6 +48,12 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
  const dir=path.resolve(base,'../Library/FilmeVaalara',process.env.PROTO_FILME_SOM.replace(/[^a-z0-9-]/gi,''));
  fs.mkdirSync(dir,{recursive:true});
  const {server,load}=await require('./origem-fazenda.cjs')(c,until);
+ if(process.env.PROTO_CINEMA)await c('Page.addScriptToEvaluateOnNewDocument',{source:`
+  let mundoFilme;
+  Object.defineProperty(window,'Mundo',{get:()=>mundoFilme,set(obj){
+    mundoFilme=obj;const mount=obj.mount;
+    obj.mount=(cv,api)=>{window.filmeApi=api;return window.filmeMapa=mount(cv,api);};
+  }});`});
  await viewport(1280,720);await load();
  await evaluate('('+monitor.toString()+')()');
  await evaluate(`(()=>{
@@ -58,7 +64,9 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
   const testes={orc_warlord:145,goblin_warchief:105,drow_shadow_warden:64,dread_chorister:125,draconic_elder:140,undead_shambler:45,goblin_scrounger:55};
   window.startScene=(name)=>{
     let s=name==='duel'?duel:Estado.novo();
-    if(typeof name==='number'){
+    if(window.recomendados?.[name]){
+      s=structuredClone(recomendados[name].s);window.free=recomendados[name].key;
+    }else if(typeof name==='number'){
       const copia=JSON.parse(JSON.stringify(duel)),a=copia.adv;
       a.floor=name;delete a.visited[a.run+'-'+name];
       Aventura.view(copia);
@@ -113,10 +121,68 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
  const scene=name=>evaluate('startScene('+JSON.stringify(name)+')');
  const steps=async seq=>{for(const [key,ms] of seq){await walk(key,ms);await sleep(140)}};
  try{
+  if(process.env.PROTO_CINEMA)return await require('./trailer-integrado.cjs')({evaluate,press,walk,sleep,scene,c,click});
+  if(process.env.PROTO_MOBILIDADE){
+    await evaluate(`(()=>{
+      const s=Estado.novo(),a=s.adv;s.scene='cave';a.floor=1;a.world=713;s.intro=-1;
+      Aventura.view(s);const f=a.visited[a.run+'-1'];
+      for(const e of f.enemies)e.sealed=true;
+      f.trap=false;a.ranks.melee_battle_dash=1;a.slots[0]='skill_melee_battle_dash';
+      a.right='weapon_sword_iron';a.durability[a.right]=100;
+      const livre=(x,y)=>PisoCaverna.clear(x/3072,y/2048,f.nodes);
+      for(let y=700;y<1600;y+=16)for(let x=950;x<2000;x+=16){
+        if(!Array.from({length:41},(_,i)=>x-160+i*8).every(px=>livre(px,y)&&livre(px,y+24)&&livre(px,y-24)))continue;
+        s.x=x/3072;s.y=y/2048;window.recomendados={treino:{s,key:'d'}};return true;
+      }
+      throw Error('Sem corredor');
+    })()`);
+    for(const nome of ['farm','treino']){
+      await scene(nome);await sleep(950);
+      const mover=(key,type)=>c('Input.dispatchKeyEvent',{key,code:'Key'+key.toUpperCase(),type});
+      for(const [i,tecla] of ['d','a','d','a'].entries()){
+        await mover(tecla,'keyDown');await sleep(175);
+        const habilidade=nome==='treino'&&i===3;
+        await press(habilidade?'1':' ',habilidade?'Digit1':'Space');
+        await sleep(110);await mover(tecla,'keyUp');await sleep(nome==='farm'?660:1030);
+        console.log(nome,tecla,await evaluate('[live.x,live.y,live.energy,live.adv.effect?.kind,live.adv.effect?.art]'));
+      }
+      await sleep(500);
+    }
+    return;
+  }
+  if(process.env.PROTO_RECOMENDADOS)return await require('./duelos-recomendados.cjs').gravar({evaluate,press,sleep,c,scene,dir});
   if(process.env.PROTO_PRESSAO){
    const origem=path.join(dir,'../pressao-antes/partidas.json');
    const antes=process.env.PROTO_PRESSAO==='antes';
    await evaluate('window.comparar='+(antes?'{}':fs.readFileSync(origem,'utf8'))+';true');
+   if(process.env.PROTO_PRESSAO==='movimento'){
+    const arsenal=require('./arsenal-magico-campanha.cjs')([]);
+    await scene(30);await sleep(350);
+    await arsenal.locateGuardian({evaluate,event:()=>{},s:{panel:null},close:()=>{}});
+    const livre=await evaluate('free');
+    const tecla=(key,type)=>c('Input.dispatchKeyEvent',{key,code:'Key'+key.toUpperCase(),type});
+    let anterior='',esquiva=0;
+    for(let i=0;i<146;i++){
+     const key=Math.floor(i/7)%2?(livre==='w'?'s':'w'):livre;
+     if(key!==anterior){
+      if(anterior)await tecla(anterior,'keyUp');
+      await tecla(key,'keyDown');anterior=key;
+     }
+     const r=await evaluate(`(()=>{const a=live.adv,e=a.visited[a.run+'-30'].enemies.find(o=>o.boss);
+      const p=e.pending;logAudio.push([Date.now()-epoch,'vida',live.hp,e.hp,a.dead,live.x,live.y]);
+      return [a.dead||!e.hp,p?.at-a.clock,window.recentVisibleBoss,a.clock]})()`);
+     if(r[0])break;
+     if(r[2])await c('Input.dispatchMouseEvent',{type:'mouseMoved',x:r[2].cx,y:r[2].cy,pointerType:'mouse'});
+     if(r[1]>0&&r[1]<.27&&esquiva<r[3]){
+      await press(' ','Space');esquiva=r[3]+1.4;
+     }else if(i%8===1)await press('x','KeyX');
+     else if(i%19===3)await press('4','Digit4');
+     else if(i%23===7)await press('3','Digit3');
+     await sleep(105);
+    }
+    await tecla(anterior,'keyUp');await sleep(1350);
+    return;
+   }
    for(const piso of [51,71,20,30,80]){
     await scene(piso);
     const inicio=Date.now();
