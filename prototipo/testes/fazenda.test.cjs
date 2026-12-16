@@ -144,3 +144,14 @@ test('obra completada não pode duplicar as parcelas da estufa',()=>{
  assert.equal(village.act(s,'v:buildings:greenhouse'),'Ação indisponível neste estado.');
  village.act(s,'v:bed:sleep');assert.equal(s.village.plots.length,18);
 });
+
+test('visita do quintal não aparece na faixa escura da cabana em tela vertical',()=>{
+ const s=state(),fora=[{kind:'npc',x:930,y:340}];
+ s.village.cabana={version:1};
+ s.village.homesBuilt=['expansion','kitchen','pantry'];
+ s.x=942/1500;s.y=182/1000;
+ assert.equal(farm.room(s),'farmhouse');
+ assert.deepEqual(farm.residents(s,fora),[]);
+ s.y=340/1000;
+ assert.deepEqual(farm.residents(s,fora),fora);
+});

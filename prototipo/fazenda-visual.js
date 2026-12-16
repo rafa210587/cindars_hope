@@ -662,6 +662,8 @@
     return (inside(px,py,pasture)||!!(s&&globalThis.Pastagem?.contains(s,px,py)))&&clearance(x,y,false,7,s)!==false;
   }
   function residents(s,actors,anexo=null){
+    // O quintal não é visível nas margens da cabana, mesmo em telas verticais.
+    if(!anexo&&cabana?.ativa(s)&&room(s)==='farmhouse')return [];
     const herd=s.village?.herd||{},remaining=new Set(Object.keys(herd));
     const night=s.hour>=18||s.hour<6||s.village?.weather==='Tempestade';
     const roster=[];
