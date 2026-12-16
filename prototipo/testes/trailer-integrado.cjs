@@ -47,7 +47,7 @@ module.exports=async({evaluate,press,walk,sleep,scene,c,click})=>{
  if(parte==='calendario'){
   for(const i of [0,1,2,3]){
    await abrir('cidadeAno'+i,3+28*i,566,331);
-   await sleep(850);await passo('a',495);await passo('d',490);await sleep(1240);
+   await sleep(3800);
    await abrir('cidadeRio'+i,3+28*i,375,419);
    await passo('a',1750);await sleep(850);
   }

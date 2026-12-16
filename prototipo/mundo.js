@@ -18,8 +18,9 @@
     }
     return null;
   }
-  function opacidadeFrente(dx,dy,raio,altura){
-    if(dy<0)return 1;
+  function opacidadeFrente(dx,dy,raio,altura,componente){
+    // FonteKanthor.draw já abre uma janela local sobre o herói.
+    if(dy<0||componente==='fonte-central')return 1;
     const margem=Math.min(raio+10-Math.abs(dx),altura+4-dy);
     return 1-.84*Math.max(0,Math.min(1,margem/12));
   }
@@ -2343,7 +2344,7 @@
           }else if(s.scene==='town'&&actor.componente&&height>20&&actor.depthY>=heroi.y){
             const radius=actor.componente.w*W/2500;
             ctx.save();
-            ctx.globalAlpha*=opacidadeFrente(x-heroi.x,actor.depthY-heroi.y,radius,height);
+            ctx.globalAlpha*=opacidadeFrente(x-heroi.x,actor.depthY-heroi.y,radius,height,actor.componente.id);
             actor.draw(ctx);ctx.restore();
           }else if(s.scene==='farm'&&y>=s.y*H&&(actor.componentId||actor.canopy)){
             // Só a vegetação à frente do herói perde opacidade. Mantém o tronco
