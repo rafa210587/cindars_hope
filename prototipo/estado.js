@@ -80,7 +80,7 @@
   }
   function validLand(v){
     if(v.cabana!=null&&(!record(v.cabana)||v.cabana.version!==1||
-      ['legacy','bancada','forno','coletou'].some(k=>k in v.cabana&&typeof v.cabana[k]!=='boolean')||
+      ['legacy','bancada','forno','coletou','fogao'].some(k=>k in v.cabana&&typeof v.cabana[k]!=='boolean')||
       v.cabana.forno&&!v.cabana.bancada))return false;
     if(v.outcrops!=null&&!(globalThis.Afloramentos||require('./afloramentos.js')).valid(v.outcrops))return false;
     const seen=new Set();

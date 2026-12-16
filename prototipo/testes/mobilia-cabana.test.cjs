@@ -49,10 +49,10 @@ test('porta, cama e postos ficam alcançáveis. Obra devolve peça sem encaixe u
 });
 test('mesa requer assento adjacente e usa o consumo da mochila antes da cozinha',()=>{
  const s=start(),h=s.village.home,food='item_consumable_food_bread';
- h.items=[{room:'ground',kind:'table',c:3,r:0}];s.bag[food]=1;s.hunger=10;B.sync(s);
+ h.items=[{room:'ground',kind:'table',c:3,r:0,turn:true}];s.bag[food]=1;s.hunger=10;B.sync(s);
  const key='v:domestic:eat:'+food;
  assert.ok(!A.actions(s,'domestic').some(a=>a.id===key));
- h.items.push({room:'ground',kind:'chair',c:4,r:2});
+ h.items.push({room:'ground',kind:'chair',c:4,r:3});
  assert.ok(C.valid(s.village));assert.ok(M.hasTable(s));
  assert.ok(A.actions(s,'domestic').some(a=>a.id===key));
  E.dispatch(s,key);E.dispatch(s,key);assert.equal(s.bag[food]||0,0);
@@ -70,4 +70,20 @@ test('armário recusa conjunto ausente sem alterar equipamento, cama restaurada 
  s.gold=150;run(s,'buy','bed');run(s,'edit','bed');
  assert.ok(s.village.cabana.restaurada);assert.ok(row(s,'buy','bed').disabled);
  assert.equal(C.bedAnchor(s).id,'ground');
+});
+
+test('save anterior ao fogão devolve móvel sobreposto uma vez e libera o personagem',()=>{
+ const s=start(),q=P.grade(s),v=s.village,h=v.home;
+ delete v.cabana.fogao;
+ h.items=[{room:'ground',kind:'lamp',c:5,r:0},{room:'ground',kind:'chair',c:0,r:0}];
+ v.farmHouseDoor=true;
+ s.x=(q.x+88)/1500;s.y=(q.y+8)/1000;
+ let data;const storage={getItem:()=>data,setItem:(_,v)=>{data=v;}};
+ assert.ok(E.salvar(s,'teste',storage));
+ const loaded=E.carregar('teste',storage);
+ assert.ok(loaded);assert.equal(loaded.village.home.stock.lamp,1);
+ assert.equal(loaded.village.home.items[0].kind,'chair');
+ assert.ok(P.livre(loaded,loaded.x*1500,loaded.y*1000,true));
+ assert.ok(E.salvar(loaded,'teste',storage));
+ assert.equal(E.carregar('teste',storage).village.home.stock.lamp,1);
 });

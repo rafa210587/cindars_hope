@@ -1304,11 +1304,14 @@
     const tr=bagText,station=area==='pocket'?0:s.village.station,stationName=[
       tr('Fabricação de bolso','Pocket crafting'),tr('Bancada','Workbench'),tr('Forja','Forge'),tr('Cozinha','Kitchen'),
       tr('Alquimia','Alchemy'),tr('Cerâmica','Pottery'),tr('Alfaiataria','Tailoring')][station];
+    const velha=station===3&&physicalStation?.posto==='oldStove';
     const group=node('section',null,'craft-book'),shelf=node('div',null,'craft-shelf'),detail=node('section',null,'craft-detail'),layout=node('div',null,'craft-layout');
     const top=node('div',null,'craft-heading'),title=node('div'),sprite=node('span',null,'craft-station-art');
     const frame=QuadrosMundo[station===2?'forge':'workbench'][0];
     sprite.style.cssText='width:'+frame[3]+'px;height:'+frame[4]+'px;background-image:url(arte/sprites-'+frame[0]+'.png);background-position:-'+frame[1]+'px -'+frame[2]+'px';
-    sprite.setAttribute('aria-hidden','true');title.append(node('h3',stationName),node('small',tr('Oficina nível ','Workshop tier ')+s.village.tier));
+    sprite.setAttribute('aria-hidden','true');title.append(node('h3',velha?tr('Cozinha velha','Old stove'):stationName),node('small',velha?
+      tr('Amplie a cozinha para liberar mais receitas e a geladeira.','Upgrade the kitchen for more recipes and a fridge.'):
+      tr('Oficina nível ','Workshop tier ')+s.village.tier));
     top.append(sprite,title);group.append(top);
     for(const action of jobs){
       const key=Number(action.id.split(':').at(-1)),job=s.village.jobs.find(j=>j.key===key);
@@ -2995,7 +2998,7 @@
         if(s.village.cabana&&!s.village.cabana.legacy&&FazendaVisual.room(s)==='farmhouse'&&!s.village.anexo)
           destinos.push(button(labels.cabEdit,()=>open('cabEdit','travel')));
         destinos.push(button(labels.farmLetter,()=>{close();world.walkTo('farmLetter');}));
-        for(const id of ['kitchen','pantry']){
+        for(const id of ['oldStove','kitchen','pantry']){
           const point=FazendaVisual.innerTarget(id,s);
           if(point)destinos.push(button(point.label,()=>{close();world.walkTo(id);}));
         }

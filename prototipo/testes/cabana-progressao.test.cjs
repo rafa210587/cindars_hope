@@ -35,3 +35,34 @@ test('campanha anterior mantém estações e obra pendente sem receber pasto nem
   act(s,'bed:sleep');assert.ok(v.homesBuilt.includes('kitchen'));
   assert.deepEqual([v.plots.length,v.chest[wood],s.gold],[10,8,100]);
 });
+
+test('fogão velho · só quatro receitas, com consumo e retirada únicos e troca na obra',()=>{
+ const farm=require('../fazenda-visual');
+ const basicas=['recipe_bread','recipe_egg_breakfast','recipe_grilled_fish','recipe_pumpkin_soup'];
+ for(const id of basicas){
+   const s=E.novo(),v=s.village;
+   farm.openHouse(s,true);
+   const p=farm.innerTarget('oldStove',s);
+   s.x=p.x;s.y=p.y;v.station=3;
+   const menu=()=>A.actions(s,'workshop').filter(a=>a.recipe).map(a=>a.recipe.id);
+   assert.deepEqual(menu().sort(),basicas.slice().sort());
+   const ingredientes=A.workshopPlan(s,'workshop',id,1).ingredients;
+   Object.assign(s.bag,ingredientes);M.sync(s);
+   const q=A.reviewCraft(s,'workshop',id,1);
+   assert.ok(q.token,q.blocked);
+   const antes=s.bag[q.output]||0;
+   for(let i=0;i<2;i++)act(s,'workshop:batch:'+q.token);
+   assert.equal(v.jobs.length,1);
+   for(const item of Object.keys(ingredientes))assert.ok(!s.bag[item]);
+   const key=v.jobs[0].key;
+   for(let i=0;i<2;i++)act(s,'workshop:collect:'+key);
+   assert.equal(s.bag[q.output],antes+q.qty);
+   v.homesBuilt.push('expansion');
+   const ampliada=farm.innerTarget('oldStove',s);s.x=ampliada.x;s.y=ampliada.y;
+   assert.match(A.reviewCraft(s,'workshop','recipe_festival_cake',1).blocked,/Amplie a cozinha/);
+   assert.equal(menu().length,4);
+   v.homesBuilt.push('kitchen');
+   assert.ok(!farm.innerTarget('oldStove',s));
+   assert.ok(menu().includes('recipe_festival_cake'));
+ }
+});

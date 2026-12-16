@@ -77,11 +77,18 @@
    if(!b||b.legacy)return;
    const g=grid(s);if(!g)return;
    const [x,y]=g.door;
-   if(b.anchor&&(b.anchor[0]!==x||b.anchor[1]!==y)){
+   const mudou=b.anchor&&(b.anchor[0]!==x||b.anchor[1]!==y);
+   const instalar=g.stove&&!b.fogao;
+   if(instalar&&s.scene==='farm'&&v.farmHouseDoor&&s.x*1500>=g.x+g.stove[0]*16-4&&
+      s.x*1500<g.x+g.w*16&&s.y*1000>=g.y&&s.y*1000<g.y+18){
+     s.x=(g.x+g.stove[0]*16+8)/1500;s.y=(g.y+g.stove[1]*16+8)/1000;
+   }
+   if(instalar)b.fogao=true;
+   if(mudou||instalar&&!check(g,ground(h))){
      const kept=[];let count=0;
      for(const o of h.items){
        if(o.room!=='ground'){kept.push(o);continue;}
-       const next={...o,c:o.c+x-b.anchor[0],r:['art','wardrobe'].includes(o.kind)?0:o.r+y-b.anchor[1]};
+       const next=!mudou?o:{...o,c:o.c+x-b.anchor[0],r:['art','wardrobe'].includes(o.kind)?0:o.r+y-b.anchor[1]};
        if(check(g,[...ground({items:kept}),next]))kept.push(next);
        else{h.stock[o.kind]=(h.stock[o.kind]||0)+1;count++;}
      }
@@ -99,7 +106,12 @@
    if(b.anchor&&(!Array.isArray(b.anchor)||b.anchor.length!==2||!b.anchor.every(Number.isInteger)))return false;
    if(b.outfit&&(!b.outfit.worn||typeof b.outfit.worn!=='object'||Array.isArray(b.outfit.worn)||
      ![b.outfit.right,b.outfit.left,...Object.values(b.outfit.worn)].every(k=>k==null||typeof k==='string'&&/^[a-zA-Z0-9_]+$/.test(k))))return false;
-   return !items.length||!!check(grid({village:v}),items);
+   const g=grid({village:v});
+   if(!items.length||check(g,items))return true;
+   // A planta anterior precisa passar na validação antes da migração em restore.
+   return !!(g.stove&&b.fogao===undefined&&check({...g,
+     blocked:g.blocked.filter(([c,r])=>r!==0||c!==g.stove[0]),
+     targets:g.targets.filter(p=>p!==g.stove)},items));
  }
  function outfit(s){
    const a=s.adv;

@@ -2,6 +2,12 @@
 
 **Aprovada pelo jogador em 16/12/2026.** Escopo integral do [refinamento](../../docs/refinements/a_implementar/ref_fazenda_cabana_e_mobilia_web_v1.md), inclusive tabelas de preço, utilidade, prazo, migração e testes. Sala incluída no terreno. Forno opcional. Somente prototipo/ e seus testes, sem Unity.
 
+## Revisão aprovada em 16/12/2026 · cozinha velha
+
+A cabana inicial e a sala ampliada têm fogão a lenha junto à parede de fundo. O jogador usa a mochila e a estação de cozinha existente para preparar pão, ovos, peixe grelhado e sopa de abóbora. A cozinha pronta substitui o fogão antigo, libera as demais receitas conforme os requisitos atuais e dá acesso à geladeira. Preservar cozinha urbana, campanhas legadas, custos, fila de preparo e prazos. Devolver ao depósito os móveis incompatíveis com o novo espaço. Validar alcance, bloqueio de receitas avançadas, entrega da obra e recarga.
+
+**Validação da revisão** · 1.371 testes do protótipo passaram, incluindo preparo e retirada das quatro receitas, bloqueio de receitas avançadas, rotas e migração de móveis. No Chromium, uma nova partida chegou ao fogão pela rota da cabana, exibiu quatro receitas e reabriu o painel com E. Pendente de validação humana no controle e toque. Mantido DEFERRED_TO_FINAL_HUMAN_VALIDATION.
+
 ## Contratos e sequência
 
 1. F04. Aldeia.init cria village.cabana={version:1} em fazenda nova. Na carga anterior, marcar legacy:true sem deduzir recursos nem alterar homesBuilt. Preservar área e acesso de veteranos. Fase derivada por prioridade pantry > kitchen > expansion > inicial. Reusar construction, conclusão ao amanhecer e desconto único. Recusar cozinha sem terreno para novos jogadores. Preservar encomendas existentes.

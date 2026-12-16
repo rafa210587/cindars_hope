@@ -31,6 +31,7 @@ for(const [fase,[w,h]] of [[6,5],[9,7],[13,8],[13,11]].entries()){
       }
     }
     assert.ok(farm.innerTarget('bed',s));
+    assert.equal(!!farm.innerTarget('oldStove',s),fase<2);
     assert.equal(!!farm.innerTarget('kitchen',s),fase>=2);
     assert.equal(!!farm.innerTarget('pantry',s),fase===3);
     assert.equal(farm.innerTarget('chest',s),undefined);

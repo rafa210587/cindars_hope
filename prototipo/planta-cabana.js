@@ -7,6 +7,11 @@
     const step=16,door=[w>>1,h-1],bed=[2,3],edit=[w-1,h-2];
     const blocked=[],targets=[door,bed,edit],x=1006-door[0]*step-8,y=302-h*step;
     for(let r=0;r<3;r++)for(let c=1;c<=2;c++)blocked.push([c,r]);
+    const stove=fase<2?[w-1,2]:null;
+    if(stove){
+      blocked.push([w-1,0]);
+      targets.push(stove);
+    }
     if(fase>=2){
       for(let c=8;c<=12;c++)for(let r=0;r<=1;r++)blocked.push([c,r]);
       targets.push([9,2],[12,2],[5,0]);
@@ -15,7 +20,7 @@
       for(let r=6;r<9;r++)for(let c=0;c<2;c++)blocked.push([c,r]);
       targets.push([2,8]);
     }
-    return {w,h,step,x,y,door,bed,edit,blocked,targets,fase};
+    return {w,h,step,x,y,door,bed,edit,stove,blocked,targets,fase};
   });
   function grade(s){
     if(!ativa(s))return null;
@@ -29,6 +34,7 @@
     const q=grade(s);
     const list=[alvo(q,'bed',s.village.cabana.restaurada?'Cama restaurada':'Cama velha',q.bed),
       alvo(q,'cabEdit','Mobiliar a casa',q.edit)];
+    if(q.stove)list.push(alvo(q,'oldStove','Cozinha velha · fogão a lenha',q.stove));
     if(q.fase>=2){
       list.push(alvo(q,'kitchen','Cozinha da casa',[9,2]),alvo(q,'domestic','Geladeira · ingredientes',[12,2]));
       if(s.village.home&&globalThis.CasaAmpliada?.rooms(s).includes('hall'))list.push(alvo(q,'homeDoor:hall','Hall da casa',[5,0]));
@@ -96,7 +102,7 @@
     for(let i=0;i<8;i++)r('#160c101c',0,0,w,2+i*2);
     r('#1c0e1a39',0,0,5,h-2);r('#1c0e1a29',w-4,0,4,h-2);
     const noite=s.hour>=18||s.hour<6;
-    janela(14,-35,noite);if(q.fase>0)janela(w-36,-35,noite);
+    janela(14,-35,noite);if(q.fase>0)janela(q.stove?w-68:w-36,-35,noite);
     if(!noite){
       for(let i=0;i<36;i++)r('#ffdf7c20',17+i,0,1,8+i/2);
     }
@@ -134,12 +140,54 @@
     caixa(x,y-9,32,8,marrom,mel);
     for(const i of [0,27])caixa(x+i,y-12,5,12,marrom,ouro);
   }
+  function fogaoVelho(g,t,livre){
+    const {r,caixa}=pincel(g);
+    r('#28151666',-8,-4,16,6);
+    if(livre){
+      // Prateleira suspensa com tigelas de barro e concha de cobre.
+      caixa(-23,-38,15,4,marrom,mel);
+      for(const x of [-22,-15]){
+        r(tinta,x,-42,6,4);r('#b66035',x+1,-41,4,3);r('#f2bb76',x,-42,6,1);
+      }
+      r(tinta,-20,-34,2,9);r(mel,-20,-33,1,7);
+      caixa(-22,-27,6,6,'#a15126',ouro);
+      r(tinta,-13,-34,2,12);r(ouro,-14,-31,4,1);
+    }
+    // Chaminé de ferro com duas abraçadeiras e parede de tijolos chamuscados.
+    caixa(-3,-55,7,34,'#484047','#89715b');
+    for(const y of [-52,-36])caixa(-4,y,9,5,ferro,'#bca17a');
+    for(let i=0;i<4;i++)for(let j=0;j<2;j++){
+      const x=-8+j*7+(i%2);
+      caixa(x,-32+i*4,8,5,(i+j)%2?'#8a442c':'#71342a','#bd7552');
+    }
+    caixa(-8,-18,16,18,'#70554b','#ac8864');
+    for(const x of [-8,4])caixa(x,-5,4,5,ferro,'#98805c');
+    caixa(-7,-15,14,12,ferro,'#a98e6b');
+    r('#2d1414',-5,-12,10,7);
+    for(let i=0;i<10;i++){
+      const h=3+Math.round(1.5*Math.sin(t*5+i*2));
+      r('#d14d1f',i-5,-6-h,1,h);r('#ffae32',i-5,-7,1,2);
+    }
+    for(const x of [-3,0,3])r(ferro,x,-12,1,7);
+    r(ouro,5,-14,2,2);
+    caixa(-8,-22,16,7,ferro,'#a39076');
+    // Panela de ferro batido, tampa e pegadores.
+    caixa(-6,-29,12,10,'#484044','#938777');
+    r(tinta,-8,-28,16,2);r('#c4a483',-5,-30,10,2);
+    r(tinta,-2,-32,4,2);r('#bea284',-4,-25,2,3);
+    for(let i=0;i<2;i++)r('#fff1cf66',-4+i*5+Math.sin(t*2+i),-34-(t*5+i*4)%9,2,3);
+  }
   function atores(s,t){
     const q=grade(s),lista=[];
     function por(x,y,h,desenhar){
       lista.push({x:(q.x+x)*1.024,y:(q.y+y)*1.024,height:h,draw(g){
         g.save();g.scale(1.024,1.024);g.translate(q.x+x,q.y+y);desenhar(g);g.restore();
       }});
+    }
+    if(q.stove){
+      const livre=!s.village.home?.items.some(o=>o.room==='ground'&&o.r===0&&
+        (o.kind==='art'&&o.c===q.w-2||o.kind==='wardrobe'&&o.c===q.w-3));
+      por(q.stove[0]*16+8,16,56,g=>fogaoVelho(g,t,livre));
     }
     por(32,48,62,g=>cama(g,-16,0,s.village.cabana.restaurada));
     if(q.fase>=2){

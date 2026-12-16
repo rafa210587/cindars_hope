@@ -185,7 +185,7 @@
     coop:{name:'Galinheiro',gold:250,wood:12,days:2,benefit:'Até 4 galinhas'},
     expansion:{name:'Expansão do terreno',gold:400,wood:16,days:2,benefit:'Amplie o pasto ao norte e ganhe 4 canteiros'},
     barn:{name:'Celeiro',gold:650,wood:24,days:3,benefit:'Até 6 animais de pasto'},
-    kitchen:{name:'Cozinha',gold:800,wood:24,days:3,home:true,benefit:'Prepare receitas em casa'},
+    kitchen:{name:'Cozinha',gold:800,wood:24,days:3,home:true,benefit:'Receitas avançadas e geladeira'},
     cheese:{name:'Queijaria',gold:1000,wood:30,days:3,benefit:'Transforme leite de cabra em queijo'},
     pantry:{name:'Despensa',gold:1600,wood:40,days:3,home:true,benefit:'Baú de 24 para 48 tipos'},
     wine:{name:'Vinícola',gold:1800,wood:40,days:4,benefit:'Transforme 5 uvas em 3 garrafas'},
@@ -1139,6 +1139,15 @@
   function workEnergy(s,energy){
     return energy>0&&s.adv?.efficiencyUntil>s.adv?.clock?Math.round(100*energy*(1-Math.min(.9,s.adv.efficiency||0)))/100:energy;
   }
+  const simples=new Set(['recipe_bread','recipe_egg_breakfast','recipe_grilled_fish','recipe_pumpkin_soup']);
+  function noFogaoVelho(s){
+    const v=s.village;
+    if(s.scene!=='farm'||v.farmArea==='south'||v.inGreenhouse||v.anexo||!v.farmHouseDoor)return false;
+    const q=(globalThis.PlantaCabana||require('./planta-cabana')).grade(s);
+    if(!q?.stove)return false;
+    const u=s.x*1500-q.x,w=s.y*1000-q.y;
+    return u>0&&u<q.w*16&&w>=0&&Math.hypot(u-q.stove[0]*16-8,w-q.stove[1]*16-8)<=32;
+  }
   function workshopPlan(s,area,id,batches){
     const r=D.recipes[id],v=s.village,station=area==='pocket'?0:v.station;
     if(!['pocket','workshop'].includes(area)||!r||r.station!==station||!Number.isSafeInteger(batches)||batches<1)return null;
@@ -1165,7 +1174,8 @@
     const invalid=qty>2147483647||!Number.isSafeInteger(qty)||!Number.isSafeInteger(Math.ceil(duration*1000))||rows.some(row=>!Number.isSafeInteger(row.required));
     const blocked=machine?(v.homesBuilt.includes(annex)?'Use a estação da '+blueprint[annex].name+' na fazenda.':'Construa a '+blueprint[annex].name+' na fazenda.'):
       station===2&&s.scene==='farm'&&!v.cabana?.forno?'Construa o forno ou visite a ferraria na cidade.':
-      station===3&&s.scene==='farm'&&!v.homesBuilt.includes('kitchen')?'Construa a cozinha ou use uma cozinha na cidade.':invalid?'Quantidade inválida.':v.jobs.some(j=>j.station===station)?'Estação ocupada.':lock||unit.error||
+      station===3&&s.scene==='farm'&&!v.homesBuilt.includes('kitchen')&&(!simples.has(id)||!noFogaoVelho(s))?
+        (simples.has(id)?'Use o fogão da cozinha velha ou visite a cidade.':'Amplie a cozinha para preparar esta receita em casa.'):invalid?'Quantidade inválida.':v.jobs.some(j=>j.station===station)?'Estação ocupada.':lock||unit.error||
       (r.tier>v.tier?'Requer oficina nível '+r.tier+'.':unit.forge&&batches>1?'A Forja Viva transforma uma fabricação por dia.':qty>capacity?'O lote excede a capacidade total da mochila.':
       grilled&&!fish.length&&batches===1?'Falta 1 peixe.':rows.some(i=>i.missing)?'Falta '+fmt(Object.fromEntries(rows.filter(i=>i.missing).map(i=>[i.id,i.missing])))+'.':s.energy<energy?'Energia insuficiente.':'');
     return {id,station,batches,output:unit.output,qty,duration,energy,ingredients,rows,forge:!!unit.forge,grilled,blocked};
@@ -1462,7 +1472,7 @@
           });
       }
       if(!pocket){
-        for(const k of [1,2,3,4,6])if(k!==station)opt('workshop:station:'+k,stationNames[k],'Escolher estação',k===3&&s.scene==='farm'&&!v.homesBuilt.includes('kitchen')?'Amplie a casa para cozinhar na fazenda.':'',()=>{v.station=k;return stationNames[k];});
+        for(const k of [1,2,3,4,6])if(k!==station)opt('workshop:station:'+k,stationNames[k],'Escolher estação',k===3&&s.scene==='farm'&&!v.homesBuilt.includes('kitchen')?'Use o fogão da cozinha velha na cabana.':'',()=>{v.station=k;return stationNames[k];});
         const cost=v.tier*25;
         if(v.tier<5)opt('workshop:upgrade','Ampliar oficina · nível '+(v.tier+1),cost+' ouro + 2 madeiras',s.gold<cost?'Ouro insuficiente.':need({[wood]:2}),()=>{s.gold-=cost;add(s.bag,wood,-2);v.tier++;return 'Oficina ampliada.';});
         opt('workshop:compost','Preparar adubo simples','2 fibras vegetais',need({item_material_fiber:2}),()=>{transformed(s,{item_material_fiber:2},compost);return 'Adubo preparado.';});
@@ -1480,7 +1490,9 @@
         const r=D.recipes[j.id],remaining=Math.max(0,Math.ceil((j.ready-Date.now())/1000));
         opt(area+':collect:'+j.key,'Recolher · '+label(j.output||r.output),remaining?'Pronto em '+remaining+' s':(j.qty||r.qty)+' unidade(s)',remaining?'Trabalho em andamento.':'',()=>{provenance.give(s,'bag',j.output||r.output,j.originLots||provenance.plain('invalid',j.qty||r.qty));add(s.bag,j.output||r.output,j.qty||r.qty);v.jobs=v.jobs.filter(job=>job.key!==j.key);return 'Trabalho recolhido.';});
       }
+      const velha=station===3&&noFogaoVelho(s);
       for(const [id,r] of Object.entries(D.recipes).filter(([,r])=>r.station===station)){
+        if(velha&&!simples.has(id))continue;
         const plan=workshopPlan(s,area,id,1);
         opt(area+':make:'+id,'Fabricar · '+label(plan.output),fmt(plan.ingredients)+' → ×'+plan.qty+(plan.duration?' · '+plan.duration+' s':''),plan.blocked,()=>orderCraft(s,plan));
         out[out.length-1].recipe=plan;

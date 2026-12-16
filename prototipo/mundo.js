@@ -1511,6 +1511,9 @@
       if(p.estacao){api.atStation(area,'anexo:'+p.estacao,p.posto);return;}
       if(p.festival&&!globalThis.Aldeia?.eventoNaPraca?.(s))return;
       if(area==='festival-post'){api.open('festival');return;}
+      if(s.scene==='farm'&&area==='oldStove'&&farmVisual.innerTarget(area,s)){
+        s.village.station=3;api.atStation('workshop',null,'oldStove');return;
+      }
       if(s.scene==='farm'&&(area==='kitchen'||area==='pantry')){
         if(!s.village.homesBuilt.includes(area)){api.open('buildings');return;}
         if(area==='pantry'){api.open('chest');return;}
