@@ -39,6 +39,16 @@
     [16,[[345,324],[381,334]]],[16,[[448,369],[451,406]]],[16,[[842,409],[845,442]]],
     [13,[[932,362],[966,351]]],[17,[[485,423],[438,447],[395,455]]]
   ];
+  // Jardins no lado de dentro das calçadas. Os vãos deixam a pedra
+  // continuar sob os degraus até cada soleira.
+  const jardins=[
+    [11,[[419,286],[456,291],[477,300]]],
+    [8,[[393,344],[407,375],[421,381]]],
+    [12,[[774,302],[808,297],[844,306],[872,310],[891,321],[902,330]]],
+    [8,[[771,316],[790,342],[789,391],[793,414],[812,420]]],
+    [9,[[876,425],[896,422],[909,415]]],
+    [7,[[900,292],[910,292]]]
+  ];
   // Distância aos eixos das vias, calculada apenas na troca de estação.
   function routes(lines){
     const a=new Float32Array(W*H).fill(-100);
@@ -71,7 +81,7 @@
   function criar(estacao){
     const cv=document.createElement('canvas');cv.width=2*W;cv.height=2*H;
     const g=cv.getContext('2d'),im=g.createImageData(W*2,H*2),px=im.data;
-    const terra=routes([...ruas,...AvenidasCidade.southAlleys]),calcada=routes(pedra);
+    const terra=routes([...ruas,...AvenidasCidade.southAlleys]),calcada=routes(pedra),jardim=routes(jardins);
     const folha=cores(tons[estacao]),barro=cores(['796035','97713a','aa8041','bc944c','caa159','d1aa60','dab76e','e2c17d','ebcb87']);
     const laje=cores(['806848','927755','a2875f','af9167','ba9e72','c4aa7e','cab185','d2ba8f','e0cc9f']);
     const idx=v=>Math.max(0,Math.min(8,Math.floor(v)));
@@ -82,9 +92,9 @@
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){
       const n=x+y*W,r=hash(x,y),p=hash(y+7,x),v=noise(x,y,26),u=noise(x,y,6),f=noise(x,y,3);
       const wave=(u-.5)*5+(f-.5)*2+(r-.5)*2;
-      const d=terra[n]+wave;
+      const d=Math.min(terra[n]+wave,-jardim[n]);
       const plaza=1-((x-633)/134)**2-((y-359)/116)**2;
-      const k=Math.max(calcada[n],plaza*50)+wave;
+      const k=Math.min(Math.max(calcada[n],plaza*50)+wave,-jardim[n]);
       const anel=plaza>.08&&plaza<.17||plaza>.654&&plaza<.71;
       const bosque=Math.min(1,Math.max(0,(y-680)/57,(80-y)/62,(x-1178)/44));
       const grass=idx(1+v*3+u*2+f+r-2*bosque+Math.min(0,Math.abs(d)-4)*.42);
@@ -102,6 +112,7 @@
           const tone=idx(3.4+hash(row,left)*2.1+v+Math.min(0,k-4)*.64+(anel?-1.65:0));
           const gap=dx===0&&a===l||dy===9||dx<1&&(dy===0||dy===8);
           c=laje[gap?Math.max(0,tone-3):idx(tone+(dy===0||a===l+1?1:dy===8?-1:0)+(p<.05?-1:0))];
+          if(k<2&&jardim[n]>-2)c=laje[k<1?2:7];
         }else if(d>0)c=barro[camino];
         dot(X,Y,c);
       }

@@ -38,18 +38,17 @@ test('a máscara da peixaria conserva a rotação e as bicas ficam no tanque da 
   fountain.draw(water);
   for(const x of [623,634,645])assert.ok(water.events.some(e=>e[0]==='fillRect'&&Math.abs(e[1]-x)<=2&&e[2]>=329&&e[2]<=346));
 });
-test('o relógio pintado na Câmara mostra os minutos da campanha na camada da fachada',()=>{
-  const original=globalThis.Image;
-  globalThis.Image=class{complete=true;naturalWidth=25;};
-  try{
+test('o relógio da Câmara mostra os minutos da campanha sem o mostrador antigo',()=>{
+    require('../monumentos-cidade.js');
     for(const [hour,y] of [[8,-9.4],[8.5,9.4]]){
       const s={scene:'town',hour,village:{}},g=context();
       const chamber=env.masks(s,full,()=>img,0).find(m=>Math.abs(m.y-223*1024/833)<.01);
       chamber.draw(g);
-      assert.ok(g.events.some(([k,asset])=>k==='drawImage'&&asset.src==='arte/relogio-camara.png'));
+      assert.ok(!g.events.some(([k,asset])=>k==='drawImage'&&asset.src==='arte/relogio-camara.png'));
+      assert.ok(g.events.some(([k,x,y])=>k==='translate'&&x===871.5&&y===124.5));
+      assert.equal(g.events.filter(([k,a])=>k==='rotate'&&a===Math.PI/30).length,60);
       assert.ok(g.events.some(([k,x,tipY])=>k==='lineTo'&&Math.abs(x)<.001&&Math.abs(tipY-y)<.001));
     }
-  }finally{if(original)globalThis.Image=original;else delete globalThis.Image;}
 });
 test('fechar uma porta reverte a folha aberta e a última pose devolve a fachada intacta',()=>{
  const s={scene:'town',village:{door:'House_Temple'}};const view={left:0,top:0,right:0,bottom:0};
