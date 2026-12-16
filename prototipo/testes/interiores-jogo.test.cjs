@@ -29,6 +29,17 @@ for(const house of Object.keys(InterioresMundo)){
       assert.equal(world.collision(scene,(room.l+room.r)/3072,(room.t+room.b)/2048),false,room.id+' particular');
     }
     const entry={x:.5,y:.832},exit=spots.find(p=>p.area==='leave');
+    for(const item of g.furniture){
+      if(g.locked(item.room)||!item.support)continue;
+      const label=item.room+'/'+item.name;
+      assert.ok(item.approach,label);
+      const stop=verifyWalk(scene,entry,item.approach,label);
+      assert.equal(g.roomAt(stop.x,stop.y),item.room,label);
+      const dy=stop.y*1024-item.y;
+      assert.ok(dy>0&&dy<32,label+' · acesso frontal');
+      assert.ok(Math.abs(stop.x*1536-item.x)<item.support.width/2+11,label);
+      verifyWalk(scene,stop,exit,label+' · volta');
+    }
     for(const p of spots){
       const label=p.furniture||p.area;
       const stop=verifyWalk(scene,entry,p,label);

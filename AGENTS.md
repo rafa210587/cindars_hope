@@ -80,7 +80,9 @@ Residual risk: Unity compile not validated locally
 
 ## Projeção isométrica do mundo
 
-Cindar's Hope é isométrico. Esta regra vale para criação, geração, posicionamento e revisão de arte do mundo no protótipo e na Unity, inclusive interiores e trabalho delegado.
+Cindar's Hope usa exteriores isométricos e interiores em vista frontal elevada. Esta regra vale para o protótipo e a Unity, inclusive trabalho delegado.
+
+Nos interiores, use a leitura espacial de Stardew Valley como referência de câmera. Mantenha o piso sem rotação ou cisalhamento, a parede de fundo horizontal, as laterais verticais na tela e a frente aberta. Mostre tampo e frente dos móveis, com os pés apoiados na planta. O ângulo externo do telhado não determina a inclinação da sala. Preserve as alas, a sequência de cômodos, a posição da entrada e o retorno à fachada. Valide na câmera jogável e na prévia.
 
 1. Antes de desenhar ou pedir sprites, abra a referência aprovada do local. Identifique os dois eixos do chão pelas bases, o lado visível, a altura da câmera e a escala relativa ao personagem. Registre esses parâmetros no pedido de arte e na delegação. Se a referência for insuficiente, use peças aprovadas vizinhas e indique a incerteza. Não imponha um ângulo universal.
 2. Oriente o volume de cada peça conforme seu lugar na cena. Respeite os planos visíveis do tampo, frente e lateral, mantenha os pilares verticais e alinhe apoios e sombras ao piso. Não substitua a perspectiva por sprites todos frontais, vista de cima ou rotação plana da imagem.

@@ -21,6 +21,8 @@ for(const [id,d] of Object.entries(casas)){
   test(id+' · móveis ligados aos apoios existentes',()=>{
     const g=mundo.interiorGeo({house:'House_'+id});
     assert.ok(d.acabamento);
+    assert.match(d.painel[0],/^#[a-f0-9]{6}$/);
+    for(const i of d.painel.slice(1))if(i!=null)assert.ok(caixas.paredes[i]);
     if(g.furniture.some(p=>p.sprite==='bed'))assert.ok(caixas.leitos[d.colcha]);
     for(const i of d.acabamento.slice(0,3))if(i!=null)assert.ok(caixas.paredes[i]);
     for(const i of d.slice(2))if(i!=null)assert.ok(caixas[d[0]][i]);
@@ -41,6 +43,17 @@ for(const [id,dados] of Object.entries(casas)){
   test(id+' · piso, ida e volta do cursor, alvos dos móveis',()=>{
     const house='House_'+id,geo=mundo.interiorGeo({house}),iso=planta(geo);
     assert.ok(iso);
+    const {l,r,t,b}=geo.frame;
+    const a=iso.ponto(l,t),lado=iso.ponto(r,t),frente=iso.ponto(l,b);
+    assert.equal(a.y,lado.y,'a parede do fundo é horizontal');
+    assert.equal(a.x,frente.x,'a lateral não inclina com a fachada');
+    assert.ok(Math.abs((lado.x-a.x)/(r-l)-(frente.y-a.y)/(b-t))<1e-6);
+    for(const aplicar of [iso.piso,iso.parede,iso.emPe]){
+      aplicar({transform(x,xy,yx,y){
+        assert.equal(xy,0);assert.equal(yx,0);
+        assert.ok(x>0&&y>0);
+      }},l,t);
+    }
     const spots=mundo.interiorSpots({house});
     for(const p of geo.furniture){
       const q=iso.ponto(p.x,p.y),r=iso.inversa(q.x,q.y);

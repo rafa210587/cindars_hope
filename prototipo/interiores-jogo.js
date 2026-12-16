@@ -180,23 +180,6 @@
   function partition(g,address,geo,w){
     const iso=globalThis.ProjecaoInteriores?.planta(geo);
     g.save();
-    if(iso&&w.top!=null){
-      // O segmento acompanha a profundidade. A altura é vertical na tela.
-      const a=iso.ponto(w.x1,w.top),b=iso.ponto(w.x1,w.y),x=w.x1,y=w.top;
-      iso.emPe(g,x,y);
-      const dx=b.x-a.x,dy=b.y-a.y,h=w.stone?31:21;
-      function face(color,points){
-        g.fillStyle=color;g.beginPath();
-        for(const [u,v] of points)g.lineTo(x+u,y+v);
-        g.closePath();g.fill();
-      }
-      face(w.stone?'#544a42':'#674126',[[0,0],[dx,dy],[dx,dy-h],[0,-h]]);
-      face(w.stone?'#9d8871':'#995828',[[8,0],[dx+8,dy],[dx+8,dy-h],[8,-h]]);
-      face(w.stone?'#493a32':'#59311c',[[dx,dy],[dx+8,dy],[dx+8,dy-h],[dx,dy-h]]);
-      face(w.stone?'#c7b08e':'#e8a95d',[[0,-h],[8,-h],[dx+8,dy-h],[dx,dy-h]]);
-      g.fillStyle='#42291f';g.fillRect(x+dx,y+dy-h,8,2);
-      g.restore();return;
-    }
     if(w.top==null)iso?.parede(g,w.y);
     layer(g,scene(address,geo),w,w.x1-14,(w.top??w.y)-86,w.x2+14,w.y+39,(art,c)=>{
       art.partition(w);

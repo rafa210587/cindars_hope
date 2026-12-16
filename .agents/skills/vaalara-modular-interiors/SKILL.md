@@ -5,7 +5,7 @@ description: Crie, refine ou audite interiores modulares de Vaalara na prévia H
 
 # Interiores modulares de Vaalara
 
-Aplique a regra **Projeção isométrica do mundo** de `AGENTS.md` por endereço. Compare fachada, planta e interior na mesma orientação. Marque a soleira, os cantos e o sentido de abertura antes de posicionar o mobiliário. Para cada móvel, indique qual face atende o personagem e alinhe os pés à projeção do piso. Confira especialmente bancadas atrás das quais há um NPC e cadeiras em lados opostos da mesa.
+Aplique a regra **Projeção isométrica do mundo** de `AGENTS.md` por endereço. Use vista frontal elevada no interior. Mantenha os cantos a 90°, o piso reto e a cabeceira da cama paralela à parede. Só os objetos podem mostrar um ângulo discreto. Marque a soleira, os cantos e o sentido de abertura antes de posicionar o mobiliário. Confira o trajeto da entrada à frente de cada móvel acessível e a volta, os balcões com atendentes e a posição da pessoa deitada sob a colcha.
 
 ## Comece pelo pedido e pela referência
 

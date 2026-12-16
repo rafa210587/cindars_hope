@@ -45,13 +45,13 @@
   // Hóspedes permanentes e viajantes sem casa própria. Deslocamentos na planta
   // interna do dormitório, sem ocupar as duas camas alugáveis da estalagem.
   const lodgings={
-    npc_liora:['House_Inn','orlan_bedroom',262,189],
-    npc_vaalara_wanderer_01:['House_Inn','gruta_bedroom',262,189],
-    npc_tibbet:['House_Temple','bedroom',242,157],
-    npc_nymiriano:['House_Archive','bedroom',258,118],
+    npc_liora:['House_Inn','orlan_bedroom',259,89],
+    npc_vaalara_wanderer_01:['House_Inn','gruta_bedroom',259,89],
+    npc_tibbet:['House_Temple','bedroom',242,89],
+    npc_nymiriano:['House_Archive','bedroom',258,89],
     npc_zrix:['House_Residential_2','bedroom',451,89],
     npc_yael:['House_Residential_4','bedroom',441,89],
-    npc_maelor:['House_CarvalhoTorto','hund_bedroom',300,138]
+    npc_maelor:['House_CarvalhoTorto','hund_bedroom',300,89]
   };
   function addLodgings(house,geom){
     for(const [id,[address,room,x,y]] of Object.entries(lodgings)){

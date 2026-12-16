@@ -721,10 +721,11 @@
         const heightPx=fixture?.height||(sprite==='bed'&&/hund|gurd|gruta/.test(name)?89:sizes[sprite]||42);
         const fr=atlas[sprite]?.[0]||[0,0,0,16,26],visualWidth=fixture?.width||heightPx*fr[3]/fr[4];
         const narrow=sprite==='room_lamp'||sprite==='tool_rack_keyart_v4';
-        const support=sprite==='rug'?null:{width:visualWidth*(['counter','fishBench'].includes(fixture?.type)?.97:narrow?.36:.78),depth:fixture?.depth||heightPx*(sprite==='bed'?.46:sprite==='table'||sprite==='workbench'?.34:.21)};
+        const support=sprite==='rug'?null:sprite==='bed'?{width:62,depth:62}:
+          {width:visualWidth*(['counter','fishBench'].includes(fixture?.type)?.97:narrow?.36:.78),depth:fixture?.depth||heightPx*(sprite==='table'||sprite==='workbench'?.34:.21)};
         const [u,v]=urban.place(s.house,room,names,j);
         const px=clamp(bounds.l+(bounds.r-bounds.l)*u,bounds.l+visualWidth/2+5,bounds.r-visualWidth/2-5);
-        const py=clamp(bounds.t+(bounds.b-bounds.t)*v,bounds.t+(support?.depth||0)+9,bounds.b-10);
+        const py=clamp(bounds.t+(sprite==='bed'?89:(bounds.b-bounds.t)*v),bounds.t+(support?.depth||0)+9,bounds.b-10);
         furniture.push({name,sprite,x:px,y:py,height:heightPx,support,room,fixture});
       }
     }
@@ -742,7 +743,7 @@
       }
       const bed=contents.find(p=>p.sprite==='bed');
       if(bed&&!contents.some(p=>p.sprite==='room_lamp')){
-        const x=bed.x+bed.support.width/2+17,y=bed.y-bed.support.depth+3;
+        const x=bed.x+bed.support.width/2+17,y=bed.y-35;
         if(x<room.r-14&&!contents.some(p=>p.support&&Math.abs(p.x-x)<p.support.width/2+11&&y<p.y+5&&y>p.y-p.support.depth-5)){
           furniture.push({room:room.id,name:'luz_de_cabeceira',sprite:'room_lamp',x,y,height:29,support:{width:9,depth:6},supplemental:true});
         }
@@ -841,8 +842,18 @@
       if(a)spots.push({...a,area:'locked',label:/^cell/.test(d.id)?'Cela fechada':'Quarto particular'});
     }
     for(const p of geo.furniture){
-      const action=geo.program.actions?.[p.name];if(!action)continue;
-      const a=anchor(p.x,p.y+13,action[0]);if(!a)continue;
+      if(geo.locked(p.room)||!p.support)continue;
+      const action=geo.program.actions?.[p.name];
+      // Aproximar pela frente no mesmo cômodo, inclusive ao tocar na decoração.
+      const dx=Math.min(24,p.support.width*.42);
+      let a;
+      for(const [u,v] of [[0,14],[-dx,14],[dx,14],[0,23],[-dx,23],[dx,23]]){
+        const x=(p.x+u)/W,y=(p.y+v)/H;
+        if(geo.roomAt(x,y)===p.room&&collision(scene,x,y)){a={x,y};break;}
+      }
+      if(!a)continue;
+      p.approach=a;
+      if(!action)continue;
       const counter=p.name.startsWith('counter_')?p.name.slice(8):null;
       const area=counter?'services':/^Station_/.test(p.name)?'workshop':/^GuestBed/.test(p.name)?'tavern':'services';
       const label=action[1]==='shop_sael'?'Balcão de pesca':counter?'Balcão · '+(globalThis.AldeiaDados?.people?.[counter]?.name||counter.slice(4)):
@@ -1787,7 +1798,8 @@
         }
       }
       if(dst&&!dst.enemy&&dist(s,dst)*mapScale(s)<60&&reachableInteraction(s,s,dst)){route=[];arrival=null;activate(dst);return;}
-      const aim=dst||p;route=path(nav(s),s,aim);arrival=dst;
+      const aim=dst||camera?.projecao?.aproximar(p.x*W,p.y*H,globalThis.MoveisCidade?.pecas(s.house))||p;
+      route=path(nav(s),s,aim);arrival=dst;
       if(!route.length){if(dst&&dist(s,dst)*mapScale(s)<60&&reachableInteraction(s,s,dst))activate(dst);arrival=null;}
     }
     on(canvas,'pointerdown',ev=>{
@@ -2040,8 +2052,7 @@
       const fieldScale=exterior?Math.max(resolution*1.12,Math.min(cw/740,ch/430)):0;
       // Interiores rurais já usam dimensões locais de cômodo; não aplicar o zoom duplo do mapa externo.
       const localFarmRoom=!!(farmRoom||anexo);
-      const fishery=s.scene==='interior'&&s.house==='House_Fishery';
-      const shopScale=fishery?Math.min(cw/647,ch/389):0;
+      const shopScale=s.scene==='interior'?Math.min(cw/698,ch/412):0;
       const targetScale=Math.max(cw/W,ch/H,Math.max(base,fieldScale,roomScale,escalaAnexo,shopScale)*zoom*(localFarmRoom?1:mapScale(s)));
       const t=camera?1-Math.exp(-12*dt):1;
       const prior=camera?.rawScale??camera?.scale;
@@ -2074,7 +2085,7 @@
       if(s.scene==='interior'){
         const g=interiorGeo(s),[w,h]=g.layout.size,l=g.X(-w/2)-26,r=g.X(w/2)+26,top=g.Y(h/2)-84,bottom=g.frame.b+Math.max(54,(closePortrait?134:94)*resolution/scale);
         x=width>=r-l?(r+l-width)/2:clamp(x,l,r-width);
-        const reveal=fishery?clamp((s.y*H-g.frame.b+195)/92,0,1):0;
+        const reveal=s.house==='House_Fishery'?clamp((s.y*H-g.frame.b+195)/92,0,1):0;
         const visibleTop=top+reveal*108;
         y=height>=bottom-visibleTop?(bottom+visibleTop-height)/2:clamp(y,visibleTop,bottom-height);
       }

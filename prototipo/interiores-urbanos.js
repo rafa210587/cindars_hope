@@ -74,6 +74,13 @@
   }
   // Conjuntos de assentos têm contato com as bordas da mesa e a circulação passa por fora.
   const plans={
+    'House_Bakery/shop':[[.15,.44],[.26,.44],[.36,.45],[.75,.42]],
+    'House_AlchemyLab/lab':[[.22,.59],[.88,.4],[.12,.34],[.34,.34],[.62,.42],[.79,.73]],
+    'House_Workshop/workshop':[[.24,.64],[.12,.32],[.86,.31],[.69,.59]],
+    'House_Tannery/tannery':[[.28,.38],[.13,.61],[.7,.42],[.83,.42]],
+    'House_Residential_3/atelier':[[.26,.59],[.13,.32],[.84,.32],[.69,.56]],
+    'House_MarketHall/display':[[.24,.47],[.77,.47],[.12,.73],[.88,.73]],
+    'House_AnimalYard/domestic':[[.11,.34],[.27,.34],[.7,.34],[.49,.65],[.88,.34]],
     'House_Blacksmith/forge':[[.2,.42],[.88,.37],[.23,.79],[.74,.78],[.50,.38]],
     'House_Fishery/workfront':[[.11,.36],[.89,.36],[.50,.36]],
     'House_Fishery/millwork':[[.14,.63],[.86,.63]],
@@ -93,8 +100,9 @@
     const name=names[index],plan=plans[house+'/'+room];
     if(plan?.[index])return plan[index];
     if(/bedroom|guest_/.test(room)){
-      if(/^(bed_|GuestBed)/.test(name))return [.29,.64];
-      if(name.includes('lamp'))return [.49,.38];
+      if(/^(bed_|GuestBed)/.test(name))return [.24,.53];
+      if(name.includes('lamp'))return [.24+52/(house==='House_Inn'?324:486),.21];
+      if(house==='House_Inn'&&room.endsWith('_bedroom'))return [.83,.67];
       return [.79,.39];
     }
     if(room==='domestic'||room==='pantry'){

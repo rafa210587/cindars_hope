@@ -63,6 +63,16 @@ module.exports=async({evaluate,press,walk,sleep,scene,c,click})=>{
    await walk('w',350);await sleep(750);
    if(await evaluate('live.scene')!=='interior')throw Error(id);
    await marca(id);await passo('w',620);await passo('a',490);await passo('d',850);await sleep(1250);
+   if(id==='Inn'){
+    await marca('corredor');
+    if(!await evaluate("filmeMapa.walkTo('room:guest_01')"))throw Error('quarto de hóspedes');
+    for(let j=0;j<70;j++){
+     await sleep(200);
+     if(await evaluate("Mundo.interiorGeo(live).roomAt(live.x,live.y)==='guest_01'"))break;
+    }
+    if(!await evaluate("Mundo.interiorGeo(live).roomAt(live.x,live.y)==='guest_01'"))throw Error('acesso ao quarto');
+    await marca('quarto');await sleep(3200);
+   }
   }
   await abrir('cidadeLua',3,566,331,21);
   await sleep(5400);
