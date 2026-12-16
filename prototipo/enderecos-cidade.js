@@ -31,15 +31,27 @@
   ];
   // Vão desenhado em cada fachada independente. Inclui os anexos e o nível do piso.
   const vaos={
-    'Registry':[807,183,20,37], 'Prison':[915,183,20,37], 'Chamber':[856,177,30,43],
-    'Temple':[387,170,26,45], 'Archive':[317,187,12,24],
-    'MarketHall':[336,305,11,20],
-    'Workshop':[984,360,15,24], 'Blacksmith':[1095,348,21,33],
-    'Residential_3':[856,547,13,23], 'Dagna':[904,540,20,30],
-    'Residential_4':[698,530,11,21], 'Manor':[734,527,14,24],
-    'Pip':[464,540,15,28],
-    'CarvalhoTorto':[145,345,13,28],
-    'Inn':[183,341,13,27],
+    'Temple':[387,168,26,47],
+    'Chamber':[856,173,30,47],
+    'Registry':[807,179,20,41],
+    'Archive':[317,186,12,25],
+    'Inn':[183,339,13,28],
+    'CarvalhoTorto':[145,343,13,30],
+    'Blacksmith':[1095,339,21,41],
+    'MarketHall':[336,304,11,21],
+    'Bakery':[444,346,14,30],
+    'Pip':[464,541,15,27],
+    'Tovin':[569,549,13,23],
+    'Manor':[734,530,14,22],
+    'Dagna':[904,539,20,31],
+    'Tannery':[991,506,14,28],
+    'AnimalYard':[1104,528,15,27],
+    'Fishery':[229,530,15,30],
+    'Workshop':[984,354,15,29],
+    'Residential_2':[922,649,13,28],
+    'Residential_3':[856,546,13,24],
+    'Residential_4':[698,533,11,19],
+    'Prison':[915,179,20,41],
   };
   // O marco fica na calçada original. A folha cresce para cima a partir da soleira.
   const entries = rows.map(([id,label,x,y,w,h,sidewalk,inset])=>{

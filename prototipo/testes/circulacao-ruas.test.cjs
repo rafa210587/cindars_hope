@@ -14,6 +14,13 @@ function walk(from,to){
     previous=step;
   }
 }
+test('a trilha entre as oficinas e o curtume passa abaixo do canteiro nos dois sentidos',()=>{
+  const a=point(948,452),b=point(1066,452);
+  walk(a,b);walk(b,a);
+  for(let x=948;x<=1066;x++)for(const y of [449,452,456])
+    assert.ok(collision('town',x/1250,y/833),[x,y].join(','));
+  assert.equal(collision('town',1034/1250,436/833),false);
+});
 test('a curva da viela sul aceita a diagonal nos dois sentidos sem liberar cercas e muralha',()=>{
   const curva=[[780,677],[805,665],[825,665],[844,670],[851,675],[874,681],[890,685]];
   for(const pontos of [curva,[...curva].reverse()]){

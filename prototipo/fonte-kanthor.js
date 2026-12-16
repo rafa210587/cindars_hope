@@ -4,7 +4,7 @@
   'use strict';
   const ink='#251f23',deep='#393941',steel='#60616a',mid='#898a89',light='#c4c2ae',pearl='#eee4c6';
   const bronze='#805023',gold='#daa142',shine='#ffdf86',dark='#29232a';
-  let relief,cutaway;
+  let relief;
   const motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
   const inlays=[[-48,295,'senya','#e17b57'],[0,304,'alihana','#dadfdd'],[48,295,'nyx','#a58bc8']];
   function lunarInlay({oval,dot}){
@@ -235,19 +235,7 @@
     if(!relief||period!==ultimaEstacao){relief=build(period);ultimaEstacao=period;}
     g.save();g.scale(1536/1250,1024/833);g.translate(p.x,p.y);g.scale(.5,.5);
     g.imageSmoothingEnabled=false;
-    // Recorte suave só na camada da estátua, na altura do herói atrás dela.
-    const x=hero&&(hero.x*1250-p.x)*2,y=hero&&(hero.y*833-p.y)*2;
-    if(hero&&x>12&&x<192&&y>0&&y<232){
-      cutaway??=relief.cloneNode(false);
-      const c=cutaway.getContext('2d');
-      c.clearRect(0,0,204,320);c.drawImage(relief,0,0);
-      c.save();c.beginPath();c.rect(0,0,204,206);c.clip();
-      c.translate(x,y-33);c.scale(.7,1);
-      const mask=c.createRadialGradient(0,0,34,0,0,57);
-      mask.addColorStop(0,'rgba(0,0,0,1)');mask.addColorStop(1,'transparent');
-      c.globalCompositeOperation='destination-out';c.fillStyle=mask;c.fillRect(-58,-58,116,116);c.restore();
-      g.drawImage(cutaway,0,0);
-    }else g.drawImage(relief,0,0);
+    g.drawImage(relief,0,0);
     g.translate(104,0);
     if(hero&&(hero.hour>=18||hero.hour<6)){
       const moon=globalThis.CicloLunar?.phase(hero.day).moon;

@@ -5,6 +5,15 @@ const pecas=require('../cidade-componentes.js');
 const enderecos=require('../enderecos-cidade.js');
 const tela={left:0,top:0,right:1536,bottom:1024};
 const imagem=src=>({src});
+test('as fachadas preservam a proporção dos PNGs na grade da cidade',()=>{
+  const casas=pecas.atores(tela,imagem,{modular:true}).filter(a=>a.fachadaPropria);
+  assert.equal(casas.length,16);
+  for(const a of casas)a.draw({drawImage(img,x,y,w,h){
+    const b=fs.readFileSync(path.resolve(__dirname,'..',img.src));
+    const altura=w*1250/1536*b.readUInt32BE(20)/b.readUInt32BE(16);
+    assert.ok(Math.abs(altura-h*833/1024)<=.5,img.src);
+  }});
+});
 test('vento desenha as faixas contíguas sem repetir a textura completa',()=>{
   const vento=require('../vento-cidade');
   let vistos=0;

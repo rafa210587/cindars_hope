@@ -23,8 +23,7 @@ test('a placa cabe nas duas bordas e cede lugar ao botão se faltar largura',()=
     assert.equal(placaLivre(camera,x,80,1,420,-58,hero),null);
   }
 });
-test('apenas a silhueta em primeiro plano perde opacidade, com transição na borda',()=>{
-  assert.equal(opacidadeFrente(0,20,80,132,'fonte-central'),1,'a fonte já recorta o herói localmente');
+test('a cobertura dos obstáculos de combate na caverna tem transição na borda',()=>{
   assert.ok(opacidadeFrente(0,20,80,132)<.2);
   assert.equal(opacidadeFrente(0,-1,80,132),1);
   assert.equal(opacidadeFrente(0,145,80,132),1);

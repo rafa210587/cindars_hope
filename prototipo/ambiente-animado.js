@@ -45,13 +45,13 @@
       [[52,223],[75,218],[72,250],[67,284],[52,311],[41,361],[53,401],[29,404],[19,361],[33,304]],
       [[52,446],[86,446],[119,479],[119,511],[154,532],[126,566],[106,588],[115,612],[159,635],[196,639],[218,631],[244,610],[274,611],[285,634],[269,674],[232,692],[170,710],[114,696],[77,675],[56,641],[20,637],[0,600],[0,517],[39,502]]
     ],
-    chimneys:[[126,242,.58],[1026,275,1],[894,481,.6],[756,579,.44],[951,587,.54],[1043,455,.4]],
+    chimneys:[[126,236,.58],[1026,249,1],[894,478,.6],[756,578,.44],[951,581,.54],[1043,450,.4]],
     windows:[[121,322,6,9],[158,335,6,9],[190,325,7,10],[157,366,6,9],[217,354,6,9],
-      [434,351,5,8],[466,351,5,8],[817,349,4,7],[1050,355,6,9],[1126,355,6,9],[1082,305,6,9],[1031,369,9,10],
+      [434,352,5,8],[466,352,5,8],[817,349,4,7],[1050,348,6,9],[1126,348,6,9],[1082,286,6,9],[1031,365,9,10],
       [473,532,6,8],[457,553,5,8],[489,554,5,8],[574,537,6,8],[739,507,6,8],[759,532,6,8],
       [914,527,6,8],[890,552,6,8],[938,552,6,8],[728,622,6,8],[749,647,5,8],[929,636,6,8],[811,378,6,6]],
     falls:[[57,251,14,49],[75,463,20,21]],fountain:[634,351,29],
-    boats:[[134,614,45,22]],forge:[1031,372,8],
+    boats:[[134,614,45,22]],forge:[1031,369,8],
     wheel:[302,577,16,20],
     flags:[[399,12,15,24],[875,7,17,24],[579,117,13,31],[680,120,13,30],
       [349,181,13,28],[450,181,13,27],[548,280,12,32],[718,280,13,32],
@@ -848,7 +848,7 @@
       }
     }
     if(p.tipo==='predio'){
-      const belongs=(x,y)=>x>=p.x&&x<p.x+p.w&&y>=p.y-2&&y<p.y+p.h;
+      const belongs=(x,y)=>x>=p.x&&x<p.x+p.w&&y>=p.y-10&&y<p.y+p.h;
       for(const [x,y,k] of town.chimneys)if(belongs(x,y))smoke(ctx,x,y,k,t+x*.121,.35+Math.sin(t*.24));
       const noite=s.hour>=18||s.hour<6;
       for(const [x,y,w] of town.windows)if(belongs(x,y)){
@@ -859,7 +859,7 @@
         halo.addColorStop(1,'#ff760000');
         ctx.fillStyle=halo;ctx.fillRect(x-raio,y-raio,2*raio,2*raio);
       }
-      if(p.id==='predio-ferraria'){ctx.save();ctx.translate(0,-4);forgeTongues(ctx,t);ctx.restore();}
+      if(p.id==='predio-ferraria'){ctx.save();ctx.translate(0,-7);forgeTongues(ctx,t);ctx.restore();}
       if(p.id==='predio-padaria'){
         smoke(ctx,456,266,.65,t,.38+Math.sin(t*.24));
         bakerySteam(ctx,431,354,t);
@@ -869,7 +869,9 @@
       if(p.id==='predio-pip'&&!night&&s.village?.weather!=='Tempestade')gardenVisitor(ctx,453,563,t,false);
       if(p.id==='predio-tovin'&&night&&s.village?.weather!=='Tempestade')gardenVisitor(ctx,615,558,t,true);
     }
-    if(p.id==='relogio-camara')clock(ctx,s.hour);
+    if(p.id==='relogio-camara'){
+      ctx.save();ctx.translate(0,-9);clock(ctx,s.hour);ctx.restore();
+    }
     if(p.id==='fonte-central')basin(ctx,town,t);
     if(p.id==='roda-peixaria')turnWheel(ctx,image,town,t);
     if(p.tipo==='banca'){

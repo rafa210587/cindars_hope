@@ -133,23 +133,24 @@
   const vazio=()=>{};
   // Origem e tamanho no mapa de 1250 × 833, incluindo a margem transparente.
   // Os vãos são independentes do desenho. A soleira continua no trajeto original.
+  // A largura acompanha o lote. A altura preserva o aspecto do PNG, com a base fixa.
   const edificios={
-    'predio-camara':['camara-civica',753.5,5,236,216],
-    'predio-templo':['templo-azul',261,15,233,207],
-    'predio-mercado':['mercado-oeste',292,262,73,71],
-    'predio-peixaria':['peixaria-cais',200,466,130,99],
-    'abrigo-do-curral':['abrigo-curral',1079,481,80,78],
-    'cortume':['curtume-leste',966,449,94,89],
-    'predio-ferraria':['ferraria-rocha',949,260,229,127],
+    'predio-camara':['camara-civica',753.5,-15,236,236],
+    'predio-templo':['templo-azul',261,9,233,213],
+    'predio-mercado':['mercado-oeste',292,260,73,73],
+    'predio-peixaria':['peixaria-cais',200,435,130,130],
+    'abrigo-do-curral':['abrigo-curral',1079,479,80,80],
+    'cortume':['curtume-leste',966,444,94,94],
+    'predio-ferraria':['ferraria-rocha',949,231,229,156],
     'predio-alquimia':['alquimia-lunar',796,286,134,134],
-    'predio-residencia-2':['casa-verde',868,577,112,105],
-    'predio-residencia-1':['casa-estufa',673,568,102,101],
-    'predio-dagna':['casa-dagna',836,478,130,94],
-    'predio-solar':['solar-savra',679,460,91,96],
-    'predio-tovin':['casa-tovin',527,478,102,100],
-    'predio-pip':['casa-pip',414,475,109,103],
-    'predio-padaria':['padaria-mella',384,258,106,125],
-    'predio-taverna':['pousada-isometrica',84,232,158,151],
+    'predio-residencia-2':['casa-verde',868,570,112,112],
+    'predio-residencia-1':['casa-estufa',673,567,102,102],
+    'predio-dagna':['casa-dagna',836,475,130,97],
+    'predio-solar':['solar-savra',679,470,91,86],
+    'predio-tovin':['casa-tovin',527,481,102,97],
+    'predio-pip':['casa-pip',414,478,109,100],
+    'predio-padaria':['padaria-mella',384,262,106,121],
+    'predio-taverna':['pousada-isometrica',84,225,158,158],
   };
   // Linhas de contato visíveis. O telhado e a margem da sprite não projetam
   // uma elipse na calçada. A base segue a inclinação da parede de cada lote.

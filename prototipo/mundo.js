@@ -18,9 +18,9 @@
     }
     return null;
   }
-  function opacidadeFrente(dx,dy,raio,altura,componente){
-    // FonteKanthor.draw já abre uma janela local sobre o herói.
-    if(dy<0||componente==='fonte-central')return 1;
+  // Apenas os obstáculos de combate cedem visibilidade na caverna.
+  function opacidadeFrente(dx,dy,raio,altura){
+    if(dy<0)return 1;
     const margem=Math.min(raio+10-Math.abs(dx),altura+4-dy);
     return 1-.84*Math.max(0,Math.min(1,margem/12));
   }
@@ -1206,6 +1206,26 @@
   }
   function mount(canvas,api){
     const ctx=canvas.getContext('2d');
+    let camadaHeroi;
+    // Guarda apenas a pose atual, na resolução da tela. Reaplicar a mesma pose
+    // deixa visível a parte coberta sem apagar telhados, copas ou o chão.
+    function guardarPose(x,y,h,pintar){
+      const m=ctx.getTransform?.();
+      if(!m){pintar(ctx);return;}
+      const lado=Math.ceil(Math.max(m.a,m.d)*h*3/32)*32;
+      if(!camadaHeroi)camadaHeroi=document.createElement('canvas');
+      if(camadaHeroi.width!==lado||camadaHeroi.height!==lado)camadaHeroi.width=camadaHeroi.height=lado;
+      const g=camadaHeroi.getContext('2d'),l=Math.floor(m.a*x+m.e-lado/2),top=Math.floor(m.d*y+m.f-lado*.67);
+      g.clearRect(0,0,lado,lado);g.save();
+      g.setTransform(m.a,m.b,m.c,m.d,m.e-l,m.f-top);
+      pintar(g);g.restore();
+      const exibir=alpha=>{
+        ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha*=alpha;
+        ctx.drawImage(camadaHeroi,l,top);ctx.restore();
+      };
+      exibir(1);
+      return exibir;
+    }
     let active=true,raf=0,last=0,sceneKey='',dir='down',nearText='',zoom=1;
     let camera=null,route=[],arrival=null,hover=null,fx=null,portal=null,walk=false,wasBlocked=false,stateRef=null;
     const keys=new Set(),events=[];
@@ -2333,6 +2353,7 @@
       actors.push({x:(s.x+((fx?.x??s.x)-s.x)*slide)*W,y:(s.y+((fx?.y??s.y)-s.y)*slide)*H,pose,height:s.scene==='interior'?52:42,player:true});
       const escalaEfeitos=s.scene==='farm'||s.scene==='cave'?mapScale(s):1;
       const heroi=actors.at(-1);
+      let mostrarPose;
       for(const actor of actors.sort((a,b)=>(a.depthY??a.y)-(b.depthY??b.y))){
         const {x,y,key,height,frame,e}=actor;
         if(actor.wall){
@@ -2364,20 +2385,6 @@
             }
             ctx.globalAlpha*=opacity;
             actor.draw(ctx);ctx.restore();
-          }else if(s.scene==='town'&&actor.componente&&height>20&&actor.depthY>=heroi.y){
-            const radius=actor.componente.w*W/2500;
-            ctx.save();
-            ctx.globalAlpha*=opacidadeFrente(x-heroi.x,actor.depthY-heroi.y,radius,height,actor.componente.id);
-            actor.draw(ctx);ctx.restore();
-          }else if(s.scene==='farm'&&y>=s.y*H&&(actor.componentId||actor.canopy)){
-            // Só a vegetação à frente do herói perde opacidade. Mantém o tronco
-            // sólido para a caminhada e a copa inteira quando ele sai de trás.
-            const p=farmPieces.porId.get(actor.componentId);
-            const radius=actor.canopy||(p&&['arvore','conifera','arbusto'].includes(p.tipo)?p.w*.512:0);
-            const overlap=radius&&Math.min(radius+8-Math.abs(x-s.x*W),height+3-(y-s.y*H));
-            if(overlap>0){
-              ctx.save();ctx.globalAlpha*=1-.82*Math.min(1,overlap/14);actor.draw(ctx);ctx.restore();
-            }else actor.draw(ctx);
           }else actor.draw(ctx);
           continue;
         }
@@ -2391,8 +2398,7 @@
           // A colcha modular começa mais acima que no atlas. Alinhar só a pose ao travesseiro.
           const rest=actor.restAmount??1;
           const poseY=actor.bed&&globalThis.InterioresJogo?y+(actor.bed.height*.32-39)*rest:y;
-          const fade=actor.kind==='animal'?Math.min(actor.fade??1,opacidadeFrente(
-            (x-heroi.x)*mapScale(s),(y-heroi.y)*mapScale(s),height*.5,height)):actor.fade;
+          const fade=actor.fade;
           if(fade<1){ctx.save();ctx.globalAlpha*=fade;}
           const paint=()=>HabitantesAnimados.draw(ctx,{...actor,world:true,y:poseY,height:actor.height*actorScale(s)/mapScale(s)},img);
           if(actor.kind==='npc')composeSprite(ctx,paint);else paint();
@@ -2439,7 +2445,7 @@
             const rim=s.scene==='cave'&&globalThis.CombateAnimado?.heroRim?.(ctx,s,v,W*escalaEfeitos,H*escalaEfeitos);
             const saddle=south.riding(s);
             if(saddle){south.horse(ctx,x,y,t,walk,facing);ctx.save();ctx.translate(0,-11);}
-            composeSprite(ctx,()=>{
+            const pintarHeroi=ctx=>composeSprite(ctx,()=>{
               const shown=globalThis.HeroiEquipado?.draw(ctx,base,x,y,h,s.adv,{
                 world:true,rural:s.scene==='farm'||s.scene==='town'||s.scene==='interior',tool:fx?.tool,toolTier:s.village?.tools?.[fx?.tool||action]||0,onTip:tools?.tip,outcrop:fx?.id?.startsWith('v:outcrop:'),dir:facing,time:t,age:fx?t-fx.at/1000:Infinity,walking:walk,distance:stride,action,
                 aim:fx?.aimDir,before:fx?.before,freeDash:fx?.freeDash,guard:showGuard,recovery:fx?.recovery,jumpPhase,
@@ -2447,6 +2453,9 @@
               });
               if(!shown)player.draw(ctx,base,x,y,h,actor.pose);
             });
+            if(!crossing&&!saddle&&(s.scene==='town'||s.scene==='farm')){
+              mostrarPose=guardarPose(x,y,h,pintarHeroi);
+            }else pintarHeroi(ctx);
             if(saddle)ctx.restore();
             if(rim)ctx.restore();
             if(crossing)ctx.restore();
@@ -2466,6 +2475,7 @@
         }
         }finally{if(iso)ctx.restore();}
       }
+      mostrarPose?.(.6);
       ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
       // O contorno de perigo deve sobreviver a um baú ou a uma vista em primeiro plano.
       globalThis.CombateAnimado?.drawGround?.(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos);
