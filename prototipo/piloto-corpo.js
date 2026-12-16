@@ -63,7 +63,22 @@ const Piloto = (() => {
     // na projeção. A passada precisa cobrir essa diferença perto do contato.
     return [stride*cos(a)*phase,(stride+13)*sin(a)*phase];
   }
-  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance,sprint=false},frame){
+  // Intensidades locais de repouso armado, antes da projeção e do ajuste de estatura.
+  const postures={
+    sword:{bend:3,advance:3,pitch:.73},
+    great:{bend:4,advance:2,pitch:.94,weight:1},
+    hammer:{bend:4,advance:1,pitch:.73,weight:1},
+    axe:{bend:3.6,advance:2,pitch:.89,weight:.85},
+    mace:{bend:3,advance:2,pitch:.84,weight:.65},
+    flail:{bend:3,advance:2,pitch:.95,weight:.7},
+    dagger:{bend:5,advance:5,pitch:.48},
+    spear:{bend:3,advance:3,pitch:.34},
+    bow:{bend:2,advance:2,pitch:.6},
+    crossbow:{bend:2.5,advance:2,pitch:.6},
+    staff:{bend:1,advance:1,pitch:.84},
+    wand:{bend:1,advance:2,pitch:.94}
+  };
+  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0},frame){
     const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
     const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
     const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
@@ -74,7 +89,7 @@ const Piloto = (() => {
     const dual=family==='dagger',great=family==='great';
     if(two)shield=false;
     const overhead=family==='sword'&&(dy<-.5||dy>.5&&abs(dx)>.5)&&cut;
-    const highGuard=family==='sword'&&dy<-.5&&inHand&&(walk||idle)&&!g;
+    const highGuard=family==='sword'&&dy<-.5&&inHand&&(walk||idle||dodge)&&!g;
     const move=cut?Tecnica.sample(family,heavy,t):null;
     const cross=family==='crossbow',bolt=cross&&(shot||aim);
     const kick=cross&&shot?track([[0,0],[.32,0],[.38,1],[.51,0]],t):0;
@@ -102,7 +117,11 @@ const Piloto = (() => {
     const raised=aim?1:shot?track([[0,0],[.28,.94],[w.wind,1],[.68,1],[1,0]],t):0;
     const readyCarry=inHand&&!bow&&!change&&!cut&&!guard;
     const armed=readyCarry||cut||guard||aim||shot||change;
-    const ready=readyCarry?0:pickup?gripPhase:change?ease((draw-.27)/.73):armed?1:0;
+    // O ator fornece a intensidade. A pose não consulta alvo, relógio ou inventário.
+    const combat=inHand&&(walk||idle||dodge)&&!g?clamp(readiness):0;
+    const style=postures[family]||postures.sword;
+    const weight=(style.weight||0)*combat;
+    const ready=readyCarry||handCarry?combat:pickup?gripPhase:change?ease((draw-.27)/.73):armed?1:0;
     let sink=(walk?1.08*cos(2*phase-.73):0)+breath*.8+block*3+recoil*2+anticipation*(heavy?-1:1)+hit*(heavy?6:2);
     let push=(walk?1:0)+hit*(heavy?10:7)-anticipation*(heavy?6:4)+block*2-recoil*3-raised;
 
@@ -121,6 +140,10 @@ const Piloto = (() => {
       [[0,0],[.2,0],[.42,.36],[.6,.93],[.69,1],[1,0]],t):0;
     if(overhead)twist=.48*rise-.87*sweep;
     if(bolt){push=shoulderAim*2-kick*4+reload*3;sink=reload*4+kick*2+shoulderAim;twist=shoulderAim*.58;}
+    const landing=dodge?track([[0,0],[.55,0],[.8,1],[1,0]],t):0;
+    sink+=style.bend*combat+landing*weight*2+5*crouch+brace*3;
+    push+=style.advance*combat+air*2+brace*2;
+    twist+=(bow?.48:.28)*combat+.52*turn-.23*brace;
     if(stance){push+=stance.forward;sink+=stance.bend;twist+=stance.turn;}
     if(g){push=g.push;sink=g.sink;twist=g.twist;}
     push+=drive;
@@ -141,10 +164,11 @@ const Piloto = (() => {
     // vertical gradualmente na estocada, mantendo o apoio sobre o cabo.
     const shaftDepth=.32*extension;
     const gripDistance=family==='spear'?13-4*extension:family==='staff'?10:great?8:9;
-    const pitch=readyCarry?.62+.07*step:move?move.pitch:guard?1.20-.37*block:mix(1.74,.94,ready);
-    const yaw=readyCarry?(stance?.equipped&&joined&&dy>.5?(dx<-.5?.15:-.9):-.38):move?move.yaw:guard?-.9:-.35;
+    const pitch=readyCarry?mix(.62,style.pitch,combat)+.07*step-.16*ev*combat-.2*landing*weight:move?move.pitch:guard?1.20-.37*block:mix(1.74,.94,ready);
+    const carryTurn=joined&&dy>.5?mix(-.38,dx<-.5?.15:dx>.5?-.9:-1.28,stance?.equipped?1:combat):-.38;
+    const yaw=readyCarry?carryTurn:move?move.yaw:guard?-.9:-.35;
     const axis=[cos(pitch)*cos(yaw),cos(pitch)*sin(yaw),sin(pitch)];
-    const anchor=readyCarry?[push+4,6,24-sink]:move?[push+move.f,move.r,move.h-sink]:guard?[6+block*4,6,25+5*block-sink]:
+    const anchor=readyCarry?[push+4-ev*3+weight*2,6,24-sink+combat*5-weight*2]:move?[push+move.f,move.r,move.h-sink]:guard?[6+block*4,6,25+5*block-sink]:
       [mix(-4,4,ready),mix(9,5,ready),mix(41,27,ready)];
     const trigger=track([[0,9],[.21,13],[.42,13],[.56,1],[.74,14],[.85,6],[1,9]],t);
     // Translade o apoio antes de resolver os cotovelos para manter a distância das mãos.
@@ -163,10 +187,11 @@ const Piloto = (() => {
       const length=Math.hypot(...axis);
       for(let k=0;k<3;k++)axis[k]/=length;
     }
-    const stockGap=aim?13:trigger;
-    const stockPitch=(1-shoulderAim)*.36;
+    const stockCarry=cross&&handCarry&&inHand&&!g;
+    const stockGap=stockCarry?10:aim?13:trigger;
+    const stockPitch=stockCarry?.24-.18*combat+.24*ev:(1-shoulderAim)*.36;
     const pair=joined?sharedGrip(sockets,anchor,axis.map(v=>v*gripDistance)):
-      bolt?sharedGrip(sockets,[2+6*shoulderAim-kick*4,-3*abs(dy),28+6*shoulderAim-sink],[stockGap,0,-stockGap*stockPitch]):null;
+      bolt||stockCarry?sharedGrip(sockets,[2+6*shoulderAim-kick*4+push*(stockCarry?1:0),-3*abs(dy),28+6*shoulderAim-sink+4*combat],[stockGap,0,-stockGap*stockPitch]):null;
     // No leve a esquerda responde à direita. No pesado ela abre a guarda
     // enquanto a direita arma o corte final, sem estender as duas ao mesmo tempo.
     const alternate=offhand&&dual?hit:dual&&cut?track(heavy?[[0,0],[.12,0],[.3,1],[.37,.95],[.56,0],[.78,0],[.9,.18],[1,0]]:
@@ -180,12 +205,12 @@ const Piloto = (() => {
       const lead=lateral?s===lateral:s===-forward;
       const stretch=dodge?track([[0,0],[.15,lead?.06:.38],[lead?.55:.37,1],[.73,lead?.92:.44],[1,0]],t):0;
       const spread=(walk?4.3:5)+(stance?.spread??0)+ready*(raised?1:2)+stretch*(lateral?9:2);
-      const footF=stride*(stance?.compact?.78:1)-s*(ready*(cut?6:3)+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
+      const footF=stride*(stance?.compact?.78:1)-s*(ready*(cut?6:3)+2*combat+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
       const up=lift+(dodge?track(lead?[[0,0],[.32,8],[.68,0],[1,0]]:[[0,0],[.21,0],[.55,9],[.88,0]],t):0)+extension*(1-extension)*(s<0?14:5);
-      const foot=point(footF,spread*s,2+up);
+      const foot=point(footF*(1-.6*air)-s*air*6,spread*s,2+up+air*(s<0?8:4));
       if(stance?.equipped)foot[1]+=stance.hip-25;
       if(stance?.compact&&walk)foot[1]-=round(foot[2]*.16);
-      const knee=point((g?.knees||0)*(s<0?7:2)+(footF+push*.42)*.48+3+up*.78+ev*3+(walk?1.6*sin(Math.PI*swing):0),spread*s+sway*.42,13-sink*.43+up*.65-(s>0?3:0)*(g?.knees||0));
+      const knee=point((g?.knees||0)*(s<0?7:2)+(footF+push*.42)*.48+3+up*.78+ev*3+(walk?1.6*sin(Math.PI*swing):0)+air*(s<0?6:2),spread*s+sway*.42,13-sink*.43+up*.65+air*(s<0?6:3)-(s>0?3:0)*(g?.knees||0));
       if(stance?.equipped)knee[1]+=round((stance.hip-25)*.5);
       const thigh=point(push*.42,4*s+step*.45+sway*.8,24-sink);
       const socket=sockets[s<0?0:1];
@@ -194,8 +219,9 @@ const Piloto = (() => {
       if(handCarry&&s<0){
         f=8+(walk?2.3*cos(phase-.32):0)+ev*forward*4;
         r=-9+sway;h=25-sink+(walk?.7*sin(phase):0)+ev*4;
+        f+=combat*(5+brace*3);h+=combat*6+air*2;
       }
-      if(joined||bolt){
+      if(joined||bolt||stockCarry){
         [f,r,h]=pair[s<0?0:1];
       }else if(dual&&s<0&&cut){
         f=push+1+alternate*18;r=-12+alternate*(heavy?9:7);
@@ -235,6 +261,7 @@ const Piloto = (() => {
       else if(shield&&s<0&&!bow){
         f=4+push*.45+anticipation*4-hit*4+(walk?3*cos(phase-.32):0);
         r=-14+sway;h=23-sink+(cut?4:0)+ev*5;
+        f+=5*combat;r+=3*combat;h+=5*combat;
       }
       else if(change&&s===(bow?-1:1)){
         f=track([[0,1],[.29,-5],[.52,-1],[1,8]],draw);
@@ -242,11 +269,20 @@ const Piloto = (() => {
         h=track([[0,23],[.29,47],[.59,53],[1,29]],draw);
       }else if(armed){
         f=5+block*(s>0?-6:0)-hit*8;r=s*(11+hit*4);h=28-sink+anticipation*4;
+      }else if(handCarry&&inHand){
+        if(s>0){f=4+push-ev*5;r=10;h=26-sink+brace*6+air*3;}
       }else if(dodge){
         f=1+ev*(s*forward*12-lateral*6);r=s*11+sway-ev*lateral*6;h+=ev*(7-s*lateral*4);
       }
       if(readyCarry&&!joined&&(s>0||dual)){
         f=7+push-s*step*2;r=10*s;h=24-sink+step*s;
+        h+=(dual?5:7)*combat;
+        f-=ev*4*combat;h+=ev*2*combat;
+        if(dy>.5){
+          f+=7*combat;
+          // Na vista frontal, manter a mão direita fora do eixo do rosto.
+          r+=(dx>.5?-4:2)*combat*s;
+        }
       }
       if(s===1&&(overhead||highGuard)){
         f=push+4+(dy>0?-10:3)*rise+11*sweep;
@@ -295,8 +331,10 @@ const Piloto = (() => {
       }
       return {s,roll,foot,knee,thigh,shoulder,hand,elbow,socket,wrist,joint,near:shoulder[2]>=chest[2]};
     });
-    const angle=a+(readyCarry?.36:move?.yaw??(cut?arc:change?mix(-.9,.52,ready):.52));
-    const elevation=readyCarry?.53+.065*step:move?move.pitch:heavy?track([[0,.79],[.25,2.15],[.47,2.22],[.58,.86],[.65,-.12],[.74,-.37],[1,.79]],t):
+    // Abrir a lâmina para fora da silhueta nas três vistas de frente.
+    const carryYaw=dy>.5?mix(.36,dx>.5?-.55:dx<-.5?.62:1.32,combat):.36;
+    const angle=a+(readyCarry?carryYaw:move?.yaw??(cut?arc:change?mix(-.9,.52,ready):.52));
+    const elevation=readyCarry?mix(.53,style.pitch,combat)+.065*step-.18*ev*combat-.22*landing*weight:move?move.pitch:heavy?track([[0,.79],[.25,2.15],[.47,2.22],[.58,.86],[.65,-.12],[.74,-.37],[1,.79]],t):
       cut?track([[0,.79],[.2,.36],[.44,.05],[.64,-.08],[.82,.39],[1,.79]],t):.84;
     const blade=[cos(angle)*cos(elevation),sin(angle)*cos(elevation)*.55-sin(elevation),sin(angle)*cos(elevation)];
     if(overhead||highGuard){
@@ -347,15 +385,15 @@ const Piloto = (() => {
     if(shield&&!bow){
       const left=limbs.find(l=>l.s===-1);
       const brace=left.elbow.map((v,k)=>mix(v,left.hand[k],.65));
-      const turn=mix(1.34,.1,block);
-      const nx=cos(a-turn),ny=sin(a-turn);
+      const shieldAngle=mix(1.34-.34*combat,.1,block);
+      const nx=cos(a-shieldAngle),ny=sin(a-shieldAngle);
       const center=[round(brace[0]+nx*3),round(brace[1]+ny*1.65),brace[2]+ny*3];
       // Durante a guarda o suporte passa pelo plano do peito. Na marcha,
       // a profundidade de repouso evita saltos de camada no balanço do braço.
       const behind=guard?center[2]<chest[2]:sin(a-1.34)<0;
       buckler={center,brace,nx,ny,behind,inside:ny<-.2};
     }
-    return {overhead,highGuard,rise,sweep,stockGap,stockPitch,joined,gripDistance,dual,great,secondBlade,move,two,cross,bolt,kick,reload,shoulderAim,buckler,pickup,handCarry,gripPhase,shift,recoil,i,dx,dy,t,point,hip,chest,head,limbs,blade,bow,armed,ready,change,draw,
+    return {overhead,highGuard,rise,sweep,stockGap,stockPitch,joined,gripDistance,dual,great,secondBlade,move,two,cross,bolt:bolt||stockCarry,kick,reload,shoulderAim,buckler,pickup,handCarry,gripPhase,shift,recoil,i,dx,dy,t,point,hip,chest,head,limbs,blade,bow,armed,ready,change,draw,
       raised,pull,release,hit,step,block,ev,phase,shield:shield&&!bow,cut,walk,idle,heavy,shot,aim,back:dy<-.1};
   }
   // Comprimento no atlas, compartilhado pelo desenho e pelo rastro do golpe.

@@ -73,7 +73,7 @@ function members(s){
    if(!m.gear||m.choice!==choice){
      m.choice=choice;
      m.gear=choice||(typeof ElencoArticulado!=='undefined'?create(m.key).defaults:{id:'weapon_'+(pilots[m.key]?.[2]||'sword_iron'),shield:pilots[m.key]?.[6]||''});
-     m.attack=null;m.actor=null;
+     m.attack=null;m.actor=null;m.lastCombat=-Infinity;
    }
  }
  return state.list;
@@ -116,6 +116,7 @@ function intercept(s,damage){
  if(Math.hypot((m.x-s.x)*3072,(m.y-s.y)*2048)>105)return damage;
  const ratio=(m.gear.shield?.includes('tower') ? .5 : m.gear.shield ? .4 : .15)+.1*training(s,m);
  if(damage*ratio<1)return damage;
+ m.lastCombat=s.adv.clock;
  s.adv.partyOrder.blocks--;
  return Math.ceil(damage*(1-ratio));
 }
@@ -142,6 +143,8 @@ function advance(s,dt,scale,pass,battle){
    const priority=foe=>focus&&foe.id===s.adv.partyOrder.target?3:focus&&foe.boss?2:foe.id===s.adv.target?1:0;
    const target=battle&&command&&!command.stunned&&active!=='retreat'&&battle.foes.filter(e=>e.hp>0&&dist(s,e)<(protect?65:165)&&dist(m,e)<190&&battle.visible(m,e))
      .sort((a,b)=>priority(b)-priority(a)||dist(m,a)-dist(m,b))[0];
+   // Apenas os sinais do próprio aliado renovam a pose, inclusive durante a recuperação.
+   if(target||m.attack)m.lastCombat=clock;
    if(target&&role==='healing'&&battle.heal&&clock>=(s.adv.partyHealReady||0)&&battle.heal(.05+.04*skill)){
      s.adv.partyHealReady=clock+14;report='Apoio · cura do companheiro';
    }
@@ -226,6 +229,7 @@ function draw(ctx,m,x,y,scale,img,time){
  const phase=m.attack?Math.min(1,(time-m.attack.start)/(m.attack.end-m.attack.start)):m.walk?m.stride/38%1:time/1.8%1;
  if(!surface)surface=Object.assign(document.createElement('canvas'),{width:400,height:320});
  const c=surface.getContext('2d'),opt=equipped(c,a,dir,action,null);
+ if(!m.attack)opt.readiness=GestosEquipados.readiness(m.lastCombat+GestosEquipados.storeAfter-time);
  const frames=Piloto.frames(action,opt.id),frame=Math.max(0,Math.min(frames-1,Math.floor(phase*frames)));
  const z=body.height*scale/66,k=z*body.width;
  Object.assign(opt,{sparkTime:time,worldX:x/k,worldY:y/z});

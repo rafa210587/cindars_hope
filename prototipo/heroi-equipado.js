@@ -52,9 +52,19 @@ globalThis.HeroiEquipado=(()=>{
         opt.dir=input.aim||opt.dir;
       }
     }
-    if((mode==='idle'||mode==='walk')&&!opt.empty){
-      if(left>0)opt.inHand=true;
-      else if(left>-.4){mode='store';phase=-left/.4;}
+    const movingAway=!!Piloto.evasions?.[mode];
+    if((mode==='idle'||mode==='walk'||movingAway)&&!opt.empty){
+      if(left>0){
+        opt.inHand=true;
+        opt.readiness=GestosEquipados.readiness(left);
+      }
+      else if(left>-.4&&!movingAway){mode='store';phase=-left/.4;}
+    }
+    if(input.jumpPhase!=null&&(mode==='idle'||mode==='walk')){
+      const u=Math.max(0,Math.min(1,(input.jumpPhase-.16)/.66));
+      opt.air=4*u*(1-u);
+      opt.crouch=u===0?input.jumpPhase/.16:u===1?(1-input.jumpPhase)/.18:1-Math.min(1,opt.air*3);
+      opt.lift=opt.air*24;
     }
     opt.action=mode;
     const n=Piloto.frames(mode,opt.id);

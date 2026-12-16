@@ -266,7 +266,10 @@
   function atores(actors,inCamera,t){
     objects.forEach(([x,y,w,h],i)=>{
       if(!inCamera(x*S,y*S,h+38))return;
-      actors.push({x:x*S,y:y*S,height:h,draw(g){
+      // A sombra ultrapassa o apoio da bancada e do forno. O pé do jogador
+      // em y=490 já está na frente dos dois, fora dos sólidos do quintal.
+      const apoio=i===4?487:i===5?488:y;
+      actors.push({x:x*S,y:y*S,depthY:apoio*S,height:h,draw(g){
         const tick=i===1||i===5||i===6?Math.floor(t*12):0;
         if(sprites[i]?.tick!==tick){
           const c=layers[i],k=c.getContext('2d');

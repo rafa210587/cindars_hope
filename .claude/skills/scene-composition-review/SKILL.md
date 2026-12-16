@@ -10,6 +10,8 @@ This is an audit, not authorization to edit art, regenerate scenes or start paid
 
 ## Evidence before judgment
 
+Apply **Projeção isométrica do mundo** in `AGENTS.md`. Compare projected ground axes, visible faces and contact points at gameplay scale. Flag a frontal interior that conflicts with its building, even if its walkable routes pass.
+
 - Generate only one comparative evidence capture for a scene with approved keyart; overwrite
   it on rerun in the stable spec folder. Otherwise inspect existing images or live scene state.
   Open the exact latest result and approved reference when available. Identify revision,

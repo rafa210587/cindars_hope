@@ -113,12 +113,14 @@ module.exports=async({evaluate,press,walk,sleep,scene,c,click})=>{
   }
   return;
  }
- if(parte==='cidade'){
+ if(parte==='cidade'||parte==='estrada'){
   await sleep(8800);await evaluate("document.querySelector('#start').click()");await marca('intro');
   await sleep(5750);await press('Escape','Escape');await marca('fazenda');await sleep(1300);
   await passo('a',1230);await passo('w',930);await passo('d',760);
   await marca('estrada');await rota('>town',22500);await sleep(700);
-  await marca('chegada');if(await evaluate("live.scene==='town'"))await rota('market',17500);
+  await marca('chegada');
+  if(parte==='estrada')return;
+  if(await evaluate("live.scene==='town'"))await rota('market',17500);
   for(const [i,x,y,alvo,outro] of [[0,634,404,'quests','market'],[1,490,398,'companions','shrine'],[2,712,406,'services','market'],[3,635,402,'quests','>farm']]){
    await abrir('cidade'+i,3+i*28,x,y,i===2?16:11);
    await rota(alvo,10800);await rota(outro,12500);

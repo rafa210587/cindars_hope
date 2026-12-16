@@ -29,11 +29,24 @@
     ['Prison','Prisão',921,188,14,29,226,true],
     ['GateKeeper','Posto da guarda',653,704,18,25,741]
   ];
+  // Vão desenhado em cada fachada independente. Inclui os anexos e o nível do piso.
+  const vaos={
+    'Registry':[807,183,20,37], 'Prison':[915,183,20,37], 'Chamber':[856,177,30,43],
+    'Temple':[387,170,26,45], 'Archive':[317,187,12,24],
+    'MarketHall':[336,305,11,20],
+    'Workshop':[984,360,15,24], 'Blacksmith':[1095,348,21,33],
+    'Residential_3':[856,547,13,23], 'Dagna':[904,540,20,30],
+    'Residential_4':[698,530,11,21], 'Manor':[734,527,14,24],
+    'Pip':[464,540,15,28],
+    'CarvalhoTorto':[145,345,13,28],
+    'Inn':[183,341,13,27],
+  };
   // O marco fica na calçada original. A folha cresce para cima a partir da soleira.
   const entries = rows.map(([id,label,x,y,w,h,sidewalk,inset])=>{
+    const opening=vaos[id]||[x,y+1,w,h];
     const original=id==='Fishery';
     const passageHeight=original?h:Math.max(h,37),passageWidth=original?w:Math.max(w,Math.round(w*passageHeight/h),19);
-    return {id,label,x:(x+w/2)/1250,y:sidewalk/833,inset:!!inset,
+    return {id,label,opening,x:(x+w/2)/1250,y:sidewalk/833,inset:!!inset,
       leaf:[x+(w-passageWidth)/2,y+h-passageHeight,passageWidth,passageHeight],
       source:inset?[181,344,17,28]:[x,y,w,h]};
   });
@@ -43,12 +56,15 @@
     // A base vai até o pé desenhado da fachada. A margem da sola mantém o
     // personagem à frente da folha fechada, inclusive nas portas de anexo.
     // Templo e peixaria usam o patamar e o cais como planos de desenho próprios.
-    [299,163,484,209],[790,168,946,223],[112,315,212,372],
+    [299,163,484,209],[366,209,438,214],
+    [790,168,946,223],[946,191,973,218],
+    [112,315,212,372],[97,347,112,369],[212,338,224,367],
     // A ala oeste do mercado é recuada e deixa livre a ronda de Yael.
-    [311,308,352,326],[327,326,352,331],
+    [301,308,352,326],[327,326,352,331],
     // Paredes das oficinas novas: o forno e a estufa ocupam as alas laterais.
-    [398,345,492,377],[795,365,904,416],[970,334,1005,387],[1050,333,1145,387],
-    [443,520,494,567],[544,525,608,572],[682,502,766,551],[842,526,934,570],
+    [398,345,492,377],[795,365,904,416],[904,368,917,405],
+    [959,350,970,376],[970,334,1005,387],[1005,339,1050,384],[1050,333,1145,387],
+    [443,520,494,567],[544,525,608,572],[682,502,766,551],[842,526,940,570],[940,526,957,559],
     [978,494,1026,541],[1074,511,1134,559],[224,508,273,562],[692,611,756,664],
     [902,625,959,676],
     // Fundos das duas jardineiras de Dagna. O caminho passa diante das bordas.
@@ -76,7 +92,8 @@
     azul:[[264,374],[305,361],[311,366],[311,380],[281,392],[264,385]],
     verde:[[337,385],[377,374],[388,380],[388,397],[368,406],[349,410],[334,404]],
     vermelha:[[226,419],[248,410],[272,418],[273,435],[249,442],[225,433]],
-    dupla:[[346,439],[394,422],[410,424],[422,418],[423,433],[403,445],[370,459],[346,452]]
+    paes:[[347,448],[367,438],[382,448],[362,458]],
+    rubi:[[394,437],[407,427],[421,434],[408,444]]
   };
   const stalls=Object.values(stallFootprints);
   const flowerBed=[[304,464],[309,451],[322,447],[340,444],[352,448],[363,459],[362,469],[334,471],[315,469]];

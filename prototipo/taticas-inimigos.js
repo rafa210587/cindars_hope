@@ -187,6 +187,22 @@
     if(other.length)next.other=other;
     return next;
   }
+  // Quem chega por trás abre um flanco em vez de empurrar quem já está
+  // atacando. O produto vetorial escolhe a lateral mais próxima em pixels.
+  function flancoLivre(e,group,hero,W,H,side){
+    const dx=(hero.x-e.x)*W,dy=(hero.y-e.y)*H,d=Math.hypot(dx,dy);
+    if(!d)return 0;
+    let turn=0,nearest=54;
+    for(const ally of group){
+      if(ally===e||ally.sealed||ally.hp<=0)continue;
+      const x=(ally.x-e.x)*W,y=(ally.y-e.y)*H;
+      const ahead=(x*dx+y*dy)/d,offset=(y*dx-x*dy)/d;
+      if(!(ahead>0&&ahead<d&&ahead<nearest)||Math.abs(offset)>=(ally.boss?38:26))continue;
+      nearest=ahead;
+      turn=Math.abs(offset)<1?side:-Math.sign(offset);
+    }
+    return turn;
+  }
   // A ordem estável evita a troca de lado quando dois aliados se cruzam.
   // O defensor intercepta a aproximação ao conjurador e os flancos se revezam.
   function formation(e,group,hero,catalog,clock,range,ranged,base,W,H){
@@ -257,7 +273,7 @@
     for(const foe of enemies)if(foe.hp>0&&!foe.sealed&&/-add\d+-\d+$/.test(foe.id))free--;
     return Math.max(0,free);
   }
-  const api={leitura,interceptar,observar,parado,vaivem,antecipar,intervalo,formation,speed,resistance,role,tactics,intent,choose,vitality,power,armor,recovery,addDot,
+  const api={leitura,interceptar,observar,parado,vaivem,antecipar,intervalo,formation,flancoLivre,speed,resistance,role,tactics,intent,choose,vitality,power,armor,recovery,addDot,
     focusMask,breakFocus,armorScale,summonRoom};
   globalThis.TaticasInimigos=api;
   if(typeof module!=='undefined')module.exports=api;

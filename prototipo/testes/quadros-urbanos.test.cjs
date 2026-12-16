@@ -1,6 +1,24 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const vm=require('node:vm'),fs=require('node:fs');
+test('jardins da cidade recolhem girassóis no inverno, trocam o solo e voltam na primavera',()=>{
+  const layers=[],env=vm.createContext({
+    document:{createElement:()=>({getContext:()=>({translate(){}})})},
+    ModulosCenario:{brush:()=>({box(){},shade(){},line(){},stone(){}})}
+  });
+  for(const id of ['atmosfera-rural','bairro-curral'])
+    vm.runInContext(fs.readFileSync(require.resolve('../'+id),'utf8'),env);
+  const g={save(){},restore(){},translate(){},scale(){},drawImage:cv=>layers.push(cv)};
+  for(const jardim of ['jardim-do-solar','jardim-de-girassois']){
+    layers.length=0;
+    for(const day of [84,85,113])for(const parte of ['terra','girassol-01'])
+      env.BairroCurral.jardim(g,{id:jardim+'-'+parte,x:0,y:0,w:73,h:41},{day});
+    assert.equal(layers.length,5);
+    assert.notEqual(layers[2],layers[0]);
+    assert.equal(layers[3],layers[0]);
+    assert.equal(layers[4],layers[1]);
+  }
+});
 test('pose repetida continua se deslocando, roupa e animação invalidam o desenho',()=>{
   const paints=[],positions=[];
   const scene=vm.createContext({

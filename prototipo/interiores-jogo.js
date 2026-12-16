@@ -92,8 +92,9 @@
     g.restore();
   }
   function scene(address,geometry){
-    if(current?.address!==address){
-      current={address,room:OficinaInteriores.runtime(address,geometry),images:new Map()};
+    const versao=globalThis.MoveisCidade?.versao;
+    if(current?.address!==address||current.versao!==versao){
+      current={address,versao,room:OficinaInteriores.runtime(address,geometry),images:new Map()};
     }
     return current;
   }
@@ -177,6 +178,26 @@
     g.restore();
   }
   function partition(g,address,geo,w){
+    const iso=globalThis.ProjecaoInteriores?.planta(geo);
+    g.save();
+    if(iso&&w.top!=null){
+      // O segmento acompanha a profundidade. A altura é vertical na tela.
+      const a=iso.ponto(w.x1,w.top),b=iso.ponto(w.x1,w.y),x=w.x1,y=w.top;
+      iso.emPe(g,x,y);
+      const dx=b.x-a.x,dy=b.y-a.y,h=w.stone?31:21;
+      function face(color,points){
+        g.fillStyle=color;g.beginPath();
+        for(const [u,v] of points)g.lineTo(x+u,y+v);
+        g.closePath();g.fill();
+      }
+      face(w.stone?'#544a42':'#674126',[[0,0],[dx,dy],[dx,dy-h],[0,-h]]);
+      face(w.stone?'#9d8871':'#995828',[[8,0],[dx+8,dy],[dx+8,dy-h],[8,-h]]);
+      face(w.stone?'#493a32':'#59311c',[[dx,dy],[dx+8,dy],[dx+8,dy-h],[dx,dy-h]]);
+      face(w.stone?'#c7b08e':'#e8a95d',[[0,-h],[8,-h],[dx+8,dy-h],[dx,dy-h]]);
+      g.fillStyle='#42291f';g.fillRect(x+dx,y+dy-h,8,2);
+      g.restore();return;
+    }
+    if(w.top==null)iso?.parede(g,w.y);
     layer(g,scene(address,geo),w,w.x1-14,(w.top??w.y)-86,w.x2+14,w.y+39,(art,c)=>{
       art.partition(w);
       const cloth=weaves[address];
@@ -194,9 +215,10 @@
       if(address==='House_MarketHall'&&row===108&&(fromLeft===0||fromLeft===296))
         standard(c,fromLeft?w.x1+38:w.x2-38,w.y,cloth);
     });
+    g.restore();
   }
   function item(g,view,p,t){
-    if(p.sprite==='forge'||p.sprite==='fireplace'||p.name==='Station_Alchemy'){
+    if(p.name==='Station_Forge'||p.name==='oven'||p.sprite==='forge'||p.sprite==='fireplace'||p.name==='Station_Alchemy'){
       OficinaInteriores.artist(g,view.room,t).furnishing(p);
       return;
     }
@@ -207,7 +229,9 @@
     });
   }
   function furniture(g,address,geo,p,t){
-    item(g,scene(address,geo),p,t);
+    const view=scene(address,geo);
+    item(g,view,p,motion?.matches?0:t);
+    if(globalThis.MoveisCidade?.pronto(view.room,p))return;
     if(address==='House_Blacksmith'||address==='House_MarketHall')mark(g,p,motion?.matches?0:t);
   }
   function quilt(g,address,geo,p){

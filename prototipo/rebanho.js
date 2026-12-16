@@ -169,7 +169,8 @@
           b.tx=b.x;b.ty=b.y;b.follow=false;b.action='rest';b.until=Infinity;b.arrive=t;
         }else if(inCoop(key)||key==='pig'||!s.village.paddock||!pastureWalk(b,s,t,profile)){
           decide(b,key,pet,s,flock,t,birds);
-          const reserved=entries.some(e=>e.b!==b&&Math.abs(e.b.tx-b.tx)<(inCoop(key)?10:22)&&Math.abs(e.b.ty-b.ty)<(inCoop(key)?6:11));
+          const bird=inCoop(key);
+          const reserved=entries.some(e=>e.b!==b&&Math.hypot((e.b.tx-b.tx)/(bird?14:32),(e.b.ty-b.ty)/(bird?9:17))<1);
           if(reserved){b.tx=b.x;b.ty=b.y;b.until=t+profile.pause;}
         }
       }
@@ -180,7 +181,10 @@
       const pose={x:b.x*1536/1500,y:b.y*1024/1000,dx:b.dx,dy:0,moving,distance:b.distance,
         leg:1,sinceStop:Math.max(0,t-(b.arrive??t)),untilMove:b.until-t};
       const height=Math.round(profile.height*(young ? .72 : 1)*(b.crowded?(inCoop(key)?.64:.83):inCoop(key)&&birds>2?.85:1));
-      return {...body(key,'animal',pose,height,t+b.phase),bodyId:id,dx:!moving&&b.action==='drink'?1:b.dx,young,
+      // Raios na escala lógica do mapa, antes do zoom. O corpo cede espaço
+      // ao jogador mesmo quando o alvo de pastejo fica atrás de outro animal.
+      const bird=inCoop(key),rx=height*(bird?.27:.40),ry=height*(bird?.17:.21);
+      return {...body(key,'animal',pose,height,t+b.phase),rx,ry,bodyId:id,dx:!moving&&b.action==='drink'?1:b.dx,young,
         uid:pet.uid,focused:!!pet.uid&&s.village.husbandry?.focus===pet.uid,affection:pet.affection,tired:pet.tired,
         wool:key==='sheep'?(pet.stock?2:Math.min(2,pet.days||0)):undefined,
         lunarMood:mood,behavior:moving?(b.follow?'follow':'walk'):b.action};
@@ -197,7 +201,7 @@
       else if(phase<5)behavior=a.key==='cow'?'chew':a.key==='sheep'?'rest':'look';
       else behavior='rest';
     }
-    return {...a,x,y,dx,behavior,activity:'sleep',moving:false,frame:17,flip:dx<0,
+    return {...a,x,y,dx,rx:undefined,ry:undefined,behavior,activity:'sleep',moving:false,frame:17,flip:dx<0,
       height:Math.round(a.height*(inCoop(a.key)?1.48:pair ? .89 : 1.32))};
   }
   const api={field,shelter,occupied};

@@ -402,7 +402,7 @@
     const ry=(a.boss?8:a.type?5:4)+(b.boss?8:b.type?5:4);
     return (((a.x-b.x)*W*escala)/rx)**2+(((a.y-b.y)*H*escala)/ry)**2>=1;
   }
-  function move(body,x,y,nodes,others=[]){
+  function move(body,x,y,nodes,others=[],approach=null){
     let px=clamp(body.x,.067,.946),py=clamp(body.y,.13,.918);
     const dx=clamp(x,.067,.946)-px,dy=clamp(y,.13,.918)-py;
     // Um save anterior pode ter uma criatura parada entre as rodas ou sobre um veio.
@@ -425,8 +425,8 @@
     }
     const steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx)*W,Math.abs(dy)*H)*escala/4));
     for(let i=0;i<steps;i++){
-      if(allowed(px+dx/steps,py))px+=dx/steps;
-      if(allowed(px,py+dy/steps))py+=dy/steps;
+      if(allowed(px+dx/steps,py)&&(!approach||approach(px+dx/steps,py,px,py)))px+=dx/steps;
+      if(allowed(px,py+dy/steps)&&(!approach||approach(px,py+dy/steps,px,py)))py+=dy/steps;
     }
     body.x=clamp(px,.067,.946);body.y=clamp(py,.13,.918);
   }

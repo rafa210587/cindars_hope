@@ -3,7 +3,8 @@
 function measure(A,D,id){
   const s={scene:'cave',day:1,hour:9,gold:100,hp:20,energy:100,mana:100,level:1,xp:0,x:.5,y:.6,bag:{}};
   A.init(s);const a=s.adv,d=D.spells[id];
-  const e={id:'bat',type:'enemy_cave_bat',hp:200,maxHp:200,x:.505,y:.60,phase:1,next:9999};
+  // Medir a conjuração sem que o alvo saia lateralmente do cone já apontado.
+  const e={id:'bat',type:'enemy_cave_bat',hp:200,maxHp:200,x:.505,y:.60,phase:1,next:9999,distracted:9999};
   a.visited['1-1']={depth:1,layout:1,enemies:[e],nodes:[],sites:[],trap:false,
     terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
   a.grimoire.push(id);a.spell=id;a.grace=30;

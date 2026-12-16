@@ -2,6 +2,27 @@
 (() => {
   'use strict';
   const W = 1536, H = 1024;
+  // A caixa e a silhueta usam o mesmo espaço local da placa, inclusive com zoom.
+  function placaLivre(camera,x,y,k,width,top,heroi,pessoas=[],escala=1){
+    const left=(camera.left-x)/k+5,right=(camera.right-x)/k-5;
+    if(width>right-left)return null;
+    const cx=Math.max(left+width/2,Math.min(right-width/2,0));
+    const px=(heroi.x-x)/k,py=(heroi.y-y)/k,head=py-heroi.height/k;
+    for(const dy of [top,head-26,py+9]){
+      if(y+dy*k<camera.top+3||y+(dy+19)*k>camera.bottom-3)continue;
+      if(Math.abs(px-cx)<width/2+18&&dy+19>head-5&&dy<py+5)continue;
+      // Atrás do balcão, o atendente também precisa ficar visível.
+      if(pessoas.some(p=>p.kind==='npc'&&Math.abs(p.x-x-cx*k)<width*k/2+16*escala&&
+        y+dy*k<p.y+3*escala&&y+(dy+19)*k>p.y-(p.height+4)*escala))continue;
+      return {cx,dy};
+    }
+    return null;
+  }
+  function opacidadeFrente(dx,dy,raio,altura){
+    if(dy<0)return 1;
+    const margem=Math.min(raio+10-Math.abs(dx),altura+4-dy);
+    return 1-.84*Math.max(0,Math.min(1,margem/12));
+  }
   const urban=globalThis.InterioresUrbanos||require('./interiores-urbanos.js');
   const bodies=globalThis.CorposMundo||require('./corpos-mundo.js');
   const pixels=p=>({x:p.x*W,y:p.y*H});
@@ -38,7 +59,7 @@
   const townDoors=globalThis.EnderecosCidade||require('./enderecos-cidade.js');
   const places = {
     farm: points([
-      ['plots','Canteiros',625/1500,.362], ['animals','Posto dos animais',.450,.555],
+      ['plots','Canteiros',625/1500,.362], ['animals','Posto dos animais',farmVisual.posto.x/1500,(farmVisual.posto.y+4)/1000],
       ['water','Píer de pesca',.663,.646], ['chest','Baú da fazenda',.612,.391],
       ['workshop','Bancada e forja',.705,.493], ['bed','Casa da fazenda',.685,.332],
       ['shipping','Caixa de remessas',.779,.403], ['forest','Bosque de coleta',.275,.539], ['visitors','Visitantes',.62,.339],
@@ -165,7 +186,7 @@
   const townSolids=[...townDoors.bases,
     [608,37,617,59],[645,37,654,59], // ombreiras da mina norte
     [948,397,980,408], // caixa da carroça, acima dos eixos e das hastes
-    [924,345,953,358],[1035,217,1066,232], // caixotes de rua
+    [1035,217,1066,232], // caixote junto à câmara
     [1049,415,1065,420],[994,416,1006,423] // bigorna e cepo
   ];
   const piecesDB=globalThis.CidadeComponentes||require('./cidade-componentes.js');
@@ -858,6 +879,10 @@
       return clearPassage('town',a,b);
     }
     if(s.scene!=='interior')return true;
+    if(b.area==='leave'){
+      const g=interiorGeo(s);
+      return Math.abs(a.x*W-W/2)<=g.threshold/2&&Math.abs(a.y*H-g.frame.b)<=28;
+    }
     const length=dist(a,b);
     for(let i=1;i<length;i+=4){
       const f=i/length,x=(a.x+(b.x-a.x)*f)*W,y=(a.y+(b.y-a.y)*f)*H;
@@ -999,7 +1024,7 @@
   }
   function cityPieces(s,cam,t,options){
     const actors=CidadeComponentes.atores(cam,img,{...options,modular:!!globalThis.SoloCidade});
-    globalThis.MobiliarioVaalara?.compose?.(actors,t,cam,options?.ocultos);
+    globalThis.MobiliarioVaalara?.compose?.(actors,t,cam,options?.ocultos,s);
     globalThis.DetalhesUrbanos?.adicionar(actors,cam);
     const uprights=[];
     if(globalThis.BairroCurral?.piso)uprights.push({y:-10*H/833,draw:BairroCurral.piso});
@@ -1011,7 +1036,7 @@
       const draw=actor.draw,record=actor.componente;
 
       if(globalThis.BairroCurral&&(record.id.startsWith('jardim-do-solar-')||record.id.startsWith('jardim-de-girassois-'))){
-        actor.draw=ctx=>BairroCurral.jardim(ctx,record);
+        actor.draw=ctx=>BairroCurral.jardim(ctx,record,s);
         continue;
       }
       const mata=globalThis.MataCidade?.aplicar(actor,t,s,cam);
@@ -1022,6 +1047,15 @@
       if(globalThis.PocoLampioes?.handles(record)){actor.draw=ctx=>PocoLampioes.draw(ctx,record,s.hour,t);continue;}
       if(record.tipo==='predio'&&record.id!=='predio-peixaria'&&record.id!=='portao-sul'){
         uprights.push({y:-5*H/833,componentId:record.id,draw(ctx){
+          if(actor.baseFachada){
+            ctx.save();ctx.scale(W/1250,H/833);ctx.lineJoin='round';ctx.lineCap='round';
+            ctx.beginPath();
+            for(const [x,y] of actor.baseFachada)ctx.lineTo(x,y-2);
+            for(const [width,color] of [[20,'#23161420'],[13,'#1e100f37'],[8,'#130e0a73']]){
+              ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();
+            }
+            ctx.restore();return;
+          }
           const x=(record.x+record.w*.535)*W/1250,y=(record.pe-7)*H/833;
           ctx.save();ctx.translate(x,y);ctx.scale(record.w*.64*W/1250,Math.min(27,record.h*.23)*H/833);
           const cor=ctx.createRadialGradient(0,0,0,0,0,1);
@@ -1126,7 +1160,7 @@
         const piece=actor.componente;
         if(piece.tipo==='porta')globalThis.BairroNorte?.patamar?.(ctx,piece);
         const render=globalThis.BairroResidencial?.pintor(piece.id);
-        if(actor.bancaModular)draw(ctx);
+        if(actor.bancaModular||actor.fachadaPropria)draw(ctx);
         else if(render)render(ctx,piece,draw,t,s);
         else AmbienteAnimado.townBody(ctx,piece,draw,t);
         AmbienteAnimado.townPiece(ctx,s,piece,null,t,draw,actor.bancaModular);
@@ -1161,6 +1195,9 @@
       if(x||y){farmPass=null;route=[];arrival=null;}
     }
     let stride=0,idleTime=0,fallenAt=null,slideX=0,slideY=0,dash=null,dashReadyAt=0,lastAim={x:0,y:1};
+    // O pulo altera só a pose. Posição, sombra e colisões ficam no piso.
+    let jumpStart=null;
+    const jumpDuration=.56;
     const on=(el,type,fn,options)=>{el.addEventListener(type,fn,options);events.push(()=>el.removeEventListener(type,fn,options));};
     function state(){return api.state();}
     let filling=null,impacto=null,naCasa=false;
@@ -1305,7 +1342,22 @@
     const cave=s=>{
       if(s.scene!=='cave'||!globalThis.Aventura)return null;
       const view=Aventura.view(s);
-      if(view.terrain?.mine)view.enemies=view.enemies.filter(e=>Aventura.sight(s,s,e));
+      if(view.terrain?.mine){
+        view.covered=[];
+        view.enemies=view.enemies.filter(e=>{
+          if(Aventura.sight(s,s,e))return true;
+          // A quina pode encobrir o pivô sem esconder os ombros. Só o desenho
+          // recebe esta silhueta, sem alvo, interação ou dano pela parede.
+          if(e.boss&&Math.hypot((e.x-s.x)*W,(e.y-s.y)*H)<90){
+            const edge=Math.min(14,EscalaCriaturas.altura(e.type)*.14);
+            if([[edge,0],[-edge,0],[0,edge],[0,-edge]].some(([dx,dy])=>{
+              const p={x:e.x+dx/W,y:e.y+dy/H};
+              return Aventura.sight(s,e,p)&&Aventura.sight(s,s,p);
+            }))view.covered.push(e);
+          }
+          return false;
+        });
+      }
       if(trackRun!==s.adv.run){tracks.clear();trackRun=s.adv.run;}
       const now=performance.now()/1000;
       view.enemies=view.enemies.map(e=>displayEnemy(s,e,now));
@@ -1605,7 +1657,8 @@
       const r=canvas.getBoundingClientRect();if(!camera||!r.width||!r.height)return null;
       const x=(event.clientX-r.left)*canvas.width/r.width/camera.scale+camera.left;
       const y=(event.clientY-r.top)*canvas.height/r.height/camera.scale+camera.top;
-      return {x:x/W,y:y/H};
+      const q=camera.projecao?.inversa(x,y);
+      return q?{x:q.x/W,y:q.y/H}:{x:x/W,y:y/H};
     }
     // O alvo fica em terreno livre, junto à base. A rota nunca termina dentro do vaso.
     function recipiente(s,pos){
@@ -1653,6 +1706,11 @@
           return spots.find(p=>p.area==='door:House_GateKeeper');
         const leaf=piecesDB.at(x,y);
         if(leaf?.tipo==='porta')return spots.find(p=>p.area==='door:House_'+leaf.enderecos[0]);
+      }
+      if(s.scene==='interior'&&camera?.projecao){
+        const pecas=globalThis.MoveisCidade?.pecas(s.house);
+        const alvo=camera.projecao.alvo(pos.x*W,pos.y*H,spots,pecas);
+        if(alvo)return alvo;
       }
       let best=null,d=Infinity;
       for(const p of spots){
@@ -1756,6 +1814,9 @@
       if(movement.has(k)){farmPass=null;keys.add(k);route=[];arrival=null;ev.preventDefault();}
       else if(k==='e'){ev.preventDefault();ev.stopImmediatePropagation();if(!ev.repeat&&!filling&&!tools?.begin(state(),dir,'key'))interact();}
       else if(k===' '&&!ev.repeat&&['farm','town'].includes(state()?.scene)){ev.preventDefault();startDash();}
+      else if(k==='b'&&!ev.repeat&&!ev.defaultPrevented&&!ev.target.isContentEditable&&jumpStart===null&&state()){
+        ev.preventDefault();jumpStart=performance.now()/1000;
+      }
     });
     on(window,'keyup',ev=>{
       const k=ev.key.toLowerCase();keys.delete(k);
@@ -1763,18 +1824,21 @@
     });
     on(window,'pointerup',ev=>{if(api.blocked())tools?.cancel();else if(ev.pointerType!=='touch')tools?.release(state(),'mouse');});
     on(window,'pointercancel',ev=>{if(ev.pointerType!=='touch')tools?.cancel();});
-    on(window,'blur',()=>{tools?.cancel();keys.clear();route=[];arrival=null;slideX=slideY=0;});
+    on(window,'blur',()=>{tools?.cancel();keys.clear();route=[];arrival=null;slideX=slideY=0;jumpStart=null;});
     function syncScene(s){
       if(s.scene==='farm'&&!s.village?.inGreenhouse&&farmVisual.room(s)==='greenhouse')
         farmVisual.enterGlass(s,s.village.glassRoom||0);
       const id=s.scene+'|'+(south.active(s)?'south':s.village?.inGreenhouse?'glass'+s.village.glassRoom:'')+'|'+(s.house||'')+'|'+(s.scene==='cave'?s.adv?.run+'-'+s.adv?.floor:anexos.dentro(s)?.id||'');
       const inside=s.scene==='farm'&&farmVisual.room(s)==='farmhouse';
       if(inside!==naCasa||sceneKey!==id||s!==stateRef){
-        farmPieces.sair(stateRef);impacto=null;naCasa=inside;
+        farmPieces.sair(stateRef);impacto=null;jumpStart=null;naCasa=inside;
       }
       if(sceneKey!==id||s!==stateRef){
         tools?.cancel();
+        const sceneAnterior=sceneKey?.split('|')[0];
         sceneKey=id;stateRef=s;crowd=bodies.criar(mapScale(s),s.scene==='town');occupants=[];obstacles=[];retryAfter=0;nearText=null;route=[];arrival=null;camera=null;hover=null;
+        if(s.scene==='interior')dir='up';
+        if(s.scene==='town'&&sceneAnterior==='interior')dir='down';
         if(s.scene==='cave'&&s.adv?.heading)dir=s.adv.heading;
         tracks.clear();stride=0;idleTime=0;fallenAt=null;slideX=slideY=0;if(fx?.id!=='travel')fx=null;
         const hasBody=s.scene==='cave'&&!s.adv.dead&&!s.adv.festivalMatch&&s.adv.corpse?.floor===s.adv.floor;
@@ -1857,7 +1921,7 @@
       if(s.scene==='town'&&s.village?.door&&input.dy<-.15){
         const id=s.village.door,entry=townDoors.byId[id.slice(6)];
         const target=places.town.find(p=>p.area==='door:'+id);
-        if(entry&&target&&Math.abs(s.x-target.x)*1250<=entry.leaf[2]/2+1&&
+        if(entry&&target&&Math.abs(s.x*1250-entry.opening[0]-entry.opening[2]/2)<=entry.opening[2]/2+1&&
           (s.y-target.y)*833<=5&&reachableInteraction(s,s,target)){
           route=[];arrival=null;activate(target);return;
         }
@@ -2006,7 +2070,7 @@
         y=height>=2*my?cy-height/2:clamp(y,cy-my,cy+my-height);
       }
       if(s.scene==='interior'){
-        const g=interiorGeo(s),[w,h]=g.layout.size,l=g.X(-w/2)-26,r=g.X(w/2)+26,top=g.Y(h/2)-84,bottom=g.Y(-h/2)+(closePortrait?126*resolution/scale:54);
+        const g=interiorGeo(s),[w,h]=g.layout.size,l=g.X(-w/2)-26,r=g.X(w/2)+26,top=g.Y(h/2)-84,bottom=g.frame.b+Math.max(54,(closePortrait?134:94)*resolution/scale);
         x=width>=r-l?(r+l-width)/2:clamp(x,l,r-width);
         const reveal=fishery?clamp((s.y*H-g.frame.b+195)/92,0,1):0;
         const visibleTop=top+reveal*108;
@@ -2016,11 +2080,18 @@
         const ww=1024*W/1500,hh=576*H/1000;
         x=width>=ww?(ww-width)/2:clamp(x,0,ww-width);y=height>=hh?(hh-height)/2:clamp(y,0,hh-height);
       }
+      const projecao=s.scene==='interior'&&globalThis.ProjecaoInteriores?.planta(interiorGeo(s));
+      if(projecao){
+        const {mx,my,largura,altura}=projecao,p=projecao.ponto(cx*W,cy*H);
+        const l=mx-largura/2-28,r=mx+largura/2+28,top=my-altura/2-87,bottom=my+altura/2+90;
+        x=width>=r-l?mx-width/2:clamp(p.x-width/2,l,r-width);
+        y=height>=bottom-top?(top+bottom-height)/2:clamp(p.y-height*.54,top,bottom-height);
+      }
       const lastX=camera?camera.left+(s.scene==='farm'?(camera.width-width)*.5:0):x;
       const lastY=camera?camera.top+(s.scene==='farm'?(camera.height-height)*.54:0):y;
       const snap=v=>texelW?Math.round(v*scale)/scale:v;
       const left=snap(lastX*(1-t)+x*t),top=snap(lastY*(1-t)+y*t);
-      return {left,top,right:left+width,bottom:top+height,scale,rawScale,width,height,portrait};
+      return {projecao,left,top,right:left+width,bottom:top+height,scale,rawScale,width,height,portrait};
     }
     function mark(p,selected,t){
       if(tools?.equipped()||p.area==='well'||p.outcrop)return;
@@ -2040,13 +2111,19 @@
         ctx.fillStyle=selected?'#fff1bc':p.area==='locked'?'#cd9990':p.counter?'#ffcf71':p.area==='residents'?'#a9d9ae':'#fde7a7';ctx.strokeStyle='#3a3527';ctx.lineWidth=1.6;
         ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(4,-3);ctx.lineTo(0,1);ctx.lineTo(-4,-3);ctx.closePath();ctx.fill();ctx.stroke();
       }
-      const labelNoBotao=p.area.startsWith('door:')&&!!state().village?.door||p.area==='battle'&&!p.enemy||camera.portrait&&!hover&&(p.stair||state().scene==='town'||(state().scene==='farm'&&p.area==='>town'));
+      const labelNoBotao=p.area.startsWith('door:')&&!hover||p.area==='battle'&&!p.enemy||camera.portrait&&!hover&&(p.stair||state().scene==='town'||(state().scene==='farm'&&p.area==='>town'));
       if(selected&&!labelNoBotao&&(state().scene!=='interior'||p.area!=='leave')&&!(state().scene==='farm'&&farmVisual.room(state()))){
         ctx.font='600 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
         const label=globalThis.Idioma?.texto(p.label)??p.label;
         const width=ctx.measureText(label).width+17,top=p.site?34:p.area.startsWith('door:')?-112:-58;
-        ctx.fillStyle='#17201ce5';ctx.fillRect(-width/2,top,width,19);
-        ctx.fillStyle='#fff2c7';ctx.fillText(label,0,top+9);
+        const s=state(),scale=mapScale(s);
+        const pos=placaLivre(camera,x,y-8/scale,k,width,top,{
+          x:s.x*W,y:s.y*H,height:(s.scene==='interior'?52:42)*actorScale(s)/scale
+        },occupants,actorScale(s)/scale);
+        if(pos){
+          ctx.fillStyle='#17201ce5';ctx.fillRect(pos.cx-width/2,pos.dy,width,19);
+          ctx.fillStyle='#fff2c7';ctx.fillText(label,pos.cx,pos.dy+9);
+        }
       }
       ctx.restore();
     }
@@ -2096,8 +2173,10 @@
       if(s.scene==='farm'&&s.village?.inGreenhouse)actors.push(...farmVisual.render(ctx,s,img,camera,drawSprite,t,near?.area==='plots'?near.index:null,field));
       else if(anexo)actors.push(...anexos.atores(anexo,drawSprite,img,s),...residents);
       else if(s.scene==='farm'&&!south.active(s)){
-        actors.push(...farmPieces.atores(camera,landscape,t,globalThis.ArvoresRurais?.hidden(s),globalThis.AtmosferaRural?.season?.(s.day),s),...rockActors(s,t));
-        if(s.village&&globalThis.ArvoresRurais)actors.push(...ArvoresRurais.actors(field,camera,landscape,t));
+        const externos=farmPieces.atores(camera,landscape,t,globalThis.ArvoresRurais?.hidden(s),globalThis.AtmosferaRural?.season?.(s.day),s);
+        externos.push(...rockActors(s,t));
+        if(s.village&&globalThis.ArvoresRurais)externos.push(...ArvoresRurais.actors(field,camera,landscape,t));
+        actors.push(...farmVisual.exteriores(s,externos));
         actors.push(...residents);
         actors.push(...farmVisual.render(ctx,s,landscape,camera,drawSprite,t,near?.area==='plots'?near.index:null,field));
       }else if(s.scene==='town'){
@@ -2174,7 +2253,7 @@
           if(site.kind==='treasure'){actors.push({x,y,draw:ctx=>art.treasure(ctx,site,x,y,t,v.terrain||s.adv)});continue;}
           if(!art)continue;
           const hit=v.effect,age=hit?(Date.now()-hit.at)/1000:1,contact=hit&&['crack','shatter'].includes(hit.kind)&&hit.tx===site.x&&hit.ty===site.y&&age<.52;
-          actors.push({x,y,draw:ctx=>{
+          actors.push({x,y,vista:site.kind==='vista',ossada:site.kind==='vista'&&site.band===5,draw:ctx=>{
             art.landmark(ctx,{...site,x:x+(contact?Math.sin(age*55)*2*(1-age/.52):0),y},t);
             if(contact)for(let i=0;i<8;i++){
               const u=age/.52,dx=Math.cos(i*2.4)*(10+i*2),dy=Math.sin(i*2.4)*6;
@@ -2199,6 +2278,7 @@
         }
         if(s.adv?.corpse?.floor===v.floor)add((s.adv.corpse.x??.36)*W,(s.adv.corpse.y??.70)*H,'chest_closed',36);
         for(const e of v.enemies)actors.push({x:e.x*W,y:e.y*H,e,height:EscalaCriaturas.altura(e.type)});
+        for(const e of v.covered||[])actors.push({x:e.x*W,y:e.y*H,e,covered:true,height:EscalaCriaturas.altura(e.type)});
       }
       const elapsed=fx?(t-fx.at/1000)*(fx.swingRate||1):Infinity;
       fallenAt=v?.dead?(fallenAt??t):null;
@@ -2220,26 +2300,49 @@
       const pose=player.pose({skill:fx?.skill,equipment:s.adv,weapon:(!s.adv?.charge&&fx?.weapon)||s.adv?.right,dir:facing,distance:stride,walking:walk,idleTime,action:recoiling?'hurt':action,age:recoiling?hit:showGuard?Math.min(.8,elapsed):elapsed,
         charge:charging?{age:s.adv.clock-charging.start,bow:!!s.adv.chargingSkill||globalThis.AventuraDados?.weapons?.[s.adv.right]?.type===4}:null,
         deadTime:fallenAt==null?null:t-fallenAt});
+      if(jumpStart!==null&&(t-jumpStart>=jumpDuration||pose.action||charging||braced||recoiling||
+        fallenAt!=null||dash||portal?.cross||south.riding(s)||fx?.recovery>elapsed))jumpStart=null;
+      const jumpPhase=jumpStart===null?null:Math.max(0,(t-jumpStart)/jumpDuration);
       const slide=atrasoVisual(elapsed);
       if(s.scene==='cave'&&s.village?.party?.length)for(const ally of GrupoCampanha.members(s))actors.push({ally,x:ally.x*W,y:ally.y*H,height:55});
       actors.push({x:(s.x+((fx?.x??s.x)-s.x)*slide)*W,y:(s.y+((fx?.y??s.y)-s.y)*slide)*H,pose,height:s.scene==='interior'?52:42,player:true});
       const escalaEfeitos=s.scene==='farm'||s.scene==='cave'?mapScale(s):1;
-      ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
-      globalThis.CombateAnimado?.drawGround?.(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos);
-      ctx.restore();
+      const heroi=actors.at(-1);
       for(const actor of actors.sort((a,b)=>(a.depthY??a.y)-(b.depthY??b.y))){
         const {x,y,key,height,frame,e}=actor;
         if(actor.wall){
           const wall=actor.wall;
-          if(wall.x2>=camera.left&&wall.x1<=camera.right){
+          if(camera.projecao||wall.x2>=camera.left&&wall.x1<=camera.right){
             if(globalThis.InterioresJogo)InterioresJogo.partition(ctx,s.house,interiorGeo(s),wall);
             else urban.wall(ctx,wall);
           }
           continue;
         }
+        const iso=camera.projecao;
+        if(iso){
+          ctx.save();
+          if(actor.draw&&!actor.furnishing)iso.parede(ctx,y);
+          else iso.emPe(ctx,x,y);
+        }
+        try{
         if(actor.draw){
           if(s.scene==='cave'){
             ctx.save();ctx.translate(x,y);ctx.scale(1/caveFloor.escala,1/caveFloor.escala);ctx.translate(-x,-y);
+            const dx=(x-heroi.x)*caveFloor.escala,dy=(y-heroi.y)*caveFloor.escala;
+            // A ossada só ocupa a metade inferior da célula do atlas.
+            const width=actor.vista?80:26,top=actor.ossada?76:actor.vista?132:54;
+            let opacity=opacidadeFrente(dx,dy,width,top);
+            for(const foe of v.enemies){
+              const fy=(y-foe.y*H)*caveFloor.escala,fx=(x-foe.x*W)*caveFloor.escala;
+              if(fy<0||fy>top+4||Math.abs(fx)>width+30)continue;
+              opacity=Math.min(opacity,Math.max(.28,opacidadeFrente(fx,fy,width+Math.min(20,EscalaCriaturas.altura(foe.type)*.2),top)));
+            }
+            ctx.globalAlpha*=opacity;
+            actor.draw(ctx);ctx.restore();
+          }else if(s.scene==='town'&&actor.componente&&height>20&&actor.depthY>=heroi.y){
+            const radius=actor.componente.w*W/2500;
+            ctx.save();
+            ctx.globalAlpha*=opacidadeFrente(x-heroi.x,actor.depthY-heroi.y,radius,height);
             actor.draw(ctx);ctx.restore();
           }else if(s.scene==='farm'&&y>=s.y*H&&(actor.componentId||actor.canopy)){
             // Só a vegetação à frente do herói perde opacidade. Mantém o tronco
@@ -2253,7 +2356,7 @@
           }else actor.draw(ctx);
           continue;
         }
-        if(x<visible.left-80||x>visible.right+80||y<camera.top-80||y>camera.bottom+height)continue;
+        if(!iso&&(x<visible.left-80||x>visible.right+80||y<camera.top-80||y>camera.bottom+height))continue;
         if(actor.worker){
           GrupoCampanha.drawWorker(ctx,actor,x,y,actorScale(s)/mapScale(s),img,t);
         }else if(actor.ally){
@@ -2263,10 +2366,12 @@
           // A colcha modular começa mais acima que no atlas. Alinhar só a pose ao travesseiro.
           const rest=actor.restAmount??1;
           const poseY=actor.bed&&globalThis.InterioresJogo?y+(actor.bed.height*.32-39)*rest:y;
-          if(actor.fade<1){ctx.save();ctx.globalAlpha*=actor.fade;}
+          const fade=actor.kind==='animal'?Math.min(actor.fade??1,opacidadeFrente(
+            (x-heroi.x)*mapScale(s),(y-heroi.y)*mapScale(s),height*.5,height)):actor.fade;
+          if(fade<1){ctx.save();ctx.globalAlpha*=fade;}
           const paint=()=>HabitantesAnimados.draw(ctx,{...actor,world:true,y:poseY,height:actor.height*actorScale(s)/mapScale(s)},img);
           if(actor.kind==='npc')composeSprite(ctx,paint);else paint();
-          if(actor.fade<1)ctx.restore();
+          if(fade<1)ctx.restore();
           if(actor.bed&&rest>.35){
             const bed=actor.bed;
             if(globalThis.InterioresJogo){InterioresJogo.quilt(ctx,s.house,interiorGeo(s),bed);continue;}
@@ -2275,9 +2380,10 @@
           }
         }else if(e){
           ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
+          if(actor.covered)ctx.globalAlpha*=.55;
           globalThis.CombateAnimado?.drawEnemy(ctx,s,v,t,e,x*escalaEfeitos,y*escalaEfeitos,height,W*escalaEfeitos,H*escalaEfeitos,atlas,enemyAttacks,drawSprite,shadow);
           ctx.restore();
-          if(e.boss&&e.hp>0&&!e.sealed&&globalThis.TaticasInimigos)drawGuard(s,e,x,y,height);
+          if(!actor.covered&&e.boss&&e.hp>0&&!e.sealed&&globalThis.TaticasInimigos)drawGuard(s,e,x,y,height);
         }else{
           if(actor.player){
             const h=height*actorScale(s)/mapScale(s),base=img('arte/personagem.png');
@@ -2301,9 +2407,8 @@
             const crossing=portal?.cross&&s.scene==='town';
             if(crossing){
               const f=Math.min(1,Math.max(0,(performance.now()-portal.cross)/210)),u=f*f*(3-2*f);
-              const entry=townDoors.byId[portal.p.area.slice(11)],leaf=entry.leaf;
-              const center=entry.id==='GateKeeper'?(guardDoor.x+guardDoor.w/2)/1250:entry.x;
-              ctx.save();ctx.translate((center-s.x)*W*u,((leaf[1]+leaf[3]-4)/833-s.y)*H*u);
+              const [x0,y0,w,h]=townDoors.byId[portal.p.area.slice(11)].opening;
+              ctx.save();ctx.translate(((x0+w/2)/1250-s.x)*W*u,((y0+h-4)/833-s.y)*H*u);
               ctx.globalAlpha*=1-u*u;
             }
             const rim=s.scene==='cave'&&globalThis.CombateAnimado?.heroRim?.(ctx,s,v,W*escalaEfeitos,H*escalaEfeitos);
@@ -2312,7 +2417,7 @@
             composeSprite(ctx,()=>{
               const shown=globalThis.HeroiEquipado?.draw(ctx,base,x,y,h,s.adv,{
                 world:true,rural:s.scene==='farm'||s.scene==='town'||s.scene==='interior',tool:fx?.tool,toolTier:s.village?.tools?.[fx?.tool||action]||0,onTip:tools?.tip,outcrop:fx?.id?.startsWith('v:outcrop:'),dir:facing,time:t,age:fx?t-fx.at/1000:Infinity,walking:walk,distance:stride,action,
-                aim:fx?.aimDir,before:fx?.before,freeDash:fx?.freeDash,guard:showGuard,recovery:fx?.recovery,
+                aim:fx?.aimDir,before:fx?.before,freeDash:fx?.freeDash,guard:showGuard,recovery:fx?.recovery,jumpPhase,
                 charge:charging?{age:s.adv.clock-charging.start}:null,dead:fallenAt!=null,deadTime:fallenAt==null?0:t-fallenAt,pose,skill:fx?.skill,unarmed
               });
               if(!shown)player.draw(ctx,base,x,y,h,actor.pose);
@@ -2334,8 +2439,11 @@
             if(s.scene==='interior')globalThis.AmbienteAnimado?.prop?.(ctx,key,x,y,height,t);
           }
         }
+        }finally{if(iso)ctx.restore();}
       }
       ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
+      // O contorno de perigo deve sobreviver a um baú ou a uma vista em primeiro plano.
+      globalThis.CombateAnimado?.drawGround?.(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos);
       globalThis.CombateAnimado?.drawEffects(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos,atlas,drawSprite);
       ctx.restore();
       // O desenho da folha da porta acompanha village.door na própria fachada.
@@ -2349,7 +2457,9 @@
       if(s.scene==='interior'){
         const light=ctx.createRadialGradient(W*.49,H*.45,60,W*.5,H*.45,620);
         light.addColorStop(0,'#f9cb7210');light.addColorStop(.7,'#51311a0f');light.addColorStop(1,'#24191b72');
-        ctx.fillStyle=light;ctx.fillRect(camera.left,camera.top,camera.width,camera.height);
+        ctx.fillStyle=light;
+        if(camera.projecao)ctx.fillRect(-512,-512,W+1024,H+1024);
+        else ctx.fillRect(camera.left,camera.top,camera.width,camera.height);
       }
       const sky=outdoors&&globalThis.AtmosferaRural;
       if(sky)sky.draw(ctx,s,camera,t);
@@ -2457,6 +2567,7 @@
         impacto=null;
       }
       const paused=blocked||!!impacto||!!filling||tools?.busy()||tools?.charging();
+      if(paused)jumpStart=null;
       // Uma rota longa não deve perder tempo a cada quadro lento. Testar colisão
       // a cada passo e encerrar assim que o jogador atingir a interação.
       const routeTime=s.scene==='farm'&&!paused&&route.length&&!globalThis.document?.hidden&&!wasBlocked
@@ -2490,6 +2601,11 @@
       // Só a área de desenho e a seleção de componentes urbanos seguem o divisor.
       const range=api.visibleRange?.();
       let visible=camera;
+      if(camera.projecao){
+        ctx.fillStyle='#191a16';ctx.fillRect(camera.left,camera.top,camera.width,camera.height);
+        camera.projecao.piso(ctx);
+        visible={...camera,left:-256,right:W+256};
+      }
       if(range){
         const [from,to]=range;
         if(from>=to)return;
@@ -2508,11 +2624,13 @@
       renderActors(s,v,now/1000,residents,near,visible);
       if(s.scene==='farm'&&!anexo&&!south.active(s)&&!inGlass)globalThis.GestosRurais?.wellSurface(ctx,now,!!filling);
       if(!anexo&&!inGlass)atmosphere(s,now/1000);
-      if(s.scene==='interior'&&s.house==='House_Fishery')urban.shopFront(ctx,interiorGeo(s),s.y*H,drawSprite,camera);
+      if(!camera.projecao&&s.scene==='interior'&&s.house==='House_Fishery')urban.shopFront(ctx,interiorGeo(s),s.y*H,drawSprite,camera);
       for(const p of points){
         if(p.waypoint)continue;
         const current=hover||near,selected=current?.area===p.area&&current.enemy===p.enemy&&current.node===p.node&&current.npc===p.npc&&dist(current,p)<16;
+        if(camera.projecao){ctx.save();camera.projecao.emPe(ctx,p.x*W,p.y*H);}
         mark(p,selected,now);
+        if(camera.projecao)ctx.restore();
       }
       if(route.length){
         const dst=route.at(-1);ctx.strokeStyle='#f4e2a6';ctx.lineWidth=1.5;
@@ -2570,7 +2688,8 @@
     const omit=new Set([...(hidden||[]),...(trees?.hidden(s)||[])]);
     if(south.active(s)){south.draw(ctx,s,t,cam,img);return;}
     const landscape=globalThis.AtmosferaRural?.images(s,img,hdFator)||img;
-    const actors=[...farmPieces.atores(cam,landscape,t,omit,globalThis.AtmosferaRural?.season?.(s.day),s),...rockActors(s,t),...(s.village&&trees?trees.actors(s,cam,landscape,t):[]),...farmVisual.render(ctx,s,landscape,cam,drawSprite,t)];
+    const externos=[...farmPieces.atores(cam,landscape,t,omit,globalThis.AtmosferaRural?.season?.(s.day),s),...rockActors(s,t),...(s.village&&trees?trees.actors(s,cam,landscape,t):[])];
+    const actors=[...farmVisual.exteriores(s,externos),...farmVisual.render(ctx,s,landscape,cam,drawSprite,t)];
     actors.sort((a,b)=>(a.depthY??a.y)-(b.depthY??b.y)).forEach(a=>a.draw(ctx));
   }
   function combatRoute(s,spots,navigation){
@@ -2609,5 +2728,5 @@
     ground(ctx,s.scene,s,cv);
   }
   globalThis.Mundo={mount,prepareRoomGrid,path,collision,combatRoute,interiorGeo,interiorClear,interiorSpots,townMap,farmMap,localMap,places};
-  if(typeof module!=='undefined')module.exports={places,collision,path,farmNav,navGrid:grid,interiorGeo,interiorClear,interiorSpots,extraPoses,figuranteNoPiso};
+  if(typeof module!=='undefined')module.exports={places,collision,path,farmNav,navGrid:grid,interiorGeo,interiorClear,interiorSpots,extraPoses,figuranteNoPiso,placaLivre,opacidadeFrente};
 })();

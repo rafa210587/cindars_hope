@@ -37,7 +37,15 @@
     const template=globalThis.ProgramaInteriores?.[house]?.template;
     const theme=palette(template,house),stone=civic.has(template);
     const depth=Math.max(5,Math.round(h*.34)),foot=y+h;
-    ctx.fillStyle='#302824';ctx.fillRect(x,y,w,h);
+    const oficina=house==='House_Workshop'||house==='House_Blacksmith';
+    ctx.fillStyle=oficina?'#190f12':'#302824';ctx.fillRect(x,y,w,h);
+    if(oficina){
+      const luz=ctx.createLinearGradient(0,y+h*.32,0,foot-depth);
+      luz.addColorStop(0,'#1a1012');luz.addColorStop(1,house==='House_Blacksmith'?'#b04b16':'#81421b');
+      ctx.fillStyle=luz;ctx.fillRect(x,y+h*.32,w,h*.68-depth);
+      ctx.fillStyle='#291818';ctx.fillRect(x,foot-depth-4,w*.45,5);
+      ctx.fillStyle='#ffc15b';ctx.fillRect(x+w*.68,foot-depth-7,1,3);
+    }
     // Faces internas do vão: a espessura da parede é visível dos dois lados.
     const jamb=Math.max(2,Math.round(w*.18));
     for(let i=0;i<jamb;i++){
@@ -55,10 +63,18 @@
     ctx.fillStyle='#201b1850';ctx.fillRect(x,foot-depth,w,2);
     ctx.fillStyle=theme.rug;ctx.fillRect(x+jamb+2,foot-depth+1,Math.max(2,w-2*jamb-4),2);
     ctx.fillStyle='#241d1a88';ctx.fillRect(x+jamb+2,foot-depth+1,Math.max(2,w-2*jamb-4),2);
+    if(oficina){
+      for(let j=0;j<depth-2;j+=2){
+        ctx.fillStyle=j%4?'#663b28':'#97562e';ctx.fillRect(x,foot-depth+j,w,2);
+        ctx.fillStyle='#3c211c';ctx.fillRect(x+w*.5-j*.22,foot-depth+j,1,2);
+        ctx.fillStyle='#ffaf4c88';ctx.fillRect(x+w*.58,foot-depth+j,w*.22,1);
+      }
+    }
     ctx.fillStyle=theme.cap;ctx.fillRect(x,foot-1,w,1);
   }
   // Conjuntos de assentos têm contato com as bordas da mesa e a circulação passa por fora.
   const plans={
+    'House_Blacksmith/forge':[[.2,.42],[.88,.37],[.23,.79],[.74,.78],[.50,.38]],
     'House_Fishery/workfront':[[.11,.36],[.89,.36],[.50,.36]],
     'House_Fishery/millwork':[[.14,.63],[.86,.63]],
     'House_Inn/salon':[[.24,.41],[.73,.39],[.62,.78],[.21,.44],[.27,.44],[.70,.42],[.76,.42],[.59,.81],[.65,.81],[.36,.78],[.86,.54]],

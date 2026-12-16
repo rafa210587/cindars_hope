@@ -76,7 +76,8 @@
     b.box('#fff3ad',-2,top+2,2,1);
   }
   function lampLight(g,p,hour,time){
-    const dusk=.42+.58*(hour>=17?Math.min(1,hour-17):Math.max(0,Math.min(1,7-hour)));
+    const dusk=Math.min(1,Math.max(0,hour-17,7-hour));
+    if(!dusk)return;
 
     const flame=.88+.08*Math.sin(time*3.1+p.x)+.04*Math.sin(time*7.6+p.y);
     const y=p.y-p.pe+8.8;
@@ -221,9 +222,24 @@
     cache.set(key,layer);return layer;
   }
   function draw(ctx,p,hour,time){
-    const {canvas,x,y}=sprite(p);
+
     ctx.save();ctx.scale(1536/1250,1024/833);
     ctx.translate(p.x+p.w/2,p.pe);
+    // A luz e a luminária ficam juntas, sem mover o apoio físico do mastro.
+    if(['poste-14','poste-15','poste-11','poste-pousada'].includes(p.id))ctx.scale(.83,.83);
+    if(p.tipo==='poste'&&globalThis.MoveisCidade){
+      const h=p.alturaLuz||Math.min(43,p.pe-p.y+1);
+      const par=h>=40;
+      if(MoveisCidade.rua(ctx,par?1:2,par?28:13,h)){
+        for(const side of par?[-1,1]:[0]){
+          ctx.save();ctx.translate(side*6.8,0);
+          lampLight(ctx,{x:p.x,y:-h*(par?(side<0 ? .59 : .68):.68)-8.8,pe:0},hour,time);
+          ctx.restore();
+        }
+        ctx.restore();return;
+      }
+    }
+    const {canvas,x,y}=sprite(p);
     ctx.imageSmoothingEnabled=true;
     ctx.drawImage(canvas,-x/density,-y/density,canvas.width/density,canvas.height/density);
     if(p.id===wellId){

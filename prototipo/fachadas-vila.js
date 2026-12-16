@@ -3,7 +3,6 @@
 (()=>{
   'use strict';
   const estilos={
-    'predio-padaria':{x:451,y:376,r:33,h:47,altura:39,prof:31,desvio:-15,telha:['#5c2711','#9c4015','#c55d16','#e78222','#ffc24c']},
     'predio-alquimia':{x:847,y:412,r:37,h:56,altura:36,prof:32,desvio:23,telha:['#101626','#152e4d','#194370','#275891','#608dbe']},
     'predio-pip':{x:471,y:568,r:32,h:40,altura:27,prof:18,desvio:-12,telha:['#431516','#6c2417','#9a341e','#b84b29','#f28b49']}
   };
@@ -12,7 +11,7 @@
     const cv=document.createElement('canvas'),g=cv.getContext('2d');
     cv.width=3*(p.w+14);cv.height=3*(p.h+16);
     const {x,y,r,h,altura,prof,desvio,telha}=est;
-    const forno=p.id==='predio-padaria',erva=p.id==='predio-alquimia';
+    const erva=p.id==='predio-alquimia';
     g.scale(3,3);g.translate(x-p.x+7,y-p.y+9);
     let seed=x*7;
     const rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
@@ -60,13 +59,6 @@
       rect(tinta,l,b-d*.5,w,1.3);rect('#391b10',a-.7,b-d,1.4,d);
       rect('#fff5b2',l+1,b-d+6,1.2,2);
       viga(l-3,b+2,l+w+3,b+2,2.8);
-    }
-    function cheminee(a,b){
-      for(let i=0;i<7;i++){
-        const d=i%2?5:7;
-        bloco(a,b+i*4,d,4.1);bloco(a+d,b+i*4,12-d,4.1);
-      }
-      bloco(a-1,b,14,5);oval(tinta,a+6,b,7,2.4);oval('#573326',a+6,b,5,1.4);
     }
     const lado=Math.sign(desvio),base=-h-altura;
     g.save();g.transform(lado,0,0,1,0,0);
@@ -120,36 +112,7 @@
       viga(s*9,-h+4,s*14,-h+10,2);
       for(const v of [-h+9,-13])bloco(s*r-2.6,v,5.2,4);
     }
-    if(forno){
-      rect('#38241a',-47,-78,13,52);
-      for(let j=0;j<8;j++)bloco(-46,-68+j*4,12,4.1);
-      cheminee(-46,-91);
-      for(let j=0;j<10;j++)bloco(-48,-50+j*5,15,5.2);
-      oval('#392017',-40,-14,11,14);
-      for(let j=0;j<9;j++){
-        g.save();g.translate(-40,-14);g.rotate((j-4)*Math.PI/9);
-        bloco(-2,-13,4,6);g.restore();
-      }
-      rect('#471710',-47,-14,14,7);
-      for(let j=-6;j<=6;j++){
-        const z=2+rnd(5)+6*(1-Math.abs(j)/6);
-        rect('#d8470b',-40+j,-8-z,1,z);rect('#ff9910',-40+j,-8-z*.65,1,z*.65);
-        rect('#fff58d',-40+j,-8-z*.37,1,z*.37);
-      }
-      for(let j=0;j<3;j++)bloco(-51+j*7,-8,7,4);
-      for(let j=0;j<4;j++)bloco(-51+j*5.5,-4,5.5,4);
-      viga(-11,-36,11,-36,3);
-      for(const s of [-1,1])viga(s*10,-36,s*10,-4,2);
-      viga(19,-57,48,-57,2.8);
-      for(const a of [27,44])risco('#37231c',1,[a,-58],[a,-49]);
-      rect(tinta,22,-52,27,19);rect('#a4672e',23,-51,25,17);rect('#482611',24,-50,23,15);
-      g.save();g.translate(35,-43);g.rotate(-.48);
-      oval('#c25b19',0,0,10,4.6);oval('#ffb94c',0,-1,9,3.6);
-      for(const a of [-4,0,4])risco('#fff0a1',1.6,[a-1,-3],[a+1,0]);
-      g.restore();
-      for(let i=0;i<3;i++)oval('#efac42',18+i*4,-10,2.6,3.4);
-      for(let i=0;i<3;i++)viga(14,-8+i*2,29,-8+i*2,1.4);
-    }else if(erva){
+    if(erva){
       for(let i=0;i<6;i++){
         const u=-15+i*5;
         rect('#31142d',u,-43,5,12);rect('#71378d',u+.3,-42,4.6,9);

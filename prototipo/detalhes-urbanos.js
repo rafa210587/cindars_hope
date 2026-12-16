@@ -274,7 +274,6 @@
       actors.push({componentId:id,componente:{id,tipo:'mobiliario'},modularUrbano:true,
         x:(x+w/2)*sx,y:pe*sy,height:h*sy,draw:layer(id,x,y,w,h,pintar)});
     }
-    incluir('caixote-alquimia',915,308,48,56,358,b=>caixote(b,true));
     incluir('caixote-camara',1027,182,48,56,232,b=>caixote(b,false));
     incluir('cerca-lenha',950,246,46,43,278,b=>{
       b.g.scale(2,2);

@@ -64,7 +64,11 @@ function duel(A,E,P,raw,mode){
   if(mode==='esquiva'||mode==='flecha-esquiva'){a.heading='up';command('dodge');}
   advance(.7);
   if(mode==='flecha-recarga'||mode==='flecha-9s'){
-    if(mode==='flecha-9s')advance(e.mirrorReflectReady-a.clock+.02);
+    if(mode==='flecha-9s'){
+      // Após o primeiro retorno, isolar a recarga dos ataques contra alvos parados.
+      e.next=e.pressureReady=a.clock+10;
+      advance(9-.7+.025);
+    }
     if(a.cooldowns.weapon>a.clock)advance(a.cooldowns.weapon-a.clock+.01);
     command('light');
   }
@@ -83,7 +87,8 @@ function verify(rows,assert){
   assert.ok(incoming(arrowGuard)<incoming(arrow));assert.equal(incoming(arrowDodge),0);
   assert.ok(cooldown.rows[1].enemyLoss>0&&cooldown.reflectRemaining>0);
   const [ready,area,miss]=rows.slice(8);
-  assert.equal(ready.rows[1].pending,'mirrorReturn');assert.equal(ready.rows[1].enemyLoss,0);
+  assert.ok(ready.rows[1].hp>0);assert.equal(ready.rows[1].pending,'mirrorReturn');assert.equal(ready.rows[1].enemyLoss,0);
+  assert.ok(Math.abs(ready.reflectRemaining-9)<1e-6);
   assert.ok(area.enemy<area.rows[1].enemy);assert.equal(area.events.length,0);
   assert.equal(miss.rows[2].count,2);assert.equal(miss.rows[2].enemyLoss,0);assert.equal(miss.events.length,0);
   const [flurry,block,leave]=rows.slice(11),hits=r=>r.events.filter(ev=>ev.kind==='impact'&&ev.target==='player');
@@ -99,6 +104,7 @@ function verify(rows,assert){
   assert.equal(incoming(rows[16]),0);assert.equal(incoming(rows[17]),incoming(repeat));
 }
 async function browser({c,click,press,until,load,evaluate,assert,errors}){
+  await c('Page.addScriptToEvaluateOnNewDocument',{source:'window.ateImpacto=(...args)=>{const A=Aventura;return ('+ateImpacto+')(...args)}'});
   await load();
   const rows=await evaluate('('+JSON.stringify(modes)+').map(mode=>('+duel.toString()+')(Aventura,Estado,PisoCaverna,'+JSON.stringify(source())+',mode))');
   const out=path.join(base,'aparar');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'duelos-chromium.json'),JSON.stringify(rows,null,2));

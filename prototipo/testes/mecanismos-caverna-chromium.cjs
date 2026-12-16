@@ -25,8 +25,12 @@ module.exports=async function({load,evaluate,click,label,press,until,sleep,asser
   const view=Aventura.view;Aventura.view=state=>{window.mecanismoObservado=state;return view(state);};return p.id;})()`);
  await click('#secondary');await label('Retomar a última cópia de teste');await until('document.querySelector("#shade").hidden');
  const state=()=>evaluate("(()=>{const s=window.mecanismoObservado||Estado.carregar('teste'),p=s.adv.visited[s.adv.run+'-'+s.adv.floor].sites.find(p=>p.id==="+JSON.stringify(site)+");return {hp:p.hp,wood:s.bag.item_material_wood||0,hero:[s.x,s.y],site:[p.x,p.y],heading:s.adv.heading,notice:document.querySelector('#toast').textContent};})()");
- const before=await state();await press('x','KeyX');await sleep(550);const cracked=await state();
- await press('q','KeyQ');await sleep(150);const broken=await state();
+ const before=await state();await press('x','KeyX');
+ await until('mecanismoObservado.adv.clock>=mecanismoObservado.adv.cooldowns.weapon',32);
+ const cracked=await state();
+ await press('q','KeyQ');
+ await until('mecanismoObservado.adv.clock>=mecanismoObservado.adv.cooldowns.weapon',32);
+ const broken=await state();
  assert.deepEqual([before.hp,cracked.hp,broken.hp,broken.wood-before.wood],[2,1,0,1],JSON.stringify({before,cracked,broken}));
  await press('Escape','Escape');await label('Salvar agora');
  await load();await click('#secondary');await label('Retomar a última cópia de teste');

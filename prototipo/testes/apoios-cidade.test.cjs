@@ -16,7 +16,7 @@ test('os pés dos bancos e as linhas de todas as cercas resistem à passagem',()
 });
 test('a rua contorna os apoios e passa pelo centro da mina',()=>{
   for(const [x,y] of [[614,51],[616,57],[646,51],[646,57],[95,197],[477,245],[706,214],[733,214],
-    [939,349],[1052,222],[1000,421],[1057,419],[945,308],[956,412],[972,418],[939,414],[952,421],[976,168]]){
+    [1052,222],[1000,421],[1057,419],[945,308],[956,412],[972,418],[939,414],[952,421],[976,168]]){
     assert.ok(!livre(x,y),x+','+y);
   }
   for(const [x,y] of [[630,55],[957,414.826],[1013,413]])assert.ok(livre(x,y),x+','+y);
@@ -37,3 +37,5 @@ test('a matriz inclui os 16 atores e verifica os pontos de apoio do catálogo',(
   assert.equal(matriz.filter(p=>p.tipo==='animal'||p.tipo==='figurante').length,16);
   assert.deepEqual(matriz.filter(p=>p.estado==='REVISAR'),[]);
 });
+
+test('a viela entre alquimia e oficina permanece livre',()=>assert.ok(livre(939,349)));

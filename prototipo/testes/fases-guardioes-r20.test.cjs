@@ -22,6 +22,32 @@ function save(s){
 }
 function release(s,e){const pending=e.pending;tickUntil(s,()=>e.pending!==pending);}
 const ids={80:['gateTentacles','gatePortal','gateErosion'],90:['heraldLance','heraldInversion','heraldRift']};
+test('Guardião na parede chama dois espreitadores em piso livre e eles saem da emboscada',()=>{
+  const {s,a,e,f}=floor(80,1);
+  const gap=(p,q)=>Math.hypot((p.x-q.x)*3072,(p.y-q.y)*2048);
+  while(P.clear(e.x+4/3072,e.y,f.nodes))e.x+=4/3072;
+  s.x=e.x-120/3072;s.y=e.y;
+  assert.ok(P.clear(s.x,s.y,f.nodes)&&A.sight(s,s,e));
+  e.pressureReady=a.clock+10;
+  tickUntil(s,()=>e.pending?.id==='action_abyssal_gatekeeper_special');
+  release(s,e);
+  const adds=f.enemies.filter(o=>!o.sealed&&o.hp>0&&o.id.startsWith(e.id+'-add'));
+  assert.equal(adds.length,2);
+  assert.ok(gap(...adds)>=45);
+  for(const p of adds){
+    assert.ok(P.clear(p.x,p.y,f.nodes)&&gap(e,p)>=54&&P.separado(p,s));
+    assert.ok(p.provokedUntil>a.clock);
+  }
+  const start=adds.map(p=>gap(p,s));
+  for(let i=0;i<20;i++)A.tick(s,.025);
+  adds.forEach((p,i)=>assert.ok(gap(p,s)<start[i]));
+});
+test('atacantes desviam para o lado oposto ao aliado à frente, sem reagir a mortos ou a quem está atrás',()=>{
+  const T=require('../taticas-inimigos'),e={x:.5,y:.5},s={x:.55,y:.5};
+  const turn=(dx,dy,hp=1)=>T.flancoLivre(e,[e,{x:e.x+dx/3072,y:e.y+dy/2048,hp}],s,3072,2048,1);
+  assert.equal(turn(36,8),-1);assert.equal(turn(36,-8),1);
+  assert.equal(turn(-18,5),0);assert.equal(turn(36,8,0),0);assert.equal(turn(36,40),0);
+});
 test('o primeiro ataque após dano real usa o kit do limiar nos dois marcos',()=>{
   for(const depth of [80,90])for(const [index,fraction] of [1,.661,.331].entries()){
     const r=sample(E,A,P,raw,depth,fraction,'parado');assert.ok(r.hit>0);

@@ -18,7 +18,9 @@ function measure(){
         if(seen.has(ev))continue;seen.add(ev);
         if(ev.actor===e.id&&ev.kind==='release')releases.push({t,action:ev.art});
       }
-      const hot=e.coreExposed>a.clock;
+      // A guarda também abre após uma investida evitada, sem aquecer a caldeira.
+      const hot=e.overheatedUntil>a.clock;
+      if(hot&&!(e.coreExposed>a.clock))throw Error('Caldeira quente sem núcleo exposto');
       if(hot!==!!heats.at(-1)?.hot)heats.push({t,hot});
     }
     summary[floor]={releases,heats,adds:f.enemies.filter(o=>o.id.startsWith(e.id+'-add')).length};

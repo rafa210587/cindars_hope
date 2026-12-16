@@ -779,10 +779,19 @@
     fresh.merchant=caveMerchant.firstVisit(a,fresh,caveFloor);
     return fresh;
   }
-  function moveOnFloor(s,body,x,y){
+  const creatureScale=globalThis.EscalaCriaturas||require('./escala-criaturas.js');
+  const radiusFor=e=>Math.min(23,Math.max(11,creatureScale.altura(e.type)*.34));
+  function moveOnFloor(s,body,x,y,approach){
     const floor=floorState(s),others=floor.enemies.filter(e=>e!==body&&e.hp>0&&!e.sealed);
     if(body!==s&&s.hp>0)others.push(s);
-    caveFloor.move(body,x,y,floor.nodes,others);
+    // Folga somente ao caminhar, inclusive na patrulha. Permite sair de um aperto
+    // sem invalidar o ponto de partida de uma criatura carregada do snapshot.
+    const nearby=approach?others.filter(o=>o!==s&&dist(o,body)*1280<100):[];
+    const space=nearby.length?(x,y,px,py)=>nearby.every(o=>{
+      const gap=((x-o.x)*caveWidth)**2+((y-o.y)*caveHeight)**2;
+      return gap>=(radiusFor(body)+radiusFor(o))**2||gap>=((px-o.x)*caveWidth)**2+((py-o.y)*caveHeight)**2;
+    }):null;
+    caveFloor.move(body,x,y,floor.nodes,others,space);
   }
   function dodgeOnFloor(s,axis,distance){
     const f=floorState(s),enemies=f.enemies.filter(e=>e.hp>0&&!e.sealed);
@@ -1093,7 +1102,8 @@
       // de voltar a andares fáceis e não amplificar restos de barreiras ou raspões.
       const nivel=recommendedLevel(enemyAttack.level||a.floor);
       const escala=num((nivel+6)/(s.level+6),.18,1);
-      const minimo=26*escala/(1+protecao*.09);
+      // A pressão por ficar parado também perde a fração das vozes silenciadas.
+      const minimo=26*escala*(outcome?.fracaoCoro??1)/(1+protecao*.09);
       damage=Math.max(damage,a.floor<5?Math.min(incoming*1.35,minimo):minimo);
     }
     if(!element||element==='physical')damage*=1-(armorProfile(s).resist||0);
@@ -1142,6 +1152,7 @@
     }
     if(damage>=s.hp&&a.rescueUntil>a.clock){damage=Math.max(0,s.hp-1);a.rescueUntil=0;}
     if(damage>0){
+      if(enemyAttack)globalThis.GestosEquipados?.threat?.(a);
       if(a.pendingSpell&&damage<=3*grim.rank(a,'M17'))passive(s,'M17');
       else cancelSpell(s);
     }
@@ -1625,6 +1636,20 @@
   function gateFloorFree(s,e,f,p){
     return caveFloor.clear(p.x,p.y,f.nodes)&&sight(s,e,p)&&f.enemies.every(o=>!o.hp||o.sealed||caveFloor.separado(p,o));
   }
+  // Escolhe o piso antes de criar o lacaio. Cada chamada já vê os irmãos
+  // colocados na mesma leva. Só reduz a folga visual em corredores estreitos.
+  function summonPad(s,e,f,type,side){
+    const direction=Math.atan2((s.y-e.y)*caveHeight,(s.x-e.x)*caveWidth);
+    for(const radius of [56,80,36,24]){
+      for(const offset of [3,-3,5,-5,1,-1,7,-7,2,-2,4,-4,6,-6,0,8]){
+        const angle=direction+side*offset*Math.PI/8;
+        const p={type,x:e.x+radius*Math.cos(angle)/caveWidth,y:e.y+radius*Math.sin(angle)/caveHeight};
+        if(dist(p,s)*1280<Math.min(44,radius)||!caveFloor.separado(p,s)||!gateFloorFree(s,e,f,p))continue;
+        if(f.enemies.some(o=>o!==e&&o.hp>0&&!o.sealed&&dist(o,p)*1280<Math.min(46,radius)))continue;
+        if(sight(s,p,s))return p;
+      }
+    }
+  }
   function bonePadFree(s,e,f,p){
     const body={...p,type:'enemy_cracked_bone'};
     return gateFloorFree(s,e,f,body)&&caveFloor.separado(body,s);
@@ -1700,8 +1725,9 @@
       if(e.phase===3&&!e.mitesSummoned){
         const f=floorState(s);e.mitesSummoned=true;
         for(const side of [-1,1]){
-          const add=makeEnemy('enemy_cave_mite',e.id+'-mite-'+side,e.x,e.y,a.floor);
-          moveOnFloor(s,add,e.x+side*.025/caveFloor.escala,e.y);
+          const pad=summonPad(s,e,f,'enemy_cave_mite',side);
+          if(!pad)continue;
+          const add=makeEnemy('enemy_cave_mite',e.id+'-mite-'+side,pad.x,pad.y,a.floor);
           f.enemies.push(add);
         }
       }
@@ -2028,6 +2054,38 @@
     if(caught)visual(s,avoided?'deflect':'impact',e,s,{...art,amount:before-s.hp,down:a.dead});
     return a.dead?'Você caiu. Escolha como retornar.':'';
   }
+  // Só disputas recentes de uma mesma janela. A fila não integra o snapshot.
+  const waitingForTurn=new WeakMap();
+  const waitingForSlot=new WeakMap(),rotation=new WeakMap();
+  function selectActive(a,visible){
+    const limit=Math.min(7,5+Math.floor((a.floor-1)/25));
+    const active=visible.slice(0,limit);
+    // Revezar apenas a última vaga comum. O tempo fora de visão não conta.
+    if(visible.length>limit&&!a.festivalMatch){
+      let oldest=null;
+      for(let i=limit;i<visible.length;i++){
+        const e=visible[i];
+        if(e.pending||e.boss||D.enemies[e.type].mini)continue;
+        let entry=waitingForSlot.get(e);
+        if(!entry||entry.last<a.clock-a.step-.001){
+          entry={start:a.clock,last:a.clock};waitingForSlot.set(e,entry);
+        }
+        entry.last=a.clock;
+        if(a.clock-entry.start>=3&&(!oldest||entry.start<oldest.start))oldest={e,start:entry.start};
+      }
+      const last=active[limit-1];
+      if(!last.pending&&!last.boss&&!D.enemies[last.type].mini){
+        const turn=rotation.get(a);
+        if(turn?.until>a.clock&&visible.includes(turn.e,limit))active[limit-1]=turn.e;
+        else if(oldest){
+          active[limit-1]=oldest.e;
+          rotation.set(a,{e:oldest.e,until:a.clock+.6});
+        }
+      }
+    }
+    for(const e of active)waitingForSlot.delete(e);
+    return active;
+  }
   function encounter(s,f,e,group){
     const a=s.adv,d=D.enemies[e.type],meteor=e.boss&&e.type==='enemy_meteor_ooze_king';
     if(e.type==='enemy_whisper_of_veyraath'&&dist(s,e)*1280<=6*caveTilePixels&&sight(s,e,s)){
@@ -2284,9 +2342,11 @@
             slot=f.enemies.findIndex(other=>other.hp===0&&/-add\d+-\d+$/.test(other.id));
             if(slot<0)break;
           }
-          const pad=destination.bonePads?.[i];
-          if(destination.bonePads&&(!pad||!bonePadFree(s,e,f,pad)))continue;
-          const add=makeEnemy(minion,e.id+'-add'+e.uses+'-'+i,pad?.x??e.x,pad?.y??e.y,a.floor);
+          const pad=destination.bonePads?destination.bonePads[i]:summonPad(s,e,f,minion,i%2?-1:1);
+          if(!pad||destination.bonePads&&!bonePadFree(s,e,f,pad))continue;
+          const add=makeEnemy(minion,e.id+'-add'+e.uses+'-'+i,pad.x,pad.y,a.floor);
+          // Uma criatura de emboscada chamada em combate já viu o alvo.
+          if(D.enemies[minion].move==='movement_treasure_idle_ambush')add.provokedUntil=a.clock+4;
           if(foundry){
             // As sentinelas temporárias saem da forja em sequência, com casco incompleto.
             add.hp=add.maxHp=Math.ceil(add.maxHp*.55);
@@ -2295,7 +2355,6 @@
             add.pack=e.id+'-forge';
           }
           if(images){add.illusion=true;add.hp=add.maxHp=1;add.mirrorOf=e.id;add.mirrorX=e.x;add.mirrorY=e.y;}
-          if(!pad)moveOnFloor(s,add,e.x+(i%2?-1:1)*.025/caveFloor.escala,e.y);
           f.enemies[slot]=add;
         }
         if(destination.id==='witchMirrorVeil'){
@@ -2376,7 +2435,8 @@
       if(e.forgePrototype)raw*=.68;
       if(destination.voices){
         const count=f.enemies.filter(other=>other.hp>0&&!other.sealed&&destination.voices.includes(other.id)).length;
-        raw*=count/3;
+        art.fracaoCoro=count/3;
+        raw*=art.fracaoCoro;
       }
       if(action.backBonus&&destination.flank){
         const axis=direction(s);
@@ -2490,13 +2550,26 @@
         const contactAt=contactTime(a.clock,duration,distance,attack);
         // Espaçar o primeiro impacto de atacantes distintos antes de anunciar o golpe.
         // Guardiões conservam a prioridade e as sequências já anunciadas seguem até o fim.
-        if(!e.boss&&!d.mini&&group.length>=3&&group.some(other=>other!==e&&clashesWithPack(other,contactAt,attack,a.step,.52-.14*(tactics.leitura?.(a.floor)??1)))){
-          // Cede a janela já anunciada e volta a se posicionar enquanto espera.
-          e.next=a.clock+.16;
-          return '';
+        if(!duel&&group.length>=3){
+          const prior=waitingForTurn.get(e);
+          const since=prior?.until>=a.clock?prior.since:a.clock;
+          const interval=.52-.14*(tactics.leitura?.(a.floor)??1);
+          const blocked=group.some(other=>{
+            if(other===e)return false;
+            if(clashesWithPack(other,contactAt,attack,a.step,interval))return true;
+            const turn=waitingForTurn.get(other);
+            return turn?.until>=a.clock&&turn.since+1.2<a.clock&&
+              (turn.since<since||turn.since===since&&other.id<e.id)&&Math.abs(turn.contact-contactAt)<interval;
+          });
+          if(blocked){
+            waitingForTurn.set(e,{since,until:a.clock+.45,contact:contactAt+.16});
+            e.next=a.clock+.16;
+            return '';
+          }
         }
         e.contactAt=contactAt;
       }
+      waitingForTurn.delete(e);
       e.pending={id:actId||'',depthBonus:tactics.power(e),form:attack.kind,element:attack.element,at:a.clock+duration,duration,x:s.x,y:s.y};
       if((!duel||tactics.vaivem?.(a))&&!attack.beamWidth&&(attack.kind===1||attack.kind===2)){
         const ponto=tactics.antecipar?.(a,duration,caveWidth,caveHeight);
@@ -2611,6 +2684,10 @@
       const corte=tactics.interceptar?.(a,e,intent,distance,range,ranged,caveWidth,caveHeight)??0;
       lateral=num(lateral+corte*(formation ? .55 : 1),-1,1);
     }
+    if(ordinary&&!formation&&!ranged&&!crowded&&advance>0&&distance>range&&group.length>1){
+      const turn=tactics.flancoLivre(e,group,s,caveWidth,caveHeight,intent.side);
+      if(turn)lateral=turn;
+    }
     // Movimento do perfil em pixels, convertido para o espaço normalizado da caverna.
 
     const pursuit=e.pack&&!ranged&&distance>range;
@@ -2624,10 +2701,11 @@
     const fromX=e.x,fromY=e.y,speed=pace/Math.max(1,Math.hypot(advance,lateral));
     const stepX=(dx*advance-dy*lateral*caveHeight/caveWidth)*speed;
     const stepY=(dy*advance+dx*lateral*caveWidth/caveHeight)*speed;
-    moveOnFloor(s,e,num(fromX+stepX,.07,.93),num(fromY+stepY,.08,.91));
+    const separate=!a.festivalMatch&&!e.boss&&!!f.terrain?.mine?.encounter;
+    moveOnFloor(s,e,num(fromX+stepX,.07,.93),num(fromY+stepY,.08,.91),separate);
     if(Math.hypot(e.x-fromX,e.y-fromY)<Math.hypot(stepX,stepY)*.24)
       moveOnFloor(s,e,num(e.x-intent.side*stepY*caveHeight/caveWidth,.07,.93),
-        num(e.y+intent.side*stepX*caveWidth/caveHeight,.08,.91));
+        num(e.y+intent.side*stepX*caveWidth/caveHeight,.08,.91),separate);
     return '';
   }
   function conflict(s,f){
@@ -2695,7 +2773,7 @@
         if(range<5||!sight(s,e,lead))continue;
         const pace=(e.slow>s.adv.clock?18:scout?94:38)*creatureMotion.pace(e.type,D.enemies[e.type]);
         const step=Math.min(1,pace*dt/range);
-        moveOnFloor(s,e,e.x+(x-e.x)*step,e.y+(y-e.y)*step);
+        moveOnFloor(s,e,e.x+(x-e.x)*step,e.y+(y-e.y)*step,true);
       }
     }
   }
@@ -2851,10 +2929,11 @@
     }
     if(a.dead)return 'Você caiu. Escolha como retornar.';
     for(const e of f.enemies)if(e.pending&&e.type==='enemy_silence_warden'&&neutral(s,e))delete e.pending;
-    const active=f.enemies.filter(e=>e.hp>0&&!e.sealed&&!neutral(s,e)&&!witness(s,e)&&(e.pending||(e.provokedUntil>a.clock||dist(s,e)<.30)&&sight(s,s,e)))
-      .sort((x,y)=>Number(!!y.pending)-Number(!!x.pending)||Number(!!y.boss)-Number(!!x.boss)||Number(!!D.enemies[y.type]?.mini)-Number(!!D.enemies[x.type]?.mini)||dist(s,x)-dist(s,y))
-      .slice(0,Math.min(7,5+Math.floor((a.floor-1)/25)));
+    const visible=f.enemies.filter(e=>e.hp>0&&!e.sealed&&!neutral(s,e)&&!witness(s,e)&&(e.pending||(e.provokedUntil>a.clock||dist(s,e)<.30)&&sight(s,s,e)))
+      .sort((x,y)=>Number(!!y.pending)-Number(!!x.pending)||Number(!!y.boss)-Number(!!x.boss)||Number(!!D.enemies[y.type]?.mini)-Number(!!D.enemies[x.type]?.mini)||dist(s,x)-dist(s,y));
+    const active=selectActive(a,visible);
     updateLunar(s,active);
+    if(active.length)globalThis.GestosEquipados?.threat?.(a);
     globalThis.Som?.encontro?.(s,active);
     // O projétil continua voando quando o conjurador sai do orçamento de IA do quadro.
     const group=f.enemies.filter(e=>(active.includes(e)||e.contactAt>a.clock-.38)&&dist(s,e)*1280<=240);
@@ -2884,7 +2963,8 @@
         for(const other of [s,...active.slice(0,i)]){
           if(other.hp<=0)continue;
           const dx=(e.x-other.x)*caveWidth,dy=(e.y-other.y)*caveHeight;
-          const distance=Math.hypot(dx,dy),spacing=e.boss||other.boss?18:13;
+          const distance=Math.hypot(dx,dy),spacing=other!==s&&f.terrain?.mine?.encounter&&!a.festivalMatch?
+            radiusFor(e)+radiusFor(other):(e.boss||other.boss?18:13);
           if(distance>=spacing)continue;
           const push=Math.min(spacing-distance,dt*65);
           moveOnFloor(s,e,e.x+(distance?dx/distance:1)*push/caveWidth,e.y+(distance?dy/distance:0)*push/caveHeight);

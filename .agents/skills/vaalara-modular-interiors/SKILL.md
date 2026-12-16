@@ -5,6 +5,8 @@ description: Crie, refine ou audite interiores modulares de Vaalara na prévia H
 
 # Interiores modulares de Vaalara
 
+Aplique a regra **Projeção isométrica do mundo** de `AGENTS.md` por endereço. Compare fachada, planta e interior na mesma orientação. Marque a soleira, os cantos e o sentido de abertura antes de posicionar o mobiliário. Para cada móvel, indique qual face atende o personagem e alinhe os pés à projeção do piso. Confira especialmente bancadas atrás das quais há um NPC e cadeiras em lados opostos da mesa.
+
 ## Comece pelo pedido e pela referência
 
 1. Identifique quais endereços o pedido abrange e se é criação, revisão ou correção. Em revisão entregue achados sem editar. Mantenha a prévia isolada quando esse for o escopo. Consulte AGENTS.md e docs/project/CURRENT_STATE.md. Só abra a spec pertinente quando houver uma. Para recurso novo no jogo siga o fluxo de aprovação do projeto.
@@ -22,7 +24,7 @@ description: Crie, refine ou audite interiores modulares de Vaalara na prévia H
 
 1. Conserve o endereço real, as coordenadas dos apoios e a geometria da fonte. Crie descritores locais com cópias das peças antes de ordenar ou anotar. Nunca transforme o cache do mapa nem faça uma nova campanha para mostrar um interior.
 2. Separe piso, paredes, janelas, tecidos, mobiliário, instrumentos de trabalho, decoração, luz e personagem. Desenhe em coordenadas locais usando a base do móvel como origem. Isole transformações com save e restore. Reaproveite módulos desenhados por código quando compatíveis. Desenhe variantes para diferenças funcionais.
-3. Limite o revestimento ao retângulo do cômodo. Preserve os pixels externos, a textura original do terreno e as transições nas entradas. Evite recortes de uma cena, fundos opacos em sprites, grama plana e retângulos para esconder peças antigas. A vista Original deve continuar mostrando a fonte.
+3. Limite o revestimento ao contorno projetado do cômodo. Preserve os pixels externos, a textura original do terreno e as transições nas entradas. Evite recortes de uma cena, fundos opacos em sprites, grama plana e retângulos para esconder peças antigas. A vista Original deve continuar mostrando a fonte.
 4. Preserve o tamanho dos clusters e contornos, o sentido da luz, sombras curtas de contato e o desgaste discreto nas bordas. Desative interpolação ao ampliar pixel art. Use variação estável entre tábuas. Para chamas e bolhas, varie apenas a parte móvel com o relógio da prévia. Respeite o controle de luz.
 5. Desenhe os móveis em ordem de profundidade. Ligue acessórios ao suporte correspondente para que a retirada do móvel leve também seus objetos, reflexos e sombras. Garanta controle de categoria e por ocorrência quando solicitado. Móveis com o mesmo nome podem coexistir.
 6. Ligue seletor, URL direta, Original, Montagem, Sem as peças, restauração e ida e volta à fachada certa. Mantenha as opções existentes. Confira se uma mudança de endereço limpa seleções anteriores e se os controles cabem na tela.

@@ -165,6 +165,14 @@
     'predio-ferraria':workshop,'predio-alquimia':herbBorder
   };
   globalThis.BairroOficinas=(ctx,p,draw,t)=>{
+    if((p.id==='lenha-da-forja'||p.id==='carroca-da-forja')&&globalThis.MoveisCidade){
+      const pilha=p.id==='lenha-da-forja';
+      ctx.save();ctx.scale(1536/1250,1024/833);
+      ctx.translate(p.x+(pilha?23:25),p.pe);
+      const ok=MoveisCidade.rua(ctx,pilha?4:5,pilha?40:48,pilha?35:40);
+      ctx.restore();
+      if(ok)return;
+    }
     const paint=details[p.id];
     if(!paint||paint===workshop||paint===herbBorder)AmbienteAnimado.townBody(ctx,p,draw,t);
     if(!paint)return;

@@ -8,17 +8,17 @@
     Archive:{tom:3,n:6,vidro:'fosco',travas:true},
     Registry:{tom:2,n:5,vidro:'aceso',trinco:true},
     Prison:{grade:true},
-    Inn:{tom:4,n:6,visora:true,dobradica:12},
-    CarvalhoTorto:{tom:0,n:5,travas:true,paineis:true},
+    Inn:{inclinacao:-.13,tom:4,n:6,visora:true,dobradica:12},
+    CarvalhoTorto:{inclinacao:-.13,tom:0,n:5,travas:true,paineis:true},
     Bakery:{tom:2,n:5,dobradica:21,argola:'ouro'},
     AlchemyLab:{tom:5,n:7,aros:true,argola:'ouro'},
-    Blacksmith:{tom:0,n:6,dupla:true,inclinacao:-.32,dobradica:13},
-    Workshop:{tom:3,n:4,inclinacao:.24,gradezinha:true},
+    Blacksmith:{tom:1,n:6,dupla:true,inclinacao:-.075,dobradica:21,argola:'ferro',pedra:true},
+    Workshop:{tom:3,n:4,inclinacao:-.04,gradezinha:true,pedra:true},
     Tannery:{tom:3,n:5,diagonal:true,travas:true},
     AnimalYard:{tom:1,n:6,meia:true,diagonal:true},
     Pip:{tom:2,n:4,vidro:'mel',dobradica:9},
     Tovin:{tom:1,n:5,dobradica:12,trincos:true},
-    Fishery:{tom:3,n:6,diagonal:true,inclinacao:.32,travas:true,rebites:true}
+    Fishery:{tom:3,n:6,diagonal:true,inclinacao:.11,travas:true,rebites:true}
   };
   const tons=[
     ['#432314','#77431f','#b7793b'],['#532914','#935126','#c58b4c'],
@@ -103,15 +103,15 @@
       for(const d of m.dupla?[1,-1]:[1]){
         g.save();if(d<0){g.translate(w,0);g.scale(-1,1);}
         if(m.dobradica)for(const y of [Math.round(h*.32),h-22])faixa(y,m.dobradica,true);
-        const x=Math.round(m.dupla?meio-7:m.aros?meio:w-9),y=Math.round(h*.55);
+        const x=Math.round(m.dupla?meio-(m.pedra?10:7):m.aros?meio:w-9),y=Math.round(h*.55);
         box(ferro,x-3,y-5,7,12);
         if(m.argola){
           for(let i=0;i<24;i++){
-            const a=i*Math.PI/12,u=x+5*Math.cos(a),v=y+4+7*Math.sin(a);
+            const a=i*Math.PI/12,u=x+(m.pedra?4:5)*Math.cos(a),v=y+4+(m.pedra?5:7)*Math.sin(a);
             box('#281812',u-2,v-2,6,6);
           }
           for(let i=0;i<24;i++){
-            const a=i*Math.PI/12,u=x+5*Math.cos(a),v=y+4+7*Math.sin(a);
+            const a=i*Math.PI/12,u=x+(m.pedra?4:5)*Math.cos(a),v=y+4+(m.pedra?5:7)*Math.sin(a);
             box(m.argola==='ouro'?'#be792b':'#847163',u-1,v-1,3,3);
             if(i>12)box(m.argola==='ouro'?'#ffdb79':'#e4c791',u-1,v-1,2,1);
           }
@@ -146,8 +146,7 @@
     if(!m)return null;
     if(!cache.has(id))cache.set(id,construir(p,m));
     const cv=cache.get(id);
-    const cantaria=id==='Temple'||id==='Chamber';
-    const margem=cantaria?7:m.inclinacao?3:1.5;
+    const margem=m.pedra ? .85:m.inclinacao?1.8:1.3;
     const draw=ctx=>{
       ctx.save();ctx.scale(sx,sy);ctx.translate(p.x,p.y);
       if(m.inclinacao)ctx.transform(1,m.inclinacao,0,1,0,-m.inclinacao*p.w/2);
@@ -155,18 +154,18 @@
       // Batente fixo, independente das folhas que giram sob ele.
       for(let i=0;i<4;i++){
         const d=margem*(1-i/4);
-        ctx.fillStyle=(cantaria?['#302322','#9d805e','#e5c894','#634630']:['#291b17','#83502e','#c08a4c','#482816'])[i];
+        ctx.fillStyle=['#291b17','#83502e','#c08a4c','#482816'][i];
         ctx.beginPath();ctx.roundRect(-d,-d,w+2*d,h+d,[w*.43+d,w*.43+d,0,0]);ctx.fill();
       }
-      if(cantaria){
-        for(const x of [-margem,w])for(const y of [12,20,28,h-2]){
-          ctx.fillStyle='#533b29';ctx.fillRect(x,y,margem,.7);
-          ctx.fillStyle='#f4d197';ctx.fillRect(x,y+.7,margem,.55);
-        }
-      }
       if(m.inclinacao){
+        if(m.pedra){
+          ctx.fillStyle='#39271e';ctx.fillRect(-1,h,w+2,2);
+          ctx.fillStyle='#aa7953';ctx.fillRect(-1,h,w+2,1);
+          ctx.fillStyle='#e2b677';ctx.fillRect(-1,h,w+2,.4);
+        }else{
         ctx.fillStyle='#311c12';ctx.fillRect(-3,h,w+6,2.5);
         ctx.fillStyle='#b78d60';ctx.fillRect(-3,h,w+6,1);
+        }
       }
       ctx.drawImage(cv,0,0,p.w,p.h);ctx.restore();
     };
@@ -223,12 +222,12 @@
     }
     ctx.restore();
   }
-  // No atlas antigo a porta da peixaria ficava à direita da abertura real
-  // e a do posto ocupava a estrada. O endereço já aponta para cada batente.
   function posicao(p){
-    if(p.id!=='porta-Fishery'&&p.id!=='porta-GateKeeper')return p;
-    const [x,y,w,h]=EnderecosCidade.byId[p.id.slice(6)].source;
-    return {...p,x,y:y+1,w,h};
+    const vao=globalThis.EnderecosCidade?.byId[p.id.slice(6)]?.opening;
+    if(!vao)return p;
+    const [x,y,w,h]=vao;
+    if(x===p.x&&y===p.y&&w===p.w&&h===p.h)return p;
+    return {...p,x,y,w,h};
   }
   globalThis.PortasCidade={porta,portao,posicao};
 })();

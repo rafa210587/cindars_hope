@@ -29,6 +29,15 @@ test('a camada de chão é opaca mesmo sem imagens, com grama, calçada e passag
       const [r,g,b]=cor(629,y);
       assert.ok(r>g&&g>b,'A estrada muda de tom no portão em '+y);
     }
+    // A saída da peixaria usa o cais de madeira, desenhado sobre a água.
+    for(const porta of require('../enderecos-cidade.js').entries){
+      if(porta.id==='Fishery')continue;
+      const x=Math.round(porta.x*1250),y=Math.round(porta.y*833);
+      for(let dx=-3;dx<=3;dx++){
+        const [r,g,b]=cor(x+dx,y);
+        assert.ok(r>g&&g>b,porta.id+' precisa sair na rua em '+[x+dx,y]);
+      }
+    }
     const [r,g]=cor(595,550);
     assert.ok(g>r,'gramado');
     const [l,m,n]=cor(622,280);
@@ -39,7 +48,12 @@ test('a camada de chão é opaca mesmo sem imagens, com grama, calçada e passag
 test('o jogo dispensa os atlas da pintura, inclusive com a cidade toda visível',()=>{
   const fontes=[];
   const atores=cidade.atores(null,src=>{fontes.push(src);return null;},{modular:true,pessoas:[]});
-  assert.deepEqual(fontes,[]);
+  assert.equal(new Set(fontes).size,16);
+  for(const path of fontes){
+    assert.match(path,/^arte\/[a-z-]+\.png$/);
+    const png=require('node:fs').readFileSync(require('node:path').resolve(__dirname,'..',path));
+    assert.equal(png[25],6,path+' precisa ter transparência');
+  }
   assert.deepEqual(atores.filter(a=>['solo-bosque','piso-pintado'].includes(a.componente.tipo)),[]);
   assert.equal(atores.filter(a=>a.componente.tipo==='porta').length,24);
 });

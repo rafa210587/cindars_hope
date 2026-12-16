@@ -45,7 +45,7 @@
       [[52,223],[75,218],[72,250],[67,284],[52,311],[41,361],[53,401],[29,404],[19,361],[33,304]],
       [[52,446],[86,446],[119,479],[119,511],[154,532],[126,566],[106,588],[115,612],[159,635],[196,639],[218,631],[244,610],[274,611],[285,634],[269,674],[232,692],[170,710],[114,696],[77,675],[56,641],[20,637],[0,600],[0,517],[39,502]]
     ],
-    chimneys:[[143,249,.58],[1026,270,1],[894,482,.6],[757,591,.44],[959,597,.54],[1026,453,.4]],
+    chimneys:[[126,242,.58],[1026,275,1],[894,481,.6],[756,579,.44],[951,587,.54],[1043,455,.4]],
     windows:[[121,322,6,9],[158,335,6,9],[190,325,7,10],[157,366,6,9],[217,354,6,9],
       [434,351,5,8],[466,351,5,8],[817,349,4,7],[1050,355,6,9],[1126,355,6,9],[1082,305,6,9],[1031,369,9,10],
       [473,532,6,8],[457,553,5,8],[489,554,5,8],[574,537,6,8],[739,507,6,8],[759,532,6,8],
@@ -161,7 +161,7 @@
   function clock(ctx,hour){
     if(!Number.isFinite(hour))return;
     globalThis.MonumentosCidade?.mostrador(ctx);
-    ctx.save();ctx.translate(871.5,124.5);ctx.scale(1,.91);
+    ctx.save();ctx.translate(871.5,124.5);ctx.scale(1.35,1.24);
     const hand=(turn,radius,width,color)=>{
       const a=turn*TAU-Math.PI/2,x=Math.cos(a)*radius,y=Math.sin(a)*radius;
       ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';
@@ -733,15 +733,15 @@
   function alchemyCrystal(ctx,t){
     // O núcleo permanece dentro do suporte violeta, ao lado da porta.
     const frame=Math.floor(t*12)/12,flux=.5+.5*Math.sin(frame*2.6);
-    const y=378+Math.round(Math.sin(frame*2)*1.4);
+    const y=374+Math.round(Math.sin(frame*2)*1.4);
     for(const [w,dy,color] of [[1,-3,'#c783ed'],[3,-2,'#dd98ef'],[5,-1,'#b15bd0'],[3,1,'#9d4db5'],[1,2,'#773d90']]){
-      ctx.fillStyle=color;ctx.fillRect(813-Math.floor(w/2),y+dy,w,2);
+      ctx.fillStyle=color;ctx.fillRect(808-Math.floor(w/2),y+dy,w,2);
     }
-    ctx.fillStyle=flux>.45?'#ffe1fa':'#eca8f3';ctx.fillRect(812,y-2,1,3);
+    ctx.fillStyle=flux>.45?'#ffe1fa':'#eca8f3';ctx.fillRect(807,y-2,1,3);
     for(let i=0;i<3;i++){
       const f=(frame*.45+i/3)%1;
       ctx.fillStyle='rgba(230,168,246,'+(.8*Math.sin(f*Math.PI))+')';
-      ctx.fillRect(Math.round(813+Math.sin(f*6+i)*3),Math.round(377-f*10),1,1);
+      ctx.fillRect(Math.round(808+Math.sin(f*6+i)*3),Math.round(373-f*10),1,1);
     }
   }
   function gardenVisitor(ctx,x,y,t,night){
@@ -859,14 +859,10 @@
         halo.addColorStop(1,'#ff760000');
         ctx.fillStyle=halo;ctx.fillRect(x-raio,y-raio,2*raio,2*raio);
       }
-      if(p.id==='predio-ferraria')forgeTongues(ctx,t);
+      if(p.id==='predio-ferraria'){ctx.save();ctx.translate(0,-4);forgeTongues(ctx,t);ctx.restore();}
       if(p.id==='predio-padaria'){
-        smoke(ctx,408,282,.65,t,.38+Math.sin(t*.24));
-        for(let i=0;i<4;i++){
-          const height=Math.round(1.5+1.2*Math.sin(t*7+i*2));
-          ctx.fillStyle=i%2?'#ffb43e':'#ffd55d';ctx.fillRect(412+i,362-height,1,height+1);
-        }
-        bakerySteam(ctx,481,359,t);
+        smoke(ctx,456,266,.65,t,.38+Math.sin(t*.24));
+        bakerySteam(ctx,431,354,t);
       }
       if(p.id==='predio-alquimia')alchemyCrystal(ctx,t);
       const night=s.hour>=18||s.hour<6;

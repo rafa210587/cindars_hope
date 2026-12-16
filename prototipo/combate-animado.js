@@ -748,8 +748,8 @@
       angle+=Math.sign(vx)*strength*.08*Math.sin(Math.PI*p);
       if(p<.40)ctx.filter='brightness(1.75) saturate(.6)';
     }
-    if(height>=68&&s.y*H<y&&y-s.y*H<height*.95&&Math.abs(s.x*W-x)<height*.43){
-      ctx.globalAlpha*=.58;
+    if(!f.study&&s.y*H<y&&overlap(s,e,W,H,height)){
+      ctx.globalAlpha*=e.boss?.29:.44;
     }
     if(warning?.id==='phaseBackstab')ctx.globalAlpha*=1-.7*Math.sin(Math.PI*sat(1-(warning.at-f.clock)/warning.duration));
     if(warning?.execution)ctx.filter='sepia(.85) saturate(4) hue-rotate(315deg) brightness(1.25)';
@@ -892,7 +892,9 @@
       const p=warning?1-(warning.at-f.clock)/(warning?.duration||Math.max(.25,action?.windup||.5)):1;
       stamp(ctx,braced||attackId==='wardenBash'||attackId.includes('shield_bash')?'shield-side':'ward',x+side*height*.22,y-height*.48,height*.58,p);
     }
-    const yBar=y-height-(height>=68?13:6)-(elevacaoExtra[e.type]||0);
+    const baseBar=y-height-(height>=68?13:6)-(elevacaoExtra[e.type]||0);
+    const yBar=!f.study&&Math.abs(s.x*W-x)<(e.boss?46:32)&&baseBar>s.y*H-50&&baseBar<s.y*H+9
+      ?s.y*H-51:baseBar;
     if(e.eliteAffix&&e.name&&(e.id===v.target||e.pending||e.hp<e.maxHp)){
       const text=e.id===v.target?e.name:e.name.split(' · ')[0];
       const label=globalThis.Idioma?.texto(text)||text;

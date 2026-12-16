@@ -100,10 +100,12 @@
     else if(p.id==='abrigo-do-curral')layer(ctx,p.id,1077,478,77,87,barn);
     else draw(ctx);
   }
-  building.jardim=(ctx,p)=>{
+  building.jardim=(ctx,p,s)=>{
+    const inverno=globalThis.AtmosferaRural?.season(s?.day||1)===3;
+    if(inverno&&p.id.includes('-girassol-'))return;
     // O editor pode deslocar ou ocultar cada flor e as duas camadas do solo.
     ctx.save();ctx.translate(p.x*1536/1250,p.y*1024/833);
-    layer(ctx,p.id,-2,-2,p.w+4,p.h+4,({box,shade,stone,line})=>{
+    layer(ctx,inverno?p.id+'-neve':p.id,-2,-2,p.w+4,p.h+4,({box,shade,stone,line})=>{
       const x=p.w,y=p.h;
       if(p.id.startsWith('jardim-de-girassois-')&&!p.id.includes('-girassol-')){
         const base=p.id.endsWith('-piso');
@@ -112,9 +114,9 @@
         const cx=base?98:72,rx=base?76:70;
         for(let j=-y;j<=y;j++){
           const r=Math.round(rx*Math.sqrt(1-(j/y)**4));
-          box(base?'#48331e':'#684325',cx-r,y+j,2*r,1);
+          box(base?'#48331e':inverno?'#b2c8ce':'#684325',cx-r,y+j,2*r,1);
           if(!base)for(let u=-r+3;u<r-4;u+=3+rand(6))
-            box(['#744b2c','#59391f','#825331','#92643b'][rand(4)],cx+u,y+j,2+rand(3),1+rand(2));
+            box((inverno?['#d9e8ea','#a5bec7','#ccdcdd','#b6ced8']:['#744b2c','#59391f','#825331','#92643b'])[rand(4)],cx+u,y+j,2+rand(3),1+rand(2));
         }
         if(base)for(let i=0;i<42;i++){
           const a=i*Math.PI/21;
@@ -130,8 +132,8 @@
       }else if(p.id.endsWith('-terra')){
         for(let j=-38;j<=38;j++){
           const r=Math.round(60*Math.sqrt(1-j*j/1500));
-          box('#573920',x-r,y+j,2*r,1);
-          for(let i=-r;i<r;i+=4)box((j*i)%7<2?'#69472b':'#81592c',x+i,y+j,3,1);
+          box(inverno?'#b2c8ce':'#573920',x-r,y+j,2*r,1);
+          for(let i=-r;i<r;i+=4)box(inverno?((j*i)%7<2?'#b6ced8':'#d9e8ea'):((j*i)%7<2?'#69472b':'#81592c'),x+i,y+j,3,1);
         }
       }else{
         const d=Number(p.id.slice(-2))%2?1:-1;

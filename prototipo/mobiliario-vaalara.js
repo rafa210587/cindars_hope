@@ -331,12 +331,13 @@
   }
   // A cerca da loja foi pintada no chão e nos primeiros pixels da muralha.
   // A trilha contorna o lote por fora. O recuo entre 915 e 944 é o acesso à loja.
-  function quintal(actors){
+  function quintal(actors,s){
     const contorno=EnderecosCidade.shopFence;
     const caminhos=[contorno.slice(0,10),[...contorno.slice(12),contorno[0]]];
     const componente={id:'cerca-loja',tipo:'cerca'};
     const parte={componente,componentId:componente.id,modularUrbano:true};
     for(const secao of sections('loja',caminhos))actors.push({...parte,...secao});
+    if(globalThis.AtmosferaRural?.season(s?.day||1)===3)return;
     if(!panels.has('grama-loja')){
       const cv=document.createElement('canvas');cv.width=580;cv.height=260;
       const g=cv.getContext('2d');g.translate(-1460,-1156);
@@ -392,10 +393,10 @@
     }
     panels.set(id,parts);return parts;
   }
-  function compose(actors,t,cam,ocultos){
+  function compose(actors,t,cam,ocultos,s){
     if(!globalThis.ModulosCenario)return;
     const seen=new Set();
-    if(cam&&cam.right>730*sx&&cam.left<1020*sx&&cam.bottom>578*sy&&cam.top<708*sy&&!ocultos?.has("cerca-loja"))quintal(actors);
+    if(cam&&cam.right>730*sx&&cam.left<1020*sx&&cam.bottom>578*sy&&cam.top<708*sy&&!ocultos?.has("cerca-loja"))quintal(actors,s);
     for(let i=actors.length-1;i>=0;i--){
       const actor=actors[i],p=actor.componente,id=p.id;
       if(walls[id]){
@@ -412,10 +413,10 @@
         }
       }else if(id==='predio-taverna'){
         const original=actor.draw;
-        actor.draw=g=>{original(g);paint(g,t,porch);};
+        if(!actor.fachadaPropria)actor.draw=g=>{original(g);paint(g,t,porch);};
         actors.push({componentId:id,componente:p,modularUrbano:true,x:171*sx,y:403*sy,depthY:403*sy,
           height:24*sy,draw:g=>paint(g,t,patio)});
-      }else if(id==='predio-mercado'){
+      }else if(id==='predio-mercado'&&!actor.fachadaPropria){
         actor.modularUrbano=true;
         actor.draw=g=>paint(g,t,market);
       }else if(p.tipo==='banca'&&globalThis.BancasVaalara){

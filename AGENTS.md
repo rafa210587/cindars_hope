@@ -78,6 +78,15 @@ Residual risk: Unity compile not validated locally
 12. Nao usar `StreamingAssets` para save editavel; usar `Application.persistentDataPath`.
 13. Nao serializar `ScriptableObject`, `GameObject`, `Transform`, `MonoBehaviour`, `Sprite`, `Collider` ou `Rigidbody` em DTOs de save.
 
+## Projeção isométrica do mundo
+
+Cindar's Hope é isométrico. Esta regra vale para criação, geração, posicionamento e revisão de arte do mundo no protótipo e na Unity, inclusive interiores e trabalho delegado.
+
+1. Antes de desenhar ou pedir sprites, abra a referência aprovada do local. Identifique os dois eixos do chão pelas bases, o lado visível, a altura da câmera e a escala relativa ao personagem. Registre esses parâmetros no pedido de arte e na delegação. Se a referência for insuficiente, use peças aprovadas vizinhas e indique a incerteza. Não imponha um ângulo universal.
+2. Oriente o volume de cada peça conforme seu lugar na cena. Respeite os planos visíveis do tampo, frente e lateral, mantenha os pilares verticais e alinhe apoios e sombras ao piso. Não substitua a perspectiva por sprites todos frontais, vista de cima ou rotação plana da imagem.
+3. Confira cada prédio com seu terreno, caminho, soleira e interior. Preserve as proporções, o formato e a orientação da construção, inclusive alas e anexos. A porta visível deve corresponder ao ponto de travessia e ao retorno. Planeje móveis e corredores pelo espaço ocupado no chão.
+4. Valide uma peça integrada na câmera de jogo antes de repetir a solução em lote. Confira cada composição alterada com o personagem à frente, atrás e nos acessos aplicáveis. Verifique profundidade, oclusão, sombra única, colisão na base, clique e alcance da interação. Separe evidência visual de testes de circulação. Sem comparação visual, registre a perspectiva como pendente.
+
 ## Git
 
 Permitido ao agente:

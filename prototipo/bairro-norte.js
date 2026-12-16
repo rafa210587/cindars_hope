@@ -226,6 +226,7 @@
   };
   globalThis.BairroNorte.piso=ctx=>{
     ctx.save();ctx.scale(1536/1250,1024/833);
+    degraus(ctx,'predio-camara',870,220,46,7,5);
     degraus(ctx,'escada-mina',630,117,44,7,6);
     ctx.restore();
   };

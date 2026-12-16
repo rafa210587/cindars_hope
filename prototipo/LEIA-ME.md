@@ -1,5 +1,11 @@
 # Jogar Cindar’s Hope
 
+## Prontidão e pulo
+
+O herói e os companheiros combatentes assumem a postura da arma durante o confronto. Após quatro segundos sem ameaça a postura relaxa. Aos sete segundos o herói começa a guardar o equipamento.
+
+Pressione **B** para pular parado ou em movimento. O pulo dura 0,56 s e mantém a colisão no chão. Ele não dá invulnerabilidade. **Espaço** continua acionando a esquiva ou o impulso conforme o local.
+
 ## Fazenda de Vaalara · V5 a V13
 
 Use **M → Fazenda · organizar, produzir e ampliar**. A tecla **T** abre as ferramentas. Na caixa de remessas, consulte encomendas e o diário anual. O acesso ao Vale Sul fica na estrada ao sul da sede.

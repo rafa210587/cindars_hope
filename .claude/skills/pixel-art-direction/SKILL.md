@@ -14,6 +14,7 @@ Cindar's Hope combines 2D characters and environments; the target's approved ref
 - Resolve drift in palette, perspective, silhouette or pixel density.
 
 ## Essential checklist
+- [ ] For world art, apply **Projeção isométrica do mundo** in `AGENTS.md`. Specify the ground axes, visible faces, player scale and contact points in the art brief. Check one placed piece before generating variants.
 - [ ] Actual reference opened and its source recorded.
 - [ ] Piece plane, perspective, palette and native size defined for the target.
 - [ ] Silhouette readability at game scale and fit with existing pieces considered.

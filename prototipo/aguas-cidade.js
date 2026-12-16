@@ -260,73 +260,24 @@
       line(g,'#d99249',x-1,y-1,u-1,v-1,.7);
     }
     // Parede de alvenaria sobre o canal da roda.
-    g.save();g.transform(1,-.38,0,1,271,528);
-    rect(g,ink,0,0,51,55);
-    for(let j=1;j<54;j+=5)for(let x=(j%2?1:5);x<50;x+=9){
-      const w=Math.min(8.5,50-x);
-      rect(g,['#716150','#715445','#88705c'][r(3)],x,j,w,4.5);
-      rect(g,'#b29b77',x,j,w,.5);
-    }
-    for(const x of [1,21,46])viga(x,0,x,51);
-    for(const x of [5,28]){
-      rect(g,ink,x,6,13,16);rect(g,'#765236',x+1,7,11,13);
-      for(const i of [2,7])for(const j of [8,14]){
-        rect(g,'#f78a32',x+i,j,4,5);rect(g,'#ffda71',x+i,j,3,4);
+    function fundacao(x,y,k,w,h){
+      g.save();g.transform(1,k,0,1,x,y);
+      rect(g,ink,0,0,w,h);
+      for(let j=0;j<h;j+=5){
+        for(let i=j%2?-5:0;i<w;i+=10){
+          const inicio=Math.max(0,i),largura=Math.min(w,i+10)-inicio-.6;
+          if(largura<=0)continue;
+          rect(g,['#726051','#644b3c','#886b53'][r(3)],inicio,j,largura,4.4);
+          rect(g,'#af9170',inicio,j,largura,.7);
+          rect(g,'#37272266',inicio,j+3.4,largura,1);
+        }
       }
-      viga(x,22,x+13,22);
+      for(let i=0;i<3;i++)rect(g,'#13242f44',0,h-4-i*4,w,4+i*4);
+      for(const i of [3,w-2])viga(i,0,i,h);
+      g.restore();
     }
-    g.restore();
-    poly(g,'#31251f',[[275,565],[297,557],[310,561],[299,588],[277,597]]);
-    for(let i=0;i<5;i++)line(g,'#704329',276,568+i*6,300,559+i*6,3);
-    g.save();g.transform(1,.5,0,1,209,504);
-    rect(g,ink,0,0,64,46);
-    for(let x=1;x<63;x+=4){
-      rect(g,['#7e411f','#884322','#9a552c'][r(3)],x,1,3.5,44);
-      rect(g,'#cd8542',x,3,.5,40);
-      for(let i=0;i<4;i++)rect(g,'#663619',x+1+r(2),2+r(31),.5,6);
-    }
-    for(const x of [2,17,38,61])viga(x,0,x,44);
-    for(const j of [6,42])viga(1,j,62,j);
-    for(const x of [6,43]){
-      rect(g,ink,x,15,10,14);
-      for(const i of [1,5])for(const j of [16,22]){
-        rect(g,'#d36828',x+i,j,3,5);rect(g,'#ffdd6c',x+i,j+1,2,4);
-      }
-      viga(x,29,x+10,29);
-    }
-    g.restore();
-    poly(g,'#b99a69',[[205,505],[234,483],[273,535],[208,511]]);
-    viga(235,487,235,520);viga(210,505,271,536);
-    oval(g,ink,235,507,6,7);oval(g,'#b9662f',235,507,4.5,5);
-    rect(g,'#ffca4d',232,506,6,2);
-    const plano=[[234,484],[292,467],[329,510],[272,537]];
-    g.save();poly(g,null,plano);g.transform(1,-.365,.63,1,229,483);
-    rect(g,ink,-5,-7,86,90);
-    for(let j=-5;j<72;j+=5)for(let i=j%2?-4:0;i<76;i+=8){
-      rect(g,['#8a4c22','#955225','#a7612d','#925728'][r(4)],i,j,7.5,5);
-      rect(g,'#c78946',i+.5,j,6.5,1.5);
-      rect(g,'#ebb866',i+1,j,4,.5);
-      rect(g,'#69371c',i,j+4,7.5,.5);
-    }
-    g.restore();
-    for(let i=0;i<4;i++)viga(...plano[i],...plano[(i+1)%4]);
-    viga(203,506,234,484);
-    for(const x of [214,258]){
-      const y=x===214?546:568;
-      rect(g,ink,x-4,y-7,9,8);rect(g,'#794320',x-3,y-6,7,6);
-      for(const j of [-6,-2])rect(g,'#ad7f43',x-3,y+j,7,.7);
-      oval(g,ink,x,y-7,4.5,2);oval(g,'#cf9053',x,y-7,3.5,1.5);
-    }
-    rect(g,ink,226,534,21,28);rect(g,'#622f18',227,535,19,26);
-    rect(g,'#271914',229,537,15,24);
-    for(const x of [226,244])viga(x,537,x,560);
-    viga(225,536,247,536);
-    rect(g,ink,224,560,24,4);rect(g,'#c6975e',225,560,22,2);
-    // Insígnia entalhada sobre a porta.
-    rect(g,ink,226,522,21,12);rect(g,'#296062',227,523,19,10);
-    oval(g,'#e6d4a0',235,528,5.5,2.5);
-    poly(g,'#d7bf86',[[238,528],[243,525],[243,531]]);
-    rect(g,ink,232,527,1,1);
+    fundacao(233,551,.48,29,12);
+    fundacao(261,548,-.39,60,39);
   }
   const estaticos={
     'predio-peixaria':peixaria,
@@ -337,6 +288,7 @@
   function aplicar(actor,t){
     const p=actor.componente,id=p.id,paint=estaticos[id];
     if(!paint&&id!=='roda-peixaria'&&p.tipo!=='cascata')return false;
+    const fachada=actor.fachadaPropria&&actor.draw;
     actor.draw=ctx=>{
       ctx.save();ctx.scale(sx,sy);ctx.imageSmoothingEnabled=false;
       if(paint){
@@ -352,6 +304,7 @@
       }else if(p.tipo==='cascata')queda(ctx,p,t);
       else roda(ctx,t);
       ctx.restore();
+      if(fachada)fachada(ctx);
       if(p.tipo==='cais')BairroOeste.estacas(ctx);
       if(p.tipo==='ruina')BairroOeste.ruina(ctx);
     };

@@ -219,7 +219,7 @@
     ctx.drawImage(cache.get(p.id),p.x,p.y,p.w,p.h);ctx.restore();
   }
   function mostrador(ctx){
-    ctx.save();ctx.translate(871.5,124.5);ctx.scale(1,.91);
+    ctx.save();ctx.translate(871.5,124.5);ctx.scale(1.35,1.24);
     ctx.fillStyle='#f4dfb0';ctx.beginPath();ctx.arc(0,0,12.5,0,Math.PI*2);ctx.fill();
     for(let j=0;j<60;j++){
       ctx.fillStyle=j%5?'#b39768':'#5c3b24';

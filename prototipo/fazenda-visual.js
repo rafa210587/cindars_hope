@@ -85,6 +85,7 @@
   // Áreas abertas medidas sobre vale.webp: quintal das bancadas (abaixo dos barris e vasos
   // da frente da casa), entorno dos canteiros e a faixa entre canteiros e celeiros.
   // Silhuetas inteiras medidas em vale.webp (caixa, banca, quadro, chaleiras; bancada, forja, caldeirão).
+  const posto={x:560,y:572};
   const corposBancadas=[[900,352,942,400],[963,352,1013,400],[1063,352,1120,398],[1142,352,1197,400],
     [927,433,995,487],[1028,423,1073,488],[1097,432,1150,487]];
   const clareira=[
@@ -140,6 +141,7 @@
       if(hitsSupport(x,y+dy,box[0],box[1],box[2],box[3]))return false;
     }
     if(hitsSupport(x,y,699,473,727,559))return false;
+    if(hitsSupport(x,y,posto.x-20,posto.y-15,posto.x+20,posto.y-3))return false;
     if(x>=336&&x<=589&&y>=333&&y<=540){
       if(inside(x,y,pomar))return true;
     }
@@ -441,7 +443,9 @@
       }
       if(inCamera(715*W/SW,450*H/SH,190))globalThis.SoloVivo?.base(ctx,s,t);
       if(s.village)globalThis.GestaoFazenda?.each('drawFarm',ctx,field,t);
-      if(s.village)globalThis.PostoAnimais?.draw(ctx,s,t);
+      if(s.village&&globalThis.PostoAnimais)actors.push({x:posto.x*W/SW,y:(posto.y-3)*H/SH,height:48,draw(g){
+        g.save();g.scale(W/SW,H/SH);globalThis.PostoAnimais.draw(g,s,t,posto);g.restore();
+      }});
       ctx.save();if(s.village?.layout?.barn)ctx.translate(0,-24);
       globalThis.ReservaFeno?.draw(ctx,s,t);ctx.restore();
       if(field.village?.paddock)globalThis.Pastagem?.draw(ctx,field,t);
@@ -787,6 +791,13 @@
     const [l,top,r,b]=interiorPads[inside];ctx.beginPath();ctx.rect(0,0,W,H);
     ctx.rect((l-8)*W/SW,(top-61)*H/SH,(r-l+16)*W/SW,(b-top+65)*H/SH);ctx.clip('evenodd');
   }
+  // O recorte da casa vale também para os sprites externos ordenados por profundidade.
+  function exteriores(s,actors){
+    if(!room(s))return actors;
+    return actors.map(a=>a.draw?{...a,draw(g){
+      g.save();clipExterior(g,s);a.draw(g);g.restore();
+    }}:a);
+  }
   function outdoorMask(s,m){
     const id=room(s);
     return !(Math.abs(m.x/(W/SW)-1010)<48&&Math.abs(m.y/(H/SH)-306)<6||
@@ -800,6 +811,8 @@
   api.stageOf=stageOf;
   api.portaAnexo=portaAnexo;
   api.escala=escala;
+  api.exteriores=exteriores;
+  api.posto=posto;
   globalThis.FazendaVisual=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

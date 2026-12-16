@@ -7,7 +7,7 @@ const gestosTeste=(()=>{
     magia:[['spell_fireball','right','Bola de fogo'],['spell_ice_nova','downright','Nova de gelo']],
     especial:[['skill_melee_leap_attack','right','Salto'],['skill_melee_whirl_cut','down','Giro']],
     reacao:[['hurt','downright','Dano'],['fall','right','Queda']],
-    pronta:[['sword','right','Depois do golpe'],['store','downright','Ao completar 20 s']]
+    pronta:[['sword','right','Depois do golpe'],['store','downright','Ao completar 7 s']]
   };
   function actor(kind){
     const right=kind.startsWith('skill_ranged')?'weapon_bow_wood':'weapon_sword_iron';
@@ -18,7 +18,7 @@ const gestosTeste=(()=>{
     const skill=PoderesVisuais.profiles[kind]?kind:null,dead=kind==='fall';
     const action=skill?PoderesVisuais.pose(skill):kind==='walk'||kind==='store'||dead?'':kind;
     const walking=kind==='walk'||kind==='sword'&&t>.35,distance=t*87.5;
-    a.clock=kind==='store'?19.65+t:t;
+    a.clock=kind==='store'?6.65+t:t;
     const pose=PersonagemAnimado.pose({weapon:a.right,equipment:a,dir,distance,walking,idleTime:t,age:t,action,skill,deadTime:dead?t:null});
     const special=!!(pose.action&&!['weapon','guard','archery','dodge','bow','heavy','sword'].includes(pose.action))||!!(skill&&t<1.1&&pose.action);
     return {dir,action,pose,time:t,age:t,skill,walking,distance,dead,deadTime:t,special,recovery:kind==='sword'?.34:undefined};
@@ -59,8 +59,8 @@ const gestosTeste=(()=>{
   }
   function check(){
     const a=actor('sword');GestosEquipados.attack(a);
-    a.clock=19.91;GestosEquipados.attack(a);
-    for(const [clock,expected] of [[20,'held'],[39.89,'held'],[40.1,'store'],[40.5,'idle']]){
+    a.clock=6.91;GestosEquipados.attack(a);
+    for(const [clock,expected] of [[7,'held'],[13.89,'held'],[14.1,'store'],[14.5,'idle']]){
       a.clock=clock;const o=HeroiEquipado.look(a,{});
       HeroiEquipado.motion(o,{remaining:GestosEquipados.remaining(a)});
       if((o.inHand?'held':o.action)!==expected)throw Error('Contagem '+clock);

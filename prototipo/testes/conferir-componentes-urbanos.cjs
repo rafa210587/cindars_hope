@@ -18,10 +18,11 @@ module.exports=async function conferirComponentes(){
   const ausentes=[];
   for(const c of db.catalogo){
     const atores=grupos.get(c.id)??[];
-    canvas.width=c.w;canvas.height=c.h;
-    ctx.setTransform(1250/1536,0,0,833/1024,-c.x,-c.y);
+    const box=c.tipo==='porta'?PortasCidade.posicao(c):c;
+    canvas.width=box.w;canvas.height=box.h;
+    ctx.setTransform(1250/1536,0,0,833/1024,-box.x,-box.y);
     for(const a of atores)a.draw(ctx);
-    const pixels=ctx.getImageData(0,0,c.w,c.h).data;
+    const pixels=ctx.getImageData(0,0,box.w,box.h).data;
     if(!atores.length||atores.some(a=>!Number.isFinite(a.depthY))||!pixels.some((v,i)=>i%4===3&&v>=128)){
       ausentes.push(c.id);
     }

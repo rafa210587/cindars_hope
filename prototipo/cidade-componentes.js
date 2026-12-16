@@ -23,6 +23,22 @@
   const estruturas=new Map(detalhes.estruturas.map(c=>[c.id,c]));
   for(const c of [...detalhes.estruturas,...detalhes.pecas])origens.set(c.id,'detalhe-editavel');
   const catalogo=[...antigas.filter(c=>!grupos.has(c.id)).map(c=>estruturas.get(c.id)??{...c}),...novas,...detalhes.pecas];
+  // Centros no piso. Pares ladeiam a escada ou a boca da rua e deixam livre o eixo de passagem.
+  const lampioes={
+    1:[111,219],2:[350,252],3:[452,252], // ponte e templo
+    4:[585,199],5:[674,199],6:[826,265],7:[912,265], // escadas norte e câmara
+    8:[1160,403],9:[736,423],10:[529,423],12:[529,319],13:[736,319], // forja e praça
+    14:[315,347],11:[357,347],pousada:[214,433],15:[292,433], // entrada do mercado e banca vermelha
+    16:[1150,581],17:[1074,581], // curral
+    18:[665,746],19:[593,746],20:[600,653],21:[660,653] // portão e alameda
+  };
+  for(const p of catalogo){
+    const anchor=p.tipo==='poste'&&lampioes[p.id.slice(6)];
+    if(!anchor)continue;
+    const [x,y]=anchor;
+    const h=[4,5,6,7,9,10,12,13].includes(Number(p.id.slice(6)))?41:32;
+    Object.assign(p,{x:x-Math.floor(p.w/2),y:y-p.h+1,pe:y,alturaLuz:h});
+  }
   const ajustes=new Map(),padroes=new Map();
   const chaveLayout='componentes-cidade-v1';
   let revisao=0;
@@ -61,6 +77,10 @@
   }
   function visivel(c,cam){
     if(!cam)return true;
+    if(edificios[c.id]){
+      const [,x,y,w,h]=edificios[c.id];
+      return (x+w)*sx>=cam.left&&x*sx<=cam.right&&(y+h)*sy>=cam.top&&y*sy<=cam.bottom;
+    }
     const q=state(c);
     return q.r>=cam.left&&q.l<=cam.right&&q.b>=cam.top&&q.t<=cam.bottom;
   }
@@ -111,12 +131,50 @@
   }
   // O modo modular usa só geometria e IDs da cidade, sem recortes dos atlas.
   const vazio=()=>{};
-  function desenhoLocal(c){
-    if(c.id==='predio-padaria'||c.id==='predio-alquimia'||c.id==='predio-pip')
-      return ctx=>FachadasVila.desenhar(ctx,c);
-    if(c.id==='predio-taverna'||c.id==='predio-tovin')return ctx=>globalThis.CasasOeste?.desenhar(ctx,c);
-    if(c.id==='predio-templo'||c.id==='predio-camara')return ctx=>globalThis.MonumentosCidade?.desenhar(ctx,c);
-    if(c.id==='predio-ferraria')return ctx=>BairroOficinas.fachada(ctx);
+  // Origem e tamanho no mapa de 1250 × 833, incluindo a margem transparente.
+  // Os vãos são independentes do desenho. A soleira continua no trajeto original.
+  const edificios={
+    'predio-camara':['camara-civica',753.5,5,236,216],
+    'predio-templo':['templo-azul',261,15,233,207],
+    'predio-mercado':['mercado-oeste',292,262,73,71],
+    'predio-peixaria':['peixaria-cais',200,466,130,99],
+    'abrigo-do-curral':['abrigo-curral',1079,481,80,78],
+    'cortume':['curtume-leste',966,449,94,89],
+    'predio-ferraria':['ferraria-rocha',949,260,229,127],
+    'predio-alquimia':['alquimia-lunar',796,286,134,134],
+    'predio-residencia-2':['casa-verde',868,577,112,105],
+    'predio-residencia-1':['casa-estufa',673,568,102,101],
+    'predio-dagna':['casa-dagna',836,478,130,94],
+    'predio-solar':['solar-savra',679,460,91,96],
+    'predio-tovin':['casa-tovin',527,478,102,100],
+    'predio-pip':['casa-pip',414,475,109,103],
+    'predio-padaria':['padaria-mella',384,258,106,125],
+    'predio-taverna':['pousada-isometrica',84,232,158,151],
+  };
+  // Linhas de contato visíveis. O telhado e a margem da sprite não projetam
+  // uma elipse na calçada. A base segue a inclinação da parede de cada lote.
+  const bases={
+    'predio-camara':[[771,218],[973,218]],
+    'predio-templo':[[285,201],[317,210],[371,214],[440,214],[476,210]],
+    'predio-mercado':[[301,321],[310,328],[356,324]],
+    'abrigo-do-curral':[[1091,554],[1134,554],[1150,545]],
+    'cortume':[[982,534],[1027,534],[1052,522]],
+    'predio-ferraria':[[959,372],[976,384],[1055,384],[1152,377]],
+    'predio-alquimia':[[815,413],[879,413],[918,403]],
+    'predio-residencia-2':[[881,664],[895,677],[961,677]],
+    'predio-residencia-1':[[679,661],[696,665],[765,663]],
+    'predio-dagna':[[845,569],[938,569],[958,555]],
+    'predio-solar':[[684,538],[691,551],[763,551]],
+    'predio-tovin':[[540,572],[607,572],[616,562]],
+    'predio-pip':[[429,559],[437,568],[505,568]],
+    'predio-padaria':[[398,376],[470,376]],
+    'predio-taverna':[[97,365],[128,375],[225,366]]
+  };
+  function desenhoLocal(c,img){
+    if(edificios[c.id]){
+      const [nome,x,y,w,h]=edificios[c.id],sprite=img('arte/'+nome+'.png');
+      return ctx=>{if(sprite)ctx.drawImage(sprite,x*sx,y*sy,w*sx,h*sy);};
+    }
     if(c.tipo==='mureta'||c.tipo==='solo-canteiro')return ctx=>SoloCidade.canteiro(ctx,c,opaco);
     return vazio;
   }
@@ -134,10 +192,10 @@
       }
       if(options.modular){
         if(globalThis.MuralhasCidade?.atores(c,cam,out))continue;
-        if(['piso-pintado','solo-bosque'].includes(c.tipo))continue;
-        const draw=desenhoLocal(c);
+        if(c.id==='letreiro-da-pousada'||['piso-pintado','solo-bosque'].includes(c.tipo))continue;
+        const draw=desenhoLocal(c,img);
         if(draw)out.push({key:c.id,componentId:c.id,componente:c,x:(c.x+c.w/2)*sx,y:c.pe*sy,
-          depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,draw});
+          depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,fachadaPropria:!!edificios[c.id],baseFachada:bases[c.id],draw});
         continue;
       }
       const planos=options.pessoas&&globalThis.PlanosBarreiras?.[c.id];
@@ -239,6 +297,14 @@
             !ocultos?.has(c.id)&&!ocultos?.has(c.pai)&&c.pe>prof){melhor=local;prof=c.pe;}
           continue;
         }
+      }
+      if(c.tipo==='poste'&&c.alturaLuz){
+        const altura=c.alturaLuz,dy=c.pe-y,dx=Math.abs(c.x+c.w/2-x);
+        const largura=dy<6?6:dy>altura*.52?(altura>=40?14:6):2;
+        if(dy>=0&&dy<altura&&dx<=largura&&c.pe>prof&&!removida(c.id)&&!ocultos?.has(c.id)){
+          melhor=c;prof=c.pe;
+        }
+        continue;
       }
       if(x<c.x-3||x>=c.x+c.w+3||y<c.y||y>=c.y+c.h||removida(c.id)||ocultos?.has(c.id)||ocultos?.has(c.pai))continue;
       const z=c.profundidade??c.pe;

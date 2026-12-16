@@ -5,8 +5,8 @@
     azul:[['Azul',281,392,32,12,16,8,24,'mar']],
     verde:[['Verde',372,405,-29,10,15,9,25,'horta']],
     vermelha:[['Vermelha',254,441,-28,10,18,10,30,'frutas']],
-    dupla:[['Dupla rubi',408,444,-19,8,15,10,34,'frutas'],
-           ['Dupla azul',368,458,38,15,22,10,34,'paes']]
+    dupla:[['Dupla rubi',408,444,-14,7,13,10,27,'frutas'],
+           ['Dupla azul',362,458,20,10,15,10,27,'paes']]
   };
   const ink='#281a13';
   function build(p){

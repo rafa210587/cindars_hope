@@ -509,6 +509,7 @@ async function main(){
   }
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);await load();
+  if(process.env.PROTO_PULO==='1')return require('./pulo-livre.cjs')({evaluate,until,assert,errors,press,walk,click,sleep});
   if(process.env.PROTO_ACOES_GPU)return require('./acoes-gpu.cjs')({c,evaluate,until,viewport,click,label,press,sleep,assert,errors,fs,path,out,graphics});
   if(process.env.PROTO_PRIMEIRO_ANDAR){
     if(process.env.PROTO_PRIMEIRO_ANDAR==='anterior')
@@ -533,6 +534,7 @@ async function main(){
     assert.ok(result[0]>1&&result[1]>2&&(result[2]<100||result[3].length));
     return;
   }
+  if(process.env.PROTO_VISTORIA_CAVERNA)return require('./vistoria-caverna.cjs')({c,load,viewport,evaluate,press,until,sleep,errors,fs,path,out,walk});
   if(process.env.PROTO_FILME_SOM)return require('./filme-som.cjs')({evaluate,press,click,until,assert,errors,c,base,walk,sleep,viewport});
   if(process.env.PROTO_SOM_VAALARA)return require('./som-navegador.cjs')({evaluate,press,click,until,assert,errors,c,base});
   if(process.env.PROTO_GRIMORIO)return require('./grimorio-navegador.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});

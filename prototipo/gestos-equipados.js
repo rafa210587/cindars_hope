@@ -3,8 +3,15 @@
 globalThis.GestosEquipados=(()=>{
   const sat=t=>Math.max(0,Math.min(1,t)),ease=t=>(t=sat(t),t*t*(3-2*t));
   const active=new WeakMap();
-  function attack(a){
-    if(a?.right)active.set(a,{id:a.right,until:a.clock+20});
+  const relaxAfter=4,storeAfter=7;
+  function threat(a){
+    if(!a?.right||a.dead||!Mostruario.slots.weapons[a.right])return;
+    const stamp=active.get(a);
+    if(stamp?.id===a.right)stamp.until=a.clock+storeAfter;
+    else active.set(a,{id:a.right,until:a.clock+storeAfter});
+  }
+  function readiness(left){
+    return ease(left/(storeAfter-relaxAfter));
   }
   function remaining(a){
     const stamp=active.get(a);
@@ -70,10 +77,20 @@ globalThis.GestosEquipados=(()=>{
       opt.dir=p?.dir||opt.dir;
       mode=m.style==='shout'||m.style==='bash'&&opt.shield?'guard':
         ['leap','bash'].includes(m.style)?'heavy':'light';
-      if(Piloto.profile(opt.id).family==='bow')mode='guard';
+      // A ação corporal não dispara nem recarrega a arma de distância.
+      const ranged=Piloto.profile(opt.id).family==='bow';
+      if(ranged){
+        mode='idle';opt.inHand=true;opt.carry='hand';opt.readiness=1;
+        opt.brace=load*.6+push;
+      }
       const impact=mode==='heavy'?.65:mode==='guard'?.49:.45;
       phase=age<m.prep?impact*.55*load:age<m.contact?impact*(.55+.45*travel):impact+(1-impact)*recover;
       opt.lift=air*29;opt.drive=push*(['dash','thrust','bash'].includes(m.style)?7:2);
+      if(m.style==='leap'){
+        opt.air=air;
+        opt.crouch=.7*load+push;
+      }
+      if(m.style==='spin')opt.turn=Math.sin(Math.PI*travel)-.5*Math.sin(Math.PI*recover);
       if(m.style==='dash'){
         const impulso=Math.sin(Math.PI*travel);
         opt.drive+=impulso*6-load*3;
@@ -123,5 +140,5 @@ globalThis.GestosEquipados=(()=>{
     const g=gesture(p,'arcana/'+id);
     return Piloto.pose({id:'weapon_sword_iron',dir,action:'idle',gesture:g},p.t*12).limbs[1].hand;
   }
-  return {sample,attack,remaining,origin,gesture};
+  return {sample,attack:threat,threat,readiness,storeAfter,remaining,origin,gesture};
 })();

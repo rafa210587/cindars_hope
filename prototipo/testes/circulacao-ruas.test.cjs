@@ -42,10 +42,10 @@ test('feira permite atendimento, encontro e volta, mas impede que os pés atrave
   assert.equal(collision('town',316/1250,380/833),true);
 });
 test('lampiões da feira bloqueiam o chão no pé do mastro e deixam passar sob a luminária',()=>{
-  for(const [x,y] of [[317,373],[291,440],[328,468],[225,425]]){
+  for(const [x,y] of [[315,347],[357,347],[214,433],[292,433]]){
     assert.equal(collision('town',x/1250,y/833),false);
   }
-  for(const [x,y] of [[319.5,360],[293.5,424],[323,373]]){
+  for(const [x,y] of [[319.5,360],[293.5,424],[323,373],[317,373],[315,335],[357,335],[214,421],[292,421]]){
     assert.ok(collision('town',x/1250,y/833));
   }
 });
@@ -134,8 +134,9 @@ test('três viajantes cruzam a rua das oficinas, com soleiras abertas e guias s�
 test('jardins, cercas e torres seguram os pés, com passagem pelas aberturas reais',()=>{
   const clear=(x,y)=>collision('town',x/1250,y/833);
   for(const [x,y] of [[529,343],[701,314],[551,420],[703,420],[690,569],[720,567],
-    [1050,566],[943,417],[328,240],[660,703],[760,704]])assert.equal(clear(x,y),false,x+','+y);
+    [1050,566],[977,441],[328,240],[660,703],[760,704]])assert.equal(clear(x,y),false,x+','+y);
   for(const [x,y] of [[530,356],[630,452],[704,562],[740,562],[1108,566],[630,705],
+    [704,566],[740,566],[943,417],[944,425],[952,432],
     [728,673],[827,640],[798,676]])assert.ok(clear(x,y),x+','+y);
   const gate=places.town.find(p=>p.area==='door:House_GateKeeper');
   const house=places.town.find(p=>p.area==='door:House_Residential_1');

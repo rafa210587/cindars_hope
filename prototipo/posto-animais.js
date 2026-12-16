@@ -1,8 +1,8 @@
 // Balcão de trato ao lado da trilha. O ponto de atendimento fica diante do balcão.
 globalThis.PostoAnimais={
-  draw(c,s,t){
+  draw(c,s,t,posto=globalThis.FazendaVisual.posto){
     c.save();
-    c.translate(675,555);
+    c.translate(posto.x,posto.y);
     const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
     const ink='#482c23',wood='#955133',light='#e6a95a',cream='#fff0bc';
     rect(-21,-9,45,10,'#33231755');

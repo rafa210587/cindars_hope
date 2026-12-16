@@ -1166,7 +1166,11 @@
       if(ready(clues))ctx.drawImage(clues,(variant%3)*48,band*48,48,48,-34,-57,68,68);
     }else if(kind==='vista'){
       ctx.scale(1.45,1.45);
-      ctx.drawImage(props,0,sy,154,118,-77,-108,154,118);
+      if(band===5){
+        // A sombra da ossada está seis pixels abaixo da base das costelas no atlas.
+        ctx.drawImage(props,0,sy+104,154,14,-77,-4,154,14);
+        ctx.drawImage(props,0,sy,154,104,-77,-102,154,104);
+      }else ctx.drawImage(props,0,sy,154,118,-77,-108,154,118);
       vistaLight(ctx,band,clock+(variant%79)*.13);
     }else{
       if(variant%2)ctx.scale(-1,1);

@@ -54,13 +54,18 @@ function linha(p){
    return finish('Centro do pé em cada plano');
  }
  if(t==='suporte-varal'&&id.includes('poste')){sample(x+Math.floor(a/2),pe);return finish('Poste do varal');}
+ if(id==='banca-dupla'){
+   sample(363,448);sample(408,437);
+   for(let y=440;y<=448;y++)sample(388,y,true);
+   return finish('Dois balcões e corredor entre os toldos');
+ }
  if(t==='banca'){sample(x+a/2,pe-6);return finish('Apoio da banca');}
  const apoios={
  'varal-do-solar':[[781,583],[831,583]],'lenha-da-forja':[[945,308],[976,308]],'carroca-da-forja':[[939,414],[952,421],[956,412],[972,418],[968,403]],
  'fonte-central':[[634,359]],'quadro-da-camara':[[706,214],[733,214]],'mina-norte':[[614,51],[616,57],[646,51],[646,57],[630,55,true]],
  'ponte-das-ruinas':[[75,198,true]],'cais-do-moinho':[[235,609,true],[243,610]],'escada-do-templo':[[400,227,true]],
  'muralha-porto':[[355,598]],
- 'caixa-oeste-oficinas':[[939,349]],'caixa-leste-camara':[[1052,222]],'cepo':[[1000,421]],'bigorna':[[1057,419]],'cerca-lenha':[[957,284],[973,275],[988,266]],'mesa-pousada':[[149,400],[194,399]]
+ 'caixa-oeste-oficinas':[[939,349,true]],'caixa-leste-camara':[[1052,222]],'cepo':[[1000,421]],'bigorna':[[1057,419]],'cerca-lenha':[[957,284],[973,275],[988,266]],'mesa-pousada':[[149,400],[194,399]]
  };
  if(apoios[id]){for(const pt of apoios[id])sample(...pt);return finish('Apoios ou faixa de passagem do elemento');}
  if(t==='animal'){

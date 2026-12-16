@@ -14,8 +14,9 @@ module.exports=async function({c,viewport,load,evaluate,click,label,until,sleep,
   await until('estadoRua()?.scene==="town" && document.querySelector("#shade").hidden');
   const auditoria=await evaluate(`(${conferirComponentes})()`);
   assert.ok(auditoria.componentes>=268);assert.deepEqual(auditoria.ausentes,[]);
-  await evaluate(`(${medirSilhueta})(()=>!!window.amostra,(corpo,topo)=>{
+  await evaluate(`(${medirSilhueta})(()=>!!window.amostra,(corpo,topo,legivel)=>{
     const m=window.amostra;if(!m)return;
+    m.legivel=Math.min(m.legivel,legivel);
     m.quadros++;m.corpo=Math.min(m.corpo,corpo);m.topo=Math.min(m.topo,topo);
   })`);
   // Posições anteriormente ocultas por degraus, portão, copas, bancas e piso dos canteiros.
@@ -23,7 +24,8 @@ module.exports=async function({c,viewport,load,evaluate,click,label,until,sleep,
     await evaluate(`window.amostra=null;Object.assign(estadoRua(),{x:${x}/1250,y:${y}/833});estadoRua().village.door=null`);
     await sleep(550);
   }
-  const medir=()=>evaluate('window.amostra={quadros:0,corpo:1,topo:1}');
+  const medir=()=>evaluate('window.amostra={quadros:0,corpo:1,topo:1,legivel:1}');
+  const falhas=[];
   const minimo=async(id,fracao)=>{
     const m=await evaluate('window.amostra');
     assert.ok(m.corpo>fracao&&m.quadros>=5,id+' '+JSON.stringify(m));
@@ -34,23 +36,23 @@ module.exports=async function({c,viewport,load,evaluate,click,label,until,sleep,
     await posicionar(x,y);await medir();
     await until('window.amostra.quadros>=8');await minimo(id,.70);
   }
-  // A porcentagem é a fração do sprite que permanece no quadro final.
-  // O toldo e a beirada do solar cobrem parcialmente o viajante na rua de trás.
-  for(const [id,x,y,min,max] of [
-    ['passagem livre onde a copa da praça foi retirada do telhado',569,474,.85,1],['árvore atrás',270,232,0,.30],['árvore frente',270,250,.85,1],
-    ['toldo atrás',411,412,0,.32],['banca frente',383,465,.80,1],
-    ['solar atrás',735,474,0,.52],['solar frente',729,557,.75,1],
-    ['carroça atrás',964,402,0,.55],['fonte frente',634,397,.80,1]
+  // Na frente, exigir pixels intactos. Atrás, medir o corpo através da transparência.
+  for(const [id,x,y,min] of [
+    ['passagem livre onde a copa da praça foi retirada do telhado',569,474,.85],['árvore atrás',270,232],['árvore frente',270,250,.85],
+    ['toldo atrás',411,412],['banca frente',383,465,.80],
+    ['solar atrás',735,474],['solar frente',729,557,.75],
+    ['carroça atrás',964,402],['fonte frente',634,397,.80]
   ]){
     await posicionar(x,y);await medir();await until('window.amostra.quadros>=8');
     const m=await evaluate('window.amostra');
-    assert.ok(m.corpo>=min&&m.corpo<=max,id+' '+JSON.stringify(m));
+    if(min?m.corpo<min:m.legivel<.70)falhas.push({id,...m});
   }
   await posicionar(226,153);
-  // A muralha tem pixels reconstruídos escondidos pela ruína. Abaixar a escada
-  // não pode cobrir a folhagem ao lado com aquele preenchimento de terra.
-  const erroDaPintura=(left,top,w,h)=>evaluate(`(async()=>{
-    const fonte=new Image();fonte.src='referencias/cidade.webp';await fonte.decode();
+  // Comparar a passagem ao mapa modular sem personagens na mesma estação.
+  // A pintura antiga não contém o jardim e o piso atuais.
+  const erroDoPiso=(left,top,w,h)=>evaluate(`(()=>{
+    const fonte=document.createElement('canvas');fonte.width=1250;fonte.height=833;
+    Mundo.townMap(fonte,estadoRua());
     const amostra=document.createElement('canvas');amostra.width=${w};amostra.height=${h};
     const ref=amostra.getContext('2d');ref.drawImage(fonte,${left},${top},${w},${h},0,0,${w},${h});
     const original=ref.getImageData(0,0,${w},${h}).data;
@@ -62,12 +64,13 @@ module.exports=async function({c,viewport,load,evaluate,click,label,until,sleep,
     }
     return soma/(${w}*${h}*3);
   })()`);
-  const erroDoJardim=await erroDaPintura(163,175,20,9);
-  assert.ok(erroDoJardim<15,'pintura do jardim sob a muralha '+erroDoJardim);
+  const erroDoJardim=await erroDoPiso(163,175,20,9);
+  if(erroDoJardim>=15)falhas.push({erroDoJardim});
   await posicionar(958.5,696);await medir();
   await until('window.amostra.quadros>=8');await minimo('horta de Renko',.70);
-  const erroDaHorta=await erroDaPintura(949,682,4,6);
-  assert.ok(erroDaHorta<18,'o contorno do viajante revelou o piso reconstruído da horta '+erroDaHorta);
+  const erroDaHorta=await erroDoPiso(949,682,4,6);
+  if(erroDaHorta>=18)falhas.push({erroDaHorta});
+  console.log('Revisão de visibilidade',JSON.stringify(falhas));
   const chegadas=[];
   for(const [id,x,y] of [['Temple',424,248],['GateKeeper',635,675],['MarketHall',414,418],['Manor',731,590]]){
     await posicionar(x,y);await medir();
@@ -75,12 +78,9 @@ module.exports=async function({c,viewport,load,evaluate,click,label,until,sleep,
     await until(`Math.hypot((estadoRua().x-EnderecosCidade.byId.${id}.x)*1250,(estadoRua().y-EnderecosCidade.byId.${id}.y)*833)<4`);
     const percurso=await evaluate('window.amostra');
     assert.ok(percurso.quadros>=5,id+' caminhou');
-    // O mercado passa atrás de um toldo e o trajeto do solar sai de trás
-    // do telhado da residência ao sul. As portas devem permanecer legíveis.
-    if(id==='MarketHall'||id==='Manor')assert.ok(percurso.corpo<.4,id+' oclusão no percurso '+JSON.stringify(percurso));
-    else await minimo(id,.37);
+    if(percurso.legivel<.70)falhas.push({id,...percurso});
     await sleep(200);await medir();await until('window.amostra.quadros>=8');
     chegadas.push([id,await minimo(id,.65)]);
   }
-  assert.deepEqual(errors,[]);console.log('PASS · componentes no Canvas, pontos de profundidade, pisos e quatro caminhadas',auditoria,chegadas);
+  assert.deepEqual(falhas,[]);assert.deepEqual(errors,[]);console.log('PASS · componentes no Canvas, pontos de profundidade, pisos e quatro caminhadas',auditoria,chegadas);
 };
