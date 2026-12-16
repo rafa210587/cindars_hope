@@ -1127,7 +1127,9 @@
     if(!st||st.done||stage>=mission[2])return null;
     const escort=mission[0]==='fq_caravana',addresses=globalThis.EnderecosCidade||require('./enderecos-cidade.js');
     const anchor=escort&&stage===0?addresses.feira:addresses.byId.GateKeeper;
-    return {area:'festival',x:anchor.x,y:anchor.y+.007,label:escort?'Escolta da carga · '+(stage+1)+'/2':'Arena do portão · duelo '+(stage+1)+'/3',key,stage,escort};
+    // Na guarda, a parada fica na rua depois da soleira.
+    const offset=anchor===addresses.byId.GateKeeper?12/833:.007;
+    return {area:'festival',x:anchor.x,y:anchor.y+offset,label:escort?'Escolta da carga · '+(stage+1)+'/2':'Arena do portão · duelo '+(stage+1)+'/3',key,stage,escort};
   }
   const craftReviews=new WeakMap();
   let craftSerial=0;

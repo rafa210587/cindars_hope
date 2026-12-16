@@ -38,6 +38,19 @@ module.exports=async({evaluate,press,walk,sleep,scene,c,click})=>{
  const abrir=async(nome,...args)=>{
   await evaluate('preparar(...'+JSON.stringify([nome,...args])+')');await scene(nome);await sleep(900);
  };
+ if(parte==='portas'){
+  for(const id of ['Bakery','AlchemyLab','Blacksmith','Inn']){
+   const p=await evaluate("Mundo.places.town.find(p=>p.area==='door:House_"+id+"')");
+   await abrir('cidade'+id,3,p.x*1250,p.y*833,id==='Inn'?20:12);
+   await sleep(2150);await press('e','KeyE');await sleep(750);
+   await walk('w',350);await sleep(750);
+   if(await evaluate('live.scene')!=='interior')throw Error(id);
+   await marca(id);await passo('w',620);await passo('a',490);await passo('d',850);await sleep(1250);
+  }
+  await abrir('cidadeLua',3,630,412,21);
+  await passo('s',1450);await sleep(3850);
+  return;
+ }
  if(parte==='chefes'||parte==='abismo'){
   const obs=require('./arsenal-magico-campanha.cjs')([]);
   const final=parte==='abismo';
