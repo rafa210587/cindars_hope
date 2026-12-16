@@ -1023,7 +1023,8 @@
     return perto*perto*(3-2*perto);
   }
   function cityPieces(s,cam,t,options){
-    const actors=CidadeComponentes.atores(cam,img,{...options,modular:!!globalThis.SoloCidade});
+    const inverno=globalThis.AtmosferaRural?.season?.(s.day)===3;
+    const actors=CidadeComponentes.atores(cam,img,{...options,inverno,modular:!!globalThis.SoloCidade});
     globalThis.MobiliarioVaalara?.compose?.(actors,t,cam,options?.ocultos,s);
     globalThis.DetalhesUrbanos?.adicionar(actors,cam);
     const uprights=[];
@@ -1042,7 +1043,7 @@
       const mata=globalThis.MataCidade?.aplicar(actor,t,s,cam);
       if(!mata&&globalThis.DetalhesUrbanos?.aplicar(actor,t))continue;
       if(actor.modularUrbano||record.tipo==='cerca'||(record.tipo==='muro'&&record.id!=='muralha-porto'))continue;
-      if(record.id==='fonte-central'&&globalThis.FonteKanthor){actor.draw=ctx=>FonteKanthor.draw(ctx,record,t,options?.pessoas?s:null);continue;}
+      if(record.id==='fonte-central'&&globalThis.FonteKanthor){actor.draw=ctx=>FonteKanthor.draw(ctx,record,t,options?.pessoas?s:null,s.day);continue;}
       if(record.tipo==='animal'&&globalThis.AnimaisCidade){actor.depthY=AnimaisCidade.depth(record);actor.draw=ctx=>AnimaisCidade.draw(ctx,record,t);continue;}
       if(globalThis.PocoLampioes?.handles(record)){actor.draw=ctx=>PocoLampioes.draw(ctx,record,s.hour,t);continue;}
       if(record.tipo==='predio'&&record.id!=='predio-peixaria'&&record.id!=='portao-sul'){
@@ -2080,7 +2081,7 @@
         const ww=1024*W/1500,hh=576*H/1000;
         x=width>=ww?(ww-width)/2:clamp(x,0,ww-width);y=height>=hh?(hh-height)/2:clamp(y,0,hh-height);
       }
-      const projecao=s.scene==='interior'&&globalThis.ProjecaoInteriores?.planta(interiorGeo(s));
+      const projecao=s.scene==='interior'?globalThis.ProjecaoInteriores?.planta(interiorGeo(s)):null;
       if(projecao){
         const {mx,my,largura,altura}=projecao,p=projecao.ponto(cx*W,cy*H);
         const l=mx-largura/2-28,r=mx+largura/2+28,top=my-altura/2-87,bottom=my+altura/2+90;

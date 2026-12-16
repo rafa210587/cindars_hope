@@ -7,11 +7,13 @@
   const cache=new WeakMap();
   const paleta=s=>s.split(' ').map(hex=>parseInt(hex,16));
   const folhas=[
-    paleta('0c1915 112919 24441a 44671b 739622 a3be2b d9df65'),
-    paleta('091b16 0c2b1c 124628 326e26 61901a 99b425 c8da51'),
+    paleta('122819 204326 337139 68a638 96ca4e c1e573 eff7ac'),
+    paleta('071b19 073322 0d512b 217639 4c9a32 88bd39 c9dc5d'),
     paleta('311e1a 51291a 713a1b 99501b c87022 e79930 ffd060'),
-    paleta('182836 243b49 385567 536e79 77979c b5cace f0f6e8')
+    paleta('1e3346 335166 638498 99bace c9dfea e5f4f8 fffff9')
   ];
+  const florada=paleta('3b2335 70374d a4516b cf7388 f69fa9 ffced1 fff3dd');
+  const cobre=paleta('351920 542021 882827 b03e22 de6024 f79336 ffd175');
   const agulhas=paleta('08161b 062324 063531 0d513b 157443 41934a 87b653');
   const casca=paleta('271915 422617 63391d 845025 ad7335 da9e51 edc276');
   const pedra=paleta('211e22 322e32 443f41 5b5550 7d7464 9f947c d2be94');
@@ -42,7 +44,8 @@
     }
     const pinheiro=p.tipo==='arvore'&&!frutos.has(p.id)&&(p.h>p.w*1.54||p.id==='arvore-urbana-16'||p.id.includes('pinheiro'));
     const variante=r(2);
-    const verde=pinheiro&&estacao!==3?agulhas:folhas[estacao<2?variante:estacao];
+    const florir=estacao===0&&(frutos.has(p.id)||p.tipo==='arvore'&&s%4===0);
+    const verde=pinheiro&&estacao!==3?agulhas:florir?florada:estacao===2&&variante?cobre:folhas[estacao];
     const tom=k=>verde[Math.min(6,Math.max(0,Math.floor(k)))];
     const inclinacao=(r(9)-4)*.014;
     function ramo(x,y,u,v,d){
@@ -110,7 +113,7 @@
           tufo(u,v,raio-r(d),raio-r(d),3.98-x/a*.64-y/b*.71+(r(3)-1)*.32);
         }
       }
-      if(estacao<2&&(frutos.has(p.id)||p.id.includes('groselha'))){
+      if(estacao===1&&(frutos.has(p.id)||p.id.includes('groselha'))){
         const tamanho=p.tipo==='arvore'?4:2;
         for(let i=0;i<11;i++){
           const x=cx+(i%4-1.5)*a*.43+r(5),y=b+(Math.floor(i/4)-1)*b*.58+r(8);

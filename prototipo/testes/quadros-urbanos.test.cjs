@@ -1,6 +1,28 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const vm=require('node:vm'),fs=require('node:fs');
+test('a mesma frutífera floresce, frutifica, muda de cor e acumula neve a cada ano',()=>{
+  const env=vm.createContext({document:{createElement(){
+    const canvas={getContext:()=>({
+      createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
+      putImageData:im=>{canvas.pixels=Buffer.from(im.data);}
+    })};
+    return canvas;
+  }}});
+  for(const id of ['atmosfera-rural','mata-cidade'])
+    vm.runInContext(fs.readFileSync(require.resolve('../'+id),'utf8'),env);
+  const actor={componente:{tipo:'arvore',id:'arvore-urbana-18',w:53,h:64}};
+  function copa(day){
+    env.MataCidade.aplicar(actor,0,{day});
+    return actor.texture.pixels;
+  }
+  const [primavera,verao,outono,inverno]=[1,29,57,85].map(copa);
+  assert.ok(primavera.includes(Buffer.from([246,159,169,255])));
+  assert.ok(verao.includes(Buffer.from([197,51,28,255])));
+  assert.ok(outono.includes(Buffer.from([255,208,96,255]))||outono.includes(Buffer.from([255,209,117,255])));
+  assert.ok(inverno.includes(Buffer.from([229,244,248,255])));
+  assert.deepEqual(copa(113),primavera);
+});
 test('jardins da cidade recolhem girassóis no inverno, trocam o solo e voltam na primavera',()=>{
   const layers=[],env=vm.createContext({
     document:{createElement:()=>({getContext:()=>({translate(){}})})},

@@ -38,6 +38,17 @@ module.exports=async({evaluate,press,walk,sleep,scene,c,click})=>{
  const abrir=async(nome,...args)=>{
   await evaluate('preparar(...'+JSON.stringify([nome,...args])+')');await scene(nome);await sleep(900);
  };
+ if(parte==='calendario'){
+  for(const i of [0,1,2,3]){
+   await abrir('cidadeAno'+i,3+28*i,480,400);
+   await sleep(850);await passo('d',2050);await sleep(550);
+   await abrir('cidadeRio'+i,3+28*i,375,419);
+   await passo('a',1750);await sleep(850);
+  }
+  await abrir('cidadeNeve',87,714,424);
+  await evaluate("live.village.weather='Neve'");
+  await passo('d',2750);await sleep(1500);return;
+ }
  if(parte==='portas'){
   for(const id of ['Bakery','AlchemyLab','Blacksmith','Inn']){
    const p=await evaluate("Mundo.places.town.find(p=>p.area==='door:House_"+id+"')");

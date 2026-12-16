@@ -115,10 +115,10 @@
     return (hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v;
   }
   const tons=[
-    ['142819','21351b','34461c','435320','566322','6b7526','818832','9c9f3e','b0b94a'],
+    ['18301f','274822','396029','4f782e','689338','85ae42','a0c358','b4d971','d1e991'],
     ['30391a','39451e','485320','576225','626d29','717c2d','818931','929b3b','a8ac47'],
     ['382e1c','4a381e','5c4622','6f5328','805e2a','906d30','ad8037','c6913a','dfa344'],
-    ['637278','728387','849492','9eacaa','b0bfb9','c1cfc6','d4dfd4','e1eadf','edf3e7']
+    ['58778f','7693a8','90acbf','adc7da','c6ddec','def0fa','eefaff','f6fcff','fffffa']
   ];
   const cores=a=>a.map(c=>parseInt(c,16));
   function criar(estacao){
@@ -127,7 +127,7 @@
     const terra=routes([...ruas,...AvenidasCidade.southAlleys]),calcada=routes(pedra),jardim=routes(jardins);
     const entrada=routes(acessos),passeio=routes(passeios);
     const folha=cores(tons[estacao]),barro=cores(['796035','97713a','aa8041','bc944c','caa159','d1aa60','dab76e','e2c17d','ebcb87']);
-    const laje=cores(['614c35','806342','957651','a68860','b49870','bea47d','c7ad85','d2bb91','e1cca5']);
+    const laje=cores(estacao===3?['536073','647282','798894','929da9','a9b3bb','bbc4ca','c9d2da','dce5ea','ecf5f9']:['614c35','806342','957651','a68860','b49870','bea47d','c7ad85','d2bb91','e1cca5']);
     const idx=v=>Math.max(0,Math.min(8,Math.floor(v)));
     function dot(x,y,c){
       const n=4*(x+y*W*2);
@@ -158,6 +158,14 @@
           c=laje[idx(tone+(gap?-2:relief)+(p<.09?-1:0))];
           if(k<3&&d>0&&k<r*3)c=barro[camino];
         }else if(d>0)c=barro[camino];
+        // O trânsito compacta o centro das vias. A neve avança em línguas pelas bordas.
+        if(estacao===3&&(k>0||d>0)){
+          const margem=Math.max(d,k)-u*10-v*5-f*5+5+r*1.7;
+          if(margem<0)c=folha[idx(3.2+v*2+r+Math.min(2.5,-margem*.4))];
+          else if(k<=0)c=laje[idx(camino-1)];
+        }else if(estacao===2&&p<.025&&Math.max(d,k)<7&&i+j<2){
+          c=r<.42?0xa3421e:0xe7a43b;
+        }
         dot(X,Y,c);
       }
       if(k>0)continue;
@@ -166,7 +174,7 @@
         const a=idx(grass+2);
         dot(X,Y,folha[idx(grass-2)]);dot(X,Y-1,folha[a]);dot(X+1,Y-2,folha[a]);
         if(p<.55){dot(X-1,Y-1,folha[a]);dot(X-2,Y-2,folha[idx(a+1)]);}
-      }else if(d>0&&r<.042&&x>2&&y>1){
+      }else if(estacao!==3&&d>0&&r<.042&&x>2&&y>1){
         dot(X-1,Y,barro[2]);dot(X,Y,barro[2]);dot(X+1,Y,barro[3]);
         dot(X,Y-1,barro[p<.4?8:4]);if(p<.26)dot(X-2,Y-1,barro[7]);
       }
@@ -261,9 +269,9 @@
           g.fillStyle='#'+folha[3+j%4].toString(16);g.fillRect(u-2,v-1,5,4);
           g.fillStyle='#'+folha[7].toString(16);g.fillRect(u-2,v-1,3,2);
         }
-        if(estacao!==3&&i%2){
+        if(estacao<2&&(i%2||estacao===0)){
           g.fillStyle='#643921';g.fillRect(X-2,Y-10,6,6);
-          g.fillStyle=['#ffd45a','#f4ebe0','#ed7650','#ffad30'][(cx+i)%4];
+          g.fillStyle=(estacao===0?['#ff99bb','#fff4ea','#e585c2','#dbb0ff']:['#ffd45a','#f4ebe0','#ed7650','#ffad30'])[(cx+i)%4];
           g.fillRect(X-2,Y-9,6,2);g.fillRect(X,Y-11,2,6);
           g.fillStyle='#ffe689';g.fillRect(X,Y-9,2,2);
         }

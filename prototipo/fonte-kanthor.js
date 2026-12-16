@@ -62,7 +62,11 @@
       if(i<n)dot(w*Math.cos(q),y+h*Math.sin(q)+5,'#b8ac91',1+i%3,2);
     }
   }
-  function canteiro({oval,dot},w,h,y,centro){
+  function canteiro({oval,dot},w,h,y,centro,period){
+    const folhas=[['#264523','#648a31','#9ac652','#49803a'],['#1c3819','#607820','#819824','#455a19'],
+      ['#592a1c','#973c1e','#de872d','#af5620'],['#355368','#708fa1','#bdd4e3','#89abbc']][period];
+    const flores=[['#fb95ab','#e490cb','#fce3ee','#fff6ce'],['#e7ad36','#e07237','#e8e0c3','#ffd454'],
+      ['#c95023','#db7124','#df8634','#ffbc48'],['#dbeefa','#cee5ee','#fbffff','#e4f4ff']][period];
     let s=centro?421:723;
     const rnd=n=>Math.floor((s=(Math.imul(s,1664525)+1013904223)>>>0)*n/4294967296);
     for(let i=0;i<130;i++){
@@ -71,18 +75,18 @@
       const a=-Math.PI/2+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/65,r=.95+rnd(12)/100;
       const x=Math.round(Math.cos(a)*w*r),v=Math.round(y+Math.sin(a)*h*r);
       if(centro&&Math.abs(x)<16&&v>y)continue;
-      oval(x,v+2,7,5,'#252a17');
-      oval(x-1,v,6,5,'#355023');
+      oval(x,v+2,7,5,folhas[0]);
+      oval(x-1,v,6,5,folhas[3]);
       for(let j=0;j<10;j++){
         const u=x-6+rnd(11),b=v-5+rnd(7);
-        dot(u,b,['#1c3819','#607820','#819824','#455a19'][rnd(4)],3,3);
-        dot(u,b,rnd(2)?'#929d2f':'#afba40',2);
+        dot(u,b,folhas[rnd(4)],3,3);
+        dot(u,b,rnd(2)?folhas[2]:folhas[1],2);
       }
       if(rnd(4)){
         const u=x-4+rnd(7),b=v-rnd(6);
-        oval(u,b+1,3,3,'#422e1f');
-        oval(u,b,2,2,['#e7ad36','#e07237','#e8e0c3','#ffd454'][rnd(4)]);
-        dot(u-1,b-2,'#fff3b4',2,2);
+        oval(u,b+1,3,3,folhas[0]);
+        oval(u,b,period===3?5:2,2,flores[rnd(4)]);
+        dot(u-1,b-2,period===3?'#fff':'#fff3b4',2,2);
       }
     }
   }
@@ -175,18 +179,19 @@
       dot(x-1,y-2,shine,3,3);
     }
   }
-  function build(){
+  let ultimaEstacao;
+  function build(period){
     const cv=document.createElement('canvas');cv.width=204;cv.height=320;
     const g=cv.getContext('2d');g.translate(104,0);
     const p=tools(g),{oval,dot}=p;
     oval(0,256,98,63,'#281c187a');
     cantaria(p,246,94,57,11,14);
     oval(0,246,86,50,'#413221');
-    canteiro(p,74,44,244,false);
+    canteiro(p,74,44,244,false,period);
     cantaria(p,226,61,33,14,9);
     alberca(p);
     // Contorno da bacia com hera baixa, sem obstruir o jato central.
-    canteiro(p,65,36,234,true);
+    canteiro(p,65,36,234,true,period);
     oval(0,213,30,12,ink);
     dot(-27,185,deep,55,28);
     for(let j=-2;j<=2;j++){
@@ -214,8 +219,9 @@
     g.putImageData(pixels,0,0);
     return cv;
   }
-  function draw(g,p,t,hero){
-    relief??=build();
+  function draw(g,p,t,hero,day=hero?.day){
+    const period=globalThis.AtmosferaRural?.season?.(day||1)||0;
+    if(!relief||period!==ultimaEstacao){relief=build(period);ultimaEstacao=period;}
     g.save();g.scale(1536/1250,1024/833);g.translate(p.x,p.y);g.scale(.5,.5);
     g.imageSmoothingEnabled=false;
     // Recorte suave só na camada da estátua, na altura do herói atrás dela.

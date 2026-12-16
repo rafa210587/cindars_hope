@@ -170,10 +170,34 @@
     'predio-padaria':[[398,376],[470,376]],
     'predio-taverna':[[97,365],[128,375],[225,366]]
   };
-  function desenhoLocal(c,img){
+  // Uma camada por silhueta. A diferença entre duas cópias da máscara
+  // acompanha a inclinação de cada água e os degraus das chaminés.
+  const telhados=new WeakMap();
+  function neveTelhado(sprite,w,h){
+    if(!sprite?.width||typeof document==='undefined')return sprite;
+    if(telhados.has(sprite))return telhados.get(sprite);
+    const tela=document.createElement('canvas'),capa=document.createElement('canvas');
+    tela.width=capa.width=w*2;tela.height=capa.height=h*2;
+    const g=tela.getContext('2d'),n=capa.getContext('2d');
+    g.imageSmoothingEnabled=n.imageSmoothingEnabled=false;
+    g.drawImage(sprite,0,0,w*2,h*2);
+    for(const [altura,cor] of [[18,'#69899ed9'],[15,'#c2dce8'],[10,'#f6fcff']]){
+      n.globalCompositeOperation='source-over';n.clearRect(0,0,w*2,h*2);
+      n.drawImage(sprite,0,0,w*2,h*2);
+      n.globalCompositeOperation='destination-out';
+      for(let x=0;x<w*2;x+=4){
+        const dy=altura+Math.round(2*Math.sin(x*.16)+Math.sin(x*.39));
+        n.drawImage(tela,x,0,4,h*2,x,dy,4,h*2);
+      }
+      n.globalCompositeOperation='source-in';n.fillStyle=cor;n.fillRect(0,0,w*2,h*2);
+      g.drawImage(capa,0,0,w*2,h,0,0,w*2,h);
+    }
+    telhados.set(sprite,tela);return tela;
+  }
+  function desenhoLocal(c,img,inverno){
     if(edificios[c.id]){
       const [nome,x,y,w,h]=edificios[c.id],sprite=img('arte/'+nome+'.png');
-      return ctx=>{if(sprite)ctx.drawImage(sprite,x*sx,y*sy,w*sx,h*sy);};
+      return ctx=>{if(sprite)ctx.drawImage(inverno?neveTelhado(sprite,w,h):sprite,x*sx,y*sy,w*sx,h*sy);};
     }
     if(c.tipo==='mureta'||c.tipo==='solo-canteiro')return ctx=>SoloCidade.canteiro(ctx,c,opaco);
     return vazio;
@@ -193,7 +217,7 @@
       if(options.modular){
         if(globalThis.MuralhasCidade?.atores(c,cam,out))continue;
         if(c.id==='letreiro-da-pousada'||['piso-pintado','solo-bosque'].includes(c.tipo))continue;
-        const draw=desenhoLocal(c,img);
+        const draw=desenhoLocal(c,img,options.inverno);
         if(draw)out.push({key:c.id,componentId:c.id,componente:c,x:(c.x+c.w/2)*sx,y:c.pe*sy,
           depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,fachadaPropria:!!edificios[c.id],baseFachada:bases[c.id],draw});
         continue;

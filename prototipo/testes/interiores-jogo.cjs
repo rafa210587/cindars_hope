@@ -39,6 +39,8 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
       })()`);
       await click('#secondary');await label('Retomar a última cópia de teste');
       await until("!panel()&&here()&&document.querySelector('#near').textContent.match(/Abrir|Porta da casa/)",55);
+      // O cursor ainda está na rua, sem a projeção inversa da planta.
+      await c('Input.dispatchMouseEvent',{type:'mouseMoved',x:640,y:399,pointerType:'mouse'});
       await press('e','KeyE');
       if(!farm){
         await until('here().village.door==='+JSON.stringify(id),20);

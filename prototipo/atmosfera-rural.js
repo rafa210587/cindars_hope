@@ -24,16 +24,16 @@
       if(g+9<r||g<=b+7||g<14)continue;
       const mix=clamp((g-r+9)/14)*clamp((g-b-7)/16),light=.7*g+.3*r;
       let red,green,blue;
-      if(period===0){red=r*.88;green=g*1.08;blue=b+light*.18;}
-      else if(period===1){red=r*.82+g*.39;green=g*1.02;blue=b+light*.035;}
+      if(period===0){red=r*.92+light*.16;green=g*1.18;blue=b+light*.26;}
+      else if(period===1){red=r*.79+g*.12;green=g*1.03;blue=b+light*.025;}
       else if(period===2){
-        const evergreen=clamp((g-r-23)/30);
+        const evergreen=clamp((g-r-42)/45);
         red=light*1.63+11-evergreen*light;
         green=light*.78+(r-g)*.40+evergreen*light*.27;
         blue=b*.6+light*.10+evergreen*light*.23;
       }else{
-        const snow=clamp((light-29)/83);
-        red=light*.57+snow*128;green=light*.75+12+snow*112;blue=light*.78+31+snow*113;
+        const snow=clamp((light-14)/78);
+        red=light*.56+snow*149;green=light*.62+12+snow*145;blue=light*.61+31+snow*141;
       }
       pixels[i]+=mix*(red-r);pixels[i+1]+=mix*(green-g);pixels[i+2]+=mix*(blue-b);
     }
@@ -192,7 +192,7 @@
   // A névoa e as faíscas se movem em coordenadas da câmera. Nada consome o RNG de jogo.
   function sky(g,cam,t,period,weather,moon){
     const rain=weather==='Tempestade'||weather==='Chuva',snow=weather==='Neve';
-    const count=weather==='Tempestade'?119:rain||snow?80:moon?44:period===2?25:16;
+    const count=weather==='Tempestade'?119:snow?156:rain?80:moon?44:period===2?36:16;
     const wind=rain?55:snow?12:period===2?16:8;
     // Partículas próximas acompanham o vento, com paralaxe em relação ao terreno.
     const drift=rain?.25:snow?.55:.78;
