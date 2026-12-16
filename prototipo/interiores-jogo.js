@@ -116,6 +116,7 @@
     view.room.night=hour>=18||hour<6;
     layer(g,view,view.room.night?'floor-night':'floor',l-45,t-95,r+45,b+28,(art,c)=>{
       art.backdrop(true);art.finish();
+      if(address==='House_Inn')SalaoEstalagem.tapetes(c,geo);
       if(address==='House_Temple'){
         const altar=geo.furniture.find(o=>o.name==='kanthor_altar');
         if(!altar)return;
@@ -214,6 +215,7 @@
   function furniture(g,address,geo,p,t){
     const view=scene(address,geo);
     item(g,view,p,motion?.matches?0:t);
+    if(address==='House_Inn'&&p.room==='salon')SalaoEstalagem.luz(g,p,motion?.matches?0:t);
     if(globalThis.MoveisCidade?.pronto(view.room,p))return;
     if(address==='House_Blacksmith'||address==='House_MarketHall')mark(g,p,motion?.matches?0:t);
   }

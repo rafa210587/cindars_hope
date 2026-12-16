@@ -30,7 +30,7 @@
     8:[1160,403],9:[736,423],10:[529,423],12:[529,319],13:[736,319], // forja e praça
     14:[315,347],11:[357,347],pousada:[214,433],15:[292,433], // entrada do mercado e banca vermelha
     16:[1150,581],17:[1074,581], // curral
-    18:[665,746],19:[593,746],20:[600,653],21:[660,653] // portão e alameda
+    18:[685,746],19:[593,746],20:[600,653],21:[660,653] // poste a leste da porta da guarda
   };
   for(const p of catalogo){
     const anchor=p.tipo==='poste'&&lampioes[p.id.slice(6)];

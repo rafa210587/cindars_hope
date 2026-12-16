@@ -156,6 +156,9 @@
       for(let i=0;i<n;i++){
         const x=(i+.5)*w/n,y=h-2-r(Math.floor(h*.28)),d=r(7)-3;
         if(p.tipo==='folhagem-baixa'&&p.x+x/2>710&&p.x+x/2<744&&p.y>650&&p.y<680)continue;
+        // As duas passagens do solar dividem o mesmo tufo de grama.
+        if(p.id==='cerca-solar-folhagem-baixa-1'&&
+          (Math.abs(p.x+x/2-704)<10||Math.abs(p.x+x/2-741)<11))continue;
         const topo=Math.max(2,y-h*.42-r(Math.floor(h*.31)));
         risco(x,y,x+d,topo,verde[1],2);
         for(const lado of [-1,1]){

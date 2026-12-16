@@ -92,6 +92,48 @@
     [9,[[1112,554],[1113,581]]],[9,[[998,533],[998,570]]]
   ];
   const passeios=[[10,[[451,375],[451,412]]],[10,[[847,411],[847,451]]],[9,[[341,325],[342,343]]]];
+  // No mesmo espaço da fachada. A primeira fiada acompanha o desnível
+  // da soleira e a última chega nivelada com a rua.
+  const patamares={
+    // Destino x/y, desnível da soleira, largura e, nas escadarias, pé do último degrau.
+    Workshop:[994,399,0],Blacksmith:[1106,401,-2],
+    Temple:[403,254,0,49,242],Chamber:[870,267,0,44,255],
+    Archive:[324,243,0,19,221],Registry:[817,240,0,19,227],Prison:[925,240,0,19,227],
+    Inn:[193,389,-3],CarvalhoTorto:[151,391,-3],
+    AlchemyLab:[847,437,0],MarketHall:[341,340,0],Bakery:[451,399,0],
+    Pip:[471,590,0],Tovin:[576,594,0],Manor:[740,573,-1,16],
+    Dagna:[914,592,-1],Residential_3:[862,591,-1],Residential_4:[704,570,-1,14],
+    Residential_1:[731,682,0],Residential_2:[930,691,-1],
+    Tannery:[995,563,0,16],AnimalYard:[1113,577,0],
+    Fishery:[232,574,3],GateKeeper:[662,747,0]
+  };
+  function entradaDaCasa(porta){
+    const [left,y,w,h]=porta.opening;
+    const [end,bottom,slope,width=w+5,top=y+h-1]=patamares[porta.id];
+    return {x:left+w/2,top,width,end,bottom,slope};
+  }
+  function assentar(g,{x,top,width,end,bottom,slope}){
+    const n=Math.round((bottom-top)/3.5);
+    for(let i=0;i<n;i++){
+      const t=i/n,cx=(x+(end-x)*t)*2;
+      const l=Math.round(cx-width),r=Math.round(cx+width);
+      const count=Math.max(3,Math.round(width/6))+(i%2),step=(r-l)/(count-i%2);
+      for(let j=0;j<count;j++){
+        const a=j?l+Math.round((j-(i%2)*.5)*step):l;
+        const b=j===count-1?r:l+Math.round((j+1-(i%2)*.5)*step);
+        const dy=slope*((a+b)/2-cx)/width;
+        const row=k=>Math.round(2*(top+(bottom-top)*k/n)+dy*(1-k/n));
+        const y=row(i),h=row(i+1)-y,w=b-a;
+        const v=hash(a,y),edge=j===0||j===count-1;
+        g.fillStyle='#583a2680';g.fillRect(a-1,y+1,w+1,h);
+        g.fillStyle=edge?'#856343':'#9c7a52';g.fillRect(a+1,y,w-2,h-1);g.fillRect(a,y+1,w-1,h-2);
+        g.fillStyle=edge?'#b29066':['#cab083','#c2a377','#d2b78c','#bc9d70'][Math.floor(v*4)];
+        g.fillRect(a+1,y,w-2,h-2);
+        g.fillStyle='#edd3a4';g.fillRect(a+1,y,w-3,1);
+        g.fillStyle='#75503066';g.fillRect(a+2,y+2,Math.min(w-4,1+Math.floor(v*4)),1);
+      }
+    }
+  }
   // Distância aos eixos das vias, calculada apenas na troca de estação.
   function routes(lines){
     const a=new Float32Array(W*H).fill(-100);
@@ -215,26 +257,8 @@
         g.restore();
       }
     }
-    // Pedras de passagem entre o batente e a rua, niveladas com o solo.
-    for(const [r,[[x,y],[u,v]]] of [...acessos,...passeios]){
-      const n=Math.min(3+Math.round(hash(x,y)*2),Math.floor((v-y)/4));
-      for(let i=0;i<n;i++){
-        const a=(x+(u-x)*(i*4+2)/(v-y))*2,b=(y+i*4)*2;
-        const total=Math.round(r*3.5)-i;
-        let l=Math.round(a-total/2);
-        const count=2+(i+x)%2;
-        for(let j=0;j<count;j++){
-          const right=j===count-1?Math.round(a+total/2):Math.round(a-total/2+(j+1)*total/count+hash(i+x,j)*4-2);
-          const w=right-l;
-          g.fillStyle='#49332194';g.fillRect(l,b+1,w,7);
-          g.fillStyle=['#b3976c','#a38961','#ad916c'][(x+i+j)%3];
-          g.fillRect(l+1,b,w-3,7);g.fillRect(l,b+1,w-1,5);
-          g.fillStyle='#d9bb88';g.fillRect(l+1,b,w-3,1);
-          g.fillStyle='#74563282';g.fillRect(l+2,b+5,Math.round(hash(j,y+i)*5),1);
-          l=right;
-        }
-      }
-    }
+    const portas=globalThis.EnderecosCidade||require('./enderecos-cidade.js');
+    for(const p of portas.entries)if(p.id!=='Fishery')assentar(g,entradaDaCasa(p));
     // Pequenas bordaduras em volta dos quintais. Mantêm livres as entradas
     // e acompanham a cor da vegetação nas quatro estações.
     const bordas=[
@@ -353,5 +377,5 @@
     g.putImageData(im,0,0);
     return cv;
   }
-  globalThis.SoloCidade={desenhar,canteiro,relevo};
+  globalThis.SoloCidade={desenhar,canteiro,relevo,entradaDaCasa,assentar};
 })();

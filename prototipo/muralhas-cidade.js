@@ -10,7 +10,7 @@
     'muralha-camaras-leste':[[[955,114],[989,125],[1022,123],[1055,144]]],
     'muralha-norte-templo':[[[0,180],[34,172]],[[84,160],[93,159]]],
     'muralha-ruinas-leste':[[[94,192],[103,196]]],
-    'muralha-templo-oeste':[[[248,211],[286,217],[327,240],[365,246]]],
+    'muralha-templo-oeste':[[[248,211],[286,217],[307,229]],[[340,242],[365,246]]],
     'muralha-templo-leste':[[[440,244],[490,251],[516,242],[539,228]]],
     'muralha-leste-carcere':[[[1050,155],[1076,171]],[[1078,226],[1095,246]]]
   };
@@ -115,4 +115,5 @@
     return true;
   }
   globalThis.MuralhasCidade={atores,aplicar};
+  if(typeof module!=='undefined')module.exports={linhas};
 })();

@@ -141,9 +141,9 @@ test('três viajantes cruzam a rua das oficinas, com soleiras abertas e guias s�
 test('jardins, cercas e torres seguram os pés, com passagem pelas aberturas reais',()=>{
   const clear=(x,y)=>collision('town',x/1250,y/833);
   for(const [x,y] of [[529,343],[701,314],[551,420],[703,420],[690,569],[720,567],
-    [1050,566],[977,441],[328,240],[660,703],[760,704]])assert.equal(clear(x,y),false,x+','+y);
+    [1050,566],[977,441],[307,229],[340,242],[660,703],[760,704]])assert.equal(clear(x,y),false,x+','+y);
   for(const [x,y] of [[530,356],[630,452],[704,562],[740,562],[1108,566],[630,705],
-    [704,566],[740,566],[943,417],[944,425],[952,432],
+    [704,566],[740,566],[943,417],[944,425],[952,432],[328,240],
     [728,673],[827,640],[798,676]])assert.ok(clear(x,y),x+','+y);
   const gate=places.town.find(p=>p.area==='door:House_GateKeeper');
   const house=places.town.find(p=>p.area==='door:House_Residential_1');

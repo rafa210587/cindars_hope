@@ -47,7 +47,12 @@
     Residential_1:['botica',{visiting_table:[14,54,44],seed_table:[10,57,49],seed_store:[11,43,42],decor_seed_labels:[15,46,35]}],
     Residential_4:['botica',{herb_niche:[9,45,52],decor_dried_herbs:[8,46,44],visiting_table:[14,53,45]}],
     Inn:['estalagem',{
-      service_orlan_daily_dish:[15,68,52,'apoio'],service_gruta_thermal_bath:[6,41,33,'apoio'],counter_npc_orlan:[8,84,49,'cais'],counter_npc_gruta:[8,79,46,'cais'],table_01:[9,73,52,'cais'],table_02:[9,69,49,'cais'],table_03:[9,71,48,'cais'],
+      lareira:[1,94,85,'balcao'],tonel:[6,70,64],adega:[4,62,67,'balcao'],
+      despensa:[5,63,67,'balcao'],malas:[11,53,38,'balcao'],barris:[6,62,57],
+      seat_01:[6,31,47,'balcao'],seat_02:[7,31,47,'balcao'],
+      seat_03:[6,31,47,'balcao'],seat_04:[7,31,47,'balcao'],
+      seat_05:[6,31,47,'balcao'],seat_06:[7,31,47,'balcao'],
+      service_orlan_daily_dish:[15,68,52,'apoio'],service_gruta_thermal_bath:[6,41,33,'apoio'],counter_npc_orlan:[8,100,56,'cais'],counter_npc_gruta:[0,90,56],table_01:[1,77,69],table_02:[9,83,57,'balcao'],table_03:[9,79,56,'cais'],
       bath_tub:[10,97,65,'cais'],privacy_screen:[11,54,65,'cais'],Station_CookingStation:[12,50,55,'cais'],food_store:[6,43,43]
     },8],
     CarvalhoTorto:['estalagem',{
@@ -230,7 +235,7 @@
     const base=/^storage_/.test(p.name)?8:/^(domestic_pantry|pantry)$/.test(p.name)?4:
       p.name==='meal_table'?9:p.name==='washstand'?10:/chest/.test(p.name)?11:
       /^assento_/.test(p.name)?(p.name.endsWith('_-1')?6:7):null;
-    if(/^(waiting_seat|visitor_seat|consultation_seat|seat_)/.test(p.name))
+    if(!p.seat&&/^(waiting_seat|visitor_seat|consultation_seat|seat_)/.test(p.name))
       spec=[Number(p.name.slice(-1))%2?6:7,23,33,'balcao'];
     if(base!==null&&!pecas[p.room+'/'+p.name])spec=[base,spec[1],spec[2],'balcao'];
 
@@ -243,7 +248,7 @@
       g.fillStyle=cor;g.fill();
     }
     g.save();
-    const virar=/^(chair_02|council_chair_02|seat_02)$/.test(p.name);
+    const virar=!p.seat&&/^(chair_02|council_chair_02|seat_02)$/.test(p.name);
     if(virar&&(nome!=='balcao'||(i!==6&&i!==7))){g.translate(2*x,0);g.scale(-1,1);}
     desenhar(g,nome,i,x,y,w,h);
     g.restore();

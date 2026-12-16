@@ -278,6 +278,12 @@
     }
     fundacao(233,551,.48,29,12);
     fundacao(261,548,-.39,60,39);
+    // O patamar acompanha o batente diagonal por cima das tábuas do cais.
+    if(globalThis.SoloCidade){
+      g.save();g.scale(.5,.5);
+      SoloCidade.assentar(g,SoloCidade.entradaDaCasa(EnderecosCidade.byId.Fishery));
+      g.restore();
+    }
   }
   const estaticos={
     'predio-peixaria':peixaria,

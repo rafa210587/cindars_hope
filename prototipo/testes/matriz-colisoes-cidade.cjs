@@ -7,6 +7,7 @@ const piloto={x:630*1536/1250,y:470*1024/833,rx:8/roads.scale,ry:4/roads.scale};
 const livre=(x,y,p)=>w.figuranteNoPiso(x,y,p)||w.collision('town',x/1536,y/1024);
 let pessoas;
 for(let i=0;i<60;i++)pessoas=crowd.resolver(w.extraPoses,piloto,livre,1/60);
+const {linhas}=load('muralhas-cidade.js');
 const matrix=[];
 const omit=new Set(['arvore-urbana-20','arvore-urbana-5','arvore-da-praca','arvore-urbana-13','arvore-urbana-14','arvore-bosque-22','cerca-curtume-folhagem-baixa-2']);
 function linha(p){
@@ -48,6 +49,11 @@ function linha(p){
  }
  if(['arvore','poste','rocha','toco','tronco','poco','bandeira','tenda'].includes(t)||t==='arbusto'&&h>12){
    sample(x+a/2,pe-1);return finish('Centro na base da peça');
+ }
+ if(t==='muro'&&linhas[id]){
+   tracar(linhas[id]);
+   if(id==='muralha-templo-oeste')sample(323,237,true);
+   return finish('Pé da muralha redesenhada e passagem do Arquivo');
  }
  if(t==='muro'&&global.PlanosBarreiras[id]&&!id.includes('sul')){
    for(const [foot,u,,width] of global.PlanosBarreiras[id])sample(u+width/2,foot-1);

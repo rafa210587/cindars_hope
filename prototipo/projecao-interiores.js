@@ -25,7 +25,7 @@
     const vista={mx,my,largura,altura,ponto,
       alvo(x,y,spots,pecas){
         const p=objeto(x,y,pecas);
-        return p&&spots.find(s=>s.furniture===p.name&&s.action);
+        return p&&spots.find(s=>s.furniture===p.name&&(s.action||s.seat));
       },
       aproximar(x,y,pecas){return objeto(x,y,pecas)?.approach;},
       inversa(x,y){return {x:mx+(x-mx)/k,y:my+(y-my)/k};},

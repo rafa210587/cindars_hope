@@ -33,8 +33,10 @@
     [[149,400],[171,399],[194,399]], // mesa e bancos diante da pousada
     [[94,198],[108,194]], // parapeito ao norte da ponte do santuário
     [[957,284],[973,275],[988,266]], // cerca da lenha
-    [[248,211],[295,220],[326,240],[359,246]],
+    [[248,211],[286,217],[307,229]],[[340,242],[365,246]], // passagem do Arquivo
     [[440,244],[477,247],[491,252],[526,238],[539,228]],
+    [[665,116],[679,102],[694,104]], // parapeito leste da escada
+    [[955,114],[989,125],[1022,123],[1055,144]], // muro das câmaras
     ...Object.values(fences).flat(),
     walls['muralha-sul-oeste'],
     walls['muralha-sul-leste']

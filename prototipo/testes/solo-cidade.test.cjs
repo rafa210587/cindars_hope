@@ -5,6 +5,23 @@ const cidade=require('../cidade-componentes.js');
 require('../avenidas-cidade.js');
 require('../solo-cidade.js');
 
+test('as 24 soleiras têm tijolos no eixo da porta e saída até a rua ou o cais',()=>{
+  require('../mundo-dados.js');
+  const mundo=require('../mundo.js');
+  const {entries}=require('../enderecos-cidade.js');
+  assert.equal(entries.length,24);
+  for(const porta of entries){
+    const {x,top,width,end,bottom}=SoloCidade.entradaDaCasa(porta);
+    const [l,,w]=porta.opening;
+    assert.equal(x,l+w/2,porta.id);
+    assert.ok(width>=w-1&&bottom>top,porta.id);
+    for(let i=0;i<=16;i++){
+      const t=i/16;
+      assert.ok(mundo.collision('town',porta.x*(1-t)+t*end/1250,porta.y*(1-t)+t*bottom/833),porta.id+' passo '+i);
+    }
+  }
+});
+
 test('a camada de chão é opaca mesmo sem imagens, com grama, calçada e passagem sul contínua',()=>{
   const anterior=global.document;
   let criado=0,imagem;

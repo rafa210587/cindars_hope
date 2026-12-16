@@ -163,7 +163,8 @@
           const wave=Math.sin(x*.16+y*.03)+Math.cos(y*.23-x*.06)+Math.sin(y*.41+x*.37);
           const d=Math.pow((i/rx)**4+(j/ry)**4,.25)+.016*wave;
           if(d>1.13)continue;
-          g.globalAlpha=Math.min(1,(1.13-d)*8);
+          // A grama da borda norte termina depois da passagem da ferraria.
+          g.globalAlpha=Math.min(1,(1.13-d)*8,Math.max(0,(y-804)/14));
           const soil=earth&&d<.78+.04*wave;
           const tint=Math.floor((3+wave)*.45+rand()*1.3);
           box((soil?['#896038','#996c3d','#a87b45','#b98d50','#c89f5f']:
@@ -214,13 +215,6 @@
   }
   building.piso=ctx=>{
     layer(ctx,'terreiro',1080,384,142,180,terreiro);
-    for(const [x,y] of [[998,534],[1111,555]]){
-      layer(ctx,'soleira'+x,x-13,y,26,13,({stone,shade})=>{
-        shade(x*2,y*2,52,22);
-        for(let j=0;j<3;j++)for(let i=0;i<3;i++)
-          stone(x*2-20-j+i*14,y*2+j*7,15,8,i+j);
-      });
-    }
   };
   globalThis.BairroCurral=building;
 })();

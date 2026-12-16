@@ -78,7 +78,7 @@ const Piloto = (() => {
     staff:{bend:1,advance:1,pitch:.84},
     wand:{bend:1,advance:2,pitch:.94}
   };
-  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0},frame){
+  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false},frame){
     const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
     const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
     const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
@@ -147,6 +147,7 @@ const Piloto = (() => {
     if(stance){push+=stance.forward;sink+=stance.bend;twist+=stance.turn;}
     if(g){push=g.push;sink=g.sink;twist=g.twist;}
     push+=drive;
+    if(sentado){sink+=7;push+=2;}
     const lean=g?g.lean:push*.48+ev*(forward>0?4:1);
     // Mudar a altura do quadril sem encurtar os braços nem a passada.
     const bodyHeight=h=>stance?h+(stance.hip-25)*(stance.equipped?1:clamp((h-2)/23)):h;
@@ -328,6 +329,10 @@ const Piloto = (() => {
       if(shaftDepth&&joined&&s<0){
         const supportDepth=gripDistance*(axis[0]*dy+axis[1]*dx);
         hand[1]=round(hand[2]*.55-bodyHeight(wrist[2])+shaftDepth*supportDepth);
+      }
+      if(sentado){
+        return {s,roll:0,foot:point(14,4*s,2),knee:point(15,4*s,16),thigh,shoulder,
+          hand:point(15,s*5,21),elbow:point(4,s*7,20),socket,wrist,joint,near:shoulder[2]>=chest[2]};
       }
       return {s,roll,foot,knee,thigh,shoulder,hand,elbow,socket,wrist,joint,near:shoulder[2]>=chest[2]};
     });

@@ -76,6 +76,7 @@ globalThis.HeroiEquipado=(()=>{
     if(input.dead&&a.corpse?.gear)a={...a,...a.corpse.gear};
     input={...input,remaining};
     const opt=look(a,input);if(!opt)return false;
+    if(input.sentado)opt.sentado=true;
     if(input.world){
       const last=equipped.get(ctx);
       if(last?.owner!==a||last.weapon!==a.right){
