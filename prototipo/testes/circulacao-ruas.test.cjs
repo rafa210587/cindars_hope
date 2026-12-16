@@ -14,6 +14,17 @@ function walk(from,to){
     previous=step;
   }
 }
+test('a curva da viela sul aceita a diagonal nos dois sentidos sem liberar cercas e muralha',()=>{
+  const curva=[[780,677],[805,665],[825,665],[844,670],[851,675],[874,681],[890,685]];
+  for(const pontos of [curva,[...curva].reverse()]){
+    walk(point(...pontos[0]),point(...pontos.at(-1)));
+    for(let i=1;i<pontos.length;i++){
+      const [x,y]=pontos[i-1],[u,v]=pontos[i],n=Math.ceil(2*Math.hypot(u-x,v-y));
+      for(let j=0;j<=n;j++)assert.ok(collision('town',(x+(u-x)*j/n)/1250,(y+(v-y)*j/n)/833));
+    }
+  }
+  for(const [x,y] of [[779,669],[799,652],[826,686],[854,668],[863,703]])assert.equal(collision('town',x/1250,y/833),false);
+});
 test('da praça a todas as 24 fachadas e aos marcos externos com retorno até o ponto exato',()=>{
   const origin=point(636,476);
   for(const target of places.town){walk(origin,target);walk(target,origin);}

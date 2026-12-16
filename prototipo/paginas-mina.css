@@ -1,0 +1,105 @@
+/* Expedições. A gravura acompanha o texto do jogo e não intercepta o cursor. */
+#shade:is([data-panel=ascent],[data-panel=descent],[data-panel=mine],[data-panel=corpse],[data-panel=marks],[data-panel=caveChest]) .dialog[data-vale]{
+  width:min(100%,720px)
+}
+#shade[data-panel=descent]{--stair:url(arte/escada-descida.png)}
+#shade[data-panel=ascent]{--stair:url(arte/escada-subida.png)}
+#shade:is([data-panel=ascent],[data-panel=descent],[data-panel=mine],[data-panel=bestiary],[data-panel=companions]) #panelBody>p.info:first-of-type{
+  display:flex;align-items:center;gap:14px;min-height:94px;padding:8px 14px;margin:0 0 12px;
+  color:#462820;background:var(--paper,#efd39b);border:3px solid #945431;border-radius:5px;
+  box-shadow:inset 0 0 0 2px #ffd788,0 3px #170f1b;font:700 19px/1.3 Georgia,serif
+}
+#shade:is([data-panel=ascent],[data-panel=descent],[data-panel=mine],[data-panel=bestiary],[data-panel=companions]) #panelBody>p.info:first-of-type:before{
+  content:"";width:88px;height:76px;flex:none;image-rendering:pixelated;pointer-events:none;
+  background:var(--stair) center/contain no-repeat;filter:drop-shadow(0 3px 1px #58372455)
+}
+#shade[data-panel=mine] #panelBody>p.info:first-of-type{font-size:16px}
+#shade[data-panel=mine] #panelBody>p.info:first-of-type:before{
+  background:url(arte/caverna-minerios-unity.png) -330px center/462px 64px no-repeat;width:66px
+}
+#shade[data-panel=ascent] .action-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:9px}
+#shade[data-panel=ascent] .action-list>.action:first-child{grid-column:1/-1}
+#shade:is([data-panel=ascent],[data-panel=descent],[data-panel=mine],[data-panel=corpse],[data-panel=marks]) #panelBody .action-list>.action{
+  min-height:54px;border-left:4px solid var(--vaalara-metal,#edbc72)
+}
+#shade:is([data-panel=wanderingMerchant],[data-panel=caveChest],[data-panel=marks]) #panelBody:before{
+  content:"";display:block;image-rendering:pixelated;pointer-events:none;
+  width:148px;height:114px;margin:0 auto 10px;
+  background:url(arte/biomas-marcos.png) 0 -472px/342px 1062px no-repeat;
+  filter:drop-shadow(0 4px 3px #160d1e)
+}
+#shade[data-panel=wanderingMerchant] #panelBody:before{
+  background:url(arte/selo-finan.svg) center 54px/32px no-repeat,url(arte/biomas-marcos.png) 0 0/342px 1062px no-repeat
+}
+#shade[data-panel=caveChest] #panelBody:before{
+  height:82px;background:url(arte/selo-finan.svg) center 85%/26px no-repeat,url(arte/fazenda/remessas.png) center/contain no-repeat
+}
+#shade:is([data-panel=wanderingMerchant],[data-panel=caveChest],[data-panel=mine],[data-panel=companions],[data-panel=bestiary]) #panelBody>.action-list{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:9px
+}
+#shade[data-panel=bestiary] #panelBody>p.info:first-of-type:before{
+  width:80px;height:72px;background:url(arte/combate-monstros.png) 0 -72px/480px 648px no-repeat
+}
+#shade[data-panel=bestiary] #panelBody>p.info:nth-of-type(2){color:#ffe299;font:700 22px Georgia}
+#shade[data-panel=bestiary] #panelBody>.action-list>.action:first-child{
+  grid-column:1/-1;text-align:center;background:linear-gradient(#754534,#532e2e);color:#ffe8b0;border:2px solid #bf8550
+}
+#shade[data-panel=bestiary] #panelBody>.action-list>.action:not(:first-child){
+  border-left:4px solid #96bf72
+}
+/* Kaand, Kanthor e Senya marcam as três práticas de combate. */
+#shade[data-panel=battle] .preparation-link{
+  min-height:44px;padding:8px 14px;width:100%;margin:4px 0 0;
+  color:#ffecb6;background:linear-gradient(#784936,#4f2d2a);border:2px solid #bb7446;border-radius:5px;
+  font:700 17px Georgia;box-shadow:0 2px #1b1020
+}
+#shade[data-panel=battle] .battle-group{--practice:url(arte/selo-kaand.svg);--foil:#e99561}
+#shade[data-panel=battle] .battle-group+.battle-group{--practice:url(arte/selo-kanthor.svg);--foil:#83c5d1}
+#shade[data-panel=battle] .battle-group+.battle-group+.battle-group{--practice:url(arte/selo-senya.svg);--foil:#f18180}
+#shade[data-panel=battle] .battle-group h3{
+  display:flex;align-items:center;gap:10px;margin:14px 0 6px;padding:6px 12px;
+  font:700 19px Georgia;color:#4b2924;background:var(--paper,#f2d39e);border:2px solid #ad6844;border-radius:5px
+}
+#shade[data-panel=battle] .battle-group h3:before{
+  content:"";width:30px;height:30px;background:var(--practice) center/contain no-repeat;flex:none
+}
+#shade[data-panel=battle] .battle-grid>.action{
+  min-width:0;overflow-wrap:anywhere;min-height:54px;border-left:4px solid var(--foil)
+}
+#shade[data-panel=battle] .battle-grid>.blocked{border-left-color:#9a7766}
+#shade[data-panel=corpse] #panelBody:has(>canvas):before{display:none}
+#shade[data-panel=corpse] #panelBody>canvas{
+  max-width:100%;height:auto;background:url(arte/selo-anya.svg) center 2px/40px no-repeat,radial-gradient(ellipse at 50% 85%,#58d0cd60,transparent 68%)
+}
+#shade[data-panel=corpse] #panelBody>p.info:first-of-type{
+  font:700 19px Georgia;text-align:center;color:#adf9ec;border-block:1px solid #6ba59e;padding:9px 0
+}
+/* Companhia e ensaio. A arte do integrante permanece aquela do próprio save. */
+#shade[data-panel=companions] #panelBody>p.info:first-of-type:before{
+  background:url(arte/selo-tandra.svg) center/50px no-repeat;width:54px;height:54px
+}
+#shade[data-panel=companions] #panelBody>p.info:first-of-type{min-height:70px}
+#shade[data-panel=companions] #panelBody>div:has(>canvas[data-companion]){
+  background:linear-gradient(125deg,#1f4745,#241923)!important;border:2px solid #bf8651!important;
+  margin-bottom:12px;overflow-wrap:anywhere
+}
+#shade[data-panel=companions] canvas[data-companion]{background:radial-gradient(ellipse,#677d64,#172e32 73%);border:2px solid #bf8b52;border-radius:4px;max-width:100%}
+#shade[data-panel=companions] canvas[data-companion]+div{min-width:0}
+#shade[data-panel=companions] canvas[data-companion]+div strong{color:#ffe299;font:700 22px Georgia}
+#shade[data-panel=companions] canvas[data-companion]+div small{color:#ffdb92}
+#shade[data-panel=companions] canvas[data-companion]+div .action{margin-top:8px}
+#shade[data-panel=powers] .power-stage{border:3px solid #a76a44;box-shadow:0 3px #180f19;image-rendering:pixelated}
+#shade[data-panel=powers] .power-controls{
+  padding:12px;background:var(--paper,#f2d39e);border:2px solid #a56642;border-radius:5px
+}
+#shade[data-panel=powers] .power-controls :is(button,select){
+  background:#254942;color:#fff0c2;border:2px solid #654233;border-radius:4px;min-height:44px
+}
+#shade[data-panel=powers] .power-controls input{accent-color:#9b432f}
+#shade[data-panel=powers] .hint{font:700 18px Georgia;line-height:1.35;color:#f4d79e}
+@media(max-width:500px){
+  #shade[data-panel=companions] #panelBody>div:has(>canvas[data-companion]){flex-direction:column;text-align:center}
+  #shade:is([data-panel=ascent],[data-panel=descent],[data-panel=bestiary],[data-panel=companions]) #panelBody>p.info:first-of-type{gap:8px;padding:6px;font-size:16px}
+  #shade[data-panel=mine] #panelBody>p.info:first-of-type{gap:6px;padding:6px;font-size:14px}
+  #shade[data-panel=battle] .battle-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+}

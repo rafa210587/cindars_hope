@@ -7,6 +7,22 @@ header,nav,form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{j
 button,select{background:#233937;border:1px solid #506562;border-radius:7px;color:inherit;padding:11px;font:inherit;cursor:pointer;min-height:44px}button[aria-pressed=true]{background:#ebbf77;color:#162425}
 nav{margin:20px 0}[hidden]{display:none}form label{min-width:0}canvas{width:100%;image-rendering:pixelated;border-radius:12px}form{align-items:end;margin-top:12px}label{font-size:14px;flex:1 0 135px;color:#abc8bc}select{display:block;margin-top:4px;width:100%;color:#fff5db}p{color:#c0d3cb;line-height:1.45}input{width:100%;accent-color:#ffc779}small{color:#9ab6ae}
 .embedded{padding:0 4px 8px}.embedded header{display:none}.embedded nav{margin:0 0 8px;align-items:end}.embedded canvas{max-height:228px;object-fit:contain;background:#122425}.embedded button,.embedded select{padding:6px;min-height:36px}.embedded form{margin-top:6px}.embedded nav label{min-width:0}
+/* Mesma moldura do caderno no treino aberto a partir da ficha. */
+body{background:#271b2a;color:#fff1cf}
+body.embedded{background:transparent}
+nav,form{padding:10px;background:linear-gradient(105deg,#e9bf84,#f9e0ac 47%,#e8c78c);border:3px solid #955e39;border-radius:6px;box-shadow:inset 0 0 0 2px #ffdc91}
+nav label,form label{color:#4a2723;font:700 16px Georgia,serif}
+nav label{flex:1;min-width:0}
+nav:before{content:"";width:42px;height:42px;align-self:center;background:url(arte/selo-tandra.svg) center/contain no-repeat}
+button,select{background:linear-gradient(#306856,#204039);color:#fff1c4;border:2px solid #52342c;border-radius:4px;box-shadow:0 2px #48232255}
+option{background:#243334;color:#fff1c4}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #df9344;outline-offset:1px}
+button:hover{filter:brightness(1.15)}
+.embedded button,.embedded select{min-height:44px}
+canvas,.embedded canvas{border:2px solid #ad714b;border-radius:4px;background:#1b1421}
+p,small{color:#edd5ae}
+form small{color:#503129}
+@media(max-width:480px){form label{flex-basis:100%}nav,form{padding:7px}nav button{flex-basis:100%}}
 </style>
 <header><div><b>CINDAR’S HOPE · TREINO</b><h1>Companheiros</h1></div><button id="reset">Restaurar traje</button></header>
 <nav><label>Companheiro<select id="resident"></select></label></nav>

@@ -132,7 +132,34 @@
     }
     return {state:copy(s),time:clock(s),plans};
   }
+  function* warmShift(world,s,t){
+    const morning={...copy(s),hour:10};
+    for(const id of ids.filter(R.night)){
+      const house=R.presence(s,id).place;
+      if(!house?.startsWith('House_'))continue;
+      yield* world.prepareRoomGrid(house);
+      yield;
+      const geo=world.interiorGeo({house});
+      Q.route(geo,id);
+      yield;
+      const dest=source(morning,'town',id,t,world);
+      if(dest)yield* streets().warm(world,streets().door(house),dest);
+    }
+  }
   function create(world){
+    let preparedDay;
+    function warm(s,t){
+      if(s.hour<6||s.hour>=10||preparedDay===s.day||!world.prepareRoomGrid||!globalThis.requestIdleCallback)return;
+      preparedDay=s.day;
+      const work=warmShift(world,s,t);
+      const step=deadline=>{
+        if(s.day!==preparedDay||s.hour>=10||s.hour<6)return;
+        const end=performance.now()+2;
+        while(deadline.timeRemaining()>3&&performance.now()<end)if(work.next().done)return;
+        requestIdleCallback(step);
+      };
+      requestIdleCallback(step);
+    }
     let previous;
     const early=new Map();
     const active=new Map(),waiting=new Map(),observed=new Map(),offset=new Map();
@@ -185,7 +212,7 @@
       else console.error('Percurso indisponível',id,house);
     }
     function update(s,t,dt,proposals){
-      schedule(s,t);prepare();
+      warm(s,t);schedule(s,t);prepare();
       if(s.hour>=2)early.clear();
       const place=space(s),output=proposals.filter(a=>!waiting.has(a.key)&&!active.has(a.key)&&!early.has(a.key));
       for(const a of early.values())if(a.place===place)output.push(a);

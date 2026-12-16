@@ -151,10 +151,30 @@ module.exports=async({c,capture,viewport,load,click,label,evaluate,assert,errors
   await viewport(832,540);
   await c('Page.addScriptToEvaluateOnNewDocument',{source:'('+driver+')()'});
   await load();
+  if(process.env.PROTO_MEDIR_FEIRA){
+    const baseline=process.env.PROTO_MEDIR_FEIRA==='antes';
+    // O controle usa uma cópia do mesmo index com o mundo.js anterior.
+    const file=process.env.PROTO_FEIRA_GELO==='1'?'antes-mercado-206.json':process.env.PROTO_FEIRA_SEMEIO==='1'?'ano-obras-save.json':'antes-mercado-169.json';
+    const raw=fs.readFileSync(path.resolve(out,'../../.tmp',file),'utf8');
+    const open=async()=>{
+      if(!baseline)return load();
+      const url=require('node:url').pathToFileURL(path.resolve(out,'../../.tmp/feira-antes.html')).href;
+      await c('Page.navigate',{url});
+      for(let i=0;i<160;i++){
+        if(await evaluate("document.readyState==='complete'&&location.href==="+JSON.stringify(url)+"&&!!globalThis.Mundo"))return;
+        await new Promise(resolve=>setTimeout(resolve,75));
+      }
+      throw Error('Abertura da cópia de comparação');
+    };
+    if(baseline)await open();
+    await evaluate("localStorage.setItem('cindars-hope.web.v1.campanha',"+JSON.stringify(raw)+")");
+    await open();await click('#start');await evaluate('yearTest.frame()');
+    return require('./feira-veu.cjs')({play:require('./ano-intensivo.cjs').play,invest:require('./ano-obras.cjs').invest,evaluate,fs,path,out,capture,assert,errors,baseline});
+  }
   if(process.env.PROTO_VALE_FERRAMENTAS==='1')return require('./ensaio-vale.cjs')({evaluate,load,click,assert,errors,fs,path,out,capture});
   if(process.env.PROTO_INVESTIR==='1'&&(process.env.PROTO_SEGUNDO_ANO==='1'||process.env.PROTO_RETOMAR_OBRAS==='1')){
     const second=process.env.PROTO_SEGUNDO_ANO==='1'&&process.env.PROTO_RETOMAR_OBRAS==='1';
-    const raw=fs.readFileSync(path.resolve(out,second?'../../.tmp/segundo-ano-save.json':'../../.tmp/ano-obras-save.json'),'utf8');
+    const raw=fs.readFileSync(path.resolve(out,second?'../../.tmp/ano-ajustado-save.json':'../../.tmp/ano-obras-save.json'),'utf8');
     await evaluate("localStorage.setItem('cindars-hope.web.v1.campanha',"+JSON.stringify(raw)+")");
     await load();await click('#start');
   }else if(process.env.PROTO_PASTO==='1'&&process.env.PROTO_RETOMAR_PASTO==='1'){
@@ -188,12 +208,12 @@ module.exports=async({c,capture,viewport,load,click,label,evaluate,assert,errors
       const s=JSON.parse(localStorage.getItem('cindars-hope.web.v1.campanha'));
       return {cash:s.gold,fee:ReservaFeno.upkeep(s.village),lines:[...document.querySelectorAll('.manifest-receipt dd')].map(n=>n.innerText)};
     })()`);
-    assert.equal(view.fee,60);
-    assert.match(view.lines.at(-2),/−60/);
+    assert.equal(view.fee,process.env.PROTO_SEGUNDO_ANO==='1'?162:60);
+    assert.ok(view.lines.at(-2).startsWith('−'+view.fee));
     assert.equal(Number(view.lines.at(-1).replace(/\D/g,'')),view.cash-view.fee);
     assert.deepEqual(errors,[]);
     await evaluate("document.querySelector('.manifest-receipt').scrollIntoView({block:'center'})");
-    await capture('manutencao-abrigos');
+    await capture(process.env.PROTO_SEGUNDO_ANO==='1'?'manutencao-avancada':'manutencao-abrigos');
     console.log('Previsão de manutenção conferida',view);
     return;
   }

@@ -146,7 +146,43 @@
     if(d>155)return [.92,flank*.38];
     return [opening?.54:.84,flank*(opening?.94:.65)];
   }
-  const api={formation,speed,resistance,role,tactics,intent,choose,vitality,power,armor,recovery,addDot};
+  // Os dois focos ficam presos ao corpo do rei. Não ocupam vagas da população
+  // nem geram XP, itens ou recompensas de chefe adicionais.
+  function linked(e){
+    return e.boss&&e.level===75&&e.type==='enemy_meteor_ooze_king';
+  }
+  function focusMask(e){
+    if(!linked(e))return 0;
+    return e.focusPhase===(e.meteorPhase||1)?e.focusMask:3;
+  }
+  function breakFocus(e,clock,side){
+    const mask=focusMask(e);
+    if(!(mask&side))return false;
+    e.focusPhase=e.meteorPhase||1;
+    e.focusMask=mask&~side;
+    if(!e.focusMask){
+      e.pending=null;e.contactAt=null;
+      e.coreExposed=Math.max(e.coreExposed||0,clock+3);
+      e.next=Math.max(e.next||0,e.coreExposed);
+    }
+    return true;
+  }
+  function armorScale(e,rank,clock){
+    if(!e.boss||!e.level||e.level<=15)return 1;
+    const target=e.level<=30?3:e.level<=45?5:e.level<=60?6:e.level<=75?8:e.level<=90?9:10;
+    const gap=Math.max(0,target-rank);
+    // Até +10, a recuperação do chefe é a oportunidade para alcançar
+    // o mesmo dano mesmo com equipamento de uma região anterior.
+    if(e.coreExposed>clock||e.recoverUntil>clock||e.postureStun>clock)return 1;
+    return 1-Math.min(.36,gap*.055);
+  }
+  function summonRoom(enemies){
+    let free=4;
+    for(const foe of enemies)if(foe.hp>0&&!foe.sealed&&/-add\d+-\d+$/.test(foe.id))free--;
+    return Math.max(0,free);
+  }
+  const api={formation,speed,resistance,role,tactics,intent,choose,vitality,power,armor,recovery,addDot,
+    focusMask,breakFocus,armorScale,summonRoom};
   globalThis.TaticasInimigos=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

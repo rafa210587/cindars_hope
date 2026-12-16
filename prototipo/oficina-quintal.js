@@ -250,5 +250,41 @@
     }}));
   }
   const layers=objects.map(()=>{const c=document.createElement('canvas');c.width=176;c.height=224;return c;});
-  globalThis.OficinaQuintal={parts,adapt};
+  const S=1536/1500,disabledInGame=new Set(),sprites=[];
+  let pier;
+  function solo(g){
+    g.save();g.imageSmoothingEnabled=true;meadow(g,false);g.restore();
+    if(!pier){
+      pier=document.createElement('canvas');pier.width=288;pier.height=272;
+      const k=pier.getContext('2d');k.translate(-880,-506);
+      const brush=ModulosCenario.brush(k);
+      ModulosCenario.water(brush);
+      if(!globalThis.CamadasVale)for(const piece of ModulosCenario.dock())piece.draw(brush);
+    }
+    g.save();g.imageSmoothingEnabled=true;g.drawImage(pier,880,506);g.restore();
+  }
+  function atores(actors,inCamera,t){
+    objects.forEach(([x,y,w,h],i)=>{
+      if(!inCamera(x*S,y*S,h+38))return;
+      actors.push({x:x*S,y:y*S,height:h,draw(g){
+        const tick=i===1||i===5||i===6?Math.floor(t*12):0;
+        if(sprites[i]?.tick!==tick){
+          const c=layers[i],k=c.getContext('2d');
+          k.resetTransform();k.clearRect(0,0,c.width,c.height);
+          k.scale(2,2);k.translate(44-x,99-y);draw(k,i,t,disabledInGame);
+          const image=sprites[i]?.image||c.cloneNode();
+          const b=image.getContext('2d');b.clearRect(0,0,c.width,c.height);
+          b.filter='blur(.86px) contrast(1.1) saturate(1.13) brightness(.89)';
+          b.drawImage(c,0,0);
+          // Devolver os veios finos sem aumentar a opacidade do vapor.
+          b.save();b.filter='contrast(1.1) saturate(1.13) brightness(.89)';
+          b.globalCompositeOperation='source-atop';b.globalAlpha=.37;b.drawImage(c,0,0);b.restore();
+          sprites[i]={image,tick};
+        }
+        g.save();g.scale(S,S);g.imageSmoothingEnabled=true;
+        g.drawImage(sprites[i].image,x-44,y-99,88,112);g.restore();
+      }});
+    });
+  }
+  globalThis.OficinaQuintal={parts,adapt,jogo:document.currentScript?.hasAttribute('data-jogo')?{solo,atores}:null};
 })();

@@ -9,8 +9,11 @@ globalThis.HeroiEquipado=(()=>{
     const shovel=weapon==='weapon_tool_shovel';
     const armor=ForjaJogo.model(worn.armor);
     const upgrade=ForjaJogo.read(a,weapon||'');
+    const hideStarter=!!input.rural&&!worn.armor&&weapon==='weapon_sword_iron'&&
+      !upgrade.level&&(!upgrade.element||upgrade.element==='none')&&!upgrade.runes?.length;
     return {id:model?weapon:'weapon_sword_iron',empty:!model,shovel,carry:'hand',
-      dir:input.dir||'down',suit:armor?.style||'base',armorVariant:armor?.variant||0,dye:a.dye,
+      dir:input.dir||'down',farmer:!worn.armor,hideStarter,
+      suit:armor?.style||'base',armorVariant:armor?.variant||0,dye:a.dye,
       cloak:catalog.cape[worn.cape],pendant:ForjaJogo.model(worn.amulet),
       shield:!!worn.shield&&!model?.two,shieldType:worn.shield?.includes('tower')?'tower':'round',
       level:upgrade.level,element:upgrade.element,runes:upgrade.runes};
@@ -79,7 +82,7 @@ globalThis.HeroiEquipado=(()=>{
     const [stepX,stepY]=Piloto.rootStep(opt,frame);
     x+=stepX*scale;y+=stepY*scale;
     // Efeitos contínuos, gestos e poses com equipamento secundário sempre repintam.
-    const stable=input.world&&!a.left&&!opt.level&&!opt.element&&!input.dead&&
+    const stable=input.world&&!a.left&&!opt.level&&(!opt.element||opt.element==='none')&&!input.dead&&
       (opt.action==='idle'||opt.action==='walk')&&!opt.inHand&&opt.carry==='back';
     const stamp=stable?JSON.stringify([frame,opt]):null;
     if(!stable||entry.stamp!==stamp||entry.base!==base){

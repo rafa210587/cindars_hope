@@ -10,17 +10,20 @@ module.exports=async function({c,load,viewport,evaluate,click,press,stored,captu
       })()`);
       await load();await click('#start');await press('k','KeyK');
       await until("!!document.querySelector('#attribute-dexterity')");
+      await click('.attribute-seal[data-key=dexterity]');
       const row="document.querySelector('#attribute-dexterity').closest('.char-attr-row')";
       await evaluate(row+".scrollIntoView({block:'center'})");
       assert.match(await evaluate(row+'.textContent'),/26,2% → 27%/);
       assert.match(await evaluate(row+'.textContent'),/11,7% → 12%/);
       assert.match(await evaluate(row+'.textContent'),/13,7% → 14%/);
       for(const [id,expected] of [['breath',/151% → 152%/],['willpower',/150% → 151%/]]){
+        await click('.attribute-seal[data-key='+id+']');
         const stat="document.querySelector('#attribute-"+id+"').closest('.char-attr-row')";
         assert.match(await evaluate(stat+'.textContent'),expected);
         assert.ok(await evaluate(stat+'.scrollWidth<='+stat+'.clientWidth+1'));
       }
       assert.ok(await evaluate(row+'.scrollWidth<='+row+'.clientWidth+1'));
+      await click('.attribute-seal[data-key=dexterity]');
       await capture('estilos-atributos-'+width,'png');
       await click('#attribute-dexterity');
       await until("document.querySelector('#attribute-dexterity')?.disabled===true");

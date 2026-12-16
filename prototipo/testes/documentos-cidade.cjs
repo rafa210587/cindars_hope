@@ -26,12 +26,12 @@ module.exports=async function({load,evaluate,viewport,click,label,until,press,st
     const terms=await evaluate(`(()=>{
       const linear=v=>{const c=v/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;};
       const lum=rgb=>rgb.match(/[0-9.]+/g).slice(0,3).reduce((n,v,i)=>n+linear(Number(v))*[.2126,.7152,.0722][i],0);
-      const bg=lum(getComputedStyle(document.querySelector('.dialog')).backgroundColor);
+      const bg=lum(getComputedStyle(document.querySelector('.document-service dl')).backgroundColor);
       return Array.from(document.querySelectorAll('.document-service dt,.document-service dd'),el=>{
-        const css=getComputedStyle(el);return {size:parseFloat(css.fontSize),contrast:(lum(css.color)+.05)/(bg+.05)};
+        const css=getComputedStyle(el);const fg=lum(css.color);return {size:parseFloat(css.fontSize),contrast:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)};
       });
     })()`);
-    assert.ok(terms.length===4&&terms.every(t=>t.size>=14&&t.contrast>=4.5));
+    assert.ok(terms.length===4&&terms.every(t=>t.size>=14&&t.contrast>=4.5),JSON.stringify(terms));
     assert.ok(await evaluate("document.querySelector('.document-note').getBoundingClientRect().height>=44"));
     await capture('ruas/documento-'+key);
     await label(issue);

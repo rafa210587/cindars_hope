@@ -4,6 +4,20 @@
 
 ## Objetivo e decisões
 
+### Combate em grupo · revisão solicitada após a campanha do nível 1
+
+Parâmetros do protótipo de navegador
+
+- Bola de Fogo preparada usa raio de 72 px e dano secundário de 72% a 36% da potência conforme a distância. Espinho de Gelo usa 44 px e 50% a 25%. Uma conjuração paga um custo e compartilha o crítico. O centro é a posição da presa na resolução. Fagulha II atinge até dois vizinhos a 40 px com 40% da potência inicial. Projétil Arcano continua preciso.
+- Espada, machado, martelo e maça acertam até três criaturas no ataque leve. Espada grande e mangual atingem quatro. Lança e adaga atingem duas em abertura menor. O pesado acrescenta uma vaga e 10° de cada lado. Distância e ângulo reduzem o dano secundário.
+- Em aproximação comum o passo usa 82% do ritmo individual e perde o impulso de grupo. Lentidão, duelos, investidas especiais e resposta a provocação além de 200 px conservam o tratamento próprio. Com dois oponentes visíveis mais próximos a até 58 px do herói, outro atacante comum de contato tende a flanquear a 76 px. Avisos já iniciados terminam normalmente.
+
+Validação automatizada em `impacto-real.test.cjs` e `taticas-inimigos.test.cjs`. Em arena controlada do Chromium com três goblins, os danos central e vizinhos foram 20, 11 e 13 para fogo e 18, 6 e 7 para gelo. Suíte do protótipo com 1.163 testes aprovados. Sensação em campanha completa com o novo ritmo ainda depende de playtest.
+
+Aplicar dano ao redor do impacto da Bola de Fogo preparada e dos estilhaços do Espinho de Gelo. A Fagulha Ígnea II alcança vizinhos próximos. Preservar o centro das explosões, a mira de projéteis de precisão, a linha de visão e o custo único. A Bola de Fogo M05 já cobre uma área e não deve explodir duas vezes.
+
+Golpes físicos de contato cobrem um setor frontal no instante da animação. O alvo principal recebe o golpe habitual. Os vizinhos recebem dano reduzido conforme a distância e a direção, sem multiplicar Sifão ou atordoamento. Preservar a trajetória dos disparos. Reduzir o avanço de criaturas comuns e limitar a pressão simultânea de vários bandos, mantendo os tempos dos duelos de chefes. Validar oito direções, distância, obstáculos e custos.
+
 ### Revisão aprovada · identidade de combate e forja
 
 - **Espada de uma mão com Sifão** recupera 1,5% do dano efetivo. Crítico, golpe pesado ou guarda aberta restauram a taxa de 3% uma única vez. Sem cura por vitória.

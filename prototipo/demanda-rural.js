@@ -34,14 +34,17 @@
     const d=s.day,k=season(d),hot=key==='item_crop_'+special[k];
     const bonus=hot?(d%28===0?25:10):c.seasons.includes(k)?0:12;
     const volume=(s.village.cropSales||[]).reduce((n,r)=>n+(r.day>=d-7&&r.day<d?r.sold[key]||0:0),0);
-    const discount=Math.min(20,5*Math.floor(volume/24));
+    // Os primeiros 24 mantêm a mesma faixa. A rebrota abastece o mercado sem replantio.
+    const discount=c.regrow&&volume>=24
+      ?Math.min(35,5+5*Math.floor((volume-24)/12))
+      :Math.min(20,5*Math.floor(volume/24));
     const reason=hot?'Procura local':bonus?'Entressafra':'Preço da estação';
     return {rate:(100+bonus-discount)/100,volume,discount,bonus,
       text:reason+(bonus?' +'+bonus+'%':'')+' · '+volume+' un. nos últimos 7 dias'+(discount?' · excesso −'+discount+'%':'')};
   }
   function bulletin(s){
     const id='item_crop_'+special[season(s.day)];
-    return 'Procura em alta · '+globalThis.Aldeia.label(id)+' +'+(s.day%28===0?25:10)+'% · Entressafra +12%. A cada 24 unidades vendidas nos últimos 7 dias, desconto de 5% até 20%.';
+    return 'Procura em alta · '+globalThis.Aldeia.label(id)+' +'+(s.day%28===0?25:10)+'% · Entressafra +12%. Últimos 7 dias · −5% a cada 24 unidades até 20%. Com rebrota, −5% nas primeiras 24 e a cada 12 adicionais até 35%.';
   }
   const api={register,quote,valid,record,bulletin};
   globalThis.DemandaRural=api;

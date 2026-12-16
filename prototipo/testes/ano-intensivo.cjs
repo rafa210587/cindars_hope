@@ -5,7 +5,7 @@ function play(day,control,pasture,self,invest,rest=false){
   const read=()=>JSON.parse(localStorage.getItem('cindars-hope.web.v1.campanha'));
   const labels=()=>[...el('panelBody').querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.firstChild?.textContent.trim());
   const route=[];
-  const go=n=>route.push([n,walk(n,260,2)]);
+  const go=n=>route.push([n,walk(n,260,day>112&&n==='Mercado'?0:2)]);
   function cross(dest){
     if(!el('shade').hidden)el('close').click();
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'m',code:'KeyM',bubbles:true}));
@@ -230,3 +230,4 @@ module.exports=async({evaluate,assert,errors,fs,path,out})=>{
   const balance=require('./balanco-intensivo.cjs')(rows);
   if(self)assert.equal(balance.bought,0);
 };
+module.exports.play=play;

@@ -1,7 +1,6 @@
 /* Um único plano de rolagem para o grimório e os treinos de saves anteriores. */
 #shade[data-panel="skills"] .dialog:has(#grimorio){width:min(1450px,99vw);max-height:96dvh}
 #shade[data-panel="skills"] .dialog:has(#grimorio)>header{padding:6px 15px}
-#shade[data-panel="skills"] .dialog:has(#grimorio) #panelTag{display:none}
 #shade[data-panel="skills"] .dialog:has(#grimorio) #panelTitle{font-size:21px}
 #shade[data-panel="skills"] #panelBody:has(#grimorio){padding:0;scrollbar-gutter:auto}
 #shade[data-panel="skills"] #panelBody:has(#grimorio) .folio-tabs{margin:0;padding:0}

@@ -35,6 +35,7 @@
       const stamp=['water','hoe','axe'].map(id=>tier(s,id)).join('/');
       if(stamp===icons)return;
       icons=stamp;
+      GestosRurais.icon(toggle.firstChild.getContext('2d'),'hoe',tier(s,'hoe'));
       for(const b of row.children){
         const id=b.dataset.tool,level=tier(s,id);
         GestosRurais.icon(b.firstChild.getContext('2d'),id,level);
@@ -197,13 +198,51 @@
       if(busy()||held)return true;
       return commit(s,inspect(s,dir,true));
     }
+    // O comando continua atômico. Apenas o desenho conserva o estado anterior
+    // até a lâmina tocar o solo ou as primeiras gotas/sementes chegarem.
+    function beforeContact(s,q,kind){
+      if(kind==='axe')return null; // a queda já tem seu próprio relógio
+      const v=s.village,view={...v};
+      if(kind==='fence'||kind==='grass'){
+        if(v.paddock)view.paddock={cells:v.paddock.cells.slice(),grass:v.paddock.grass.slice()};
+        if(v.forage)view.forage=v.forage.slice();
+      }else if(q.orchard||kind==='sapling'||kind==='shovel'&&!q.remove){
+        view.trees=v.trees?.slice();
+        view.orchard={...v.orchard};
+        view.fruitTrees={...v.fruitTrees};
+        if(q.orchard)for(const [id,a] of Object.entries(view.fruitTrees)){
+          if(a.x===q.x&&a.y===q.y)view.fruitTrees[id]={...a};
+        }
+      }else{
+        view.plots=v.plots.slice();
+        for(const {index} of q.targets||[q])if(index>=0&&v.plots[index])view.plots[index]={...v.plots[index]};
+      }
+      return {...s,village:view};
+    }
+    function visual(s,now){
+      if(!anim?.prior||player!==s)return s;
+      if(now-anim.start<anim.contact)return anim.prior;
+      anim.prior=null;
+      return s;
+    }
+    function directPlot(id){
+      const s=api.state(),index=s.village.index,p=FazendaVisual.location(index,s);
+      const kind={'v:plots:till':'hoe','v:plots:water':'water','v:plots:harvest':'harvest'}[id];
+      if(!kind||!p||!can(s))return false;
+      if(busy())return true;
+      return commit(s,{id,index,tool:kind,x:p.x*1500,y:(p.soilY??p.y)*1000,direct:true});
+    }
     function commit(s,q){
       if(q.reason){api.notice(q.reason);return true;}
       stop();face(q.x-s.x*1500,q.y-s.y*1000);
       if(q.well){show(false);api.action('v:well:fill');return true;}
+      const kind=q.tool,prior=beforeContact(s,q,kind);
+      const crop=kind==='harvest'&&q.index>=0?s.village.plots[q.index]?.seed:null;
+      const phase={sapling:.57,water:q.targets?.length ? .47:.52,hoe:.49,shovel:.49,harvest:.49,fence:.49};
+      const contact=850*(phase[kind]??.52);
       const before=s.energy,stock=s.bag[q.item]||0;
       api.action(q.id||['v','land',tool,q.x,q.y,q.item].join(':'));
-      if(before>s.energy||stock>(s.bag[q.item]||0))anim={...q,start:performance.now(),tier:tier(s,tool),result:tool==='axe'?s.history[0]?.msg:''};
+      if(before>s.energy||stock>(s.bag[q.item]||0))anim={...q,prior,crop,contact,start:performance.now(),tier:tier(s,kind),result:kind==='axe'?s.history[0]?.msg:''};
       cacheKey='';return true;
     }
     function status(s,dir,blocked,dx,dy){
@@ -226,8 +265,8 @@
       if(prev!==text){hint.textContent=prev=text;hint.classList.toggle('invalid',!!q.reason);}
       return TerrenoLivre.tools[tool];
     }
-    function draw(ctx,s,now){
-      if(root.hidden||!active(s))return;
+    function draw(ctx,s,now,img){
+      if(root.hidden||(!active(s)&&!busy()))return;
       const hit=anim&&(now-anim.start)/850;
       const q=anim&&hit<1?anim:current;
       if(!q)return;
@@ -257,6 +296,7 @@
         }
         ctx.restore();
       }
+      if(q===anim)ctx.globalAlpha*=.38;
       ctx.translate(q.x,q.y);ctx.fillStyle=color+'33';ctx.fillRect(-15,-11,30,22);
       ctx.fillStyle='#34271d';ctx.strokeStyle=color;ctx.lineWidth=1.5;
       for(const i of [-1,1])for(const j of [-1,1]){
@@ -264,12 +304,12 @@
         ctx.lineTo(i*15,j*11);ctx.lineTo(i*15,j*5);ctx.stroke();
       }
       ctx.restore();
-      if(anim&&hit>=0&&hit<1)GestosRurais.draw(ctx,q.tool,s.x*1536,s.y*1024,q.x*1.024,q.y*1.024,hit,q.tier,q.targets,s.village.lunar?.active,q.item,q.tip);
+      if(anim&&hit>=0&&hit<1)GestosRurais.draw(ctx,q.tool,s.x*1536,s.y*1024,q.x*1.024,q.y*1.024,hit,q.tier,q.targets,s.village.lunar?.active,q.item,q.tip,q.crop,img);
     }
     function tip(tool,x,y){
       if(anim?.tool===tool)anim.tip=[x,y];
     }
-    return {key,status,draw,use,point,busy,tip,begin,release,cancel,charging,equipped:()=>!root.hidden&&!box.hidden,dispose:()=>{events.abort();root.remove();}};
+    return {key,status,draw,visual,directPlot,use,point,busy,tip,begin,release,cancel,charging,equipped:()=>!root.hidden&&!box.hidden,dispose:()=>{events.abort();root.remove();}};
   }
   globalThis.BarraRural={create};
 })();

@@ -1,0 +1,9 @@
+# Campanha do navegador · equipamento, grupo e guardiões
+
+Pedido de implementação de Rafa em 16/12/2026. Escopo aprovado na conversa a partir do [relatório](../../prototipo/testes/playtest-campanha-tres-modos.md). Somente protótipo web. Aceite de gameplay pendente.
+
+1. Separar reforço +0 a +10 de encantamentos. Liberar patamares +2, +3, +5, +6, +8, +9, +10 ao avançar pelas faixas 1, 16, 31, 46, 61, 76, 91, com material profundo garantido. Preservar investimentos existentes, inclusive de armas de longo alcance e magia. Mostrar custo, requisitos e benefícios.
+2. Desgastar as peças efetivamente usadas, incluindo arma secundária, proteção por impacto e escudo por bloqueio. Mitigar desgaste por defesa perfeita. Preservar acessórios passivos. Avisar a 25% e 10%, oferecer reparo individual e conjunto com orçamento e kits de campo. Preservar condição e melhorias em troca, recuperação e save.
+3. Valorizar treino e equipamento do grupo. Perfis de proteção, precisão, magia e cura. Ordens Focar, Proteger e Recuar por menu acessível nos três modos, com feedback, limites de uso e autonomia. Preservar jogo solo.
+4. Depois, rebalancear encontros com sinais de perigo, opções de interrupção, postura, vulnerabilidade, limites de invocações e decisões sobre vigor, elementos e proteção do ajudante. Experimentar no 75 os dois focos de proteção, investida e abertura de guarda descritos no relatório, com alternativas solo. Dar feedback na derrota. Preservar marcos, recompensas únicas e final.
+5. Testar contratos e regressões. Separar verificações controladas de três campanhas novas por interface, sem presets, importações, aceleração, comandos de progresso nem mudança de dispositivo. Registrar tentativas, compras, treinos, reparos, grupo, andares, desfecho e limites. Não alterar o jogo durante as partidas.

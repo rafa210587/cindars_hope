@@ -23,11 +23,11 @@ module.exports=async function({c,viewport,load,evaluate,press,click,label,until,
   await click('#secondary');await label('Retomar a última cópia de teste');
   await until('estadoDoPomar()?.scene==="farm" && document.querySelector("#shade").hidden');
   const medir=require('./medir-silhueta.cjs');
-  await evaluate(`(${medir})(()=>!!window.mostra,(corpo,topo)=>{
-    if(mostra){mostra.n++;mostra.corpo=Math.min(mostra.corpo,corpo);mostra.topo=Math.min(mostra.topo,topo);}
+  await evaluate(`(${medir})(()=>!!window.mostra,(corpo,topo,visivel)=>{
+    if(mostra){mostra.n++;mostra.visivel=Math.min(mostra.visivel,visivel);mostra.corpo=Math.min(mostra.corpo,corpo);mostra.topo=Math.min(mostra.topo,topo);}
   })`);
   async function leitura(){
-    await evaluate('window.mostra={corpo:1,topo:1,n:0}');await until('mostra.n>=6');
+    await evaluate('window.mostra={visivel:1,corpo:1,topo:1,n:0}');await until('mostra.n>=6');
     const result=await evaluate('mostra');await evaluate('window.mostra=null');return result;
   }
   async function andar(key,ate){
@@ -40,8 +40,8 @@ module.exports=async function({c,viewport,load,evaluate,press,click,label,until,
   await andar('s','estadoDoPomar().y*1000>448');
   await andar('d','estadoDoPomar().x*1500>=514');
   const frente=await leitura();
-  assert.ok(atras.corpo<.5&&frente.corpo>.8,JSON.stringify({atras,frente}));
-  console.log('Corpo atrás e à frente da macieira, fração visível',atras.corpo,frente.corpo);
+  assert.ok(atras.visivel>.75&&frente.visivel>.85,JSON.stringify({atras,frente}));
+  console.log('Corpo atrás e à frente da macieira, fração visível',atras.visivel,frente.visivel);
   await load();await abrir();const inicial=await estado();
   await evaluate("Promise.all(['arte/fazenda/pecas.png','arte/fazenda/chao-sob-pecas.png','referencias/vale.webp'].map(src=>{const i=new Image();i.src=src;return i.decode()}))");
   await evaluate('new Promise(ok=>setTimeout(ok,230))');

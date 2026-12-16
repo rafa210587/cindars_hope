@@ -35,7 +35,8 @@ Use **WASD ou as setas** para andar, **E** para interagir e **M** para ver o map
 | Inventário e habilidades | **I** abre a mochila, **K** a ficha e **U** as árvores. **1–4** usam as habilidades preparadas. A mochila permite atribuir itens a seis atalhos. |
 | Combate | **E** ataque próximo, **Q** golpe pesado, **Shift** guarda, **Espaço** esquiva e **F** magia preparada. O painel de combate também oferece as ações. |
 | Missões e fabricação | **J** abre o diário e **C** a produção de bolso. As estações no mundo abrem as receitas da oficina. |
-| Som | Menu → Som e tela. Ative os ambientes sintetizados e ajuste efeitos e música separadamente. |
+| Som | O primeiro clique ou tecla libera a trilha de abertura. Menu → Som e tela controla volume geral, música, efeitos e falas. O navegador lembra se o som foi desativado. |
+| Vozes de combate | [Quatro duelos com chefes](evidencia/Gameplay-Guardioes-Vaalara.mp4) · [Ver os oito encontros de teste](evidencia/Gameplay-Elenco-Vaalara.mp4) · [Créditos e licenças](audio/elenco/Creditos.txt). Toca uma gravação por vez, com pelo menos nove segundos entre frases durante o combate. Desativar falas mantém os gritos e efeitos. |
 
 ## Golpes e poderes
 

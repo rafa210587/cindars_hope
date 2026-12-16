@@ -12,17 +12,19 @@ module.exports=function medirSilhueta(ativo,receber){
       if(renderer===globalThis.HeroiEquipado&&!result)return result;
       const corpo=ler();
       queueMicrotask(()=>{
-        const fim=ler();let pintados=0,visiveis=0,superiores=0,superioresVisiveis=0;
+        const fim=ler();let reconheciveis=0,pintados=0,visiveis=0,superiores=0,superioresVisiveis=0;
         const diferenca=(a,b,i)=>Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));
         for(let i=0;i<fim.length;i+=4){
           if(diferenca(corpo,fundo,i)<22)continue;
           pintados++;
+          // Mesmo sob folhagem translúcida, a cor deve ficar mais perto do herói que do fundo.
+          if(diferenca(fim,corpo,i)<diferenca(fim,fundo,i))reconheciveis++;
           const visivel=diferenca(corpo,fim,i)<12;
           if(visivel)visiveis++;
           if(Math.floor(i/4/w)<h*.52){superiores++;if(visivel)superioresVisiveis++;}
         }
         const taxa=pintados?visiveis/pintados:0;
-        receber(taxa,superiores?superioresVisiveis/superiores:0);
+        receber(taxa,superiores?superioresVisiveis/superiores:0,pintados?reconheciveis/pintados:0);
       });
       return result;
     };

@@ -58,13 +58,30 @@
    return out;
  }
  // Até a capacidade do primeiro galinheiro a família cobre a manutenção.
- const upkeep=v=>Math.max(0,Object.keys(v.herd).length-4)*2*prices[1];
+ // Primeira sala livre. Cada vaga cultivada nas alas consome cerca de
+ // um quinto da receita diária base de uma videira (2 × 36 / 5).
+ const bedFee=3;
+ function upgradeFee(id,level){
+   if(id==='greenhouse'&&level>=2)return bedFee+' ouro/noite por canteiro plantado nesta ala';
+   if((id==='coop'||id==='barn')&&level===3)return '+'+prices[1]+' ouro/noite por animal sujeito à manutenção';
+   return '';
+ }
+ function fees(v){
+   const ids=Object.keys(v.herd),extra=Math.max(0,ids.length-4);
+   const advanced=extra?ids.filter(id=>v.buildingLevels?.[globalThis.Aldeia.shelterFor(id)]===3).length:0;
+   const beds=(v.plots||[]).filter(p=>p.zone==='greenhouse'&&p.slot>=8&&p.seed).length;
+   const animals=extra*2*prices[1]+Math.min(extra,advanced)*prices[1],glass=beds*bedFee;
+   return {animals,glass,total:animals+glass};
+ }
+ const upkeep=v=>fees(v).total;
  function maintenance(v){
-   return 'Manutenção dos abrigos · '+upkeep(v)+' ouro por noite · primeiros 4 animais isentos, '+(2*prices[1])+' por animal adicional. Desconto após a remessa, limitado ao saldo disponível.';
+   const {animals,glass,total}=fees(v);
+   return 'Manutenção da fazenda · '+total+' ouro por noite · abrigos '+animals+' · estufa '+glass+
+     '. Quatro animais isentos. Demais '+(2*prices[1])+' por animal, mais até '+prices[1]+' em abrigos III. Alas oeste e leste cobram '+bedFee+' por canteiro plantado. Desconto após a remessa, limitado ao saldo disponível.';
  }
  function budget(s){
    const v=s.village,n=needs(v),stock=s.bag[ration]||0;
-   if(!n)return ['Planeje o trato · 1 a 3 rações por animal ao dia. Use a colheita ou compre prontas.'];
+   if(!n)return [maintenance(v),'Planeje o trato · 1 a 3 rações por animal ao dia. Use a colheita ou compre prontas.'];
    const {required,cut,meals}=plan(s),missing=Math.max(0,required-stock);
    const hands=Object.keys(v.herd).filter(id=>!meals.has(id)).length;
    const bulk=(n*prices[50]/50).toFixed(2).replace('.',',');
@@ -143,5 +160,5 @@
    }
    h.reserved=0;
  }
- const api={prepare,valid,actions,info,feed,draw,prices,quantity,needs,plan,budget,supply,upkeep,maintenance};globalThis.ReservaFeno=api;if(typeof module!=='undefined')module.exports=api;
+ const api={prepare,valid,actions,info,feed,draw,prices,quantity,needs,plan,budget,supply,upkeep,maintenance,upgradeFee};globalThis.ReservaFeno=api;if(typeof module!=='undefined')module.exports=api;
 })();

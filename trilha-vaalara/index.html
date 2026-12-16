@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaalara · Caderno de música</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:5vw;max-width:1080px;background:#101e21;color:#faf1d7;font:16px/1.5 system-ui}h1,h2{font:normal clamp(28px,5vw,54px) Georgia;margin:8px 0}h2{font-size:26px}small,b{font:600 12px monospace;letter-spacing:2px;color:#edbc77}p,span{color:#aac8bd}section{position:sticky;top:0;background:#193235;padding:20px;border:1px solid #405951;border-radius:16px;z-index:1}audio{width:100%;margin-top:12px;height:40px}button{font:inherit;color:inherit;border:1px solid #405951;border-radius:10px;padding:10px 14px;background:#182b2d;cursor:pointer;text-align:left}button:hover,button:focus-visible{border-color:#edbc77}button[aria-pressed=true]{background:#eac489;color:#142124}button[aria-pressed=true] span{color:#374c47}nav,main{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}main button{min-height:92px}span{display:block;font-size:13px}label{float:right;font-size:14px}a{color:#edbc77}
+</style>
+<small>CINDAR’S HOPE &nbsp; / &nbsp; ESTUDOS MUSICAIS</small>
+<h1>De volta a Vaalara</h1>
+<p>Escolha uma faixa para ouvir. Ao mudar de estação no mesmo lugar, a música continua no mesmo trecho.</p>
+<section><label><input type="checkbox" checked> Repetir</label><b></b><h2></h2><audio controls loop></audio></section>
+<nav></nav><main></main>
+<p><a href="Previa.mp3">Ouvir seleção em MP3</a> · Demonstrações sintetizadas para avaliação musical.</p>
+<script src="faixas.js"></script>
+<script>
+const el=q=>document.querySelector(q),player=el('audio')
+const areas=['Pedra · 1–10','Floresta subterrânea · 11–25','Gelo · 26–40','Fogo · 41–55','Ruínas · 56–70','Abismo · 71–85','Núcleo · 86–99','Limiar final · 100']
+let current=faixas[0],filter=current.group
+function draw(){
+ el('b').textContent=current.group.toUpperCase()+' / '+current.bpm+' BPM'
+ el('h2').textContent=current.title
+ for(const btn of el('nav').children)btn.setAttribute('aria-pressed',btn.textContent===filter)
+ el('main').replaceChildren()
+ faixas.forEach((f,i)=>{
+ if(f.group!==filter)return
+ const button=document.createElement('button'),sub=document.createElement('span')
+ button.textContent=f.title
+ sub.textContent=(areas[i-8]||(i>=17?f.id.replace(/^(enemy|boss)_/,'').replaceAll('_',' '):i===16?'Perigo ativo':f.group))+' · '+Math.round(f.seconds)+' s'
+ button.append(sub)
+ button.setAttribute('aria-pressed',f===current)
+ button.onclick=()=>{
+ const pos=i<8&&current.group===f.group&&current!==f?player.currentTime*current.bpm/f.bpm:0
+ current=f;player.src=f.file;player.currentTime=pos;player.play();draw()
+ }
+ el('main').append(button)
+ })
+}
+for(const group of new Set(faixas.map(f=>f.group))){
+ const button=document.createElement('button')
+ button.textContent=group;button.onclick=()=>{filter=group;draw()};el('nav').append(button)
+}
+el('input').onchange=e=>player.loop=e.target.checked
+player.onended=()=>{if(!player.loop){current=faixas[(faixas.indexOf(current)+1)%faixas.length];filter=current.group;player.src=current.file;player.play();draw()}}
+player.src=current.file;draw()
+</script></html>

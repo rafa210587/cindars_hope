@@ -314,7 +314,7 @@ globalThis.GrimorioDados={
     {
      "id": 1,
      "label": "Fagulha Ígnea",
-     "effect": "Lance uma fagulha em uma presa. Pode infligir queimadura e incendiar breu.",
+     "effect": "Lance uma fagulha em uma presa. Pode infligir queimadura e incendiar breu. Na patente II a explosão também alcança até dois vizinhos.",
      "fx": true
     },
     {

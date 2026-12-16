@@ -146,7 +146,7 @@ function profile(s,d,r,api,ally=null){
  const healingStat=agile?(a.attributes?.strength||0):stat;
  const heal=Math.round(([0,22,30,41][r]+level*.18+healingStat*.27)*(1+.075*d.tier)*ward);
  const extraRadius=areas.has(id)?growth(level):0;
- const radius=extraRadius+(id==='M24'?[0,40,60,72][r]:(up?50:36)+2*d.tier)+(k===2&&['M13','M11','M20'].includes(id)?rank(a,'M12')*3:0);
+ const radius=id==='M01'&&up?40:extraRadius+(id==='M24'?[0,40,60,72][r]:(up?50:36)+2*d.tier)+(k===2&&['M13','M11','M20'].includes(id)?rank(a,'M12')*3:0);
  const count=({C20:up?3:2,D10:up?20:14,M18:up?5:3,M21:up?5:3,M24:[0,8,14,20][r],S21:up?4:3,O20:up?5:3,M11:6,D24:3,O21:3,O18:3,C18:2,C21:2})[id]||1;
  const duration=id==='M24'?[0,4,6,8][r]:id==='M11'?5:count>1?Math.min(2.4,.38*(count-1)):0;
  const magic=k===2;
@@ -215,8 +215,8 @@ function cast(s,d,api,ally=null,foe=null){
  const aim=target||origin;
  const q={id,from:{x:origin.x,y:origin.y},x:aim.x,y:aim.y,start:a.clock,run:a.run,floor:a.floor,
    ally:ally?.key||'',rank:r,ammo,step:0,p,target:target?.id||null,impacts:{}};
- if(!ally)api.effect(s,'grim',s,aim,{art:d.action,rank:r});
- else api.visual(s,'grim',origin,aim,{art:d.action,ally:ally.key,rank:r});
+ if(!ally)api.effect(s,'grim',s,aim,{art:d.action,rank:r,radius:p.radius});
+ else api.visual(s,'grim',origin,aim,{art:d.action,ally:ally.key,rank:r,radius:p.radius});
  if(restore.has(id))api.healPlayer(s,p.heal*(a.linkUntil>a.clock?1.35:1));
  if(shield.has(id))api.grantBlessing(a,p.heal);
  switch(id){
@@ -279,6 +279,12 @@ function impact(s,q,api,index){
  const radius=spread?(index===0?37:id==='M24'?34:27)+(p.extraRadius||0):p.radius;
  let victims=units.filter(e=>dist(point,e)<=radius+.0001&&api.sight(s,point,e)).sort((l,r)=>dist(l,point)-dist(r,point));
  if(['C01','C11','C16','C18','D01','D03','D06','D11','D13','D16','D18','D24','M01','M03','M21','S08','O08'].includes(id))victims=victims.slice(0,1);
+ const spark=id==='M01'&&up&&victims[0];
+ if(spark){
+   point.x=spark.x;point.y=spark.y;
+   const nearby=units.filter(e=>e!==spark&&dist(spark,e)<=radius&&api.sight(s,spark,e));
+   victims.push(...nearby.sort((a,b)=>dist(spark,a)-dist(spark,b)).slice(0,2));
+ }
  if(forward[id]){
    const dx=(q.x-q.from.x)*api.w,dy=(q.y-q.from.y)*api.h,len=Math.hypot(dx,dy)||1;
    victims=units.filter(e=>{
@@ -294,7 +300,7 @@ function impact(s,q,api,index){
    }
  }
  if(id==='S21')api.healPlayer(s,Math.ceil(p.heal/p.count));
- api.visual(s,'grimPulse',q.from,point,{art:d.action,code:id,radius,ally:q.ally,rank:q.rank,step:index});
+ api.visual(s,'grimPulse',q.from,point,{art:d.action,code:id,radius,chained:id==='M10'&&victims.length>0,ally:q.ally,rank:q.rank,step:index});
  let last=q.from;
  for(const e of victims){
    if(e.hp<=0)continue;
@@ -326,13 +332,13 @@ function impact(s,q,api,index){
    const repeat=q.impacts[e.id]||0;q.impacts[e.id]=repeat+1;
    const attenuation=spread&&repeat?Math.max(.2,(id==='M24'?.76:.60)**repeat):1;
    const bonus=link*(reaction?1.32:1)*(a.vowUntil>a.clock?1+(a.vowBonus||18)/100:1);
-   const raw=perHit(d,p)*attenuation*bonus;
+   const raw=perHit(d,p)*attenuation*bonus*(spark&&spark!==e ? .4 : 1);
    if(reaction){
      if(oil&&['M01','M05','M24','O03'].includes(id))e.pitchUntil=0;
      if(!q.ally&&rank(a,'M19'))refund('M19','mana',rank(a,'M19'));
    }
    if(['C10','C15','C16','M24','O18'].includes(id))api.hitPosture(a,e,Math.round(raw*.65));
-   if(id==='M10'||id==='O23')api.visual(s,'grimPulse',last,e,{art:d.action,code:'chain',radius:10});
+   if(id==='M10'||id==='O23')api.visual(s,'grimPulse',last,e,{art:d.action,code:'chain',radius:10,...(id==='M10'?{rank:q.rank,step:victims.indexOf(e)}:{})});
    last=e;
    const status=id==='D06'?'bleed':id==='M11'?'poison':elements[id]==='fire'?'burn':null;
    api.hit(s,e,raw,status,d.k===2,d.action,q.from,0,q.ammo,!q.ally,0,q.ally?false:null);

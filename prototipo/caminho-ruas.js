@@ -139,6 +139,21 @@
     }
     return routes.get(key).map(p=>({...p}));
   }
-  const api={door,route};globalThis.CaminhoRuas=api;
+  // Só prepara as arestas fixas. O destino móvel e seus conectores
+  // continuam sendo calculados a partir da posição real na saída.
+  function* warm(world,a,b){
+    const {edges}=cacheFor(world),first=connect(world,a);
+    yield;
+    const last=connect(world,b);
+    if(first<0||last<0)return;
+    const chain=shortest(first,last,edges);
+    for(let i=1;i<chain.length;i++){
+      const u=chain[i-1],v=chain[i],key=edgeKey(u,v);
+      if(edges.has(key))continue;
+      yield;
+      edges.set(key,clear(world,nodes[u],nodes[v]));
+    }
+  }
+  const api={door,route,warm};globalThis.CaminhoRuas=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

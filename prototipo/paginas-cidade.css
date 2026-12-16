@@ -1,0 +1,126 @@
+/* Caderno de Dornécia. A ilustração de cada destino usa o recorte da fachada
+   original em cidade-componentes-dados.js, com o atlas em meia escala. */
+#shade:is([data-panel=doors],[data-panel=services],[data-panel=tavern],[data-panel=festival]) #panelBody>.info:first-of-type {
+  display:flex;align-items:center;gap:14px;
+  padding:7px 14px;margin:0 0 12px;
+  border:2px solid #9a5c37;border-radius:4px;
+  background:var(--paper);color:#4a2820;
+  font:700 1.15rem/1.35 Georgia,serif;box-shadow:0 3px #20101e;
+}
+#shade:is([data-panel=doors],[data-panel=services],[data-panel=tavern],[data-panel=festival]) #panelBody>.info:first-of-type::before{
+  content:"";display:block;flex:none;image-rendering:pixelated;
+  filter:drop-shadow(0 3px 0 #83492d52);
+  background:url(arte/cidade/fachadas-0.webp) no-repeat;
+  width:83px;height:46px;background-image:url(arte/cidade/fachadas-1.webp);
+  background-size:508px 431px;background-position:-409px -60px;
+}
+#shade[data-panel=tavern] #panelBody>.info:first-of-type::before,
+#shade[data-panel=services] #panelBody>.info:first-of-type::before{
+  background-image:url(arte/cidade/fachadas-0.webp);background-size:493.5px 464.5px;
+  width:77px;height:79px;background-position:0 -320.5px;
+}
+#shade[data-panel=services] #panelBody>.info:first-of-type::before{width:71px;height:76px;background-size:329px 309.67px;background-position:-153.33px 0}
+#shade[data-panel=festival] #panelBody>.info:first-of-type::before{width:69px;height:64px;background-size:1016px 862px;background-position:0 -540px}
+#shade:is([data-panel=doors],[data-panel=services],[data-panel=tavern],[data-panel=festival],[data-panel=interior],[data-panel=residents]) #panelBody>.action-list{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:9px;
+}
+#shade:is([data-panel=doors],[data-panel=services],[data-panel=tavern],[data-panel=festival],[data-panel=interior],[data-panel=residents]) .action-list>h3{
+  grid-column:1/-1;color:#ffe3a2;font:700 1.18rem Georgia,serif;border-bottom:1px solid #ad744b;margin:6px 0;padding-bottom:6px
+}
+#shade[data-panel=interior] #panelBody>canvas{border:3px solid #a47150;box-shadow:0 2px #130c16;margin-bottom:10px}
+#shade[data-panel=services] .document-service{
+  padding:clamp(14px,3vw,30px);color:#45261f;background:var(--paper);
+  border:3px solid #925538;box-shadow:inset 0 0 0 2px #f8e6ae,inset 0 0 0 4px #be8c54
+}
+#shade[data-panel=services] .document-issuer{display:flex;align-items:center;gap:12px;color:#653628;font:700 1.25rem Georgia}
+#shade[data-panel=services] .document-issuer::before{content:"";background:url(arte/selo-merithus.svg) center/contain no-repeat;width:44px;height:44px;flex:none}
+#shade[data-panel=services] .document-service :is(.document-benefit,.document-note,.document-status){color:#542d22}
+#shade[data-panel=services] .document-service dl{
+  border-block:3px double #ab7545;background:#352335;padding:12px 16px;color:#ffe4a1
+}
+#shade[data-panel=services] .document-service dl dt{color:#fff1d3}
+#shade[data-panel=services] .document-service dl dd{color:#ffe4a1;white-space:nowrap;text-align:right}
+#shade[data-panel=services] .document-service .document-issue{background:#205149;color:#fff3da;border-color:#83532f}
+
+/* Finan. A linha dourada distingue a seleção do estoque e do recibo. */
+#shade[data-panel=market] .market-header{
+  border-color:#b98046;image-rendering:pixelated;
+  background:linear-gradient(90deg,#261427f5 0%,#311c2bc7 39%,#2b172638 65%,#241525eb 90%),url(arte/entrada-entardecer.webp) center 41%/cover
+}
+#shade[data-panel=market] .market-header .portrait{border:2px solid #e6a970;background:#3d2630}
+#shade[data-panel=market] .market-header :is(h3,strong){color:#ffe299;text-shadow:0 2px #211722}
+#shade[data-panel=market] .market-header small{color:#fff1cb;text-shadow:0 1px 2px #170513}
+#shade[data-panel=market] :is(.shop-gear-card,.sale-stack){
+  color:#ffecd2;border:1px solid #9c6544;border-radius:4px;background:linear-gradient(#513243,#362333);
+}
+#shade[data-panel=market] :is(.shop-gear-card:hover,.shop-gear-card[aria-current=true],.sale-stack.selected){
+  border-color:#ffcd78;background:#24514c;box-shadow:inset 3px 0 #ffc970
+}
+#shade[data-panel=market] :is(.shop-gear-price,.sale-item small,.sale-left){color:#ffdb90}
+#shade[data-panel=market] :is(.sale-receipt,.market-detail){border:2px solid #a36944;background:#221925;box-shadow:inset 0 2px #d9a264,0 3px #180f18}
+#shade[data-panel=market] .market-product{background:var(--paper);color:#4e3024;padding:8px;border:1px solid #bd8551}
+#shade[data-panel=market] .market-product :is(small,h3){color:#492a1b;overflow-wrap:anywhere}
+#shade[data-panel=market] .market-product .bag-icon{background-color:#472d33;border:2px solid #ae7849;flex:none}
+#shade[data-panel=market] .market-receipt{color:#ffebc4;border-top:3px double #95603f}
+#shade[data-panel=market] :is(.sale-lines b,.market-receipt dd){font-variant-numeric:tabular-nums;color:#ffdc8c}
+#shade[data-panel=market] :is(.market-detail .action[data-shop-buy],#market-sell-confirm):enabled{
+  background:linear-gradient(#367760,#204842);border:2px solid #b3884f;border-radius:4px;color:#fff2c5;min-height:44px
+}
+
+/* Diário e atlas compartilham as abas de couro e o papel do personagem. */
+#shade[data-panel=quests] .quest-index,#shade[data-panel=travel] .atlas-chart{background:linear-gradient(115deg,#422b39,#241926);border-color:#996343}
+#shade[data-panel=quests] .quest-page,#shade[data-panel=travel] .atlas-key{
+  background:var(--paper);color:#43251d;box-shadow:inset 0 0 0 3px #ad764a,inset 0 0 0 5px #ffefb977
+}
+#shade[data-panel=quests] .quest-page :is(h3,h4,.quest-hero p,.quest-description),
+#shade[data-panel=travel] .atlas-card :is(h4,strong,p){color:#4b2c21}
+#shade[data-panel=quests] .quest-reward{background:#fbe5ac;border:2px solid #ab7746;box-shadow:0 2px #79432733}
+#shade[data-panel=quests] .quest-hero img{border:2px solid #925637;background:#533241}
+#shade[data-panel=quests] .quest-hero:not(:has(img))::after{content:"";background:url(arte/selo-kanthor.svg) center/contain no-repeat;flex:none;width:44px;height:48px}
+#shade[data-panel=quests] .quest-row{border:1px solid #715045;border-radius:4px;background:#261b2a}
+#shade[data-panel=quests] .quest-row:is(:hover,[aria-pressed=true]){border-color:#e9b46b;background:#21504c;box-shadow:inset 3px 0 #eba94e}
+#shade[data-panel=quests] .quest-tabs{border:0}
+#shade[data-panel=quests] .quest-tabs button{flex:1;min-width:0}
+#shade[data-panel=quests] :is(.quest-tabs,.quest-controls) button,
+#shade[data-panel=travel] :is(.atlas-tabs,.atlas-key) button{
+  background:linear-gradient(#774533,#502b28);border:2px solid #a56c43;border-radius:4px;box-shadow:0 2px #190f1b66;
+  color:#ffebc8;font:700 .95rem Georgia,serif;overflow-wrap:anywhere;min-height:40px
+}
+#shade[data-panel=quests] .quest-controls button small{color:#ffe1a8}
+#shade[data-panel=quests] :is(.quest-tabs button[aria-pressed=true],#quest-track),
+#shade[data-panel=travel] :is(.atlas-tabs button[aria-pressed=true],.atlas-key button){
+  color:#fff0bf;border-color:#e4b16b;background:linear-gradient(#347b72,#1d4949);box-shadow:inset 0 0 0 1px #213635,0 2px #190f1b66
+}
+#shade[data-panel=travel] .atlas-key button[aria-pressed=true]{background:#5f3029}
+#shade[data-panel=travel] .atlas-frame{border:3px solid #af7546;box-shadow:0 0 0 2px #241421,0 0 0 3px #e3ad69}
+#shade[data-panel=travel] .atlas-head h3{color:#ffe1a3;text-shadow:0 2px #190f20}
+#shade[data-panel=travel] .atlas-book{border-color:#8e543b;background:#241a29}
+#shade[data-panel=travel] .atlas-card{border-color:#b98558}
+#shade[data-panel=travel] .linkset button{border:1px solid #956042;background:#392634;color:#ffebc2}
+#shade[data-panel=travel] .linkset button:hover{background:#25504f;border-color:#ecc374}
+
+/* Conversa e agenda. Manter as expressões e os fundos já compostos. */
+#shade[data-panel=residents] .talk-stage{border:3px solid #a76842}
+#shade[data-panel=residents] .talk-line{background:var(--paper);border:2px solid #bc8357;color:#41261d}
+#shade[data-panel=residents] .talk-title h3{color:#ffe397;text-shadow:0 2px #23131b}
+#shade[data-panel=residents] .action:has(.roster-face){position:relative;padding-left:67px;min-height:68px}
+#shade[data-panel=residents] .roster-face{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:48px;height:52px;object-fit:cover;object-position:center 20%;border:2px solid #deae62;background:#34202f;image-rendering:pixelated}
+
+/* Almanaque. As quatro datas mantêm a mesma posição e o pico atual conserva o contorno. */
+#shade[data-panel=calendar] .lunar-almanac li{border:2px solid #a47353;border-radius:18px 18px 4px 4px;background:linear-gradient(#433450,#211829);box-shadow:0 2px #100b12}
+#shade[data-panel=calendar] .lunar-almanac [aria-current=date]{background:#613841;border-color:#ffdb79;box-shadow:inset 0 -3px #ffcd68}
+#shade[data-panel=calendar] .lunar-almanac [data-moon=alihana] i{background:url(arte/selo-alihana.svg) center/contain no-repeat}
+#shade[data-panel=calendar] .lunar-almanac [data-moon=senya] i{background:url(arte/selo-senya.svg) center/contain no-repeat}
+#shade[data-panel=calendar] .lunar-almanac [data-moon=nyx] i{background:url(arte/selo-nyx.svg) center/contain no-repeat}
+#shade[data-panel=calendar] #panelBody>.info:first-of-type{background:var(--paper);color:#4b251d;border:2px solid #b37843;border-radius:3px;padding:8px 12px;font:700 1.08rem Georgia,serif}
+@media(max-width:520px){
+ #shade[data-panel=market] .market-layout .shop-gear-card{min-width:0;overflow-wrap:anywhere}
+ #shade[data-panel=market] .market-product .bag-icon{width:38px;height:38px}
+ #shade[data-panel=market] .market-detail{padding:8px}
+ #shade[data-panel=quests] .quest-hero:not(:has(img))::after{display:none}
+ #shade[data-panel=quests] .quest-tabs button{font-size:.85rem;padding:.35rem .12rem}
+ #shade[data-panel=travel] .atlas-key{padding-inline:12px}
+ #shade[data-panel=travel] .atlas-head{gap:8px}
+ #shade[data-panel=travel] .atlas-tabs button{padding-inline:6px;font-size:.82rem}
+ #shade[data-panel=calendar] .lunar-almanac li{border-radius:5px}
+}

@@ -10,6 +10,69 @@ function arena(id='sword_steel',px=30){
     terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
   return {s,a,e,f};
 }
+test('derrubar um vizinho preserva o alvo principal e não duplica o Sifão',()=>{
+  const {s,a,e,f}=arena('sword_steel',26);
+  const forge=require('../equipamento-jogo');
+  s.gold=9999;s.hp=40;
+  forge.act(s,'forge:'+a.right+':leech');
+  const other={...e,id:'secundario',hp:1,y:e.y+15/2048};
+  f.enemies.push(other);
+  A.act(s,'av:light');A.advanceWeapons(s,1);
+  assert.equal(other.hp,0);assert.ok(e.hp>0);assert.equal(a.target,e.id);
+  const impact=A.effects(s).find(ev=>ev.kind==='impact'&&ev.resolved);
+  assert.ok(Math.abs(s.hp-40+a.leechCarry-(300-e.hp)*(impact.critical?.03:.015))<1e-7);
+});
+test('a espada cobre o setor de contato em oito rumos e não replica o custo',()=>{
+  for(let i=0;i<8;i++){
+    const {s,a,e,f}=arena('sword_steel',26);
+    function at(id,offset,r=26){
+      const angle=i*Math.PI/4+offset;
+      return {...e,id,x:s.x+r*Math.cos(angle)/3072,y:s.y+r*Math.sin(angle)/2048};
+    }
+    const list=[at('alvo',0),at('esquerda',-.7),at('direita',.7),at('costas',Math.PI),at('lado',1.35),at('longe',0,86)];
+    f.enemies=list;
+    A.act(s,'av:light');const energy=s.energy;
+    A.advanceWeapons(s,1);
+    const losses=list.map(unit=>300-unit.hp);
+    assert.ok(losses[0]>losses[1]&&losses[1]>0&&losses[2]>0,JSON.stringify(losses));
+    assert.deepEqual(losses.slice(3),[0,0,0]);
+    assert.equal(s.energy,energy);assert.equal(a.durability[a.right],99);
+  }
+});
+test('machado pesado amplia o arco, lança é estreita e flecha para no primeiro corpo',()=>{
+  for(const [id,cmd,count] of [['axe_steel','light',3],['axe_steel','heavy',4],['spear_iron','light',1],['bow_steel','light',1]]){
+    const {s,e,f}=arena(id,24);
+    for(let i=0;i<3;i++)f.enemies.push({...e,id:'vizinho'+i,y:e.y+[14,-14,22][i]/2048});
+    A.act(s,'av:'+cmd);A.advanceWeapons(s,1);
+    assert.equal(f.enemies.filter(x=>x.hp<300).length,count,id);
+  }
+});
+test('Bola de Fogo e Espinho explodem na vítima, respeitam o raio e não vazam por paredes',()=>{
+  for(const [spell,radius] of [['spell_fireball',72],['spell_ice_spike',44]]){
+    const {s,a,e,f}=arena('staff_apprentice',110);
+    a.grimoire.push(spell);a.spell=spell;
+    const near={...e,id:'near',x:e.x+18/3072},edge={...e,id:'edge',x:e.x+radius/3072},
+      out={...e,id:'out',x:e.x+(radius+1)/3072},wall={...e,id:'wall',y:e.y+40/2048};
+    f.enemies.push(near,edge,out,wall);
+    f.terrain.mine.rows[33]='.'.repeat(51)+'#'+'.'.repeat(44);
+    const mana=s.mana;
+    A.act(s,'av:cast');
+    assert.ok(e.hp<near.hp&&near.hp<edge.hp&&edge.hp<300,[spell,e.hp,near.hp,edge.hp].join());
+    assert.equal(out.hp,300);assert.equal(wall.hp,300);
+    assert.equal(s.mana,mana-D.spells[spell].mana);
+    assert.equal(A.effects(s).find(x=>x.art===spell&&x.kind==='magic').blastPx,radius);
+  }
+});
+test('Fagulha II estoura na presa e só alcança os dois vizinhos mais próximos',()=>{
+  const setup=require('./grimorio-arena.cjs')(A,require('../grimorio'));
+  for(const rank of [1,2]){
+    const {s,p,e}=setup('M01',rank),list=p.visited['1-1'].enemies;
+    for(const dy of [22,-26,35])list.push({...e,id:'v'+dy,y:e.y+dy/2048});
+    A.act(s,'av:slot:0');for(let n=0;n<9;n++)A.tick(s,.05);
+    assert.equal(list.filter(x=>x.hp<10000).length,rank===2?3:1);
+    assert.equal(list[3].hp,10000);assert.ok(e.hp<list[1].hp);
+  }
+});
 test('o custo entra no comando, o dano só na fase de contato, inclusive no último uso',()=>{
   for(const id of Object.keys(D.weapons))for(const cmd of ['light','heavy']){
     const {s,e,a}=arena(id.slice(7),20);a.durability[id]=1;

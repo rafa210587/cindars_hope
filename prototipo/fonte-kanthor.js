@@ -5,6 +5,34 @@
   const ink='#251f23',deep='#393941',steel='#60616a',mid='#898a89',light='#c4c2ae',pearl='#eee4c6';
   const bronze='#805023',gold='#daa142',shine='#ffdf86',dark='#29232a';
   let relief,cutaway;
+  const motion=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const inlays=[[-46,290,'senya','#e17b57'],[0,301,'alihana','#dadfdd'],[46,290,'nyx','#a58bc8']];
+  function lunarInlay(p){
+    for(const [x,y,id,c] of inlays){
+      p.oval(x,y+2,13,11,ink);p.oval(x,y,12,10,bronze);
+      p.oval(x,y,11,9,gold);p.oval(x,y,9,8,'#273145');
+      p.oval(x,y,7,6,c);
+      if(x)p.oval(x+Math.sign(x)*3,y-1,5,5,'#273145');
+      p.dot(x-1,y+8,shine,3,2);
+    }
+    // Votos escarlates de Senya amarrados nas duas laterais da bacia.
+    // Ficam aquém do fluxo das bicas e deixam o brasão de Kanthor intacto.
+    for(const s of [-1,1]){
+      const x=s*76;
+      p.poly('#29192d',x-13,250,x+13,250,x+10,291,x,300,x-10,291);
+      p.poly('#872839',x-11,250,x+11,250,x+9,289,x,297,x-9,289);
+      p.poly('#b24b41',x-10,250,x,250,x-2,290,x-8,286);
+      p.line(x-10,255,x-8,287,gold);
+      p.line(x+10,255,x+8,287,bronze,2);
+      p.line(x-8,287,x,294,gold);p.line(x,294,x+8,287,gold);
+      p.oval(x,272,7,8,shine);p.oval(x+s*3,270,5,6,'#872839');
+      p.dot(x-1,284,shine,3,3);
+      p.dot(x-14,249,ink,29,7);p.dot(x-13,250,bronze,27,4);
+      p.dot(x-13,250,shine,26,1);
+      p.oval(x,251,5,5,ink);p.oval(x,251,4,4,gold);p.oval(x,251,3,3,'#b02a35');
+      p.dot(x-2,249,'#ffcec2',2,2);
+    }
+  }
   function tools(g){
     function dot(x,y,c,w=1,h=1){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);}
     function line(x,y,u,v,c,w=1){
@@ -150,6 +178,7 @@
     oval(0,176,37,12,ink);oval(0,174,36,11,mid);oval(-1,171,35,10,light);
     for(const x of [-22,0,22]){oval(x,x?205:195,7,6,deep);oval(x,x?206:196,5,4,'#1393ad');}
     guardian(p);
+    lunarInlay(p);
     // Pátina irregular e luz sobre as arestas voltadas para cima e à esquerda.
     const pixels=g.getImageData(0,0,cv.width,cv.height),data=pixels.data,raw=data.slice();
     for(let i=0;i<data.length;i+=4){
@@ -180,6 +209,18 @@
       g.drawImage(cutaway,0,0);
     }else g.drawImage(relief,0,0);
     g.translate(104,0);
+    if(hero&&(hero.hour>=18||hero.hour<6)){
+      const moon=globalThis.CicloLunar?.phase(hero.day).moon;
+      const sparkle=motion?.matches?0:Math.round(Math.sin(t*2)*2);
+      for(const [u,v,id,color] of inlays){
+        if(moon!==id&&moon!=='convergencia')continue;
+        g.fillStyle=color;
+        g.fillRect(u-7,v+9,15,2);
+        g.fillStyle=pearl;
+        g.fillRect(u-3+sparkle,v-9,7,2);
+        g.fillRect(u+sparkle,v-11,2,7);
+      }
+    }
     for(const [x,y,h,w] of [[0,195,32,5],[-22,206,18,3],[22,206,18,3],[-47,256,19,3],[47,256,19,3]]){
       for(let i=0;i<h;i++){
         const u=x+Math.round(Math.sin(i*.34-t*6)),k=(i-Math.floor(t*42))%11;

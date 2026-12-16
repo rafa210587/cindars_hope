@@ -78,8 +78,9 @@
    }
    for(const id of [...Object.keys(plans),...Object.keys(south)]){
      const level=nivel(v,id)+1,q=quote(s,id,level);if(!q)continue;
+     const fee=(globalThis.ReservaFeno||require('./reserva-feno.js')).upgradeFee(id,level);
      out.push({id:'v:projects:upgrade:'+id+':'+level,label:q.name+' · '+q.cost+' ouro',
-       detail:q.benefit+' · '+q.wood+' madeiras · '+q.stone+' pedras · '+q.days+' noites · entrega em '+globalThis.Aldeia.farmDate(q.ready)+' · '+(s.gold<q.cost?'faltam '+(q.cost-s.gold)+' de ouro':'saldo '+(s.gold-q.cost)),
+       detail:q.benefit+(fee?' · '+fee:'')+' · '+q.wood+' madeiras · '+q.stone+' pedras · '+q.days+' noites · entrega em '+globalThis.Aldeia.farmDate(q.ready)+' · '+(s.gold<q.cost?'faltam '+(q.cost-s.gold)+' de ouro':'saldo '+(s.gold-q.cost)),
        disabled:q.disabled,run(){
          const now=quote(s,id,level);if(!now||now.disabled)return now?.disabled||'Orçamento expirado.';
          s.gold-=now.cost;

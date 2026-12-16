@@ -75,7 +75,7 @@
     if(s.village.farmArea==='south')return soil(s,x,y)&&plotAt(s,x,y,29,20)<0;
     if(!soil(s,x,y)||grass().contains(s,x,y)||plotAt(s,x,y,29,20)>=0)return false;
     const pieces=globalThis.FazendaComponentes||require('./fazenda-componentes.js');
-    return !pieces.catalogo.some(p=>p.tipo!=='arvore'&&p.tipo!=='toco'&&!pieces.removida(p.id)&&
+    return !pieces.catalogo.some(p=>!p.camada&&p.tipo!=='arvore'&&p.tipo!=='toco'&&!pieces.removida(p.id)&&
       Math.abs(p.x+p.cx-x)<16+(p.rx||0)&&Math.abs(p.pe-y)<11+(p.ry||0));
   }
   function openSoil(s,x,y){

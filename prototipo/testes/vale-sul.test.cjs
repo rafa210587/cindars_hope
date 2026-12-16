@@ -11,7 +11,10 @@ function reload(s){
 }
 test('plantaSul · a estrada mantém acesso às portas, ao bebedouro e à sede',()=>{
   const s=E.novo(),gate=V.gate(s);
-  assert.ok(world.path(world.farmNav(s),s,gate).length);
+  const sede=world.farmNav(s);
+  assert.ok(world.collision(sede,gate.x,gate.y));
+  const chegada=world.path(sede,s,gate).at(-1);
+  assert.equal(chegada.x,gate.x);assert.equal(chegada.y,gate.y);
   enter(s);assert.ok(V.active(s));const nav=world.farmNav(s);
   for(const p of V.spots(s)){
     assert.ok(world.collision(nav,p.x,p.y),p.label);
@@ -23,6 +26,7 @@ test('plantaSul · a estrada mantém acesso às portas, ao bebedouro e à sede',
   s.village.buildingLevels.southTerrace=1;
   assert.equal(world.collision(world.farmNav(s),22*32/1500,.48),true);
   enter(s);assert.equal(s.village.farmArea,'farm');
+  assert.ok(world.collision(world.farmNav(s),s.x,s.y),'Desembarque livre de vasos');
 });
 test('selaDiaria · duas viagens, uma ração, sem cavalo ao carregar ou dormir',()=>{
   const s=E.novo(),v=s.village;enter(s);at(s,20,6);v.buildingLevels.stable=1;

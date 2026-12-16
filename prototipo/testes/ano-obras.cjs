@@ -147,8 +147,8 @@ function invest(ctx){
       }
     }
   },auto(k){return k==='chicken'?v().hay.autoCoop:v().hay.auto;},
-  shop(){if(day>112)return [113,141,197,206,214].includes(day);return day>=32&&day<=53&&read().gold>=420&&bag('item_seed_brigandini_grape')<8&&day%3===0;},
-  seeds(list){if(day===113)return [['crystal_berry',14]];if(day===141)return [['brigandini_grape',14]];if(day===197)return [['ember_berry',14],['winter_leek',10]];if(day===57)return [['brigandini_grape',18],...list];},
+  shop(){if(day>112)return [113,141,169,197,206,214].includes(day);return day>=32&&day<=53&&read().gold>=420&&bag('item_seed_brigandini_grape')<8&&day%3===0;},
+  seeds(list){if(day===113)return [['crystal_berry',14]];if(day===141)return [['brigandini_grape',14]];if(day===169)return [['brigandini_grape',1]];if(day===197)return [['ember_berry',14],['winter_leek',10]];if(day===57)return [['brigandini_grape',18],...list];},
   install(){
     installNetwork();
     const count=v().plots.length;
@@ -204,10 +204,10 @@ async function run({evaluate,assert,errors,fs,path,out,play}){
     const r=await evaluate('('+play+')(113,false,null,false,'+invest+',true)');
     console.log(r.day,r.ripe,r.harvest,r.end,r.min,r.hour,r.route.filter(([n])=>n.startsWith('Pausa')),r.issues);
     assert.equal(r.start,7474);assert.equal(r.harvest,r.ripe);assert.deepEqual(errors,[]);
-    fs.writeFileSync(path.join(out,'segundo-ano-pausa.json'),JSON.stringify(r,null,2)+'\n');return;
+    fs.writeFileSync(path.join(out,'ano-ajustado-pausa.json'),JSON.stringify(r,null,2)+'\n');return;
   }
   if(second&&process.env.PROTO_CONFERIR_VIRADA==='1'){
-    const recorded=JSON.parse(fs.readFileSync(path.join(out,'segundo-ano.json'),'utf8')).rows;
+    const recorded=JSON.parse(fs.readFileSync(path.join(out,'ano-ajustado.json'),'utf8')).rows;
     await evaluate('('+require('./ano-pasto.cjs').observe+')()');
     for(let day=113;day<=115;day++){
       const actual=await evaluate('('+play+')('+day+',false,null,false,'+invest+')');
@@ -219,7 +219,7 @@ async function run({evaluate,assert,errors,fs,path,out,play}){
     }
     assert.deepEqual(errors,[]);return;
   }
-  const file=path.join(out,second?'segundo-ano.json':'ano-obras.json');
+  const file=path.join(out,second?'ano-ajustado.json':'ano-obras.json');
   const rows=process.env.PROTO_RETOMAR_OBRAS==='1'?JSON.parse(fs.readFileSync(file,'utf8')).rows:[];
   if(rows.length||second){
     const saved=await evaluate("JSON.parse(localStorage.getItem('cindars-hope.web.v1.campanha'))");
@@ -234,11 +234,12 @@ async function run({evaluate,assert,errors,fs,path,out,play}){
     rows.push(x);
     fs.mkdirSync(path.resolve(out,'../../.tmp'),{recursive:true});
     if(second&&[114,116,119,122].includes(d))fs.writeFileSync(path.resolve(out,'../../.tmp/ferramenta-'+d+'.json'),save);
-    fs.writeFileSync(path.resolve(out,second?'../../.tmp/segundo-ano-save.json':'../../.tmp/ano-obras-save.json'),save);
+    if(second&&[168,205].includes(d))fs.writeFileSync(path.resolve(out,'../../.tmp/antes-mercado-'+(d+1)+'.json'),save);
+    fs.writeFileSync(path.resolve(out,second?'../../.tmp/ano-ajustado-save.json':'../../.tmp/ano-obras-save.json'),save);
     fs.writeFileSync(file,JSON.stringify({frameMs:400,rows},null,2)+'\n');
     if(d%7===0||x.issues.length||Object.keys(x.cost).some(k=>!['maintenance','feed'].includes(k)))console.log(d,x.end,x.hour,x.min,x.wood,x.stone,x.cost,x.issues);
   }
-  if(second)console.table(require('./balanco-segundo-ano.cjs')(rows,JSON.parse(fs.readFileSync(path.join(out,'ano-obras.json'),'utf8')).rows.at(-1)).seasons);
+  if(second)console.table(require('./balanco-segundo-ano.cjs')(rows,JSON.parse(fs.readFileSync(path.join(out,'ano-obras.json'),'utf8')).rows.at(-1),true,162).seasons);
   else console.table(require('./balanco-obras.cjs')(rows));
 }
 module.exports={invest,run};

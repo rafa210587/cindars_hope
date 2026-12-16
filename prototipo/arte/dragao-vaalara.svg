@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 24" shape-rendering="crispEdges">
+<!-- As três luas e o dragão gravado na lombada. -->
+<path fill="#341a2b" d="M0 11h31V9h10V6h4V4h5v2h4V4h-3V2h-2V0h7v2h6v2h3v3h2v4h4v5h-4v2h-5v-2h-4v4h-5v2h-9v-2h-5v-2h-6v-2H0z"/>
+<path fill="#ca743a" d="M0 12h33v-2h8V8h4V6h6v2h5V5h-3V3h-2V1h4v2h6v2h3v3h2v4h4v3h-4v2h-3v-2h-6v4h-5v2h-7v-2h-5v-2h-7v-2H0z"/>
+<path fill="#ffe297" d="M0 12h34v1H0zm33 0v-2h8V8h4V6h6v2h-5v2h-4v2zm18-11h4v2h6v2h-5V4h-3V3h-2zm10 4h3v3h-3zm3 3h2v4h-2zm2 4h4v1h-4zm-22 6h6v-2h3v-3h2v4h-3v2h-8z"/>
+<path fill="#542637" d="M35 13h8v-2h5V9h8v2h-5v3h-3v2h-6v-1h-7zm20-6h4v2h4v3h-4v-2h-2V9h-2zm4 6h4v1h4v1h-6v-1h-2zm9 0h1v1h-1z"/>
+<path fill="#fff0b9" d="M64 15h2v3h-1v-1h-1z"/>
+<path fill="#81ffec" d="M59 9h3v2h-2v-1h-1z"/>
+<path fill="#e4ae66" d="M8 5h1v3h2v1H9v3H8V9H6V8h2zm24 0h1v3h2v1h-2v3h-1V9h-2V8h2z"/>
+<path fill="#341a2b" d="M11 6h19v13H11z"/>
+<path fill="#fff2cc" d="M17 8h6v2h2v6h-2v2h-6v-2h-2v-6h2z"/>
+<path fill="#c1ddde" d="M23 11h1v4h-2v2h-4v-1h3v-2h2z"/>
+<path fill="#ff7060" d="M10 10h4v2h-2v3h2v2h-4v-2H8v-3h2z"/>
+<path fill="#ab9ae6" d="M26 10h4v2h2v3h-2v2h-4v-2h2v-3h-2z"/>
+</svg>

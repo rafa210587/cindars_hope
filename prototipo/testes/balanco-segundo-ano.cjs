@@ -16,7 +16,7 @@ const median=b=>{
   const mid=(t[Math.floor((t.length-1)/2)]+t[Math.floor(t.length/2)])/2;
   return Math.floor(mid/60)+'h'+String(mid%60).padStart(2,'0');
 };
-function audit(rows,previous,complete=true){
+function audit(rows,previous,complete=true,maintenance=60){
   if(complete)assert.equal(rows.length,112);
   assert.equal(previous.day,112);
   let cash=previous.end,stock=previous.left,paid=0;
@@ -28,7 +28,7 @@ function audit(rows,previous,complete=true){
     assert.equal(r.route.filter(([n])=>n==='town').length,r.route.filter(([n])=>n==='farm').length);
     assert.equal(r.automatic.length,10);
     stock+=(r.bought||0)-18;assert.equal(stock,r.left);
-    assert.equal(r.cost.maintenance,60);
+    assert.equal(r.cost.maintenance,maintenance);
     assert.ok(Math.abs(glass(r)-sum(Object.values(r.wings||{}),w=>sales(r,w)))<.001);
     assert.ok(Object.keys(r.wings?.[2]||{}).every(grapes));
     assert.ok(r.field.slice(30,46).every(id=>id==='item_seed_brigandini_grape'));
@@ -37,7 +37,7 @@ function audit(rows,previous,complete=true){
   }
   // Na retomada com o save antigo, a marca de rega antes da colheita não
   // corresponde à água preservada. A linha registra 25 regas, 11 externas.
-  const wet=r=>r.day===169&&r.water===25&&r.irrigated===35?0:r.wetHarvest||0;
+  const wet=r=>maintenance===60&&r.day===169&&r.water===25&&r.irrigated===35?0:r.wetHarvest||0;
   function summary(b){
     const add=f=>sum(b,f);
     const lunar=require('../ciclo-lunar');

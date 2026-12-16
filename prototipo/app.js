@@ -21,9 +21,9 @@
   const season=['Semeio','Brasa','Véu','Gelo'];
   const trail=[],modalFields='button:not([disabled],[tabindex="-1"]),textarea,input,select,summary,video[controls]';
   let releaseMovie;
-  let bagPage=0,bagShowEmpty=false,bagSelection=-1;
+  let bagPage=0,bagShowEmpty=true,bagSelection=-1;
   let bagDiscard=null;
-  let characterDestination='overview',preparedAction='';
+  let characterDestination='overview',preparedAction='',inspectedAttribute='strength',editingSlot=0;
   const bagText=(pt,en)=>globalThis.Idioma?.escolher(pt,en)??pt;
   let shippingItem='';
   let journalSelection='',journalArchive=false;
@@ -53,8 +53,8 @@
     const host=touch&&area?document.querySelector('#shade .dialog'):touch&&playing?$('touchStatus'):document.body;
     if(out.parentElement!==host)host.append(out);
   }
-  function toast(msg){if(!msg)return;placeToast();$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);
-    toastTimer=setTimeout(()=>$('toast').hidden=true,3000);}
+  function toast(msg,duration=3000){if(!msg)return;placeToast();$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>$('toast').hidden=true,duration);}
   function dismissToast(){clearTimeout(toastTimer);$('toast').hidden=true;}
   let pendingCampaign=null;
   function persist(){
@@ -90,22 +90,13 @@
         const action=!a.pos?(a.area==='south'?'Vá ao Vale Sul':'Volte à fazenda'):!a.near?'Aproxime-se':a.remaining?'Recarregando…':'F ou toque na sombra · 2 vigor';
         message='✦ Nyx · canteiro '+(a.index+1)+' · '+Math.ceil(a.left)+' s · '+action+' · '+a.hits+'/2';
       }else if(watch&&NoitesNyx.scene(s)?.lost.length)message='Nyx alcançou a lavoura · confira as proteções na vigília';
+      if(!message&&s.scene==='cave')message=Aventura.equipmentWarning(s.adv);
       alert.hidden=!message;
       if(alert.textContent!==message)alert.textContent=message;
     }
     if(moon){moon.hidden=!lunarText;moon.textContent=lunarText;}
     $('time').textContent=fmtHour(s.hour);$('gold').textContent=s.gold;
-    const pontos=s.adv.points;
-    $('rank').textContent=(mode==='teste'?'Cópia de teste · ':'')+'Nível '+s.level+
-      (pontos?' · '+pontos+(pontos===1?' ponto':' pontos')+' em Habilidades':'');
-    const meters=$('meters'),max=Aventura.limits(s);
-    meters.parentElement.classList.toggle('under-fear',s.scene==='cave'&&s.adv.fearUntil>s.adv.clock);
-    for(const [id,name,tone] of [['hp','Vida','#d88476'],['energy','Vigor','#9cc77d'],['mana','Mana','#85b9d3']]){
-      let el=$('meter-'+id);
-      if(!el){el=node('div',null,'meter');el.id='meter-'+id;el.append(node('span',name),node('b'),node('i'));meters.append(el);}
-      const v=Math.max(0,id==='energy'?Math.floor(s[id]):Math.ceil(s[id]));el.children[1].textContent=v;
-      el.style.setProperty('--amount',Math.min(100,v*100/max[id])+'%');el.style.setProperty('--tone',tone);
-    }
+    HudHeroi.update(s,Aventura.limits(s),mode==='teste',Idioma.escolher);
     $('testBack').hidden=mode!=='teste';$('tutorial').hidden=!s.tutorial||!playing||s.scene!=='farm';
     $('near').textContent=nearLabel||'Interagir';
     const ids=s.quick||[],quick=$('quickHud'),bindings=JSON.stringify([Idioma.atual(),ids]);
@@ -142,6 +133,7 @@
   }
   let controls;
   function title(){
+    Som.abertura();
     controls?.reset();
     if(playing)persist();
     close(false);playing=false;placeToast();$('game').hidden=true;$('title').hidden=false;
@@ -270,7 +262,7 @@
     const spoken=talking&&Aldeia.info(s,area)[1]===msg;
     s.tutorial=false;updateHud();persist();
     if(spoken||msg==='Golpe no ar.'||id.startsWith('av:ending:')&&s.adv.confirm===id.slice(3))$('toast').hidden=true;
-    else if(!browsing)toast(msg);
+    else if(!browsing)toast(msg,id.startsWith('av:inspect:')?Math.min(15000,Math.max(5500,(msg?.length||0)*65)):3000);
     if(s.hp<=0 && area!=='corpse')open('corpse');
     else if(served||area&&Mochila.pendingUse(s)&&id.startsWith('pack:'))close();
     else if(/^v:home:(visit:|wake:|sleep)/.test(id)||filled||id.startsWith('v:projects:room:')||tended&&id.startsWith('v:care:')||travelled||(area==='character'&&id==='av:cast'&&s.adv.pendingSpell)){close();}
@@ -309,7 +301,7 @@
     if(id===area)return;
     if(id==='corpse'&&s.adv.dead)recoveryReady=performance.now()+350;
     if(id!=='battle'&&(s?.adv?.pendingSpell||s?.adv?.chargingSkill)){Aventura.cancelSpell(s);s.adv.chargingSkill=null;persist();}
-    if(id==='inventory'){bagPage=0;bagSelection=-1;bagShowEmpty=false;}
+    if(id==='inventory'){bagPage=0;bagSelection=-1;bagShowEmpty=true;}
     if(id==='character'){
       characterDestination=['skills','battle'].includes(origin)?'preparation':'overview';
       if(characterDestination!=='preparation')preparedAction='';
@@ -409,7 +401,7 @@
       const entries=Object.entries(table).map(([id,d])=>[id,key==='homes'?Aldeia.homeName(id):key==='items'?Aldeia.label(id):(d.name||id)])
         .filter(([id,name])=>fold(id+' '+name).includes(term)).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
       count.textContent=entries.length+' registros · abrir prepara uma cópia de teste.';list.replaceChildren();
-      for(const [id,name] of entries.slice(0,limit))list.append(button(name,()=>{
+      for(const [id,name] of entries.slice(0,limit)){const entry=button(name,()=>{
         if(playing)persist();
         const copy=E.copiaTeste(mode==='campanha'&&playing?s:latestCampaign()||E.novo());
         let target;
@@ -419,21 +411,26 @@
         }else target=(Object.hasOwn(AldeiaDados,key)?Aldeia:Aventura).preview(copy,key,id);
         if(!target){toast('Registro sem situação de teste disponível.');return;}
         play(copy,'teste');world.focus(target);open(target);persist();
-      },id));
+      },id);
+        if(key==='items')entry.prepend(bagIcon(id));
+        list.append(entry);
+      }
       if(entries.length>limit)list.append(button('Mostrar mais',()=>{limit+=30;populate();}));
     }
     choose.onchange=search.oninput=()=>{limit=30;populate();};populate();
   }
   function floorplan(body){
     const g=Mundo.interiorGeo(s),canvas=document.createElement('canvas');
-    canvas.width=610;canvas.height=326;canvas.style.cssText='width:100%;height:auto;background:#282923;border-radius:4px';
+    canvas.width=610;canvas.height=326;canvas.style.cssText='width:100%;height:auto;background:#432535;border:3px double #edba72';
     canvas.setAttribute('aria-label','Planta de '+Aldeia.homeName(s.house)+' com posição atual e áreas reservadas');
     const ctx=canvas.getContext('2d'),[w,h]=g.layout.size;
     for(const r of g.layout.rooms){
       const [id,x,y,rw,rh]=r,l=8+(x/w+.5)*594,t=8+(.5-(y+rh)/h)*310,bw=rw/w*594,bh=rh/h*310;
-      ctx.fillStyle=g.locked(id)?'#493c37':s.village.room===id?'#49644e':'#65573e';ctx.fillRect(l+1,t+1,bw-2,bh-2);
-      ctx.save();ctx.beginPath();ctx.rect(l+3,t,bw-6,bh);ctx.clip();ctx.fillStyle='#fff2d2';ctx.textAlign='center';ctx.font='15px Georgia';
-      ctx.fillText(Idioma.texto(Aldeia.roomName(id)),l+bw/2,t+bh/2);
+      ctx.fillStyle=g.locked(id)?'#4b3342':s.village.room===id?'#1e5554':'#674331';ctx.fillRect(l+1,t+1,bw-2,bh-2);
+      ctx.strokeStyle='#b57b47';ctx.strokeRect(l+4,t+4,bw-8,bh-8);
+      ctx.fillStyle='#f0c37b';for(const a of [l+3,l+bw-7])for(const b of [t+3,t+bh-7])ctx.fillRect(a,b,4,4);
+      ctx.save();ctx.beginPath();ctx.rect(l+3,t,bw-6,bh);ctx.clip();ctx.fillStyle='#fff2d2';ctx.textAlign='center';ctx.font='bold 18px Georgia';
+      ctx.fillText(Idioma.texto(Aldeia.roomName(id)),l+bw/2,t+bh/2,Math.max(1,bw-16));
       if(g.locked(id)){ctx.font='11px sans-serif';ctx.fillStyle='#dbc8b8';ctx.fillText(Idioma.escolher('Reservado','Reserved'),l+bw/2,t+bh/2+16);}ctx.restore();
     }
     ctx.fillStyle='#f8d57c';ctx.beginPath();ctx.arc(8+(s.x*1536-g.X(-w/2))/(g.X(w/2)-g.X(-w/2))*594,8+(s.y*1024-g.Y(h/2))/(g.Y(-h/2)-g.Y(h/2))*310,5,0,Math.PI*2);ctx.fill();
@@ -477,16 +474,30 @@
     survival_capstone_caveborn:['Uma vez por expedição, reaja quando a vida cair abaixo de 25% ou o vigor abaixo de 15%.','Once per expedition, react when health falls below 25% or stamina below 15%.'],
     crafting_capstone_master_artisan:['Prepare a Forja Viva antes de iniciar uma receita elegível.','Prepare the Living Forge before starting an eligible recipe.']
   };
+  function markPoints(tab,number){
+    tab.querySelector('.point-star')?.remove();
+    if(!(number>0))return;
+    const star=node('span',number,'point-star');
+    const what=tab.dataset.folio==='character'?bagText('Pontos de atributo','Attribute points'):bagText('Pontos de talento','Talent points');
+    star.title=what+' · '+number;star.setAttribute('aria-label',star.title);
+    tab.append(star);
+  }
   let bookFrame=null;
   function bookState(report=''){
     if(!bookFrame?.isConnected||area!=='skills')return;
     const a=s.adv,skills={},levels={};
+    const tab=$('panelBody').querySelector('[data-folio=skills]');
+    if(tab)markPoints(tab,a.points);
     for(const kit of GrimorioDados.kits)levels[kit.key]=Grimorio.allyLevel(s,'npc_'+kit.key);
     for(const d of Object.values(Grimorio.catalog)){
       const stats=d.fx?Array.from({length:d.maxRank},(_,i)=>Aventura.grimProfile(s,d.id,i+1)):[];
-      skills[d.id]={stats,action:d.action,reason:Grimorio.check(a,d)};
+      skills[d.id]={stats,action:d.action,reason:Grimorio.check(a,d),block:d.action?Grimorio.slotBlock(a,d.action):''};
     }
-    const slots=a.slots.map(id=>id?{name:AventuraDados.skills[id]?.name}:null);
+    const slots=a.slots.map(action=>{
+      if(!action)return null;
+      const d=Grimorio.actions[action];
+      return {action,name:AventuraDados.skills[action]?.name||d?.name||action,icon:d?[d.k,d.i]:null};
+    });
     bookFrame.contentWindow.postMessage({bookState:{points:Grimorio.points(a),balance:a.points,level:s.level,party:s.village?.party?.[0],skills,slots,levels,report}},'*');
   }
   window.addEventListener('message',ev=>{
@@ -500,7 +511,9 @@
     let id;
     if(Object.hasOwn(Grimorio.catalog,m.buy)&&[0,1,2].includes(m.rank))id='av:grim:'+m.buy+':'+m.rank;
     if(Object.hasOwn(Grimorio.catalog,m.equip)&&[0,1,2,3].includes(m.slot)){
-      const d=Grimorio.catalog[m.equip];if(d.action)id='av:equipSkill:'+m.slot+':'+d.action;
+      const d=Grimorio.catalog[m.equip],current=s.adv.slots[m.slot]||null;
+      if(current!==m.expected){bookState('O atalho mudou. Confira a barra.');return;}
+      if(d.action&&(!m.clear||current===d.action))id='av:equipSkill:'+m.slot+':'+(m.clear?'empty':d.action);
     }
     if(id){const report=E.dispatch(s,id);persist();updateHud();bookState(report);}
   });
@@ -609,20 +622,68 @@
     spells.value=a.spell;spells.onchange=()=>run('av:spell:'+spells.value);
     const cost=Aventura.spellCost(s,a.spell);
     spellField.append(spells,node('small',cost.mana+' mana · '+formatStatNumber.format(cost.cooldown)+' s de recarga'));
+    const blast=data.build.blast[a.spell];
+    if(blast)spellField.append(node('small',bagText(
+      'Explosão no impacto · raio de '+blast.radius+' px. Vizinhos recebem até '+Math.round(blast.edge*100)+'% do dano, menos na borda.',
+      'Explodes on impact · '+blast.radius+' px radius. Nearby foes take up to '+Math.round(blast.edge*100)+'% damage, less at the edge.')));
     section.append(spellField,node('h3',bagText('Habilidades equipadas','Equipped skills')));
     const choices=Object.entries(data.nodes).filter(([id,n])=>a.ranks[id]>0&&data.skills[n.action])
       .concat(Object.entries(Grimorio.catalog).filter(([id,d])=>d.action&&Grimorio.rank(a,id)))
       .sort(([,left],[,right])=>left.name.localeCompare(right.name,'pt-BR'));
     const slots=node('div',null,'preparation-slots');
+    const belt=node('div',null,'prepared-belt');
+    if(preparedAction)editingSlot=a.slots.includes(preparedAction)?a.slots.indexOf(preparedAction):Math.max(0,a.slots.findIndex(k=>!k));
+    const prompt=node('div',null,'prepared-change');
+    prompt.setAttribute('role','group');
+    prompt.setAttribute('aria-label',bagText('Alteração de atalho','Shortcut change'));
+    const cancelChange=()=>prompt.replaceChildren();
     a.slots.forEach((skill,i)=>{
       const field=node('label',bagText('Atalho ','Shortcut ')+(i+1)),select=node('select');select.id='prepared-slot-'+i;
       select.append(new Option(bagText('Vazio','Empty'),'empty'));
       for(const [,n] of choices)select.append(new Option(data.skills[n.action].name,n.action));
       select.value=skill||'empty';select.disabled=!choices.length;
-      select.onchange=()=>run('av:equipSkill:'+i+':'+select.value);
-      field.append(select);slots.append(field);
+      select.onchange=()=>{
+        cancelChange();
+        editingSlot=i;
+        const next=select.value,clear=next==='empty',from=a.slots.findIndex(k=>k&&(k===next||k===Grimorio.aliases[next]));
+        const name=select.selectedOptions[0].textContent;
+        select.value=skill||'empty';
+        if(next===select.value)return;
+        const commit=()=>{
+          if(!select.isConnected)return;
+          run('av:equipSkill:'+i+':'+next);
+          document.getElementById(select.id)?.focus({preventScroll:true});
+        };
+        if(!skill&&from<0){commit();return;}
+        const cancel=node('button',bagText('Cancelar','Cancel'));
+        const confirm=node('button',clear?bagText('Remover','Remove'):skill?bagText('Substituir','Replace'):bagText('Mover','Move'));
+        const desc=bagText('Atalho ','Shortcut ')+(i+1)+' · '+(data.skills[skill]?.name||bagText('Livre','Free'))+' → '+name;
+        prompt.append(node('strong',desc));
+        if(from>=0&&from!==i)prompt.append(node('span',bagText('O atalho ','Shortcut ')+(from+1)+bagText(' ficará livre.',' will be free.')));
+        cancel.onclick=()=>{cancelChange();select.focus()};
+        confirm.onclick=commit;prompt.append(cancel,confirm);
+        field.after(prompt);cancel.focus({preventScroll:true});prompt.scrollIntoView({block:'nearest'});
+      };
+      const badge=node('span',null,'prepared-icon'),art=Grimorio.actions[skill];
+      if(art){
+        const glyph=node('canvas');glyph.width=glyph.height=22;
+        IconeGrimorio(glyph,art.k,art.i);badge.append(glyph);
+      }else badge.textContent=skill?'◆':'+';
+      badge.setAttribute('aria-hidden','true');
+      const key=node('button');
+      key.type='button';key.append(node('kbd',i+1),badge);
+      key.title=bagText('Atalho ','Shortcut ')+(i+1)+' · '+(data.skills[skill]?.name||bagText('Livre','Free'));
+      key.setAttribute('aria-label',key.title);key.setAttribute('aria-controls',select.id);
+      key.setAttribute('aria-pressed',String(i===editingSlot));
+      field.hidden=i!==editingSlot;
+      key.onclick=()=>{
+        cancelChange();editingSlot=i;key.focus({preventScroll:true});
+        for(const el of belt.children)el.setAttribute('aria-pressed',String(el===key));
+        for(const el of slots.querySelectorAll('label'))el.hidden=el!==field;
+      };
+      belt.append(key);field.append(select);slots.append(field);
     });
-    section.append(slots);
+    section.append(belt,slots);
     if(!choices.length)section.append(node('small',bagText('Treine uma habilidade ativa para equipá-la.','Train an active skill to equip it.')));
     section.append(button(bagText('Abrir árvores de habilidades','Open skill trees'),()=>trail.at(-1)?.id==='skills'?back():open('skills','character')));
     body.append(section);
@@ -741,6 +802,31 @@
     if(entry.state==='active')controls.append(button(tr('Ver mapa','View map'),()=>open('travel','quests')));
     page.append(controls);
   }
+  function sourceBook(body){
+    const book=node('div',null,'source-book'),left=node('section',null,'source-story'),right=node('section',null,'source-rites');
+    const art=node('div',null,'source-art');art.setAttribute('aria-hidden','true');
+    left.append(art,...body.querySelectorAll(':scope > .info'));
+    const fate=body.querySelector('.source-choice');
+    if(fate)left.append(fate);
+    const vows=node('details',null,'divine-marks'),seals=node('div',null,'divine-seals');
+    vows.append(node('summary',bagText('Marcas dos deuses','Marks of the gods')),seals);
+    for(const {god,name} of Object.values(Marcas.catalog)){
+      const row=node('div'),icon=node('img');icon.alt='';
+      icon.src='arte/selo-'+god.toLowerCase()+'.svg';
+      row.append(icon,node('b',god),node('small',name));seals.append(row);
+    }
+    book.append(vows);
+    const actions=body.querySelectorAll(':scope > .action-list > button');
+    for(const locked of [false,true]){
+      const group=[...actions].filter(b=>b.classList.contains('blocked')===locked);
+      if(!group.length)continue;
+      const title=locked?bagText('Requisitos','Requirements'):bagText('Rituais disponíveis','Available rituals');
+      const list=node('div',null,'action-list');
+      list.append(...group);right.append(node('h3',title),list);
+    }
+    for(const list of body.querySelectorAll(':scope > .action-list:empty'))list.remove();
+    book.prepend(left,right);body.prepend(book);
+  }
   function shrineChoices(body,acts){
     const endings=acts.filter(a=>a.id.startsWith('av:ending:'));
     if(!endings.length)return acts;
@@ -774,7 +860,49 @@
     };
     hint.update();
   }
+  function lunarAlmanac(body){
+    const date=Aldeia.calendar(s),cycle=node('ol',null,'lunar-almanac');
+    cycle.setAttribute('aria-label',bagText('Picos da estação','Seasonal peaks'));
+    for(let day=1;day<=28;day++){
+      const absolute=s.day-date.day+day,moon=CicloLunar.event(absolute);
+      if(!moon)continue;
+      const item=node('li'),title=moon==='convergencia'?bagText('Convergência','Convergence'):CicloLunar.name(absolute);
+      item.dataset.moon=moon;
+      if(date.day===day)item.setAttribute('aria-current','date');
+      if(date.day>day)item.className='past-peak';
+      item.append(node('i'),node('b',bagText('Dia ','Day ')+day),node('span',title));
+      cycle.append(item);
+    }
+    body.append(cycle);
+  }
+  function atAnnex(a,id,post){
+    if(/^v:animals:(feedbag|supply|mix)\b/.test(a.id))return post==='feed';
+    const kind=a.id.split(':')[2];
+    const chicken=/:animal_(?:chicken|rabbit|duck)(?:#\d+)?$/.test(a.id);
+    if((id==='coop')!==chicken)return false;
+    if(post==='feed')return kind==='feed'||kind==='buy';
+    return kind==='collect'&&post===(/:animal_sheep(?:#\d+)?$/.test(a.id)?'shear':'collect');
+  }
+  function enterStation(area,id,posto){
+    // Avançar entre canteiros não é uma segunda ação de cultivo.
+    if(area==='plots'&&posto==='clique'){
+      const options=all().flatMap(g=>g.actions(s,area)||[]).filter(a=>!a.disabled&&!['v:plots:prev','v:plots:next'].includes(a.id));
+      if(options.length===1&&['v:plots:till','v:plots:water','v:plots:harvest'].includes(options[0].id)){
+        if(!world?.directPlot(options[0].id))run(options[0].id);
+        return;
+      }
+    }
+    // Apenas coletas sem compra, consumo de ingredientes ou confirmação.
+    if(id?.startsWith('anexo:')&&(area==='animals'&&['collect','shear'].includes(posto)||area==='workshop'&&posto==='finish')){
+      const home=id.slice(6),key='v:workshop:finish:'+home;
+      const available=Aldeia.actions(s,area).filter(a=>!a.disabled&&
+        (area==='animals'?atAnnex(a,home,posto):a.id===key||a.id.startsWith(key+':')));
+      if(available.length===1){run(available[0].id);return;}
+    }
+    physicalStation={area,id,posto};open(area);
+  }
   function actionPanel(body){
+    if(area==='calendar')lunarAlmanac(body);
     if(area==='plots'&&s.scene==='farm'){
       const v=s.village;
       const dry=v.plots.map((p,i)=>({p,i})).filter(({p,i})=>p.seed&&!p.watered&&
@@ -822,6 +950,8 @@
         list.append(button(AldeiaDados.people[id].name,()=>{
           if(world.walkTo(local?'npc:'+id:'door:'+plan.place))close();else toast('Sem passagem até este destino.');
         },detail,available?'':'Visite esse local para encontrá-lo.'));
+        const face=residentFace(id,'roster-face');
+        if(face){face.alt='';list.lastChild.append(face);}
       }
       body.append(list);return;
     }
@@ -847,7 +977,7 @@
     }
     if(area==='inventory'&&!s.adv.dead){
       const switcher=node('div',null,'bag-switch');switcher.setAttribute('role','group');switcher.setAttribute('aria-label',bagText('Seção do inventário','Inventory section'));
-      for(const [label,equip] of [[bagText('Mochila','Backpack'),false],[bagText('Equipamento e reparo','Equipment and repair'),true]]){
+      for(const [label,equip] of [[bagText('Itens','Items'),false],[bagText('Equipamento e reparo','Equipment and repair'),true]]){
         const tab=node('button',label),active=!!s.adv.equipMode===equip;
         tab.setAttribute('aria-pressed',String(active));
         tab.onclick=()=>{if(!active)run('av:equipMode');};switcher.append(tab);
@@ -903,15 +1033,7 @@
               (job.ready>s.day?'Lote em produção até o dia '+job.ready+'.':'Lote pronto. Retire na área de coleta.') :
               (id==='wine'?'Leve cinco uvas Brigandini ao lagar.':'Leve leite de cabra à cuba.'));
           }else if(area==='animals'){
-            acts=acts.filter(a=>{
-              if(/^v:animals:(feedbag|supply|mix)\b/.test(a.id))return post==='feed';
-              const kind=a.id.split(':')[2];
-              const chicken=/:animal_(?:chicken|rabbit|duck)(?:#\d+)?$/.test(a.id);
-              if((id==='coop')!==chicken)return false;
-              if(post==='feed')return kind==='feed'||kind==='buy';
-              const wool=/:animal_sheep(?:#\d+)?$/.test(a.id);
-              return kind==='collect'&&post===(wool?'shear':'collect');
-            });
+            acts=acts.filter(a=>atAnnex(a,id,post));
             const tools=post==='shear'?'Tesoura de tosquia e cesto de lã':id==='barn'&&post==='collect'?'Balde de ordenha':ObrasRurais.plans[id][1];
             info=post==='feed'?[tools,...Aldeia.info(s,'animals')]:[tools,acts.length?'Recolha a produção de cada animal.':'Adote um animal no comedouro.'];
           }
@@ -961,7 +1083,19 @@
           else{
             const reply=['residents','visitors'].includes(area)&&a.id.includes(':say:');
             const shop=dialogue&&a.id.endsWith(':selectshop'),talk=dialogue&&a.id.endsWith(':talk');
-            const control=button(a.label,()=>run(a.id),reply||shop||talk?'':a.detail,a.disabled);
+            const control=button(a.label,()=>{
+              if(!a.id.startsWith('av:repairSet:')){run(a.id);return;}
+              const confirm=button(bagText('Confirmar reparo do conjunto','Confirm set repair'),()=>run(a.id),a.detail);
+              const cancel=button(bagText('Cancelar','Cancel'),()=>{
+                confirm.replaceWith(control);cancel.remove();control.focus();
+              });
+              control.replaceWith(confirm,cancel);cancel.focus();
+            },reply||shop||talk?'':a.detail,a.disabled);
+            if(area==='shrine'){
+              const mark=Marcas.catalog[a.id.split(':')[2]];
+              control.dataset.patron=mark?.god||'Anya';
+              if(mark&&a.disabled&&a.detail)control.insertBefore(node('small',a.detail,'rite-effect'),control.lastChild);
+            }
             if(area==='market'&&(a.id==='v:market:switch'||a.id==='v:market:wait')){
               const wait=a.id==='v:market:wait';
               control.id=wait?'market-wait':'market-switch';
@@ -989,7 +1123,7 @@
                 presents.append(control);continue;
               }
             }
-            if(a.disabled&&a.detail&&a.disabled!==a.detail&&['buildings','animals','services','workshop','bed','tavern'].includes(area)){
+            if(a.disabled&&a.detail&&a.disabled!==a.detail&&(['buildings','animals','services','workshop','bed','tavern'].includes(area)||/^av:repair(Set)?:/.test(a.id))){
               control.append(node('small',a.detail,'action-cost'));
             }
             list.append(control);
@@ -1009,6 +1143,7 @@
         if(list.childElementCount)body.append(list);
       }
     }
+    if(area==='shrine')sourceBook(body);
     if(area==='market'&&!selling&&globalThis.ForjaJogo)marketOffers.push(...ForjaJogo.shop(s));
     if(selling)shopStackSale(body,marketSales);
     else if(marketOffers.length)shopGearComparison(body,marketOffers);
@@ -1051,7 +1186,7 @@
     }else form.append(node('p','A mochila está sem mercadorias disponíveis para envio.','info'));
     const remaining=line('Fica na mochila'),previous=line('Já na caixa'),added=line('Este envio'),total=line('Total previsto amanhã','manifest-total');
     const upkeep=ReservaFeno.upkeep(s.village);
-    const fee=upkeep&&line('Manutenção dos abrigos'),balance=upkeep&&line('Saldo ao amanhecer','manifest-total');
+    const fee=upkeep&&line('Manutenção da fazenda'),balance=upkeep&&line('Saldo ao amanhecer','manifest-total');
     previous.textContent=coins(pending);
     const status=node('p',null,'manifest-status');status.setAttribute('role','status');
     receipt.setAttribute('aria-live','polite');receipt.setAttribute('aria-atomic','true');
@@ -1198,6 +1333,12 @@
       const card=a?button(a.label,()=>run(a.id),'',a.disabled):node('article',b.name);
       if(a?.disabled)card.querySelector('small')?.remove();
       card.classList.add('farm-project',building?'working':!a?'finished':a.disabled?'locked':'available');
+      card.dataset.project=id;
+      if(['barn','wine','cheese','coop','kitchen','pantry'].includes(id)){
+        const image=node('img',null,'plan-front');image.alt='';
+        image.src='arte/fazenda/'+(['kitchen','pantry'].includes(id)?'moradia-fachada':'fachada-'+id)+'.png';
+        card.append(image);
+      }
       const emblem=node('canvas');emblem.width=22;emblem.height=22;
       emblem.style.backgroundColor=color;emblem.setAttribute('aria-hidden','true');
       ObrasRurais.icon(emblem.getContext('2d'),id,5,5);
@@ -1324,6 +1465,48 @@
     for(const line of info.slice(2))card.append(node('p',line,'talk-extra'));
     stage.append(card);body.append(stage);return true;
   }
+  function partySpecialty(gear){
+    const role=GrupoCampanha.specialty(gear);
+    return {
+      guard:bagText('Proteção · escudo intercepta até 3 golpes','Guard · shield intercepts up to 3 hits'),
+      precision:bagText('Precisão · disparos focados quebram postura','Precision · focused shots break posture'),
+      healing:bagText('Cura · cajado recupera vida em combate abaixo de 60%','Healing · staff restores health in battle below 60%'),
+      magic:bagText('Magia · varinha focada explora a guarda aberta','Magic · focused wand exploits broken guard'),
+      vanguard:bagText('Vanguarda · pressão corpo a corpo','Vanguard · melee pressure')
+    }[role];
+  }
+  function partyCommands(body){
+    const state=GrupoCampanha.orderState(s);
+    if(!state)return;
+    const name=AldeiaDados.people[state.key]?.name||'Nymiriano';
+    const gear=GrupoCampanha.members(s)[0].gear;
+    const actions={
+      focus:[bagText('Focar','Focus'),bagText('Priorizar o alvo ou chefe','Prioritize target or boss')],
+      protect:[bagText('Proteger','Protect'),bagText('Interceptar de perto','Intercept nearby hits')],
+      retreat:[bagText('Recuar','Regroup'),bagText('Parar de atacar e voltar','Stop attacking and return')]
+    };
+    const current=state.stunned?' · '+bagText('Atordoado','Stunned')+' '+Math.ceil(state.stunned)+'s':
+      state.order?' · '+actions[state.order][0]+' '+Math.ceil(state.remaining)+'s':'';
+    const delay=state.cooldown?bagText('Recarga','Cooldown')+' '+Math.ceil(state.cooldown)+'s':bagText('Ordens de 6s','6s orders');
+    const group=node('section',null,'party-commands');
+    const title=name+current+' · '+delay;
+    group.setAttribute('aria-label',title);
+    group.append(node('h3',title),node('small',partySpecialty(gear)));
+    const controls=node('div');
+    controls.style.cssText='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px';
+    for(const [id,[label,detail]] of Object.entries(actions)){
+      const item=button(label,()=>{
+        if(!GrupoCampanha.order(s,id)){refresh();return;}
+        close();toast(name+' · '+label+' · 6s');
+      },detail);
+      item.dataset.partyOrder=id;
+      item.disabled=state.cooldown>0||state.stunned>0;
+      item.setAttribute('aria-pressed',String(state.order===id));
+      item.style.cssText='min-width:0;min-height:44px;padding:6px;overflow-wrap:anywhere';
+      controls.append(item);
+    }
+    group.append(controls);body.append(group);
+  }
   function portrait(body){
     if(area==='market'&&s.scene==='town'&&s.village.shop==='shop_general_store')return;
     if(area==='companions'){
@@ -1341,6 +1524,8 @@
         node('p',Aldeia.assignment(v,key),'info'),
         node('p','Nível '+Grimorio.allyLevel(s,key)+' · '+Grimorio.unlocked(s,key).length+'/9 · '+Grimorio.unlocked(s,key).map(id=>Grimorio.catalog[id].name+' '+(Grimorio.allyRank(s,key,id)===2?'II':'I')).join(' · '),'info'),
         node('small',Mostruario.slots.weapons[(v.outfits?.[key]||GrupoCampanha.create(key).defaults).id].name),
+        node('p',partySpecialty(v.outfits?.[key]||GrupoCampanha.create(key).defaults),'info'),
+        node('small',bagText('Ganhe experiência juntos. Dê ordens pelo mapa da caverna.','Earn experience together. Issue orders on the cave map.')),
         node('br'),
         button(bagText('Treinar e experimentar equipamento','Train and try equipment'),()=>open('training','companions')));
       card.append(canvas,info);body.append(card);
@@ -1365,11 +1550,14 @@
     }
     const id=area==='market'?AldeiaDados.shops[s.village.shop]?.npc:(area==='visitors'?s.village.visitor:s.village.chosen);
     if(!id)return;
+    const face=residentFace(id,'portrait');if(face)body.append(face);
+  }
+  function residentFace(id,cls){
     const aliases={anciao:'anciao_velorin',velorin:'anciao_velorin',alaric:'ser_alaric_veyr'};
     const first=id.replace('npc_','').split('_')[0];
     const key=aliases[first]||first;
     const path=Retratos.find(file=>file.startsWith(key+'_'));
-    if(path){const img=node('img',null,'portrait');img.alt=AldeiaDados.people[id]?.name||id;img.src='retratos/'+path;RetratosFeicoes.aplicar(img,img.src);body.append(img);}
+    if(path){const img=node('img',null,cls);img.alt=AldeiaDados.people[id]?.name||id;img.src='retratos/'+path;RetratosFeicoes.aplicar(img,img.src);return img;}
   }
   const statFormats={en:new Intl.NumberFormat('en',{maximumFractionDigits:2}),'pt-BR':new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2})};
   const formatStatNumber={format:value=>statFormats[Idioma.atual()].format(value)};
@@ -1448,10 +1636,14 @@
       const header=node('div',null,'forge-head');
       const figure=equippedPortrait(sample);
       header.append(figure,node('strong',gearName(id)),node('span',coins(s.gold)));body.append(header);
-      const meter=node('div',null,'forge-meter');
-      meter.setAttribute('aria-label',(10-v.level)+bagText(' pontos livres',' free points'));
-      for(let n=0;n<10;n++)meter.append(node('i',null,n<v.rank?'tempered':n<v.level?'enchanted':''));
-      body.append(meter,node('small',[(10-v.level)+bagText(' pontos livres',' free points'),gearNotes(id)].filter(Boolean).join(' · ')));
+      for(const [label,value,fill] of [[bagText('Reforço','Temper'),v.rank,'tempered'],[bagText('Encantamentos','Enchantments'),v.enchantment,'enchanted']]){
+        const meter=node('div',null,'forge-meter');
+        meter.setAttribute('aria-hidden','true');
+        for(let n=0;n<10;n++)meter.append(node('i',null,n<value?fill:''));
+        body.append(node('small',label+' '+value+'/10'),meter);
+      }
+      const {ore}=ForjaJogo.temper(s.adv);
+      body.append(node('small',[gearNotes(id),ore+bagText(' de minério de têmpera · +1 por novo andar a partir do 16',' tempering ore · +1 for each new floor from 16 onward')].filter(Boolean).join(' · ')));
       const tabs=node('div',null,'forge-tabs'),grid=node('div',null,'forge-choices'),receipt=node('div',null,'forge-receipt');
       receipt.setAttribute('aria-live','polite');
       const groups={rank:bagText('Reforço','Temper'),element:bagText('Elemento','Element'),rune:bagText('Runas','Runes'),dye:bagText('Cor','Dye')};
@@ -1473,8 +1665,10 @@
             sample.upgrades[model.id]=opt.next;
             if(key==='dye')sample.dye=opt.cmd==='default'?'':opt.cmd;
             figure.dispatchEvent(new Event('preview'));
-            const charge=opt.price||0,next=opt.next?.level??v.level;
-            const detail='+'+v.level+' → +'+next+'   ·   '+coins(s.gold)+' → '+coins(s.gold-charge);
+            const charge=opt.price||0;
+            const change=key==='rank'?'+'+v.rank+' → +'+opt.next.rank:
+              key==='dye'?opt.label:bagText('Encantamentos ','Enchantments ')+v.enchantment+' → '+opt.next.enchantment+'/10';
+            const detail=change+'   ·   '+coins(s.gold)+' → '+coins(s.gold-charge);
             receipt.append(node('p',detail));
             const commit=button(bagText('Confirmar · ','Confirm · ')+opt.label,()=>{
               if(!commit.isConnected||picker.value!==id)return;
@@ -1500,7 +1694,21 @@
     }
     function expand(){
       if(!panel.open)return;
-      if(pool.length>1&&!picker.isConnected)panel.insertBefore(picker,body);
+      if(pool.length>1&&!picker.isConnected){
+        const bar=node('div',null,'forge-picker');
+        for(const step of [-1,1]){
+          const move=node('button',step<0?'‹':'›');
+          move.type='button';move.dataset.forgeStep=String(step);
+          move.setAttribute('aria-label',step<0?bagText('Peça anterior','Previous piece'):bagText('Próxima peça','Next piece'));
+          move.onclick=()=>{
+            picker.selectedIndex=(picker.selectedIndex+step+pool.length)%pool.length;
+            render();
+          };
+          bar.append(move);
+          if(step<0)bar.append(picker);
+        }
+        panel.insertBefore(bar,body);
+      }
       render(current.forgeGroup);
     }
     summary.textContent=bagText('Forja e encantamentos','Forge & enchantments')+' · +'+ForjaJogo.read(s.adv,picker.value).level+'/10';
@@ -1515,12 +1723,20 @@
     xp.max=cap;xp.value=s.level>=100?cap:s.xp;xp.setAttribute('aria-label',bagText('Experiência','Experience'));
     standing.append(level,xp,node('small',s.level>=100?bagText('Nível máximo','Maximum level'):Math.floor(s.xp)+' / '+cap+' XP'));hero.append(portrait,standing);
     const vitals=node('dl',null,'char-vitals');
-    for(const [id,title] of [['hp',bagText('Vida','Health')],['energy',bagText('Vigor','Stamina')],['mana','Mana']]){
+    for(const id of HudHeroi.resources){
+      const title=id==='hp'?bagText('Vida','Health'):id==='energy'?bagText('Vigor','Stamina'):'Mana';
+      const label=node('dt');
+      label.append(HudHeroi.glyph(id),title);
       const wrapper=node('div'),meter=node('meter');
-      meter.min=0;meter.max=caps[id];meter.value=s[id];meter.setAttribute('aria-label',title);
-      wrapper.dataset.vital=id;wrapper.append(node('dt',title),node('dd',Math.ceil(s[id])+' / '+caps[id]),meter);vitals.append(wrapper);
+      meter.min=0;meter.max=caps[id];meter.value=HudHeroi.resourceValue(s,id);meter.setAttribute('aria-label',title);
+      wrapper.dataset.vital=id;const value=node('dd');
+      value.append(node('strong',meter.value),node('span',' / '),node('b',caps[id]));
+      wrapper.append(label,value,meter);vitals.append(wrapper);
     }
-    const readout=node('div',null,'char-readout');readout.append(vitals);
+    const readout=node('div',null,'char-readout'),profile=HudHeroi.infer(s.adv.ranks);
+    const identity=node('details',null,'class-identity');
+    identity.append(node('summary',bagText('Classe inferida · ','Inferred class · ')+HudHeroi.name(profile,bagText)),node('p',HudHeroi.description(profile,bagText)));
+    readout.append(identity,vitals);
     const needs=node('div',null,'char-needs');
     needs.append(node('span',bagText('Saciedade','Satiety')+' '+Math.round(s.hunger??100)+'/100'),node('span',bagText('Fadiga','Fatigue')+' '+Math.round(s.fatigue||0)+'/100'),node('span',bagText('Barreira','Barrier')+' '+formatStatNumber.format(s.adv.barrier||0)));readout.append(needs);
     section.append(summary);body.append(section);
@@ -1548,20 +1764,73 @@
     const unit=available===1?bagText(' ponto livre',' free point'):bagText(' pontos livres',' free points');
     const head=node('summary',null,'char-attr-head');head.append(node('span',bagText('Atributos','Attributes')),node('strong',available+unit,'char-attr-points'));
     attributePanel.append(head);
+    const quick=node('div',null,'folio-quick');readout.append(quick);
     if(available){
       const invest=node('button',bagText('Distribuir pontos','Spend points'),'folio-invest');invest.type='button';
-      invest.onclick=()=>{attributePanel.open=true;attributePanel.scrollIntoView({block:'start'});choices.querySelector('button:enabled')?.focus({preventScroll:true});};
-      readout.append(invest);
+      invest.onclick=()=>{attributePanel.open=true;attributePanel.scrollIntoView({block:'start'});(choices.querySelector('.char-attr-plus:enabled:not([hidden])')||choices.querySelector('[aria-pressed=true]'))?.focus({preventScroll:true});};
+      quick.append(invest);
     }
+    const shortcuts=node('button',bagText('Atalhos 1–4','Shortcuts 1–4'),'folio-shortcuts');
+    shortcuts.onclick=()=>{
+      const group=body.querySelector('.preparation-slots');
+      group?.closest('.preparation')?.scrollIntoView({block:'start'});
+      body.querySelector('.prepared-belt [aria-pressed=true]')?.focus({preventScroll:true});
+    };
+    quick.append(shortcuts);
+    const emblems={strength:'weapon_sword_iron',dexterity:'weapon_bow_wood',intelligence:'wand_spark',willpower:'item_essence_arcane',constitution:'item_shield_buckler',breath:'item_consumable_potion_hp_small'};
+    const seals=node('div',null,'attribute-seals');
+    seals.setAttribute('role','group');seals.setAttribute('aria-label',bagText('Escolher atributo','Choose attribute'));
+    choices.append(seals);
+    const inspect=key=>{
+      inspectedAttribute=key;
+      for(const seal of seals.children)seal.setAttribute('aria-pressed',String(seal.dataset.key===key));
+      for(const card of choices.querySelectorAll('.char-attr-row')){
+        card.hidden=card.dataset.key!==key;
+        card.querySelector('.char-attr-plus').hidden=card.hidden;
+      }
+    };
     for(const row of attributeRows){
       const name=row.label.replace(/^(Investir em|Invest in) /,''),[value,...detail]=(row.preview||'').split(' · ');
       const line=node('div',null,'char-attr-row'),[now,next]=value.split(' → ');
-      const amount=node('span',null,'char-attr-value');amount.append(node('b',now));if(next)amount.append(node('small','→ '+next));
-      const choice=button('+',()=>run(row.id));
-      choice.disabled=!!row.disabled;choice.title=row.disabled||row.label;choice.setAttribute('aria-label',row.label);
+      const amount=node('span',null,'char-attr-value');amount.append(node('b',now));if(next)amount.append(node('i',' → '),node('small',next));
+      const key=row.id.split(':')[2];
+      const seal=node('button',null,'attribute-seal');seal.type='button';seal.dataset.key=line.dataset.key=key;
+      seal.append(bagIcon(emblems[key]),node('span',name),node('b',now));
+      seal.onclick=()=>inspect(key);seals.append(seal);
+      const choice=button(bagText('+ Investir 1 ponto','+ Spend 1 point'),()=>{
+        inspectedAttribute=key;
+        const pointsBefore=Aventura.attributePoints(s);
+        run(row.id);
+        const updated=document.getElementById(choice.id);
+        if(updated&&Aventura.attributePoints(s)<pointsBefore){
+          const badge=body.querySelector('.attribute-seal[aria-pressed=true]');
+          badge?.classList.add('just-raised');
+        }
+        if(!updated)return;
+        const focus=updated.disabled?updated.closest('.char-attributes').querySelector('.char-attr-head'):updated;
+        focus.focus({preventScroll:true});
+        updated.closest('.char-attributes').scrollIntoView({block:'nearest'});
+      });
+      choice.disabled=!!row.disabled;choice.title=row.disabled||row.label;
+      if(choice.disabled)choice.textContent=row.disabled;
+      choice.setAttribute('aria-label',row.disabled||row.label);
       choice.id='attribute-'+row.id.split(':')[2];choice.classList.add('char-attr-plus');
-      line.append(node('span',name,'char-attr-name'),amount,node('small',detail.join(' · '),'char-attr-detail'),choice);choices.append(line);
+      const effects=node('small',null,'char-attr-detail');
+      effects.id='gains-'+key;
+      for(const part of detail){
+        const effect=node('span'),[base,gain]=part.split(' → ');
+        const metric=base.match(/^(.+) ([\d.,]+(?:%| s))$/);
+        if(metric){
+          effect.className='attr-metric';
+          effect.append(node('span',metric[1]+' '),node('strong',metric[2]));
+        }else effect.append(base);
+        if(gain)effect.append(node('i',' → '),node('b',gain));
+        effects.append(effect);
+      }
+      choice.setAttribute('aria-describedby',effects.id);
+      line.append(bagIcon(emblems[key]),node('span',name,'char-attr-name'),amount,effects,choice);choices.append(line);
     }
+    inspect(inspectedAttribute);
     if(!available)choices.append(node('p',bagText('Ganhe pontos ao subir de nível.','Earn points by leveling up.'),'char-attr-hint'));
     attributePanel.append(choices);section.append(attributePanel);
     const grid=node('div',null,'char-gear-grid char-paperdoll'),equippedButtons=[];
@@ -1576,7 +1845,14 @@
       slot.type='button';equippedButtons.push({button:slot,id:id||null,worn:key,source:id?'worn':'empty'});
       slot.append(bagIcon(id?gearItem(id):slotIcons[key]),node('small',title));
       if(id)slot.append(value);else slot.setAttribute('aria-label',slot.title);
-      if(id&&(key==='right'||key==='left')&&s.adv.durability[id]<=0)slot.append(node('small',bagText('Quebrada','Broken'),'char-broken'));
+      const condition=Aventura.integrity(s.adv,id);
+      if(condition!==null){
+        const pct=Math.ceil(100*condition/Aventura.durabilityMax(s.adv,id));
+        const note=pct===0?bagText('Avariada','Damaged'):pct+'%';
+        slot.title+=' · '+bagText('Integridade ','Durability ')+note;
+        slot.append(node('small',note,pct<=25?'char-broken':''));
+      }
+      slot.dataset.caption=id?gearName(id):title;
       grid.append(slot);
     }
     const arsenal=Aventura.actions(s,'characterEquipment').filter(a=>/^av:(right|left|takeOff|unhand)(:|$)/.test(a.id));
@@ -2018,9 +2294,9 @@
       if(changed.length){
         if(changed.length>1)result.append(node('p',bagText('Também será substituído: ','Also replaced: ')+changed.filter(key=>key!=='right').map(key=>titles[key]+' · '+gearName(current[key])).join(', '),'equipment-displaced'));
       }
-      if(repair&&copy.adv.durability[repair]!==s.adv.durability[repair]){
+      if(repair&&Aventura.integrity(copy.adv,repair)!==Aventura.integrity(s.adv,repair)){
         result.append(node('p',bagText('Custo do reparo · ','Repair cost · ')+(s.gold-copy.gold)+bagText(' moedas',' coins')));
-        result.append(node('p',bagText('Integridade · ','Durability · ')+s.adv.durability[repair]+' → '+copy.adv.durability[repair]));
+        result.append(node('p',bagText('Integridade · ','Durability · ')+Aventura.integrity(s.adv,repair)+' → '+Aventura.integrity(copy.adv,repair)));
       }
       if(copy.gold!==s.gold)result.append(node('p',bagText('Ouro · ','Gold · ')+s.gold+' → '+copy.gold));
       const apply=button(fromCharacter?bagText('Confirmar troca','Confirm swap'):selection.label,()=>run(picker.value));
@@ -2135,11 +2411,11 @@
       return claim;
     });
     addGroup(body,bagText('Entregas aguardando espaço','Deliveries awaiting space'),deliveries);
-    const occupied=s.pack.filter(Boolean).length,pageSize=matchMedia('(min-width: 940px)').matches?15:6;
+    const occupied=s.pack.filter(Boolean).length,pageSize=matchMedia('(min-width: 940px)').matches?15:12;
     const indices=s.pack.map((slot,i)=>slot||bagShowEmpty||Mochila.reserved(s,i)?i:-1).filter(i=>i>=0);
     const pages=Math.max(1,Math.ceil(indices.length/pageSize));
     const selectionChanged=bagSelection>=0&&s.selectedItemSlot!==bagSelection;
-    if(selectionChanged){
+    if(bagSelection<0||selectionChanged){
       bagSelection=s.selectedItemSlot;
       const pos=indices.indexOf(bagSelection);if(pos>=0)bagPage=Math.floor(pos/pageSize);
     }
@@ -2147,7 +2423,9 @@
     const tools=node('div',null,'bag-tools'),toggle=node('button',bagShowEmpty?bagText('Ocultar vazios','Hide empty slots'):bagText('Mostrar vazios','Show empty slots'));
     toggle.id='bag-empty';toggle.setAttribute('aria-pressed',String(bagShowEmpty));
     toggle.onclick=()=>{bagShowEmpty=!bagShowEmpty;bagSelection=-1;bagPage=0;refresh();$('bag-empty').focus({preventScroll:true});};
-    tools.append(node('strong',occupied+' / '+s.pack.length+bagText(' espaços ocupados',' slots occupied')),toggle);body.append(tools);
+    const capacity=node('meter');capacity.min=0;capacity.max=s.pack.length;capacity.value=occupied;
+    capacity.setAttribute('aria-hidden','true');tools.classList.add('bag-capacity');
+    tools.append(node('strong',occupied+' / '+s.pack.length+bagText(' espaços ocupados',' slots occupied')),capacity,toggle);body.append(tools);
     if(Mochila.organized(s)){
       const bar=node('div',null,'bag-tools'),reservation=Mochila.reserved(s,s.selectedItemSlot);
       bar.append(button(bagText('Salvar conjunto de atalhos','Save quickbar'),()=>run('pack:savePreset'),bagText('Guarda os seis atalhos atuais','Save the six current shortcuts')),
@@ -2164,13 +2442,26 @@
       if(slot)b.append(bagIcon(slot.id),node('strong','×'+slot.n,'bag-item-count'));
       const reserved=Mochila.reserved(s,i),location=bagText('Esp. ','Slot ')+(i+1);
       b.append(node('small',location+(reserved?bagText(' · reservado',' · reserved'):'')));
+      if(reserved)b.dataset.reserved='true';
+      if(!slot)b.classList.add('unfilled');
       b.title=location+' · '+name+(slot?' × '+slot.n:'')+(reserved?bagText(' · reservado para ',' · reserved for ')+Mochila.nome(reserved):'');
       b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(i===s.selectedItemSlot));
-      if(i===s.selectedItemSlot)b.className='selected';
-      b.onclick=()=>run('pack:select:'+i);grid.append(b);
+      if(i===s.selectedItemSlot)b.classList.add('selected');
+      b.onclick=()=>{
+        run('pack:select:'+i);
+        const current=body.querySelector('.pack [data-slot="'+i+'"]');
+        current?.focus({preventScroll:true});
+        if(!matchMedia('(min-width: 940px)').matches)body.querySelector('.bag-detail-heading')?.scrollIntoView({block:'nearest'});
+      };grid.append(b);
     }
+    grid.classList.toggle('small-pack',!bagShowEmpty&&visible.length<=6);
     const bench=node('div',null,'bag-workbench'),slots=node('section',null,'bag-slots');
-    slots.append(grid);bench.append(slots);body.append(bench);
+    const caption=node('p',null,'bag-caption');
+    const describe=el=>{caption.textContent=el?.querySelector('.bag-item-name')?.textContent||bagText('Escolha um item','Select an item')};
+    const restore=()=>describe(grid.querySelector('.selected'));
+    grid.onpointerover=e=>{const b=e.target.closest('button');if(b)describe(b);else restore()};
+    grid.onpointerleave=restore;grid.onfocusin=e=>describe(e.target);grid.onfocusout=restore;restore();
+    slots.append(grid,caption);bench.append(slots);body.append(bench);
     if(!indices.length)slots.append(node('p',bagText('A mochila está vazia.','Your backpack is empty.'),'info'));
     if(pages>1){
       const nav=node('nav',null,'bag-pages');nav.setAttribute('aria-label',bagText('Páginas da mochila','Backpack pages'));
@@ -2224,7 +2515,7 @@
       };
       item.append(controls,discard);bench.append(item);
       if(selectionChanged&&matchMedia('(max-width: 700px) and (orientation: portrait)').matches)
-        requestAnimationFrame(()=>item.scrollIntoView({block:'start',behavior:'smooth'}));
+        requestAnimationFrame(()=>item.isConnected&&item.scrollIntoView({block:'nearest'}));
     }
     const quick=node('div',null,'linkset');s.quick.forEach((id,i)=>{if(id)quick.append(button(bagText('Atalho ','Shortcut ')+(i+1),()=>run('pack:use:'+i),Mochila.nome(id)));});
     if(quick.childElementCount)body.append(quick);
@@ -2268,11 +2559,17 @@
     body.dataset.legacyOpen=String(area==='skills'&&body.dataset.area==='skills'&&!!body.querySelector('#treinos-anteriores[open]'));
     body.dataset.area=area;body.replaceChildren();$('panelTitle').textContent=area==='well'&&s.village?.inGreenhouse?'Reservatório da estufa':labels[area]||(area.startsWith('door:')?Aldeia.homeName(area.slice(5)):area);
     $('shade').dataset.panel=area;
+    $('shade').dataset.patron=area==='marks'&&s.scene==='cave'?Marcas.currentCaveMark(s)?.god||'':'';
+    $('shade').querySelector('.dialog').toggleAttribute('data-vale',!['character','skills','inventory'].includes(area));
     const pages=[['inventory','Mochila','Backpack'],['character','Personagem','Character'],['skills','Talentos','Talents']];
     if(pages.some(([id])=>id===area)){
       const rail=node('nav',null,'folio-tabs');rail.setAttribute('aria-label',bagText('Páginas do personagem','Character pages'));
       for(const [id,pt,en] of pages){
-        const tab=node('button',bagText(pt,en));tab.type='button';tab.dataset.folio=id;
+        const tab=node('button',bagText(pt,en));
+        tab.prepend(bagIcon(({inventory:'item_seed_wheat',character:'item_armor_light_leather',skills:'item_essence_arcane'})[id]));
+        tab.type='button';tab.dataset.folio=id;
+        if(id==='character')markPoints(tab,Aventura.attributePoints(s));
+        if(id==='skills')markPoints(tab,s.adv.points);
         if(id===area)tab.setAttribute('aria-current','page');
         tab.onclick=()=>{open(id);body.querySelector('[aria-current="page"]')?.focus({preventScroll:true});};
         rail.append(tab);
@@ -2281,6 +2578,12 @@
     }
     $('close').textContent=trail.length?'←':'×';$('close').setAttribute('aria-label',trail.length?'Voltar':'Fechar');
     $('panelTag').textContent=playing?(mode==='teste'?'Cópia de teste · ':'')+currentScene():'Cindar’s Hope';
+    if(area==='character')$('panelTag').textContent=bagText('Ecos da Fonte de Anya','Echoes of Anya’s Spring');
+    if(area==='inventory')$('panelTag').textContent=bagText('Achados de Finan','Finds of Finan');
+    if(area==='shrine')$('panelTag').textContent=bagText('Águas de Vaalara','Waters of Vaalara');
+    if(area==='shipping')$('panelTag').textContent=bagText('Selo de Merithus','Seal of Merithus');
+    if(area==='buildings')$('panelTag').textContent=bagText('Ofício de Thoren','Craft of Thoren');
+    if(area==='skills')$('panelTag').textContent='Alihana · Senya · Nyx';
     if(area==='bagDiscard'){bagDiscardPanel(body);}
     else if(area==='intro'){
       const p=node('p',prologo[s.intro], 'intro-text');body.append(p);
@@ -2297,6 +2600,8 @@
       frame.style.cssText='display:block;width:100%;height:70vh;border:0';
       const key=s.village.focus,chosen=s.village.outfits?.[key];
       let preview=null;
+      const roleHint=node('p',partySpecialty(chosen||GrupoCampanha.create(key).defaults),'info');
+      roleHint.setAttribute('aria-live','polite');
       const apply=button(bagText('Equipar e salvar','Equip and save'),()=>{
         const previous=s.village.outfits?.[key];
         if(!preview||s.village.focus!==key||!GrupoCampanha.equip(s.village,key,preview))return;
@@ -2308,7 +2613,7 @@
       const resize=event=>{
         if(event.source!==frame.contentWindow||area!=='training')return;
         if(event.data?.npc===key&&GrupoCampanha.valid(event.data.gear)){
-          preview=event.data.gear;apply.disabled=false;
+          preview=event.data.gear;apply.disabled=false;roleHint.textContent=partySpecialty(preview);
         }
         const height=event.data?.trainingHeight;
         if(Number.isFinite(height)&&height>0&&height<5000)frame.style.height=Math.ceil(height)+'px';
@@ -2316,7 +2621,9 @@
       window.addEventListener('message',resize);
       releaseMovie=()=>{window.removeEventListener('message',resize);releaseMovie=null;};
       frame.src='companheiros.html?'+(chosen?'gear='+encodeURIComponent(JSON.stringify(chosen))+'&':'')+'npc='+encodeURIComponent(key);
-      body.append(frame,apply,node('p','O conjunto é pessoal e não consome itens da mochila. A arma determina o alcance e o dano.','info'));
+      body.append(frame,roleHint,apply,node('p',bagText(
+        'O conjunto é pessoal e não consome itens da mochila. Escudo prioriza proteção. Sem escudo, use arco ou besta para precisão, varinha para magia e cajado para cura.',
+        'Personal gear does not use backpack items. A shield prioritizes protection. Without a shield, use a bow or crossbow for precision, a wand for magic and a staff for healing.'),'info'));
     }
     else if(area==='animation'){
       const groups={'Combate e magia':[
@@ -2441,6 +2748,7 @@
       addGroup(body,'Partida',[button('Nova campanha',()=>saved?open('reset','menu'):play(E.novo(),'campanha')),button('Voltar ao título',()=>title())]);
     }else if(area==='reset'){body.append(node('p','Uma nova campanha substitui a partida principal salva neste navegador. As anotações ficam guardadas.','info'),button('Começar do primeiro dia',()=>play(E.novo(),'campanha')),button('Cancelar',back));}
     else if(area==='travel'){
+      if(s.scene==='cave')partyCommands(body);
       if(s.scene==='farm'){
         const south=s.village.farmArea==='south';
         const farmMenu=document.createElement('details');farmMenu.append(node('summary','Fazenda · organizar, produzir e ampliar'));for(const id of Object.keys(GestaoFazenda.modules))farmMenu.append(button(labels[id],()=>open(id,'travel')));body.append(farmMenu);
@@ -2685,7 +2993,7 @@
     $('tools').append(b);
   }
   world=globalThis.Mundo.mount($('world'),{state:()=>s,blocked:()=>!playing||!!area||!!controls?.blocked(),
-    open:id=>open(id),travel,save:()=>{persist();updateHud();},atStation:(area,id,posto)=>{physicalStation={area,id,posto};open(area);},notice:toast,near:t=>{nearLabel=t||'';$('near').textContent=nearLabel||'Interagir';},action:run});
+    open:id=>open(id),travel,save:()=>{persist();updateHud();},atStation:enterStation,notice:toast,near:t=>{nearLabel=t||'';$('near').textContent=nearLabel||'Interagir';},action:run});
   const stick=$('moveStick'),touchDevice=matchMedia('(any-pointer: coarse)');
   let stickPointer=null;
   function resetStick(){
@@ -2822,6 +3130,10 @@
   });
   window.addEventListener('keydown',ev=>{
     if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
+    if(ev.key==='Escape'&&area==='character'){
+      const cancel=$('panelBody').querySelector('.prepared-change button');
+      if(cancel){ev.preventDefault();cancel.click();return;}
+    }
     if(ev.key==='Escape'){ev.preventDefault();if(area)back();else if(playing)open('menu');return;}
     if(area){
       if(ev.target.matches?.('video')&&ev.key!=='Tab')return;
@@ -2921,7 +3233,7 @@
         refresh();if(isFocused>=0)$('panelBody').querySelectorAll('.action')[isFocused]?.focus({preventScroll:true});
       }
     }
-    Som.tick(s.scene,interfaceDelta,!!area);
+    Som.tick(s);
   },33);
   window.addEventListener('vaalara:idioma',()=>{
     if(playing)updateHud();else updateTitleSave();

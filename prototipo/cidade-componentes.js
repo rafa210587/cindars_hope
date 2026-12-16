@@ -74,6 +74,7 @@
       ctx.drawImage(tex,c.x*sx,c.y*sy,c.w*sx,c.h*sy);
       if(c.id==='terreno-1-1')globalThis.PavimentoUrbano?.caminhoTemplo(ctx,c);
     }
+    globalThis.PavimentoUrbano?.vielaSul(ctx,cam);
   }
   // Alguns componentes têm pintura reconstruída atrás de um piso vizinho para
   // permitir ocultá-lo no inspetor. No jogo esse piso pode desenhar primeiro.
@@ -117,6 +118,19 @@
         const fachada=globalThis.PavimentoUrbano?.paramento(c,pano,planos)??pano;
         for(const [pe,x,y,w,h,u,v] of planos){
           if(cam&&(x*sx>cam.right||(x+w)*sx<cam.left||y*sy>cam.bottom||(y+h)*sy<cam.top))continue;
+          // O atlas da muralha inclui o chão da trilha ao lado dos girassóis.
+          // Separar esse trecho antes de ordenar os personagens por profundidade.
+          if(c.id==='muralha-sul-oeste'&&x+w>375&&y<679){
+            const start=Math.max(x,375),end=Math.min(x+w,418),floor=Math.min(h,679-y);
+            const part=(l,top,width,height,depth)=>{
+              if(width<=0||height<=0)return;
+              out.push({key:c.id,componentId:c.id,componente:c,x:(l+width/2)*sx,y:pe*sy,depthY:depth*sy,height:height*sy,
+                draw(ctx){ctx.drawImage(fachada,u+l-x,v+top-y,width,height,l*sx,top*sy,width*sx,height*sy);}});
+            };
+            part(x,y,start-x,h,pe);part(start,y,end-start,floor,-9);
+            part(start,y+floor,end-start,h-floor,pe);part(end,y,x+w-end,h,pe);
+            continue;
+          }
           out.push({key:c.id,componentId:c.id,componente:c,x:(x+w/2)*sx,y:pe*sy,depthY:pe*sy,height:h*sy,
             draw(ctx){ctx.drawImage(fachada,u,v,w,h,x*sx,y*sy,w*sx,h*sy);}});
         }
@@ -129,7 +143,7 @@
       const escala=natural||fachada?2:1;
       if(!tex)continue;
       const tile=options.pessoas&&!natural&&!familia?spriteSobreApoio(c,tex,escala):null;
-      out.push({key:c.id,componentId:c.id,componente:c,x:(c.x+c.w/2)*sx,y:c.pe*sy,depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,
+      out.push({key:c.id,componentId:c.id,componente:c,texture:tex,x:(c.x+c.w/2)*sx,y:c.pe*sy,depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,
         // Bandas do vento leem somente a faixa necessária do atlas.
         faixa(ctx,y,h){
           const offset=y/sy-c.y,rows=h/sy;

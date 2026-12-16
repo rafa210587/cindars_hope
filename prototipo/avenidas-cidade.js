@@ -56,8 +56,11 @@
   // entre os dois jardins e passa pela frente das casas até o poço.
   const southAlleys=[
     [12,[[821,592],[825,605],[827,626],[828,648],[824,666],[818,673]]],
-    [7,[[728,673],[730,682],[745,691],[764,686],[786,679],[807,675],[819,673]]],
-    [8,[[817,673],[835,678],[853,685],[874,690],[900,692],[917,691]]]
+    [8,[[728,673],[730,682],[745,689],[764,685],[786,679]]],
+    // A saída do varal já começa a abrir antes da curva da horta.
+    // O apoio das cercas e da muralha tem precedência sobre a faixa.
+    [12,[[786,679],[807,674],[819,673],[835,678],[853,685],[874,690]]],
+    [10,[[874,690],[900,692],[917,691]]]
   ];
   const onSouthAlley=faixas(southAlleys.map(([width,chain])=>[width,width,chain]));
   // A soleira de Sylveth se abre em leque entre o poste da horta e o canteiro.
@@ -85,6 +88,6 @@
     [9,[[1106,395],[1111,403],[1093,412],[1075,425],[1069,445],[1071,461],[1072,473],[1075,487],[1084,495],[1099,499],[1130,502],[1163,502],[1191,508],[1213,514]]]
   ];
   const onPromenade=faixas(promenades.map(([width,chain])=>[width,width,chain]));
-  const api={scale,width:1536*scale,height:1024*scale,blocked,streetBarrier,southStreet,onPromenade};
+  const api={scale,width:1536*scale,height:1024*scale,blocked,streetBarrier,southStreet,southAlleys,onPromenade};
   globalThis.AvenidasCidade=api;if(typeof module!=='undefined')module.exports=api;
 })();

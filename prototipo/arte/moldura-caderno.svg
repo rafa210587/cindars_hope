@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" shape-rendering="crispEdges">
+<path fill="#251526" d="M2 0h36v2h2v36h-2v2H2v-2H0V2h2z"/>
+<path fill="#724032" d="M2 2h36v36H2z"/>
+<path fill="#c87a43" d="M2 2h35v34H2z"/>
+<path fill="#f1b360" d="M2 2h35v1H3v32H2z"/>
+<path fill="#91412b" d="M4 4h32v32H4z"/>
+<path fill="#532936" d="M5 5h30v30H5z"/>
+<path fill="#f1ae52" d="M6 6h28v28H6z"/>
+<path fill="#331f2c" d="M7 7h26v26H7z"/>
+<g id="stud">
+<path fill="#381f25" d="M1 1h8v2h2v3H9v3H6v2H3V9H1z"/>
+<path fill="#c46b2f" d="M2 2h6v2h2v1H8v3H5v2H4V8H2z"/>
+<path fill="#fad276" d="M2 2h6v1H3v5H2zm2 2h3v3H4z"/>
+<path fill="#fff7b4" d="M4 4h2v1H4z"/>
+</g>
+<use href="#stud" transform="rotate(90 20 20)"/><use href="#stud" transform="rotate(180 20 20)"/><use href="#stud" transform="rotate(270 20 20)"/>
+</svg>

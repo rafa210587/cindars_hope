@@ -22,6 +22,7 @@ module.exports=async function({c,load,viewport,evaluate,click,label,until,press,
   }
   await evaluate("(()=>{const s=Estado.copiaTeste(Estado.novo(),'av-magic');s.intro=-1;s.adv.grace=1e5;s.bag.item_material_wood=8;Estado.salvar(s,'teste')})()");
   await click('#secondary');await label('Retomar a última cópia de teste');await press('u','KeyU');
+  await click('#treinos-anteriores>summary');
   const active=()=>evaluate("document.querySelector('[role=tab][aria-selected=true]').dataset.tree");
   for(const tree of ['melee','ranged','survival','crafting','magic']){
     await click('#tree-'+tree);assert.equal(await active(),tree);
@@ -59,10 +60,12 @@ module.exports=async function({c,load,viewport,evaluate,click,label,until,press,
   const initial=(await stored('teste')).adv;
   const select=async(id,value)=>evaluate("(()=>{const el=document.getElementById("+JSON.stringify(id)+");el.value="+JSON.stringify(value)+";el.dispatchEvent(new Event('change',{bubbles:true}))})()");
   const spell=initial.grimoire.find(id=>id!==initial.spell),ability=initial.slots[0];
-  await select('prepared-spell',spell);await select('prepared-slot-3',ability);
+  await select('prepared-spell',spell);await click('.prepared-belt button:nth-child(4)');await select('prepared-slot-3',ability);
+  assert.deepEqual((await stored('teste')).adv.slots,initial.slots);
+  await click('.prepared-change button:last-child');
   let a=(await stored('teste')).adv;assert.equal(a.spell,spell);assert.equal(a.slots[3],ability);assert.equal(a.slots[0],null);
-  await select('prepared-slot-3','empty');assert.equal((await stored('teste')).adv.slots[3],null);
-  await select('prepared-slot-0',ability);
+  await select('prepared-slot-3','empty');await click('.prepared-change button:last-child');assert.equal((await stored('teste')).adv.slots[3],null);
+  await click('.prepared-belt button:first-child');await select('prepared-slot-0',ability);
   await until("!document.querySelector('#toast')||document.querySelector('#toast').hidden");
   if(!verifyPreparation)await capture('preparacao-habilidades-celular');
   await viewport(320,640);

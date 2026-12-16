@@ -105,6 +105,40 @@
     dot(g,'#341e25',x-3,y-5,7,10);dot(g,'#ff8f2a',x-2,y-3,5,6);
     dot(g,'#fff9a9',x-1,y-2,3,4);dot(g,'#ab6039',x-4,y-5,9,1);dot(g,'#f0bd62',x-1,y-7,3,2);
   }
+  // Reflexos por faixas, em coordenadas da água. A largura da crista muda
+  // com a estação e o desenho de cada lua continua legível sem movimento.
+  const lunarWater={
+    alihana:['#b5faffbf','#efffff','#75e1ff42'],
+    senya:['#ff956da3','#ffd898','#ff6f4036'],
+    nyx:['#b894ffaa','#e7cbff','#6830b04d'],
+    convergencia:['#ffec9bbf','#fffced','#ffcf8142']
+  };
+  const crest=[1,2,3,0],widths=[5,9,11,12,13,13,12,10,7,4];
+  function reflection(g,cam,x,y,t,moon,period){
+    if(x+48<cam.left||x-48>cam.right||y+34<cam.top||y-34>cam.bottom)return;
+    const [paint,rim,halo]=lunarWater[moon];
+    aura(g,x,y,31,halo);
+    const strength=crest[period],phase=Math.floor(t*5)*.24;
+    for(let j=0;j<10;j++){
+      const half=widths[j],u=x+Math.round(Math.sin(phase+j*2)*strength),v=y-10+j*2;
+      const ink=j%3===0?rim:paint;
+      if(moon==='nyx'){
+        dot(g,'#160e35c4',u-half,v,half*2,2);
+        dot(g,ink,u-half,v,j===0||j===9?half*2:2,1);
+        dot(g,ink,u+half-1,v,1,2);
+      }else if(moon==='senya'){
+        dot(g,ink,u-half,v,j<2||j>7?half*2:5,2);
+        dot(g,'#972f4844',u-half+5,v,half+2,1);
+      }else dot(g,ink,u-half,v,half*2,j%3===0?1:2);
+    }
+    for(let j=0;j<10;j++){
+      const dx=(j%2?-1:1)*(17+j*2),k=Math.sin(phase+j*3);
+      const u=x+dx+k*strength,v=y-10+j*3;
+      if(period===3)dot(g,'#c2eaff82',u-2,v+1,8,2);
+      dot(g,paint,u-3,v,6+Math.round(k*2),1);
+      if(j%4===0&&k>.45)star(g,u,v,rim,1);
+    }
+  }
   function landscape(g,s,cam,t,moon,period){
     const south=s.village.farmArea==='south',night=s.hour>=18||s.hour<6;
     const visible=(x,y,pad=55)=>x+pad>cam.left&&x-pad<cam.right&&y+pad>cam.top&&y-pad<cam.bottom;
@@ -145,11 +179,12 @@
           }
         }
       }
-      if(moon==='alihana'||moon==='convergencia'){
+      if(lunarWater[moon]){
+        reflection(g,cam,1226,713,t,moon,period);
         // Fragmentos de luz no canal e no lago, limitados à superfície da água.
         for(let i=0;i<30;i++){
           const x=i<8?730:1123+i*5,y=i<8?499+i*8:709+(i*73)%66;
-          if(visible(x,y))dot(g,'#b0f8ffbb',x+Math.sin(t+i)*2,y,(i<8?2:6)+Math.round(2*Math.sin(t*2+i)),1);
+          if(visible(x,y))dot(g,lunarWater[moon][0],x+Math.sin(t+i)*2,y,(i<8?2:6)+Math.round(2*Math.sin(t*2+i)),1);
         }
       }
     }
@@ -159,10 +194,13 @@
     const rain=weather==='Tempestade'||weather==='Chuva',snow=weather==='Neve';
     const count=weather==='Tempestade'?119:rain||snow?80:moon?44:period===2?25:16;
     const wind=rain?55:snow?12:period===2?16:8;
+    // Partículas próximas acompanham o vento, com paralaxe em relação ao terreno.
+    const drift=rain?.25:snow?.55:.78;
+    const wrap=(v,n)=>v-Math.floor(v/n)*n;
     for(let i=0;i<count;i++){
       const drop=(i*.61803399%1),a=t+i;
-      const x=cam.left+((i*793.11+t*wind+Math.sin(a)*4+10)%cam.width);
-      const y=cam.top+((i*151.57+t*(rain?245:snow?31:12)*(drop+.55))%cam.height);
+      const x=cam.left+wrap(i*793.11+t*wind+Math.sin(a)*4+10-cam.left*drift,cam.width);
+      const y=cam.top+wrap(i*151.57+t*(rain?245:snow?31:12)*(drop+.55)-cam.top*drift,cam.height);
       if(rain){
         dot(g,'#c3e3f673',x,y,1,4);dot(g,'#e2f5fc82',x+1,y+4,1,4);
       }else if(snow){
@@ -174,7 +212,7 @@
         }else dot(g,period===1?'#ffe78ca0':'#ecf7ffbc',x,y,1,2);
       }
       if(!moon||i>31)continue;
-      const py=cam.bottom-((i*137.32+t*(9+drop*14))%cam.height);
+      const py=cam.bottom-wrap(i*137.32+t*(9+drop*14)+cam.top*drift,cam.height);
       if(moon==='senya'||moon==='convergencia'&&i%2){
         dot(g,'#fe622a8c',x,py,2,4);dot(g,'#ffc550',x,py,2,2);
       }else if(moon==='alihana'||moon==='convergencia'){
@@ -410,6 +448,15 @@
     }
     if(s.scene==='town'&&night){
       const x=634*1536/1250,y=359*1024/833;
+      if(lunarWater[moon]){
+        reflection(g,cam,204,812,t,moon,period);
+        // Reflexo fragmentado na água da bacia superior, entre as bicas.
+        const [paint,rim]=lunarWater[moon];
+        for(let j=-2;j<=2;j++){
+          const u=x+j*6+Math.sin(j*3+t*2),v=y-16+2*Math.cos(j);
+          dot(g,paint,u-2,v,5,2);dot(g,rim,u,v,2,1);
+        }
+      }
       if(moon==='alihana'||moon==='convergencia'){
         aura(g,x,y-12,81,'#a1f2ff83');
         for(let j=0;j<12;j++)star(g,x+32*Math.cos(j*.55+t*.19),y-6+14*Math.sin(j*.55+t*.19),'#bdffff',1);

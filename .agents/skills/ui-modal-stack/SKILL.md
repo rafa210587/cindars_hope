@@ -1,9 +1,20 @@
 ---
 name: ui-modal-stack
-description: Implementa e valida UI modal usando o stack do ModalManager, input blocking e comportamento de Esc-close. Use em qualquer tarefa que toque UI modal, inventory screen, shop, equipment, skill tree, pause, death screen ou Anya UI.
+description: Aplica o layout do caderno de Vaalara a painéis do protótipo web. No Unity implementa e valida UI modal usando o stack do ModalManager, input blocking e comportamento de Esc-close. Use em qualquer tarefa que toque UI modal, inventory screen, shop, equipment, skill tree, pause, death screen ou Anya UI.
 ---
 
 # Skill: UI Modal Stack
+
+## Caderno de Vaalara no navegador
+
+Use a ficha, a mochila e os talentos como referência. Em `prototipo/`, compare a tela alvo com a aba Personagem em jogo. Para o navegador use a abertura existente de painéis em app.js. As instruções de ModalManager abaixo são relativas ao Unity.
+
+- Aproveite a moldura de madeira e rebites, o cabeçalho central, o fechar quadrado e o pergaminho de caderno.css. Use os temas e selos de marcas-vaalara.css. Atividades como Fonte, Construções e Remessas compartilham o atributo data-vale da .dialog e caderno-vale.css. Verifique a remoção do tema ao voltar e trocar de painel.
+- Defina o ponto de atenção da página. Use um sprite de jogo em escala inteira quando possível, uma ação principal verde e dourada e detalhes legíveis em pergaminho. Dê ao símbolo do patrono uma função local. Evite reproduzir o mesmo selo gigante na página inteira. Use abas apenas se houver páginas irmãs reais.
+- Preserve o primeiro nó de texto dos botões de ação, seletores, cotação, confirmação, requisitos, foco, Esc e rotas existentes. Para vida, mana e vigor, reutilize HudHeroi.resources, glyph e resourceValue. Não calcule bônus na interface.
+- Compare em 1280 × 800, 360 e 320 px. Verifique números longos, bloqueios, estado disponível, toque, português e inglês, movimento reduzido e rolagem vertical sem corte horizontal. Em PowerShell na raiz, use `$env:PROTO_MARCAS='vale'` e `node prototipo/testes/navegador.cjs` para as páginas rurais. Para testes de transação, execute também os cenários PROTO_MANIFESTO_REMESSAS e PROTO_OBRAS_FAZENDA em processos separados, sem PROTO_MARCAS.
+
+## Unity
 
 Esta skill cobre a implementação e validação de UI modal sobre o stack do `ModalManager`, garantindo input blocking e fechamento por Esc.
 

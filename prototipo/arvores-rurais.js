@@ -142,7 +142,10 @@
     if(apple)Object.assign(apple,{ready,fruit:0,progress:0});
     cache.delete(v);
     const dir=s.x*1500>t.x?-1:1;
-    falls.set(v,{t,dir,start:performance.now()/1000});
+    const start=performance.now()/1000;
+    const active=(falls.get(v)||[]).filter(f=>start-f.start<fallDuration);
+    active.push({t,dir,start,count:quantity??WOOD});
+    falls.set(v,active);
     return reward(s,t.id,t.apple?'apple':/^pinheiro-|^muda-/.test(t.id)?'pine':'',toChest,quantity);
   }
   function chop(s,i,quantity=WOOD){
@@ -254,11 +257,33 @@
   function drawAdult(g,p,atlas){
     if(atlas)g.drawImage(atlas,p.u,p.v,p.w,p.h,-p.cx,p.y-p.pe,p.w,p.h);
   }
+  const fallDuration=1.66;
+  // A entrega já ocorreu na ação. Estas toras não são itens coletáveis.
+  function timber(g,fall,age,px,py){
+    for(let i=0;i<fall.count;i++){
+      const t=age-i*.045;
+      if(t<0||t>.65)continue;
+      const bounce=Math.min(1,t/.29),fly=Math.max(0,(t-.32)/.33)**2;
+      const x=fall.dir*(12+i*12+6*bounce),y=(i%2?4:-4)-13*4*bounce*(1-bounce);
+      g.save();
+      g.translate(Math.round(x+(px-x)*fly),Math.round(y+(py-y)*fly-9*4*fly*(1-fly)));
+      g.rotate(fall.dir*(.6*(1-bounce)-.24));
+      const size=1-fly*.75;g.scale(size,size);g.globalAlpha*=Math.min(1,(1-fly)*3);
+      rect(g,'#341e1a',-7,-3,14,7);rect(g,'#341e1a',-6,-4,12,9);
+      rect(g,'#824023',-6,-2,11,6);rect(g,'#bf6b32',-6,-3,11,4);
+      rect(g,'#f4b654',-5,-3,7,1);rect(g,'#522a1a',-4,1,6,1);
+      rect(g,'#442419',2,-3,5,7);rect(g,'#ffd583',3,-2,3,5);
+      rect(g,'#aa5424',4,-1,1,3);rect(g,'#fff0ac',3,-2,2,1);
+      g.restore();
+    }
+  }
   function falling(g,t,dir,atlas,dt,behind){
-    const motion=dt-.41,u=Math.max(0,Math.min(1,motion/.43)),angle=u*u*1.52;
-    g.save();g.globalAlpha*=Math.min(behind ? .06+u*u : 1,(.94-dt)*4);g.rotate(dir*angle);
-    drawAdult(g,t.p||pieces.porId.get('pinheiro-leste'),atlas);
-    g.restore();
+    const motion=dt-.41,u=Math.max(0,Math.min(1,motion/.43)),angle=u*u*1.52+Math.sin(Math.min(1,u*4)*Math.PI)*.05;
+    if(dt<.94){
+      g.save();g.globalAlpha*=Math.min(behind ? .18+u*1.25 : 1,(.94-dt)*10);g.rotate(dir*angle);
+      drawAdult(g,t.p||pieces.porId.get('pinheiro-leste'),atlas);
+      g.restore();
+    }
     for(let i=0;i<17;i++){
       const leaf=i%3,age=motion-(i%5)*.026;
       if(age<0)continue;
@@ -270,16 +295,18 @@
   }
   function actors(s,cam,get,t){
     if(!s?.village)return [];
-    const list=[],atlas=get('arte/fazenda/pecas.png');
+    const list=[],atlas=get('arte/fazenda/pecas.png'),active=falls.get(s.village);
     for(const a of index(s).all){
       if(a.p&&(a.p.tipo==='toco'||a.stage==='adult'))continue;
       const x=a.x*scale,y=a.y*scale;
       if(x+44<cam.left||x-44>cam.right||y+8<cam.top||y-132>cam.bottom)continue;
       const height=a.stage==='adult'?127:a.stage==='young'?47:21;
-      list.push({x,y,height,draw(g){
+      list.push({x,y,height,canopy:a.stage==='adult'?36:a.stage==='young'?19:0,draw(g){
         g.save();g.translate(x,y);g.scale(scale,scale);g.imageSmoothingEnabled=false;
         g.fillStyle='#1a201957';g.beginPath();g.ellipse(1,1,height>35?15:10,4,0,0,2*Math.PI);g.fill();
-        if(a.stage==='stump')stump(g,a,s.day);
+        if(a.stage==='stump'){
+          if(!active?.some(f=>f.t.id===a.id&&t-f.start<.41))stump(g,a,s.day);
+        }
         else if(a.stage==='adult')drawAdult(g,pieces.porId.get('pinheiro-leste'),atlas);
         else {
           pine(g,a.stage,a.age,t+a.x);
@@ -288,21 +315,22 @@
         g.restore();
       }});
     }
-    const fall=falls.get(s.village);
-    if(fall){
+    if(active&&t-active.at(-1).start>=fallDuration)falls.delete(s.village);
+    else if(active)for(const fall of active){
       const dt=t-fall.start;
-      if(dt>=.94)falls.delete(s.village);
-      else if(dt>=0){
+      if(dt>=0&&dt<fallDuration){
         const x=fall.t.x*scale,y=fall.t.y*scale;
-        list.push({x,y,height:130,draw(g){
+        list.push({x,y,height:130,depthY:dt>.41?y+130:y,draw(g){
           g.save();g.translate(x,y);g.scale(scale,scale);g.imageSmoothingEnabled=false;
-          falling(g,fall.t,fall.dir,atlas,dt,s.y*1000<fall.t.y);g.restore();
+          falling(g,fall.t,fall.dir,atlas,dt,s.y*1000<fall.t.y&&Math.abs(s.x*1500-fall.t.x)<(fall.t.p?.w||72)/2);
+          if(dt>.82)timber(g,fall,dt-.82,s.x*1500-fall.t.x,s.y*1000-fall.t.y-10);
+          g.restore();
         }});
       }
     }
     return list;
   }
-  const api={nights,spark,init,preview,apply,available,chop,blocked,occupied,target,actors,cone,appleSeed,consume,reward,axeCost,destination,fellFromMenu,
+  const api={timber,fallDuration,nights,spark,init,preview,apply,available,chop,blocked,occupied,target,actors,cone,appleSeed,consume,reward,axeCost,destination,fellFromMenu,
     hidden:s=>s?.village?index(s).hidden:undefined,revision:s=>s?.village?index(s).revision:'0'};
   globalThis.ArvoresRurais=api;
   if(typeof module!=='undefined')module.exports=api;

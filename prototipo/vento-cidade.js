@@ -32,7 +32,39 @@
     const fracao=(a,b)=>Math.min(1,Math.max(0,(y-a)/(b-a)||0));
     return galho*fracao(apoio,junta)+(extremo-galho)*fracao(junta,ponta);
   }
-  function desenhar(ctx,p,draw,t,sx,sy,recorte,cam){
+  // Uma pose por planta visível. A câmera desloca o resultado sem recalcular
+  // as três faixas da copa a cada passo. O atlas muda com a estação.
+  const folhas=new Map();
+  let area=0;
+  function desenhar(ctx,p,draw,t,sx,sy,recorte,cam,texture){
+    if(texture&&cam?.scale&&recorte&&perfis[p.tipo]){
+      const k=cam.scale,frame=quadro(p,t);
+      const w=Math.ceil((p.w+6)*sx*k),h=Math.ceil(p.h*sy*k);
+      if(w*h<180000){
+        let entry=folhas.get(p);
+        if(entry)folhas.delete(p);
+        if(!entry||entry.canvas.width!==w||entry.canvas.height!==h){
+          if(entry)area-=entry.canvas.width*entry.canvas.height;
+          while(area+w*h>4000000){
+            const first=folhas.keys().next().value,c=folhas.get(first).canvas;
+            area-=c.width*c.height;folhas.delete(first);
+          }
+          const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+          entry={canvas};area+=w*h;
+        }
+        folhas.set(p,entry);
+        const left=(p.x-3)*sx,top=p.y*sy;
+        if(entry.frame!==frame||entry.texture!==texture||entry.k!==k||entry.top!==top||entry.left!==left){
+          const g=entry.canvas.getContext('2d');
+          g.resetTransform();g.clearRect(0,0,w,h);g.imageSmoothingEnabled=false;
+          g.setTransform(k,0,0,k,-left*k,-top*k);
+          desenhar(g,p,draw,t,sx,sy,recorte,{scale:k,left,top});
+          Object.assign(entry,{frame,texture,k,top,left});
+        }
+        ctx.drawImage(entry.canvas,left,top,w/k,h/k);
+        return true;
+      }
+    }
     if(!perfis[p.tipo])return false;
     const q=pose(p,t),pendente=q.pendente;
     const x=p.x*sx,y=p.y*sy,w=p.w*sx,h=p.h*sy;

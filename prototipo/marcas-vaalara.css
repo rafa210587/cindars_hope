@@ -1,0 +1,67 @@
+/* Os títulos de navegação mantêm o texto e a área de clique originais. */
+#shade:is([data-panel=character],[data-panel=reset],[data-panel=domestic],[data-panel=shrine],[data-panel=corpse],[data-panel=intro],[data-panel=well],[data-panel=bed],[data-panel=marks]){--vaalara-indent:44px;--vaalara-seal:url(arte/selo-anya.svg);--vaalara-metal:#70d6d0;--vaalara-ink:#1c4045}
+#shade:is([data-panel=market],[data-panel=inventory],[data-panel=chest],[data-panel=wanderingMerchant],[data-panel=caveChest],[data-panel=bagDiscard]){--vaalara-indent:44px;--vaalara-seal:url(arte/selo-finan.svg);--vaalara-metal:#f9c364;--vaalara-ink:#553627}
+#shade:is([data-panel=industry],[data-panel=animation],[data-panel=system],[data-panel=irrigation],[data-panel=move],[data-panel=buildings],[data-panel=projects],[data-panel=workshop],[data-panel=pocket],[data-panel=tools],[data-panel=mine]){--vaalara-indent:44px;--vaalara-seal:url(arte/selo-thoren.svg);--vaalara-metal:#f89b64;--vaalara-ink:#522b2c}
+#shade:is([data-panel=controls],[data-panel=quests],[data-panel=doors],[data-panel=residents],[data-panel=history],[data-panel=services],[data-panel=menu],[data-panel=interior]){--vaalara-indent:44px;--vaalara-seal:url(arte/selo-kanthor.svg);--vaalara-metal:#92bfcf;--vaalara-ink:#233449}
+#shade:is([data-panel=hay],[data-panel=crops],[data-panel=care],[data-panel=home],[data-panel=animals],[data-panel=plots],[data-panel=festival],[data-panel=greenhouse],[data-panel=farmhouse],[data-panel=visitors],[data-panel=coop],[data-panel=barn],[data-panel=cheese],[data-panel=wine]){--vaalara-indent:44px;--vaalara-seal:url(arte/selo-thandra.svg);--vaalara-metal:#e6c268;--vaalara-ink:#38432c}
+#shade:is([data-panel=pond],[data-panel=orchard],[data-panel=south],[data-panel=decor],[data-panel=training],[data-panel=forest],[data-panel=travel],[data-panel=water],[data-panel=companions],[data-panel=bestiary]){--vaalara-indent:44px;--vaalara-seal:url(arte/selo-tandra.svg);--vaalara-metal:#b8d784;--vaalara-ink:#233d36}
+#shade:is([data-panel=notes],[data-panel=catalog],[data-panel=shipping],[data-panel=ruralOrders],[data-panel=farmLetter]){--vaalara-indent:44px;--vaalara-seal:url(arte/selo-merithus.svg);--vaalara-metal:#ed996b;--vaalara-ink:#502438}
+#shade:is([data-panel=battle],[data-panel=descent],[data-panel=ascent],[data-panel=powers]){--vaalara-indent:44px;--vaalara-seal:url(arte/selo-kaand.svg);--vaalara-metal:#eb8266;--vaalara-ink:#4c2231}
+#shade:is([data-panel=lunar],[data-panel=reference],[data-panel=skills],[data-panel=calendar],[data-panel=jump]){--vaalara-indent:44px;--vaalara-seal:url(arte/selo-luas.svg);--vaalara-metal:#cab2ed;--vaalara-ink:#3b2a50}
+#shade .dialog>header>div{min-width:0}
+#shade .dialog:not(:has(.folio-tabs),[data-vale])>header{
+ background:linear-gradient(110deg,var(--vaalara-ink,#263833),#201b29 85%);
+ border-bottom:2px solid var(--vaalara-metal,#bb9357);color:#fff1cc
+}
+#shade .dialog:not(:has(.folio-tabs),[data-vale])>header>div{
+ background:var(--vaalara-seal,none) left center / 34px 34px no-repeat;
+ padding-left:var(--vaalara-indent,0px);min-height:36px;align-content:center
+}
+#shade .dialog:not(:has(.folio-tabs),[data-vale]) #panelTag{color:var(--vaalara-metal,#edc377)}
+#shade .dialog:not(:has(.folio-tabs),[data-vale]) #panelTitle{color:#fff2d1;overflow-wrap:anywhere}
+#shade:is([data-panel=inventory],[data-panel=character],[data-panel=skills]) .dialog>header{
+ background:linear-gradient(90deg,#271b26,var(--vaalara-ink) 42% 58%,#271b26);
+ border-bottom:2px solid var(--vaalara-metal)
+}
+#shade:is([data-panel=character],[data-panel=inventory]) .dialog:has(.folio-tabs) #panelTitle:before,
+#shade:is([data-panel=character],[data-panel=inventory]) .dialog:has(.folio-tabs) #panelTitle:after{
+ background:var(--vaalara-seal) right center/38px 38px no-repeat,url(arte/ramo-caderno.svg) left center/99px auto no-repeat
+}
+#shade[data-panel=character] .char-standing h3{color:#b0f7eb}
+#shade[data-panel=inventory] .bag-slots{border-top-color:#e1ad50}
+#shade[data-panel=quests] .dialog,#shade[data-panel=history] .dialog{background:linear-gradient(110deg,#1e2c39,#1d202a)}
+#shade[data-panel=corpse] .dialog{background:radial-gradient(ellipse at bottom,#1f4a51,#181c29 78%)}
+#shade[data-panel=workshop] .dialog{background:repeating-linear-gradient(0deg,#caaa6a08 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#caaa6a08 0 1px,#1b292f 1px 24px)}
+#shade[data-panel=calendar] .dialog{background:radial-gradient(ellipse at top,#3d304e,#1e1e2b 70%)}
+#title .eyebrow i{width:62px;height:22px;background:url(arte/ramo-caderno.svg) center/contain no-repeat}
+#title .eyebrow i:last-child{transform:scaleX(-1)}
+#title .title-content h1 em{position:relative}
+#title .title-content h1 em:after{
+ content:"";position:absolute;left:110%;top:26%;width:.68em;height:.88em;
+ background:url(arte/selo-anya.svg) center top/100% auto no-repeat,linear-gradient(#61e5de,#4b929e) 50% 84%/68% 3px no-repeat,linear-gradient(#74b6c3,#43848b) 50% 93%/34% 2px no-repeat;
+ filter:drop-shadow(0 0 12px #46e9ea4d)
+}
+@media(prefers-reduced-motion:no-preference){
+ #title .title-content h1 em:after{animation:eco-fonte 4s steps(6) infinite}
+ @keyframes eco-fonte{50%{transform:translateY(-3px);opacity:.8}}
+}
+@media(max-width:760px){
+ #shade:is([data-panel=character],[data-panel=inventory]) .dialog:has(.folio-tabs) #panelTitle:before,
+ #shade:is([data-panel=character],[data-panel=inventory]) .dialog:has(.folio-tabs) #panelTitle:after{background:var(--vaalara-seal) center/28px 28px no-repeat}
+ #shade .dialog:not(:has(.folio-tabs),[data-vale])>header>div{background-size:26px 26px;padding-left:min(32px,var(--vaalara-indent,0px))}
+}
+
+.lunar-almanac{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;list-style:none;margin:0 0 14px;padding:0}
+.lunar-almanac li{text-align:center;background:#1f1b30;border:1px solid #625072;padding:8px 1px;color:#e9dbf4;border-radius:4px;font-size:.82rem}
+.lunar-almanac i{display:block;width:34px;height:34px;margin:0 auto 6px;background:radial-gradient(circle,#fffdee 15%,#bbdbe6 60%,transparent 64%);filter:drop-shadow(0 0 6px #96d7f43b)}
+.lunar-almanac b{display:block;color:#fbd493}
+.lunar-almanac [data-moon=senya] i{background:radial-gradient(circle at 70% 36%,#201b31 46%,transparent 49%),radial-gradient(circle,#f37b60 60%,transparent 63%)}
+.lunar-almanac [data-moon=nyx] i{background:radial-gradient(circle at center,#100e22 50%,#8463bb 54%,#d3aaff 59%,transparent 64%)}
+.lunar-almanac [data-moon=convergencia] i{background:url(arte/selo-luas.svg) center/contain no-repeat}
+.lunar-almanac .past-peak i{opacity:.5}
+.lunar-almanac [aria-current=date]{border-color:#ffdb79;background:#553d46;box-shadow:inset 0 -3px #ffdb79}
+#shade[data-panel=corpse] #panelBody:before{content:'';display:block;height:54px;background:url(arte/selo-anya.svg) center/48px no-repeat;filter:drop-shadow(0 4px 9px #61e5de80)}
+@media(prefers-reduced-motion:no-preference){
+ #shade[data-panel=corpse] #panelBody:before{animation:eco-fonte 3s steps(6) infinite}
+}
+@media(max-width:520px){.lunar-almanac{grid-template-columns:repeat(2,1fr)}.lunar-almanac i{float:left;margin:0 1px 0 5px;width:26px}}

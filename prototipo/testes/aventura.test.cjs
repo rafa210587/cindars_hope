@@ -251,13 +251,27 @@ test('escolhaFinalRespeitaFragmentos',()=>{
 });
 test('campanhaComTodosOsFragmentosEAtoFinal',()=>{
   const s=game();
+  const forge=require('../equipamento-jogo');
   for(let floor=1;floor<=101;floor++){
     assert.equal(s.adv.floor,floor);
     for(let boss;(boss=av.view(s).enemies.find(x=>x.boss));){
       // A bancada de marcos abstrai os combates comuns. A jornada mede o XP sem concessões.
       while(s.level<av.recommendedLevel(floor))av.rewardXp(s,av.nextXp(s.level)-s.xp);
       s.adv.durability.weapon_sword_iron=d.weapons.weapon_sword_iron.durability;
+      // A bancada mantém a espada inicial, pagando reforços com o saldo obtido
+      // e respeitando o minério e a profundidade de cada marco.
+      for(let n=0;n<10;n++){
+        const offer=forge.quote(s,'weapon_sword_iron','plus');
+        if(offer.disabled)break;
+        const before=s.gold;
+        forge.act(s,offer.id);
+        assert.equal(s.gold,before-offer.price);
+      }
       while(enabled(s,'character','av:attribute:strength'))av.act(s,'av:attribute:strength');
+      for(const id of ['melee_iron_grip','magic_mana_well','magic_arcane_edge','magic_arcane_bolt_mastery']){
+        av.act(s,'av:node:'+id);
+        for(let n=0;n<3&&enabled(s,'skills','av:buy:'+id);n++)av.act(s,'av:buy:'+id);
+      }
       s.adv.grace=s.adv.clock+60;
       av.act(s,'av:target:'+boss.id);
       const geometry=require('../piso-caverna.js'),nodes=s.adv.visited[s.adv.run+'-'+floor].nodes;
@@ -267,6 +281,7 @@ test('campanhaComTodosOsFragmentosEAtoFinal',()=>{
         const approach=points.find(p=>geometry.clear(p.x,p.y,nodes)&&geometry.separado(p,target)&&av.sight(s,p,target));
         assert.ok(approach,'posição de combate no andar '+floor);Object.assign(s,approach);
         if(s.energy<15)av.act(s,'av:breathe');
+        if(floor===101&&enabled(s,'battle','av:magic'))av.act(s,'av:magic');
         av.act(s,'av:heavy');av.tick(s,.25);av.tick(s,.25);av.tick(s,.25);
       }
       assert.ok(!av.view(s).enemies.some(x=>x.id===boss.id),'guardião do andar '+floor);

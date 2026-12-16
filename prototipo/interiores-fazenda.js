@@ -55,10 +55,19 @@
     faixa(g,'#372419',centro-25,base-23,50,22);
     faixa(g,cor,centro-24,base-22,48,20);
     for(const dx of [-22,20])faixa(g,'#e9c787',centro+dx,base-22,2,20);
-    for(let i=-16;i<=16;i+=8){
-      faixa(g,'#e2bd75',centro+i-2,base-13,5,2);
-      faixa(g,'#e2bd75',centro+i,base-15,1,6);
+    // A tapeçaria da entrada reproduz a figura da placa externa. Duas
+    // espigas de Thandra em ponto cruz ladeiam a figura de cada ofício.
+    for(const dx of [-14,14]){
+      faixa(g,'#e2bd75',centro+dx,base-18,1,13);
+      for(let i=0;i<3;i++)for(const dir of [-1,1]){
+        const u=centro+dx+dir*2,v=base-18+i*3;
+        faixa(g,'#aa7230',u-1,v+1,3,2);
+        faixa(g,'#ffe3a0',u-1,v,3,1);
+        faixa(g,'#e2bd75',u-dir,v+1,1,1);
+      }
     }
+    const obra=globalThis.ObrasRurais;
+    if(obra?.plans?.[p.id])obra.icon(g,p.id,centro-6,base-18);
   }
   function estrutura(g,p){
     const w=p.largura,h=p.profundidade;

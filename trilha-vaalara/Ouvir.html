@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De volta a Vaalara · Escuta guiada</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1060px;background:#101e21;color:#faf1d7;font:16px/1.5 system-ui}h1,h2{font:normal clamp(32px,5vw,58px) Georgia;margin:8px 0 20px}h2{font-size:clamp(21px,3vw,34px);margin:6px 0}small,b{font:600 13px monospace;letter-spacing:1px;color:#edbc77}p,span{color:#c6dbd2}p{margin:7px 0 16px}section{position:sticky;top:0;background:linear-gradient(120deg,#193535,#213338);padding:20px;border:1px solid #507066;border-radius:16px;z-index:1;box-shadow:0 10px 24px #101e2188}audio{width:100%;height:40px}button{font:inherit;color:inherit;border:1px solid #405951;border-radius:9px;padding:10px 14px;background:#182b2d;cursor:pointer;text-align:left}button:hover,button:focus-visible{border-color:#edbc77}button[aria-pressed=true]{background:#eac489;color:#142124}button[aria-pressed=true] span{color:#374c47}nav,main,footer{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}main button{min-height:90px}span{display:block;font-size:13px}a{color:#edbc77}footer{align-items:center}footer a{margin-left:auto}@media(max-width:550px){section{padding:12px}p,button{font-size:14px}footer{margin:6px 0}footer button{padding:5px}footer a{font-size:13px}}
+</style>
+<small>CINDAR’S HOPE &nbsp; / &nbsp; ESCUTA GUIADA</small>
+<h1>De volta a Vaalara</h1>
+<nav><button id="compare">Comparar estações · 1min21s</button><button id="short">Seleção · 18min40s</button><button id="full">Álbum · 1 h 58 min</button></nav>
+<section>
+<div aria-live="polite"><b></b><h2></h2><p></p></div>
+<audio controls preload="metadata"></audio>
+<footer><button id="prev">← Anterior</button><button id="next">Próxima →</button><a download>Baixar faixa longa</a></footer>
+</section>
+<p><a href="Outono-e-Inverno.mp3">Primavera, outono e inverno · 1min50s</a> — Fazenda primeiro, cidade a partir de 1min09s.</p>
+<p><a href="Inverno-Comparacao.mp3">Inverno com e sem vento · 1min04s</a> — Fazenda em 0:00 e cidade em 0:32. Em cada par, o vento entra na segunda versão.</p><main></main>
+<p>Arranjos de demonstração · As cenas indicam onde cada tema foi pensado para tocar.</p>
+<script src="guia.js"></script>
+<script>
+const $=q=>document.querySelector(q),audio=$('audio')
+let mode='Vaalara',now=0
+const size=()=>mode==='compare'?8:lista.length
+const clock=t=>Math.floor(Math.round(t)/60)+':'+String(Math.round(t)%60).padStart(2,'0')
+const buttons=lista.map((t,i)=>{
+ const btn=document.createElement('button')
+ btn.onclick=()=>go(i)
+ $('main').append(btn)
+ return btn
+})
+function draw(){
+ const f=lista[now]
+ $('b').textContent=(now+1)+' / '+size()+'  ·  '+f.where+'  ·  '+f.bpm+' BPM'
+ $('h2').textContent=f.title.split(' · ')[0]
+ $('p').textContent=f.note
+ $('a').href=f.long
+ $('#prev').disabled=now===0
+ $('#next').disabled=now===size()-1
+ buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===now))
+}
+function go(i){
+ now=i
+ audio.currentTime=lista[i][mode]
+ draw()
+ audio.play()
+}
+function load(m){
+ const resume=!audio.paused
+ mode=m
+ if(now>=size())now=0
+ audio.src=m==='compare'?'Estacoes.mp3':m+'.mp3'
+ $('#compare').setAttribute('aria-pressed',m==='compare')
+ audio.currentTime=lista[now][mode]
+ $('#short').setAttribute('aria-pressed',m==='Selecao')
+ $('#full').setAttribute('aria-pressed',m==='Vaalara')
+ buttons.forEach((btn,i)=>{
+ const t=lista[i]
+ btn.hidden=i>=size()
+ if(btn.hidden)return
+ btn.textContent=t.where
+ const line=document.createElement('span')
+ line.textContent=(m==='compare'?clock(t.compare)+' · '+t.bpm+' BPM':t[mode+'Time'])+' · '+t.title.split(' · ')[0]
+ btn.append(line)
+ })
+ draw()
+ if(resume)audio.play()
+}
+audio.ontimeupdate=()=>{
+ if(!audio.readyState||audio.seeking)return
+ const i=lista.findLastIndex(t=>t[mode]<=audio.currentTime+.001)
+ if(i>=0&&i!==now){now=i;draw()}
+}
+$('#compare').onclick=()=>load('compare')
+$('#short').onclick=()=>load('Selecao')
+$('#full').onclick=()=>load('Vaalara')
+$('#prev').onclick=()=>go(now-1)
+$('#next').onclick=()=>go(now+1)
+window.onhashchange=()=>load(location.hash==='#estacoes'?'compare':'Vaalara')
+window.onhashchange()
+</script></html>

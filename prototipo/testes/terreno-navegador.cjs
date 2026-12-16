@@ -2,7 +2,8 @@
 module.exports=async function({load,viewport,evaluate,press,click,label,until,capture,stored,sleep,c,assert,errors,fs,path,out}){
   const read=()=>stored('teste');
   let server;
-  const video=process.env.PROTO_GRAVAR_TERRENO==='1';
+  const gestures=process.env.PROTO_GESTOS_VALE==='1';
+  const video=gestures||process.env.PROTO_GRAVAR_TERRENO==='1';
   if(video)({server,load}=await require('./origem-fazenda.cjs')(c,until));
   async function startClip(){
     if(!video)return;
@@ -50,6 +51,52 @@ module.exports=async function({load,viewport,evaluate,press,click,label,until,ca
     await select(tool);console.log(tool,await evaluate('document.querySelector(".rural-tip span").textContent'));
     await press('e','KeyE');if(shot){await sleep(130);await capture('terreno-'+shot);}
     await sleep(920);
+  }
+  if(gestures){
+    async function sample(name,delays){
+      const data=await evaluate(`new Promise(done=>{
+        const cv=document.createElement('canvas'),world=document.querySelector('#world'),g=cv.getContext('2d');
+        const times=${JSON.stringify(delays)},begin=performance.now();
+        cv.width=960;cv.height=480;
+        let i=0;
+        function frame(now){
+          if(now-begin>=times[i]){
+            const w=world.width*.30,h=w*.75;
+            g.drawImage(world,(world.width-w)/2,(world.height-h)/2,w,h,i%3*320,Math.floor(i/3)*240,320,240);
+            i++;
+          }
+          if(i<times.length)requestAnimationFrame(frame);
+          else done(cv.toDataURL('image/png').split(',')[1]);
+        }
+        requestAnimationFrame(frame);
+      })`);
+      fs.writeFileSync(path.join(out,'terreno-'+name+'.png'),Buffer.from(data,'base64'));
+    }
+    await scene(428,440);await select('axe');
+    await evaluate(`(()=>{const draw=FazendaComponentes.atores;
+      FazendaComponentes.atores=(cam,...args)=>{window.camTest=cam;return draw(cam,...args);};
+    })()`);
+    await startClip();await sleep(330);
+    const trunk=await evaluate(`(()=>{const cam=camTest,c=document.querySelector('#world'),r=c.getBoundingClientRect();
+      return {x:r.left+(451*1.024-cam.left)*cam.scale*r.width/c.width,y:r.top+(440*1.024-cam.top)*cam.scale*r.height/c.height}})()`);
+    for(const type of ['mousePressed','mouseReleased'])await c('Input.dispatchMouseEvent',{type,...trunk,button:'left',clickCount:1});
+    await sample('toras',[160,395,690,881,1100,1740]);await sleep(300);
+    await endClip('toras');assert.equal((await read()).bag.item_material_wood,4);
+    await scene(1050,360);
+    await evaluate(`(()=>{
+      const draw=FazendaComponentes.atores;
+      FazendaComponentes.atores=(cam,...args)=>{
+        window.camTest=cam;
+        const actors=draw(cam,...args);window.intact=actors.some(a=>a.componentId==='vaso-agua');return actors;
+      };
+    })()`);
+    await until('window.intact');
+    const point=await evaluate(`(()=>{const cam=camTest,c=document.querySelector('#world'),r=c.getBoundingClientRect();
+      return {x:r.left+(1098*1.024-cam.left)*cam.scale*r.width/c.width,y:r.top+(319*1.024-cam.top)*cam.scale*r.height/c.height}})()`);
+    await startClip();await sleep(300);
+    for(const type of ['mousePressed','mouseReleased'])await c('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1});
+    await until('!intact');await sample('vaso',[0,65,165,295,445,850]);await sleep(210);await endClip('vaso');
+    assert.deepEqual(errors,[]);return;
   }
   if(process.env.PROTO_ESTUFA_AMPLA){
     const setup=`v.homesBuilt.push('greenhouse');v.buildingLevels.greenhouse=3;v.water=0;

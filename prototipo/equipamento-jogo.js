@@ -48,18 +48,28 @@
     return models.get(entry.weapon||(base==='item_shop_armor_leather'?'item_armor_light_leather':base));
   }
   const name=id=>model(id)?.name||'';
-  const empty=Object.freeze({rank:0,element:'none',runes:Object.freeze([]),level:0});
+  // A têmpera é vinculada à campanha. O recorde de exploração já persiste
+  // entre expedições. Derivar o saldo evita duplicar minério em revisitas.
+  const requiredFloor=[0,1,1,16,31,31,46,61,61,76,91];
+  const reinforcementPrice=[0,10,15,50,80,120,175,245,330,430,550];
+  function temper(a){
+    const depth=Number.isInteger(a.deepestXpFloor)?Math.min(a.deepestXpFloor,101):0;
+    const used=Object.values(a.upgrades||{}).reduce((n,v)=>n+Math.max(0,v.rank-2),0);
+    return {depth,ore:Math.max(0,depth-15-used)};
+  }
+  const enchantment=v=>cost(v)-v.rank;
+  const empty=Object.freeze({rank:0,element:'none',runes:Object.freeze([]),level:0,enchantment:0});
   function read(a,id){
     const v=a?.upgrades?.[model(id)?.id];
-    return v?{rank:v.rank,element:v.element,runes:[...v.runes],level:cost(v)}:empty;
+    return v?{rank:v.rank,element:v.element,runes:[...v.runes],level:v.rank,enchantment:enchantment(v)}:empty;
   }
   function valid(a){
     if(a.dye!=null&&(typeof a.dye!=='string'||a.dye!==''&&!has(dyes,a.dye)))return false;
     if(a.upgrades==null)return true;
     return typeof a.upgrades==='object'&&!Array.isArray(a.upgrades)&&entries(a.upgrades).every(([id,v])=>
-      models.has(id)&&v&&Object.keys(v).length===3&&Number.isInteger(v.rank)&&v.rank>=0&&
+      models.has(id)&&v&&Object.keys(v).length===3&&Number.isInteger(v.rank)&&v.rank>=0&&v.rank<=10&&
       typeof v.element==='string'&&has(elements,v.element)&&Array.isArray(v.runes)&&
-      v.runes.every(r=>typeof r==='string'&&has(mods,r))&&new Set(v.runes).size===v.runes.length&&cost(v)<=10);
+      v.runes.every(r=>typeof r==='string'&&has(mods,r))&&new Set(v.runes).size===v.runes.length&&enchantment(v)<=10);
   }
   function owns(s,key){
     return has(s.adv.durability||{},key)||Object.values(s.adv.worn||{}).some(id=>model(id)?.id===key)||
@@ -70,13 +80,21 @@
   function quote(s,id,cmd){
     const a=s.adv,m=model(id),current=read(a,id),next={...current};
     const weapon=m?.group==='weapons';
-    let group,label,detail,base=current.level,active=false,color;
+    let group,label,detail,base=current.enchantment,active=false,color;
     let disabled=!m||!a||a.dead||!owns(s,m.id)?'Equipamento indisponível':'';
     if(cmd==='plus'||cmd==='minus'){
       group='rank';next.rank+=cmd==='plus'?1:-1;
       label=cmd==='plus'?'Reforçar +1':'Remover reforço';
       detail=(cmd==='plus'?'+':'−')+'3% de '+(weapon?'dano':m?.group==='shield'?'bloqueio':m?.effect?.toLowerCase()||'defesa');
       if(next.rank<0)disabled='Sem reforço para remover';
+      if(next.rank>10)disabled='Limite de +10';
+      if(cmd==='plus'&&next.rank>=3&&!disabled){
+        const {depth,ore}=temper(a),required=requiredFloor[next.rank];
+        detail+=' · 1 minério de têmpera';
+        if(depth<required)disabled='Alcance o andar '+required;
+        else if(!ore)disabled='Explore um novo andar ou remova um reforço acima de +2';
+      }
+      if(cmd==='minus'&&current.rank>2)detail+=' · libera 1 minério de têmpera';
     }else if(has(elements,cmd)){
       group='element';label=elements[cmd];active=current.element===cmd;
       base-=elementCost[current.element];next.element=cmd;
@@ -95,9 +113,10 @@
       group='dye';[label,color]=dyes[cmd];detail='Cor da roupa · grátis';active=(a.dye||'default')===cmd;
       if(active)disabled='Cor atual';
     }else return {disabled:'Opção de melhoria inválida'};
-    next.level=cost(next);
-    const price=Math.max(0,total(next.level)-total(base));
-    if(next.level>10)disabled='Limite de +10';
+    next.level=next.rank;
+    next.enchantment=enchantment(next);
+    const price=cmd==='plus'?(reinforcementPrice[next.rank]||0):Math.max(0,total(next.enchantment)-total(base));
+    if(next.enchantment>10)disabled='Limite de 10 pontos de encantamento';
     if(!disabled&&price>s.gold)disabled='Ouro insuficiente';
     return {id:'forge:'+id+':'+cmd,cmd,group,label,detail,disabled,active,color,price,next};
   }
@@ -138,14 +157,14 @@
     if(q.group==='dye'){a.dye=q.cmd==='default'?'':q.cmd;return 'Cor da roupa · '+q.label;}
     const {rank,element,runes,level}=q.next,key=model(id).id;
     a.upgrades??={};
-    if(level)a.upgrades[key]={rank,element,runes};
+    if(rank||q.next.enchantment)a.upgrades[key]={rank,element,runes};
     else delete a.upgrades[key];
     s.gold-=q.price;
     const limits=globalThis.Aventura?.limits(s);
     if(limits)for(const k of ['hp','energy','mana'])s[k]=Math.min(s[k],limits[k]);
     return name(id)+' +'+level+' · '+q.label+(q.price?' · −'+q.price+' moedas':'');
   }
-  const api={install,read,valid,model,name,quote,options,shop,act,cost};
+  const api={install,read,valid,model,name,quote,options,shop,act,cost,temper};
   globalThis.ForjaJogo=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

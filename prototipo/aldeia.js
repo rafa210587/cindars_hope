@@ -47,7 +47,7 @@
     ['lunar_orchid','Orquídea lunar',36,225,6,1,[1,2]],
     ['sunbell','Sineta solar',8,18,4,2,[0,1]],['veil_iris','Íris do Véu',12,24,5,2,[2]],['frost_turnip','Nabo de geada',10,18,6,2,[3]],
     ['wheat','Trigo',5,12,3,2,[0,1]],['carrot','Cenoura',6,16,4,2,[0,2]],
-    ['moonbean','Feijão-lua',10,24,4,2,[0,2]],['sunpepper','Pimenta solar',12,30,4,2,[1],3],
+    ['moonbean','Feijão-lua',10,24,4,2,[0,2]],['sunpepper','Pimenta solar',12,21,4,2,[1],3],
     ['crystal_berry','Baga de cristal',18,48,5,1,[0],4],['starroot','Raiz estelar',15,38,6,2,[2]],
     ['alihana_tear','Lágrima de Alihana',25,70,8,2,[0]],['senya_pepper','Pimenta de Senya',22,60,7,2,[1],4],
     ['shadowroot','Raiz sombria',20,55,7,2,[2]],['thandra_wheat','Trigo de Thandra',14,24,5,3,[0,1]],
@@ -120,7 +120,7 @@
     ['recipe_unlock_bomb_shock','Raio',4],['recipe_unlock_bomb_toxic','Veneno',5]
   ];
   const labels = {item_seed_wheat:'Semente de trigo',item_seed_carrot:'Semente de cenoura',item_crop_wheat:'Trigo',item_crop_carrot:'Cenoura',item_material_wood:'Madeira',item_material_stone:'Pedra',item_material_water:'Água',fertilizer_simple:'Adubo simples',item_animal_feed:'Ração',item_material_processed_wood:'Madeira beneficiada',item_consumable_food_bread:'Pão',item_consumable_repair_kit_basic:'Kit de reparo',item_consumable_potion_hp_small:'Poção de vida',item_animal_goat_milk:'Leite de cabra',item_animal_chicken_egg:'Ovo',item_animal_cow_milk:'Leite de vaca',item_fish_common:'Peixe comum'};
-  const homeNames = {AlchemyLab:'Laboratório de alquimia',AnimalYard:'Curral da cidade',Archive:'Arquivo de Thalindra',Bakery:'Padaria',Blacksmith:'Ferraria',CarvalhoTorto:'Carvalho Torto',Chamber:'Câmara do conselho',Dagna:'Casa de Dagna',Fishery:'Peixaria',GateKeeper:'Posto do Guardião',Inn:'Estalagem Panela-Funda',Manor:'Solar',MarketHall:'Mercado coberto',Pip:'Casa de Pip',Prison:'Prisão',Registry:'Cartório',Residential_1:'Casa de Sylveth',Residential_2:'Armazém de Renko',Residential_3:'Casa de Mirela',Residential_4:'Casa de Savra',Tannery:'Curtume',Temple:'Templo da Fonte',Tovin:'Casa de Tovin',Workshop:'Oficina'};
+  const homeNames = {AlchemyLab:'Laboratório de alquimia',AnimalYard:'Curral da cidade',Archive:'Arquivo de Thalindra',Bakery:'Padaria',Blacksmith:'Ferraria',CarvalhoTorto:'Carvalho Torto',Chamber:'Câmara do conselho',Dagna:'Casa de Dagna',Fishery:'Peixaria',GateKeeper:'Posto do Guardião',Inn:'Estalagem Panela-Funda',Manor:'Solar',MarketHall:'Mercado coberto',Pip:'Casa de Pip',Prison:'Prisão',Registry:'Cartório',Residential_1:'Casa de Sylveth',Residential_2:'Armazém de Renko',Residential_3:'Casa de Mirela',Residential_4:'Casa de Savra',Tannery:'Curtume',Temple:'Templo de Kanthor',Tovin:'Casa de Tovin',Workshop:'Oficina'};
   const districts = {
     central_plaza:['Praça central','Archive','Inn','Manor'],market_west:['Mercado oeste','MarketHall','Residential_2','Bakery','Tovin','Blacksmith'],
     residential_east:['Residências do leste','CarvalhoTorto','Dagna','Pip','Residential_1','Residential_3','Residential_4'],
@@ -581,7 +581,7 @@
     delete s.village.restedUntilSleep;if(s.adv){
       globalThis.Aventura?.clearSpellBarrier(s.adv);s.adv.wandCharges={};
       if(bonus(s,'RelicMonthlyCalendarReveal'))s.village.dreamMonth=Math.floor((s.day-1)/28);
-    }globalThis.Mochila?.updateMeals?.(s);Object.assign(s,vitalLimits(s));return 'Dia '+s.day+' · Você descansou.'+news+' '+(rural().get('nyx')?.report(s)||'')+' '+rural().get('care').warning(s.village)+(s.village.lastReceipt?' A remessa rendeu '+s.village.lastReceipt+' ouro.':'')+(maintenance?' Manutenção dos abrigos · −'+maintenance+' ouro.':'');}
+    }globalThis.Mochila?.updateMeals?.(s);Object.assign(s,vitalLimits(s));return 'Dia '+s.day+' · Você descansou.'+news+' '+(rural().get('nyx')?.report(s)||'')+' '+rural().get('care').warning(s.village)+(s.village.lastReceipt?' A remessa rendeu '+s.village.lastReceipt+' ouro.':'')+(maintenance?' Manutenção da fazenda · −'+maintenance+' ouro.':'');}
   const routines=globalThis.RotinasCidade||require('./rotinas-cidade.js');
   const nightNpc=routines.night;
   const open=routines.open;
@@ -1802,7 +1802,7 @@
   const outsideOrdinaryTrade=new Set(['item_agua_viva','item_consumable_agua_viva','item_goddess_tear','item_fruto_mana','item_blackstone_corrupted_shard']);
   const protectedItem=id=>outsideOrdinaryTrade.has(id)||Object.hasOwn(keepsakes,id)||id.startsWith('item_quest_')||id.startsWith('item_key_');
   const basePrice=id=>id===feed?1:id===water||protectedItem(id)?0:(D.items[id]?.value||standardValues[id]||1);
-  const roomMap={shop:'Loja',bedroom:'Quarto particular',reception:'Recepção',chapel:'Capela',forge:'Forja',service:'Área de serviço',lab:'Laboratório',research:'Pesquisa',archive:'Arquivo',library:'Biblioteca',office:'Escritório',cell_01:'Cela 1',cell_02:'Cela 2',salon:'Salão público',kitchen:'Cozinha',bath:'Banho',corridor:'Corredor',pantry:'Despensa',entrance:'Entrada',visiting:'Sala de visitas',domestic:'Sala da família',workbench:'Bancada',display:'Mostruário',stock:'Estoque',equipment:'Equipamento'};
+  const roomMap={sacristy:'Sacristia',vestibule:'Vestíbulo',consultation:'Atendimento',nave:'Nave central',shop:'Loja',bedroom:'Quarto particular',reception:'Recepção',chapel:'Capela',forge:'Forja',service:'Área de serviço',lab:'Laboratório',research:'Pesquisa',archive:'Arquivo',library:'Biblioteca',office:'Escritório',cell_01:'Cela 1',cell_02:'Cela 2',salon:'Salão público',kitchen:'Cozinha',bath:'Banho',corridor:'Corredor',pantry:'Despensa',entrance:'Entrada',visiting:'Sala de visitas',domestic:'Sala da família',workbench:'Bancada',display:'Mostruário',stock:'Estoque',equipment:'Equipamento'};
   const roomName=id=>roomMap[id]||id.replace(/_bedroom$/,' · quarto').replace('guest_','Quarto de hóspedes ').replaceAll('_',' ');
   function info(s,area){
     if(Object.hasOwn(rural().modules,area))return rural().get(area).info?.(s)||[];

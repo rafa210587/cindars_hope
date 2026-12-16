@@ -285,15 +285,26 @@ async function main(){
     await evaluate("document.querySelector('[data-folio=character]').click()");
     await until("document.querySelector('.gear-forge')!=null");
     await evaluate("document.querySelector('.gear-forge').open=true");
-    for(let i=1;i<=3;i++){
+    for(let i=1;i<=2;i++){
       await until("!!document.querySelector('.gear-forge [data-command=plus]')");
       await evaluate("document.querySelector('.gear-forge [data-command=plus]').click();document.querySelector('.forge-confirm').click()");
       await until("ForjaJogo.read(Estado.carregar('campanha').adv,'weapon_sword_iron').level==="+i);
     }
+    await until("document.querySelector('.gear-forge [data-command=plus]')?.disabled&&document.querySelector('.gear-forge [data-command=plus]').textContent.includes('16')");
+    for(const [w,h] of [[320,640],[390,844],[1280,720]]){
+      await viewport(w,h);await sleep(200);
+      const steps=await evaluate(`(()=>{
+        const panel=document.querySelector('.gear-forge'),picker=panel.querySelector('.forge-picker select');
+        const start=picker.value,advance=d=>panel.querySelector('[data-forge-step="'+d+'"]').click();
+        advance(1);const next=picker.value;advance(-1);
+        return {changed:next!==start,restored:picker.value===start,overflow:panel.scrollWidth-panel.clientWidth};
+      })()`);
+      assert.deepEqual(steps,{changed:true,restored:true,overflow:0},'seletor da forja em '+w+'px');
+    }
     await capture('heroi-forja');
     await c('Page.reload');await until("typeof window.actors==='undefined'&&document.querySelector('#start')?.onclick!=null&&document.readyState==='complete'");
-    assert.equal(await evaluate("ForjaJogo.read(Estado.carregar('campanha').adv,'weapon_sword_iron').level"),3);
-    console.log('PASS · reforço +3 e recarga');
+    assert.equal(await evaluate("ForjaJogo.read(Estado.carregar('campanha').adv,'weapon_sword_iron').level"),2);
+    console.log('PASS · reforço +2, exigência do andar 16 e recarga');
     await evaluate(`(()=>{
       const s=Estado.carregar('campanha');s.gold=1000;s.scene='town';Estado.tempo(s,2);
       Estado.dispatch(s,'v:market:choose');Estado.dispatch(s,'v:market:shop:shop_weapons_armor');

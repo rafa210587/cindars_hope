@@ -1,0 +1,114 @@
+/* Vinhetas da fazenda. Recortes nativos de QuadrosMundo, sem ampliar o atlas. */
+#shade[data-panel=nyx]{--vinheta:url(arte/selo-nyx.svg) center/50px}
+#shade[data-panel=lunar]{--vinheta:url(arte/selo-luas.svg) center/54px}
+#shade[data-panel=ruralOrders]{--vinheta:url(arte/fazenda/remessas.png) center/contain}
+#shade[data-panel=domestic]{--vinheta:url(arte/sprites-1.png) -897px -129px}
+#shade:is([data-panel=home],[data-panel=farmhouse]){--vinheta:url(arte/fazenda/moradia-fachada.png) center/contain}
+#shade[data-panel=decor]{--vinheta:url(arte/sprites-1.png) -65px -193px}
+#shade[data-panel=move]{--vinheta:url(arte/fazenda/fachada-wine.png) center/contain}
+#shade:is([data-panel=pond],[data-panel=water]){--vinheta:url(arte/boat_v18.png) 0 0/248px auto}
+#shade[data-panel=industry]{--vinheta:url(arte/sprites-1.png) -385px -385px}
+#shade:is([data-panel=crops],[data-panel=greenhouse]){--vinheta:url(arte/sprites-1.png) -385px -193px}
+#shade[data-panel=plots]{--vinheta:url(arte/sprites-1.png) -513px -193px}
+#shade[data-panel=orchard]{--vinheta:url(arte/sprites-1.png) -193px -193px}
+#shade[data-panel=south]{--vinheta:url(arte/sprites-1.png) -577px -385px}
+#shade[data-panel=projects]{--vinheta:url(arte/fazenda/aviso-obra.png) center/contain}
+#shade[data-panel=care]{--vinheta:url(arte/fazenda/fachada-coop.png) center/contain}
+#shade[data-panel=hay]{--vinheta:url(arte/sprites-1.png) -193px -385px}
+#shade[data-panel=tools]{--vinheta:url(arte/sprites-1.png) -257px -385px}
+#shade[data-panel=irrigation]{--vinheta:url(arte/sprites-1.png) -513px -385px}
+#shade[data-panel=well]{--vinheta:url(arte/selo-anya.svg) center/46px}
+#shade[data-panel=animals]{--vinheta:url(arte/fazenda/fachada-barn.png) center/contain}
+#shade[data-panel=farmLetter]{--vinheta:url(arte/selo-merithus.svg) center/48px}
+#shade[data-panel=bed]{--vinheta:url(arte/sprites-1.png) -705px -129px}
+#shade[data-panel=forest]{--vinheta:url(arte/selo-tandra.svg) center/52px}
+#shade[data-panel=visitors]{--vinheta:url(arte/sprites-1.png) -129px -385px}
+
+#shade:is([data-panel=nyx],[data-panel=lunar],[data-panel=ruralOrders],[data-panel=domestic],
+ [data-panel=home],[data-panel=decor],[data-panel=move],[data-panel=pond],[data-panel=industry],
+ [data-panel=crops],[data-panel=orchard],[data-panel=south],[data-panel=projects],[data-panel=care],
+ [data-panel=hay],[data-panel=tools],[data-panel=irrigation],[data-panel=well],[data-panel=plots],
+ [data-panel=animals],[data-panel=water],[data-panel=farmhouse],[data-panel=greenhouse],
+ [data-panel=farmLetter],[data-panel=bed],[data-panel=forest],[data-panel=visitors]) #panelBody {
+  & > .info{overflow-wrap:anywhere;line-height:1.42;font-variant-numeric:tabular-nums}
+  & > p.info:first-of-type{
+    display:flex;align-items:center;gap:15px;padding:9px 14px;margin:4px 0 13px;
+    color:#48271d;background:var(--paper);border:3px solid #a36a40;
+    box-shadow:inset 0 0 0 2px #ffe7b2,0 3px #1a0d19;border-radius:5px;
+    font:700 clamp(17px,1.55vw,21px)/1.25 Georgia,serif;text-shadow:none
+  }
+  & > p.info:first-of-type:before{
+    content:"";flex:0 0 62px;height:62px;image-rendering:pixelated;
+    background:var(--vinheta) no-repeat,radial-gradient(ellipse at 50% 82%,#85482f50,transparent 66%);
+    filter:drop-shadow(0 2px #42271c38)
+  }
+  & > p.info:first-of-type:after{
+    content:"";flex:0 0 76px;height:32px;margin-left:auto;
+    background:url(arte/ramo-caderno.svg) center/contain no-repeat;transform:scaleX(-1)
+  }
+  & > .action-list > h3{
+    margin:6px 0 1px;padding:7px 12px;border:1px solid #b27747;
+    background:linear-gradient(100deg,#65362d,#432537);color:#ffdf99;font:700 18px Georgia
+  }
+  & > .action-list > .action{min-width:0;overflow-wrap:anywhere}
+  & > .action-list > .action > small{line-height:1.35;font-size:13px}
+  & > .action-list > .action.blocked{opacity:1;background:var(--paper);color:#47291c;border:2px solid #ba8053;text-shadow:none}
+  & > .action-list > .action.blocked > small{color:#803a27;text-shadow:none}
+  & > .action-list > .action.blocked > small.action-cost{color:#493825}
+  & > canvas{display:block;outline:2px solid #ad784a;margin:10px auto}
+  & :is(input,select){max-width:100%;min-width:0;min-height:42px;border:2px solid #99603d;color:#3b201b;background:#fff1c9}
+  @media(min-width:800px){
+    & > .action-list:has(>button:nth-of-type(4)):not(:has(input,select)){
+      grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:9px
+    }
+    & > .action-list > :is(h3,details){grid-column:1/-1}
+  }
+  @media(max-width:570px){
+    & > p.info:first-of-type{padding:7px;gap:8px;font-size:16px}
+    & > p.info:first-of-type:after{display:none}
+    & > p.info:first-of-type:before{zoom:.8}
+  }
+}
+#shade[data-panel=water] .fishing-window{
+  background:linear-gradient(#245761,#182b3e);border:2px solid #ccb16e;color:#fff0c4
+}
+#shade[data-panel=water] .fishing-window progress{accent-color:#7ce6d3}
+#shade[data-panel=ruralOrders] #panelBody > div:has(>img){
+  background:linear-gradient(110deg,#3f2934,#221e2c) !important;
+  box-shadow:0 2px #1b111c;overflow-wrap:anywhere
+}
+#shade[data-panel=ruralOrders] #panelBody > div > button:not(.action){
+  background:#244849;border:1px solid #a6704c;border-radius:4px;padding:8px 14px;color:#ffedbf
+}
+#shade[data-panel=ruralOrders] #panelBody > div > button:disabled{background:#f0cb86;color:#382016;opacity:1}
+
+/* Baú e oficinas conservam os controles de transação e a ordem do teclado. */
+#shade[data-panel=chest] .chest-ledger{
+  & .chest-pocket{background:#211b28;border:2px solid #9b6644}
+  & .chest-pocket header{background:linear-gradient(#7b4833,#552b29);border-color:#d3995c}
+  & .chest-pocket:nth-child(2) header{background:linear-gradient(#2c6461,#1b4145)}
+  & .chest-stack{border-bottom-color:#69494a}
+  & .chest-stack.selected{background:#473139;border-color:#efc578}
+  & .chest-receipt{background:var(--paper);border:2px solid #9b6644;color:#38201b}
+  & .chest-receipt :is(h3,p,strong,small){color:#512923}
+  & .chest-totals :is(th,td){border-color:#b68951}
+  & .chest-totals th,& .chest-item-name{overflow-wrap:anywhere}
+  & .chest-qty{flex-wrap:wrap}
+  & .chest-confirm{flex-wrap:wrap}
+  & .chest-confirm button{background:#573327;color:#ffeece}
+  & .chest-confirm #chest-transfer-confirm{background:#235345;color:#ffefbe}
+}
+#shade:is([data-panel=pocket],[data-panel=workshop]) .craft-book{
+  & .craft-heading{background:linear-gradient(110deg,#6a372a,#34202a);border:2px solid #b77c45}
+  & .craft-card{background:#271d2a;border-color:#80543b;overflow-wrap:anywhere}
+  & .craft-card[aria-current=true]{background:#21514f;border-color:#ffce7a}
+  & .craft-detail{background:var(--paper);border:2px solid #a56b3d;color:#43231b;min-width:0}
+  & .craft-detail :is(h3,small,dt,dd,.craft-note){color:#502d20}
+  & .craft-detail :is(.craft-blocked,.short td:nth-child(4)){color:#872819;font-weight:700}
+  & :is(.craft-materials td,.craft-materials th,.craft-facts){border-color:#b4874e}
+  & .craft-submit button,& .craft-count button{background:#603629;border-color:#8c542f;color:#ffeabf}
+  & .craft-submit #craft-confirm{background:#21564d;border-color:#17443b;color:#fff1c4}
+  & .craft-count input{background:#fff2cb;color:#37221a}
+  & :is(.craft-count,.craft-facts,.craft-submit){flex-wrap:wrap}
+  & .craft-materials{overflow-wrap:anywhere}
+}

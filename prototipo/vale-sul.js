@@ -18,6 +18,7 @@
  const terrace=(c,r)=>c>=18&&c<=29&&r>=18&&r<=22;
  const built=(v,id)=>id==='southWell'||v.buildingLevels?.[id]>0||v.homesBuilt?.includes(id);
  const contains=(l,c,r)=>c>=l.c&&c<l.c+l.w&&r>=l.r&&r<l.r+l.h;
+ const splitLogs=new WeakMap();
  const logs=[[7,12],[28,13],[13,20]];
  const mounted=new WeakSet();
  function lots(v){
@@ -127,6 +128,7 @@
    if(q.field){v.forage.push({x:q.x,y:q.y,ready:s.day+grassNights(s.day)});return 'Capim semeado.';}
    v.logCuts[q.log]=q.finish?2:1;
    if(q.finish){
+     splitLogs.set(v,{i:q.log,start:performance.now()/1000,dir:s.x*1500>q.x?-1:1,count:6});
      if(q.toChest){v.chest.item_material_wood=(v.chest.item_material_wood||0)+6;(globalThis.Procedencia||require('./procedencia.js')).changed(v.chest,'item_material_wood');}
      else addWood(6);
    }
@@ -137,15 +139,15 @@
  function ellipse(g,c,x,y,w,h){
    for(let j=-h;j<=h;j++){const half=Math.round(w*Math.sqrt(1-(j/h)**2));box(g,c,x-half,y+j,half*2+1,1);}
  }
- let floorCache;
- function floor(){
-   if(floorCache)return floorCache;
+ let floorCache,painting,pending=false;
+ function* paintFloor(){
    const cv=document.createElement('canvas');cv.width=1024;cv.height=576;
-   const g=cv.getContext('2d');let seed=78153;
+   const g=cv.getContext('2d',{willReadFrequently:true});let seed=78153;
    const rand=n=>{seed=seed*16807%2147483647;return Math.floor(seed*n/2147483647);};
    box(g,'#98af49',0,0,1024,576);
-   for(let i=0;i<4400;i++)ellipse(g,['#a8b958','#8da741','#8da943','#96ae49'][rand(4)],rand(1024),rand(576),3+rand(24),2+rand(8));
+   for(let i=0;i<4400;i++){if(!(i%128))yield;ellipse(g,['#a8b958','#8da741','#8da943','#96ae49'][rand(4)],rand(1024),rand(576),3+rand(24),2+rand(8));}
    for(let i=0;i<20600;i++){
+     if(!(i%256))yield;
      const x=rand(1024),y=rand(576),h=rand(4)+1;
      box(g,'#779238',x,y,2+rand(4),1);box(g,'#a4bd4e',x,y-h,1,h);box(g,'#bace56',x+2,y-h+1,1,h);
      if(!rand(34)){box(g,rand(2)?cream:'#e6b3c6',x-1,y-h,3,2);box(g,'#eba936',x,y-h,1,1);}
@@ -153,6 +155,7 @@
    for(const [x,y,w,h] of [[480,0,64,576],[0,192,1024,48],[0,384,1024,48]]){
      box(g,'#ae824a',x,y,w,h);box(g,'#cca55d',x+2,y+2,w-4,h-4);
      for(let i=0;i<2000;i++){
+       if(!(i%256))yield;
        const a=x+rand(w),b=y+rand(h);box(g,rand(2)?'#e8c478':'#be8e4d',a,b,rand(6)+1,1+rand(2));
        if(rand(7)===0){box(g,'#a78351',a,b,4,2);box(g,'#edd79c',a,b,3,1);}
      }
@@ -165,12 +168,32 @@
      }
    }
    for(let y=0;y<576;y+=8)for(let x=0;x<1024;x+=8){
+     if(!x)yield;
      if(road(x>>5,Math.floor(y/24)))continue;
      if(x>8&&x<1010&&y>12&&y<558)continue;
      const r=7+rand(8);ellipse(g,'#385128',x,y,r,8);ellipse(g,'#527932',x,y-5,r-1,7);
      ellipse(g,'#779b3b',x-1,y-8,r-2,5);box(g,'#adc949',x-4,y-11,5,2);
    }
-   floorCache=cv;return cv;
+   floorCache=cv;
+ }
+ // O desenho usa a mesma semente e ordem nos dois caminhos. Se o jogador
+ // cruzar antes do fim, conclui apenas os lotes que ainda faltam.
+ function floor(){
+   painting??=paintFloor();
+   while(!floorCache)painting.next();
+   return floorCache;
+ }
+ function warmFloor(s){
+   if(pending||floorCache||!globalThis.requestIdleCallback)return;
+   pending=true;
+   painting??=paintFloor();
+   const step=deadline=>{
+     const end=performance.now()+2;
+     while(!floorCache&&deadline.timeRemaining()>2&&performance.now()<end)painting.next();
+     if(!floorCache)requestIdleCallback(step);
+     else requestIdleCallback(()=>globalThis.AtmosferaRural?.terrain(s,floorCache));
+   };
+   requestIdleCallback(step);
  }
  function horse(g,x,y,t,walk=false,facing='right'){
    g.save();g.translate(Math.round(x),Math.round(y));if(facing.includes('left'))g.scale(-1,1);
@@ -329,8 +352,21 @@
    }
    for(const l of lots(v))structure(g,l,t,v,s.day,img);
    logs.forEach(([c,r],i)=>{
-     if(v.logCuts[i]===2)return;
      const {x,y}=point(c,r);
+     if(v.logCuts[i]===2){
+       const cut=splitLogs.get(v);
+       if(cut?.i!==i)return;
+       const age=t-cut.start-.41;
+       if(age>=0){
+         if(age>.9)splitLogs.delete(v);
+         else{
+           g.save();g.translate(x,y);
+           globalThis.ArvoresRurais?.timber(g,cut,age,s.x*1500-x,s.y*1000-y-10);
+           g.restore();
+         }
+         return;
+       }
+     }
      box(g,edge,x-12,y-8,25,16);box(g,oak,x-12,y-7,24,12);box(g,'#ae6d33',x-12,y-6,24,3);
      ellipse(g,sun,x+10,y,6,7);ellipse(g,oak,x+10,y,4,5);ellipse(g,'#db9c57',x+10,y,3,4);
      if(v.logCuts[i])box(g,edge,x,y-8,3,6);
@@ -338,7 +374,7 @@
    globalThis.GestaoFazenda?.each('drawSouth',g,s,t);
    g.restore();
  }
- const api={catalog:()=>bases.concat(annexes).map(([id,name,c,r,w,h])=>({id,name,c,r,w,h})),forage,terrace,point,grid,world,active,prepare,valid,lots,open,road,snapshot,free,revision,atWell,gate,cross,spots,target,riding,dismount,dawn,actions,info,field,chop,apply,draw,horse};
+ const api={catalog:()=>bases.concat(annexes).map(([id,name,c,r,w,h])=>({id,name,c,r,w,h})),forage,terrace,point,grid,world,active,prepare,valid,lots,open,road,snapshot,free,revision,atWell,gate,cross,spots,target,riding,dismount,dawn,actions,info,field,chop,apply,draw,horse,warmFloor};
  globalThis.ValeSul=api;
  if(typeof module!=='undefined')module.exports=api;
 })();

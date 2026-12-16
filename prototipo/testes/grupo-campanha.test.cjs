@@ -87,6 +87,86 @@ test('ignora inimigo selado, neutro ou atrás da parede e cancela impacto se o a
  }
 });
 
+test('ordens respeitam formação, ritual, relógio, recarga e troca de andar',()=>{
+ const {s}=cave(),a=s.adv,v=s.village;
+ v.party=[];assert.equal(group.order(s,'protect'),false);
+ v.party=[key];v.duel={chiefId:'teste',run:a.run,floor:a.floor};
+ assert.equal(group.orderState(s),null);
+ delete v.duel;
+ assert.equal(group.order(s,'unknown'),false);
+ assert.ok(group.order(s,'focus'));
+ assert.equal(group.orderState(s).order,'focus');
+ assert.equal(group.order(s,'retreat'),false);
+ a.clock+=6;
+ assert.equal(group.orderState(s).order,'');
+ assert.equal(group.order(s,'retreat'),false);
+ a.clock+=6;
+ assert.ok(group.order(s,'retreat'));
+ a.floor++;
+ assert.equal(group.orderState(s).order,'');
+ assert.equal(group.order(s,'protect'),false);
+});
+
+test('proteção tem alcance, cargas, treino e persistência sem refazer o escudo',()=>{
+ const s=state.novo(),storage={getItem(){return this.raw??null},setItem(k,value){this.raw=value}};
+ recruit(s);s.scene='cave';av.arrive(s,require('../piso-caverna').patamar('ascent'));
+ assert.ok(group.equip(s.village,key,{...gear,id:'weapon_sword_iron',shield:'item_shield_round_iron'}));
+ s.village.companionXp={[key]:43200};
+ assert.ok(group.order(s,'protect'));assert.equal(group.orderState(s).cooldown,10);
+ const m=group.members(s)[0];m.x=s.x+.1;
+ assert.equal(group.intercept(s,100),100);
+ m.x=s.x;assert.equal(group.intercept(s,100),50);
+ assert.ok(state.salvar(s,'campanha',storage));
+ const copy=state.carregar('campanha',storage);
+ assert.equal(group.orderState(copy).order,'protect');
+ assert.equal(group.intercept(copy,100),50);
+ assert.equal(group.intercept(copy,100),50);
+ assert.equal(group.intercept(copy,100),100);
+});
+test('focar prioriza o chefe, recuar cancela o ataque e a autonomia volta',()=>{
+ const {s,e}=cave(),boss={...e,id:'boss',boss:true,x:e.x+.003};
+ const battle={foes:[e,boss],visible:()=>true,hit:()=>assert.fail('impacto após retirada')};
+ const step=()=>group.advance(s,.1,2,()=>true,battle);
+ assert.ok(group.order(s,'focus'));step();
+ const m=group.members(s)[0];
+ assert.equal(m.attack.id,boss.id);
+ s.adv.clock+=12;
+ assert.ok(group.order(s,'retreat'));step();assert.equal(m.attack,null);
+ s.adv.clock+=6;step();assert.equal(m.attack.id,e.id);
+});
+test('investida interrompe o ataque do ajudante por 2,5 segundos sem congelar a formação',()=>{
+ const {s,e}=cave(),m=group.members(s)[0];
+ const step=()=>group.advance(s,.1,2,()=>true,{foes:[e],visible:()=>true,hit:()=>assert.fail('impacto interrompido')});
+ step();assert.ok(m.attack);
+ s.adv.partyStunnedUntil=s.adv.clock+2.5;
+ const before=m.x;s.x+=.03;
+ step();assert.equal(m.attack,null);assert.notEqual(m.x,before);
+ assert.equal(group.orderState(s).stunned,2.5);assert.equal(group.order(s,'focus'),false);
+ s.adv.clock+=2.5;assert.equal(group.orderState(s).stunned,0);
+ assert.ok(group.order(s,'focus'));step();assert.ok(m.attack);
+});
+test('cajado cura abaixo de 60% em combate com recarga, varinha não cura',()=>{
+ const {s}=cave();s.hp=40;
+ assert.ok(group.equip(s.village,key,{...gear,id:'weapon_wand_simple'}));
+ assert.equal(group.specialty(group.members(s)[0].gear),'magic');av.tick(s,.1);assert.equal(s.hp,40);
+ assert.ok(group.equip(s.village,key,{...gear,id:'weapon_staff_oak'}));
+ av.tick(s,.1);assert.equal(s.hp,45);av.tick(s,.1);assert.equal(s.hp,45);
+});
+test('foco de arco pressiona postura e varinha aproveita exposição',()=>{
+ function shot(id,focused,exposed){
+   const {s,e}=cave();e.hp=e.maxHp=500;
+   assert.ok(group.equip(s.village,key,{...gear,id}));
+   if(focused)assert.ok(group.order(s,'focus'));
+   if(exposed)e.coreExposed=s.adv.clock+5;
+   for(let i=0;i<10;i++)av.tick(s,.1);
+   return {damage:500-e.hp,posture:e.posture};
+ }
+ const normal=shot('weapon_bow_steel',false,false),focused=shot('weapon_bow_steel',true,false);
+ assert.ok(focused.damage>normal.damage);
+ assert.ok(focused.posture<(normal.posture??Infinity));
+ assert.ok(shot('weapon_wand_simple',true,true).damage>shot('weapon_wand_simple',true,false).damage);
+});
+
 test('a primeira conversa dá um ponto e a prévia do minério confere com o presente diário e o aniversário',()=>{
  for(const day of [1,37]){
    const s=state.novo();s.day=day;s.hour=10;

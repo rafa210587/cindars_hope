@@ -56,6 +56,12 @@
       const scale=height/(globalThis.QuadrosPersonagem?.[pose?.key]?.height||67);
       return pose?[x+pose.hand[0]*scale+pose.lean,y+pose.hand[1]*scale]:[x,y-height*.5];
     }
+    const book=globalThis.Grimorio,skill=book?.actions[book.aliases[ev.art]];
+    if(skill?.k===2&&globalThis.GrimorioEfeitos?.campaignMagic&&age>=release){
+      const seconds=age<impact?.52*(age-impact)/(impact-release):(age-impact)/(end-impact)*1.14;
+      GrimorioEfeitos.campaignMagic(ctx,skill,ev,seconds,W,H,hand(release));
+      return true;
+    }
     const prep=sat(age/release),flight=sat((age-release)/Math.max(1,impact-release)),fade=sat((age-impact)/(end-impact));
     const [ox,oy]=hand(release),a=Math.atan2(ty-oy,tx-ox),nx=Math.cos(a),ny=Math.sin(a);
     const point=(u,v,r,color)=>{ctx.fillStyle=color;ctx.fillRect(Math.round(u-r),Math.round(v-r),2*r,2*r);};
@@ -104,6 +110,18 @@
         if(t>=0&&t<1)missile(ex,ey,t,motion,i);
         if(t<1)continue;
         const after=sat((age-impact-i*36)/(end-impact));
+        if(ev.blastPx&&contact){
+          const reach=ev.blastPx*W/(1536*PisoCaverna.escala),wave=1-(1-after)**3;
+          ctx.save();ctx.globalAlpha*=1-after*after;
+          ring(ex,ey+18,reach*wave,reach*wave,c[1]);
+          for(let k=0;k<12;k++){
+            const theta=k*tau/12,r=reach*(.66+.09*(k%4))*wave;
+            const px=ex+r*Math.cos(theta),py=ey+18+r*Math.sin(theta)-12*Math.sin(after*Math.PI);
+            if(motion==='spike')line([[px,py],[px-8*Math.cos(theta),py-8*Math.sin(theta)]],c[2],2);
+            else glyph(ctx,'flame',px,py,after<.5?2:1,c,k%2);
+          }
+          ctx.restore();
+        }
         if(motion==='bind'){
           for(const side of [-1,1]){const hi=22*Math.min(1,after*4),bx=ex+side*7,by=ey+16;
             brush.poly(ctx,c[0],[[bx-5,by],[bx+5,by],[bx+side*10,by-hi],[bx+side*3,by-hi*.7]]);
@@ -169,7 +187,12 @@
     }
     ctx.restore();return true;
   }
-  const api={spells,draw,body};
+  const magicIDs=['','fire_spark','fire_spark','ice_bind','elemental_ward','chama_breve','elemental_ward','fire_spark','rajada_gelida','fire_spark','lightning_chain','toxic_cloud','toxic_cloud','slowing_sigils','ice_bind','elemental_ward','chama_breve','elemental_ward','lightning_chain','ice_bind','elemental_ward'];
+  function bookGesture(n){
+    const idx=n>19?({20:18,21:5,22:17,23:6,24:20})[n]:n;
+    return 'skill_magic_'+(magicIDs[idx]||'fire_spark');
+  }
+  const api={spells,draw,body,bookGesture};
   globalThis.MagiasVisuais=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

@@ -35,7 +35,7 @@
     const family=types[data?.type]||((words[1]==='tool'?'shovel':words[1]) in profiles?(words[1]==='tool'?'shovel':words[1]):'unarmed');
     const material=words.at(-1),bow=family==='bow'?(bows.models[material]||bows.models.basic):undefined;
     const colors=bow?[bow.limb,bow.edge]:materials[material]||materials.iron;
-    const w={...profiles[family],family,colors,bow};
+    const w={...profiles[family],family,colors,bow,material};
     // Os gestos antigos ainda servem às técnicas especiais. O ataque comum usa o rig equipado.
     if(id.startsWith('weapon_crossbow_'))Object.assign(w,{wind:.32,contact:.55,recover:1.32});
     if(id.startsWith('weapon_flail_'))Object.assign(w,{wind:.37,contact:.55,recover:.74});
@@ -183,6 +183,13 @@
       if(family==='hammer'){
         polygon(c,base,[[head-3,-7],[head+4,-8],[head+7,-5],[head+7,7],[head+1,9],[head-4,7]]);
         line(c,light,2,[[head-2,-6],[head+3,-7],[head+6,-5]]);line(c,'#3f363e',2,[[head,7],[head+6,5]]);
+      }
+      if(family==='staff'&&['mithril','meteoric','blackstone','bromecian'].includes(w.material)){
+        // Arcos partidos da Fonte em torno do cristal dos cajados raros.
+        for(const side of [-1,1]){
+          line(c,'#342237',3,[[head-4,0],[head-1,side*6],[head+4,side*6]]);
+          line(c,'#ffcf82',1,[[head-4,0],[head-1,side*6],[head+4,side*6]]);
+        }
       }
       if(family==='staff'){line(c,base,3,[[head-2,0],[head+1,-4],[reach,-3],[reach+2,0],[head+1,3]]);polygon(c,light,[[head,0],[head+3,-3],[reach,0],[head+3,3]]);}
     }

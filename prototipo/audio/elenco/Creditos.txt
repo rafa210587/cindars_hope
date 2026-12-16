@@ -1,0 +1,283 @@
+Cindar’s Hope • Créditos das vozes do protótipo
+Os clipes mantêm as licenças indicadas por gravação. Edição de todos os trechos: seleção, recorte, fades, equalização, volume e codificação mono MP3. Drow, fera e dragão também têm alteração de tom e eco.
+
+Orc voice • Tim Rockk • https://opengameart.org/content/orc-voice • CC0 • https://creativecommons.org/publicdomain/zero/1.0/
+orc-1.mp3  ←  orcs we march.wav  (0.08–3.33 s)
+orc-2.mp3  ←  leave no survivors.wav  (0.11–2.68 s)
+orc-3.mp3  ←  is that all you have.wav  (0.00–1.79 s)
+
+Orc voice • Tim Rockk • https://opengameart.org/content/orc-voice • CC0 • https://creativecommons.org/publicdomain/zero/1.0/
+berserker-1.mp3  ←  orc growl.wav  (0.00–1.31 s)
+berserker-2.mp3  ←  orc fight 2.wav  (0.04–0.60 s)
+berserker-3.mp3  ←  orc grunt 2.wav  (0.15–0.57 s)
+berserker-4.mp3  ←  orc dies.wav  (0.05–5.17 s)
+
+Goblin speech MP3 files for gaming • maclaird • https://opengameart.org/content/goblin-speech-mp3-files-for-gaming • CC BY-SA 3.0 • https://creativecommons.org/licenses/by-sa/3.0/
+goblin-1.mp3  ←  die human die!.mp3  (0.19–2.84 s)
+goblin-2.mp3  ←  sit down do it now.mp3  (1.12–4.45 s)
+goblin-3.mp3  ←  i am dying.mp3  (0.45–2.74 s)
+
+Goblins Sound Pack • artisticdude • https://opengameart.org/content/goblins-sound-pack • CC0 • https://creativecommons.org/publicdomain/zero/1.0/
+bando-1.mp3  ←  goblin-1.wav  (0.00–0.20 s)
+bando-2.mp3  ←  goblin-5.wav  (0.00–0.28 s)
+bando-3.mp3  ←  goblin-7.wav  (0.00–0.25 s)
+bando-4.mp3  ←  goblin-12.wav  (0.00–0.67 s)
+
+Voice Clip Pack - Male Adventurer RPG • Brandon Song • https://opengameart.org/content/voice-clip-pack-male-adventurer-rpg • CC0 • https://creativecommons.org/publicdomain/zero/1.0/
+humano-1.mp3  ←  attack2.wav  (0.00–0.28 s)
+humano-2.mp3  ←  attackbig3.wav  (0.00–0.46 s)
+humano-3.mp3  ←  hurt4.wav  (0.00–0.50 s)
+humano-4.mp3  ←  death1.wav  (0.00–1.26 s)
+
+Female RPG Character voice pack • RiddlesYouThis • https://opengameart.org/content/female-rpg-character-voice-pack • CC BY 3.0 • https://creativecommons.org/licenses/by/3.0/
+drow-1.mp3  ←  comeandgetme.ogg  (0.06–1.47 s)
+drow-2.mp3  ←  takethis.ogg  (0.23–1.43 s)
+drow-3.mp3  ←  evillaugh.ogg  (0.26–2.55 s)
+
+Female RPG Character voice pack • RiddlesYouThis • https://opengameart.org/content/female-rpg-character-voice-pack • CC BY 3.0 • https://creativecommons.org/licenses/by/3.0/
+arqueira-1.mp3  ←  takeaim.ogg  (0.26–1.23 s)
+arqueira-2.mp3  ←  fire.ogg  (0.05–1.11 s)
+arqueira-3.mp3  ←  gah.ogg  (0.17–0.89 s)
+
+LICH’s Horror Voicepack • LICH_REAPER’s Horror Voicepack — https://www.youtube.com/watch?v=7gf5eoXsLYg • https://opengameart.org/content/lichs-horror-voicepack • CC BY 3.0 • https://creativecommons.org/licenses/by/3.0/
+cultista-1.mp3  ←  cultist_-_chant_edit.wav  (22.60–25.97 s)
+cultista-2.mp3  ←  cultist_-_combat_edit.wav  (9.86–11.03 s)
+cultista-3.mp3  ←  cultist_-_combat_edit.wav  (3.02–3.72 s)
+cultista-4.mp3  ←  cultist_-_dying_edit.wav  (2.33–4.03 s)
+
+LICH’s Horror Voicepack • LICH_REAPER’s Horror Voicepack — https://www.youtube.com/watch?v=7gf5eoXsLYg • https://opengameart.org/content/lichs-horror-voicepack • CC BY 3.0 • https://creativecommons.org/licenses/by/3.0/
+espectro-1.mp3  ←  creaker_-_combat.wav  (1.33–1.80 s)
+espectro-2.mp3  ←  creaker_-_combat.wav  (3.94–4.74 s)
+espectro-3.mp3  ←  creaker_-_combat.wav  (6.30–8.33 s)
+
+LICH’s Horror Voicepack • LICH_REAPER’s Horror Voicepack — https://www.youtube.com/watch?v=7gf5eoXsLYg • https://opengameart.org/content/lichs-horror-voicepack • CC BY 3.0 • https://creativecommons.org/licenses/by/3.0/
+oco-1.mp3  ←  hollowman_combat.wav  (1.76–2.40 s)
+oco-2.mp3  ←  hollowman_combat.wav  (4.11–4.82 s)
+oco-3.mp3  ←  hollowman_combat.wav  (7.32–8.25 s)
+oco-4.mp3  ←  hollowman_combat.wav  (10.78–11.54 s)
+
+Monster Sound Pack, Volume 1 • Ogrebane • https://opengameart.org/content/monster-sound-pack-volume-1 • CC0 • https://creativecommons.org/publicdomain/zero/1.0/
+fera-1.mp3  ←  monster-1.wav  (0.00–0.70 s)
+fera-2.mp3  ←  monster-2.wav  (0.00–0.88 s)
+fera-3.mp3  ←  monster-14.wav  (0.00–0.62 s)
+
+DRAGON - Announcer Audio Pack • VoiceBosch • https://opengameart.org/content/dragon-announcer-audio-pack • CC BY-SA 4.0 • https://creativecommons.org/licenses/by-sa/4.0/
+dragao-1.mp3  ←  04._fear_is_weakness.wav  (0.29–2.24 s)
+dragao-2.mp3  ←  07._pathetic.wav  (0.05–1.25 s)
+dragao-3.mp3  ←  19._i_demand_a_sacrifice.wav  (0.16–2.53 s)
+
+Drunk Dwarf Voice Pack • MaximB • https://opengameart.org/content/drunk-dwarf-voice-pack • CC BY-SA 3.0 • https://creativecommons.org/licenses/by-sa/3.0/
+anao-1.mp3  ←  attack-1.ogg  (0.58–4.31 s)
+anao-2.mp3  ←  attack-2.ogg  (0.46–2.84 s)
+anao-3.mp3  ←  attack-3.ogg  (0.60–2.92 s)
+anao-4.mp3  ←  attack-short-1.ogg  (0.05–0.60 s)
+anao-5.mp3  ←  attack-short-2.ogg  (0.00–0.74 s)
+anao-6.mp3  ←  attack-short-3.ogg  (0.05–1.00 s)
+anao-7.mp3  ←  pain-1.ogg  (0.26–1.37 s)
+anao-8.mp3  ←  pain-2.ogg  (0.36–1.78 s)
+anao-9.mp3  ←  pain-3.ogg  (0.28–1.48 s)
+anao-10.mp3  ←  death-1.ogg  (0.25–1.68 s)
+anao-11.mp3  ←  death-2.ogg  (0.29–2.33 s)
+anao-12.mp3  ←  death-3.ogg  (0.26–1.50 s)
+Bestiário de Vaalara • CC0 • https://creativecommons.org/publicdomain/zero/1.0/
+Edição com camadas, afinação, filtros, ressonância e eco. Os nomes abaixo identificam os arquivos originais sem extensão.
+Rubberduck • OGG • https://opengameart.org/content/80-cc0-creature-sfx
+Rubberduck • OGG • https://opengameart.org/content/80-cc0-creture-sfx-2
+Ogrebane • WAV (Monster- e monster-) • https://opengameart.org/content/monster-sound-pack-volume-1
+enemy_meteor_ooze_king-especial.mp3  ←  slime_05 + monster_04
+enemy_meteor_ooze_king-dor.mp3  ←  burble_01 + slime_03
+enemy_meteor_ooze_king-morte.mp3  ←  slime_06 + die_02
+enemy_cave_mite_queen-especial.mp3  ←  bug_06 + scream_02
+enemy_cave_mite_queen-dor.mp3  ←  bug_03 + hurt_01
+enemy_cave_mite_queen-morte.mp3  ←  bug_10 + die_04
+enemy_fungal_patriarch-especial.mp3  ←  breath_02 + troll_02
+enemy_fungal_patriarch-dor.mp3  ←  spit_02 + grunt_02
+enemy_fungal_patriarch-morte.mp3  ←  breath + monster_17
+enemy_rimelock_colossus-especial.mp3  ←  stomp_01 + roar_05
+enemy_rimelock_colossus-dor.mp3  ←  weird_04 + monster-12
+enemy_rimelock_colossus-morte.mp3  ←  monster-14 + roar_02
+enemy_abyssal_gatekeeper-especial.mp3  ←  alien_09 + roar_06
+enemy_abyssal_gatekeeper-dor.mp3  ←  alien_01 + Monster-3
+enemy_abyssal_gatekeeper-morte.mp3  ←  monster_20 + monster-16
+boss_vel_karaum-especial.mp3  ←  Monster-2 + roar_04
+boss_vel_karaum-dor.mp3  ←  stomp_01 + monster-11
+boss_vel_karaum-morte.mp3  ←  Monster-6 + monster_19
+boss_archivist_of_silence-especial.mp3  ←  breath + scream_01
+boss_archivist_of_silence-dor.mp3  ←  weird_06 + hurt_04
+boss_archivist_of_silence-morte.mp3  ←  breath_02 + howl
+enemy_abyssal_riftstalker-especial.mp3  ←  alien_02 + alien_05
+enemy_abyssal_riftstalker-morte.mp3  ←  alien_03 + alien_07
+enemy_abyssal_void_reaver-especial.mp3  ←  alien_03 + alien_06
+enemy_abyssal_void_reaver-morte.mp3  ←  alien_04 + alien_08
+enemy_ash_crawler-especial.mp3  ←  bug_02 + bug_05
+enemy_ash_crawler-morte.mp3  ←  bug_03 + bug_07
+enemy_blackroot_sprout-especial.mp3  ←  spit_02 + burble_02
+enemy_blackroot_sprout-morte.mp3  ←  spit_03 + slime_02
+enemy_cave_bat-especial.mp3  ←  bug_02 + bug_05
+enemy_cave_bat-morte.mp3  ←  bug_03 + alien_03
+enemy_cave_mite-especial.mp3  ←  bug_03 + bug_06
+enemy_cave_mite-morte.mp3  ←  bug_04 + bug_08
+enemy_cinder_spitter-especial.mp3  ←  monster_04 + monster_07
+enemy_cinder_spitter-morte.mp3  ←  monster_05 + monster_09
+enemy_clockwork_guard-especial.mp3  ←  Monster-2 + Monster-5
+enemy_clockwork_guard-morte.mp3  ←  Monster-3 + Monster-7
+enemy_corrupted_bone_knight-especial.mp3  ←  Monster-3 + Monster-6
+enemy_corrupted_bone_knight-morte.mp3  ←  Monster-4 + Monster-8
+enemy_crystal_leaper-especial.mp3  ←  weird_03 + weird_06
+enemy_crystal_leaper-morte.mp3  ←  weird_04 + weird_08
+enemy_ember_tick-especial.mp3  ←  bug_04 + bug_07
+enemy_ember_tick-morte.mp3  ←  bug_05 + bug_09
+enemy_frost_gnawer-especial.mp3  ←  cute_02 + cute_05
+enemy_frost_gnawer-morte.mp3  ←  cute_03 + cute_02
+enemy_furnace_warden-especial.mp3  ←  Monster-4 + Monster-7
+enemy_furnace_warden-morte.mp3  ←  Monster-5 + monster-9
+enemy_glassbone-especial.mp3  ←  Monster-5 + Monster-8
+enemy_glassbone-morte.mp3  ←  Monster-6 + monster-10
+enemy_hollow_stagling-especial.mp3  ←  monster_10 + monster_13
+enemy_hollow_stagling-morte.mp3  ←  monster_11 + die_01
+enemy_icebound_sentinel-especial.mp3  ←  Monster-6 + monster-9
+enemy_icebound_sentinel-morte.mp3  ←  Monster-7 + monster-11
+enemy_lava_bulwark-especial.mp3  ←  monster_05 + monster_08
+enemy_lava_bulwark-morte.mp3  ←  monster_06 + monster_10
+enemy_mirror_adept-especial.mp3  ←  weird_04 + weird_07
+enemy_mirror_adept-morte.mp3  ←  weird_05 + weird_09
+enemy_mossling-especial.mp3  ←  spit_03 + breath_02
+enemy_mossling-morte.mp3  ←  burble_01 + slime_03
+enemy_mycobulwark-especial.mp3  ←  burble_01 + slime_02
+enemy_mycobulwark-morte.mp3  ←  burble_02 + slime_04
+enemy_ninrorin_void_knight-especial.mp3  ←  grunt_03 + grunt_06
+enemy_ninrorin_void_knight-morte.mp3  ←  grunt_04 + die_01
+enemy_ninrorin_void_sentinel-especial.mp3  ←  grunt_04 + grunt_07
+enemy_ninrorin_void_sentinel-morte.mp3  ←  grunt_05 + die_02
+enemy_nyx_moth-especial.mp3  ←  bug_03 + bug_06
+enemy_nyx_moth-morte.mp3  ←  bug_04 + alien_04
+enemy_puzzle_golem-especial.mp3  ←  Monster-7 + monster-10
+enemy_puzzle_golem-morte.mp3  ←  Monster-8 + monster-12
+enemy_rootsnare-especial.mp3  ←  burble_02 + slime_03
+enemy_rootsnare-morte.mp3  ←  breath_02 + slime_05
+enemy_rune_shard-especial.mp3  ←  Monster-8 + monster-11
+enemy_rune_shard-morte.mp3  ←  monster-9 + monster-13
+enemy_sealed_knight-especial.mp3  ←  monster-9 + monster-12
+enemy_sealed_knight-morte.mp3  ←  monster-10 + monster-14
+enemy_shadow_sentinel-especial.mp3  ←  monster-10 + monster-13
+enemy_shadow_sentinel-morte.mp3  ←  monster-11 + monster-15
+enemy_spore_imp-especial.mp3  ←  breath_02 + slime_04
+enemy_spore_imp-morte.mp3  ←  slime_02 + slime_06
+enemy_stone_rat-especial.mp3  ←  cute_03 + cute_06
+enemy_stone_rat-morte.mp3  ←  cute_04 + cute_03
+enemy_thorn_archer-especial.mp3  ←  grunt_05 + grunt_08
+enemy_thorn_archer-morte.mp3  ←  grunt_06 + die_03
+enemy_void_spitter-especial.mp3  ←  alien_04 + alien_07
+enemy_void_spitter-morte.mp3  ←  alien_05 + alien_09
+enemy_void_tick-especial.mp3  ←  bug_05 + bug_08
+enemy_void_tick-morte.mp3  ←  bug_06 + bug_10
+enemy_abyssal_lurker-especial.mp3  ←  alien_05 + alien_08
+enemy_abyssal_lurker-morte.mp3  ←  alien_06 + alien_10
+enemy_ashwing_matriarch-especial.mp3  ←  bug_04 + alien_03
+enemy_ashwing_matriarch-morte.mp3  ←  bug_05 + alien_05
+enemy_blackstone_thrall-especial.mp3  ←  troll_01 + monster-10
+enemy_blackstone_thrall-morte.mp3  ←  troll_02 + die_01
+enemy_burrow_matron-especial.mp3  ←  bug_06 + bug_09
+enemy_burrow_matron-morte.mp3  ←  bug_07 + bug_11
+enemy_burrowing_maggot-especial.mp3  ←  bug_07 + bug_10
+enemy_burrowing_maggot-morte.mp3  ←  bug_08 + bug_12
+enemy_cave_burrower_elite-especial.mp3  ←  troll_02 + monster-11
+enemy_cave_burrower_elite-morte.mp3  ←  troll_03 + die_02
+enemy_cave_leaper-especial.mp3  ←  monster_11 + monster_14
+enemy_cave_leaper-morte.mp3  ←  monster_12 + die_02
+enemy_cave_stalker_cat-especial.mp3  ←  monster_12 + monster_15
+enemy_cave_stalker_cat-morte.mp3  ←  monster_13 + die_03
+enemy_chromatic_hoardling-especial.mp3  ←  monster_13 + monster_16
+enemy_chromatic_hoardling-morte.mp3  ←  monster_14 + die_04
+enemy_construct_sentry-especial.mp3  ←  monster-11 + monster-14
+enemy_construct_sentry-morte.mp3  ←  monster-12 + monster-16
+enemy_corrupted_vine_horror-especial.mp3  ←  slime_02 + slime_05
+enemy_corrupted_vine_horror-morte.mp3  ←  slime_03 + spit_01
+enemy_cracked_golem_shard-especial.mp3  ←  monster-12 + monster-15
+enemy_cracked_golem_shard-morte.mp3  ←  monster-13 + monster-17
+enemy_deep_angler-especial.mp3  ←  slime_02 + slime_05
+enemy_deep_angler-morte.mp3  ←  slime_03 + slime_07
+enemy_dread_choir-especial.mp3  ←  howl + howl
+enemy_dread_choir-morte.mp3  ←  breath + scream_02
+enemy_earth_elemental_greater-especial.mp3  ←  troll_03 + monster-12
+enemy_earth_elemental_greater-morte.mp3  ←  monster-10 + die_03
+enemy_earth_elemental_minor-especial.mp3  ←  monster-10 + monster-13
+enemy_earth_elemental_minor-morte.mp3  ←  monster-11 + die_04
+enemy_ember_scorpion-especial.mp3  ←  bug_08 + bug_11
+enemy_ember_scorpion-morte.mp3  ←  bug_09 + bug_13
+enemy_emberroot_horror-especial.mp3  ←  slime_03 + slime_06
+enemy_emberroot_horror-morte.mp3  ←  slime_04 + spit_02
+enemy_frost_wisp-especial.mp3  ←  weird_05 + weird_08
+enemy_frost_wisp-morte.mp3  ←  weird_06 + weird_01
+enemy_frostshard_wisp-especial.mp3  ←  weird_06 + weird_09
+enemy_frostshard_wisp-morte.mp3  ←  weird_07 + weird_02
+enemy_fungal_spreader-especial.mp3  ←  slime_04 + spit_01
+enemy_fungal_spreader-morte.mp3  ←  slime_05 + spit_03
+enemy_fungal_tyrant_sprout-especial.mp3  ←  slime_05 + spit_02
+enemy_fungal_tyrant_sprout-morte.mp3  ←  slime_06 + burble_01
+enemy_glacier_tick-especial.mp3  ←  bug_09 + bug_12
+enemy_glacier_tick-morte.mp3  ←  bug_10 + bug_01
+enemy_glimmer_centipede-especial.mp3  ←  bug_10 + bug_13
+enemy_glimmer_centipede-morte.mp3  ←  bug_11 + bug_02
+enemy_gloom_moth-especial.mp3  ←  bug_05 + alien_04
+enemy_gloom_moth-morte.mp3  ←  bug_06 + bug_02
+enemy_gloomspine_lurker-especial.mp3  ←  alien_06 + alien_09
+enemy_gloomspine_lurker-morte.mp3  ←  alien_07 + alien_11
+enemy_gnome_wargolem-especial.mp3  ←  monster-13 + monster-16
+enemy_gnome_wargolem-morte.mp3  ←  monster-14 + monster-18
+enemy_gravelborn_twins-especial.mp3  ←  monster-11 + monster-14
+enemy_gravelborn_twins-morte.mp3  ←  monster-12 + die_01
+enemy_heralds_hand-especial.mp3  ←  alien_07 + alien_10
+enemy_heralds_hand-morte.mp3  ←  alien_08 + alien_12
+enemy_lake_lurker-especial.mp3  ←  slime_03 + slime_06
+enemy_lake_lurker-morte.mp3  ←  slime_04 + slime_08
+enemy_magma_slug-especial.mp3  ←  slime_04 + slime_07
+enemy_magma_slug-morte.mp3  ←  slime_05 + slime_01
+enemy_mirror_golem-especial.mp3  ←  monster-14 + monster-17
+enemy_mirror_golem-morte.mp3  ←  monster-15 + grunt_01
+enemy_mirrorfin_shoal-especial.mp3  ←  weird_07 + weird_01
+enemy_mirrorfin_shoal-morte.mp3  ←  weird_08 + weird_03
+enemy_mushroom_puffball-especial.mp3  ←  slime_06 + spit_03
+enemy_mushroom_puffball-morte.mp3  ←  spit_01 + burble_02
+enemy_mycelial_warden-especial.mp3  ←  spit_01 + burble_01
+enemy_mycelial_warden-morte.mp3  ←  spit_02 + breath_02
+enemy_ninrorin_echo_warrior-especial.mp3  ←  breath + breath
+enemy_ninrorin_echo_warrior-morte.mp3  ←  scream_02 + howl
+enemy_pale_grub-especial.mp3  ←  bug_11 + bug_01
+enemy_pale_grub-morte.mp3  ←  bug_12 + bug_03
+enemy_reality_render-especial.mp3  ←  alien_08 + alien_11
+enemy_reality_render-morte.mp3  ←  alien_09 + alien_01
+enemy_rime_stalker-especial.mp3  ←  weird_08 + weird_02
+enemy_rime_stalker-morte.mp3  ←  weird_09 + weird_04
+enemy_roost_cave_bat-especial.mp3  ←  bug_06 + alien_05
+enemy_roost_cave_bat-morte.mp3  ←  alien_03 + bug_03
+enemy_rot_beetle-especial.mp3  ←  bug_12 + bug_02
+enemy_rot_beetle-morte.mp3  ←  bug_13 + bug_04
+enemy_rotcap_cluster-especial.mp3  ←  spit_02 + burble_02
+enemy_rotcap_cluster-morte.mp3  ←  spit_03 + slime_02
+enemy_ruin_warden-especial.mp3  ←  monster-15 + monster-18
+enemy_ruin_warden-morte.mp3  ←  monster-16 + grunt_02
+enemy_rune_sentry_mk2-especial.mp3  ←  monster-16 + grunt_01
+enemy_rune_sentry_mk2-morte.mp3  ←  monster-17 + grunt_03
+enemy_runic_warbeast-especial.mp3  ←  monster-17 + grunt_02
+enemy_runic_warbeast-morte.mp3  ←  monster-18 + grunt_04
+enemy_sealed_observer-especial.mp3  ←  monster-18 + grunt_03
+enemy_sealed_observer-morte.mp3  ←  grunt_01 + grunt_05
+enemy_silence_warden-especial.mp3  ←  grunt_01 + grunt_04
+enemy_silence_warden-morte.mp3  ←  grunt_02 + Monster-1
+enemy_spore_amalgam-especial.mp3  ←  spit_03 + breath_02
+enemy_spore_amalgam-morte.mp3  ←  burble_01 + slime_03
+enemy_spore_crawler-especial.mp3  ←  bug_13 + bug_03
+enemy_spore_crawler-morte.mp3  ←  bug_01 + bug_05
+enemy_starfall_remnant-especial.mp3  ←  grunt_02 + grunt_05
+enemy_starfall_remnant-morte.mp3  ←  grunt_03 + Monster-2
+enemy_steam_golem_proto-especial.mp3  ←  grunt_03 + Monster-1
+enemy_steam_golem_proto-morte.mp3  ←  grunt_04 + Monster-3
+enemy_stone_burrower-especial.mp3  ←  monster-12 + monster-15
+enemy_stone_burrower-morte.mp3  ←  monster-13 + die_02
+enemy_verdant_mite-especial.mp3  ←  bug_01 + bug_04
+enemy_verdant_mite-morte.mp3  ←  bug_02 + bug_06
+enemy_void_brood_larva-especial.mp3  ←  bug_02 + bug_05
+enemy_void_brood_larva-morte.mp3  ←  bug_03 + bug_07
+enemy_void_tendril_watcher-especial.mp3  ←  alien_09 + alien_12
+enemy_void_tendril_watcher-morte.mp3  ←  alien_10 + alien_02

@@ -924,6 +924,93 @@
     jobs.set(++serial,{owner:a,world,run,depth,job});
     try{worker.postMessage({...job,id:serial,world,run,depth});}catch{stopWorker();}
   }
+  // Relevos na face norte das galerias. Cada motivo usa 2 px de mundo por ponto.
+  // A leitura da malha é local à criação do fundo, inclusive no worker.
+  const wing=[
+    '        +++++',
+    '      ++ooooo++',
+    '    ++oo-oooooo++',
+    '   +oo---o--oo-ooo++',
+    '  +oo---+o---oo---oo++',
+    ' +oo---+o-----oo-----oo++',
+    ' oo---+o------oo-----+oooo',
+    '+o---+o--ooo---oo--oo-----',
+    'o--ooo-oo---oo-oooo----',
+    'ooo-oo--------ooo',
+    'o---o----------o'
+  ],ribs=[
+    '      +++  +++  +++',
+    '  +++ ooo++ooo++ooo +++',
+    '++oooo---oo---oo---oooo++',
+    'oo--+o--+o---+o--+o---ooo',
+    '-- +o- +o-  +o-  oo-  ---',
+    '   oo- oo-  oo-  oo-',
+    '   +o- +o-  +o-   oo-',
+    '    oo- oo-  oo-   o-',
+    '     o-  oo-  oo-',
+    '          o-   o-'
+  ],arch=[
+    '     +++++     +++++',
+    '   ++ooooo-   -ooooo++',
+    '  +oo------   ------oo+',
+    ' +oo--      +      --oo+',
+    ' oo--      +oo      --oo',
+    '+oo-      +ooo-      -oo+',
+    'oo--      +ooo-      --oo',
+    'oo-        oo-        -oo',
+    '---    +++  -  +++    ---',
+    '+++   --ooooooooo--   +++',
+    'oo-      -------      -oo'
+  ];
+  const reliefs=[ribs,ribs,wing,wing,arch,ribs,wing,wing,arch];
+  const reliefColors=['#c4ae84','#b0c47d','#9bd3ef','#d89261','#80c1af','#8a929a','#a883b2','#c28d68','#9fcabc'];
+  function frieze(ctx,mine,band){
+    const {rows,cell,lake}=mine,pattern=reliefs[band];
+    if(!rows||cell!==16||!pattern)return;
+    const [,,shade,,edge]=geology[band];
+    const paint={'-':shade,'o':reliefColors[band],'+':edge};
+    ctx.save();ctx.globalAlpha=band===2?.62:.78;
+    const chosen=[];
+    for(let j=2;j<rows.length;j++){
+      for(let i=0;i<=rows[j].length-4;i++){
+        if(!rows[j].startsWith('....',i))continue;
+        if(rows[j-1].slice(i,i+4).includes('.')||rows[j-2].slice(i,i+4).includes('.'))continue;
+        // O lago preenche parte da máscara fechada. Inclui a saliência
+        // máxima do contorno de gelo e a meia largura da gravação.
+        if(lake&&Math.abs(i*16+32-lake.x)<lake.rx*1.18+28&&Math.abs(j*16-16-lake.y)<lake.ry*1.18+12)continue;
+        if(chosen.some(([u,v])=>j-v<12&&Math.abs(i-u)<20))continue;
+        const x=i*cell+6,y=j*cell-26;
+        ctx.fillStyle=shade;
+        for(let v=0;v<pattern.length;v++){
+          const line=pattern[v],start=line.search(/\S/);
+          ctx.fillRect(x+start*2-1,y+v*2-1,(line.length-start)*2+2,4);
+        }
+        for(let v=0;v<pattern.length;v++){
+          const line=pattern[v];
+          for(let u=0;u<line.length;){
+            const key=line[u],left=u++;
+            while(line[u]===key)u++;
+            if(paint[key]){ctx.fillStyle=paint[key];ctx.fillRect(x+left*2,y+v*2,(u-left)*2,2);}
+          }
+        }
+        if(band===1){
+          for(const u of [4,8,36,44]){
+            ctx.fillStyle='#47644a';ctx.fillRect(x+u,y+2,4,5+u%7);
+            ctx.fillStyle='#94bc65';ctx.fillRect(x+u,y,6,3);
+          }
+        }else if(band===2){
+          // Uma veia de gelo atravessa o fóssil.
+          ctx.fillStyle='#caf6ff91';
+          for(let k=0;k<8;k++)ctx.fillRect(x+35-k*2,y+2*k,3,2);
+        }else if(band===3||band===6){
+          ctx.fillStyle=band===3?'#ff983e':'#ba5995';
+          for(let k=0;k<5;k++)ctx.fillRect(x+26+(k%3)*2,y+7+k*3,2,3);
+        }
+        chosen.push([i,j]);i+=19;
+      }
+    }
+    ctx.restore();
+  }
   function buildGround(band,seed,W,H,hash,terrainPlan){
     const canvas=globalThis.texturasPiso?new OffscreenCanvas(1,1):document.createElement('canvas');
     const scale=.75*globalThis.PisoCaverna.escala;
@@ -936,6 +1023,7 @@
       else if(mine.theme==='ice')GaleriasGelo.draw(ctx,mine,seed,hash,W,H,mineContours);
       else if(band>=3&&mine.theme)deepGround(ctx,mine,band,seed,W,H,hash);
       else mineGround(ctx,mine,seed,W,H,hash,terrainPlan.formations);
+      frieze(ctx,mine,band);
       encounterFloor(ctx,mine,band,W,H,seed,hash);
       return canvas;
     }

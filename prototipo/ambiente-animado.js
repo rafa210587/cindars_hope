@@ -88,7 +88,7 @@
     ctx.beginPath();ctx.ellipse(x,y,w,w*.26,0,.05,2.9);ctx.stroke();
     ctx.beginPath();ctx.ellipse(x,y,w*.88,w*.22,0,3.4,5.8);ctx.stroke();
   }
-  function water(ctx,img,a,t,c){
+  function water(ctx,img,a,t,c,layered=false){
     for(const zone of a.water){
       const xs=zone.map(p=>p[0]),ys=zone.map(p=>p[1]),left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
       if(!dimensions(a,(left+right)/2,(top+bottom)/2,c,Math.max(right-left,bottom-top)/2+3))continue;
@@ -114,7 +114,7 @@
       for(let i=0;i<3;i++)ripple(ctx,x+i*3-3,y+h+2,w*.72,t*.89+i*.33,.78);
     }
     const [x,y,r]=a.fountain;
-    if(dimensions(a,x,y,c,r+10)){
+    if(!layered&&dimensions(a,x,y,c,r+10)){
       basin(ctx,a,t);
       for(let i=0;i<7;i++){
         const f=(t*.9+i*.3)%1;
@@ -257,18 +257,18 @@
     if(!fishDeck?.complete||!fishDeck.naturalWidth)return;
     ctx.drawImage(fishDeck,MascaraPassarela.x,MascaraPassarela.y);
   }
-  function background(ctx,s,cam,image,t){
+  function background(ctx,s,cam,image,t,layered=false){
     const a=areas[s.scene];if(!a||!image)return;
     ctx.save();ctx.scale(WORLD_W/a.w,WORLD_H/a.h);
     const storm=s.village?.weather==='Tempestade'?1.65:s.village?.weather==='Chuva'?1.28:1;
     const gust=storm*(.93+.35*Math.sin(t*.31));
-    for(const [list,mode] of [[a.crowns,'crown'],[a.stems,'stem']]){
+    if(!layered)for(const [list,mode] of [[a.crowns,'crown'],[a.stems,'stem']]){
       for(const plant of list){
         if(a===farm&&globalThis.FazendaComponentes&&list===a.crowns&&[466,516,454,140,369].includes(plant[0]))continue;
         if(dimensions(a,plant[0],plant[1]-plant[3]/2,cam,plant[3]*.65))sway(ctx,image,a,plant,t,gust,mode);
       }
     }
-    water(ctx,image,a,t,cam);
+    water(ctx,image,a,t,cam,layered);
     if(a.wheel&&dimensions(a,a.wheel[0],a.wheel[1],cam,28))turnWheel(ctx,image,a,t);
     for(const [x,y,w,h] of a.flags||[]){
       const pole=x;
@@ -284,7 +284,7 @@
       if(dimensions(a,210,518,cam,90))fisheryBridge(ctx);
       attachedDoors(ctx,image,(x,y,w,h)=>dimensions(a,x+w/2,y+h/2,cam,Math.max(w,h)));
       door(ctx,image,s,t);
-    }else if(dimensions(a,987,370,cam,35))awning(ctx,image,a,963,355,47,18,t);
+    }else if(!layered&&dimensions(a,987,370,cam,35))awning(ctx,image,a,963,355,47,18,t);
     for(let i=1;i<a.crowns.length;i+=3){
       const [x,y,w,h]=a.crowns[i];
       if(!dimensions(a,x,y,cam,h))continue;
@@ -387,7 +387,7 @@
     const img=getImage(s.scene==='farm'?'referencias/vale.webp':'referencias/cidade.webp');
     if(!img)return [];
     const fixed=silhouettes[s.scene].flatMap(([kind,foot,points])=>{
-      if(a===farm&&kind==='pinho'&&globalThis.FazendaComponentes)return [];
+      if(a===farm&&(kind==='pinho'&&globalThis.FazendaComponentes||kind==='fonte'&&globalThis.CamadasVale?.batch(getImage)))return [];
       const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
       const l=Math.min(...xs),r=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
       if(r*WORLD_W/a.w<cam.left||l*WORLD_W/a.w>cam.right||bottom*WORLD_H/a.h<cam.top||top*WORLD_H/a.h>cam.bottom)return [];
@@ -529,9 +529,10 @@
     if(a){
       ctx.scale(WORLD_W/a.w,WORLD_H/a.h);
       const wind=.35+Math.sin(t*.24);
-      for(const [x,y,k] of a.chimneys)if(dimensions(a,x,y-16,cam,60))smoke(ctx,x,y,k,t+x*.121,wind);
+      const yard=s.scene==='farm'&&globalThis.OficinaQuintal?.jogo;
+      for(const [x,y,k] of a.chimneys)if(!(yard&&x===1053)&&dimensions(a,x,y-16,cam,60))smoke(ctx,x,y,k,t+x*.121,wind);
       const [x,y,r]=a.forge;
-      if(dimensions(a,x,y,cam,38)){fire(ctx,x,y,r,t);detailFrame(ctx,'ember',x,y+1,t,.70);}
+      if(!yard&&dimensions(a,x,y,cam,38)){fire(ctx,x,y,r,t);detailFrame(ctx,'ember',x,y+1,t,.70);}
       for(const [wx,wy,w,h] of a.windows){
         if(!dimensions(a,wx,wy,cam,20))continue;
         const f=.68+.18*Math.sin(t*2.8+wx)+.09*Math.sin(t*5.7+wy),night=s.hour>=18||s.hour<6;
@@ -784,7 +785,23 @@
     for(let i=0;i<3;i++)ripple(ctx,p.x+p.w*(.35+i*.15),p.y+p.h-2,p.w*.25,t*1.1+i*.33,.7);
     return true;
   }
+  const animatedPieces=new Set(['poste','agua','cascata','predio','banca','porta']);
+  const animatedIds=new Set(['relogio-camara','fonte-central','roda-peixaria']);
+  const stillCoins=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  function finanCoin(g,stand,t){
+    // Pendurada no canto interno da lona. O furo quadrado repete a moeda do mercado.
+    const [left,top,width,height]=stand.cloth;
+    const x=left+Math.round(width*.44),y=top+height;
+    const half=stillCoins?.matches?4:Math.round(3+1.1*Math.sin(t*2.3+left));
+    g.fillStyle='#321b19';g.fillRect(x-1,y-5,3,8);
+    g.fillRect(x-half-1,y+3,half*2+3,7);g.fillRect(x-half+1,y+1,half*2-1,11);
+    g.fillStyle='#bf6b2a';g.fillRect(x-half,y+4,half*2+1,5);g.fillRect(x-half+1,y+2,half*2-1,9);
+    g.fillStyle='#ffca5b';g.fillRect(x-half,y+4,half*2,4);g.fillRect(x-half+1,y+3,half*2-2,6);
+    g.fillStyle='#fff6bf';g.fillRect(x-half+1,y+3,half,1);g.fillRect(x,y-3,1,5);
+    g.fillStyle='#512914';g.fillRect(x-1,y+5,half===2?1:3,3);
+  }
   function townPiece(ctx,s,p,image,t,drawLeaf){
+    if(!animatedPieces.has(p.tipo)&&!animatedIds.has(p.id))return;
     if(!image)return;
     ctx.save();ctx.scale(WORLD_W/town.w,WORLD_H/town.h);
     if(p.tipo==='poste'&&(s.hour>=17||s.hour<7)){
@@ -853,6 +870,7 @@
           }
         }
         awning(ctx,image,town,...stand.cloth,t);
+        finanCoin(ctx,stand,t);
       }
     }
     if(p.tipo==='porta'){
@@ -886,5 +904,5 @@
     }
     ctx.restore();
   }
-  globalThis.AmbienteAnimado={townBridge,townBody,townPiece,laundryGround,landing,background,foreground,interior:indoor,cave:cavern,masks,prop};
+  globalThis.AmbienteAnimado={aguaFonte:(g,t)=>basin(g,farm,t),townBridge,townBody,townPiece,laundryGround,landing,background,foreground,interior:indoor,cave:cavern,masks,prop};
 })();

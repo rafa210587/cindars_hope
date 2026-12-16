@@ -193,7 +193,42 @@
     }
     ctx.drawImage(piso,(setor.x+105)*1536/1250,(setor.y+81)*1024/833,28*1536/1250,28*1024/833);
   }
+  // A viela tem a mesma linha central da circulação. Desenhar antes das
+  // cercas preserva as sombras e a leitura dos pés sobre a terra batida.
+  let trilhaSul;
+  function vielaSul(ctx,cam){
+    const ruas=globalThis.AvenidasCidade?.southAlleys;
+    const sx=1536/1250,sy=1024/833;
+    if(!ruas||cam.right<716*sx||cam.left>930*sx||cam.bottom<580*sy||cam.top>706*sy)return;
+    if(!trilhaSul){
+      const g=tela(214,126),r=gerador('viela-sul'),mapa=new Float32Array(214*126);
+      for(const [largura,pontos] of ruas)for(let i=1;i<pontos.length;i++){
+        const [x,y]=pontos[i-1],[u,v]=pontos[i],n=Math.ceil(Math.hypot(u-x,v-y));
+        for(let j=0;j<=n;j++){
+          const cx=x+(u-x)*j/n-716,cy=y+(v-y)*j/n-580;
+          for(let b=Math.floor(cy)-largura;b<=cy+largura;b++)for(let a=Math.floor(cx)-largura;a<=cx+largura;a++){
+            const peso=1-Math.hypot(a-cx,b-cy)/largura;
+            if(peso>mapa[b*214+a])mapa[b*214+a]=peso;
+          }
+        }
+      }
+      for(let y=0;y<126;y++)for(let x=0;x<214;x++){
+        const d=mapa[y*214+x];
+        if(!d)continue;
+        const margem=d+r(18)/100;
+        g.globalAlpha=Math.min(.9,d*1.7)*Math.min(1,y/24,(214-x)/22);
+        caixa(g,x,y,1,1,margem<.35?'#84703e':margem<.55?'#b88b47':'#d6a659');
+        if(d>.42&&!r(39)){
+          caixa(g,x-2,y,3,1,'#a67639');
+          caixa(g,x-2,y-1,2,1,r(2)?'#f3c97b':'#c69851');
+        }
+      }
+      trilhaSul=g.canvas;
+    }
+    ctx.drawImage(trilhaSul,716*sx,580*sy,214*sx,126*sy);
+  }
   globalThis.PavimentoUrbano={
+    vielaSul,
     caminhoTemplo,
     paramento,
     lote(ctx,c,src){return !!lotes[c.id]&&revestir(ctx,c,src,0,0,lotes[c.id]);},

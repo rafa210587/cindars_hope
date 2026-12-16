@@ -13,6 +13,72 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
 #stats span{font-weight:normal;text-align:left}#stats small{font:italic 13px Georgia;letter-spacing:normal;text-transform:none;display:block;color:#674226;margin:4px auto}
 #stats div:nth-child(odd){background:#90521b10}
 #effect{font-size:16px;line-height:1.28;margin:3px 0 7px}#category{display:block;margin-top:9px}#motion{display:none}.rank [hidden]{display:none}
+
+/* A árvore da campanha começa no primeiro grau e desemboca na suprema. */
+.campaign #map{height:560px}
+.campaign #preview{scroll-margin-top:10px}
+.campaign #kind{display:block;line-height:1.4}
+.campaign #effect{line-height:1.35;margin:5px 0 8px}
+.campaign #category{display:none}
+.campaign #buy{width:100%;min-height:44px;margin:0 0 12px;background:#215746;border-color:#67a588;color:#fff1c5}
+.campaign #buy:disabled{background:#644339;color:#ffedc8;border-color:#a27654;opacity:1}
+.campaign #report:not(:empty){margin:0 0 9px;background:#ffedbb;padding:6px}
+.campaign .nd:not(.owned,.can,.selected) canvas{opacity:.7}
+.campaign .nd.can:not(.selected){box-shadow:0 0 0 2px #a2e8be,0 0 15px #58d0ae}
+.campaign .nd.owned i{background:#25182b;border-radius:6px;padding:0 4px}
+.campaign .nd:focus-visible,.campaign nav button:focus-visible{outline:3px solid white;outline-offset:5px}
+.campaign #title{margin:6px 0}
+.campaign #desc{margin-bottom:4px}
+@media(max-width:800px){
+ .campaign #nav{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+ .campaign #nav button{width:100%;grid-column:span 2;min-height:45px;background:#211b30b8;border:1px solid #857494;font-size:13px}
+ .campaign #nav button:nth-child(n+4){grid-column:span 3}
+ .campaign #nav button.on{background:#553652;border-color:#ffda89}
+ .campaign #title{font-size:21px}
+ .campaign #preview{padding:12px}
+}
+
+.campaign #slots:not(:empty){margin:0 0 12px;background:#342636;border:2px solid #765038;color:#f4e4bd;padding:8px;font:600 13px/1.35 system-ui;text-align:left}
+.campaign #slots>strong{display:block;margin-bottom:7px;color:#ffdfa0}
+.shortcut-bar,.shortcut-prompt:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.campaign #slots button{margin:0;border:1px solid #8d755f;border-radius:4px;background:#201d2a;color:#f5e6cc;min-height:46px;font:600 12px/1.25 system-ui;text-shadow:none;padding:5px}
+.campaign #slots .shortcut-bar button{display:grid;grid-template-columns:19px 26px minmax(0,1fr);gap:4px;align-items:center;text-align:left;overflow-wrap:anywhere}
+.shortcut-bar kbd{background:#edce92;color:#37201b;text-align:center;font:bold 13px/21px system-ui;border-radius:3px;box-shadow:0 2px #986435}
+.shortcut-bar i{font:21px/1 system-ui;color:#d8c4a6;text-align:center}
+.shortcut-bar canvas{width:26px;height:26px;image-rendering:pixelated}
+.campaign #slots button[aria-pressed=true],.campaign #slots .shortcut-prompt button:last-child{background:#23584e;border-color:#85dfbb;color:#fff6da}
+.campaign #slots button:is(:hover,:focus-visible,[data-target=true]){border-color:#ffd88c;box-shadow:inset 0 0 0 1px #ffdc90;background:#513c36}
+.shortcut-prompt:not(:empty){margin-top:8px;color:#f3dba4}
+.shortcut-prompt>*:not(button){grid-column:1/-1}
+.campaign #stats>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:6px 1px;text-align:left}
+.campaign #stats b{text-align:right;max-width:16ch;font:700 14px/1.3 system-ui;font-variant-numeric:tabular-nums;color:#4a2b1e}
+.campaign #kind,.campaign #readout,.campaign #buy{font-variant-numeric:tabular-nums}
+.campaign #buy,.campaign .rank button,.campaign .controls button,.campaign .dir button{border-radius:4px;min-height:36px}
+.campaign #buy{min-height:44px}
+.campaign .rank button,.campaign .dir button{border:1px solid #996442}
+.campaign .dir,.campaign .rank{margin-top:7px}
+.campaign .dir button:hover,.campaign .rank button:hover{background:#6d412c}
+@media(max-width:420px){.campaign #slots .shortcut-bar button{grid-template-columns:20px 1fr;justify-items:center;gap:3px}.shortcut-bar span{grid-column:1/-1;text-align:center}.shortcut-bar kbd{width:20px}}
+
+.campaign #slots:not(:empty){padding:6px 8px 10px;background:linear-gradient(#472b35,#261b2a);border:6px solid #653e2c;border-image:url(arte/moldura-caderno.svg) 11 / 10px stretch}
+.campaign #slots>strong{text-align:center;font:700 14px Georgia;color:#f5d998}
+.campaign .shortcut-bar{display:flex;justify-content:center;gap:clamp(7px,1vw,14px)}
+.campaign #slots .shortcut-bar button{position:relative;display:grid;place-content:center;width:min(21%,63px);aspect-ratio:1;min-height:0;grid-template-columns:auto;grid-template-rows:auto;gap:0;padding:0;background:radial-gradient(#543544,#1f1627);border:2px solid #b47b49;box-shadow:inset 0 0 0 2px #190e23,0 3px #150c1c;opacity:1}
+.campaign #slots .shortcut-bar button:is(:focus-visible,:hover,[data-target=true]){border-color:#ffe992;box-shadow:0 0 7px #ffa92d}
+.campaign #slots .shortcut-bar button[aria-pressed=true]{background:#24574d;border-color:#8dfbc8}
+.campaign .shortcut-bar kbd{position:absolute;top:-4px;left:-4px;width:18px;font:700 12px/18px system-ui}
+.campaign .shortcut-bar canvas{width:clamp(28px,4vw,42px);height:auto}
+.campaign .shortcut-bar span{position:absolute;left:50%;bottom:105%;display:none;transform:translateX(-50%);width:max-content;max-width:110px;color:#ffebba;background:#221626;border:1px solid #c89954;padding:5px;z-index:1}
+.campaign .shortcut-bar button:is(:hover,:focus-visible) span{display:block}
+.campaign .shortcut-bar button:first-child span{left:0;transform:none}
+.campaign .shortcut-bar button:last-child span{left:auto;right:0;transform:none}
+.campaign #preview{border:10px solid #5a3225;border-image:url(arte/moldura-caderno.svg) 11 / 17px stretch;box-shadow:0 5px 20px #160b1c}
+
+.campaign .lines path.learned{stroke:#ffe397;stroke-width:4}
+.campaign .nd.trainable:not(.selected){border-color:#91efd0}
+.campaign .nd.trainable:after{content:"+";position:absolute;right:-6px;top:-6px;color:#073d37;background:#92f5c6;border:2px solid #153933;border-radius:50%;width:15px;height:15px;font:bold 15px/14px system-ui}
+.campaign .nd kbd{position:absolute;top:-7px;left:-7px;background:#ffda89;color:#402233;border:2px solid #452634;font:700 13px/18px system-ui;width:20px;border-radius:4px}
+.campaign .nd.pass:after{transform:rotate(-45deg)}
 </style><main><header><h1>✦ Grimório de Vaalara</h1><div class="bar"><span id="readout"></span><button id="undo">↶ Desfazer</button><button id="reset">Zerar</button></div><div hidden><span id="meter"></span></div></header>
 <div id="grid"><section><nav id="nav"></nav><h2 id="title"></h2><p id="desc"></p><div id="map"></div><div class="below"><span>● Ativa　◆ Passiva</span><b id="spent"></b><button id="demo">✧ Traçar rota à suprema</button></div></section>
 <aside id="preview"><small id="kind"></small><h2 id="name"></h2><canvas id="film" width="320" height="224"></canvas><div class="controls"><button id="play"></button><button id="replay">↻ Repetir</button><input id="time" aria-label="Instante" type="range" min="0" max="3000" step="10"><button id="speed">1×</button></div>
@@ -32,13 +98,13 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
 <script src="piloto-arte.js"></script>
 <script src="oficio-visual.js"></script>
 <script src="sobrevivencia-visual.js"></script>
-<script src="magias-visuais.js"></script>
-<script src="poderes-visuais.js"></script>
+<script src="magias-visuais.js?v=magia-unificada"></script>
+<script src="poderes-visuais.js?v=magia-unificada"></script>
 <script src="gestos-equipados.js"></script>
 <script src="aventura-dados.js"></script>
 <script src="grimorio-dados.js"></script>
-<script src="grimorio.js"></script>
-<script src="grimorio-efeitos.js"></script>
-<script src="grimorio-icones.js"></script><script src="grimorio-painel.js"></script>
+<script src="grimorio.js?v=magia-unificada"></script>
+<script src="grimorio-efeitos.js?v=magia-unificada"></script>
+<script src="grimorio-icones.js"></script><script src="grimorio-painel.js?v=magia-unificada"></script>
 <script src="foco-controle.js"></script>
 </html>

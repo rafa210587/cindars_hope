@@ -14,6 +14,11 @@
       bossHp:{first:110,elder:1080,finalFactor:1.25},
       focusPierce:.35,focusOpening:.75,
       leech:{base:.03,sword:.015},
+      // Limite de alvos (inclui o principal), meio ângulo em graus e dano lateral máximo.
+      sweep:{sword:[3,54,.62],great:[4,65,.70],axe:[3,59,.67],hammer:[3,52,.64],
+        mace:[3,48,.58],flail:[4,63,.60],dagger:[2,36,.45],spear:[2,18,.58]},
+      approach:{pace:.82,front:2,hold:76},
+      blast:{spell_fireball:{radius:72,edge:.72},spell_ice_spike:{radius:44,edge:.50}},
       archery:{distance:105,pierce:.35,opening:.35,lightStep:.12,stepFactor:1.5},
       minDodge:.7,critCap:.50,critDamageCap:3,posture:.30,heavySaving:.15,stability:.20,
       staminaSaving:.20,staminaRegen:.30,manaSaving:.15,manaRegen:.30,elemental:.15,duration:.20,

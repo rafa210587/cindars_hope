@@ -49,6 +49,13 @@
     }
     return {ponto,traço,forma};
   }
+  // Punção de Thoren no encaixe, também usada na miniatura.
+  function puncao(l,y,tier){
+    const esmalte=tier===4?'#b7fffa':tier===3?'#ffe193':'#f1b169';
+    l(borda,5,0,y,0,y+1);
+    for(let i=-2;i<=2;i+=2)l(esmalte,1,i,y-2,i,y);
+    l(esmalte,1,-2,y,2,y);l(esmalte,1,0,y,0,y+2);
+  }
   function ferramenta(d,tipo,comprimento,tier=0){
     const {traço:l,forma:f}=d;
     const [ferro,aço,fio]=ligas[tier];
@@ -95,6 +102,7 @@
       l(aço,2,-7,b-2,7,b-2);l(fio,2,8,b-2,8,b+2);
       l(couro,4,0,b-3,0,b+3);l(ouro,2,0,b-2,0,b);
     }
+    if(tier>0)puncao(l,b+3,tier);
   }
   function regador(d,tier=0){
     const {traço:l,forma:f}=d;
@@ -113,7 +121,7 @@
     l(mel,2,-6,6,5,6);l(ouro,1,-6,5,4,5);
     f(ouro,-2,2,0,-1,2,2,0,4);l(luz,1,-1,2,0,1);
     if(tier>=3){l(ouro,1,4,-2,4,4);l(ouro,1,-4,-2,-4,4);}
-    if(tier===4)l('#edfcff',2,0,1,0,2);
+    if(tier>0)puncao(l,2,tier);
   }
   function planta(d,tipo){
     const {traço:l,forma:f}=d;
@@ -311,7 +319,7 @@
       }
     }
   }
-  function draw(g,tipo,x,y,tx,ty,t,tier=0,targets,enchantment,item,tip){
+  function draw(g,tipo,x,y,tx,ty,t,tier=0,targets,enchantment,item,tip,crop,img){
     if(!(t>=0&&t<1))return;
     g.save();
     g.globalAlpha*=Math.min(intervalo(t,0,.07),1-intervalo(t,.89,1));
@@ -320,9 +328,17 @@
     if(tipo==='axe')impacto(g,tipo,tx,ty-(ty>y+8?17:7),(t-.485)/.42);
     else if(golpes.has(tipo)){
       impacto(g,tipo,tx,ty-(tipo==='fence'?8:tipo==='harvest'?5:1),(t-.49)/.4);
-      if(tipo==='harvest'&&tip&&t>.49){
-        const u=intervalo(t,.49,.94);
-        estrela(g,misturar(tx,tip[0],u),misturar(ty,tip[1],u)-36*u*(1-u),ouro,1);
+      if(tipo==='harvest'&&t>.49){
+        const u=intervalo(t,.49,.94),v=curva(u);
+        const cx=misturar(tx,x+lado*7,v)+lado*9*S(PI*u),cy=misturar(ty-4,y-9,v)-40*u*(1-u);
+        const row=crop?globalThis.FazendaVisual?.species.indexOf(crop.replace('item_seed_','')):-1;
+        const atlas=row>=0&&img?.('arte/fazenda-culturas.png');
+        if(atlas){
+          const w=R(26-13*v);
+          g.save();g.globalAlpha*=1-intervalo(u,.75,1);
+          g.drawImage(atlas,128,row*36,32,36,R(cx-w/2),R(cy-w),w,w+2);g.restore();
+        }
+        estrela(g,cx+4,cy-6,ouro,1);
       }
       if(tipo==='hoe')targets?.forEach((cell,i)=>{
         if(cell.x*1.024===tx&&cell.y*1.024===ty)return;

@@ -4,6 +4,30 @@ require('../mundo-dados.js');
 const world=require('../mundo.js'),db=require('../fazenda-componentes.js');
 const point=(x,y)=>({x:x/1500,y:y/1000});
 const livre=(x,y)=>world.collision('farm',x/1500,y/1000);
+test('as peças do quintal, da mina e dos abrigos têm apoio, seleção e remoção independentes',()=>{
+  const pots=db.catalogo.filter(p=>p.plant);
+  assert.equal(new Set(pots.map(p=>p.id)).size,12);
+  const view={left:0,right:1536,top:0,bottom:1024};
+  const actors=()=>db.atores(view,()=>({}),0).map(a=>a.componentId);
+  for(const p of pots){
+    const {x,y,pe,id}=p;
+    const pick=()=>db.pecaNoMapa(x+p.cx,pe-12)?.id;
+    assert.equal(pick(),id);assert.ok(actors().includes(id));
+    const before=livre(x+p.cx,pe);
+    try{
+      db.editar(id,{x,y,removida:true});
+      assert.notEqual(pick(),id);assert.ok(!actors().includes(id));
+      if(p.plant==='banco')assert.equal(livre(x+p.cx,pe),before);
+      else{
+        assert.equal(before,false,p.id);
+        assert.equal(db.bloqueia(x+p.cx,pe,2,1),false,p.id);
+      }
+      db.editar(id,{x,y:y+50});
+      assert.equal(p.pe,pe+50);assert.notEqual(pick(),id);
+      assert.equal(db.pecaNoMapa(x+p.cx,pe+38)?.id,id);
+    }finally{db.editar(id,null);}
+  }
+});
 function trajeto(a,b){
   const origem=point(...a),destino=point(...b),rota=world.path('farm',origem,destino);
   assert.deepEqual(rota.at(-1),destino);
@@ -30,4 +54,53 @@ test('retirar uma macieira deixa só o chão, e mudar sua posição transfere a 
     assert.equal(p.pe,pe+20);assert.deepEqual(vizinha,outra);
   }finally{db.editar(p.id,null);}
   assert.equal(livre(516,439),false);
+});
+
+test('cada trecho de ripas tem seleção própria e a colisão acompanha a edição',()=>{
+  const rails=db.catalogo.filter(p=>p.rails);
+  assert.equal(rails.length,16);
+  for(const p of rails){
+    const [x,y]=p.rails[0];
+    assert.equal(db.pecaNoMapa(p.x+x,p.y+y-9)?.id,p.id);
+  }
+  const p=db.porId.get('cerca-pomar-leste'),start={x:p.x,y:p.y};
+  const block=(x,y)=>db.bloqueia(x,y,2,1);
+  try{
+    assert.equal(block(554,420),true);
+    assert.equal(block(634,420),false);
+    assert.equal(db.editar(p.id,{x:p.x+80,y:p.y}),true);
+    assert.equal(block(554,420),false);
+    assert.equal(block(634,420),true);
+    db.editar(p.id,{...start,removida:true});
+    assert.equal(block(554,420),false);
+    assert.equal(block(634,420),false);
+  }finally{db.editar(p.id,null);}
+  assert.ok(block(554,420));
+});
+test('acessos funcionais são inspecionáveis e preservam a posição original',()=>{
+  const layers=require('../camadas-vale.js');
+  assert.equal(new Set(db.catalogo.map(p=>p.id)).size,db.catalogo.length);
+  for(const p of db.catalogo.filter(o=>o.fixed)){
+    assert.equal(db.editavel(p),false);
+    assert.equal(db.editar(p.id,{x:15,y:15}),false);
+  }
+  for(const p of layers.catalogo.filter(o=>o.wind)){
+    assert.ok(Math.abs(layers.brisa(p,2))<=1.65);
+    assert.notEqual(layers.brisa(p,0),layers.brisa(p,3));
+  }
+});
+
+test('quebrar libera a sola só na visita atual e não grava uma edição nem um item',()=>{
+  const s={village:{}},other={village:{}},p=db.porId.get('vaso-agua');
+  const at=state=>db.bloqueia(p.x+p.cx,p.pe,3,1,state);
+  const snapshot=JSON.stringify(s),before=db.revisao;
+  assert.ok(at(s));
+  assert.ok(db.quebrar(s,p,1));assert.equal(db.quebrar(s,p,1),false);
+  assert.equal(at(s),false);assert.equal(at(other),true);
+  assert.ok(db.intacto(s,db.porId.get('vaso-melissa')));
+  assert.equal(JSON.stringify(s),snapshot);
+  assert.equal(db.revisao,before);assert.equal(db.removida(p.id),false);
+  assert.ok(db.revision(s)>0);
+  db.sair(s);assert.ok(at(s));assert.equal(db.revision(s),0);
+  assert.equal(db.quebrar(s,db.porId.get('banco-sede'),2),false);
 });

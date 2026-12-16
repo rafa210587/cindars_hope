@@ -323,9 +323,14 @@
     const drop=falls.get(v);
     if(drop&&drop.area===map){
       const u=Math.max(0,(t-drop.start-.41)/.53);
-      if(u>=1)falls.delete(v);
-      else if(u>=0){g.save();g.translate(drop.x,drop.y);g.rotate(drop.dir*u*u*1.55);
+      if(t-drop.start>=forest().fallDuration)falls.delete(v);
+      else if(u<1){g.save();g.translate(drop.x,drop.y);g.rotate(drop.dir*u*u*1.55);
         g.globalAlpha*=Math.min(1,4*(1-u));tree(g,drop,s,t,true);g.restore();}
+      if(u>.93){
+        g.save();g.translate(drop.x,drop.y);
+        forest().timber(g,{dir:drop.dir,count:4},t-drop.start-.91,s.x*1500-drop.x,s.y*1000-drop.y-10);
+        g.restore();
+      }
     }
   }
   function drawFarm(g,s,t){drawTrees(g,s,t,'farm');}

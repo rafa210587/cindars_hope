@@ -21,7 +21,7 @@ function apply(s,...commands){
 }
 const sheet=s=>Object.fromEntries(av.stats(s).map(row=>[row.id,row.value]));
 test('reforço puro +10 usa o dano base sem ampliar atributo e respeita o último uso íntegro',()=>{
-  const {s,a,foe}=campaign();a.durability[a.right]=1;
+  const {s,a,foe}=campaign();a.durability[a.right]=1;a.deepestXpFloor=91;
   apply(s,...Array(10).fill('plus'));
   const before=sheet(s);
   assert.equal(before.lightDamage,Math.round(15*1.30+1));

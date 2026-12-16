@@ -144,6 +144,8 @@
     }
     for(const quick of [s.quick,s.quickPreset])if(quick!=null&&(!Array.isArray(quick)||quick.length!==6||!quick.every(id=>id===null||knownItem(id))))return false;
     const weapons=globalThis.AventuraDados?.weapons||{};
+    if(a.protectionWear!=null&&(typeof a.protectionWear!=='object'||Array.isArray(a.protectionWear)||
+      !Object.entries(a.protectionWear).every(([id,n])=>knownItem(id)&&/_(armor|shield)_/.test(id)&&Number.isFinite(n)&&n>=0&&n<=100)))return false;
     for(const gear of [a,a.corpse?.gear].filter(Boolean)){
       for(const id of [gear.left,gear.right])if(id!=null&&!Object.hasOwn(weapons,id))return false;
       if(!Object.entries(gear.weaponSource||{}).every(([w,id])=>Object.hasOwn(weapons,w)&&knownItem(id)))return false;

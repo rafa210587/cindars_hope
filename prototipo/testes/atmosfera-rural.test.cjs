@@ -7,6 +7,27 @@ const atmosphere=require('../atmosfera-rural');
 delete globalThis.matchMedia;
 require('../ciclo-lunar');
 
+test('a água reflete as três luas nos dois lagos durante as quatro estações',()=>{
+  for(const [scene,x,y] of [['farm',1226,713],['town',204,812]]){
+    const cam={left:x-55,top:y-40,right:x+55,bottom:y+40,width:110,height:80};
+    for(const [event,paint] of [[7,'#b5faffbf'],[14,'#ff956da3'],[21,'#b894ffaa']]){
+      const traces=new Set();
+      for(const period of [0,1,2,3]){
+        const s={scene,day:period*28+event,hour:22,x:.5,y:.5,village:{}};
+        const sample=t=>JSON.parse(frame(g=>atmosphere.draw(g,s,cam,t)))
+          .filter(([ink,u,v])=>ink===paint&&Math.abs(u-x)<45&&Math.abs(v-y)<20);
+        const view=sample(1);
+        assert.ok(view.length>=10);
+        traces.add(JSON.stringify(view));
+        motion.matches=true;
+        try{assert.deepEqual(sample(1),sample(5));}finally{motion.matches=false;}
+        s.hour=12;
+        assert.equal(sample(1).length,0);
+      }
+      assert.equal(traces.size,4);
+    }
+  }
+});
 test('o mapa acompanha os quatro períodos de 28 dias e reinicia no próximo ano',()=>{
   assert.deepEqual([1,28,29,56,57,84,85,112,113].map(atmosphere.season),[0,0,1,1,2,2,3,3,0]);
   const original=[88,146,55,255,20,68,149,255,120,69,32,255,88,146,55,0];
@@ -64,6 +85,21 @@ function frame(draw){
   assert.equal(depth,0);
   return JSON.stringify(trace);
 }
+test('pétalas continuam caindo e não ficam presas à câmera durante a caminhada',()=>{
+  for(const scene of ['farm','town']){
+    const s={day:1,hour:12,scene};
+    const sample=(left,top,t)=>{
+      const cam={left,top,right:left+400,bottom:top+250,width:400,height:250};
+      return JSON.parse(frame(g=>atmosphere.draw(g,s,cam,t)))
+        .filter(([color])=>color==='#fdaccca0').map(([,x,y])=>[x-left,y-top]);
+    };
+    const still=sample(390,260,1),scroll=sample(410,280,1);
+    assert.equal(still.length,16);
+    assert.notDeepEqual(still,scroll);
+    assert.notDeepEqual(scroll,sample(410,280,1.5));
+    assert.ok(scroll.every(([x,y])=>x>=0&&x<=400&&y>=0&&y<=250));
+  }
+});
 test('luar começa às 18h, preserva estado, diferencia os eventos e respeita movimento reduzido',()=>{
   const cam={left:390,top:260,right:790,bottom:510,width:400,height:250};
   const draw=(day,hour,t)=>{

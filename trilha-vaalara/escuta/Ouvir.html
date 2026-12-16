@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Da varanda à aurora · Cindar’s Hope</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7ecd4;background:radial-gradient(ellipse at 22% 0,#21423e,transparent 55%),#0e1c20;font:16px/1.45 system-ui;min-height:100vh}article{max-width:1050px;margin:auto;padding:4vw}h1,h2{font:normal clamp(34px,5vw,62px) Georgia;margin:9px 0 23px}h2{font-size:clamp(22px,3vw,32px);margin:6px 0}small,b,time{font:600 13px monospace;letter-spacing:1px;color:#f4bf76}p,span{color:#c1dbd0}p{margin:5px 0 15px}section{position:sticky;top:0;z-index:2;padding:20px;border:1px solid #688875;background:linear-gradient(110deg,#1b3a35,#243443);border-radius:16px;box-shadow:0 10px 24px #07121380}audio{width:100%;height:40px}button{font:inherit;color:inherit;border:1px solid #47645e;background:#192f30;padding:10px 14px;border-radius:9px;cursor:pointer;text-align:left}button:hover,button:focus-visible{border-color:#ffc980}button[aria-pressed=true]{background:#eec388;color:#172323}button[aria-pressed=true] span,button[aria-pressed=true] time{color:#384541}nav,footer,aside{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}aside:empty{display:none}footer{margin-bottom:0}a{margin-left:auto;color:#f4c685}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:9px;margin:20px 0}main button{min-height:80px}time,span{display:block;font-size:13px}aside button{font-size:14px;padding:6px 10px}button:disabled{opacity:.5;cursor:default}@media(max-width:600px){section{padding:12px}p,button,footer{font-size:14px}footer button{padding:6px}aside,footer{margin:6px 0}small,b{letter-spacing:0}}
+</style>
+<article>
+<small>CINDAR’S HOPE &nbsp; / &nbsp; PRÉVIA MUSICAL</small>
+<h1>Da varanda à aurora</h1>
+<nav><button id="demo">Prévia · 3min51s</button><button id="all">31 faixas completas</button></nav>
+<section>
+<div aria-live="polite"><b></b><h2></h2><p></p></div>
+<audio controls preload="metadata"></audio>
+<aside></aside>
+<footer><button id="prev">← Anterior</button><button id="next">Próxima →</button><a download>Baixar MP3</a></footer>
+</section>
+<main></main>
+<p>Em “31 faixas completas”, escolha um chefe para ouvir cada fase. Os momentos de mudança são programados para esta demonstração. As gravações ainda não respondem à vida do chefe no jogo.</p>
+</article>
+<script src="lista.js"></script>
+<script>
+const $=s=>document.querySelector(s),player=$('audio')
+const stamp=t=>Math.floor(Math.round(t)/60)+':'+String(Math.round(t)%60).padStart(2,'0')
+let preview=true,idx=0,rows=[],phase=-1
+function button(label,action){
+ const b=document.createElement('button')
+ b.textContent=label;b.onclick=action;return b
+}
+function syncPhase(){
+ if(preview)return
+ const k=faixas[idx].cuts.findLastIndex(t=>t<=player.currentTime+.003)
+ if(phase===k)return
+ phase=k
+ Array.from($('aside').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
+}
+function update(){
+ const c=capitulos[idx],t=faixas[preview?c.i:idx]
+ $('b').textContent=preview?stamp(c.at)+'  /  '+t.title:t.where+' · '+t.bpm+' BPM'
+ $('h2').textContent=preview?c.title:t.title
+ $('p').textContent=preview?c.text:t.note
+ $('a').href=preview?'Previa.mp3':t.file
+ $('#prev').disabled=idx===0
+ $('#next').disabled=idx===rows.length-1
+ rows.forEach((b,j)=>b.setAttribute('aria-pressed',j===idx))
+ $('aside').replaceChildren()
+ phase=-1
+ if(!preview&&idx>=16){
+  const names=idx===16?['Alerta','Ameaça','Perseguição']:['100–70%','70–30%','Abaixo de 30%','Aurora','Vitória']
+  t.cuts.forEach((at,j)=>$('aside').append(button(names[j],()=>{player.currentTime=at;player.play()})))
+  syncPhase()
+ }
+}
+function go(i,play=true){
+ idx=i
+ if(!preview)player.src=faixas[i].file
+ player.currentTime=preview?capitulos[i].at:0
+ update()
+ if(play)player.play()
+}
+function openList(isDemo){
+ const resume=!player.paused
+ const first=isDemo?0:preview?capitulos[idx].i:idx
+ preview=isDemo
+ $('#demo').setAttribute('aria-pressed',preview)
+ $('#all').setAttribute('aria-pressed',!preview)
+ if(preview)player.src='Previa.mp3'
+ rows=(preview?capitulos:faixas).map((item,i)=>{
+  const b=button('',()=>go(i)),clock=document.createElement('time')
+  clock.textContent=preview?stamp(item.at):String(i+1).padStart(2,'0')+' · '+stamp(item.duration)
+  b.append(clock,preview?item.title:item.where)
+  if(!preview){const sub=document.createElement('span');sub.textContent=item.title;b.append(sub)}
+  return b
+ })
+ $('main').replaceChildren(...rows)
+ go(first,resume)
+}
+player.ontimeupdate=()=>{
+ if(!player.readyState||player.seeking)return
+ if(!preview){syncPhase();return}
+ const i=capitulos.findLastIndex(c=>c.at<=player.currentTime+.003)
+ if(i>=0&&i!==idx){idx=i;update()}
+}
+player.onended=()=>{if(!preview&&idx<30)go(idx+1)}
+$('#demo').onclick=()=>openList(true)
+$('#all').onclick=()=>openList(false)
+$('#prev').onclick=()=>go(idx-1)
+$('#next').onclick=()=>go(idx+1)
+openList(true)
+</script>
+</html>

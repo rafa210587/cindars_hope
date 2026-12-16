@@ -134,9 +134,12 @@ test('o desenho de queda se encerra sem apagar o toco e a pá libera o chão da 
   assert.equal(Math.abs(draws[0]),0,'a copa permanece de pé até o contato');
   assert.equal(draw(t+.68),2);
   assert.ok(Math.abs(draws[0])>.3);assert.equal(draws[1],'copa');
-  assert.equal(draw(t+1),1);assert.deepEqual(draws,[]);
+  assert.equal(draw(t+1.08),2);
+  assert.equal(draws.length,4,'quatro toras, sem copa');
+  assert.ok(draws.every(Number.isFinite));
+  assert.equal(draw(t+1.8),1);assert.deepEqual(draws,[]);
   assert.notDeepEqual(destination(),foot);
-  act(s,'shovel',451,440);assert.equal(draw(t+1),0);
+  act(s,'shovel',451,440);assert.equal(draw(t+1.8),0);
   assert.deepEqual(destination(),foot);
   act(s,'sapling',448,432);
   assert.equal(trees.target(s,448,432).stage,'sprout');

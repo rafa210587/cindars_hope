@@ -63,6 +63,20 @@ test('cópias e muralha mantêm recarga individual enquanto a conjuradora contin
    assert.ok(caster.pending&&caster.pending.id!==spell&&caster[key]>copy.adv.clock);
  }
 });
+test('a marcha comum desacelera, e o terceiro atacante de outro bando abre espaço',()=>{
+ const {s,e}=arena('enemy_stone_rat',160);
+ const initial=e.x;advance(s,6);
+ const step=(initial-e.x)*3072;
+ assert.ok(step>18&&step<22,'avanço em 300 ms '+step);
+ const row=arena('enemy_stone_rat',25);
+ const left={...row.e,id:'outro',x:row.s.x-25/3072};
+ const back={...row.e,id:'flanco',x:row.s.x,y:row.s.y+30/2048,pack:'outro-bando'};
+ row.f.enemies.push(left,back);
+ advance(row.s,2);
+ assert.ok(back.y>row.s.y+30/2048);assert.ok(!back.pending);
+ left.hp=row.e.hp=0;advance(row.s,12);
+ assert.ok(back.pending||back.uses,'o flanco volta a atacar quando a frente desocupa');
+});
 test('a marcha em grupo exige aliado, a arrancada termina e a lentidão tem prioridade',()=>{
  const motion=require('../criaturas-animadas');
  function sample(type,clock,ally=false,slow=0){

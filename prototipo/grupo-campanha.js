@@ -72,11 +72,52 @@ function members(s){
    const choice=v.outfits?.[m.key];
    if(!m.gear||m.choice!==choice){
      m.choice=choice;
-     m.gear=choice||(typeof ElencoArticulado!=='undefined'?create(m.key).defaults:{id:'weapon_'+(pilots[m.key]?.[2]||'sword_iron')});
+     m.gear=choice||(typeof ElencoArticulado!=='undefined'?create(m.key).defaults:{id:'weapon_'+(pilots[m.key]?.[2]||'sword_iron'),shield:pilots[m.key]?.[6]||''});
      m.attack=null;m.actor=null;
    }
  }
  return state.list;
+}
+const orders=['focus','protect','retreat'];
+function specialty(gear){
+ if(gear.shield)return 'guard';
+ if(/^weapon_(bow|crossbow)_/.test(gear.id))return 'precision';
+ if(gear.id.startsWith('weapon_staff_'))return 'healing';
+ if(gear.id.startsWith('weapon_wand_'))return 'magic';
+ return 'vanguard';
+}
+function training(s,m){
+ const level=(globalThis.Grimorio||require('./grimorio.js')).allyLevel(s,m.key);
+ return Math.min(1,(level-1)/60);
+}
+// Um único relógio de combate. A troca de andar encerra a ordem, sem renovar a recarga.
+function orderState(s){
+ const a=s.adv,d=s.village?.duel;
+ if(!a||s.scene!=='cave'||a.dead||a.festivalMatch||!s.village?.party?.length||
+    d?.chiefId&&d.run===a.run&&d.floor===a.floor)return null;
+ const key=s.village.party[0],cmd=a.partyOrder;
+ const stunned=Math.max(0,(a.partyStunnedUntil||0)-a.clock);
+ const active=!stunned&&cmd?.key===key&&cmd.run===a.run&&cmd.floor===a.floor&&cmd.until>a.clock&&orders.includes(cmd.id);
+ return {key,stunned,order:active?cmd.id:'',remaining:active?cmd.until-a.clock:0,
+   cooldown:Math.max(0,(cmd?.ready||0)-a.clock)};
+}
+function order(s,id){
+ const state=orderState(s);
+ if(!state||!orders.includes(id)||state.cooldown>0||state.stunned)return false;
+ const a=s.adv,m=members(s)[0],skill=training(s,m);
+ a.partyOrder={key:m.key,id,run:a.run,floor:a.floor,target:id==='focus'?a.target||'':'',
+   until:a.clock+6,ready:a.clock+12-skill*2,blocks:specialty(m.gear)==='guard'?3:1};
+ if(id==='retreat'){m.attack=null;delete m.trail;}
+ return true;
+}
+function intercept(s,damage){
+ if(!damage||orderState(s)?.order!=='protect'||!s.adv.partyOrder.blocks)return damage;
+ const m=members(s)[0];
+ if(Math.hypot((m.x-s.x)*3072,(m.y-s.y)*2048)>105)return damage;
+ const ratio=(m.gear.shield?.includes('tower') ? .5 : m.gear.shield ? .4 : .15)+.1*training(s,m);
+ if(damage*ratio<1)return damage;
+ s.adv.partyOrder.blocks--;
+ return Math.ceil(damage*(1-ratio));
 }
 function advance(s,dt,scale,pass,battle){
  const list=members(s);
@@ -95,8 +136,15 @@ function advance(s,dt,scale,pass,battle){
    const face=p=>{m.dir=(Math.round(Math.atan2((p.y-m.y)*h,(p.x-m.x)*w)*4/Math.PI)+8)%8;};
    const id=m.gear.id,ranged=/^weapon_(bow|crossbow|staff|wand)_/.test(id);
    const range=ranged?155:id.includes('spear')?44:31;
-   const target=battle&&battle.foes.filter(e=>e.hp>0&&dist(s,e)<165&&dist(m,e)<190&&battle.visible(m,e))
-     .sort((a,b)=>Number(b.id===s.adv.target)-Number(a.id===s.adv.target)||dist(m,a)-dist(m,b))[0];
+   const command=orderState(s),active=command?.order,focus=active==='focus',protect=active==='protect';
+   if(command?.stunned)m.attack=null;
+   const role=specialty(m.gear),skill=training(s,m);
+   const priority=foe=>focus&&foe.id===s.adv.partyOrder.target?3:focus&&foe.boss?2:foe.id===s.adv.target?1:0;
+   const target=battle&&command&&!command.stunned&&active!=='retreat'&&battle.foes.filter(e=>e.hp>0&&dist(s,e)<(protect?65:165)&&dist(m,e)<190&&battle.visible(m,e))
+     .sort((a,b)=>priority(b)-priority(a)||dist(m,a)-dist(m,b))[0];
+   if(target&&role==='healing'&&battle.heal&&clock>=(s.adv.partyHealReady||0)&&battle.heal(.05+.04*skill)){
+     s.adv.partyHealReady=clock+14;report='Apoio · cura do companheiro';
+   }
    m.walk=false;
    if(m.attack){
      const a=m.attack,foe=battle?.foes.find(e=>e.id===a.id&&e.hp>0);
@@ -104,7 +152,8 @@ function advance(s,dt,scale,pass,battle){
      if(clock>=a.impact&&!a.done){
        a.done=true;
        if(foe&&dist(m,foe)<=range+8&&dist(s,foe)<195&&battle.visible(m,foe)){
-         const msg=battle.hit(m,foe,id);
+         const focused=focus&&target?.id===foe.id;
+         const msg=battle.hit(m,foe,id,focused?{role,skill}:null);
          if(msg)report=msg;
        }
      }
@@ -133,7 +182,7 @@ function advance(s,dt,scale,pass,battle){
        const duration=ranged?.86:.66;
        m.attack={id:target.id,x:target.x,y:target.y,ranged,start:clock,impact:clock+duration*(ranged?.84:.48),end:clock+duration,
          action:/^weapon_(bow|crossbow)_/.test(id)?'shot':'light'};
-       m.next=clock+(ranged?1.65:1.28);
+       m.next=clock+(ranged?1.65:1.28)*(1-.1*skill);
      }
      continue;
    }
@@ -215,7 +264,7 @@ function drawWorker(ctx,actor,x,y,scale,img,time){
  ctx.drawImage(entry.canvas,x-82*ratio,y-137*ratio,192*ratio,192*ratio);
  ctx.restore();
 }
-const api={pilots,create,sheetKey,equipped,equip,valid,members,advance,draw,drawWorker};
+const api={pilots,create,sheetKey,equipped,equip,valid,members,advance,draw,drawWorker,specialty,order,orderState,intercept};
 globalThis.GrupoCampanha=api;
 if(typeof module!=='undefined')module.exports=api;
 })();

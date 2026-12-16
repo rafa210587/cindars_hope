@@ -257,15 +257,59 @@
     const base=id==='item_shop_armor_leather'?armorProfiles.light:armorProfiles[id.split('_')[2]];
     if(!base)return {};
     const material=id.split('_')[3],bonus=({studded:2,steel:2,arcane:1,mithril:5,bromecian:5,blackstone:7,meteoric:7})[material]||0;
-    return {...base,flat:Math.round((base.flat+bonus)*payload(id))*reinforced(s.adv,id)};
+    const factor=protectionFactor(s.adv,id);
+    return {...base,flat:Math.round((base.flat+bonus)*payload(id))*reinforced(s.adv,id)*factor,resist:(base.resist||0)*factor};
+  }
+  // Como os reforços, a condição defensiva acompanha o modelo, inclusive fora do corpo.
+  const protectionFactor=(a,id)=>1-.6*Math.max(0,((a.protectionWear?.[id]||0)-75)/25);
+  function integrity(a,id){
+    if(!id)return null;
+    if(D.weapons[id])return a.durability[id]??null;
+    if(!['armor','shield'].includes(wearSlot(id)))return null;
+    return 100-(a.protectionWear?.[id]||0);
+  }
+  function setIntegrity(a,id,n){
+    const value=Math.max(0,Math.min(durabilityMax(a,id),n));
+    if(D.weapons[id])a.durability[id]=value;
+    else if(value===100){if(a.protectionWear)delete a.protectionWear[id];}
+    else (a.protectionWear??={})[id]=100-value;
+  }
+  function wearProtection(a,id,amount){
+    if(!id||a.festivalMatch||amount<=0)return;
+    const wear=amount/(1+.06*upgrade(a,id).rank);
+    setIntegrity(a,id,Math.round((integrity(a,id)-wear)*100)/100);
+  }
+  function wearWeapon(s,id,amount=1){
+    const a=s.adv;
+    if(!usable(a,id))return;
+    const cost=amount*(1-modifier(s,'ToolDurabilityPercent'))*(1-mark(s,'DurabilityLossReductionPercent'));
+    setIntegrity(a,id,a.durability[id]-Math.max(0,cost));
+  }
+  function wearStrike(s,offhandOnly=false){
+    const a=s.adv;
+    if(offhandOnly&&!paired(a)){wearWeapon(s,a.left);return;}
+    if(!weapon(s).two&&!D.weapons[a.left]?.two)wearWeapon(s,a.left,.5);
+    wearWeapon(s,a.right);
+  }
+  function equipmentWarning(a){
+    if(!a||a.dead)return '';
+    const weak=[];
+    for(const id of [a.right,a.left,a.worn?.armor,a.worn?.shield]){
+      if(!id)continue;
+      const pct=Math.ceil(100*integrity(a,id)/durabilityMax(a,id));
+      if(pct<=25)weak.push([pct,id]);
+    }
+    if(!weak.length)return '';
+    const [pct,id]=weak.sort((l,r)=>l[0]-r[0])[0];
+    return (pct<=10?trainText('Crítico','Critical'):trainText('Reparar','Repair'))+' · '+(D.weapons[id]?weaponName(id):itemName(id))+' '+pct+'%'+(weak.length>1?' +'+(weak.length-1):'');
   }
   function atSmith(s){
     const shop=s.village?.shop,merchant=globalThis.AldeiaDados?.shops[shop]?.npc;
     return ['npc_brumdar','npc_shop_weapons_armor'].includes(merchant)&&globalThis.Aldeia?.shopLocal(s,shop)&&globalThis.RotinasCidade?.open(s,merchant);
   }
   function repairPrice(s,id){
-    const condition=s.adv.durability[id]/durabilityMax(s.adv,id);
-    const base=globalThis.AldeiaDados?.items['item_'+id]?.value||35;
+    const condition=integrity(s.adv,id)/durabilityMax(s.adv,id);
+    const base=globalThis.AldeiaDados?.items[D.weapons[id]?'item_'+id:id]?.value||35;
     return Math.max(1,Math.ceil(base*.25*(1-condition)*(s.village?.flags?.repairDiscount ? .70 : 1)));
   }
   function saleArms(s){
@@ -276,7 +320,12 @@
   function armPrice(s,id){
     return Math.max(1,Math.round((globalThis.AldeiaDados.items['item_'+id]?.value||35)*(1-modifier(s,'ShopBuyReductionPercent'))));
   }
-  const shieldProfile=s=>shieldProfiles[s.adv.worn?.shield?.split('_')[2]]||{};
+  function shieldProfile(s){
+    const id=s.adv.worn?.shield,base=shieldProfiles[id?.split('_')[2]];
+    if(!base)return {};
+    const factor=protectionFactor(s.adv,id);
+    return factor===1?base:{...base,flat:base.flat*factor,block:base.block*factor};
+  }
   const defense=s=>(armorProfile(s).flat||0)+(shieldProfile(s).flat||0)+(s.adv.worn?.shield&&usable(s.adv,s.adv.right)&&/weapon_(sword|dagger|spear|axe|hammer)_/.test(s.adv.right)?s.adv.ranks.melee_guarded_stance||0:0);
   const weightFactor=(s,key)=>1-((armorProfile(s)[key]||0)+(shieldProfile(s)[key]||0));
   const vigorRegenFactor=s=>(s.adv.draughtUntil>s.adv.clock?1.5:1)*(s.village?.restedUntilSleep?1.10:1)*weightFactor(s,'regen')*(1+training(s.adv,'breath')*build.staminaRegen)*(1+.15*cloak(s.adv,5)+.05*defensivePieces(s.adv,'swift'));
@@ -837,6 +886,11 @@
     const lane=effects(s).filter(ev=>ev.kind==='grimPassive'&&s.adv.clock-ev.clock<1).length;
     visual(s,'grimPassive',s,s,{code:id,clock:s.adv.clock,lane:lane%3});
   }
+  // O aviso pertence ao início do golpe, não a cada área, projétil ou elo do combo.
+  const basicMoves=new Set(['claw','echoTouch','riftClaw','voidGlob','acolyteVoidBolt','reaverSlash','wardenCleave']);
+  function enemyCue(s,e,event,critico=false){
+    if(!e.illusion&&!s.adv.festivalMatch)globalThis.Som?.inimigo?.(event,e,{critico});
+  }
   function visual(s,kind,from,to,details={}){
     let queue=visuals.get(s.adv);if(!queue){queue=[];visuals.set(s.adv,queue);}
     const at=Date.now();
@@ -1031,11 +1085,15 @@
         ?outcome.contactAt>=a.perfectGuardUntil-.15-1e-8&&outcome.contactAt<=a.perfectGuardUntil+1e-8
         :a.clock<=a.perfectGuardUntil;
       if(enemyAttack&&a.perfectGuardUntil!=null&&perfect){
+        wearProtection(a,a.worn?.shield,.15);
         delete a.perfectGuardUntil;
         healPlayer(s,maxHP(a)*modifier(s,'RelicPerfectBlockHealPercent'));
         triggerRhythm(a,true);
         if(grim.rank(a,'C19')){a.stableUntil=a.clock+1.5*grim.rank(a,'C19');passive(s,'C19');}
-        if(enemyAttack?.type)hitPosture(a,enemyAttack,incoming*.4);
+        if(enemyAttack?.type){
+          if(outcome?.art==='meteorLunge')severLink(s,enemyAttack,3);
+          hitPosture(a,enemyAttack,incoming*.4);
+        }
         if(outcome?.sweepPx&&enemyAttack.type&&!enemyAttack.pending&&(enemyAttack.boss||D.enemies[enemyAttack.type].mini)){
           enemyAttack.recoverUntil=Math.max(enemyAttack.recoverUntil||0,a.clock+1.15);
           enemyAttack.next=Math.max(enemyAttack.next,enemyAttack.recoverUntil);
@@ -1050,15 +1108,32 @@
         s.energy=Math.max(0,s.energy-cost);
         if(!s.energy)endGuard(s);
       }
+      const beforeBlock=damage;
       damage=Math.ceil(damage*blockFactor(s));
+      if(enemyAttack&&damage<beforeBlock)wearProtection(a,a.worn?.shield,Math.min(2,.4+(beforeBlock-damage)/35));
     }
     const shield=Math.min(a.barrier,damage);a.barrier-=shield;damage-=shield;
+    if(enemyAttack&&damage>0&&s.village?.party?.length)
+      damage=(globalThis.GrupoCampanha||require('./grupo-campanha.js')).intercept(s,damage);
+    if(enemyAttack&&damage>0&&(!element||element==='physical')){
+      const armor=armorProfile(s);
+      const absorbed=Math.min(incoming,(armor.flat||0)+(armor.resist||0)*incoming);
+      wearProtection(a,a.worn?.armor,Math.min(1.5,absorbed/40));
+    }
     if(damage>=s.hp&&a.rescueUntil>a.clock){damage=Math.max(0,s.hp-1);a.rescueUntil=0;}
     if(damage>0){
       if(a.pendingSpell&&damage<=3*grim.rank(a,'M17'))passive(s,'M17');
       else cancelSpell(s);
     }
+    if(damage>=s.hp&&s.hp>0&&!a.festivalMatch){
+      const move=namedMoves[outcome?.art]||D.enemyActions[outcome?.art];
+      const species=enemyAttack?.type||enemyAttack?.creature;
+      a.lastDefeat={floor:a.floor,source:move?.name||D.enemies[species]?.name||'Perigo da caverna',
+        damage,absorbed:Math.max(0,Math.round(incoming-damage)),energy:Math.floor(s.energy),
+        condition:a.right?Math.ceil(a.durability[a.right]||0):null};
+    }
     s.hp=Math.max(0,s.hp-damage);
+    if(enemyAttack&&(damage>0||shield>0))globalThis.Som?.impacto?.('recebido');
     if(s.hp>0)crisis(s);
     if(!s.hp){if(a.festivalMatch){a.festivalMatch.lost=true;s.hp=1;}else death(s);}
     return damage;
@@ -1114,6 +1189,7 @@
     else e.pending.sweepPx=namedMoves[move].range*caveTilePixels;
     e.contactAt=e.pending.at;
     visual(s,'deflect',s,e,{art:move,element:'physical',creature:e.type});
+    enemyCue(s,e,'especial');
     visual(s,'windup',e,s,{art:move,element:element||'physical',creature:e.type});
     return true;
   }
@@ -1236,6 +1312,22 @@
     }
     const aimed=ranged&&e.markedUntil>a.clock&&(guardOpen(a,e)&&e.boss||longMark(a,e,sourcePoint||origin));
     raw*=depthDefense(s,e,primary&&magical&&art!=='periodic',aimed);
+    if(e.boss&&e.level>15&&!a.festivalMatch){
+      const mask=tactics.focusMask(e);
+      if(mask){
+        const focused=art==='companion'&&globalThis.GrupoCampanha?.orderState(s)?.order==='focus';
+        const side=e.meteorPhase===2?(origin.y<e.y?1:2):(origin.x<e.x?1:2);
+        // Um ataque pesado atravessa o corpo até o foco oposto. Um disparo
+        // ou técnica parte o foco do lado do atacante. A dupla pode flanquear.
+        if(focused||attackStyle===':heavy')severLink(s,e,mask&side?side:mask);
+        else if(primary&&art!=='periodic'&&(magical||ranged||weaponSkill))severLink(s,e,side);
+        raw*=.55;
+      }
+      if(primary&&art!=='periodic'){
+        const rank=usable(a,a.right)?upgrade(a,a.right).rank:0;
+        raw*=tactics.armorScale(e,rank||0,a.clock);
+      }
+    }
     let critical=1,didCrit=spellCrit===true;
     if(art!=='periodic'){
       if(a.weaknessUntil>a.clock)raw*=.85;
@@ -1265,6 +1357,7 @@
     const replica=gear.runes.includes('echo')?Math.round(dealt*.25):0;
     if(consumeDeathWard(s,e,dealt+replica))return 'O filactério negou o golpe fatal e perdeu a proteção.';
     e.hp=Math.max(0,e.hp-dealt);
+    if(e.hp<before&&art!=='periodic')globalThis.Som?.impacto?.(didCrit?'critico':magical?'magia':'normal',delay);
     if(gear.runes.includes('leech')&&s.hp<maxHP(a)){
       // Guarda apenas a fração da cura para que golpes rápidos também alimentem o sifão.
       const reduced=swordLeech(directWeapon)&&!didCrit&&attackStyle!==':heavy'&&!guardOpen(a,e);
@@ -1341,6 +1434,8 @@
         e.phase=1+Math.min(count-1,Math.floor(count*(1-e.hp/e.maxHp)));
       }else e.phase=e.boss?1+Math.min(3,Math.floor(4*(1-e.hp/e.maxHp))):1;
       if(e.type==='boss_ithryndor'&&a.ending==='seal')e.phase=1;
+      // Réplicas pertencem ao mesmo acerto. O dano periódico só anuncia uma morte real.
+      if(before>e.hp&&art!=='periodic')enemyCue(s,e,'dano',didCrit);
       return archivistPhase(s)>=3?d.name+' · golpe acertado':d.name+' · −'+dealt+' PV';
     }
     if(e.type==='enemy_cracked_bone'&&!e.reassembled){
@@ -1353,9 +1448,11 @@
       return 'A imagem espelhada se desfez.';
     }
     if(a.festivalMatch)return d.name+' cedeu.';
+    enemyCue(s,e,'morte');
     ritualDeath(s,e,true);
     if(e.eliteAffix==='Volatile'||deathMoves[e.type])armDeathBlasts(s,floorState(s),e);
-    a.kills[e.type]=(a.kills[e.type]||0)+1;a.target=null;
+    a.kills[e.type]=(a.kills[e.type]||0)+1;
+    if(a.target===e.id)a.target=null;
     const levelGap=(e.level||a.floor)-s.level;
     const frontier=frontierXp(s,e);
     const xp=rewardXp(s,(d.xp||10)*num(1+.08*levelGap,.25,2)*(magical?1+mark(s,'MagicXpPercent'):1),frontier);
@@ -1401,6 +1498,7 @@
     return pose?(attackLabels[pose[1]]||'golpe'):action.name||'golpe';
   }
   const namedMoves={
+    meteorLunge:{name:'Investida dos focos',kind:11,range:4,windup:1.15,recovery:1.4,cd:6,element:'physical',damage:32,heavyPower:1.5,chargeWidth:18,tipReach:30},
     wardenBash:{name:'Encontrão do Véu',kind:0,damage:30,element:'physical',range:1.5,cone:true,windup:.85,recovery:.8,cd:4,heavyPower:1.05,pushTiles:3,debuff:'status_stun'},
     wardenCleave:{...D.enemyActions.action_drow_shadow_warden_guardian_slam,name:'Maça do Véu',sweep:true},
     huskPulse:{...D.enemyActions.action_void_husk_special,name:'Pulso de Corrupção',groundRadius:2,windup:1.4,heavyPower:1},
@@ -1561,6 +1659,11 @@
     visual(s,'windup',e,e,{art:'phase',element:'fire',duration:1});
   }
   const meteorKits=['','actionset_enemy_stone_rat','actionset_enemy_cracked_bone','actionset_enemy_furnace_warden'];
+  function severLink(s,e,side){
+    if(!tactics.breakFocus(e,s.adv.clock,side))return;
+    globalThis.Som?.impacto?.('critico');
+    visual(s,'deflect',e,e,{art:'phase',element:'arcane',duration:.5});
+  }
   function meteorPhase(s,e){
     const a=s.adv,phase=threePhase(e);
     if(!e.meteorPhase)e.meteorPhase=1;
@@ -1815,6 +1918,7 @@
     enemy_cindershard_wyrm:['action_cindershard_wyrm_special','fire',.96,38,66,3.2]
   };
   function preparePressure(s,e,group){
+    if(tactics.focusMask(e)&&!(e.chargeReady>s.adv.clock))return false;
     const a=s.adv,allies=e.pack&&group.filter(o=>o!==e&&o.pack===e.pack&&o.hp>0&&!o.sealed);
     const close=dist(s,e)*1280;
     let move=pressureMoves[e.type];
@@ -1855,6 +1959,7 @@
       fire?Math.min(56,damage):!e.boss&&!D.enemies[e.type].mini?Math.min(43,damage):damage;
     e.pending={id,element,form:D.enemyActions[id].kind,duration,at,areas,x:s.x,y:s.y,pressure};
     e.contactAt=at;e.pressureCount=(e.pressureCount||0)+1;e.pressureReady=at+cd;
+    enemyCue(s,e,'especial');
     visual(s,'windup',e,s,{art:id,element,areas,duration,creature:e.type});
     return true;
   }
@@ -1945,6 +2050,7 @@
        group.some(o=>o.pack===e.pack&&o.breathRestUntil>a.clock))actId='shadowDance';
     if(!e.pending&&e.type==='enemy_draconic_wyrmling'&&!e.uses&&e.pack&&
        group.some(o=>o.pack===e.pack&&o.type==='enemy_drow_shadowblade'))actId='sparkBreath';
+    if(!e.pending&&tactics.focusMask(e)&&!(e.chargeReady>a.clock))actId='meteorLunge';
     const attack=namedMoves[actId]||D.enemyActions[actId]||{name:'Ataque',kind:0,range:1,cd:2.6,windup:.55};
     // Um morcego pode circular como atirador, mas precisa se aproximar para morder.
     const ranged=[1,2,3,9].includes(attack.kind);
@@ -2123,7 +2229,8 @@
         }
         const minion=images?e.type:D.enemies[action.summon]?action.summon:f.enemies.find(other=>!other.boss)?.type;
         const cap=Math.max(44,(f.population?.total||0)+4);
-        for(let i=0;minion&&i<(action.extra||1);i++){
+        const available=Math.min(action.extra||1,tactics.summonRoom(f.enemies));
+        for(let i=0;minion&&i<available;i++){
           // Os mortos da população original permanecem no snapshot. Só lacaios temporários cedem a vaga.
           let slot=f.enemies.length;
           if(slot>=cap){
@@ -2157,6 +2264,19 @@
         if(!blinkLanding(s,e,destination))return '';
         e.x=destination.x;e.y=destination.y;
       }else if([5,6,7,11].includes(action.kind))moveOnFloor(s,e,num(destination.x,.08,.92),num(destination.y,.08,.91));
+      if(destination.id==='meteorLunge'&&e.phase>=2&&s.village?.party?.length){
+        const group=globalThis.GrupoCampanha||require('./grupo-campanha.js');
+        const ally=group.members(s)[0];
+        if(ally&&group.orderState(s)?.order!=='retreat'){
+          const dx=(e.x-guardSource.x)*caveWidth,dy=(e.y-guardSource.y)*caveHeight;
+          const x=(ally.x-guardSource.x)*caveWidth,y=(ally.y-guardSource.y)*caveHeight;
+          const t=num((dx*x+dy*y)/(dx*dx+dy*dy||1),0,1);
+          if(Math.hypot(x-t*dx,y-t*dy)<=destination.chargeWidth){
+            a.partyStunnedUntil=a.clock+2.5;
+            visual(s,'impact',e,ally,{art:'meteorLunge',element:'physical'});
+          }
+        }
+      }
       if(action.landingRadius&&destination.radiusPx){
         const missed=dist(s,destination)*1280>destination.radiusPx||dist(e,destination)*1280>destination.radiusPx||!sight(s,e,s)||a.grace>a.clock;
         if(missed){
@@ -2293,7 +2413,21 @@
       }
       return '';
     }
-    if(distance<=range+1e-10&&a.clock>=e.next){
+    // A linha de frente é compartilhada por grupos diferentes. Nunca interromper
+    // um aviso em curso, nem reservar vagas para inimigos atrás da parede.
+    const approach=build.approach;
+    const ordinary=!duel&&!a.festivalMatch;
+    let crowded=false;
+    if(ordinary&&!ranged&&distance*1280<140){
+      let front=0;
+      for(const other of group){
+        if(other===e||other.hp<=0||other.sealed||neutral(s,other))continue;
+        const gap=dist(s,other);
+        if(gap*1280>58||gap>distance||gap===distance&&other.id>e.id||!sight(s,other,s))continue;
+        if(++front>=approach.front){crowded=true;break;}
+      }
+    }
+    if(!crowded&&distance<=range+1e-10&&a.clock>=e.next){
       const frontal=duel&&(attack.kind===0||actId==='echoBlade')&&!attack.sweep&&!attack.cone&&!attack.zone&&!attack.groundRadius&&!attack.targetRadius;
       const windup=attack.heavyPower||attack.zone||attack.pullTiles||actId==='artificerOverload'||actId==='heraldLance'||actId==='action_ember_tick_burning_bite'?attack.windup:creatureMotion.prepare(attack,e.boss)/(e.eliteAffix==='Frenzied'?1.3:1);
       // A cada terceiro ataque, uma preparação mais longa pune a esquiva por reflexo.
@@ -2389,6 +2523,9 @@
       if(actId==='wyrmRoar'){e.pending.x=e.x;e.pending.y=e.y;}
       if(actId==='action_orc_warlord_melee'&&s.hp<maxHP(a)*.30)e.pending.execution=true;
       if(e.type==='boss_ithryndor')e.pending.phase=e.phase;
+      if(e.pending.execution||actId&&!basicMoves.has(actId)&&!/_(melee|ranged)$/.test(actId)&&
+          (actId.endsWith('_special')||actId===set[2]||namedMoves[actId]||
+           attack.kind>=3||attack.heavyPower||attack.beamWidth))enemyCue(s,e,'especial');
       effect(s,'windup',e,broodOpening?e:blink?e.pending:s,{art:actId,element:attack.element,form:attack.kind,duration:e.pending.at-a.clock,
         ...(e.pending.lanes?{lanes:e.pending.lanes}:{}),...(e.pending.areas?{areas:e.pending.areas}:{})});return '';
     }
@@ -2402,11 +2539,9 @@
     const formation=tactics.formation(e,group,s,D.enemies,a.clock,range,ranged,intent,caveWidth,caveHeight);
     if(formation)[advance,lateral]=formation;
     if(lureCooling&&distance<60/1280)advance=-1;
-    // Dois companheiros já em contato seguram a frente. Os outros abrem pelas laterais.
-    if(!formation&&e.pack&&!e.boss&&!ranged&&advance>0&&distance>.045&&distance<.115){
-      let front=0;
-      for(const ally of group)if(ally!==e&&ally.hp>0&&ally.pack===e.pack&&dist(ally,s)<=.045)front++;
-      if(front>=2){advance=distance>.078?.45:0;lateral=intent.side*.76;}
+    if(crowded&&advance>=0){
+      advance=num((distance*1280-approach.hold)/60,-.35,.50);
+      lateral=intent.side*.56;
     }
     if(!advance&&!lateral)return '';
     // Movimento do perfil em pixels, convertido para o espaço normalizado da caverna.
@@ -2415,7 +2550,10 @@
     const stride=creatureMotion.pace(e.type,d);
     const lunarPace=s.scene==='cave'&&!duel&&advance>0&&distance>range&&!a.festivalMatch
       ?(globalThis.CicloLunar||require('./ciclo-lunar.js')).pursuit(s.day):1;
-    const pace=tactics.speed(e,intent,stride,a.clock,pursuit)*a.step*lunarPace/1280;
+    // Uma criatura provocada fora do grupo ainda pode chegar ao alcance de resposta.
+    const closing=ordinary&&advance>0&&!(e.slow>a.clock)&&!(distance*1280>200&&e.provokedUntil>a.clock);
+    const pace=tactics.speed(e,intent,stride,a.clock,pursuit&&!closing)*a.step*lunarPace*
+      (closing?approach.pace:1)/1280;
     const fromX=e.x,fromY=e.y,speed=pace/Math.max(1,Math.hypot(advance,lateral));
     const stepX=(dx*advance-dy*lateral*caveHeight/caveWidth)*speed;
     const stepY=(dy*advance+dx*lateral*caveWidth/caveHeight)*speed;
@@ -2439,9 +2577,11 @@
       const damage=Math.max(1,Math.round(enemyDamage(attacker,D.enemies[attacker.type].damage||5)*.1));
       if(consumeDeathWard(s,defender,damage))continue;
       defender.hp=Math.max(0,defender.hp-damage);
+      globalThis.Som?.impacto?.('normal');
       if(defender.hp>0&&!resistStatus(s,defender))defender.wounded=a.clock+6;
       if(!defender.hp){
         defender.dead=true;defender.defeatedByRival=attacker.id;ritualDeath(s,defender,false);armDeathBlasts(s,f,defender);
+        enemyCue(s,defender,'morte');
         if(rng(a.world+defender.id+'rival')()<.4)f.rivalLoot=D.enemies[defender.type].drop;
       }
     }
@@ -2588,12 +2728,24 @@
       const aid=group.advance(s,dt,caveFloor.escala,clear,{
         foes:living(s).filter(e=>!neutral(s,e)&&!e.reassembleAt&&!e.hidden),
         visible:(p,e)=>sight(s,p,e)&&sight(s,s,e),
-        hit:(m,e,id)=>{
+        heal:fraction=>{
+          const cap=maxHP(a);
+          if(s.hp>cap*.6)return false;
+          healPlayer(s,Math.round(cap*fraction));return true;
+        },
+        hit:(m,e,id,focus)=>{
           if(e.markedUntil>a.clock&&grim.rank(a,'D22')){e.markedUntil+=.3*grim.rank(a,'D22');passive(s,'D22');}
           const assist=grim.assist(s,m,e,grimApi);
           // A técnica ofensiva ocupa esse ataque. Aplicar ambos dobrava o pico do turno.
           if(assist&&grim.catalog[a.grimPair.id].damage)return assist;
-          const damage=grim.basicPower(s,m,grimApi);
+          let damage=grim.basicPower(s,m,grimApi);
+          if(focus){
+            const {role,skill}=focus;
+            // Pressão de postura passa pelas mesmas imunidades e recargas do jogador.
+            if(role==='precision')hitPosture(a,e,10+10*skill);
+            if(role==='magic'&&e.coreExposed>a.clock)damage*=1.25;
+            damage*=1.12+.12*skill;
+          }
           const result=hit(s,e,damage,null,/^weapon_(staff|wand)_/.test(id),'companion',m,0,null,false,0,false);
           return assist||result;
         }
@@ -2633,6 +2785,7 @@
       .sort((x,y)=>Number(!!y.pending)-Number(!!x.pending)||Number(!!y.boss)-Number(!!x.boss)||Number(!!D.enemies[y.type]?.mini)-Number(!!D.enemies[x.type]?.mini)||dist(s,x)-dist(s,y))
       .slice(0,Math.min(7,5+Math.floor((a.floor-1)/25)));
     updateLunar(s,active);
+    globalThis.Som?.encontro?.(s,active);
     // O projétil continua voando quando o conjurador sai do orçamento de IA do quadro.
     const group=f.enemies.filter(e=>(active.includes(e)||e.contactAt>a.clock-.38)&&dist(s,e)*1280<=240);
     for(const e of active){
@@ -2734,6 +2887,7 @@
     const a=s.adv;if(a.floor!==floor&&ritualHere(s)?.outcome==='active')s.village.duel.outcome='abandoned';
     a.floor=floor;a.target=null;s.scene='cave';s.x=.50;s.y=.60;
     a.grace=a.clock+1.5;a.charge=null;a.chargingSkill=null;a.zone=null;const f=floorState(s);
+    const newOre=floor>=16&&floor>s.adv.deepestXpFloor;
     const discoveryXp=arrive(s,entrance);
     a.visits||={};a.fights||={};const visit=a.visits[floor]=(a.visits[floor]||0)+1;
     const roll=rng([a.world,a.run,floor,visit,'conflict'].join('|')),species=[...new Set(f.enemies.filter(e=>!e.boss&&e.hp>0).map(e=>e.type))];
@@ -2744,7 +2898,7 @@
     }
     const lockedCheckpoint=bossCheckpointFloors.has(floor)&&f.enemies.some(e=>e.boss&&e.hp>0);
     if(!lockedCheckpoint&&(floor%5===0||floor===101)&&!a.checkpoints.includes(floor))a.checkpoints.push(floor);
-    return 'Andar '+floor+' · '+bands[bandFor(floor)][1]+(discoveryXp?' · +'+discoveryXp+' XP':'');
+    return 'Andar '+floor+' · '+bands[bandFor(floor)][1]+(discoveryXp?' · +'+discoveryXp+' XP':'')+(newOre?' · +1 minério de têmpera':'');
   }
   function treeSpent(a,tree){return entries(a.ranks).reduce((n,[id,r])=>n+(D.nodes[id]?.tree===tree?r:0),0);}
   const tierSpend=[0,5,11,18,26];
@@ -2881,6 +3035,37 @@
   }
   function itemSpell(d){const id=d.spell||d.spellId;return {spell_heal_minor:'spell_minor_heal',spell_ice_shard:'spell_ice_spike',spell_fire_spark:'spell_fireball'}[id]||id;}
   const A=(id,label,detail='',disabled='')=>({id:'av:'+id,label,detail,disabled:disabled||undefined});
+  const repairKits={basic:[.25,.60],standard:[.40,.85],superior:[.60,1]};
+  function fieldQuote(s,id,tier){
+    const kit=chargeItem(s,'item_consumable_repair_kit_'+tier);
+    if(!kit)return null;
+    const [gain,cap]=repairKits[tier],max=durabilityMax(s.adv,id),current=integrity(s.adv,id);
+    const bonus=1+.1*(s.adv.ranks.crafting_repair_care||0);
+    const next=Math.min(Math.ceil(max*cap),current+Math.ceil(max*gain*payload(kit)*bonus));
+    return next>current?{kit,next}:null;
+  }
+  function repairRows(s){
+    const a=s.adv,rows=[],shop=atSmith(s),pieces=[];
+    let total=0;
+    const ids=[...Object.keys(a.durability),a.worn?.armor,a.worn?.shield];
+    for(const id of new Set(ids)){
+      const current=integrity(a,id),max=id&&durabilityMax(a,id);
+      if(current==null||current>=max)continue;
+      const title=D.weapons[id]?weaponName(id):itemName(id),price=repairPrice(s,id);
+      const status=Math.ceil(current)+'/'+max;
+      const disabled=!shop?trainText('Visite o balcão da ferraria','Visit the smith'):s.gold<price?trainText('Faltam ','Short by ')+(price-s.gold):'';
+      rows.push(A('repair:'+id,trainText('Reparar ','Repair ')+title,status+' · '+price+trainText(' moedas',' coins'),disabled));
+      pieces.push(title+' '+price);total+=price;
+      if(a.repairJob)continue;
+      for(const tier of Object.keys(repairKits)){
+        const quote=fieldQuote(s,id,tier);
+        if(quote)rows.push(A('kitRepair:'+id+':'+tier,itemName(quote.kit)+' · '+title,status+' → '+Math.ceil(quote.next)+'/'+max+' · −1'));
+      }
+    }
+    if(shop&&total)rows.unshift(A('repairSet:'+total,trainText('Reparar conjunto','Repair set'),
+      total+trainText(' moedas · ',' coins · ')+pieces.join(' + '),s.gold<total?trainText('Faltam ','Short by ')+(total-s.gold):''));
+    return rows;
+  }
   function leftBlocked(s,id){
     if(D.weapons[id].two)return 'Esta arma exige duas mãos';
     if(id===s.adv.right)return 'Equipada na principal';
@@ -3212,12 +3397,15 @@
     if(intact&&!ranged&&(e.type!=='enemy_veilkin_blademaster'||e.hp<before)){
       const force=q.model==='hammer'?1.35:q.model==='axe'?1.14:q.model==='mace'?.85:1;
       const weight=heldSeconds>=1.5?2.35:heldSeconds>=.9?2:heavy?1.8:1;
-      hitPosture(a,e,D.weapons[held].damage*weight*force*(1+training(a,'strength')*build.posture));
+      const leverage=heavy&&e.boss&&e.level>15?1+.04*(upgrade(a,held).rank||0):1;
+      hitPosture(a,e,D.weapons[held].damage*weight*force*leverage*(1+training(a,'strength')*build.posture));
     }
     return result;
   }
-  function swingTarget(s,q,limit){
+  function swingTarget(s,q,limit,edges){
     const f=floorState(s),{axis,origin,reach,speed}=q;
+    const sweep=!speed&&q.intact&&build.sweep[q.model];
+    const half=sweep&&(sweep[1]+(q.heavy?10:0))*Math.PI/180;
     let best=null,first=Infinity;
     function consider(e,object){
       if(!e.hp||object&&e.kind!=='breakable'||!object&&(e.sealed||neutral(s,e)))return;
@@ -3232,12 +3420,18 @@
         if(along+chord<q.travel)return;
         contact=Math.max(q.travel,along-chord);
         if(contact>limit)return;
+      }else if(sweep&&!object){
+        const angle=Math.atan2(side,along);
+        if(angle>half||!sight(s,origin,e))return;
+        const edge=sweep[2]*(1-.25*distance/reach-.3*angle/half);
+        edges.push({e,edge,score:distance+angle*reach*.35});
+        if(e.id===q.ev.target)contact=-1;
       }else{
         const width=q.model==='spear'?14:12+Math.min(q.heavy?24:16,along*.45);
         if(side>width)return;
         if(e.id===q.ev.target)contact=-1;
       }
-      if(contact>=first||!sight(s,origin,e))return;
+      if(contact>=first||((!sweep||object)&&!sight(s,origin,e)))return;
       first=contact;best=e;
     }
     for(const e of f.enemies){
@@ -3265,7 +3459,7 @@
         ev.x=s.x;ev.y=s.y;
       }
       const limit=q.speed?Math.min(q.reach,Math.max(0,q.elapsed-q.delay)*q.speed):q.reach;
-      const target=swingTarget(s,q,limit);
+      const edges=[],target=swingTarget(s,q,limit,edges);
       if(q.speed){
         q.travel=limit;
         const point={x:q.origin.x+q.axis.x*limit/caveWidth,y:q.origin.y+q.axis.y*limit/caveHeight};
@@ -3275,6 +3469,17 @@
       ev.done=true;
       if(target){
         const message=resolveContact(s,q,target);
+        if(edges.length>1&&target.kind!=='breakable'){
+          const cap=build.sweep[q.model][0]+Number(q.heavy);
+          let count=1;
+          for(const {e,edge} of edges.sort((x,y)=>x.score-y.score||x.e.id.localeCompare(y.e.id))){
+            if(e===target||e.hp<=0)continue;
+            if(count>=cap||a.dead||a.floor!==ev.floor)break;
+            // Não replicar efeitos da arma, postura ou crítico nos cortes laterais.
+            hit(s,e,q.damage*q.scale*edge,'',false,q.held,s,0,null,false);
+            count++;
+          }
+        }
         if(message){
           globalThis.Estado?.nota(s,message);
           report=message;
@@ -3488,14 +3693,13 @@
           rows.push(A('equipMode',a.equipMode?'Fechar equipamento':'Equipamento e reparo','Mão principal, secundária e durabilidade'));
           if(!a.equipMode)return rows;
         }
+        rows.push(...repairRows(s));
         for(const item of Object.keys(s.bag))rows.push(...itemActions(s,item,true));
         for(const [slot,id] of entries(a.worn||{}))rows.push(A('takeOff:'+slot,'Retirar '+itemName(id),'Guardar na mochila'));
         for(const id of Object.keys(a.durability)){
           const w=D.weapons[id];if(!w)continue;
           rows.push(A('right:'+id,'Principal · '+weaponName(id),'Integridade '+Math.ceil(a.durability[id])+'/'+durabilityMax(a,id)+(wandProfiles[id]?' · '+charges(a,id)+'/'+wandProfiles[id].charges+' cargas':''),a.right===id?'Equipada':''));
           if(!w.two)rows.push(A('left:'+id,'Secundária · '+weaponName(id),'Empunhadura de apoio',a.left===id?'Equipada na secundária':leftBlocked(s,id)));
-          const price=repairPrice(s,id);
-          if(a.durability[id]<durabilityMax(a,id))rows.push(A('repair:'+id,'Reparar '+weaponName(id),price+' moedas',!atSmith(s)?'Visite o balcão da ferraria':s.gold<price?'Custa '+price+' moedas · faltam '+(price-s.gold)+'.':''));
         }
         if(a.left)rows.push(A('unhand','Esvaziar mão secundária'));
         return rows;
@@ -3619,7 +3823,12 @@
         return rows;
       }
       case 'mine':return ['Picareta grau '+a.pick+' · '+(a.pick>=6?'Um golpe a menos em veios intactos de três golpes ou mais.':'Um grau abaixo permite retirar uma pedra por veio a cada incursão, sem gastar o minério.')];
-      case 'ascent':case 'descent':return ['Andar '+a.floor+' · '+a.checkpoints.length+' marcos descobertos.'];
+      case 'ascent':case 'descent':{
+        const rows=['Andar '+a.floor+' · '+a.checkpoints.length+' marcos descobertos.'];
+        if(a.floor===74&&area==='descent'||a.floor===75)
+          rows.push('Dois focos protegem o rei. Quebre-os com golpes pesados, dispare dos dois lados ou apare a investida. Focar permite que o aliado rompa um foco. Ataque durante a abertura de 3 s.');
+        return rows;
+      }
       case 'shrine':return ['Ato '+a.chapter+' · '+(a.fragments.map(id=>names[id]).join(' / ')||'Fonte adormecida'),a.ending?endings[a.ending][1]:'Fragmentos guardados: '+(a.carried.map(id=>names[id]).join(', ')||'nenhum')];
       case 'skills':return [a.points+' pontos disponíveis · '+trees[a.tree]+' · grau '+treeTier(a,a.tree),'Atalhos: '+a.slots.map((id,i)=>(i+1)+' '+(D.skills[id]?.name||'—')).join(' / ')];
       case 'character':return ['Nível '+s.level+' · '+Math.floor(s.xp)+'/'+nextXp(s.level)+' XP','Principal: '+weaponName(a.right)+' · secundária: '+weaponName(a.left),'Barreira '+a.barrier+' · magia preparada: '+D.spells[a.spell].name];
@@ -3629,6 +3838,11 @@
         if(!corpse)return [a.dead?'Derrota · escolha seu retorno':'Nenhum corpo para recuperar'];
         const inventory=Object.entries(corpse.items||{}).filter(([,n])=>n>0);
         const detail=['Andar '+corpse.floor+' · '+(corpse.gold||0)+' moedas deixadas'];
+        const loss=a.lastDefeat;
+        if(loss?.floor===corpse.floor){
+          detail.push(loss.source+' · '+loss.damage+' de dano · '+loss.absorbed+' mitigados · '+loss.energy+' de vigor restante');
+          if(loss.condition!==null)detail.push('Integridade da arma na queda · '+loss.condition);
+        }
         if(corpse.lostXp>0)detail.push('Perda na derrota · '+corpse.lostXp+' XP. Seu nível foi preservado.');
         if(corpse.gear?.right)detail.push('Arma principal deixada · '+weaponName(corpse.gear.right));
         if(inventory.length){
@@ -3705,7 +3919,9 @@
       Object.assign(plan,{id,mana,origin:{x:s.x,y:s.y},scene:s.scene,house:s.house,run:a.run,floor:a.floor,ready:a.clock+d.castTime});
       a.pendingSpell=plan;
     }
-    return resolveCast(s,id,d,plan,false);
+    const result=resolveCast(s,id,d,plan,false);
+    if(ammo||id.startsWith('skill_melee_')&&d.damage)wearStrike(s,id==='skill_melee_offhand_cut');
+    return result;
   }
   function cloudAim(s,id,d){
     const reach=geometry(id,d,s).reach;
@@ -3827,7 +4043,19 @@
         }
         return d.name+' · '+result;
       }
+      const blast=build.blast[id];
+      const center=blast&&{x:e.x,y:e.y};
+      const neighbors=blast&&living(s).filter(o=>o!==e&&!neutral(s,o)&&
+        dist(center,o)*1280<=blast.radius+1e-7&&sight(s,center,o)&&sight(s,caster,o));
       let result=hit(s,e,directPower,element,!!magical,id,s,impactDelay,ammo,true,seedCrit[offensive],spellCrit);
+      if(blast){
+        castEvent.blastPx=blast.radius;
+        for(const foe of neighbors){
+          const falloff=1-.5*dist(center,foe)*1280/blast.radius;
+          hit(s,foe,directPower*blast.edge*falloff,'',true,id,s,impactDelay,ammo,true,0,spellCrit);
+        }
+        return d.name+' · '+result;
+      }
       if(d.maxCharge&&e.hp>0)hitPosture(a,e,directPower*(d.posture+(d.maxPosture-d.posture)*charge));
       if(brokeGuard)triggerRhythm(a);
       const extra=d.shape===2?3:cone?(d.targets||3):Math.max(d.targets||1,d.projectiles||1,d.pierce||1);
@@ -3903,6 +4131,7 @@
     mine:'mine',trap:'mine',caveChest:'mine',up:'ascent',down:'descent',surface:'ascent',check:'ascent',
     recover:'corpse',tear:'corpse',respawn:'corpse',integrate:'shrine',respec:'shrine',refund:'shrine',water:'shrine',bottle:'shrine',aftermath:'shrine',
     purify:'shrine',purifyPlus:'shrine',recoverPaid:'shrine',ending:'shrine',confirmEnding:'shrine',cancel:'shrine',ithryndor:'shrine',
+    repairSet:'inventory',kitRepair:'inventory',
     equipMode:'inventory',equipRight:'inventory',equipLeft:'inventory',arm:'inventory',read:'inventory',wear:'inventory',wear2:'inventory',takeOff:'inventory',right:'inventory',left:'inventory',repair:'inventory',unhand:'inventory',spell:'character',cast:'character',
     tree:'skills',node:'skills',buy:'skills',variant:'skills',trade:'skills',bind:'skills',bestiaryFilter:'bestiary',entry:'bestiary',pick:'workshop',forge:'workshop',salvage:'workshop',purchase:'market',armsPage:'market',learn:'market'
   };
@@ -4027,7 +4256,7 @@
         const recovery=heavy?atk.heavyRecovery:atk.lightRecovery;
         a.cooldowns.weapon=a.clock+recovery;
         a.attackStepUntil=Math.max(a.attackStepUntil||0,a.clock+(heavy?.40:ranged&&e?.markedUntil>a.clock?build.archery.lightStep:.22));
-        if(intact)a.durability[a.right]=Math.max(0,a.durability[a.right]-(1-modifier(s,'ToolDurabilityPercent'))*(1-mark(s,'DurabilityLossReductionPercent')));
+        wearStrike(s);
         const scale=heavy?atk.heavyScale+fraction*1.25:1;
         const ammo=ranged?arrow(s):null;
         if(ranged){spendArrows(s,ammo,1);a.kiteUntil=a.clock+2;}
@@ -4054,7 +4283,13 @@
       case 'magic':case 'cast':return cast(s,a.spell,D.spells[a.spell]);
       case 'slot':{
         const key=a.slots[Number(arg)],node=entries(D.nodes).find(([,d])=>d.action===key)?.[0];
-        if(grim.actions[key])return grim.cast(s,grim.actions[key],grimApi);
+        if(grim.actions[key]){
+          const technique=grim.actions[key],before=a.cooldowns[key];
+          const result=grim.cast(s,technique,grimApi);
+          // O custo acompanha uma execução aceita, sem multiplicar pelo número de alvos.
+          if(a.cooldowns[key]!==before&&technique.damage&&technique.k<2)wearStrike(s,technique.id==='C06');
+          return result;
+        }
         return cast(s,key,D.skills[key],a.ranks[node]||1);
       }
       case 'breathe':{
@@ -4207,7 +4442,19 @@
       case 'takeOff':stowWorn(s,arg);if(arg==='focus')reconcileSpell(a);if(arg==='amulet')clampVitals(s);return 'Equipamento guardado.';
       case 'right':case 'left':return equipHand(s,cmd,arg);
       case 'unhand':a.left=null;reconcileSpell(a);return 'Mão secundária livre.';
-      case 'repair':s.gold-=repairPrice(s,arg);a.durability[arg]=durabilityMax(a,arg);return 'Reparo concluído.';
+      case 'kitRepair':{
+        const {kit,next}=fieldQuote(s,arg,id.split(':')[3]);
+        if(--s.bag[kit]===0)delete s.bag[kit];
+        setIntegrity(a,arg,next);return trainText('Reparo de campo concluído.','Field repair complete.');
+      }
+      case 'repairSet':{
+        // A busca da ação acima revalida o orçamento e o saldo antes de cobrar.
+        const ids=repairRows(s).filter(r=>r.id.startsWith('av:repair:')).map(r=>r.id.split(':')[2]);
+        s.gold-=Number(arg);
+        for(const key of ids)setIntegrity(a,key,durabilityMax(a,key));
+        return trainText('Conjunto reparado.','Set repaired.');
+      }
+      case 'repair':s.gold-=repairPrice(s,arg);setIntegrity(a,arg,durabilityMax(a,arg));return 'Reparo concluído.';
       case 'spell':a.spell=arg;return D.spells[arg].name+' preparada.';
       case 'bestiaryFilter':a.filter=a.filter==='all'?'known':'all';return 'Filtro atualizado.';
       case 'entry':a.chosenBestiary=arg;return D.enemies[arg].name;
@@ -4343,6 +4590,7 @@
   }
   const api={land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
     companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
+  Object.assign(api,{integrity,equipmentWarning,durabilityMax});
   api.aimable=grimApi.foes;
   api.aimLanding=(s,axis,range)=>{
     const probe={...s};dodgeOnFloor(probe,axis,range);
