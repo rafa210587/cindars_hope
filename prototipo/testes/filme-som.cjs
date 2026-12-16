@@ -64,7 +64,7 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
       Aventura.view(copia);
       const alvos=a.visited[a.run+'-'+name].enemies;
       const chefe=alvos.find(o=>o.boss)||alvos[0];
-      const encontro=(${prepare.toString()})(JSON.stringify(copia),name,chefe.type,1,'parado',Estado,Aventura,PisoCaverna,name<=3?190:145);
+      const encontro=(${prepare.toString()})(JSON.stringify(copia),name,chefe.type,1,'parado',Estado,Aventura,PisoCaverna,name<=3?190:chefe.boss?145:78);
       s=JSON.parse(JSON.stringify(encontro.s));window.free=encontro.key;
       if(name<=3){
         s.adv.spell='spell_fireball';
@@ -87,6 +87,10 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
     if(name==='town'){s.scene='town';s.x=634/1250;s.y=359/833+.061;s.hour=11;}
     if(name==='cave'){Aventura.land(s,'cave');Aventura.arrive(s);}
     s.intro=-1;s.tutorial=false;
+    if(window.comparar){
+      if(comparar[name])s=structuredClone(comparar[name]);
+      else comparar[name]=structuredClone(s);
+    }
     if(!Estado.salvar(s,'teste'))throw Error('save '+name);
     document.getElementById(document.getElementById('title').hidden?'jump':'secondary').click();
     const b=[...document.querySelectorAll('#panelBody button')].find(x=>x.textContent.includes('Retomar a última cópia'));
@@ -109,6 +113,25 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
  const scene=name=>evaluate('startScene('+JSON.stringify(name)+')');
  const steps=async seq=>{for(const [key,ms] of seq){await walk(key,ms);await sleep(140)}};
  try{
+  if(process.env.PROTO_PRESSAO){
+   const origem=path.join(dir,'../pressao-antes/partidas.json');
+   const antes=process.env.PROTO_PRESSAO==='antes';
+   await evaluate('window.comparar='+(antes?'{}':fs.readFileSync(origem,'utf8'))+';true');
+   for(const piso of [51,71,20,30,80]){
+    await scene(piso);
+    const inicio=Date.now();
+    for(let i=0;i<44;i++){
+     await sleep(Math.max(0,inicio+250*(i+1)-Date.now()));
+     const res=await evaluate(`(()=>{const a=live.adv,e=a.visited[a.run+'-'+a.floor]?.enemies.find(o=>o.id===a.target);
+       const r=[Date.now()-epoch,'vida',live.hp,e?.hp,a.dead];logAudio.push(r);return r})()`);
+     if(res[4]){await sleep(1100);break;}
+     if([7,17,27,37].includes(i))await press('x','KeyX');
+    }
+    console.log(piso,await evaluate('logAudio.filter(x=>x[1]==="vida").at(-1)'));
+    if(antes)fs.writeFileSync(origem,await evaluate('JSON.stringify(comparar)'));
+   }
+   return;
+  }
   if(process.env.PROTO_TRAILER_CAMPO)return await require('./trailer-campo.cjs')({evaluate,press,walk,sleep,scene});
   const pisos=process.env.PROTO_CHEFES_SOM?.split(',').map(Number);
   if(pisos){
