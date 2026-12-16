@@ -42,8 +42,15 @@
   const routines=globalThis.RotinasCidade||(typeof require==='function'?require('./rotinas-cidade.js'):null);
   const clerks=globalThis.TrajetoAtendentes||(typeof require==='function'?require('./trajeto-atendentes.js'):null);
   function occupancy(s,id){return routines.presence(s,id)?.place||null;}
-  function residentBody(id,pose,height,t,plan){
-    const actor=body(id,'npc',pose,height,t);
+  // Referência do protagonista em mundo.js. A profissão ou a visita não muda a estatura.
+  const alturas={npc_gruta:60,npc_gurd:56,npc_hund:55,npc_hess:55,npc_velorin:54,
+    npc_mirela:53,npc_orlan:53,npc_alaric:54,npc_mella:52,npc_tovin:52,npc_mara:51,
+    npc_pip:44,npc_nimble:45,npc_renko:46,npc_zrix:46,npc_ozzra:47,npc_brumdar:47,npc_dagna:47};
+  function porte(id,scene){
+    return (alturas[id]??50)*(scene==='interior'?52/42:1);
+  }
+  function residentBody(id,pose,scene,t,plan){
+    const actor=body(id,'npc',pose,porte(id,scene),t);
     actor.activity=plan.activity;actor.intent=plan.intent;return actor;
   }
   function worldRoute(points){return points.map(([x,y])=>[x*W,y*H]);}
@@ -167,7 +174,7 @@
     const visitor=s.village?.visitor;
     if(ids.has(visitor)&&occupancy(s,visitor)==='farm'){
       const pose=percurso('visit',worldRoute([[.622,.34],[.605,.345],[.59,.34],[.608,.34]]),22,[4,2.8,1.6,2],t);
-      actors.push(residentBody(visitor,pose,43,t,routines.plan(s,visitor)));
+      actors.push(residentBody(visitor,pose,'farm',t,routines.plan(s,visitor)));
     }
     return actors;
   }
@@ -189,14 +196,14 @@
       const plan=routines.presence(s,id);if(plan.place!=='town')return;
       if(plan.route==='festival'){
         const pose={x:318/1250*W,y:380/833*H,dx:0,dy:1,moving:false,distance:0,sinceStop:t,untilMove:Infinity,leg:0};
-        actors.push(residentBody(id,pose,49,t,plan));return;
+        actors.push(residentBody(id,pose,'town',t,plan));return;
       }
       const alley=plan.route==='renko_fundos'&&globalThis.EnderecosCidade?.pathBehindRenko;
       const walkingWith=!!routines.profiles[plan.route]&&plan.route!==id,leader=walkingWith?routines.profiles[plan.route]:plan;
       const path=route(alley?'renko_fundos':walkingWith?plan.route:id,worldRoute(alley||urban[plan.route]||coords),leader.speed/(globalThis.AvenidasCidade?.scale??1),alley?alley.map((_,i)=>i===Math.floor(alley.length/2)-1?1.6:0):[1,.85,1.3,1.1].map(n=>n*leader.pause));
       const local=globalThis.PercursoNoturno?.localTime(s,id,t)??t;
       const clock=alley?beforeOpening(s,t,path):local+(walkingWith?Object.keys(urban).indexOf(plan.route)*1.73-.85:i*1.73);
-      actors.push(residentBody(id,travel(path,clock),49,t,plan));
+      actors.push(residentBody(id,travel(path,clock),'town',t,plan));
       if(id==='npc_eiran'){
         const p=travel(path,clock-.36);p.x+=17;p.y+=7;
         actors.push(body('gato','cat',p,29,t));
@@ -247,7 +254,7 @@
       if(bed)p={x:bed.x+5,y:bed.y-bed.height*.32,dx:0,dy:1,moving:false,distance:0};
       let path;
       if(!p){path=roomPath(s.house,i,geom,allowed);p=travel(path,(globalThis.PercursoNoturno?.localTime(s,id,t)??t)+i*2.8);}
-      actors.push(residentBody(id,p,55,t,plan));
+      actors.push(residentBody(id,p,'interior',t,plan));
       if(id==='npc_eiran'){
         const c=path?travel(path,t-.35):{...p};
         c.x=bed?bed.x+12:c.x+16;c.y=bed?bed.y+12:c.y+7;
@@ -344,6 +351,6 @@
     ctx.drawImage(cv,0,0,32,32,-16,-51-pose,32,32+pose);
     ctx.drawImage(cv,0,32,32,19,-16,-19,32,19);ctx.restore();
   }
-  const api={town,farm,interior,figurante,draw,body,build,travel,occupancy,workPose,gait,extra,period:verb=>gestures[verb]?.[1]||1};
+  const api={porte,town,farm,interior,figurante,draw,body,build,travel,occupancy,workPose,gait,extra,period:verb=>gestures[verb]?.[1]||1};
   globalThis.HabitantesAnimados=api;if(typeof module!=='undefined')module.exports=api;
 })();

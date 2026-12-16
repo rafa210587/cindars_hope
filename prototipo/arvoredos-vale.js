@@ -151,14 +151,16 @@
     function copa(arvore){
       const alto=arvore?Math.min(h*.77,w*1.16):Math.min(h*.93,w*.98),centro=alto*.53;
       const R=Math.min(w*.44,alto*.58),X=cx;
+      // A largura limita a copa. Nas moitas estreitas sobra espaço acima, nunca sob as folhas.
+      const baseY=arvore?0:Math.max(0,foot-round(alto*.96+3));
       if(arvore){
         raiz();
         for(const d of [-1,1])caule(cx,foot*.87,cx+d*w*.31,centro+4,2);
       }
-      oval(c(0),X,centro+3,R*.89,alto*.43);
+      oval(c(0),X,baseY+centro+3,R*.89,alto*.43);
       // Ramagens em volumes desiguais, novas folhas sobre os ramos em sombra.
       for(let j=0;j<4;j++){
-        const y=alto*(.82-.19*j);
+        const y=baseY+alto*(.82-.19*j);
         const span=R*(j===3?.46:j===0?.62:.73);
         for(let i=0;i<4;i++){
           const x=X-span+2*span*i/3;
@@ -172,7 +174,7 @@
         for(let i=0;i<50&&fruits.length<n;i++){
           const u=rand(1.5)-.75,v=rand(1.4)-.7;
           if(u*u+v*v>.67)continue;
-          const x=X+u*R,y=alto*(.52+v*.45);
+          const x=X+u*R,y=baseY+alto*(.52+v*.45);
           if(fruits.some(f=>(f.x-x)**2+(f.y-y)**2<(apple?96:45)))continue;
           fruits.push({x,y});
           if(apple&&season!==3){

@@ -231,7 +231,7 @@ function draw(ctx,m,x,y,scale,img,time){
  const c=surface.getContext('2d'),opt=equipped(c,a,dir,action,null);
  if(!m.attack)opt.readiness=GestosEquipados.readiness(m.lastCombat+GestosEquipados.storeAfter-time);
  const frames=Piloto.frames(action,opt.id),frame=Math.max(0,Math.min(frames-1,Math.floor(phase*frames)));
- const z=body.height*scale/66,k=z*body.width;
+ const z=body.height*scale/66*HabitantesAnimados.porte(m.key,'cave')/49,k=z*body.width;
  Object.assign(opt,{sparkTime:time,worldX:x/k,worldY:y/z});
  c.setTransform(2,0,0,2,40,16);c.clearRect(-20,-8,200,160);
  Oficina.paint(c,img('arte/personagem.png'),opt,frame);
@@ -263,7 +263,7 @@ function drawWorker(ctx,actor,x,y,scale,img,time){
  if(tick!==entry.tick){
    entry.paint(entry.canvas.getContext('2d'),tick*1000/24+key.length*67);entry.tick=tick;
  }
- const ratio=scale*28/66;
+ const ratio=scale*28/66*HabitantesAnimados.porte(key,'farm')/49;
  ctx.save();ctx.imageSmoothingEnabled=false;
  ctx.drawImage(entry.canvas,x-82*ratio,y-137*ratio,192*ratio,192*ratio);
  ctx.restore();

@@ -118,6 +118,24 @@
           if(!base)for(let u=-r+3;u<r-4;u+=3+rand(6))
             box((inverno?['#d9e8ea','#a5bec7','#ccdcdd','#b6ced8']:['#744b2c','#59391f','#825331','#92643b'])[rand(4)],cx+u,y+j,2+rand(3),1+rand(2));
         }
+        // Forração irregular entre os caules. Preservar clareiras de terra e a borda de pedra.
+        if(!base&&!inverno){
+          for(let j=-y+6;j<y-2;j+=3){
+            const r=Math.floor((rx-6)*Math.sqrt(1-(j/y)**4));
+            for(let u=-r;u<r-4;u+=3+rand(5)){
+              const v=y+j+rand(3),a=cx+u;
+              if(rand(8)<2+Math.cos(u*.16+j*.08)+Math.sin(j*.21))continue;
+              box('#333918',a-2,v-1,7,2);
+              box('#454f1b',a-1,v-2,5,2);
+              const luz=rand(5)?'#80972e':'#adb642';
+              for(let k=-1;k<=1;k++){
+                const h=2+rand(4);
+                box(k===1?'#52681d':'#657d24',a+2*k,v-h,2,h);
+                box(luz,a+2*k+k,v-h,2,1);
+              }
+            }
+          }
+        }
         if(base)for(let i=0;i<42;i++){
           const a=i*Math.PI/21;
           stone(cx-6+75*Math.sign(Math.cos(a))*Math.sqrt(Math.abs(Math.cos(a))),

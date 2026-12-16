@@ -153,3 +153,15 @@ test('as divisas não cruzam os projetos nem fecham a frente dos lotes',()=>{
       assert.equal(layers.collision(p,x,y,0,0),false,p.id+' em '+[x,y]);
   }
 });
+
+test('o poço cabe inteiro no componente com margem sob a alvenaria',()=>{
+  const solo=require('../solo-vale.js'),p=db.porId.get('poco-vale');
+  for(let season=0;season<4;season++){
+    let fundo=0;
+    solo.objeto({fillRect(x,y,w,h){
+      assert.ok(x>=0&&y>=0&&x+w<=p.w&&y+h<p.h,[x,y,w,h].join(','));
+      fundo=Math.max(fundo,y+h);
+    }},p,season);
+    assert.ok(fundo>=p.pe-p.y);
+  }
+});

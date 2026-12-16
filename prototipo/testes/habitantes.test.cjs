@@ -162,3 +162,12 @@ test('o trabalho continua enquanto o morador permanece no posto',()=>{
   const sample=sinceStop=>H.workPose({kind:'npc',activity:'craft',sinceStop});
   assert.ok(new Set(Array.from({length:40},(_,i)=>sample(8+i*.05).contact)).size>6);
 });
+
+test('moradores mantêm o porte relativo ao jogador ao trocar de cenário',()=>{
+  assert.ok(H.porte('npc_gruta','farm')>H.porte('npc_alaric','farm'));
+  for(const id of Object.keys(D.birthdays)){
+    const altura=H.porte(id,'farm');
+    assert.equal(H.porte(id,'town'),altura);
+    assert.ok(Math.abs(H.porte(id,'interior')/52-altura/42)<1e-6,id);
+  }
+});

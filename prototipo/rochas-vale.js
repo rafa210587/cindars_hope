@@ -270,6 +270,38 @@
   const cascalho=[[88,549],[143,530],[177,553],[200,557],[225,548],[95,670],[147,666],[194,759],[389,763],[417,144],[459,159],[488,161],[520,159],[547,171],[627,166],[683,151],[742,174],[770,186],[830,158],[916,140],[977,546],[946,594],[1106,560],[1183,560],[1232,405],[1358,408]];
   for(const [i,[x,y]] of cascalho.entries())for(let j=0;j<4;j++)
     incluir('fragmento-'+i+'-'+j,x+j*5,y+Math.round(Math.sin(i+j)*4),5+(i+j*3)%6,5+(i+j)%5);
+  const reduzido=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  function corrente(g,p,t){
+    const dentro=globalThis.SoloVale?.molhado;
+    if(!dentro)return;
+    const x=p.x+p.cx,y=p.pe,w=Math.floor(p.w*.45);
+    // A corrente dobra na face de montante e deixa dois rastros rumo à foz.
+    const rio=y<600&&x>1200;
+    const tempo=reduzido?.matches?0:(t||0);
+    const pixel=(cor,a,b)=>{
+      if(!dentro(a,b))return;
+      g.fillStyle=cor;g.fillRect(a,b,1,1);
+    };
+    g.save();g.scale(sx,sy);
+    for(let u=-w;u<=w;u++){
+      const h=Math.round(3*(u/w)**2),a=x+u,b=y-3-h;
+      if(!dentro(a,y))continue;
+      for(let j=0;j<=5+h;j++)pixel(j<2?'#092f3e91':'#075065af',a,b+j);
+      pixel('#329296',a,b+2);
+      if(Math.sin(u*.6+tempo*3+x)>.2)pixel('#90d8c8',a,b+1);
+    }
+    for(const lado of [-1,1])for(let i=0;i<3;i++){
+      const passo=(tempo*(rio?10:3)+x+i*7+lado*3)%21;
+      const a=x+lado*Math.round(w-1+2*Math.sin(passo*.24));
+      const b=y-9+Math.floor(passo);
+      for(let j=0;j<4;j++){
+        const cor=j===1?'#a3e4daaa':'#52b6bb99';
+        if(rio)pixel(cor,a-(b>y+1?1:0),b+j);
+        else pixel(cor,a+j-2,y+2+Math.floor(passo*.22));
+      }
+    }
+    g.restore();
+  }
   function desenhar(g,p,s,t){
     const inverno=Math.floor(((s?.day||1)-1)/28)%4===3;
     const key=p.id+'/'+inverno;
@@ -283,7 +315,13 @@
       atlas.set(key,c);
     }
     g.save();g.imageSmoothingEnabled=false;
-    g.drawImage(c,(p.x-2)*sx,(p.y-2)*sy,c.width*sx,c.height*sy);
+    const agua=(p.rio||p.tipo==='pedra')&&globalThis.SoloVale?.molhado?.(p.x+p.cx,p.pe);
+    if(agua){
+      // A linha de água permanece na âncora de colisão mesmo quando a peça é movida.
+      const corte=Math.min(8,Math.floor(p.w*.23)),h=p.pe-p.y+2-corte;
+      g.drawImage(c,0,0,c.width,h,(p.x-2)*sx,(p.y-2+corte)*sy,c.width*sx,h*sy);
+    }else g.drawImage(c,(p.x-2)*sx,(p.y-2)*sy,c.width*sx,c.height*sy);
+    if(agua) corrente(g,p,t);
     if(p.id==='entrada-mina'){
       for(const dx of [6,75]){
         const x=(p.x+dx)*sx,y=(p.y+43)*sy;

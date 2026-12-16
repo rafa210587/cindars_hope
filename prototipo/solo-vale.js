@@ -3,6 +3,9 @@
 (()=>{
   'use strict';
   const W=1500,H=1000,cache=new Map();
+  // Máscara compartilhada pelas estações e pelos efeitos de contato com a água.
+  const aguaNoSolo=new Uint8Array(W*H);
+  const molhado=(x,y)=>x>=0&&x<W&&y>=0&&y<H&&!!aguaNoSolo[Math.floor(y)*W+Math.floor(x)];
   const trilhas=[
     [[343,137],[374,165],[475,188],[526,219],[561,294],[586,323],[658,315],[746,307],[777,296],[762,245],[729,211],[654,202]],
     [[585,324],[571,375],[566,501],[556,555],[531,578],[476,594],[439,648],[437,728],[465,766],[533,781],[819,778],[856,760],[868,735]],
@@ -59,6 +62,7 @@
       const lago=(Math.sqrt(((x-1160)/204)**2+((y-682)/112)**2)-1)*125;
       const borda=Math.min(lago,Math.sqrt(leito[i])-17-8*a)+(b-.5)*5+(a-.5)*11+(n-.5)*3;
       if(borda<0){
+        aguaNoSolo[i]=1;
         data[i]=cor(agua,1+1.3*a+2*noise(x>>2,y>>1)+Math.max(0,4+borda*.26)+(k>.97?.9:0));continue;
       }
       const d=Math.sqrt(caminhos[i])+a*7+b*5+n*3;
@@ -164,42 +168,54 @@
         oval('#196074',x,y,6,5);oval('#3bcfdf',x,y,5,4);oval('#b1ffff',x-1,y-1,2,2);
       }
     }else if(p.tipo==='poco'){
-      // Anéis de alvenaria em perspectiva, com juntas alternadas.
-      oval('#28201266',27,65,24,12);
+      // O eixo do balde é (27,50). Reservar a última linha para transparência.
+      oval('#3026104d',27,67,24,10);
+      oval('#23181288',27,65,22,10);
       for(let row=2;row>=0;row--){
-        const cy=50+row*7;
-        for(let x=-22;x<=22;x++){
-          const a=Math.asin(x/22),y=cy+Math.round(10*Math.cos(a));
-          const u=Math.floor((a+2)*36+row*9)%18;
-          r('#281d17',27+x,y-2,1,11);
-          if(u<2)continue;
-          r(x>10?'#524436':'#796850',27+x,y,1,7);
-          r(u<5?'#ac956f':'#907b5c',27+x,y,1,4);
-          if(noise(x,row)>.64)r('#534533',27+x,y+4,1,1);
+        for(let x=-21;x<=21;x++){
+          const a=Math.asin(x/21),y=48+row*6+Math.round(9*Math.cos(a));
+          const u=Math.floor((a+2)*29+row*8)%16;
+          r('#2b1f19',27+x,y,1,8);
+          if(u===0)continue;
+          const claro=x<-4&&x>-19,centro=x>=-4&&x<12;
+          r(claro?'#847558':centro?'#675841':'#4f4434',27+x,y+1,1,5);
+          r(claro?'#b39a71':centro?'#947d5d':'#72634a',27+x,y+1,1,u<3?4:1);
+          if(noise(x,row)>.62)r('#43372c88',27+x,y+4,1,1);
         }
       }
-      oval('#2c1b10',27,50,23,11);oval('#151419',27,50,19,8);
-      oval('#103038',27,52,16,5);oval('#1c4748',27,53,13,3);
+      // Bordo de pedra com topo iluminado, face interna úmida e fundo escuro.
+      oval('#2a1e16',27,50,22,11);oval('#654627',27,49,21,10);
+      oval('#bd9258',27,48,21,9);oval('#36231a',27,48,17,7);
+      oval('#15151a',27,49,16,7);oval('#153438',27,51,14,5);
       for(let i=0;i<14;i++){
-        const a=i*Math.PI/7,x=27+20*Math.cos(a),y=50+9*Math.sin(a);
-        oval('#493221',x,y,5,3);oval(i%3?'#ad8654':'#997349',x,y-1,4,2);
-        r('#e3bf7b',x-2,y-2,4,1);
+        const a=i*Math.PI/7;
+        for(let j=0;j<5;j++){
+          const x=27+(17+j)*Math.cos(a),y=48+(7+j*.6)*Math.sin(a);
+          r('#493222',x,y,1,Math.sin(a)>0?3:1);r('#e8c181',x+1,y,1,1);
+        }
       }
-      for(const x of [7,43]){
-        caixa(x,13,5,36,'#66391c','#bd7835');
-        for(const y of [20,42]){r('#31231c',x-1,y,7,4);r('#ae8b58',x,y,4,1);}
+      for(const x of [7,42]){
+        caixa(x,12,5,36,'#70401f','#bd7937');
+        r('#4e2e19',x+2,24,1,13);
+        for(const y of [22,42]){r('#31231c',x-1,y,7,4);r('#ad8850',x,y,4,1);r('#f0c37a',x+1,y+1,1,1);}
       }
-      caixa(4,29,46,5,'#774220','#c38d48');
+      caixa(5,29,44,5,'#70421f','#c38d48');
       for(let x=23;x<31;x+=2){r('#482517',x,28,2,7);r('#d39a4a',x,29,1,5);}
-      r('#442819',26,34,2,18);r('#daa460',26,34,1,16);
-      oval('#13222a',27,52,4,2);r('#819594',25,50,5,1);r('#5ba2a0',21,54,5,1);
-      caixa(49,30,3,10);oval('#d6a051',50,39,2,1);
-      // Cumeeira deslocada e telhas de barro.
-      for(let i=0;i<4;i++)for(let j=0;j<8;j++){
-        const x=8+j*5-i*2,y=1+i*5+Math.floor(j*.9);
-        r('#301b10',x,y,7,8);r('#663416',x+1,y+1,5,6);
-        r(['#995122','#ac6027','#854621'][(j*7+i)%3],x+1,y+1,4,4);
-        r(season===3?'#dceaf4':'#d99042',x+1,y+1,3,1);r('#eaa955',x+1,y+2,1,2);
+      r('#482916',26,34,2,16);r('#d7a350',26,34,1,16);
+      caixa(48,30,3,9);oval('#b57b35',50,39,2,1);
+      // Telhas de barro desencontradas sobre o beiral inclinado.
+      for(let u=0;u<46;u++){
+        const x=4+u,y=17+Math.floor(u*.16);
+        r('#29180e',x,y,1,5);r('#79401e',x,y+1,1,2);
+      }
+      for(let row=0;row<4;row++)for(let u=0;u<41;u++){
+        const x=9+u-2*row,v=(u+row%2)%6,y=2+row*4+Math.floor(u*.16);
+        const tom=['#8d431c','#a95a24','#783918'][(Math.floor(u/6)+row)%3];
+        r('#301a10',x,y,1,7);
+        if(!v||u===40)continue;
+        r(tom,x,y+1,1,4);r(v<3?'#db9044':'#bb6f30',x,y+1,1,2);
+        if(v===1)r('#efb661',x,y+1,1,1);
+        if(season===3&&row===0)r('#e7f6ff',x,y,1,3);
       }
     }else if(p.tipo==='tina'){
       oval('#462819',19,24,18,10);oval('#935123',19,21,18,9);
@@ -296,6 +312,6 @@
     viga(1143,263,27,43);r('#4c2a1c',1149,269,15,36);r('#774b26',1151,270,11,33);r('#ffe291',1158,284,3,3);
     viga(1138,305,38,6);viga(1134,310,46,6);
   }
-  const api={solo,objeto,estufa};
+  const api={solo,objeto,estufa,molhado};
   globalThis.SoloVale=api;if(typeof module!=='undefined')module.exports=api;
 })();

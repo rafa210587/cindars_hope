@@ -1,6 +1,6 @@
 ---
 name: visual-asset-review
-description: Audits sprite, tile and prop images for fidelity, actual alpha and quality at game scale. Use when accepting a generation, comparing revisions or investigating opaque backgrounds and crops.
+description: Guides world prop and character authoring and reviews sprites at game scale. Use when creating models, comparing revisions or investigating clipping, floating objects, perspective, shadows or inconsistent NPC scale.
 ---
 
 # Skill: Visual Asset Review
@@ -11,6 +11,7 @@ a technical alpha/crop investigation can answer that bounded question without st
 **Core rule: descriptions, alt-text and executor summaries do not replace the actual image.**
 
 ## When to use
+- Before drawing or changing a world component, choose its family in [Modelos de Vaalara](references/modelos-vale.md). Repeat its checks in the running scene after integration.
 - Accept or reject a generated or edited sprite.
 - Investigate checkerboard backgrounds, edges, crops, apparent scale or identity drift.
 
