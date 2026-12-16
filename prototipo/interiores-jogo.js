@@ -184,6 +184,7 @@
     if(w.top==null)iso?.parede(g,w.y);
     layer(g,scene(address,geo),w,w.x1-14,(w.top??w.y)-86,w.x2+14,w.y+39,(art,c)=>{
       art.partition(w);
+      if(address==='House_Inn'&&w.y===geo.rectangles.find(q=>q.id==='salon')?.t)SalaoEstalagem.paredeSalao(c,w);
       const cloth=weaves[address];
       if(!cloth||w.top!=null||w.x2-w.x1<92)return;
       const fromLeft=Math.round(w.x1-geo.frame.l);
@@ -214,6 +215,9 @@
   }
   function furniture(g,address,geo,p,t){
     const view=scene(address,geo);
+    if(address==='House_Inn'&&p.name==='counter_npc_orlan'){
+      SalaoEstalagem.recepcao(g,p,motion?.matches?0:t);return;
+    }
     item(g,view,p,motion?.matches?0:t);
     if(address==='House_Inn'&&p.room==='salon')SalaoEstalagem.luz(g,p,motion?.matches?0:t);
     if(globalThis.MoveisCidade?.pronto(view.room,p))return;

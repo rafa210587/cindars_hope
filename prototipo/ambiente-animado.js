@@ -548,12 +548,14 @@
     if(a){
       ctx.scale(WORLD_W/a.w,WORLD_H/a.h);
       const wind=.35+Math.sin(t*.24);
-      const yard=s.scene==='farm'&&globalThis.OficinaQuintal?.jogo;
-      for(const [x,y,k] of a.chimneys)if(!(yard&&x===1053)&&dimensions(a,x,y-16,cam,60))smoke(ctx,x,y,k,t+x*.121,wind);
+      const farm=s.scene==='farm',casa=farm&&s.village?.cabana;
+      const propria=casa&&!casa.legacy;
+      const yard=farm&&(globalThis.OficinaQuintal?.jogo||propria&&!casa.forno);
+      for(const [x,y,k] of a.chimneys)if(!(yard&&x===1053||propria&&x===907)&&dimensions(a,x,y-16,cam,60))smoke(ctx,x,y,k,t+x*.121,wind);
       const [x,y,r]=a.forge;
       if(!yard&&dimensions(a,x,y,cam,38)){fire(ctx,x,y,r,t);detailFrame(ctx,'ember',x,y+1,t,.70);}
       for(const [wx,wy,w,h] of a.windows){
-        if(!dimensions(a,wx,wy,cam,20))continue;
+        if(propria&&wx>=925&&wx<=1066||!dimensions(a,wx,wy,cam,20))continue;
         const f=.68+.18*Math.sin(t*2.8+wx)+.09*Math.sin(t*5.7+wy),night=s.hour>=18||s.hour<6;
         // Vidraça acesa só à noite, em degradê: retângulos chapados viravam blocos sobre a arte HD.
         if(night){

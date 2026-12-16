@@ -50,7 +50,7 @@ test('lojaFechadaPreservaSaldo',()=>{
 });
 test('trabalhoRetomadoUmaEntrega',t=>{
   t.mock.timers.enable({apis:['Date'],now:10000});
-  const s=fresh();s.bag.item_material_iron_ore=2;act(s,'workshop:station:2');
+  const s=fresh();s.scene='interior';s.house='House_Blacksmith';s.bag.item_material_iron_ore=2;act(s,'workshop:station:2');
   act(s,'workshop:make:recipe_forge_iron_sword');assert.equal(s.village.jobs.length,1);assert.equal(s.bag.item_material_iron_ore,undefined);
   const resumed=JSON.parse(JSON.stringify(s));A.init(resumed);
   assert.match(act(resumed,'workshop:collect:1'),/andamento/);

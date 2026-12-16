@@ -32,7 +32,7 @@
   // Escala visual dos atores (personagem, moradores, animais) em relação à arte de cada área.
   // Portas medidas: cidade ~1,4× e fazenda ~2× a altura do personagem; o ajuste aproxima as duas
   // de 1,4–1,5×. Só o desenho muda; pés, colisão e rotas continuam iguais.
-  const actorScale=s=>s.scene==='farm'&&(s.village?.inGreenhouse||!farmVisual.room(s))?1.35:s.scene==='town'?1.12:1;
+  const actorScale=s=>s.scene==='farm'&&(s.village?.inGreenhouse||globalThis.PlantaCabana?.ativa(s)||!farmVisual.room(s))?1.35:s.scene==='town'?1.12:1;
   // Interpolar uma única vez, na escala final. Preserva pivôs e a grade do cenário.
   function composeSprite(ctx,draw){
     ctx.save();
@@ -71,7 +71,7 @@
     town: points([
       ['market','Feira de Cindar',townDoors.feira.x,townDoors.feira.y],['tavern','Balcão da taverna',.166,.480],
       ['residents','Moradores da praça',.453,.437],['services','Oficinas da cidade',.756,.522],
-      ['quests','Quadro de pedidos',.533,.552],['companions','Encontro de companheiros',.307,.708],
+      ['quests','Quadro de pedidos',720/1250,230/833],['companions','Encontro de companheiros',.307,.708],
       ['shrine','Santuário',.356,.301],['doors','Distritos e endereços',.512,.648],['>farm','Estrada da fazenda',.505,.914]
     ]),
     cave: points([['battle','Preparar combate',.50,.60],['mine','Veios de minério',.66,.62],
@@ -394,7 +394,8 @@
     if(farmScene(scene)){
       const live=liveFarms.get(scene);
       const revisao=live?[live.village?.decorRevision,farmPieces.revisao,farmPieces.revision(live),globalThis.ArvoresRurais?.revision(live),globalThis.Pastagem?.revision(live),
-        live.village?.homesBuilt?.includes('expansion')].join('/'):farmPieces.revisao;
+        live.village?.homesBuilt?.includes('expansion'),live.village?.home?.revision,
+        live.village?.cabana?.legacy,live.village?.cabana?.bancada,live.village?.cabana?.forno].join('/'):farmPieces.revisao;
       if(navCaches[scene]?.revisao!==revisao)navCaches[scene]={revisao};
     }
     return navCaches[scene]??={};
@@ -1280,7 +1281,8 @@
           const areas=['plots','plots','plots','forest','water','animals','workshop','chest','forest'];
           crew.forEach((key,i)=>{
             const job=s.village.companions[key];
-            const site=job<3?farmVisual.location(i,s):places.farm.find(p=>p.area===areas[job]);
+            const site=job<3?farmVisual.location(i,s):job===6&&s.village.cabana?.bancada?
+              {x:961/1500,y:.501}:places.farm.find(p=>p.area===([6,7].includes(job)?'shipping':areas[job]));
             proposed.push({key,kind:'worker',worker:true,job,height:49,x:site.x*W+(job<3?0:i*19),y:site.y*H+(job<3?20:10)});
           });
         }
@@ -1324,12 +1326,22 @@
       const visitor=residents.find(a=>a.kind==='npc'&&a.key===s.village?.visitor);
       return visitor?{...p,npc:visitor.key,label:globalThis.AldeiaDados?.people?.[visitor.key]?.name||p.label,x:visitor.x/W,y:visitor.y/H}:p;
     }
+    function destinosFazenda(s){
+      const base=farmVisual.spots(s,places.farm),c=s.village?.cabana;
+      if(!c||farmVisual.room(s))return base;
+      const spots=base.filter(p=>p.area!=='workshop'&&p.area!=='shipping'&&
+        (p.area!=='visitors'||globalThis.Aldeia?.visitante(s)));
+      spots.push(point('shipping','Remessas e correio',1170/1500,.406));
+      if(c.bancada)spots.push({...point('workshop','Bancada de trabalho',961/1500,.501),cabStation:1});
+      if(c.forno)spots.push({...point('cabForno','Forno da fazenda',1051/1500,.501),cabStation:2});
+      return spots;
+    }
     function hotspots(s,v,residents=occupants){
       if(south.active(s))return south.spots(s);
       if(anexos.dentro(s))return anexos.pontos(anexos.dentro(s));
       let found=places[s.scene]||[];
       if(s.scene==='farm'){
-        found=farmVisual.spots(s,found).map(p=>farmVisitor(p,s,residents));
+        found=destinosFazenda(s).map(p=>farmVisitor(p,s,residents));
         if(!farmVisual.room(s))found.push(south.gate(s),...outcrops.spots(s));
         if(!farmVisual.room(s))found=found.concat(residents.filter(p=>p.worker).map(p=>
           ({...point('companions',AldeiaDados.people[p.key]?.name+' · '+Aldeia.companionRole(p.job),p.x/W,p.y/H),worker:p.key})));
@@ -1426,7 +1438,11 @@
       return view;
     };
     function nearest(s,v,all=hotspots(s,v)){
-      if(cadeira&&salao.ativa(s))return all.find(p=>p.seat===cadeira);
+      if(cadeira){
+        const lugar=all.find(p=>p.seat&&p.seat.x===cadeira.x&&p.seat.y===cadeira.y);
+        if(lugar)return {...lugar,seat:cadeira,label:'Levantar'};
+        cadeira=null;
+      }
       if(s.scene==='farm'&&!anexos.dentro(s)){const cell=farmVisual.nearestPlot(s,s,25,30);if(cell&&reachableInteraction(s,s,cell))return cell;}
       let best=null,bd=Infinity;
       for(const p of all){
@@ -1444,8 +1460,8 @@
       if(!p||api.blocked())return;
       const s=state(),area=p.area;
       if(p.seat){
-        if(!salao.ativa(s))return;
-        if(cadeira===p.seat){cadeira=null;return;}
+        if(!salao.ativa(s)&&!(s.scene==='farm'&&farmVisual.room(s)==='farmhouse'))return;
+        if(cadeira&&cadeira.x===p.seat.x&&cadeira.y===p.seat.y){cadeira=null;return;}
         if(p.ocupada){api.notice('Lugar ocupado');return;}
         if(dist(s,p)>12){
           const steps=path(nav(s),s,p);
@@ -1457,6 +1473,14 @@
         return;
       }
       cadeira=null;
+      if(s.scene==='farm'&&p.cabStation){
+        if(!s.village.cabana?.[p.cabStation===1?'bancada':'forno'])return;
+        s.village.station=p.cabStation;
+        api.atStation('workshop',null,p.cabStation===1?'bancada':'forno');return;
+      }
+      if(s.scene==='farm'&&area==='cabLamp'){
+        api.notice(MobiliaCabana.toggle(s,p.itemIndex));api.save?.();return;
+      }
       if(p.recipiente){quebrar(s,p);return;}
       if(s.scene==='farm'&&(area==='southGate'||area==='farmGate')){
         if(!south.cross(s))return;
@@ -1586,7 +1610,7 @@
         const documentAction={service_mara_farm_registry:'v:services:registry',service_tovin_market_stall:'v:services:license'}[p.action];
         const id=documentAction||(p.action.startsWith('service_')?'v:services:profession:'+p.action:null);
         if(area==='services')s.village.activeCounter=null;
-        api.atStation?.(area,id);return;
+        api.atStation?.(area,id,p.furniture==='Station_Carpentry'?'carpintaria':undefined);return;
       }
       if(p.counter){
         s.village.activeCounter=null;api.action('v:services:counter:'+p.counter);
@@ -1664,7 +1688,7 @@
       }
       syncScene(s);
       let p=hotspots(s,cave(s)).find(p=>p.area===area)||places[s.scene]?.find(p=>p.area===area);
-      if(s.scene==='farm'&&farmVisual.innerTarget(area)){farmVisual.openHouse(s,true);p=farmVisual.innerTarget(area);}
+      if(s.scene==='farm'&&farmVisual.innerTarget(area,s)){farmVisual.openHouse(s,true);p=farmVisual.innerTarget(area,s);}
       if(p){const cell=coords(nav(s),closest(nav(s),p));s.x=cell.x;s.y=cell.y;camera=null;route=[];arrival=null;}
     }
     function walkTo(area,plotIndex){
@@ -1673,6 +1697,8 @@
       // A rota do mapa pode contornar paredes até uma criatura fora de vista.
       // O desenho e a interação direta continuam usando a visibilidade local.
       const searching=area==='battle'&&s.scene==='cave';
+      if(s.scene==='farm'&&s.village?.cabana&&!s.village.cabana.legacy&&
+        (area==='farmLetter'||area==='chest'&&!globalThis.MobiliaCabana?.hasChest(s)))area='shipping';
       const spots=hotspots(s,searching?globalThis.Aventura?.view(s):cave(s));
       let p=spots.find(p=>area.startsWith('npc:')?p.npc===area.slice(4):area.startsWith('furniture:')?p.furniture===area.slice(10):p.area===area),chase=null;
       if(anexos.dentro(s)&&area.startsWith('posto:'))p=spots.find(v=>v.posto&&v.label===area.slice(6));
@@ -1712,7 +1738,7 @@
       }else if(s.scene==='farm'){
         const inside=farmVisual.room(s),target=farmVisual.innerTarget(area,s);
         if(target||area==='plots'||!p){
-          let goal=target||(area==='plots'?(plotIndex===undefined?farmVisual.current(s):farmVisual.location(plotIndex,s)):null)||farmVisual.entries[area]||farmVisual.spots({...s,x:.5,y:.6},places.farm).find(v=>v.area===area);
+          let goal=target||(area==='plots'?(plotIndex===undefined?farmVisual.current(s):farmVisual.location(plotIndex,s)):null)||farmVisual.entries[area]||destinosFazenda({...s,x:.5,y:.6}).find(v=>v.area===area);
           if(goal){
             goal=farmVisitor(goal,s,occupants);
             const destinationRoom=farmVisual.room(goal);
@@ -1774,11 +1800,22 @@
         return hotspots(s,cave(s)).find(p=>p.area==='well');
       if(s.scene==='farm'&&!anexos.dentro(s)){const cell=farmVisual.nearestPlot(s,pos);if(cell)return cell;}
       const spots=hotspots(s,cave(s));
+      if(s.scene==='farm'&&farmVisual.room(s)==='farmhouse'&&!anexos.dentro(s)&&globalThis.PlantaCabana?.ativa(s)){
+        const movel=globalThis.MobiliaCabana?.alvo?.(s,pos.x*1500,pos.y*1000);
+        if(movel)return movel;
+      }
+      if(s.scene==='farm'&&!south.active(s)&&!farmVisual.room(s)){
+        const yard=spots.find(p=>(p.cabStation||p.area==='shipping')&&
+          Math.abs((pos.x-p.x)*1500)<(p.cabStation===2?23:32)&&
+          (p.y-pos.y)*1000>=0&&(p.y-pos.y)*1000<(p.area==='shipping'?50:65));
+        if(yard)return yard;
+      }
       if(south.active(s)){const spot=south.target(s,pos.x*1500,pos.y*1000);if(spot)return spot;}
       if(s.scene==='farm'&&!south.active(s)&&globalThis.GestosRurais?.overWell(pos.x*1500,pos.y*1000))return spots.find(p=>p.area==='well');
       // A folha da fachada e a soleira na calçada pertencem ao mesmo endereço.
       if(s.scene==='town'){
         const x=pos.x*1250,y=pos.y*833;
+        if(x>=699&&x<=741&&y>=171&&y<=222)return spots.find(p=>p.area==='quests');
         if(x>=guardDoor.x&&x<guardDoor.x+guardDoor.w&&y>=guardDoor.y&&y<guardDoor.y+guardDoor.h)
           return spots.find(p=>p.area==='door:House_GateKeeper');
         const leaf=piecesDB.at(x,y);
@@ -2114,7 +2151,8 @@
       const farmRoom=s.scene==='farm'&&farmVisual.room(s);
       // Reserva espaço para paredes, móveis altos e o contorno do cômodo no quadro.
       // As caixas de cultivo continuam legíveis, com folga para a personagem circular.
-      const roomScale=farmRoom==='greenhouse'?Math.max(resolution*1.06,Math.min(cw/540,ch/450)):farmRoom?Math.min(cw/295,ch/236):0;
+      const gr=farmRoom==='farmhouse'&&globalThis.PlantaCabana?.grade(s);
+      const roomScale=gr?Math.min(cw/(gr.w*16+75),ch/(gr.h*16+99)):farmRoom==='greenhouse'?Math.max(resolution*1.06,Math.min(cw/540,ch/450)):farmRoom?Math.min(cw/295,ch/236):0;
       const anexo=anexos.dentro(s);
       // Móveis desenhados podem avançar além das dimensões do piso; a margem evita cortes laterais.
       const escalaAnexo=anexo?Math.min(cw/(anexo.largura+180),ch/(anexo.profundidade+180)):0;
@@ -2144,7 +2182,9 @@
       }
       if(farmRoom==='farmhouse'){
         // Mostra quarto e cozinha juntos. No zoom manual, a câmera segue a sola dentro do cômodo.
-        const l=861*W/1500,r=1108*W/1500,top=133*H/1000,bottom=319*H/1000;
+        // O enquadramento acompanha o tamanho da obra entregue.
+        const l=(gr?gr.x-12:861)*W/1500,r=(gr?gr.x+gr.w*16+12:1108)*W/1500,
+          top=(gr?gr.y-52:133)*H/1000,bottom=319*H/1000;
         x=width>=r-l?(l+r-width)/2:clamp(x,l,r-width);
         y=clamp(height>=bottom-top?(top+bottom-height)/2:clamp(y,top,bottom-height),0,H-height);
       }

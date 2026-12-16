@@ -19,6 +19,7 @@
  const village=()=>globalThis.Aldeia||require('./aldeia');
  const annex=()=>globalThis.AnexosFazenda||require('./interiores-fazenda');
  const original=()=>globalThis.FazendaVisual||require('./fazenda-visual');
+ const decor=()=>globalThis.MobiliaCabana||require('./mobilia-cabana');
  const sideDoors={[suite]:2,[library]:5,[cellar]:9,[garden]:12};
  const vapor=new WeakMap(),served=new WeakMap();
  function trophy(v,i){
@@ -30,9 +31,11 @@
    v.cellarSlots??=owned(v,cellar)?4:0;
    v.home??={version:1,roomId:'ground',returnDoor:'ground',bedId:'ground',bathDay:0,barrelCount:v.cellarSlots,
      records:{},displays:[],items:[],stock:{},finishes:{},revision:0};
+   decor().restore(s);
  }
  function dawn(s){
    const v=s.village,h=v.home;
+   decor().restore(s);
    if(owned(v,cellar)&&!v.cellarSlots)v.cellarSlots=h.barrelCount=4;
  }
  const rooms=s=>Object.keys(names).filter(id=>unlocked(s.village,id));
@@ -44,7 +47,8 @@
    h.roomId=id;h.returnDoor=from;
    if(id==='ground'){
      delete v.anexo;original().openHouse(s,true);
-     s.x=(x??954)/1500;s.y=(y??206)/1000;
+     const destination=v.cabana&&!v.cabana.legacy&&original().innerTarget(from==='hall'?'homeDoor:hall':'bed',s);
+     s.x=(x??(destination?destination.x*1500:954))/1500;s.y=(y??(destination?destination.y*1000:206))/1000;
    }else{
      v.anexo=id;
      const p=plan(s),back=id==='hall'&&sideDoors[from];
@@ -59,8 +63,9 @@
    return from==='hall'||target==='hall'?[target]:['hall',target];
  }
  function bedAnchor(s){
-   return s.village.home.bedId===suite&&owned(s.village,suite)?
-     {id:suite,x:64,y:98}:{id:'ground',x:907,y:227};
+   if(s.village.home.bedId===suite&&owned(s.village,suite))return {id:suite,x:64,y:98};
+   const p=s.village.cabana&&!s.village.cabana.legacy&&original().innerTarget('bed',s);
+   return p?{id:'ground',x:p.x*1500,y:p.y*1000}:{id:'ground',x:907,y:227};
  }
  function wake(s){
    const v=s.village;
@@ -109,9 +114,9 @@
    if(h.roomId!=='ground'?(v.anexo!==h.roomId||v.farmArea==='south'):Object.hasOwn(dimensions,v.anexo))return false;
    if(!Array.isArray(h.items)||!h.stock||!h.finishes||!Array.isArray(h.displays)||h.displays.length>6)return false;
    if(h.familyDay!==undefined&&(!Number.isSafeInteger(h.familyDay)||h.familyDay<1||h.familyDay>v.lastDay))return false;
-   if(!Object.entries(h.stock).every(([k,n])=>Object.hasOwn(furniture,k)&&Number.isSafeInteger(n)&&n>=0))return false;
+   if(!decor().valid(v))return false;
    if(!Object.entries(h.finishes).every(([id,n])=>Object.hasOwn(dimensions,id)&&unlocked(v,id)&&[1,2,3].includes(n)))return false;
-   return h.items.every((o,i)=>o&&unlocked(v,o.room)&&fits(h.items.slice(0,i),o.room,o.kind,o.c,o.r));
+   return h.items.every((o,i)=>o.room==='ground'||unlocked(v,o.room)&&fits(h.items.slice(0,i),o.room,o.kind,o.c,o.r));
  }
  function pay(s,n,gold){
    s.gold-=gold;s.bag[wood]-=n;if(!s.bag[wood])delete s.bag[wood];

@@ -1,0 +1,11 @@
+#panelBody .cabana-painel.edit {display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start}
+.cabana-planta {position:sticky; top:0; padding:14px; background:#291920; border:2px solid #a47246; color:#ffe4ad; text-align:center; font-size:.92rem}
+#panelBody .cabana-planta canvas {width:100% !important;max-height:none !important}
+#panelBody .cabana-painel .action-list {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:6px}
+#panelBody :is(.cabana-obra,.cabana-painel.buy button,.cabana-painel.craft button){position:relative;min-height:84px;padding-right:92px}
+#panelBody :is(.cabana-obra,.cabana-painel.buy button,.cabana-painel.craft button) canvas {width:76px;height:auto;position:absolute;right:8px;top:50%;transform:translateY(-50%);image-rendering:pixelated;pointer-events:none}
+@media(max-width:580px){
+ #panelBody .cabana-painel.edit {display:block}
+ .cabana-planta {position:static;margin-bottom:10px}
+ #panelBody .cabana-planta canvas {width:auto !important;max-height:28vh !important}
+}

@@ -128,6 +128,90 @@
     g.save();g.globalAlpha=(fogo?.57:.33)+.06*Math.sin(t*6)+.035*Math.sin(t*13);
     g.fillStyle=halo;g.fillRect(x-r,y-r,r*2,r*2);g.restore();
   }
-  const api={ativa,mobiliar,turma,viajante,tapetes,luz};
+  // Marcenaria da Panela-Funda. Frente baixa para ver quem atende e o livro de hóspedes.
+  function oficina(g,x,y){
+    g.save();g.translate(Math.round(x),Math.round(y));
+    const esc='#24131a',metal='#8b4b21',ouro='#f5b953';
+    const r=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+    function painel(x,y,w,h,c,b){
+      r(esc,x-1,y-1,w+2,h+2);r(c,x,y,w,h);
+      r(b,x,y,w,2);r(b,x,y,1,h);r('#1e101576',x+w-2,y+2,2,h-2);r('#1e101566',x,y+h-2,w,2);
+    }
+    function madeira(x,y,w,h){
+      painel(x,y,w,h,'#884021','#e89849');
+      for(let i=0;i<w-8;i+=9)r(i%2?'#ae612e':'#67301e',x+i+3,y+3+(i%5),5,h>10?3:1);
+    }
+    function garrafa(x,y,i){
+      const [c,b]=[['#234d41','#91be73'],['#762637','#ea8455'],['#8c461a','#f8bc41'],['#294562','#6cc3c1']][i%4];
+      const h=8+(i%3)*2;
+      painel(x-3,y-h,7,h,c,b);r(esc,x-2,y-h-5,5,5);r(c,x-1,y-h-4,3,5);r(ouro,x-2,y-h-6,5,2);
+      r('#f9dea3',x-2,y-6,5,3);r('#fffee9',x-2,y-h+2,1,2);
+    }
+    function fogo(x,y){
+      const halo=g.createRadialGradient(x,y,1,x,y,45);
+      halo.addColorStop(0,'#ffbb52a8');halo.addColorStop(1,'#ee6d1300');r(halo,x-45,y-45,90,90);
+      painel(x-4,y-7,9,14,'#f18b2f','#ffcf63');r('#fff5ab',x-2,y-5,5,9);
+      painel(x-7,y-10,15,4,metal,ouro);painel(x-6,y+6,13,4,metal,ouro);
+      r(esc,x-3,y-14,7,4);r(ouro,x-1,y-14,3,3);
+    }
+    return {r,painel,madeira,garrafa,fogo,esc,metal,ouro};
+  }
+  function recepcao(g,p,t){
+    const {r,painel,madeira,garrafa,fogo,esc,metal,ouro}=oficina(g,p.x,p.y);
+    r('#160f1466',-49,-5,98,9);
+    painel(-43,-24,86,24,'#532118','#b4662c');
+    for(let i=-39;i<=33;i+=8)painel(i,-22,7,20,i%3?'#8a4326':'#a45629','#c37a38');
+    for(const x of [-43,31]){
+      madeira(x,-27,12,29);
+      for(const y of [-19,-5]){painel(x-1,y,14,5,metal,ouro);r('#fff1aa',x+2,y+1,2,2);}
+    }
+    for(const y of [-34,-28])madeira(-47,y,94,6);
+    r('#feb854',-46,-23,92,1);
+    for(let j=-8;j<=8;j++){
+      const h=9-Math.abs(j);r(esc,j,-11-h,1,h*2);r(ouro,j,-10-h,1,Math.max(0,h*2-2));
+    }
+    r('#7c2230',-4,-15,9,9);r('#ffde77',-1,-14,3,7);r('#ffde77',-3,-12,7,3);
+    garrafa(-37,-30,0);garrafa(-29,-29,2);
+    painel(-22,-36,7,8,'#995125',ouro);r('#fff0c3',-23,-38,9,3);
+    // Registro aberto com lombada, linhas de tinta e tinteiro.
+    painel(-12,-35,26,11,'#782634','#bd6330');
+    for(const x of [-11,2]){
+      r('#e2bd80',x,-35,12,9);r('#fff0bd',x,-36,11,8);
+      for(let j=0;j<3;j++)r('#995c39',x+1,-35+2*j,8-j,1);
+    }
+    painel(18,-34,6,6,'#362331','#937483');
+    for(let i=0;i<12;i++)r(i<5?'#ffe0a0':'#f6f2ce',20+Math.floor(i*.5),-34-i,i<4?1:3,1);
+    madeira(36,-48,6,18);fogo(39,-50+Math.round(Math.sin(t*3)*.6));
+    g.restore();
+  }
+  function paredeSalao(g,w){
+    if(w.top!=null||w.x2-w.x1<98)return;
+    const {r,painel,madeira,garrafa,fogo,esc,metal,ouro}=oficina(g,(w.x1+w.x2)/2,w.y);
+    // Vãos entre paredes ficam sem ornamentos para preservar as saídas.
+    const adega=w.x1===387||w.x1===1038;
+    if(adega){
+      painel(-46,-70,92,49,'#401c1a','#b87836');
+      for(const y of [-49,-26]){
+        for(let j=0;j<7;j++)garrafa(-36+j*12,y,j+(y===-49?2:1));
+        madeira(-46,y,92,5);
+      }
+      for(const x of [-47,39])madeira(x,-73,8,55);
+      madeira(-49,-75,98,6);
+    }else{
+      const cloth=w.x1===552?'#7f2937':'#255454';
+      painel(-16,-67,32,39,cloth,ouro);
+      for(let j=0;j<13;j++)r(j===12?ouro:cloth,-15+j,-29+j,31-2*j,1);
+      for(const x of [-14,13])r(ouro,x,-64,2,36);
+      madeira(-22,-70,44,4);
+      for(let j=0;j<9;j++)r(ouro,-j,-59+j*2,2*j+1,2);
+      r(cloth,-3,-48,7,7);r(ouro,-1,-43,3,8);
+    }
+    const offset=Math.floor((w.x2-w.x1)/2)-11;
+    for(const x of [-offset,offset]){
+      r(esc,x-2,-80,5,33);r(metal,x,-79,2,32);fogo(x,-44);
+    }
+    g.restore();
+  }
+  const api={ativa,mobiliar,turma,viajante,tapetes,luz,recepcao,paredeSalao};
   globalThis.SalaoEstalagem=api;if(typeof module!=='undefined')module.exports=api;
 })();

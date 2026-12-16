@@ -4,9 +4,9 @@
 // Seleção de canteiro, espera, estoque, vigor, custos e liquidação usam o dispatcher.
 module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar,antes,aposCampo,projetos,pasto,escolherEstufa,metaCeleiro=2,metaGalinheiro=2,prepararTrato}={}){
   const planos={
-    base:[],coop:['coop'],barn:['barn'],expansion:['expansion'],kitchen:['kitchen'],
-    pantry:['kitchen','pantry'],cabras:['barn'],cheese:['barn','cheese'],
-    wine:['wine'],greenhouse:['greenhouse'],adega:['kitchen','wine'],
+    base:[],coop:['coop'],barn:['barn'],expansion:['expansion'],kitchen:['expansion','kitchen'],
+    pantry:['expansion','kitchen','pantry'],cabras:['barn'],cheese:['barn','cheese'],
+    wine:['wine'],greenhouse:['greenhouse'],adega:['expansion','kitchen','wine'],
     mista:['coop','expansion','barn','kitchen','cheese','wine','greenhouse','pantry']
   };
   if(!Object.hasOwn(planos,rota)||!Number.isInteger(dias)||dias<1||dias>224)throw Error('Rota ou horizonte inválido.');

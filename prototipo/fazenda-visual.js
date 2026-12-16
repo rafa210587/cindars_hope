@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const W=1536,H=1024,SW=1500,SH=1000;
+  const cabana=globalThis.PlantaCabana||(typeof require==='function'&&require('./planta-cabana.js'));
   const works=globalThis.ObrasRurais||(typeof require==='function'&&require('./obras-rurais.js'));
   function stageOf(s,id){
     if(s.village?.homesBuilt?.includes(id))return 3;
@@ -110,14 +111,22 @@
   function clearance(x,y,opened=false,layout=7,s=null){
     x*=SW;y*=SH;
     if(layout&32)return glass.clear(x,y,(layout>>3)&3,hitsSupport);
+    const nova=cabana?.ativa(s);
+    if(nova&&x>=885&&x<=1116&&y>=120&&y<=316){
+      const dentro=cabana.livre(s,x,y,opened);
+      if(dentro!==undefined)return dentro;
+    }
     if(s?.village&&globalThis.PaisagismoRural?.blocked(s.village,x,y))return false;
     if(globalThis.FazendaComponentes?.bloqueia(x,y,footX,footY,s))return false;
-    const shell=shellClear(x,y,opened,layout);if(shell!==undefined)return shell;
+    const shell=shellClear(x,y,opened,layout,nova);if(shell!==undefined)return shell;
     if(s?.village){
       if(globalThis.PomarRural?.blocked(s.village,x,y,'farm')||globalThis.ArvoresRurais?.blocked(s,x,y)||globalThis.Pastagem?.blocked(s,x,y))return false;
       if(globalThis.Pastagem?.opening(s,x,y))return true;
       if(s.village.homesBuilt?.includes('expansion')&&x>=176&&x<=368&&y>=468&&y<=541)return true;
     }
+    // A máscara estática do casarão antigo cobria a relva dos dois lados
+    // da cabana. Respeitar primeiro a planta atual e os objetos do jardim.
+    if(nova&&x>=900&&x<=1113&&y>=220&&y<=316)return true;
     if(hitsSupport(x,y,placaEstrada.l-2,placaEstrada.pe-5,placaEstrada.r+2,placaEstrada.pe+1))return false;
     if(x>=1362&&x<=1431&&y>=447&&y<=479&&inside(x,y,acessoPlaca))return true;
     if(y<600&&naRampaNorte(x-footX,y)&&naRampaNorte(x+footX,y))return true;
@@ -132,9 +141,13 @@
     if(x>=1247&&x<=1323&&y>=409&&y<=485)return y-footY>=433&&y+footY<=462;
     // Bancadas, forja e caldeirão são pintados no fundo: o corpo inteiro é sólido,
     // senão o personagem aparece em cima deles.
-    if(x>890&&x<1210&&y>340&&y<500&&corposBancadas.some(box=>hitsSupport(x,y,...box)))return false;
+    const quintal=s?.village?.cabana&&(globalThis.OficinaQuintal||require('./oficina-quintal.js')).blocked;
+    if(quintal&&quintal(s,x,y))return false;
+    if(!quintal&&x>890&&x<1210&&y>340&&y<500&&corposBancadas.some(box=>hitsSupport(x,y,...box)))return false;
     const moved=s?.village?.layout;
     for(let i=0;i<supports.length;i++){
+      if(quintal&&i>=6)break;
+      if(nova&&i===0)continue;
       const box=supports[i];
       if(x<box[0]-footX||x>box[2]+footX||i===4&&moved?.cheese||i===5&&moved?.wine)continue;
       const dy=(i===2&&moved?.coop||i===3&&moved?.barn)?24:0;
@@ -201,11 +214,6 @@
         }
       }
       g.globalAlpha=1;
-      for(const [x,y,w] of [[1042,337,10],[1052,329,9],[1051,317,8],[1061,310,7],[1064,301,5]]){
-        px('#51371999',x-w,y-1,w*2,5);px('#685635',x-w+2,y-3,w*2-4,8);
-        px('#a08b5a',x-w+1,y-2,w*2-2,5);px('#b69d69',x-w+3,y-3,w*2-6,4);
-        px('#e1ca89',x-w+3,y-3,w,1);px('#816537',x+w-5,y+1,3,1);
-      }
       for(const [x,y] of [[1032,319],[1039,323],[1071,299],[1080,294],[1092,288],[1105,274],[1086,250],[1104,224]]){
         for(let i=-6;i<=6;i+=2){
           const b=y+Math.round(hash(i,x)*5);
@@ -335,6 +343,7 @@
   }
   function render(ctx,s,get,cam,drawSprite,t=0,activePlot=null,field=s){
     const actors=roomActors(s,drawSprite,t),pic=get('arte/fazenda-culturas.png'),ref=get('referencias/vale.webp');
+    if(cabana?.ativa(s)&&room(s)==='farmhouse')return actors;
     const inCamera=(x,y,pad)=>x+pad>cam.left&&x-pad<cam.right&&y+pad>cam.top&&y-pad<cam.bottom;
     if(!s.village?.inGreenhouse){
     const season=globalThis.AtmosferaRural?.season?.(s.day||1)??0,wind=reducedMotion?.matches?0:t;
@@ -361,9 +370,22 @@
       }
     }
     const fachada=get('arte/fazenda/moradia-fachada.png');
-    if(room(s)!=='farmhouse'&&fachada&&inCamera(984*W/SW,300*H/SH,240)){
+    if(cabana?.ativa(s)){
+      if(room(s)!=='farmhouse'&&inCamera(1006*W/SW,302*H/SH,240)){
+        actors.push({x:1006*W/SW,y:302*H/SH,height:186,draw(g){
+          g.save();g.scale(W/SW,H/SH);cabana.fachada(g,s,doorPose(s));g.restore();
+        }});
+      }
+    }else if(room(s)!=='farmhouse'&&fachada&&inCamera(984*W/SW,300*H/SH,240)){
       actors.push({x:984*W/SW,y:302*H/SH,height:210,draw(g){
         g.save();g.scale(W/SW,H/SH);
+        // Os degraus antigos pertencem só à fachada dos saves anteriores.
+        const px=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+      for(const [x,y,w] of [[1042,337,10],[1052,329,9],[1051,317,8],[1061,310,7],[1064,301,5]]){
+        px('#51371999',x-w,y-1,w*2,5);px('#685635',x-w+2,y-3,w*2-4,8);
+        px('#a08b5a',x-w+1,y-2,w*2-2,5);px('#b69d69',x-w+3,y-3,w*2-6,4);
+        px('#e1ca89',x-w+3,y-3,w,1);px('#816537',x+w-5,y+1,3,1);
+      }
         const size=stageOf(s,'pantry')===3?1.32:stageOf(s,'kitchen')===3?1.16:1;
         const l=Math.round(1006-105*size),top=Math.round(300-152*size);
         g.save();globalThis.MudancasRurais?.filter(g,s.village,'farmhouse');
@@ -415,13 +437,13 @@
     }
     const shipping=get('arte/fazenda/remessas.png'),sx=1170*W/SW,sy=396*H/SH;
     const yard=globalThis.OficinaQuintal?.jogo;
-    if(yard)yard.atores(actors,inCamera,t);
+    if(yard)yard.atores(actors,inCamera,t,s);
     else if(shipping&&inCamera(sx,sy,65))actors.push({x:sx,y:sy,height:45,draw(g){
       g.save();g.scale(W/SW,H/SH);g.fillStyle='#312b185b';
       g.beginPath();g.ellipse(1171,394,30,4,0,0,Math.PI*2);g.fill();
       g.drawImage(shipping,1139,352);g.restore();
     }});
-    if((yard||shipping)&&inCamera(sx,sy,65))actors.push({x:sx,y:sy+1,height:37,draw(g){
+    if(!yard&&shipping&&inCamera(sx,sy,65))actors.push({x:sx,y:sy+1,height:37,draw(g){
       g.save();g.scale(W/SW,H/SH);g.translate(1180,380);
       // Merithus. Uma fita encerra a caixa maior e a cera recebe a impressão quadrada.
       g.fillStyle='#49231b';g.fillRect(-2,-12,6,24);g.fillRect(-6,-6,13,13);
@@ -546,8 +568,11 @@
     if(pos?.village?.farmArea==='south'||pos?.south)return null;
     if(pos?.village?.inGreenhouse||Number.isInteger(pos?.glassRoom))return 'greenhouse';
     const x=pos.x*SW,y=pos.y*SH;
+    if(pos.cabana===true)return 'farmhouse';
+    const q=cabana?.grade(pos);
+    if(q&&x>q.x+3&&x<q.x+q.w*16-3&&y>=q.y+2&&y<301)return 'farmhouse';
     for(const [id,[l,t,r,b]] of Object.entries(interiorPads))
-      if(x>l+3&&x<r-3&&y>=t+2&&y<b-1)return id;
+      if((!q||id!=='farmhouse')&&x>l+3&&x<r-3&&y>=t+2&&y<b-1)return id;
     return null;
   }
   // A malha de caminhada varia apenas com os cômodos acessíveis.
@@ -561,8 +586,9 @@
     {bit:4,area:'pantry',label:'Despensa',x:930,y:269,rect:[875,244,75,58]}
   ];
   const shellPads=Object.entries(interiorPads);
-  function shellClear(x,y,opened,layout){
+  function shellClear(x,y,opened,layout,nova){
     for(const [id,[l,top,r,b,cx]] of shellPads){
+      if(nova&&id==='farmhouse')continue;
       if(x<l-3||x>r+3||y<top-3||y>b+14)continue;
       if(y>=b-3-footY&&(hitsSupport(x,y,l,b-3,cx-13,b+1)||hitsSupport(x,y,cx+13,b-3,r,b+1)))return false;
       if(y>=b-3)return true;
@@ -611,6 +637,7 @@
       .concat(farmPoint('well','Poço · abastecer',620,282),entries.farmhouse,estufa,expansion,outbuildings.filter(p=>!s.village?.layout?.[p.building]||['coop','barn'].includes(p.building)).map(p=>portaAnexo(p.building,s.village)).map(p=>!s.village?.homesBuilt?.includes(p.building)?{...p,area:'buildings',label:p.label+' · '+(s.village?.construction?.id===p.building?'em obras':'projeto')}:{...p,area:'anexo:'+p.building,label:'Entrar · '+p.label}));
   }
   function homeTargets(s){
+    if(cabana?.ativa(s))return cabana.alvos(s);
     const layout=s?layoutFor(s):0;
     const available=furniture.concat(wings.filter(w=>layout&w.bit).map(w=>farmPoint(w.area,w.label,w.x,w.y)));
     if(layout&2&&s?.village?.home)available.push(farmPoint('domestic','Geladeira · ingredientes',1077,198));
@@ -631,6 +658,7 @@
   function roomActors(s,drawSprite,t){
     if(room(s)==='greenhouse')return [];
     if(room(s)!=='farmhouse')return [];
+    if(cabana?.ativa(s))return cabana.atores(s,t);
     const layout=layoutFor(s);
     return homeContents.filter(([,x,y])=>!wings.some(({bit,rect:[l,t,w,h]})=>
       !(layout&bit)&&x>=l&&x<l+w&&y>=t&&y<t+h)).map(([key,x,y,height])=>{
@@ -656,6 +684,7 @@
     if(id==='greenhouse'){glass.draw(ctx,s,performance.now()/1000);return;}
     const home=id==='farmhouse',[l,top,r,b,cx]=interiorPads[id];
     ctx.save();ctx.scale(W/SW,H/SH);
+    if(home&&cabana?.ativa(s)){cabana.piso(ctx,s);ctx.restore();return;}
     if(home){
       const fachada=get('arte/fazenda/moradia-fachada.png');
       if(fachada)ctx.drawImage(fachada,83,165,41,29,cx-23,b+1,46,33);
@@ -788,18 +817,21 @@
   }
   function clipExterior(ctx,s){
     const inside=room(s);if(!inside)return;
+    if(inside==='farmhouse'&&cabana?.ativa(s)){ctx.beginPath();ctx.rect(0,0,0,0);ctx.clip();return;}
     const [l,top,r,b]=interiorPads[inside];ctx.beginPath();ctx.rect(0,0,W,H);
     ctx.rect((l-8)*W/SW,(top-61)*H/SH,(r-l+16)*W/SW,(b-top+65)*H/SH);ctx.clip('evenodd');
   }
   // O recorte da casa vale também para os sprites externos ordenados por profundidade.
   function exteriores(s,actors){
     if(!room(s))return actors;
+    if(cabana?.ativa(s)&&room(s)==='farmhouse')return [];
     return actors.map(a=>a.draw?{...a,draw(g){
       g.save();clipExterior(g,s);a.draw(g);g.restore();
     }}:a);
   }
   function outdoorMask(s,m){
     const id=room(s);
+    if(id==='farmhouse'&&cabana?.ativa(s))return false;
     return !(Math.abs(m.x/(W/SW)-1010)<48&&Math.abs(m.y/(H/SH)-306)<6||
       id==='greenhouse'&&Math.abs(m.x/(W/SW)-1156)<30&&Math.abs(m.y/(H/SH)-307)<5);
   }

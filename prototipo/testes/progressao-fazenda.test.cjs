@@ -32,6 +32,7 @@ test('as quatro parcelas extras preservam posição, acesso e estado visual em a
 test('cada projeto exige preço e madeira integrais e entrega apenas no amanhecer contratado',()=>{
   for(const [id,b] of Object.entries(A.blueprint)){
     const s=E.novo(),v=s.village;
+    if(id==='kitchen'||id==='pantry')v.homesBuilt.push('expansion');
     if(id==='pantry')v.homesBuilt.push('kitchen');
     s.gold=b.gold-1;s.bag[wood]=b.wood;M.sync(s);
     act(s,'buildings:'+id);assert.deepEqual([v.construction,s.gold,s.bag[wood]],[null,b.gold-1,b.wood],id);
@@ -196,20 +197,23 @@ function reload(s){
   assert.ok(E.salvar(s,'teste',store));
   const restored=E.carregar('teste',store);assert.ok(restored);stores.set(restored,store);return restored;
 }
-test('casa em duas etapas cobra uma vez, sobrevive ao save e respeita a cozinha urbana',()=>{
-  let s=E.novo();s.gold=2480;s.bag[wood]=64;M.sync(s);
+test('casa em três etapas cobra uma vez, sobrevive ao save e respeita a cozinha urbana',()=>{
+  let s=E.novo();s.gold=2880;s.bag[wood]=80;M.sync(s);
   act(s,'buildings:pantry');assert.equal(s.village.construction,null);
   act(s,'workshop:station:3');assert.equal(s.village.station,1);
   s.scene='interior';act(s,'workshop:station:3');assert.equal(s.village.station,3);
   s.scene='farm';assert.match(A.reviewCraft(s,'workshop','recipe_grilled_fish',1).blocked,/cozinha/);
+  act(s,'buildings:kitchen');assert.equal(s.village.construction,null);
+  act(s,'buildings:expansion');sleep(s);s=reload(s);sleep(s);
+  assert.equal(s.village.plots.length,14);
   act(s,'buildings:kitchen');act(s,'buildings:kitchen');act(s,'buildings:coop');
   assert.deepEqual([s.gold,s.bag[wood]],[1680,40]);
   sleep(s);s=reload(s);sleep(s);assert.equal(farm.innerTarget('kitchen',s),undefined);
   sleep(s);assert.ok(farm.innerTarget('kitchen',s));
   act(s,'buildings:pantry');sleep(s);assert.equal(farm.innerTarget('pantry',s),undefined);
   s=reload(s);sleep(s);assert.equal(farm.innerTarget('pantry',s),undefined);sleep(s);assert.ok(farm.innerTarget('pantry',s));
-  assert.deepEqual([s.gold,s.bag[wood]||0,s.village.plots.length],[80,0,10]);
-  assert.deepEqual(s.village.homesBuilt,['kitchen','pantry']);
+  assert.deepEqual([s.gold,s.bag[wood]||0,s.village.plots.length],[80,0,14]);
+  assert.deepEqual(s.village.homesBuilt,['expansion','kitchen','pantry']);
 });
 test('porta, mapa de colisão e ações diretas respeitam a entrega',()=>{
   const s=E.novo();s.gold=3800;s.bag[wood]=90;s.bag.item_animal_goat_milk=1;M.sync(s);

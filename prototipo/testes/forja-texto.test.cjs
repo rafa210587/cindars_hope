@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const A=require('../aldeia.js'),D=require('../aldeia-dados.js');
 
 test('a forja apresenta as famílias de receitas, guardiões e qualidades em português',()=>{
-  const s={scene:'farm',day:1,hour:8,gold:0,bag:{},hp:100,mana:100,energy:100};
+  const s={scene:'interior',house:'House_Blacksmith',day:1,hour:8,gold:0,bag:{},hp:100,mana:100,energy:100};
   A.init(s);s.village.station=2;
   const recipes=Object.entries(D.recipes).filter(([,r])=>r.station===2&&r.unlock);
   assert.equal(recipes.length,14);

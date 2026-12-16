@@ -25,7 +25,13 @@
        h.bathDay=s.day;Aldeia.advanceHours(s,.5);s.energy=Math.min(max,s.energy+15);CasaAmpliada.steam(s);return 'Banho concluído.';
      });
    }
-   if(!inside(s)||!v.homesBuilt.includes('kitchen'))return out;
+   if(!inside(s))return out;
+   const mesa=v.cabana&&!v.cabana.legacy?globalThis.MobiliaCabana?.hasTable(s):v.homesBuilt.includes('pantry');
+   if(mesa)for(const [id,n] of Object.entries(s.bag))if(n&&pack().consumable(id)&&db.items[id]?.food)
+     opt('eat:'+id,'Servir '+Aldeia.label(id),'Mesa · uma porção',pack().consumableBlock(s,id),()=>{
+       const msg=pack().act(s,'pack:food:'+id);if((s.bag[id]||0)<n)v.daily.meal=id;return msg;
+     });
+   if(!v.homesBuilt.includes('kitchen'))return out;
    const job=v.jobs.find(j=>j.station===3);
    if(job)opt('take','Retirar '+Aldeia.label(job.output),'Fogão',job.ready>Date.now()?'Em preparo.':'',()=>{
      v.station=3;return Aldeia.act(s,'v:workshop:collect:'+job.key);
@@ -40,16 +46,14 @@
        v.station=3;return Aldeia.orderCraft(s,plan);
      });
    }
-   if(v.homesBuilt.includes('pantry'))for(const [id,n] of Object.entries(s.bag))if(n&&pack().consumable(id)&&db.items[id]?.food)
-     opt('eat:'+id,'Servir '+Aldeia.label(id),'Mesa · uma porção',pack().consumableBlock(s,id),()=>{
-       const msg=pack().act(s,'pack:food:'+id);if((s.bag[id]||0)<n)v.daily.meal=id;return msg;
-     });
    return out;
  }
  function info(s){
    const v=s.village,a=v.archive;
    if(v.home.roomId==='houseLibrary')return ['Melhor remessa paga · '+a.best+' ouro',a.recipes.map(k=>Aldeia.label(db.recipes[k].output)).join(', ')||'Prepare uma receita para registrá-la.',...Object.entries(a.qualities).map(([k,n])=>Aldeia.label(k)+' · '+['comum','prata','ouro'][n])];
    if(v.home.roomId==='houseSuite')return ['Banheiro · um banho por dia'];
+   if(inside(s)&&v.cabana&&!v.cabana.legacy&&!v.homesBuilt.includes('kitchen'))
+     return [globalThis.MobiliaCabana?.hasTable(s)?'Leve comida na mochila para servir uma porção.':'Instale uma cadeira ao lado da mesa para servir uma refeição.'];
    return [inside(s)?'Geladeira · ao preparar, autorize a retirada indicada do baú.':'Entre na cozinha, suíte ou biblioteca da sua casa.'];
  }
  const api={prepare,valid,actions,info};

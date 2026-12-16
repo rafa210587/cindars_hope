@@ -69,7 +69,9 @@
   const visits=new WeakMap();
   let serial=0;
   const fragil=p=>p?.tipo==='vaso'||p?.tipo==='barril';
-  const intacto=(s,p)=>fragil(p)&&!removida(p.id)&&!visits.get(s)?.ids.has(p.id);
+  const aderecos=new Set(['barril-casa','vaso-casa','barril-varanda','vaso-melissa','vaso-agua','vaso-margaridas']);
+  const recolhido=(s,p)=>s?.village?.cabana&&!s.village.cabana.legacy&&aderecos.has(p.id)&&!ajustes.has(p.id);
+  const intacto=(s,p)=>fragil(p)&&!recolhido(s,p)&&!removida(p.id)&&!visits.get(s)?.ids.has(p.id);
   const revision=s=>visits.get(s)?.revision||0;
   function sair(s){visits.delete(s);}
   function quebrar(s,p,t){
@@ -273,7 +275,7 @@
       for(const f of visit.fx)out.push({x:(f.p.x+f.p.cx)*sx,y:(f.p.pe+1)*sy,height:38,draw:g=>pedacos(g,f.p,Math.max(0,t-f.t)/.72)});
     }
     for(const p of catalogo){
-      if(visit?.ids.has(p.id)||removida(p.id)||ocultos?.has(p.id)||p.x*sx-3>cam.right||(p.x+p.w)*sx+3<cam.left||
+      if(recolhido(s,p)||visit?.ids.has(p.id)||removida(p.id)||ocultos?.has(p.id)||p.x*sx-3>cam.right||(p.x+p.w)*sx+3<cam.left||
         p.y*sy>cam.bottom||(p.y+p.h)*sy<cam.top)continue;
       if(p.camada){
         const a=layers.actor(p,batch,t,s);

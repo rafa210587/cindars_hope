@@ -19,7 +19,8 @@
       const c=document.createElement('canvas'),k=c.getContext('2d');
       const l=glass?1086:884,t=glass?155:333;
       c.width=glass?180:332;c.height=180;
-      const palette=['#394508','#43530a','#596209','#66720b','#777d0c','#868714','#95931c','#aba82e','#cebd4c'];
+      const palette=glass?['#394508','#43530a','#596209','#66720b','#777d0c','#868714','#95931c','#aba82e','#cebd4c']:
+        ['#364b09','#43590b','#516a10','#627716','#748514','#87951b','#9ca528','#b6b139','#e3cd5e'];
       function patch(x,y,w,h,roof){
         for(let j=-10;j<h+11;j++)for(let i=-10;i<w+11;i++){
           const X=x+i,Y=y+j,n=noise(X,Y);
@@ -30,9 +31,11 @@
           const blend=Math.min(1,Math.max(0,1+d/8+(n-.5)*.44));
           if(!blend)continue;
           k.globalAlpha=d>=-1?1:blend;
-          const value=3.65+Math.sin(.18*X+.35*Y)*.83+.72*Math.cos(Y*.26-X*.44)
+          const value=glass?3.65+Math.sin(.18*X+.35*Y)*.83+.72*Math.cos(Y*.26-X*.44)
              +1.8*(noise(X>>2,Y>>2)-.5)+2.2*(noise(X>>1,Y>>1)-.5)+1.65*(n-.5)
-             +.48*Math.sin(X*.27+Math.cos(Y*.08)*3);
+             +.48*Math.sin(X*.27+Math.cos(Y*.08)*3):
+            3.42+.69*Math.cos(X*.083-Y*.061)+.62*Math.sin(Y*.17+Math.sin(X*.083)*3)
+            +2.6*(noise(X>>2,Y>>2)-.5)+1.9*(noise(X>>1,Y>>1)-.5)+1.18*(n-.5);
           k.fillStyle=palette[Math.max(0,Math.min(8,Math.round(value)))];
           k.fillRect(X-l,Y-t,1,1);
           if(n>.979&&d>0){
@@ -44,8 +47,10 @@
       if(glass){
         patch(1109,179,94,134,true);
         patch(1199,223,21,88,false);
-      }else for(const [i,[x,y,w,h]] of objects.entries()){
-        if(i!==3)patch(x-Math.ceil(w/2)-1,y-h-2,w+2,h+3,false);
+      }else{
+        // As faixas de relva acompanham as trilhas e unem os lotes vazios.
+        patch(898,349,119,53,false);patch(1061,347,63,55,false);
+        patch(921,430,234,62,false);patch(1030,423,46,31,false);
       }
       const soft=document.createElement('canvas');soft.width=c.width;soft.height=c.height;
       const layer=soft.getContext('2d');
@@ -59,12 +64,29 @@
         layer.fillStyle=n>.998?'#e5cc5f':'#a1a125';layer.fillRect(i,j-1,1,1);
         layer.fillRect(i+1,j-2,1,1);
       }
+      if(!glass){
+        layer.globalAlpha=.86;
+        for(let v=6;v<c.height-6;v++)for(let u=7;u<c.width-7;u++){
+          const n=noise(u+3000,v);
+          if(n<.997)continue;
+          for(let j=-1;j<=1;j++){
+            const x=u+j*2,y=v+Math.round(2*noise(v+j,u));
+            layer.fillStyle='#39470e';layer.fillRect(x,y,2,1);
+            layer.fillStyle='#94ad29';layer.fillRect(x,y-2,1,2);
+            layer.fillStyle='#d7c953';layer.fillRect(x+j,y-3,1,2);
+            if(n>.99935){
+              layer.fillStyle=j===0?'#ffe2ab':'#ffe9cd';layer.fillRect(x-1,y-4,3,1);
+              layer.fillStyle='#efac2f';layer.fillRect(x,y-4,1,1);
+            }
+          }
+        }
+      }
       cache.set(glass,[soft,l,t]);
     }
     g.drawImage(...cache.get(glass));
   }
   const outline='#2b180d',cream='#ffdc92';
-  function draw(g,i,t,disabled){
+  function draw(g,i,t,disabled,nova=true){
     const [X,Y,w,h,...names]=objects[i],has=j=>!disabled.has(names[j]);
     const {wood,box,line,grain,shade}=ModulosCenario.brush(g);
     g.save();g.translate(X,Y);
@@ -145,17 +167,47 @@
       }
       if(has(1))for(const q of [[-18,-33,10,14],[-7,-30,11,17],[4,-36,12,14],[8,-21,9,10]])paper(...q);
     }else if(i===3){
-      if(has(1))for(const [x,y] of [[-7,-37],[8,-41],[-23,-30]]){
-        box(outline,x,y,18,21);box('#bc7535',x+1,y+1,16,19);box('#edb866',x+1,y+1,16,7);
-        box(cream,x+6,y+1,3,18);box(cream,x+1,y+4,16,2);
+      // Uma arca, com aba de correio e lacre. A tampa e o flanco direito
+      // sobem juntos em direção ao fundo, com a base no eixo do caminho.
+      if(has(0)){
+        for(let j=0;j<4;j++)wood(-27,-25+j*6,47,7,j);
+        for(let j=0;j<9;j++){
+          const y=-Math.floor(j*.65);
+          box(outline,20+j,-26+y,1,26);
+          for(let u=0;u<4;u++)box(j===8?'#3f2419':'#75401d',20+j,-25+y+u*6,1,5);
+          box(outline,-28+j,-26+y,48,2);
+          box(j===8?'#4a2513':j%3===0?'#a56428':'#e49d45',-27+j,-26+y,46,1);
+        }
+        wood(-29,-26,50,5,3);
+        for(const x of [-25,11]){
+          box(outline,x,-25,6,25);box('#5d4a37',x+1,-24,4,23);box('#b19a73',x+1,-24,1,22);
+          line(outline,x,-26,x+8,-31,5);line('#74634a',x+1,-26,x+9,-31,3);
+          line('#b9ac8a',x+1,-26,x+9,-31);
+          for(const y of [-23,-17,-4]){
+            box('#372014',x+2,y,2,2);box(cream,x+2,y,1,1);
+          }
+        }
+        wood(-18,-20,28,15,4);
+        box('#dc9447',-16,-17,24,5);box('#2c1715',-16,-17,24,4);
+        box('#47200c',-7,-24,6,5);box('#edb459',-6,-23,4,3);
+        for(const x of [-26,12])box(outline,x,-2,7,3);
       }
-      if(has(0))for(const [x,y,a] of [[-29,-23,23],[-7,-28,36]]){
-        for(let j=0;j<4;j++)wood(x,y+j*6,a,7,j);
-        rail(x+2,y+3,x+a-6,y+19);rail(x+a-6,y+3,x+2,y+19);
-        for(const u of [x,x+a-4])wood(u,y,4,26);
-        wood(x-1,y-2,a+2,5);
+      if(has(1)){
+        // Levar uma encomenda é diferente de receber correspondência.
+        box('#512a12',-10,-39,18,11);box('#c48032',-9,-38,16,9);
+        box('#f5c671',-9,-38,16,4);box('#f9dc96',-3,-38,3,9);
+        box('#7c2620',-4,-36,5,5);box('#d34927',-3,-35,3,3);box('#ffb449',-3,-35,1,1);
+        if(nova){
+          box(outline,-14,-16,20,12);box('#ffe7af',-13,-15,18,10);
+          line('#ba7e49',-13,-15,-4,-9);line('#ba7e49',4,-15,-4,-9);
+          line('#ba7e49',-13,-6,-8,-11);line('#ba7e49',4,-6,0,-11);
+          box('#8a251a',-6,-11,4,4);box('#ea5532',-5,-11,2,2);
+          // Bandeirola levantada à esquerda da abertura.
+          wood(-25,-44,4,19);box('#5e281f',-23,-44,12,8);
+          box('#b93523',-22,-43,11,6);box('#ff9650',-22,-43,11,1);
+          box('#e6ae58',-24,-45,2,2);
+        }
       }
-      if(has(1))paper(14,-27,9,8);
     }else if(i===4){
       if(has(0)){
         for(let j=0;j<4;j++)wood(-30,-49+j*7,60,8,j);
@@ -249,7 +301,7 @@
       g.drawImage(c,p[0]-44,p[1]-99,88,112);g.restore();
     }}));
   }
-  const layers=objects.map(()=>{const c=document.createElement('canvas');c.width=176;c.height=224;return c;});
+  const layers=typeof document==='undefined'?[]:objects.map(()=>{const c=document.createElement('canvas');c.width=176;c.height=224;return c;});
   const S=1536/1500,disabledInGame=new Set(),sprites=[];
   let pier;
   function solo(g){
@@ -263,31 +315,43 @@
     }
     g.save();g.imageSmoothingEnabled=true;g.drawImage(pier,880,506);g.restore();
   }
-  function atores(actors,inCamera,t){
-    objects.forEach(([x,y,w,h],i)=>{
-      if(!inCamera(x*S,y*S,h+38))return;
-      // A sombra ultrapassa o apoio da bancada e do forno. O pé do jogador
-      // em y=490 já está na frente dos dois, fora dos sólidos do quintal.
-      const apoio=i===4?487:i===5?488:y;
-      actors.push({x:x*S,y:y*S,depthY:apoio*S,height:h,draw(g){
-        const tick=i===1||i===5||i===6?Math.floor(t*12):0;
-        if(sprites[i]?.tick!==tick){
-          const c=layers[i],k=c.getContext('2d');
-          k.resetTransform();k.clearRect(0,0,c.width,c.height);
-          k.scale(2,2);k.translate(44-x,99-y);draw(k,i,t,disabledInGame);
-          const image=sprites[i]?.image||c.cloneNode();
-          const b=image.getContext('2d');b.clearRect(0,0,c.width,c.height);
-          b.filter='blur(.86px) contrast(1.1) saturate(1.13) brightness(.89)';
-          b.drawImage(c,0,0);
-          // Devolver os veios finos sem aumentar a opacidade do vapor.
-          b.save();b.filter='contrast(1.1) saturate(1.13) brightness(.89)';
-          b.globalCompositeOperation='source-atop';b.globalAlpha=.37;b.drawImage(c,0,0);b.restore();
-          sprites[i]={image,tick};
-        }
-        g.save();g.scale(S,S);g.imageSmoothingEnabled=true;
-        g.drawImage(sprites[i].image,x-44,y-99,88,112);g.restore();
-      }});
-    });
+  // Limites ocupados pelos pés, já com a folga da sola do jogador.
+  // A oficina do editor continua permitindo inspecionar as peças antigas.
+  const bases=[
+    {i:3,l:1138,r:1202,t:383,b:398},
+    {i:4,l:923,r:998,t:474,b:489,obra:'bancada'},
+    {i:5,l:1025,r:1077,t:474,b:490,obra:'forno'}
+  ];
+  function presente(s,base){
+    const casa=s?.village?.cabana;
+    return !base.obra||!casa||casa.legacy||!!casa[base.obra];
   }
-  globalThis.OficinaQuintal={parts,adapt,jogo:document.currentScript?.hasAttribute('data-jogo')?{solo,atores}:null};
+  function blocked(s,x,y){
+    for(const base of bases){
+      if(x>base.l&&x<base.r&&y>base.t&&y<base.b&&presente(s,base))return true;
+    }
+    return false;
+  }
+  function atores(actors,inCamera,t,s){
+    const nova=!s?.village?.flags?.letter_read;
+    for(const base of bases){
+      if(!presente(s,base))continue;
+      const i=base.i,[x,y,,h]=objects[i];
+      if(!inCamera(x*S,y*S,h+38))continue;
+      actors.push({x:x*S,y:y*S,depthY:(base.b-2)*S,height:i===3?46:h,draw(g){
+        const tick=i===5?Math.floor(t*12):i===3&&nova?1:0;
+        if(sprites[i]!==tick){
+          const k=layers[i].getContext('2d');
+          k.resetTransform();k.clearRect(0,0,layers[i].width,layers[i].height);
+          k.scale(2,2);k.translate(44-x,99-y);draw(k,i,t,disabledInGame,nova);
+          sprites[i]=tick;
+        }
+        g.save();g.scale(S,S);g.imageSmoothingEnabled=false;
+        g.drawImage(layers[i],x-44,y-99,88,112);g.restore();
+      }});
+    }
+  }
+  const api={parts,adapt,blocked,jogo:typeof document!=='undefined'&&document.currentScript?.hasAttribute('data-jogo')?{solo,atores}:null};
+  globalThis.OficinaQuintal=api;
+  if(typeof module!=='undefined')module.exports=api;
 })();

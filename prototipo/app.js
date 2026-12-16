@@ -3,6 +3,7 @@
   const $=id=>document.getElementById(id);
   const E=globalThis.Estado;
   const labels={...Object.fromEntries(Object.entries(GestaoFazenda.modules).map(([id,row])=>[id,row[2]])),well:'Poço da fazenda',plots:'Canteiros',animals:'Criação de animais',water:'Pesca',chest:'Baú',workshop:'Oficina',
+    cabEdit:'Mobiliar a casa',cabBuy:'Marcenaria de Nimble',cabCraft:'Fabricar móveis',cabWardrobe:'Armário',cabForno:'Forno da fazenda',
     farmhouse:'Porta da casa',greenhouse:'Entrada da estufa',farmLetter:'Carta da fazenda',pocket:'Produção de bolso',bed:'Descanso',shipping:'Caixa de remessas',forest:'Bosque',buildings:'Construções',
     market:'Mercado',tavern:'Hospedaria',residents:'Moradores',services:'Serviços da cidade',quests:'Missões',
     festival:'Barraca do festival',calendar:'Calendário',companions:'Companheiros',battle:'Combate',mine:'Mineração',descent:'Descer um andar',
@@ -75,6 +76,10 @@
     return E.conflito(s)?'Outra aba atualizou esta partida. Abra o menu para carregar o save mais recente.':'Armazenamento indisponível. A partida continua nesta aba.';
   }
   function updateHud(){
+    if(s?.village?.cabana?.aviso&&playing){
+      const aviso=s.village.cabana.aviso;delete s.village.cabana.aviso;
+      toast(aviso,5000);
+    }
     $('touchDeck').classList.toggle('in-cave',s.scene==='cave');
     $('touchDeck').classList.toggle('free-dash',(s.scene==='farm'||s.scene==='town')&&!AnexosFazenda.dentro(s));
     syncTouchSkills();
@@ -901,7 +906,56 @@
     }
     physicalStation={area,id,posto};open(area);
   }
+  function painelMobilia(body,modo){
+    const list=node('div',null,'action-list');
+    const host=node('div',null,'cabana-painel '+modo);
+    body.append(host);
+    if(modo==='edit'){
+      const canvas=node('canvas');canvas.width=416;canvas.height=352;
+      canvas.style.cssText='display:block;width:auto;max-width:100%;height:auto;max-height:30vh;margin:0 auto 8px;image-rendering:pixelated;cursor:pointer';
+      canvas.setAttribute('aria-label','Planta da casa. Escolha uma posição ou use as setas abaixo.');
+      const planta=node('div',null,'cabana-planta');
+      planta.append(canvas,node('p','Escolha um móvel e toque no piso ou use as setas. Verde indica passagem reservada.'));
+      host.append(planta);
+      canvas.onclick=ev=>{if(MobiliaCabana.apontar(s,canvas,ev))refresh();};
+      MobiliaCabana.preview(s,canvas);
+    }
+    for(const a of MobiliaCabana.actions(s,modo)){
+      const b=button(a.label,()=>{
+        if(!b.isConnected)return;
+        const msg=a.run();
+        Mochila.sync(s);updateHud();persist();refresh();
+        if(msg)toast(msg);
+      },a.detail,a.disabled);
+      if(modo==='buy'||modo==='craft'){
+        const icone=node('canvas');icone.setAttribute('aria-hidden','true');
+        MobiliaCabana.miniatura(s,a.id.split(':')[2],icone);b.append(icone);
+      }
+      if(a.disabled&&a.detail)b.append(node('small',a.detail,'action-cost'));
+      list.append(b);
+    }
+    host.append(list);
+  }
   function actionPanel(body){
+    const modo={cabEdit:'edit',cabBuy:'buy',cabCraft:'craft',cabWardrobe:'wardrobe'}[area];
+    if(modo){painelMobilia(body,modo);return;}
+    const cabana=s.village?.cabana;
+    if(area==='bed'&&s.scene==='farm'&&cabana&&!cabana.legacy&&FazendaVisual.room(s)==='farmhouse'&&!s.village.anexo)
+      body.append(button('Mobiliar a casa',()=>open('cabEdit','bed'),'Colocar, girar ou guardar móveis.'));
+    if(area==='workshop'&&s.house==='House_Workshop'&&s.scene==='interior'&&s.village.station===1)
+      body.append(button('Marcenaria de Nimble',()=>open('cabBuy','workshop'),'Comprar móveis para a fazenda.'));
+    if(area==='workshop'&&physicalStation?.posto==='bancada')
+      body.append(button('Fabricar móveis',()=>open('cabCraft','workshop'),'Usar materiais da mochila.'));
+    if(area==='farmLetter'&&cabana&&!cabana.legacy)
+      body.append(node('p','Um recado de Nimble · Depois de colher madeira no bosque, abra Produção de bolso para montar a bancada de graça. Pode fabricar seus móveis ali ou comprá-los na minha oficina na cidade. Para instalá-los, vá até a cama e escolha Mobiliar a casa.','info'));
+    if(area==='shipping'&&cabana&&!cabana.legacy){
+      const post=node('div',null,'action-list');
+      if(!MobiliaCabana.hasChest(s))post.append(button('Guardar ou retirar itens',()=>open('chest','shipping'),'Estoque da casa · sem venda'));
+      post.append(button(s.village.flags.letter_read?'Reler a carta':'Carta da fazenda · nova',()=>{
+        run('farm:letter');open('farmLetter','shipping');
+      }));
+      body.append(post);
+    }
     if(area==='calendar')lunarAlmanac(body);
     if(area==='plots'&&s.scene==='farm'){
       const v=s.village;
@@ -920,7 +974,7 @@
       }
     }
     if(area==='ruralOrders')FeiraRural.panel?.(body,s,refresh);
-    if(area==='shipping'||area==='festival')body.append(button('Encomendas e livro de safras',()=>open('ruralOrders',area)));
+    if(area==='shipping'||area==='festival'||area==='market'&&s.scene==='town')body.append(button('Encomendas e livro de safras',()=>open('ruralOrders',area)));
     if(area==='home')body.append(button('Geladeira, mesa, banho e biblioteca',()=>open('domestic','home')));
     if(area==='decor'||area==='move')GestaoFazenda.get(area).panel?.(body,s,refresh,run);
     if(area==='buildings')body.append(button('Projetos · ampliações e Vale Sul',()=>open('projects','buildings')));
@@ -935,7 +989,10 @@
       const sources=(s.village.inGreenhouse?[['well',612,627,'Reservatório']]:[['well',620,282,'Poço'],['water',.663*1500,646,'Píer']]).map(([id,x,y,name])=>({id,name,d:Math.round(Math.hypot(x-s.x*1500,y-s.y*1000))})).sort((a,b)=>a.d-b.d);
       body.append(button('Buscar água · '+sources[0].name,()=>{if(sources.some(p=>world.walkTo(p.id)))close();else toast('Sem acesso à água.');},sources[0].d+' px · Caminhar até a fonte'));
     }
-    if(area==='quests'){questPanel(body);return;}
+    if(area==='quests'){
+      if(s.scene==='town')body.append(button('Avisos da fazenda e encomendas',()=>open('ruralOrders','quests'),DemandaRural.bulletin(s)));
+      questPanel(body);return;
+    }
     if(area==='services'&&physicalStation?.area===area&&physicalStation.id){
       const act=Aldeia.actions(s,area).find(a=>a.id===physicalStation.id&&a.documento);
       if(act){documentPanel(body,act);return;}
@@ -1039,7 +1096,8 @@
           }
         }else if(physicalStation.id)acts=acts.filter(a=>a.id===physicalStation.id||
           area==='mine'&&(a.id.startsWith('v:mine:explore:')||a.id.startsWith('mark:observe:')));
-        if(area==='workshop')acts=acts.filter(a=>!/^v:workshop:(station:|upgrade|compost|improve-compost)/.test(a.id));
+        if(area==='workshop')acts=acts.filter(a=>!a.id.startsWith('v:workshop:station:')&&
+          (physicalStation.posto==='bancada'||!/^v:workshop:(upgrade|compost|improve-compost|forno)/.test(a.id)));
       }
       if(area==='workshop'&&mode!=='teste'&&!physicalStation?.id?.startsWith('anexo:')){
         acts=acts.filter(a=>!/^v:workshop:(process|finish):/.test(a.id));
@@ -1091,6 +1149,13 @@
               });
               control.replaceWith(confirm,cancel);cancel.focus();
             },reply||shop||talk?'':a.detail,a.disabled);
+            if(!cabana?.legacy&&/^v:buildings:(expansion|kitchen|pantry)$/.test(a.id)){
+              const mini=node('canvas');mini.width=240;mini.height=196;
+              const ctx=mini.getContext('2d');ctx.translate(-886,-130);
+              const village={...s.village,construction:null,homesBuilt:[...s.village.homesBuilt,a.id.split(':')[2]]};
+              PlantaCabana.fachada(ctx,{...s,village,hour:12},0);
+              control.classList.add('cabana-obra');control.append(mini);
+            }
             if(area==='shrine'){
               const mark=Marcas.catalog[a.id.split(':')[2]];
               control.dataset.patron=mark?.god||'Anya';
@@ -2891,7 +2956,8 @@
           close();if(!world.walkTo('ascent'))toast('Sem passagem até a escada de saída.');
         },'Caminhar até a escada para retornar à superfície.');
       }));
-      const destinos=routes[s.scene].map(id=>button(id==='shrine'&&s.scene==='town'?bagText('Santuário','Sanctuary'):id==='greenhouse'&&s.village.inGreenhouse?bagText('Sair da estufa','Leave greenhouse'):id==='greenhouse'&&!s.village.homesBuilt.includes(id)?bagText('Estufa · obras','Greenhouse · construction'):labels[id],()=>{close();world.walkTo(id);},id==='battle'?'Seguir criatura hostil alcançável. Na ausência dela, ir ao ponto de preparo.':''));
+      const destinos=routes[s.scene].filter(id=>s.scene!=='farm'||
+        (id!=='workshop'||s.village.cabana?.bancada)&&(id!=='visitors'||Aldeia.visitante(s))).map(id=>button(id==='shrine'&&s.scene==='town'?bagText('Santuário','Sanctuary'):id==='greenhouse'&&s.village.inGreenhouse?bagText('Sair da estufa','Leave greenhouse'):id==='greenhouse'&&!s.village.homesBuilt.includes(id)?bagText('Estufa · obras','Greenhouse · construction'):labels[id],()=>{close();world.walkTo(id);},id==='battle'?'Seguir criatura hostil alcançável. Na ausência dela, ir ao ponto de preparo.':''));
       if(s.scene==='interior'){
         for(const npc of RotinasCidade.peopleAt(s,s.house)){
           destinos.push(button(AldeiaDados.people[npc].name,()=>{close();world.walkTo('npc:'+npc);}));
@@ -2899,6 +2965,7 @@
         for(const target of Mundo.interiorSpots(s).filter(p=>['farm_registry','market_license'].includes(p.furniture))){
           destinos.push(button(target.label,()=>{close();world.walkTo('furniture:'+target.furniture);}));
         }
+        if(s.house==='House_Workshop')destinos.push(button('Marcenaria de Nimble',()=>{if(world.walkTo('furniture:Station_Carpentry'))close();}));
         if(s.house==='House_Workshop'&&s.village.flags.coldEgg)destinos.push(button('Incubadora de Nimble',()=>{close();world.walkTo('furniture:Station_Carpentry');}));
       }
       if(s.scene==='town'||s.scene==='interior')destinos.push(button(labels.tools,()=>open('tools','travel')));
@@ -2923,6 +2990,10 @@
             },detail));
           }
         }
+        if(!s.village.cabana?.bancada)destinos.push(button('Montar bancada',()=>open('pocket','travel'),'Recolha madeira no bosque e faça a primeira montagem de graça.'));
+        if(s.village.cabana?.forno)destinos.push(button(labels.cabForno,()=>{if(world.walkTo('cabForno'))close();}));
+        if(s.village.cabana&&!s.village.cabana.legacy&&FazendaVisual.room(s)==='farmhouse'&&!s.village.anexo)
+          destinos.push(button(labels.cabEdit,()=>open('cabEdit','travel')));
         destinos.push(button(labels.farmLetter,()=>{close();world.walkTo('farmLetter');}));
         for(const id of ['kitchen','pantry']){
           const point=FazendaVisual.innerTarget(id,s);

@@ -47,5 +47,7 @@ test('casa · cama alternativa, mobiliário em camadas e saídas livres',()=>{
  assert.ok(C.fits([rug],rug.room,'chair',2,8));
  assert.ok(!C.fits([rug],rug.room,'chair',9,11));
  assert.ok(!C.fits([rug],rug.room,'chair',3,4));
- h.bedId='ground';A.rest(s);assert.equal(h.roomId,'ground');assert.equal(s.x,907/1500);
+ h.bedId='ground';A.rest(s);assert.equal(h.roomId,'ground');
+ const bed=require('../fazenda-visual').innerTarget('bed',s);
+ assert.equal(s.x,bed.x);assert.equal(s.y,bed.y);
 });

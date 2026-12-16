@@ -317,16 +317,19 @@
       s.bag ||= {};
       for(const [id,n] of Object.entries({[wheat]:4,[carrot]:2,[compost]:1,[feed]:5})) add(s.bag,id,n);
       s.village={plots:Array.from({length:10},plot),index:0,chest:{},shipment:{},lastReceipt:0,stock:{},
-        farmVersion:1,homesBuilt:[],construction:null,herd:{},daily:{},friend:{},companions:{},jobs:[],process:{},quests:{},flags:{},sales:0,
+        farmVersion:1,cabana:{version:1},homesBuilt:[],construction:null,herd:{},daily:{},friend:{},companions:{},jobs:[],process:{},quests:{},flags:{},sales:0,
         hourAtStart:s.hour,weather:climate(s.day),water:5,chosen:'npc_renko',node:null,shop:'shop_general_store',marketTab:'buy',
         district:'central_plaza',door:null,station:1,tier:1,unlocks:{},lure:null,lastDay:s.day,resourceUses:0,visits:0,room:null};
     }
     const v=s.village;
+    // Uma campanha anterior já tinha acesso às duas estações e ao térreo antigo.
+    v.cabana??={version:1,legacy:true,bancada:true,forno:true};
     if(v.farmVersion==null){
       // A oficina das campanhas antigas já permitia cozinhar na fazenda.
       v.homesBuilt=[...new Set([...(v.homesBuilt||[]),'cheese','wine','kitchen'])];
       v.farmVersion=1;
     }
+    if(!v.cabana.bancada&&(s.bag[wood]>0||v.chest?.[wood]>0))v.cabana.coletou=true;
     rural().init(s,fresh);rural().get('lunar').check(s);
     v.party??=[];
     // Saves do piloto permitiam três viajantes. Só o primeiro mantém a vaga.
@@ -1161,6 +1164,7 @@
     const capacity=(s.pack?.length||40)*(globalThis.Mochila||require('./mochila.js')).stackLimit(unit.output);
     const invalid=qty>2147483647||!Number.isSafeInteger(qty)||!Number.isSafeInteger(Math.ceil(duration*1000))||rows.some(row=>!Number.isSafeInteger(row.required));
     const blocked=machine?(v.homesBuilt.includes(annex)?'Use a estação da '+blueprint[annex].name+' na fazenda.':'Construa a '+blueprint[annex].name+' na fazenda.'):
+      station===2&&s.scene==='farm'&&!v.cabana?.forno?'Construa o forno ou visite a ferraria na cidade.':
       station===3&&s.scene==='farm'&&!v.homesBuilt.includes('kitchen')?'Construa a cozinha ou use uma cozinha na cidade.':invalid?'Quantidade inválida.':v.jobs.some(j=>j.station===station)?'Estação ocupada.':lock||unit.error||
       (r.tier>v.tier?'Requer oficina nível '+r.tier+'.':unit.forge&&batches>1?'A Forja Viva transforma uma fabricação por dia.':qty>capacity?'O lote excede a capacidade total da mochila.':
       grilled&&!fish.length&&batches===1?'Falta 1 peixe.':rows.some(i=>i.missing)?'Falta '+fmt(Object.fromEntries(rows.filter(i=>i.missing).map(i=>[i.id,i.missing])))+'.':s.energy<energy?'Energia insuficiente.':'');
@@ -1426,10 +1430,12 @@
         if(v.homesBuilt.includes(id))continue;
         const price=projectPrice(s,id);
         const days=b.days||1,ready=s.day+days;
-        const blocked=v.construction?'Obra em andamento.':id==='pantry'&&!v.homesBuilt.includes('kitchen')?'Amplie a casa com a cozinha primeiro.':
+        const blocked=v.construction?'Obra em andamento.':
+          id==='kitchen'&&!v.cabana.legacy&&!v.homesBuilt.includes('expansion')?'Amplie primeiro o terreno e a sala.':id==='pantry'&&!v.homesBuilt.includes('kitchen')?'Amplie a casa com a cozinha primeiro.':
           s.gold<price?'Faltam '+(price-s.gold)+' de ouro.':need({[wood]:b.wood});
         opt('buildings:'+id,(b.home?'Ampliar casa · ':'Construir · ')+b.name,
-          price+' ouro + '+b.wood+' madeiras · '+days+(days===1?' dia':' dias')+' · '+b.benefit,blocked,()=>{
+          price+' ouro + '+b.wood+' madeiras · '+days+(days===1?' dia':' dias')+' · '+b.benefit+
+          (!v.cabana.legacy&&['expansion','kitchen','pantry'].includes(id)?' · '+({expansion:'Sala 9 × 7 incluída',kitchen:'Cozinha 13 × 8',pantry:'Casa 13 × 11'})[id]+' · entrega '+farmDate(ready):''),blocked,()=>{
             s.gold-=price;add(s.bag,wood,-b.wood);v.construction={id,ready};
             return b.name+' em obras até o dia '+farmDate(ready)+'.';
           });
@@ -1437,6 +1443,24 @@
     }
     case 'pocket':case 'workshop':{
       const pocket=area==='pocket',station=pocket?0:v.station;
+      if(pocket&&s.scene==='farm'&&!v.cabana.bancada){
+        const coletou=v.cabana.coletou||count(s.bag,wood)>0||count(v.chest,wood)>0;
+        opt('pocket:bancada','Montar bancada no quintal','Primeira montagem gratuita · fabricação e marcenaria',
+          coletou?'':'Recolha madeira no bosque primeiro.',()=>{
+            v.cabana.bancada=true;
+            return 'Bancada montada na trilha ao sul da casa.';
+          });
+        opt('pocket:compost','Preparar adubo simples','2 fibras vegetais',need({item_material_fiber:2}),()=>{
+          transformed(s,{item_material_fiber:2},compost);return 'Adubo preparado.';
+        });
+      }
+      if(!pocket&&s.scene==='farm'&&station===1&&v.cabana.bancada&&!v.cabana.forno){
+        opt('workshop:forno','Construir forno no quintal','150 ouro · 10 pedras · 4 madeiras · imediato',
+          s.gold<150?'Ouro insuficiente.':need({[stone]:10,[wood]:4}),()=>{
+            s.gold-=150;add(s.bag,stone,-10);add(s.bag,wood,-4);v.cabana.forno=true;
+            return 'Forno pronto ao lado da bancada.';
+          });
+      }
       if(!pocket){
         for(const k of [1,2,3,4,6])if(k!==station)opt('workshop:station:'+k,stationNames[k],'Escolher estação',k===3&&s.scene==='farm'&&!v.homesBuilt.includes('kitchen')?'Amplie a casa para cozinhar na fazenda.':'',()=>{v.station=k;return stationNames[k];});
         const cost=v.tier*25;
@@ -1984,7 +2008,7 @@
         v.previewAction='v:workshop:'+(v.process[annex]?'finish:':'process:')+annex;
         return 'workshop';
       }
-      const r=D.recipes[id];s.scene='farm';if(r.station===3&&!v.homesBuilt.includes('kitchen'))v.homesBuilt.push('kitchen');v.station=r.station;v.tier=Math.max(r.tier,v.tier);v.jobs=v.jobs.filter(j=>j.station!==r.station);s.energy=100;
+      const r=D.recipes[id];s.scene='farm';if(r.station===2){v.cabana.bancada=true;v.cabana.forno=true;}if(r.station===3&&!v.homesBuilt.includes('kitchen'))v.homesBuilt.push('kitchen');v.station=r.station;v.tier=Math.max(r.tier,v.tier);v.jobs=v.jobs.filter(j=>j.station!==r.station);s.energy=100;
       if(r.unlock)v.unlocks[r.unlock]=true;
       for(const [item,n] of Object.entries(r.ingredients))s.bag[item]=Math.max(n,count(s.bag,item));
       const area=r.station===0?'pocket':'workshop';v.previewAction='v:'+area+':make:'+id;return area;
