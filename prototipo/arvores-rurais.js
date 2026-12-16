@@ -3,7 +3,7 @@
 (()=>{
   'use strict';
   const pieces=globalThis.FazendaComponentes||(typeof require==='function'&&require('./fazenda-componentes.js'));
-  const native=pieces.catalogo.filter(p=>p.tipo==='arvore'||p.tipo==='toco');
+  const native=pieces.catalogo.filter(p=>!p.borda&&(p.tipo==='arvore'||p.tipo==='toco'));
   const edge=new Set(['pinheiro-oeste','pinheiro-trilha-rio']);
   const grove=['pinheiro-leste','macieira-oeste','macieira-centro'];
   // O primeiro corte equivale ao custo da muda (4 madeiras de 3). A margem vem das rebrotas.
@@ -254,8 +254,9 @@
     }
     rect(g,'#527929',-1,-h-3,2,5);rect(g,'#dce97c',0,-h-3,1,3);
   }
-  function drawAdult(g,p,atlas){
-    if(atlas)g.drawImage(atlas,p.u,p.v,p.w,p.h,-p.cx,p.y-p.pe,p.w,p.h);
+  function drawAdult(g,p,folhas){
+    const copa=folhas(p);
+    if(copa)g.drawImage(copa,-p.cx,p.y-p.pe,p.w,p.h);
   }
   const fallDuration=1.66;
   // A entrega já ocorreu na ação. Estas toras não são itens coletáveis.
@@ -277,11 +278,11 @@
       g.restore();
     }
   }
-  function falling(g,t,dir,atlas,dt,behind){
+  function falling(g,t,dir,folhas,dt,behind){
     const motion=dt-.41,u=Math.max(0,Math.min(1,motion/.43)),angle=u*u*1.52+Math.sin(Math.min(1,u*4)*Math.PI)*.05;
     if(dt<.94){
       g.save();g.globalAlpha*=Math.min(behind ? .18+u*1.25 : 1,(.94-dt)*10);g.rotate(dir*angle);
-      drawAdult(g,t.p||pieces.porId.get('pinheiro-leste'),atlas);
+      drawAdult(g,t.p||pieces.porId.get('pinheiro-leste'),folhas);
       g.restore();
     }
     for(let i=0;i<17;i++){
@@ -295,7 +296,9 @@
   }
   function actors(s,cam,get,t){
     if(!s?.village)return [];
-    const list=[],atlas=get('arte/fazenda/pecas.png'),active=falls.get(s.village);
+    const list=[],active=falls.get(s.village);
+    const season=globalThis.AtmosferaRural?.season?.(s.day||1)??0;
+    const folhas=p=>typeof document==='undefined'?get(p.id):globalThis.ArvoredosVale.sprite(p,season);
     for(const a of index(s).all){
       if(a.p&&(a.p.tipo==='toco'||a.stage==='adult'))continue;
       const x=a.x*scale,y=a.y*scale;
@@ -303,11 +306,13 @@
       const height=a.stage==='adult'?127:a.stage==='young'?47:21;
       list.push({x,y,height,canopy:a.stage==='adult'?36:a.stage==='young'?19:0,draw(g){
         g.save();g.translate(x,y);g.scale(scale,scale);g.imageSmoothingEnabled=false;
-        g.fillStyle='#1a201957';g.beginPath();g.ellipse(1,1,height>35?15:10,4,0,0,2*Math.PI);g.fill();
+        if(a.stage!=='adult'){
+          g.fillStyle='#1a201957';g.beginPath();g.ellipse(1,1,height>35?15:10,4,0,0,2*Math.PI);g.fill();
+        }
         if(a.stage==='stump'){
           if(!active?.some(f=>f.t.id===a.id&&t-f.start<.41))stump(g,a,s.day);
         }
-        else if(a.stage==='adult')drawAdult(g,pieces.porId.get('pinheiro-leste'),atlas);
+        else if(a.stage==='adult')drawAdult(g,pieces.porId.get('pinheiro-leste'),folhas);
         else {
           pine(g,a.stage,a.age,t+a.x);
           if(nights(s.day-a.age)<DAYS)spark(g,t,a.x,a.stage==='sprout'?-12:-30);
@@ -322,7 +327,7 @@
         const x=fall.t.x*scale,y=fall.t.y*scale;
         list.push({x,y,height:130,depthY:dt>.41?y+130:y,draw(g){
           g.save();g.translate(x,y);g.scale(scale,scale);g.imageSmoothingEnabled=false;
-          falling(g,fall.t,fall.dir,atlas,dt,s.y*1000<fall.t.y&&Math.abs(s.x*1500-fall.t.x)<(fall.t.p?.w||72)/2);
+          falling(g,fall.t,fall.dir,folhas,dt,s.y*1000<fall.t.y&&Math.abs(s.x*1500-fall.t.x)<(fall.t.p?.w||72)/2);
           if(dt>.82)timber(g,fall,dt-.82,s.x*1500-fall.t.x,s.y*1000-fall.t.y-10);
           g.restore();
         }});

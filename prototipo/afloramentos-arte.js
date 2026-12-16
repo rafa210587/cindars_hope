@@ -4,7 +4,7 @@
   'use strict';
   const poses=new Map(),impacts=new Map();
   const stone=['#251f13','#322a1a','#453b27','#564a34','#685b43','#7f7157','#9b8868','#bbaa85','#ebd6a4'];
-  const moss={a:'#413d13',b:'#5b5716',c:'#777127',d:'#a69a35',e:'#d6c150'};
+  const moss={a:'#263219',b:'#42551c',c:'#657726',d:'#9aa535',e:'#d3cb52'};
   const metal=['#44261f','#71391f','#a95128','#d37336','#ec9952','#ffc47a','#ffe4a0'];
   // Linhas discretas evitam que as faces da pedra abram frestas durante o zoom.
   function line(g,c,x,y,u,v){
@@ -113,6 +113,15 @@
     }
     shard(g,east?12:6,0,4,5);
     pixels(g,['..b....c...','.cdcbadbba.','dcbababa...','aba........'],-14,-4,11,4);
+    if(east){
+      pixels(g,['....eddc.', '..edccbcb', '.dccbc.ab', 'cbbba...a', 'ba.a.....','a........'],1,-24,9,6);
+    }else if(copper){
+      ore(g,2,-20,2);
+      line(g,metal[6],-8,-12,-4,-14);
+      line(g,metal[4],-4,-14,-1,-15);
+    }else{
+      pixels(g,['...dedc...', '.edccccc..','dcbbabccb.', 'baa..bbaab','......a...'],-11,-24,10,5);
+    }
     if(stage===1){shard(g,-6,1,3,4);shard(g,15,0,2,3);}
   }
   function sprite(id,stage){
@@ -135,6 +144,7 @@
     const stage=age<0&&p.hits>0?p.hits-1:p.hits;
     const shake=active&&age<.13?Math.round(2*Math.sin(age*95)*(1-age/.13)):0;
     ctx.save();
+    ctx.imageSmoothingEnabled=false;
     ctx.translate(Math.round(p.x),Math.round(p.y));
     ctx.drawImage(sprite(id,stage),shake-20,-28);
     if(active){

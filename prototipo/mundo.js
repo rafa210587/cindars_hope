@@ -959,14 +959,10 @@
     }
     if(scene==='farm'){
       const seasonal=globalThis.AtmosferaRural?.images(s,img,hdFator)||img;
-      const backdrop=seasonal('referencias/vale.webp');
-      if(backdrop){
-        const soil=farmPieces.solo(ctx,seasonal,globalThis.AtmosferaRural?.season(s.day));
-        ctx.drawImage(soil||backdrop,0,0,W,H);
-        globalThis.AmbienteAnimado?.background(ctx,s,cv,soil||backdrop,performance.now()/1000,!!soil);
-        if(!soil){farmVisual.overlay(ctx,seasonal);farmPieces.base(ctx,seasonal);}
-        farmVisual.reveal(ctx,s,img,drawSprite);
-      }
+      const soil=farmPieces.solo(ctx,seasonal,globalThis.AtmosferaRural?.season(s.day));
+      ctx.drawImage(soil,0,0,W,H);
+      globalThis.AmbienteAnimado?.background(ctx,s,cv,soil,performance.now()/1000,true);
+      farmVisual.reveal(ctx,s,img,drawSprite);
       return;
     }
     if(scene==='interior'){
@@ -2536,7 +2532,7 @@
               });
               if(!shown)player.draw(ctx,base,x,y,h,actor.pose);
             });
-            if(!crossing&&!saddle&&(s.scene==='town'||s.scene==='farm')){
+            if(!crossing&&!saddle&&s.scene==='town'){
               mostrarPose=guardarPose(x,y,h,pintarHeroi);
             }else pintarHeroi(ctx);
             if(saddle)ctx.restore();
@@ -2743,6 +2739,7 @@
       if(s.scene==='farm'&&!anexo&&!south.active(s)&&!inGlass)globalThis.GestosRurais?.wellSurface(ctx,now,!!filling);
       if(!anexo&&!inGlass)atmosphere(s,now/1000);
       if(!camera.projecao&&s.scene==='interior'&&s.house==='House_Fishery')urban.shopFront(ctx,interiorGeo(s),s.y*H,drawSprite,camera);
+      suavizarCena(canvas,ctx);
       for(const p of points){
         if(p.waypoint)continue;
         if(p.seat&&p!==near&&p!==hover)continue;
@@ -2770,7 +2767,7 @@
       if(range)ctx.restore();
       if(fx?.id==='travel'){const f=(now-fx.at)/400;if(f>=0&&f<1){ctx.fillStyle='rgba(19,23,19,'+(.75*(1-f))+')';ctx.fillRect(camera.left,camera.top,camera.width,camera.height);}}
     }
-    img('referencias/vale.webp');img('arte/sprites-0.png');img('arte/sprites-1.png');
+    img('arte/sprites-0.png');img('arte/sprites-1.png');
     raf=requestAnimationFrame(frame);
     return {heading:()=>{const {dx,dy}=movementInput();return player.heading(dx,dy,dir);},
       mapSpots:()=>{const s=state();return hotspots(s,cave(s));},
@@ -2785,6 +2782,27 @@
   for(const key of Object.keys(atlas)){
     const i=key.indexOf('_atk_');if(i>0)enemyAttacks[key.slice(0,i)]??=key;
   }
+  // Uma só passada em coordenadas de tela para todos os mapas e atores.
+  // O buffer é reutilizado. Não há mistura com o quadro anterior.
+  const buffers=new WeakMap();
+  function suavizarCena(canvas,ctx){
+    let difusao=buffers.get(canvas);
+    if(typeof document==='undefined'||canvas.width<2||canvas.height<2)return;
+    const w=Math.ceil(canvas.width/2),h=Math.ceil(canvas.height/2);
+    if(!difusao){
+      const layer=document.createElement('canvas');
+      difusao=layer.getContext('2d');
+      buffers.set(canvas,difusao);
+    }
+    const layer=difusao.canvas;
+    if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h;}
+    difusao.globalCompositeOperation='copy';
+    difusao.drawImage(canvas,0,0,w,h);
+    ctx.save();ctx.resetTransform();ctx.imageSmoothingEnabled=true;
+    ctx.globalAlpha=.28;
+    ctx.drawImage(layer,0,0,canvas.width,canvas.height);
+    ctx.restore();
+  }
   function townMap(canvas,s,hidden){
     const cam={left:0,right:W,top:0,bottom:H},t=performance.now()/1000;
     canvas.tempoDaCidade=t;
@@ -2794,6 +2812,7 @@
     CidadeComponentes.terreno(ctx,cam,img,{ocultos:hidden,estado:s});
     const actors=cityPieces(s,cam,t,{ocultos:new Set([...(hidden||[]),...copasSobreTelhado])});
     actors.sort((a,b)=>(a.depthY??a.y)-(b.depthY??b.y)).forEach(a=>a.draw(ctx));
+    suavizarCena(canvas,ctx);
     // O mapa pode ser aberto a partir de uma jornada direta antes do primeiro quadro.
     const pending=[...cache.values()].filter(image=>!image.complete);
     if(pending.length)pending[0].addEventListener('load',()=>{if(canvas.isConnected)townMap(canvas,s,hidden);},{once:true});
@@ -2805,11 +2824,12 @@
     ground(ctx,'farm',s,cam);
     const trees=globalThis.ArvoresRurais;
     const omit=new Set([...(hidden||[]),...(trees?.hidden(s)||[])]);
-    if(south.active(s)){south.draw(ctx,s,t,cam,img);return;}
+    if(south.active(s)){south.draw(ctx,s,t,cam,img);suavizarCena(canvas,ctx);return;}
     const landscape=globalThis.AtmosferaRural?.images(s,img,hdFator)||img;
     const externos=[...farmPieces.atores(cam,landscape,t,omit,globalThis.AtmosferaRural?.season?.(s.day),s),...rockActors(s,t),...(s.village&&trees?trees.actors(s,cam,landscape,t):[])];
     const actors=[...farmVisual.exteriores(s,externos),...farmVisual.render(ctx,s,landscape,cam,drawSprite,t)];
     actors.sort((a,b)=>(a.depthY??a.y)-(b.depthY??b.y)).forEach(a=>a.draw(ctx));
+    suavizarCena(canvas,ctx);
   }
   function combatRoute(s,spots,navigation){
     const foes=spots.filter(p=>p.area==='battle'&&p.enemy&&!p.neutral).sort((l,r)=>dist(s,l)-dist(s,r));
@@ -2839,12 +2859,13 @@
     const ctx=canvas.getContext('2d'),cv={left:0,right:W,top:0,bottom:H,width:W,height:H};
     ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.imageSmoothingEnabled=false;
     const annex=anexos.dentro(s);
-    if(annex){anexos.chao(ctx,annex,drawSprite);return;}
+    if(annex){anexos.chao(ctx,annex,drawSprite);suavizarCena(canvas,ctx);return;}
     if(s.scene==='cave'){
       const floor=globalThis.Aventura.view(s);
       Object.assign(cv,{band:floor.band,floor:floor.layout??floor.floor,terrain:floor.terrain,trap:floor.trap});
     }
     ground(ctx,s.scene,s,cv);
+    suavizarCena(canvas,ctx);
   }
   globalThis.Mundo={mount,prepareRoomGrid,path,collision,combatRoute,interiorGeo,interiorClear,interiorSpots,townMap,farmMap,localMap,places};
   if(typeof module!=='undefined')module.exports={places,collision,path,farmNav,navGrid:grid,interiorGeo,interiorClear,interiorSpots,extraPoses,figuranteNoPiso,placaLivre,opacidadeFrente};

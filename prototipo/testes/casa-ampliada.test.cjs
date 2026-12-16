@@ -51,3 +51,14 @@ test('casa · cama alternativa, mobiliário em camadas e saídas livres',()=>{
  const bed=require('../fazenda-visual').innerTarget('bed',s);
  assert.equal(s.x,bed.x);assert.equal(s.y,bed.y);
 });
+
+test('armário e baú no térreo não impedem a navegação e decoração das ampliações',()=>{
+ const s=built(),h=s.village.home;
+ h.items.push({room:'ground',kind:'wardrobe',c:6,r:0},{room:'ground',kind:'chest',c:9,r:8});
+ assert.ok(C.enter(s,'hall'));
+ assert.ok(C.actions(s).some(o=>o.label==='Ir · Biblioteca'));
+ assert.equal(C.fits(h.items,'hall','chair',1,5),true);
+ h.items.push({room:'hall',kind:'chair',c:1,r:5});
+ assert.equal(C.fits(h.items,'hall','chair',1,5),false);
+ assert.deepEqual(reload(s).village.home.items,h.items);
+});

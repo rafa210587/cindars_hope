@@ -329,12 +329,6 @@
   // Base de ordenação e contorno traçado na arte original. O chão entre os recortes
   // continua acessível; só a silhueta da frente esconde quem passa atrás dela.
   const silhouettes={
-    farm:[
-      ['casa',306,[[917,198],[932,197],[932,184],[952,184],[952,173],[961,172],[963,186],[978,184],[1028,153],[1040,151],[1107,191],[1105,234],[1098,240],[1098,291],[1064,298],[1063,309],[1015,309],[1015,299],[921,299],[920,241],[913,239]]],
-      ['fonte',429,[[179,394],[187,383],[215,374],[232,374],[236,364],[243,366],[247,349],[242,342],[249,332],[255,338],[258,345],[254,350],[254,369],[268,376],[278,373],[285,375],[287,380],[299,384],[313,396],[311,411],[300,423],[278,433],[228,435],[200,429],[180,415]]],
-      ['pinho',440,[[362,333],[369,352],[374,357],[372,361],[383,374],[378,378],[390,393],[384,399],[393,405],[386,416],[378,420],[372,431],[370,440],[362,440],[362,423],[349,420],[339,415],[335,408],[341,400],[335,394],[348,381],[343,376],[354,361],[352,357]]],
-      ['pinho',474,[[137,373],[145,389],[141,395],[153,409],[150,414],[161,430],[157,436],[166,445],[162,454],[151,458],[144,460],[142,473],[133,474],[131,459],[119,455],[111,449],[115,442],[107,435],[118,421],[116,415],[125,403],[122,400]]]
-    ],
     town:[
       ['camara',223,[[762,145],[770,75],[835,75],[840,40],[850,27],[866,10],[877,12],[894,45],[895,80],[954,80],[964,146],[955,154],[954,219],[896,221],[894,227],[844,227],[838,221],[781,220],[776,152]]],
       ['padaria',377,[[401,302],[407,287],[443,264],[452,267],[488,299],[496,313],[486,321],[485,373],[416,377],[408,367],[407,312]]],
@@ -403,17 +397,16 @@
   }
   function masks(s,cam,getImage,t){
     const a=areas[s.scene];if(!a)return [];
-    const img=getImage(s.scene==='farm'?'referencias/vale.webp':'referencias/cidade.webp');
+    if(a===farm)return [];
+    const img=getImage('referencias/cidade.webp');
     if(!img)return [];
     const fixed=silhouettes[s.scene].flatMap(([kind,foot,points])=>{
-      if(a===farm&&(kind==='pinho'&&globalThis.FazendaComponentes||kind==='fonte'&&globalThis.CamadasVale?.batch(getImage)))return [];
       const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
       const l=Math.min(...xs),r=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
       if(r*WORLD_W/a.w<cam.left||l*WORLD_W/a.w>cam.right||bottom*WORLD_H/a.h<cam.top||top*WORLD_H/a.h>cam.bottom)return [];
       return [{x:(l+r)*.5*WORLD_W/a.w,y:foot*WORLD_H/a.h,height:(foot-top)*WORLD_H/a.h,draw(ctx){
         ctx.save();ctx.scale(WORLD_W/a.w,WORLD_H/a.h);
         polygon(ctx,points);ctx.clip();imageRegion(ctx,img,a,l,top,r-l,bottom-top);
-        if(kind==='pinho')sway(ctx,img,a,[(l+r)/2,foot,r-l,foot-top],t,s.village?.weather==='Tempestade'?1.7:1,'crown');
         if(kind==='fonte')basin(ctx,a,t);
         if(kind==='peixaria')turnWheel(ctx,img,a,t);
         if(kind==='camara')clock(ctx,s.hour);

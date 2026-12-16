@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const W=1536,H=1024,SW=1500,SH=1000;
+  const terreno=globalThis.SoloVale||(typeof require==='function'&&require('./solo-vale.js'));
   const cabana=globalThis.PlantaCabana||(typeof require==='function'&&require('./planta-cabana.js'));
   const works=globalThis.ObrasRurais||(typeof require==='function'&&require('./obras-rurais.js'));
   function stageOf(s,id){
@@ -181,96 +182,7 @@
     ctx.fillStyle=wet?'#4b3824':'#6e4929';
     ctx.beginPath();ctx.ellipse(0,-1,16,8,0,0,Math.PI*2);ctx.fill();
   }
-  // O recorte do casarão antigo terminava em degraus sobre o primeiro vaso.
-  // Recompõe o jardim uma vez por textura sazonal, sem ler pixels de file://.
-  const gardens=new WeakMap();
-  function sideGarden(ctx,vale){
-    if(typeof document==='undefined')return;
-    let garden=gardens.get(vale);
-    if(!garden){
-      garden=document.createElement('canvas');garden.width=100;garden.height=189;
-      const g=garden.getContext('2d');
-      g.translate(-1014,-159);g.imageSmoothingEnabled=false;
-      // Torrões da mesma campina em sentidos alternados, preservando a escala.
-      for(let j=0;j<4;j++){
-        g.save();g.translate(1014,159+j*55);
-        if(j%2){g.translate(100,0);g.scale(-1,1);}
-        g.drawImage(vale,474,327,100,55,0,0,100,55);g.restore();
-      }
-      const hash=(x,y)=>((Math.imul(x,19349663)^Math.imul(y,73856093))>>>0)%101/101;
-      const px=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
-      // Os caixilhos e a varanda projetam uma sombra curta sobre a relva.
-      const shade=g.createLinearGradient(1073,0,1114,0);
-      shade.addColorStop(0,'#2220049c');shade.addColorStop(.42,'#2627000a');
-      shade.addColorStop(.69,'#26270000');shade.addColorStop(1,'#132309b5');
-      px(shade,1064,183,50,106);
-      // A terra batida se mistura com o caminho ao pé da escada.
-      for(let y=293;y<348;y++){
-        const x=Math.round(1040+Math.max(0,336-y)*.7);
-        for(let u=-12;u<=12;u++){
-          const n=hash(u,y),edge=Math.abs(u)+n*6;
-          g.globalAlpha=Math.max(0,1-edge/14)*Math.min(1,(y-293)/12);
-          px(n<.2?'#93621e':n<.7?'#ce9131':'#d5ab50',x+u,y,1,1);
-        }
-      }
-      g.globalAlpha=1;
-      for(const [x,y] of [[1032,319],[1039,323],[1071,299],[1080,294],[1092,288],[1105,274],[1086,250],[1104,224]]){
-        for(let i=-6;i<=6;i+=2){
-          const b=y+Math.round(hash(i,x)*5);
-          px('#334618',x+i,b,3,3);px('#70872a',x+i,b-2,2,4);px('#b1bb4e',x+i+1,b-2,1,2);
-          if(i%6===0){px('#f4d388',x+i,b-4,3,2);px('#fff0cd',x+i+1,b-5,1,2);}
-        }
-      }
-      // Máscara irregular. Deixa os três vasos originais inteiros e dissipa
-      // a borda até o caminho, inclusive onde a fachada antiga cortava o chão.
-      g.globalCompositeOperation='destination-out';g.fillStyle='#000';
-      for(let y=159;y<348;y++)for(let x=1014;x<1114;x++){
-        const pot=Math.min(Math.hypot(x-1076,y-322),Math.hypot(x-1098,y-322))-16;
-        const left=y<287?1057:Math.max(1014,1057-(y-287)*2);
-        const d=Math.min(x-left,1114-x,348-y,y-159,pot*2);
-        if(d>10)continue;
-        g.globalAlpha=Math.min(1,Math.max(0,1-d/9+(hash(x,y)-.5)*.24));
-        g.fillRect(x,y,1,1);
-      }
-      gardens.set(vale,garden);
-    }
-    ctx.drawImage(garden,1014,159);
-  }
-  function overlay(ctx,get){
-    const tex=get('arte/fazenda-solo.png');if(tex)ctx.drawImage(tex,0,0,W,H);
-    const vale=get('referencias/vale.webp');if(!vale)return;
-    const {left,top,right,bottom}=passarela;
-    ctx.save();ctx.scale(W/SW,H/SH);
-    const terra=get('arte/fazenda/terra-do-vale.png');
-    if(terra)ctx.drawImage(terra,580,325);
-    const relvaRemessas=get('arte/fazenda/solo-remessas.png');
-    if(relvaRemessas&&get('arte/fazenda/remessas.png'))ctx.drawImage(relvaRemessas,1137,349);
-    const terrenoSul=get('arte/fazenda/terreiro-solo.png');
-    if(terrenoSul&&imagensDoTerreiro(get).every(Boolean))ctx.drawImage(terrenoSul,475,599);
-    const caminho=get('arte/fazenda/caminho-da-horta.png');
-    if(caminho)ctx.drawImage(caminho,750,285);
-    const terrenoCasa=get('arte/fazenda/moradia-terreno.png');
-    const fachadaCasa=get('arte/fazenda/moradia-fachada.png');
-    if(terrenoCasa&&fachadaCasa){
-      ctx.drawImage(terrenoCasa,848,99);
-      ctx.drawImage(vale,1066,307,42,29,1066,307,42,29);
-      sideGarden(ctx,vale);
-    }
-    const margem=get('arte/fazenda/margem-do-cais.png');
-    if(margem)ctx.drawImage(margem,917,631);
-    if(globalThis.OficinaQuintal?.jogo){OficinaQuintal.jogo.solo(ctx);ctx.restore();return;}
-    ctx.fillStyle='rgba(33,27,20,.65)';ctx.fillRect(left+2,bottom,right-left,3);
-    // Reaproveita tábuas da ponte do mesmo vale, com seus pregos, veios e luz.
-    ctx.drawImage(vale,1261,435,53,25,left,top,right-left,bottom-top);
-    ctx.fillStyle='#644421';ctx.fillRect(left,bottom-2,right-left,2);
-    const r=rampaNorte;
-    // Módulos curtos preservam a escala dos veios e terminam sobre o tablado.
-    for(let y=r.top;y<r.bottom;y+=18){
-      const h=Math.min(18,r.bottom-y);
-      ctx.drawImage(vale,980,641,r.right-r.left,h,r.left,y,r.right-r.left,h);
-    }
-    ctx.restore();
-  }
+  function overlay(ctx,get,season=0){ctx.drawImage(terreno.solo(season),0,0,W,H);}
   // Altura da folhagem ocupada em cada célula de 32 × 36 do atlas.
   const cropTops={grain:[30,23,19,14,10],root:[30,23,22,19,17],vine:[30,23,19,15,12],pumpkin:[30,23,23,19,16]};
   function cropActor(pic,row,stage,x,y,t,sheltered){
@@ -342,13 +254,13 @@
     g.restore();
   }
   function render(ctx,s,get,cam,drawSprite,t=0,activePlot=null,field=s){
-    const actors=roomActors(s,drawSprite,t),pic=get('arte/fazenda-culturas.png'),ref=get('referencias/vale.webp');
+    const actors=roomActors(s,drawSprite,t),pic=get('arte/fazenda-culturas.png');
     if(cabana?.ativa(s)&&room(s)==='farmhouse')return actors;
     const inCamera=(x,y,pad)=>x+pad>cam.left&&x-pad<cam.right&&y+pad>cam.top&&y-pad<cam.bottom;
     if(!s.village?.inGreenhouse){
     const season=globalThis.AtmosferaRural?.season?.(s.day||1)??0,wind=reducedMotion?.matches?0:t;
     const fachadas=imagensDoTerreiro(get);
-    if(fachadas.every(Boolean)&&get('arte/fazenda/terreiro-solo.png')){
+    if(fachadas.every(Boolean)){
       for(const [i,[id,l,baseTop,k,baseFoot]] of fachadasSul.entries()){
         const shifted=s.village?.layout?.[id];
         if(shifted&&i>1)continue;
@@ -379,13 +291,6 @@
     }else if(room(s)!=='farmhouse'&&fachada&&inCamera(984*W/SW,300*H/SH,240)){
       actors.push({x:984*W/SW,y:302*H/SH,height:210,draw(g){
         g.save();g.scale(W/SW,H/SH);
-        // Os degraus antigos pertencem só à fachada dos saves anteriores.
-        const px=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
-      for(const [x,y,w] of [[1042,337,10],[1052,329,9],[1051,317,8],[1061,310,7],[1064,301,5]]){
-        px('#51371999',x-w,y-1,w*2,5);px('#685635',x-w+2,y-3,w*2-4,8);
-        px('#a08b5a',x-w+1,y-2,w*2-2,5);px('#b69d69',x-w+3,y-3,w*2-6,4);
-        px('#e1ca89',x-w+3,y-3,w,1);px('#816537',x+w-5,y+1,3,1);
-      }
         const size=stageOf(s,'pantry')===3?1.32:stageOf(s,'kitchen')===3?1.16:1;
         const l=Math.round(1006-105*size),top=Math.round(300-152*size);
         g.save();globalThis.MudancasRurais?.filter(g,s.village,'farmhouse');
@@ -400,36 +305,23 @@
           works.site(g,job,[x,260,x+57,297],stageOf(s,job));
         }
         const pose=doorPose(s);
-        if(pose&&ref){g.translate(l,top);g.scale(size,size);
+        if(pose){g.translate(l,top);g.scale(size,size);
           g.fillStyle='#2d2018';g.fillRect(93,116,23,36);
-          g.drawImage(ref,1023,267,23,36,93,116,Math.max(2,23*(1-pose)),36);
+          g.drawImage(fachada,93,116,23,36,93,116,Math.max(2,23*(1-pose)),36);
         }
         g.restore();
       }});
     }
-    if(ref&&room(s)!=='greenhouse'&&inCamera(1180*W/SW,307*H/SH,155)){
+    if(room(s)!=='greenhouse'&&inCamera(1180*W/SW,307*H/SH,155)){
       actors.push({x:1180*W/SW,y:307*H/SH,height:133,draw(g){
         g.save();g.scale(W/SW,H/SH);
         const stage=stageOf(s,'greenhouse');
         if(stage!==3){
-          const soil=get('arte/fazenda/terreiro-solo.png');
-          g.fillStyle='#687318';g.fillRect(1105,173,123,139);
-          if(soil)g.drawImage(soil,55,25,137,96,1101,167,145,146);
           works.site(g,'greenhouse',[1120,194,1243,305],stage);
           g.restore();return;
         }
         globalThis.MudancasRurais?.filter(g,s.village,'greenhouse');
-        // A ala de propagação usa as vidraças e tesouras da fachada histórica.
-        g.fillStyle='#3b3723';g.fillRect(1195,249,52,58);
-        for(let i=0;i<3;i++)g.drawImage(ref,1172,264,18,40,1195+i*17,254,17,49);
-        g.fillStyle='#634a2e';g.fillRect(1194,301,54,4);
-        g.save();g.translate(1192,190);g.scale(56/91,70/85);
-        g.beginPath();g.moveTo(0,27);g.lineTo(45,0);g.lineTo(91,29);g.lineTo(91,85);g.lineTo(0,85);g.closePath();g.clip();
-        g.drawImage(ref,1111,180,91,85,0,0,91,85);g.restore();
-        g.save();g.beginPath();g.moveTo(1111,206);g.lineTo(1156,179);g.lineTo(1201,208);g.lineTo(1201,304);
-        g.lineTo(1115,307);g.closePath();g.clip();g.drawImage(ref,1109,177,96,132,1109,177,96,132);g.restore();
-        g.drawImage(ref,1136,294,42,24,1136,294,42,24);
-        g.fillStyle='#51462d';g.fillRect(1246,256,3,49);g.fillStyle='#a68354';g.fillRect(1246,257,1,46);
+        terreno.estufa(g);
         works.upgrade(g,'greenhouse',s.village.buildingLevels?.greenhouse||1,1112,180,135,125,t);
         sheaf(g,1118,259,season,wind);
         g.restore();
@@ -458,11 +350,6 @@
     const expansion=stageOf(s,'expansion');
     if(!room(s)){
       ctx.save();ctx.scale(W/SW,H/SH);
-      if(expansion===3&&inCamera(276*W/SW,504*H/SH,120)){
-        const soil=get('arte/fazenda/terreiro-solo.png');
-        if(soil)ctx.drawImage(soil,30,20,166,70,176,468,192,72);
-        else {ctx.fillStyle='#89933a';ctx.fillRect(176,468,192,72);}
-      }
       if(inCamera(715*W/SW,450*H/SH,190))globalThis.SoloVivo?.base(ctx,s,t);
       if(s.village)globalThis.GestaoFazenda?.each('drawFarm',ctx,field,t);
       if(s.village&&globalThis.PostoAnimais)actors.push({x:posto.x*W/SW,y:(posto.y-3)*H/SH,height:48,draw(g){

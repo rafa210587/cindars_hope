@@ -104,3 +104,42 @@ test('quebrar libera a sola só na visita atual e não grava uma edição nem um
   db.sair(s);assert.ok(at(s));assert.equal(db.revision(s),0);
   assert.equal(db.quebrar(s,db.porId.get('banco-sede'),2),false);
 });
+
+test('a profundidade e a colisão das cercas acompanham cada poste e ripa',()=>{
+  const layers=require('../camadas-vale.js');
+  for(const p of layers.catalogo.filter(p=>p.rails)){
+    const parts=layers.actor(p,{season:0},0,{x:165/1500});
+    assert.equal(parts.length,2*p.rails.length-1);
+    for(const [i,[dx,dy]] of p.rails.entries()){
+      const x=p.x+dx,y=p.y+dy,post=parts[p.rails.length-1+i];
+      assert.equal(post.y,y*(1024/1000));
+      assert.ok(layers.collision(p,x,y,2,1),p.id);
+    }
+  }
+  const p=db.porId.get('cerca-pasto-norte');
+  const near=layers.actor(p,{season:0},0,{x:165/1500}).filter(a=>Math.abs(a.x*1500/1536-165)<18);
+  assert.ok(near.length>=2);
+  assert.ok(near.every(a=>a.y<584*1024/1000&&a.y>563*1024/1000));
+  assert.equal(layers.collision(p,165,594,8,4),false);
+});
+
+test('árvores e rochas da borda são peças móveis, sem colisão ou imagem residual',()=>{
+  const cam={left:0,top:0,right:1536,bottom:1024};
+  for(const tipo of ['rocha','conifera','folhosa']){
+    const p=db.catalogo.find(o=>o.borda&&o.tipo===tipo&&o.w>20);
+    const visible=()=>db.atores(cam,()=>null,0).filter(a=>a.componentId===p.id);
+    const target={x:750-p.cx,y:360-(p.pe-p.y)};
+    assert.equal(db.bloqueia(750,360),false);
+    try{
+      assert.ok(db.editar(p.id,target));
+      const [a]=visible();
+      assert.equal(visible().length,1);
+      assert.equal(a.y,360*(1024/1000));
+      assert.equal(db.bloqueia(750,360),true);
+      assert.equal(db.pecaNoMapa(750,360-10)?.id,p.id);
+      assert.ok(db.editar(p.id,{...target,removida:true}));
+      assert.equal(db.bloqueia(750,360),false);
+      assert.equal(visible().length,0);
+    }finally{db.editar(p.id,null);}
+  }
+});

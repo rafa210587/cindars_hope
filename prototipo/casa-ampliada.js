@@ -100,8 +100,10 @@
    if(!position(id,kind,c,r))return false;
    const [,,a,b,layer]=furniture[kind];
    return !items.some(o=>{
+     // O térreo tem catálogo próprio. Apenas móveis deste cômodo ocupam sua grade.
+     if(o.room!==id)return false;
      const [,,w,h,k]=furniture[o.kind];
-     return o.room===id&&layer===k&&c<o.c+w&&c+a>o.c&&r<o.r+h&&r+b>o.r;
+     return layer===k&&c<o.c+w&&c+a>o.c&&r<o.r+h&&r+b>o.r;
    });
  }
  function valid(v){

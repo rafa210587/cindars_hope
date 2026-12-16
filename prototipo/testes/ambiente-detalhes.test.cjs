@@ -9,19 +9,22 @@ function context(){
    get(target,id){return id in target?target[id]:(...args)=>events.push([id,...args]);}
  });
 }
-test('máscaras recortam a ilustração e expõem pivôs ordenáveis em cada exterior',()=>{
- for(const scene of ['farm','town']){
-   const s={scene,village:{}},list=env.masks(s,full,()=>img,0);
-   if(scene==='farm')assert.deepEqual(list.map(m=>Math.round(m.y*1000/1024)),[306,429,440,474]);
-   else assert.ok(list.length>=5);
-   assert.ok(list.every(m=>m.x>0&&m.y>m.height&&m.height>20));
-   for(const m of list){
-     const g=context();m.draw(g);
-     assert.ok(g.events.findIndex(e=>e[0]==='clip')<g.events.findIndex(e=>e[0]==='drawImage'));
-     assert.ok(g.events.some(([id,tex])=>id==='drawImage'&&tex===img));
-   }
-   assert.equal(env.masks(s,{left:2000,top:2000,right:3000,bottom:3000},()=>img,1).length,0);
- }
+test('a fazenda usa componentes sem carregar a ilustração para máscaras antigas',()=>{
+  const imagens=[];
+  const masks=env.masks({scene:'farm',village:{}},full,key=>{imagens.push(key);return img;},0);
+  assert.deepEqual(imagens,[]);
+  assert.deepEqual(masks,[]);
+});
+test('máscaras urbanas recortam a ilustração e expõem pivôs ordenáveis',()=>{
+  const s={scene:'town',village:{}},list=env.masks(s,full,()=>img,0);
+  assert.ok(list.length>=5);
+  assert.ok(list.every(m=>m.x>0&&m.y>m.height&&m.height>20));
+  for(const m of list){
+    const g=context();m.draw(g);
+    assert.ok(g.events.findIndex(e=>e[0]==='clip')<g.events.findIndex(e=>e[0]==='drawImage'));
+    assert.ok(g.events.some(([id,tex])=>id==='drawImage'&&tex===img));
+  }
+  assert.equal(env.masks(s,{left:2000,top:2000,right:3000,bottom:3000},()=>img,1).length,0);
 });
 test('a folha mantém camadas, cinco tags e 40 cels nativos do Aseprite',()=>{
  const art=name=>fs.readFileSync(path.join(__dirname,'../arte/ambiente-detalhes.'+name));

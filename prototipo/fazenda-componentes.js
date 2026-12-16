@@ -24,7 +24,15 @@
   pots.push({id:'banco-sede',nome:'Banco do jardim',plant:'banco',tipo:'banco',x:856,y:216,pe:269,w:44,h:55,cx:22,
     rx:0,ry:0,contornos:[[[1,6],[41,6],[43,49],[39,54],[1,54]]]});
   const layers=globalThis.CamadasVale||(typeof require==='function'&&require('./camadas-vale.js'));
-  const source=atlasData.concat(pots,layers.catalogo);
+  const arvoredos=globalThis.ArvoredosVale||(typeof require==='function'&&require('./arvoredos-vale.js'));
+  const rochas=globalThis.RochasVale||(typeof require==='function'&&require('./rochas-vale.js'));
+  // A borda compartilha o índice de colisão e as operações do inspetor.
+  const bordas=arvoredos.catalogo.concat(rochas.catalogo).map(p=>{
+    const {w,h,cx}=p;
+    const contorno=p.tipo==='conifera'?[[cx,0],[w,h*.8],[cx,h],[0,h*.8]]:[[cx,0],[w*.89,h*.19],[w,h*.67],[w*.8,h*.91],[cx,h],[w*.2,h*.91],[0,h*.67],[w*.11,h*.19]];
+    return {...p,tipo:p.tipo==='arvore'?'folhosa':p.tipo,borda:true,camada:true,contornos:[contorno]};
+  });
+  const source=atlasData.concat(pots,layers.catalogo,bordas);
   const original=new Map(source.map(p=>[p.id,p]));
   const catalogo=source.map(p=>({...p}));
   const porId=new Map(catalogo.map(p=>[p.id,p])),ajustes=new Map();
@@ -114,7 +122,7 @@
     }
     ctx.restore();
   }
-  const solids=catalogo.filter(p=>fragil(p)||p.rx||p.line?.length||p.pillar);
+  const solids=catalogo.filter(p=>fragil(p)||p.rx||p.line?.length||p.pillar||p.tipo==='pedra'||arvoredos.temTronco(p));
   // Uma rota consulta milhares de pontos. Só as bases vizinhas podem tocar a sola.
   // A quebra continua dinâmica e o editor invalida o índice ao mover uma peça.
   const bins=new Map(),empty=[];
@@ -140,13 +148,19 @@
     }
     return bins.get(Math.floor(y/64)*64+Math.floor(x/64))||empty;
   }
-  function bloqueia(x,y,rx,ry,s){
+  function bloqueia(x,y,rx=0,ry=0,s){
     for(const p of nearby(x,y,rx,ry)){
       if(fragil(p)){
         if(Math.abs(y-p.pe)<ry+8&&intacto(s,p)&&((x-p.x-p.cx)/(rx+(p.rx||9)))**2+((y-p.pe+2)/(ry+(p.ry||5)))**2<1)return true;
         continue;
       }
       if(p.camada){
+        if(p.borda&&p.tipo==='rocha'){
+          if(!removida(p.id)&&rochas.bloqueiaBase(p,x,y,rx,ry))return true;
+          continue;
+        }
+        if(!removida(p.id)&&arvoredos.bloqueiaTronco(p,x,y,rx,ry))return true;
+        if(p.tipo==='pedra'&&!removida(p.id)&&((x-p.x-p.cx)/(rx+p.w*.37))**2+((y-p.pe+3)/(ry+p.h*.15))**2<1)return true;
         if(s&&p.id==='cerca-pasto-norte'&&!ajustes.has(p.id)&&globalThis.Pastagem?.opening(s,x,y))continue;
         if(!removida(p.id)&&(p.pillar?((x-p.x-p.cx)/(8+rx))**2+((y-p.pe)/(4+ry))**2<1:layers.collision(p,x,y,rx,ry)))return true;
         continue;
@@ -158,38 +172,7 @@
     }
     return false;
   }
-  const gardenGround=new WeakMap(),gardenSprites=new Map();
-  const footprints=pots.concat([
-    {x:581,cx:0,y:719},{x:658,cx:0,y:718},{x:755,cx:0,y:717},{x:804,cx:0,y:715}
-  ]);
-  function restoreGarden(g,land){
-    let tiles=gardenGround.get(land);
-    if(!tiles){
-      tiles=footprints.map((p,i)=>{
-        const tile=document.createElement('canvas'),bench=p.plant==='banco';
-        tile.width=bench?54:34;tile.height=bench?61:41;
-        const brush=tile.getContext('2d');
-        const {width:w,height:h}=tile;
-        // Amostras da relva limpa no centro do pasto. A faixa do pomar contém cercas.
-        brush.drawImage(land,bench?245:252+i%9,614+i%5,w,h,0,0,w,h);
-        // Limite orgânico, com a base e a sombra antigas cobertas por inteiro.
-        brush.globalCompositeOperation='destination-out';
-        for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-          const distance=Math.max(Math.abs(x-w/2)-w/2+6,Math.abs(y-h/2)-h/2+5,
-            Math.hypot((x-w/2)*h/w,y-h/2)-h*.51);
-          if(distance<1)continue;
-          brush.globalAlpha=Math.min(1,(distance+((17*x+43*y)%7)*.19)/5);
-          brush.fillRect(x,y,1,1);
-        }
-        return tile;
-      });
-      gardenGround.set(land,tiles);
-    }
-    for(const [i,p] of footprints.entries()){
-      const tile=tiles[i];
-      g.drawImage(tile,(p.x+p.cx-tile.width/2)*sx,p.y*sy,tile.width*sx,tile.height*sy);
-    }
-  }
+  const gardenSprites=new Map();
   function vessel(plant,season){
     const key=plant+season;
     if(gardenSprites.has(key))return gardenSprites.get(key);
@@ -204,19 +187,23 @@
     }
     const ink='#392316',gold='#eab561';
     if(plant==='banco'){
-      oval('#26162366',23,48,22,7);
+      oval('#201b1866',23,48,22,6);
       for(const x of [4,36]){
-        dot(ink,x,5,6,48);dot('#995023',x+1,6,4,45);dot(gold,x+1,5,3,2);
-        dot('#67341c',x+2,22,3,22);
+        dot(ink,x,12,6,33);dot('#995023',x+1,13,4,30);dot(gold,x+1,13,3,2);
+        dot(ink,x,38,6,15);dot('#633b21',x+1,40,4,11);dot('#a66d38',x+1,43,1,7);
       }
-      for(const y of [10,18,26,31,36,41]){
-        const seat=y>26,l=seat?1:5,w=seat?44:36;
-        dot(ink,l,y,w,seat?7:8);dot('#99502d',l+1,y+1,w-2,seat?4:6);
-        dot(seat?'#dea457':'#bc7534',l+1,y+1,w-2,seat?2:3);
-        dot('#75411e',l+9,y+3,7+y%5,1);
-        for(const u of [7,38])dot('#efc381',u,y+2,2,2);
+      for(const y of [15,23,32,36,40]){
+        const seat=y>=32,l=seat?2:3,w=46-l*2;
+        dot(ink,l,y,w,seat?6:7);dot('#99502d',l+1,y+1,w-2,seat?3:5);
+        dot(seat?'#dea457':'#bc7534',l+1,y+1,w-2,seat?1:2);
+        dot('#75411e',l+8,y+3,7+y%5,1);
+        for(const u of [6,38])dot('#efc381',u,y+2,2,1);
       }
-      if(season===3)dot('#eefaff',5,9,36,3);
+      for(const x of [2,39]){
+        dot(ink,x,30,5,14);dot('#904925',x+1,31,3,9);
+        dot(ink,x-1,27,7,8);dot('#c48a45',x,28,5,5);dot(gold,x,28,5,1);
+      }
+      if(season===3)dot('#eefaff',4,14,38,3);
       gardenSprites.set(key,sprite);return sprite;
     }
     oval('#2419135c',12,31,11,4);
@@ -254,21 +241,9 @@
     if(season===3){oval('#a9dada',11,12,7,2);oval('#eefaff',10,11,6,2);}
     gardenSprites.set(key,sprite);return sprite;
   }
-  function base(ctx,get){
-    // Só expor o chão quando a folha de sprites também estiver pronta.
-    const image=get('arte/fazenda/chao-sob-pecas.png'),atlas=get('arte/fazenda/pecas.png');
-    if(image&&atlas){
-      ctx.drawImage(image,0,0,1536,1024);
-      const land=get('referencias/vale.webp');
-      if(land&&typeof document!=='undefined')restoreGarden(ctx,land);
-    }
-  }
-  function solo(ctx,get,season=0){
-    return layers.prepare(ctx,get,season,base);
-  }
+  function base(ctx,get,season=0){ctx.drawImage(globalThis.SoloVale.solo(season),0,0,1536,1024);}
+  function solo(ctx,get,season=0){return layers.prepare(ctx,get,season);}
   function atores(cam,get,t,ocultos,season=0,s){
-    const img=get('arte/fazenda/pecas.png');
-    if(!img||!get('arte/fazenda/chao-sob-pecas.png'))return [];
     const out=[],batch=layers.batch(get),visit=visits.get(s);
     if(visit?.fx.length){
       visit.fx=visit.fx.filter(f=>t-f.t<.72);
@@ -277,23 +252,26 @@
     for(const p of catalogo){
       if(recolhido(s,p)||visit?.ids.has(p.id)||removida(p.id)||ocultos?.has(p.id)||p.x*sx-3>cam.right||(p.x+p.w)*sx+3<cam.left||
         p.y*sy>cam.bottom||(p.y+p.h)*sy<cam.top)continue;
+      // Na cabana nova os degraus fazem parte da soleira, já alinhados à porta.
+      if(p.id==='degraus-casa'&&globalThis.PlantaCabana?.ativa(s))continue;
+      const renderer=p.tipo==='folhosa'||p.tipo==='cogumelo'||layers.plantas.has(p.tipo)?arvoredos:layers.rochas.has(p.tipo)?rochas:null;
+      if(renderer){
+        const actor={componentId:p.id,x:(p.x+p.cx)*sx,y:p.pe*sy,height:(p.pe-p.y)*sy,draw:g=>renderer.desenhar(g,p,s,t)};
+        if(p.under)actor.depthY=-2;
+        out.push(actor);continue;
+      }
       if(p.camada){
         const a=layers.actor(p,batch,t,s);
-        if(a)out.push(a);
+        if(Array.isArray(a))out.push(...a);else if(a)out.push(a);
         continue;
       }
       out.push({componentId:p.id,x:(p.x+p.cx)*sx,y:p.pe*sy,height:(p.pe-p.y)*sy,draw(ctx){
-        if(p.plant){
-          const piece=vessel(p.plant,season);
-          ctx.drawImage(piece,(p.x-1)*sx,p.y*sy,piece.width*sx,piece.height*sy);
-          return;
-        }
-        const draw=g=>g.drawImage(img,p.u,p.v,p.w,p.h,p.x*sx,p.y*sy,p.w*sx,p.h*sy);
-        const bush=batch?.sprites.get(p.id);
-        const render=bush?g=>g.drawImage(bush,p.x*sx,p.y*sy,p.w*sx,p.h*sy):draw;
-        if(!globalThis.VentoCidade?.desenhar(ctx,p,render,t,sx,sy))render(ctx);
+        const piece=vessel(p.plant||'tampa',season);
+        ctx.drawImage(piece,(p.x-1)*sx,p.y*sy,piece.width*sx,piece.height*sy);
       }});
     }
+    // Sem Canvas, apenas bases e ordem de desenho estão disponíveis para a navegação.
+    if(typeof document==='undefined')for(const actor of out)actor.draw=()=>{};
     return out;
   }
   const api={catalogo,porId,editavel:p=>!!p&&!p.fixed&&porId.has(p.id),editar,removida,alterada:id=>ajustes.has(id),

@@ -58,17 +58,15 @@
   function drawSite(g,id,rect,stage){
     const [left,top,right,bottom]=rect,w=right-left,h=bottom-top,m=Math.floor(w/2);
     g.save();g.translate(left,top);
-    g.fillStyle='#35270b50';g.fillRect(-1,1,w+5,h+2);
-    g.fillStyle=stage?'#9b7137':'#74641e80';g.fillRect(0,0,w,h);
-    let seed=w*h;
-    const random=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n);};
-    for(let i=0;i<w*h/9;i++){
-      const x=random(w),y=random(h);
-      g.fillStyle=['#492e1f54','#ffda8140','#4e410e66','#ffcf6c33'][random(4)];
-      g.fillRect(x,y,random(4)+1,random(2)+1);
-      if(!stage&&i%8===0){
-        g.fillStyle='#475110';g.fillRect(x,y,3,2);
-        g.fillStyle='#a9ad34';g.fillRect(x,y-1,1,2);g.fillRect(x+2,y-2,1,3);
+    if(stage){
+      g.fillStyle='#35270b50';g.fillRect(-1,1,w+5,h+2);
+      g.fillStyle='#9b7137';g.fillRect(0,0,w,h);
+      let seed=w*h;
+      const random=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n);};
+      for(let i=0;i<w*h/9;i++){
+        const x=random(w),y=random(h);
+        g.fillStyle=['#492e1f54','#ffda8140','#4e410e66','#ffcf6c33'][random(4)];
+        g.fillRect(x,y,random(4)+1,random(2)+1);
       }
     }
     for(const dy of [0,h-3]){
