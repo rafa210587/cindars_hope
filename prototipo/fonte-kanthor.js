@@ -105,79 +105,88 @@
       line(s*36,241,s*30,243,'#96e9df');
     }
   }
-  function guardian({dot,line,oval,poly}){
-    // Silhueta da praça: capa longa, braço erguido e escudo azul de Vaalara.
-    poly(ink,-22,75,17,75,29,155,10,157,-29,152);
-    poly(deep,-19,76,15,76,24,148,-25,150);
+  function scales({dot,line,oval},x,y){
+    line(x,y-2,x,y+22,ink,4);line(x+1,y-2,x+1,y+21,gold,2);
+    line(x-13,y+2,x+15,y+2,ink,4);line(x-13,y+2,x+15,y+2,shine,2);
     for(const s of [-1,1]){
-      const x=s*9;
-      poly(ink,x-6,144,x+6,144,x+6,171,x+s*12,176,x-7,179);
-      oval(x+s*3,177,10,4,ink);oval(x+s*3,175,8,3,steel);
-      dot(x-5,147,steel,10,27);dot(x-4,148,mid,4,21);
-      line(x-4,153,x-3,167,light);dot(x-3+s*3,173,light,6,2);
+      const u=x+1+s*12;
+      for(const d of [-1,1])line(u,y+4,u+d*5,y+13,bronze,2);
+      oval(u,y+14,7,3,bronze);dot(u-6,y+12,shine,13,2);dot(u-4,y+14,gold,9,2);
     }
-    poly(ink,-16,98,15,98,23,150,7,157,-20,153);
-    for(let i=-2;i<=2;i++){
-      const x=i*6;
-      poly(i%2?steel:mid,x-3,103,x+2,103,x*1.36+4,151,x*1.36-3,150);
-      line(x-3,105,x*1.36-3,148,deep,2);
-      line(x-1,111,x*1.36-1,146,i<1?light:mid);
+    oval(x+1,y,3,3,bronze);oval(x+1,y-1,2,2,shine);
+    dot(x-5,y+20,bronze,14,4);dot(x-3,y+20,shine,10,2);
+  }
+  function guardian(p){
+    const {dot,line,oval,poly}=p;
+    // Manto de pedra e botas sobre o pedestal.
+    poly(ink,-30,59,30,56,43,160,5,155,-37,162);
+    poly(deep,-26,70,17,97,35,155,-30,155);
+    for(const d of [-1,1]){
+      const x=d*16;
+      oval(x,166,14,5,ink);oval(x,163,12,5,steel);
+      dot(x-8,161,light,12,2);
+      dot(x-9,123,ink,19,40);dot(x-7,124,steel,14,39);dot(x-5,132,mid,6,28);
+      line(x-5,133,x-4,156,light,2);
+      oval(x,131,9,7,deep);oval(x-1,129,7,5,mid);dot(x-5,126,light,7,2);
     }
-    line(-18,149,4,152,light,2);line(4,152,19,148,steel,2);
-    // Arestas de luz no cotovelo e nas pregas da manga.
-    poly(ink,-18,87,-39,61,-32,29,-20,30,-24,55,-10,68);
-    poly(steel,-20,81,-36,60,-31,32,-23,32,-27,57,-11,71);
-    poly(mid,-33,60,-30,33,-27,34,-30,58,-19,72);
-    line(-35,58,-30,35,light,2);line(-33,61,-18,76,mid,3);
-    line(-33,46,-24,48,deep,3);line(-32,45,-25,47,light);
-    poly(ink,-28,10,-24,4,-20,11,-23,34,-30,34);
-    poly(light,-26,11,-24,7,-23,11,-25,32,-28,32);
-    line(-26,12,-28,30,pearl);
-    dot(-36,28,ink,20,5);dot(-35,29,light,18,2);
-    dot(-29,31,ink,6,13);
+    poly(ink,-20,85,22,85,33,122,0,136,-34,123);
+    for(let i=-3;i<=3;i++){
+      const u=i*7;poly(i%2?steel:mid,i*5-3,88,i*5+3,88,u+5,130-Math.abs(i)*3,u-6,130-Math.abs(i)*3);
+      line(i*5-3,95,u-5,126-Math.abs(i)*3,deep,2);
+      line(u-4,127-Math.abs(i)*3,u+4,127-Math.abs(i)*3,gold,2);
+    }
+    // Placas chanfradas com filetes dourados.
+    poly(ink,-34,49,-9,37,12,37,32,49,22,97,-23,97);
+    poly(steel,-30,50,0,42,28,49,19,92,-19,92);
+    poly(mid,-27,51,-5,47,1,74,-20,82);
+    poly(light,-28,52,-16,49,-5,53,-23,59);
     for(let i=0;i<3;i++){
-      oval(-26,34+i*3,6,3,deep);oval(-27,33+i*3,4,2,mid);dot(-30,32+i*3,light,4);
+      const y=70+i*7;
+      line(-20,y,0,y+7,deep,3);line(0,y+7,19,y,deep,3);
+      line(-19,y-1,-1,y+5,light,2);line(0,y+5,18,y-1,mid,2);
     }
-    // Túnica de pedra cinzelada, pregas que vêm do ombro.
-    poly(ink,-20,68,9,65,23,76,27,103,14,114,-17,112);
-    poly(steel,-17,70,5,69,18,77,12,110,-14,108);
-    poly(mid,-16,75,-7,82,-9,105,-14,106);
-    poly(light,-15,76,-11,82,-14,99);
+    dot(-21,90,ink,43,8);dot(-20,91,bronze,41,4);oval(0,93,6,6,ink);oval(0,92,4,4,gold);dot(-2,89,shine,3,3);
+    for(const d of [-1,1]){
+      const u=27*d;
+      oval(u,58,16,15,ink);oval(u,56,14,13,steel);oval(u-2,53,12,10,mid);
+      oval(u-5,50,7,5,light);line(u-6,47,u+1,46,pearl,2);
+      line(u-13,60,u,66,deep,3);line(u,66,u+12,60,deep,3);
+      line(u-12,60,u,64,gold,2);line(u,64,u+12,59,bronze,2);
+    }
+    // Espada apoiada na laje.
+    poly(ink,-42,101,-30,101,-31,155,-36,168,-42,156);
+    poly(light,-40,104,-33,104,-34,156,-36,164,-40,155);
+    line(-36,105,-36,157,steel,2);line(-40,108,-39,148,pearl);
+    dot(-52,99,ink,32,6);dot(-51,100,gold,30,3);dot(-50,100,shine,18,1);
+    dot(-40,81,ink,8,19);dot(-38,82,bronze,4,17);
+    oval(-36,102,5,5,bronze);oval(-37,101,3,3,shine);
     for(let i=0;i<4;i++){
-      line(-13,76+i*4,4,86+i*4,deep,2);
-      line(-13,75+i*4,4,85+i*4,mid);
-      line(4,85+i*4,14,77+i*4,deep,2);
+      const x=-34-i,y=71+6*i;
+      oval(x,y,9,6,ink);oval(x,y-1,8,5,steel);oval(x-2,y-2,5,3,mid);dot(x-6,y-4,light,5,2);
     }
-    oval(17,79,8,9,ink);oval(16,78,7,7,steel);oval(14,76,5,4,mid);
-    line(17,83,20,108,deep,7);line(18,84,21,105,mid,3);
-    dot(-15,108,ink,32,6);dot(-14,109,mid,28,2);
-    oval(-2,110,4,4,bronze);oval(-3,109,2,2,shine);
-    // Rosto esculpido, voltado ligeiramente para a mão erguida.
-    oval(1,57,13,16,ink);oval(0,56,11,14,steel);
-    poly(mid,-9,53,-5,45,3,45,6,54,3,66,-5,68,-9,62);
-    poly(light,-9,54,-5,46,-2,46,-4,57,-9,57);
-    line(-9,55,-4,56,deep,2);line(-2,56,4,54,deep,2);
-    line(-4,57,-6,61,light,2);line(-6,64,1,63,deep);
-    poly(dark,-12,54,-10,45,-3,40,7,42,13,50,10,65,6,54,3,49,-6,50);
-    for(let i=0;i<4;i++)line(-10+4*i,48,-4+4*i,43+i,steel,2);
-    line(-9,48,-5,44,light,2);line(7,45,10,54,mid);
-    line(-13,69,0,78,light,2);line(0,78,11,70,mid,2);
-    oval(0,79,3,3,bronze);dot(-1,77,shine,2,2);
-    // Mesmo recorte heráldico e três estrelas dos pendões da praça.
-    for(let j=0;j<57;j++){
-      const w=j<20?19:Math.round(19*Math.sqrt(1-((j-20)/36)**2)),x=26,y=103+j;
-      for(const [pad,c] of [[0,ink],[2,bronze],[3,gold],[5,'#342727'],[6,'#112750']]){
-        if(w>=pad&&j<=56-pad)dot(x-w+pad,y,c,(w-pad)*2+1);
+    // Escudo de prata, balança em baixo-relevo.
+    for(let j=0;j<61;j++){
+      const w=Math.min(23,7+j*2,Math.ceil((61-j)*.9)),x=33,y=70+j;
+      for(const [pad,c] of [[0,ink],[2,light],[4,bronze],[6,mid],[8,steel]]){
+        if(w>pad)dot(x-w+pad,y,c,(w-pad)*2+1);
       }
-      if(w>8)dot(x-w+3,y,shine);
-      if(w>10)dot(x-6,y,'#224675',2);
+      if(w>15)dot(x-w+2,y,pearl,2,1);
     }
-    dot(10,105,shine,33,2);
-    for(const [x,y] of [[19,120],[32,120],[26,136]]){
-      poly(bronze,x,y-6,x+2,y-2,x+6,y,x+2,y+2,x,y+6,x-2,y+2,x-6,y,x-2,y-2);
-      line(x,y-4,x,y+4,gold,2);line(x-4,y,x+4,y,gold,2);
-      dot(x-1,y-2,shine,3,3);
+    scales(p,32,85);
+    // Rosto severo, mechas esculpidas e olhos com incrustação de ouro.
+    oval(0,31,17,20,ink);oval(0,29,14,17,steel);oval(-3,29,11,15,mid);
+    poly(light,-11,20,1,19,-2,30,-11,32);
+    for(const d of [-1,1]){
+      line(d*3,29,d*11,26,ink,3);dot(d*7-1,30,gold,5,3);dot(d*7,30,shine,3,2);
+      line(d*12,32,d*6,41,deep,3);
     }
+    line(-1,30,-3,36,light,2);line(-4,38,5,38,ink,2);
+    poly(dark,-17,34,-19,18,-12,10,2,6,15,12,19,24,16,42,11,28,9,20,-4,23,-11,22,-13,35);
+    for(let i=0;i<5;i++)line(-15+i*5,18+Math.sin(i)*3,-8+i*5,10+i,steel,2);
+    line(-14,24,-10,14,pearl,2);line(-10,14,-4,11,light,2);line(9,15,14,25,light,2);
+    line(-9,42,0,48,deep,3);line(0,48,10,40,deep,3);
+    for(const d of [-1,1])line(d*16,46,0,61,gold,2);
+    oval(0,61,4,5,bronze);oval(-1,60,2,3,shine);
   }
   let ultimaEstacao;
   function build(period){
@@ -199,8 +208,10 @@
       dot(x-4,190,j%2?steel:mid,8,24);
       dot(x-3,190,j<0?light:mid,2,20);
     }
-    cantaria(p,179,30,10,7,7);
-    oval(0,178,24,6,steel);
+    // As botas terminam em y=171 e a ponta da espada em x=-36.
+    cantaria(p,168,42,13,14,9);
+    oval(0,168,36,9,steel);
+    oval(-2,168,33,6,deep);
     for(const x of [-19,0,19]){
       oval(x,x?207:201,6,5,ink);
       oval(x,x?208:202,4,3,'#3395a5');

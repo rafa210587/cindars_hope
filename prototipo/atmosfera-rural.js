@@ -456,7 +456,13 @@
       g.restore();g.fillStyle=mask;g.fillRect(cam.left+l/k,cam.top+u/k,(r-l)/k,(b-u)/k);
     }
     if(!night){
-      wash(['#d2f9ba08','#ffde7218','#f2643617','#79b9fa1c'][period]);
+      // A luz suave conserva os contornos escuros. A segunda passagem
+      // acrescenta luz no verão e esfria as sombras da neve.
+      g.globalCompositeOperation='soft-light';
+      wash(['#94ecab40','#ffd3434a','#ff482254','#448aff54'][period]);
+      g.globalCompositeOperation=period===1?'screen':'source-over';
+      wash(['#c8ffdb0e','#ffda551b','#fb542417','#719ff61b'][period]);
+      g.globalCompositeOperation='source-over';
       if(weather==='Tempestade'||weather==='Nublado'||weather==='Chuva')wash(weather==='Tempestade'?'#15244452':'#35496a24');
     }else if(moon==='alihana'){
       g.globalCompositeOperation='multiply';shade('#7499fca0');

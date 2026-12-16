@@ -85,6 +85,14 @@ function frame(draw){
   assert.equal(depth,0);
   return JSON.stringify(trace);
 }
+test('a luz diurna muda a cada estação sem substituir a iluminação noturna',()=>{
+  const cam={left:0,top:0,right:480,bottom:300,width:480,height:300};
+  const luz=(day,hour)=>JSON.parse(frame(g=>atmosphere.draw(g,{scene:'town',day,hour},cam,2)))
+    .filter(([,x,y,w,h])=>x===0&&y===0&&w===480&&h===300).map(([cor])=>cor);
+  const dias=[1,29,57,85],tons=dias.map(day=>luz(day,12)[0]);
+  assert.equal(new Set(tons).size,4);
+  for(const day of dias)assert.ok(!luz(day,21).some(c=>tons.includes(c)));
+});
 test('bandos, folhas e cristais acompanham estação, horário, clima e movimento reduzido',()=>{
   const cam={left:0,top:0,right:480,bottom:300,width:480,height:300};
   const sample=(day,hour=12,weather='Sol',t=2)=>JSON.parse(frame(g=>atmosphere.draw(g,

@@ -39,15 +39,15 @@ module.exports=async({evaluate,press,walk,sleep,scene,c,click})=>{
   await evaluate('preparar(...'+JSON.stringify([nome,...args])+')');await scene(nome);await sleep(900);
  };
  if(parte==='florada'){
-  await abrir('cidadeFlores',3,480,400);
+  await abrir('cidadeFlores',3,566,331);
   // Aguarda o próximo voo natural, sem adiantar o relógio da animação.
   await sleep(await evaluate('23000-performance.now()%23000'));
   await marca('voo');await sleep(6100);return;
  }
  if(parte==='calendario'){
   for(const i of [0,1,2,3]){
-   await abrir('cidadeAno'+i,3+28*i,480,400);
-   await sleep(850);await passo('d',2050);await sleep(550);
+   await abrir('cidadeAno'+i,3+28*i,566,331);
+   await sleep(850);await passo('a',495);await passo('d',490);await sleep(1240);
    await abrir('cidadeRio'+i,3+28*i,375,419);
    await passo('a',1750);await sleep(850);
   }
@@ -64,8 +64,8 @@ module.exports=async({evaluate,press,walk,sleep,scene,c,click})=>{
    if(await evaluate('live.scene')!=='interior')throw Error(id);
    await marca(id);await passo('w',620);await passo('a',490);await passo('d',850);await sleep(1250);
   }
-  await abrir('cidadeLua',3,630,412,21);
-  await passo('s',1450);await sleep(3850);
+  await abrir('cidadeLua',3,566,331,21);
+  await sleep(5400);
   return;
  }
  if(parte==='chefes'||parte==='abismo'){
