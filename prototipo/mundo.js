@@ -162,18 +162,31 @@
   };
   // Elipse de apoio das botas (16 × 8 no mundo), projetada sobre a pintura.
   const townSoleX=8*1250/(W*avenues.scale),townSoleY=4*833/(H*avenues.scale);
-  const townSolids=townDoors.bases;
+  const townSolids=[...townDoors.bases,
+    [608,37,617,59],[645,37,654,59], // ombreiras da mina norte
+    [948,397,980,408], // caixa da carroça, acima dos eixos e das hastes
+    [924,345,953,358],[1035,217,1066,232], // caixotes de rua
+    [1049,415,1065,420],[994,416,1006,423] // bigorna e cepo
+  ];
   const piecesDB=globalThis.CidadeComponentes||require('./cidade-componentes.js');
+  const townAnimals=globalThis.AnimaisCidade||(typeof require==='function'?require('./animais-cidade.js'):null);
   const extraPoses=piecesDB.catalogo.filter(p=>p.tipo==='figurante').map(p=>({
     key:p.id,kind:'figurante',
     // No posto sul, o guarda fica junto à torre oeste e libera a porta de serviço.
-    x:(p.id==='figura-6'?619:p.x+p.w/2)*W/1250,y:p.pe*H/833
+    x:(p.id==='figura-6'?619:p.id==='figura-11'?1099:p.x+p.w/2)*W/1250,
+    y:(p.id==='figura-11'?637:p.pe)*H/833
   }));
+  function figuranteNoPiso(x,y,actor){
+    // Os figurantes nas bordas do passeio podem ocupar a âncora desenhada,
+    // sem liberar o jardim ou a parede para quem circula pela rua.
+    const base=extraPoses.find(p=>p.key===actor.key);
+    return !!base&&Math.abs(base.x-x)<.001&&Math.abs(base.y-y)<.001;
+  }
   // O apoio fica sob a peça. Copas, letreiros e focos de luz continuam acima do caminhante.
   // Árvores cujo pé fica sobre um telhado: só a copa aparecia, como se estivesse jogada na casa.
   // Saem do desenho e da colisão do jogo; o catálogo do editor continua com elas.
   // A casa da praça e o curtume foram repintados sem os restos dessas árvores (arte/gpt-bruto/casa-*-sem-arvore.png).
-  const copasSobreTelhado=new Set(['arvore-urbana-5','arvore-da-praca','arvore-urbana-13','arvore-urbana-14','arvore-bosque-22',
+  const copasSobreTelhado=new Set(['arvore-urbana-20','arvore-urbana-5','arvore-da-praca','arvore-urbana-13','arvore-urbana-14','arvore-bosque-22',
     'cerca-curtume-folhagem-baixa-2']); // a última é a ponta do pinheiro recortada como folhagem
   const propCells=new Map();
   let revisaoDosApoios=-1;
@@ -181,16 +194,42 @@
     if(revisaoDosApoios===piecesDB.revisao)return;
     revisaoDosApoios=piecesDB.revisao;
     propCells.clear();
-    for(const p of piecesDB.catalogo){
-      if(piecesDB.removida(p.id)||copasSobreTelhado.has(p.id))continue;
-      const radius={arvore:2.5,rocha:4,toco:2,tronco:3,poste:1.6,placa:2.5,poco:8,estoque:5,carroca:8}[p.tipo];
-      if(!radius)continue;
-      const x=p.x+p.w/2,y=p.pe-1,rx=radius+townSoleX,ry=radius*.55+townSoleY;
+    function support(x,y,radius){
+      const rx=radius+townSoleX,ry=radius*.55+townSoleY;
       for(let j=Math.floor((y-ry)/32);j<=Math.floor((y+ry)/32);j++)
         for(let i=Math.floor((x-rx)/32);i<=Math.floor((x+rx)/32);i++){
           const key=i+j*40;if(!propCells.has(key))propCells.set(key,[]);
           propCells.get(key).push({x,y,rx,ry});
         }
+    }
+    for(const p of piecesDB.catalogo){
+      if(piecesDB.removida(p.id)||copasSobreTelhado.has(p.id))continue;
+      if(p.tipo==='animal'){
+        const foot=townAnimals?.apoio(p);
+        if(foot)support(foot.x,foot.y,foot.radius);
+      }
+      if(p.id==='varal-do-solar'){
+        support(p.x+8,p.pe,2);support(p.x+58,p.pe,2);
+      }
+      if(p.id.startsWith('varal-viela-poste-'))support(p.x+Math.floor(p.w/2),p.pe,2);
+      if(p.tipo==='banco'){
+        const {x,span,a,b}=avenues.benchFeet(p);
+        const n=Math.ceil(Math.hypot(span,b-a)/3);
+        for(let i=0;i<=n;i++)support(x+span*i/n,a+(b-a)*i/n,2.5);
+      }
+      if(p.id==='quadro-da-camara'){
+        support(p.x+7,p.y+43,2.5);support(p.x+34,p.y+43,2.5);
+      }
+      if(p.id==='carroca-da-forja'){
+        support(956,410,3.5);support(972,418,5);
+        support(939,414,1.5);support(952,421,1.5);
+      }
+      if(p.id==='lenha-da-forja'){
+        for(let x=945;x<=976;x+=5)support(x,308,3);
+      }
+      const radius=p.tipo==='arbusto'&&p.h>12?2:
+        {arvore:2.5,rocha:4,toco:2,tronco:3,poste:1.6,poco:8,estoque:5}[p.tipo];
+      if(radius)support(p.x+p.w/2,p.pe-1,radius);
     }
   }
   function propAt(x,y){
@@ -307,6 +346,9 @@
     const basin=((x-fx)*W/(plaza?60:54))**2+((y-fy)*H/39)**2;
     if(basin<1||plaza&&apoioMovido!==false&&avenues.blocked(px,py))return false;
     if(plaza&&townDoors.workshopCurb(px,py,townSoleY))return false;
+    // O recorte antigo cobria a passagem entre o eixo da carroça e a cerca.
+    // As rodas, hastes, caixa e cerca já foram verificadas acima.
+    if(plaza&&px>=938&&px<=986&&py>=408&&py<=429)return true;
     if(plaza&&(townDoors.onWorkshopStreet(px,py,townSoleY)))return true;
     if(basin<(plaza?3:1.75))return true;
     if(footpaths[scene].some(([l,t,r,b])=>x>=l&&x<=r&&y>=t&&y<=b))return true;
@@ -860,7 +902,7 @@
       return;
     }
     if(scene==='town'){
-      globalThis.CidadeComponentes.terreno(ctx,cv,globalThis.AtmosferaRural?.images(s,img,hdFator)||img);
+      globalThis.CidadeComponentes.terreno(ctx,cv,img,{estado:s});
       return;
     }
     if(scene==='farm'){
@@ -948,57 +990,59 @@
   }
   // A estrada atravessa duas folhas de madeira entre as ombreiras da guarda.
   // As folhas abrem para dentro; as torres continuam à frente de quem as contorna.
-  const guardDoor={x:653,y:705,w:18,h:25};
+  const [guardX,guardY,guardW,guardH]=townDoors.byId.GateKeeper.source;
+  const guardDoor={x:guardX,y:guardY+1,w:guardW,h:guardH};
   function aberturaPortao(s){
     const x=s.x*1250,y=s.y*833;
     const perto=Math.max(0,Math.min(1,(64-Math.hypot((x-629)*1.25,y-710))/29));
     return perto*perto*(3-2*perto);
   }
-  function folhasDaGuarda(ctx,source,abertura,drawGate){
-    ctx.save();ctx.scale(W/1250,H/833);
-    ctx.beginPath();ctx.moveTo(608,733);ctx.lineTo(608,697);ctx.lineTo(612,694);
-    ctx.lineTo(624,691);ctx.lineTo(635,691);ctx.lineTo(646,694);ctx.lineTo(650,697);
-    ctx.lineTo(650,733);ctx.closePath();ctx.clip();
-    ctx.drawImage(source,610,750,42,43,608,691,42,43);
-    const width=21*(1-abertura*.86),lift=abertura*11;
-    // A segunda folha usa a face espelhada: o guarda pintado na original tem seu próprio sprite.
-    for(const lado of [1,-1]){
-      ctx.save();ctx.translate(lado===1?608:650,730);
-      ctx.transform(lado*width/21,-lift/21,0,1,0,0);
-      ctx.beginPath();ctx.rect(0,-39,21,40);ctx.clip();
-      ctx.translate(-608,-730);ctx.scale(1250/W,833/H);drawGate(ctx);ctx.restore();
-    }
-    ctx.restore();
-  }
   function cityPieces(s,cam,t,options){
-    const actors=CidadeComponentes.atores(cam,globalThis.AtmosferaRural?.images(s,img,hdFator)||img,options),source=img('referencias/cidade.webp');
+    const actors=CidadeComponentes.atores(cam,img,{...options,modular:!!globalThis.SoloCidade});
+    globalThis.MobiliarioVaalara?.compose?.(actors,t,cam,options?.ocultos);
+    globalThis.DetalhesUrbanos?.adicionar(actors,cam);
     const uprights=[];
+    if(globalThis.BairroCurral?.piso)uprights.push({y:-10*H/833,draw:BairroCurral.piso});
+    if(globalThis.BairroOeste?.piso)uprights.push({y:-9*H/833,draw:BairroOeste.piso});
+    if(globalThis.BairroNorte?.piso)uprights.push({y:-9*H/833,draw:BairroNorte.piso});
+    if(globalThis.DetalhesUrbanos)uprights.push({y:-9*H/833,draw:DetalhesUrbanos.piso});
     for(const actor of actors){
+      const aguas=globalThis.AguasCidade?.aplicar(actor,t,s);
       const draw=actor.draw,record=actor.componente;
-      if(record.tipo==='muro'||record.tipo==='cerca')continue;
+
+      if(globalThis.BairroCurral&&(record.id.startsWith('jardim-do-solar-')||record.id.startsWith('jardim-de-girassois-'))){
+        actor.draw=ctx=>BairroCurral.jardim(ctx,record);
+        continue;
+      }
+      const mata=globalThis.MataCidade?.aplicar(actor,t,s,cam);
+      if(!mata&&globalThis.DetalhesUrbanos?.aplicar(actor,t))continue;
+      if(actor.modularUrbano||record.tipo==='cerca'||(record.tipo==='muro'&&record.id!=='muralha-porto'))continue;
       if(record.id==='fonte-central'&&globalThis.FonteKanthor){actor.draw=ctx=>FonteKanthor.draw(ctx,record,t,options?.pessoas?s:null);continue;}
       if(record.tipo==='animal'&&globalThis.AnimaisCidade){actor.depthY=AnimaisCidade.depth(record);actor.draw=ctx=>AnimaisCidade.draw(ctx,record,t);continue;}
       if(globalThis.PocoLampioes?.handles(record)){actor.draw=ctx=>PocoLampioes.draw(ctx,record,s.hour,t);continue;}
-      if(record.id==='predio-padaria'||record.id==='predio-alquimia'){
-        const lot=img('arte/cidade/lote-'+record.id.slice(7)+'.webp');
-        if(lot)uprights.push({y:-20*H/833,componentId:record.id,draw(ctx){
-          if(!globalThis.PavimentoUrbano?.lote(ctx,record,lot))ctx.drawImage(lot,record.x*W/1250,record.y*H/833,record.w*W/1250,record.h*H/833);
+      if(record.tipo==='predio'&&record.id!=='predio-peixaria'&&record.id!=='portao-sul'){
+        uprights.push({y:-5*H/833,componentId:record.id,draw(ctx){
+          const x=(record.x+record.w*.51)*W/1250,y=(record.pe-4)*H/833;
+          ctx.save();ctx.translate(x,y);ctx.scale(record.w*.61*W/1250,15*H/833);
+          const cor=ctx.createRadialGradient(0,0,0,0,0,1);
+          cor.addColorStop(0,'#24131885');cor.addColorStop(.65,'#26181b63');cor.addColorStop(1,'#20122000');
+          ctx.fillStyle=cor;ctx.fillRect(-1,-1,2,2);ctx.restore();
         }});
       }
-      if(options?.pessoas&&(record.tipo==='arvore'||record.tipo==='arbusto'&&record.h>18)){
-        // Sombra de contato no chão: sem ela as árvores pareciam soltas sobre o gramado.
-        const cx=(record.x+record.w/2)*W/1250,cy=(record.pe-1)*H/833,rx=Math.max(10,record.w*.75)*W/1250;
-        // Desenhada logo antes da árvore, depois dos pedaços de gramado que ficam embaixo dela.
+      if(record.tipo==='arvore'||record.tipo==='rocha'||record.tipo==='arbusto'&&record.h>18){
+        // Um único gradiente por apoio. A transição contínua evita o disco
+        // escuro sobre o gramado e não escurece os pés dos personagens.
+        const cx=(record.x+record.w/2)*W/1250,cy=(record.pe-1)*H/833;
+        const rx=Math.max(6,record.w*.53)*W/1250;
         uprights.push({y:(record.pe-.6)*H/833,componentId:record.id,draw(ctx){
           ctx.save();
-          const g=ctx.createRadialGradient(cx,cy,0,cx,cy,rx);
-          g.addColorStop(0,'rgba(10,16,6,.62)');g.addColorStop(.55,'rgba(12,18,8,.38)');g.addColorStop(1,'rgba(18,24,12,0)');
-          ctx.fillStyle=g;ctx.translate(cx,cy);ctx.scale(1,.42);ctx.translate(-cx,-cy);
-          ctx.beginPath();ctx.arc(cx,cy,rx,0,Math.PI*2);ctx.fill();
-          // Núcleo escuro bem no pé do tronco: é o que "planta" a árvore no chão.
-          ctx.fillStyle='rgba(8,12,4,.45)';ctx.beginPath();ctx.arc(cx,cy,rx*.32,0,Math.PI*2);ctx.fill();ctx.restore();
+          ctx.translate(cx,cy);ctx.scale(1,.36);
+          const g=ctx.createRadialGradient(0,0,0,0,0,rx);
+          g.addColorStop(0,'rgba(10,16,6,.53)');g.addColorStop(.45,'rgba(12,18,8,.22)');g.addColorStop(1,'rgba(18,24,12,0)');
+          ctx.fillStyle=g;ctx.fillRect(-rx,-rx,rx*2,rx*2);ctx.restore();
         }});
       }
+      if(mata)continue;
       if(record.tipo==='varal'){
         uprights.push({y:-11*H/833,componentId:record.id,draw(ctx){
           AmbienteAnimado.laundryGround(ctx,record,draw);
@@ -1017,32 +1061,24 @@
         actor.depthY=(patamar+camada)*H/833;
       }else if(options?.pessoas&&record.tipo==='canteiro'){
         actor.depthY=-11*H/833;
-      }else if(options?.pessoas&&source&&['portao-sul','porta-GateKeeper'].includes(record.id)){
-        const abertura=Math.max(aberturaPortao(s),globalThis.PercursoNoturno?.opening(s,'House_GateKeeper')||0);
-        if(record.id==='porta-GateKeeper'){
+      }else if(record.id==='portao-sul'&&globalThis.PortasCidade){
+        const f=options?.pessoas?aberturaPortao(s):0;
+        actor.depthY=727*H/833;
+        actor.draw=ctx=>PortasCidade.portao(ctx,f,true);
+        uprights.push({componentId:record.id,y:(f>0?-10:730)*H/833,draw:ctx=>PortasCidade.portao(ctx,f,false)});
+        continue;
+      }else if(record.id==='porta-GateKeeper'){
+          const abertura=Math.max(aberturaPortao(s),globalThis.PercursoNoturno?.opening(s,'House_GateKeeper')||0);
           const wicket={...record,...guardDoor};
-          actor.depthY=731*H/833;
-          actor.draw=ctx=>AmbienteAnimado.townPiece(ctx,s,wicket,source,t,draw);continue;
-        }
-        if(abertura>0){
-          // O leito da estrada e suas folhas ficam atrás do viajante no vão.
-          actor.depthY=-10*H/833;
-          actor.draw=ctx=>{draw(ctx);folhasDaGuarda(ctx,source,abertura,draw);};
-          uprights.push({componente:record,y:730*H/833,draw(ctx){
-            ctx.save();ctx.beginPath();
-            ctx.rect(record.x*W/1250,record.y*H/833,record.w*W/1250,record.h*H/833);
-            ctx.rect(608*W/1250,688*H/833,42*W/1250,46*H/833);
-            ctx.clip('evenodd');draw(ctx);ctx.restore();
-          }});
-          continue;
-        }
+          actor.depthY=(options?.pessoas&&abertura>0?731:741.1)*H/833;
+          const portinhola=globalThis.PortasCidade?.porta(wicket);
+          actor.draw=ctx=>{
+            portinhola?.(ctx);
+            AmbienteAnimado.townPiece(ctx,s,wicket,null,t,portinhola||draw);
+          };continue;
       }else if(record.id==='cais-do-moinho'){
         // O tabuleiro recebe pessoas em toda a sua extensão, inclusive junto à porta.
         actor.depthY=-17*H/833;
-        const piso=img('arte/cidade/piso-peixaria.png');
-        if(piso)uprights.push({y:536.2*H/833,componentId:record.id,draw(ctx){
-          ctx.drawImage(piso,175*W/1250,537*H/833,piso.width*W/1250,piso.height*H/833);
-        }});
         if(options?.pessoas){
           const people=[pixels(s),...options.pessoas];
           for(const {x,foot,top,vertices} of fishDockFixtures){
@@ -1064,22 +1100,21 @@
         // As duas bases precisam ordenar separadamente ao longo da rampa.
         const corner=357*W/1250;
         const strip=(ctx,x,width)=>{
-          ctx.save();ctx.beginPath();ctx.rect(x,record.y*H/833,width,record.h*H/833);ctx.clip();draw(ctx);ctx.restore();
+          ctx.save();ctx.beginPath();ctx.rect(x,record.y*H/833,width,record.h*H/833);ctx.clip();
+          if(globalThis.BairroOeste?.porto)BairroOeste.porto(ctx,draw);else draw(ctx);
+          ctx.restore();
         };
         actor.depthY=590*H/833;
         actor.draw=ctx=>strip(ctx,record.x*W/1250,corner-record.x*W/1250);
         uprights.push({y:record.pe*H/833,draw:ctx=>strip(ctx,corner,(record.x+record.w)*W/1250-corner)});
         continue;
       }
-      if(record.tipo==='figurante'&&options?.pessoas){
-        const person=options.pessoas.find(p=>p.key===record.id),base={x:actor.x,y:actor.y};
-        // Figurante decorativo fora da malha, atrás do poço em vez de dentro do poste.
-        if(!person&&record.id==='figura-11'){actor.x=1099*W/1250;actor.y=actor.depthY=637*H/833;}
-        if(person){actor.x=person.x;actor.y=actor.depthY=person.y;}
-        actor.draw=ctx=>{
-          ctx.save();ctx.translate(actor.x,actor.y);ctx.scale(1/avenues.scale,1/avenues.scale);
-          ctx.translate(-base.x,-base.y);HabitantesAnimados.extra(ctx,record,draw,t);ctx.restore();
-        };
+      if(aguas)continue;
+      if(record.tipo==='figurante'&&globalThis.ModulosCenario&&globalThis.HabitantesAnimados?.figurante){
+        const person=(options?.pessoas||extraPoses).find(p=>p.key===record.id);
+        if(!person){actor.draw=()=>{};continue;}
+        actor.x=person.x;actor.y=actor.depthY=person.y;
+        actor.draw=ctx=>HabitantesAnimados.figurante(ctx,record,actor.x,actor.y,t,1/avenues.scale);
         continue;
       }
       if(VentoCidade.perfis[record.tipo]){
@@ -1089,9 +1124,12 @@
       if(record.grupo)continue;  // Solo, rocha e mobiliário desenham uma única vez por quadro.
       actor.draw=ctx=>{
         const piece=actor.componente;
-        if(piece.tipo==='porta')AmbienteAnimado.landing(ctx,piece,source);
-        AmbienteAnimado.townBody(ctx,piece,draw,t);
-        AmbienteAnimado.townPiece(ctx,s,piece,source,t,draw);
+        if(piece.tipo==='porta')globalThis.BairroNorte?.patamar?.(ctx,piece);
+        const render=globalThis.BairroResidencial?.pintor(piece.id);
+        if(actor.bancaModular)draw(ctx);
+        else if(render)render(ctx,piece,draw,t,s);
+        else AmbienteAnimado.townBody(ctx,piece,draw,t);
+        AmbienteAnimado.townPiece(ctx,s,piece,null,t,draw,actor.bancaModular);
         if(actor.componente.id==='banca-azul'){
           const festa=globalThis.Aldeia?.eventoNaPraca?.(s);
           if(festa){
@@ -1103,7 +1141,7 @@
     }
     if(!options?.ocultos?.has('passarela-da-peixaria')&&cam.left<277*W/1250&&cam.right>124*W/1250&&cam.top<560*H/833&&cam.bottom>424*H/833){
       actors.push({x:191*W/1250,y:-16.5*H/833,componentId:'passarela-da-peixaria',
-        draw(ctx){AmbienteAnimado.townBridge(ctx);}});
+        draw(ctx){globalThis.BairroOeste?.passarela?.(ctx);}});
     }
     return actors.concat(uprights);
   }
@@ -1143,7 +1181,7 @@
       }
       const terrain=nav(s);
       let proposed=[];
-      if(s.scene==='town')proposed=HabitantesAnimados.town(s,t).concat(extraPoses.filter(p=>collision('town',p.x/W,p.y/H)));
+      if(s.scene==='town')proposed=HabitantesAnimados.town(s,t).concat(extraPoses);
       if(s.scene==='interior')proposed=HabitantesAnimados.interior(s,t,interiorGeo(s),(x,y)=>collision(terrain,x,y));
       if(s.scene==='farm'){
         proposed=farmVisual.residents(s,HabitantesAnimados.farm(s,t),abrigo);
@@ -1167,6 +1205,7 @@
       if(target&&!pilot.rumoX&&!pilot.rumoY){pilot.rumoX=(target.x-s.x)*W;pilot.rumoY=(target.y-s.y)*H;}
 
       occupants=crowd.resolver(proposed,pilot,(x,y,actor)=>{
+        if(s.scene==='town'&&actor?.kind==='figurante'&&figuranteNoPiso(x,y,actor))return true;
         if(s.scene==='farm'&&!abrigo&&actor?.kind==='animal')return farmVisual.animalClear(x/W,y/H,actor,s);
         if(actor?.journey&&s.scene==='interior'){
           if(actor.restAmount!=null)return true; // Interpolação local entre pé da cama e travesseiro.
@@ -1757,6 +1796,23 @@
       walk=moved;
     }
     function update(s,dt,blocked){
+      const {scene,x,y}=s;
+      movePlayer(s,dt,blocked);
+      // Use o deslocamento real, inclusive no último passo de uma rota de
+      // clique/toque. Não viaje por ficar parado ou por chegar do outro mapa.
+      if(blocked||s.scene!==scene||s.x===x&&s.y===y)return;
+      let exit;
+      if(scene==='farm'&&!south.active(s)&&!farmVisual.room(s)&&!anexos.dentro(s)){
+        const px=s.x*1500,py=s.y*1000;
+        if(s.x>x&&px>=1460&&py>=425&&py<=468)exit='>town';
+        if(s.y<y&&py<=140&&py>=120&&px>=327&&px<=368)exit='>cave';
+      }else if(scene==='town'&&s.y>y&&s.y*833>=795&&Math.abs(s.x*1250-631)<=24)exit='>farm';
+      if(exit){
+        route=[];arrival=null;walk=false;
+        activate(places[scene].find(p=>p.area===exit));
+      }
+    }
+    function movePlayer(s,dt,blocked){
       syncScene(s);
       if(blocked){if(!wasBlocked){keys.clear();route=[];arrival=null;}slideX=slideY=0;walk=false;wasBlocked=true;return;}
       if(s.scene==='farm'&&!south.active(s))farmVisual.watchDoor(s);
@@ -2433,7 +2489,7 @@
       if(range)ctx.restore();
       if(fx?.id==='travel'){const f=(now-fx.at)/400;if(f>=0&&f<1){ctx.fillStyle='rgba(19,23,19,'+(.75*(1-f))+')';ctx.fillRect(camera.left,camera.top,camera.width,camera.height);}}
     }
-    img('referencias/vale.webp');img('referencias/cidade.webp');img('arte/sprites-0.png');img('arte/sprites-1.png');
+    img('referencias/vale.webp');img('arte/sprites-0.png');img('arte/sprites-1.png');
     raf=requestAnimationFrame(frame);
     return {heading:()=>{const {dx,dy}=movementInput();return player.heading(dx,dy,dir);},
       mapSpots:()=>{const s=state();return hotspots(s,cave(s));},
@@ -2454,7 +2510,7 @@
     const ctx=canvas.getContext('2d');
     ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);ctx.imageSmoothingEnabled=false;
     ctx.fillStyle='#191a16';ctx.fillRect(0,0,W,H);
-    CidadeComponentes.terreno(ctx,cam,img,{ocultos:hidden});
+    CidadeComponentes.terreno(ctx,cam,img,{ocultos:hidden,estado:s});
     const actors=cityPieces(s,cam,t,{ocultos:new Set([...(hidden||[]),...copasSobreTelhado])});
     actors.sort((a,b)=>(a.depthY??a.y)-(b.depthY??b.y)).forEach(a=>a.draw(ctx));
     // O mapa pode ser aberto a partir de uma jornada direta antes do primeiro quadro.
@@ -2509,5 +2565,5 @@
     ground(ctx,s.scene,s,cv);
   }
   globalThis.Mundo={mount,prepareRoomGrid,path,collision,combatRoute,interiorGeo,interiorClear,interiorSpots,townMap,farmMap,localMap,places};
-  if(typeof module!=='undefined')module.exports={places,collision,path,farmNav,navGrid:grid,interiorGeo,interiorClear,interiorSpots};
+  if(typeof module!=='undefined')module.exports={places,collision,path,farmNav,navGrid:grid,interiorGeo,interiorClear,interiorSpots,extraPoses,figuranteNoPiso};
 })();

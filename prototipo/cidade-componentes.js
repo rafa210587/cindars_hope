@@ -66,6 +66,7 @@
   }
   const solosNovos=new Set(globalThis.RuasEditaveis.solos);
   function terreno(ctx,cam,img,options={}){
+    if(globalThis.SoloCidade)return SoloCidade.desenhar(ctx,cam,options.estado);
     for(const c of setores){
       if(!visivel(c,cam)||options.ocultos?.has(c.id))continue;
       const nome=solosNovos.has(c.id)?c.id.replace('terreno-','solo-rua-'):c.id;
@@ -108,10 +109,41 @@
     }
     recortesDeJogo.set(c,{tex,tile});return tile;
   }
+  // Somente as três fachadas isoladas têm transparência limpa. A camada de
+  // terreno e os demais componentes do jogo não usam os recortes da ilustração.
+  const isoladas=new Set(['predio-padaria','predio-alquimia','predio-pip']);
+  const vazio=()=>{};
+  function desenhoLocal(c,img){
+    if(isoladas.has(c.id)){
+      const [page,u,v]=c.atlas,tex=img(base+'fachadas-'+page+'.webp');
+      return ctx=>{if(tex)ctx.drawImage(tex,u*2,v*2,c.w*2,c.h*2,c.x*sx,c.y*sy,c.w*sx,c.h*sy);};
+    }
+    if(c.id==='predio-taverna'||c.id==='predio-tovin')return ctx=>globalThis.CasasOeste?.desenhar(ctx,c);
+    if(c.id==='predio-templo'||c.id==='predio-camara')return ctx=>globalThis.MonumentosCidade?.desenhar(ctx,c);
+    if(c.id==='predio-ferraria')return ctx=>BairroOficinas.fachada(ctx);
+    if(c.tipo==='mureta'||c.tipo==='solo-canteiro')return ctx=>SoloCidade.canteiro(ctx,c,opaco);
+    return vazio;
+  }
   function atores(cam,img,options={}){
     const out=[];
     for(const c of catalogo){
       if(!visivel(c,cam)||removida(c.id)||options.ocultos?.has(c.id)||options.ocultos?.has(c.pai))continue;
+      // A folha modular é usada tanto fechada como no giro sobre o batente.
+      const local=c.tipo==='porta'&&globalThis.PortasCidade?PortasCidade.posicao(c):c;
+      const folha=c.tipo==='porta'&&(globalThis.BairroResidencial?.porta(local)||globalThis.PortasCidade?.porta(local));
+      if(folha){
+        out.push({key:c.id,componentId:c.id,componente:local,x:(local.x+local.w/2)*sx,
+          y:c.pe*sy,depthY:(c.profundidade??c.pe)*sy,height:local.h*sy,draw:folha});
+        continue;
+      }
+      if(options.modular){
+        if(globalThis.MuralhasCidade?.atores(c,cam,out))continue;
+        if(['piso-pintado','solo-bosque'].includes(c.tipo))continue;
+        const draw=desenhoLocal(c,img);
+        if(draw)out.push({key:c.id,componentId:c.id,componente:c,x:(c.x+c.w/2)*sx,y:c.pe*sy,
+          depthY:(c.profundidade??c.pe)*sy,height:c.h*sy,draw});
+        continue;
+      }
       const planos=options.pessoas&&globalThis.PlanosBarreiras?.[c.id];
       const pano=planos&&img(base+'barreiras.webp');
       if(pano){
@@ -204,6 +236,14 @@
     x=Math.floor(x);y=Math.floor(y);
     let melhor=null,prof=-Infinity;
     for(const c of catalogo){
+      if(c.tipo==='porta'&&globalThis.PortasCidade){
+        const local=PortasCidade.posicao(c);
+        if(local!==c){
+          if(x>=local.x&&x<local.x+local.w&&y>=local.y&&y<local.y+local.h&&
+            !ocultos?.has(c.id)&&!ocultos?.has(c.pai)&&c.pe>prof){melhor=local;prof=c.pe;}
+          continue;
+        }
+      }
       if(x<c.x-3||x>=c.x+c.w+3||y<c.y||y>=c.y+c.h||removida(c.id)||ocultos?.has(c.id)||ocultos?.has(c.pai))continue;
       const z=c.profundidade??c.pe;
       if(z<prof)continue;

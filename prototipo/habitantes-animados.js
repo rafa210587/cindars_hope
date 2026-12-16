@@ -278,6 +278,72 @@
     layer(neck-1,belt,rise*.5);
     layer(-1,neck-1,rise);
   }
-  const api={town,farm,interior,draw,body,build,travel,occupancy,workPose,gait,extra,period:verb=>gestures[verb]?.[1]||1};
+  // Os figurantes usam a mesma âncora de pés do desvio de pessoas.
+  const figurinos={
+    2:['#4b3220','#377258','#85a752',0],3:['#57281a','#a43c24','#e4863e',1],
+    4:['#492a23','#58477c','#ae78a5',0],5:['#6a391a','#255383','#6397b7',2],
+    6:['#392820','#304668','#7b8ea1',3],8:['#733a1d','#28565c','#76a49a',1],
+    9:['#402822','#824123','#c08144',0],10:['#442a1d','#385781','#888bb5',1],
+    11:['#653821','#516032','#9da25b',2]
+  };
+  const trajes=new Map();
+  function figurante(ctx,record,x,y,t,escala){
+    const id=+record.id.slice(7),[cabelo,tecido,luz,chapeu]=figurinos[id];
+    if(!trajes.has(id)){
+      const cv=document.createElement('canvas');cv.width=32;cv.height=51;
+      const g=cv.getContext('2d'),{box,line}=ModulosCenario.brush(g);
+      const contorno='#201821',pele=id===3||id===9?'#ae643d':'#e79a60';
+      for(const u of [9,17]){
+        box(contorno,u,34,7,16);box('#523534',u+1,35,5,13);box('#805139',u+1,43,5,2);
+        box('#906043',u+2,40,3,2);
+        box(contorno,u-1,47,9,4);box('#925636',u,48,6,1);
+      }
+      box(contorno,9,21,14,19);box(tecido,10,22,12,16);
+      box(luz,11,23,2,14);box('#21192966',19,24,3,14);
+      box('#e4ba6d',15,23,1,13);
+      for(const u of [5,21]){
+        box(contorno,u,24,6,12);box(tecido,u+1,24,4,9);box(luz,u+1,24,2,4);
+        box(contorno,u+1,23,5,1);box(luz,u+2,25,2,1);box('#20182166',u+1,29,4,2);
+        box('#bf823b',u+1,31,4,2);box(pele,u+1,34,4,3);
+      }
+      for(const d of [-1,1]){
+        line('#342320',15,26,15+d*5,22,2);
+        line('#d99a43',15,26,15+d*5,22);
+      }
+      box(contorno,10,31,12,4);box('#834228',10,32,12,2);
+      box('#e8b658',14,31,4,4);box('#6b361f',15,32,2,2);
+      box(contorno,8,8,16,13);box(contorno,10,18,12,5);
+      box(cabelo,9,9,14,11);box(pele,10,13,12,7);box(pele,12,19,8,3);
+      box('#ffcf89',11,13,9,5);box('#f4b573',12,18,7,2);
+      for(const u of [12,18]){box(contorno,u,15,2,3);box('#fff3d7',u,15,1,1);}
+      box('#914a2e',15,20,3,1);
+      if(chapeu===2){
+        for(let j=0;j<9;j++){
+          const a=5+Math.floor(j*.55);
+          box(contorno,16-a,j+2,a*2,1);
+          if(j>0)box(j<4?'#e9ac49':'#b57527',17-a,j+2,2*a-2,1);
+          if(j>1)box('#f7ce65',18-a,j+2,3,1);
+        }
+        box('#6d371e',8,10,16,2);box(contorno,1,12,30,3);
+        box('#e1a036',3,12,26,2);box('#ffd876',7,12,12,1);
+        box('#65361d',22,8,2,4);line('#e8c369',22,9,26,5,2);
+      }else if(chapeu===3){
+        box(contorno,7,6,18,9);box('#738492',8,7,16,6);
+        box('#d7c188',8,12,16,2);box('#e0b44f',15,5,2,10);
+      }else{
+        box(contorno,10,5,12,5);box(cabelo,9,7,14,6);
+        for(let u=9;u<23;u+=3)box(cabelo,u,10,2,3+(u+id)%3);
+        if(chapeu){box(contorno,6,7,20,4);box(tecido,7,7,18,3);box(luz,9,6,12,2);}
+        else box('#a55b2f',10,8,8,1);
+      }
+      trajes.set(id,cv);
+    }
+    const pose=Math.sin(t*2.5+id)>.25?1:0,cv=trajes.get(id);
+    ctx.save();ctx.translate(x,y);ctx.scale(escala,escala);ctx.imageSmoothingEnabled=false;
+    ctx.fillStyle='#1f131963';ctx.beginPath();ctx.ellipse(0,-1,13,3,0,0,Math.PI*2);ctx.fill();
+    ctx.drawImage(cv,0,0,32,32,-16,-51-pose,32,32+pose);
+    ctx.drawImage(cv,0,32,32,19,-16,-19,32,19);ctx.restore();
+  }
+  const api={town,farm,interior,figurante,draw,body,build,travel,occupancy,workPose,gait,extra,period:verb=>gestures[verb]?.[1]||1};
   globalThis.HabitantesAnimados=api;if(typeof module!=='undefined')module.exports=api;
 })();

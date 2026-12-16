@@ -633,5 +633,5 @@
     ]));
     return parts;
   }
-  globalThis.ModulosCenario={brush,home,dock,water,barrel,annex};
+  globalThis.ModulosCenario={brush,home,dock,water,barrel,annex,gable,foliage};
 })();

@@ -42,7 +42,14 @@
   // A travessia é desenhada sob os pés e o corrimão na frente do caminhante.
   piece('ponte-leste','Ponte do rio','ponte',[[1245,423],[1333,423],[1333,453],[1245,453]],{...fixed,under:true,water:true});
   piece('ponte-guarda','Corrimão do rio','ponte',[[1245,453],[1333,453],[1333,472],[1245,472]],{...fixed,water:true});
-  piece('marco-estrada','Marco de Dornécia','placa',[[1369,416],[1424,416],[1424,472],[1369,472]],{...fixed,road:true});
+  // Só os postes e a placa ficam à frente de quem passa. A estrada e a mata
+  // nos cantos do recorte precisam permanecer no plano do chão.
+  piece('marco-estrada','Marco de Dornécia','placa',[
+    [1376,465],[1376,431],[1374,428],[1375,423],[1378,420],[1383,422],
+    [1384,427],[1381,431],[1384,436],[1392,435],[1395,432],[1400,433],[1402,435],
+    [1409,435],[1411,430],[1408,427],[1409,423],[1413,420],[1417,422],[1419,427],
+    [1416,431],[1417,464],[1412,467],[1409,465],[1409,461],[1382,461],[1382,465]
+  ],{...fixed,road:true});
   piece('entrada-mina','Portal da mina','portal',[[303,62],[380,62],[385,74],[383,141],[365,146],[355,134],[320,135],[303,142]],fixed);
   piece('quadro-mina','Quadro da mina','quadro',[[405,101],[461,100],[462,152],[405,153]]);
   piece('poco-vale','Poço do vale','poco',[[592,226],[599,204],[645,212],[646,233],[641,236],[644,274],[632,282],[605,283],[593,274],[596,232]],fixed);
@@ -265,6 +272,11 @@
         // Cisalhamento até a base da planta, sem movimentar o pé.
         const shift=brisa(p,time);
         g.save();g.translate(x+shift,y);g.transform(1,0,-shift/h,1,0,0);g.drawImage(tile,0,0,w,h);g.restore();
+      }else if(p.road&&s?.scene==='farm'&&s.y*1000<p.pe&&s.y*1000>=p.y){
+        // A placa fica entre a câmera e o viajante na faixa de passagem.
+        const gap=Math.max(p.x-s.x*1500,s.x*1500-p.x-p.w,0);
+        g.save();g.globalAlpha*=Math.min(1,.35+.065*gap);
+        g.drawImage(tile,x,y,w,h);g.restore();
       }else{
         const bob=p.water&&!p.fixed&&!fixedMotion?.matches?oscillation*(p.tipo==='barco'?1.1:.65):0;
         g.drawImage(tile,x,y+bob,w,h);

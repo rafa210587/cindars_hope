@@ -27,7 +27,7 @@
     ['Residential_3','Residência III',855,537,14,27,578,true],
     ['Residential_4','Residência IV',697,521,14,27,561,true],
     ['Prison','Prisão',921,188,14,29,226,true],
-    ['GateKeeper','Posto da guarda',633,704,18,25,741]
+    ['GateKeeper','Posto da guarda',653,704,18,25,741]
   ];
   // O marco fica na calçada original. A folha cresce para cima a partir da soleira.
   const entries = rows.map(([id,label,x,y,w,h,sidewalk,inset])=>{
@@ -40,12 +40,17 @@
   const byId=Object.fromEntries(entries.map(e=>[e.id,e]));
   // Apenas a alvenaria no nível dos pés é sólida. Beirais ficam no passe visual.
   const bases=[
-    [299,163,484,209],[790,168,946,218],[112,315,212,366],[311,308,352,326],
+    // A base vai até o pé desenhado da fachada. A margem da sola mantém o
+    // personagem à frente da folha fechada, inclusive nas portas de anexo.
+    // Templo e peixaria usam o patamar e o cais como planos de desenho próprios.
+    [299,163,484,209],[790,168,946,223],[112,315,212,372],
+    // A ala oeste do mercado é recuada e deixa livre a ronda de Yael.
+    [311,308,352,326],[327,326,352,331],
     // Paredes das oficinas novas: o forno e a estufa ocupam as alas laterais.
-    [398,345,492,375],[795,365,904,413],[970,334,1005,378],[1050,333,1145,378],
-    [443,520,494,564],[544,525,608,569],[682,502,766,547],[842,526,934,565],
-    [978,494,1026,531],[1074,511,1134,553],[224,508,273,562],[692,611,756,660],
-    [902,625,959,674],
+    [398,345,492,377],[795,365,904,416],[970,334,1005,387],[1050,333,1145,387],
+    [443,520,494,567],[544,525,608,572],[682,502,766,551],[842,526,934,570],
+    [978,494,1026,541],[1074,511,1134,559],[224,508,273,562],[692,611,756,664],
+    [902,625,959,676],
     // Fundos das duas jardineiras de Dagna. O caminho passa diante das bordas.
     [894,578,901,582],[924,578,931,582]
   ];
@@ -168,7 +173,7 @@
     return garden&&y>top-5&&y<top+ry;
   }
   const feira={x:.278,y:.504};
-  const api={feira,workshopStreet,onWorkshopStreet,workshopCurb,fishBridge,entries,byId,bases,stalls,soleHitsStall,marketLanes,pathBehindRenko,insideShopFence};
+  const api={shopFence:fence,feira,workshopStreet,onWorkshopStreet,workshopCurb,fishBridge,entries,byId,bases,stalls,soleHitsStall,marketLanes,pathBehindRenko,insideShopFence};
   globalThis.EnderecosCidade=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

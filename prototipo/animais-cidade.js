@@ -1,5 +1,5 @@
 // A criação urbana é cenográfica. Usa a anatomia e as poses articuladas do
-// rebanho sem entrar no save, na simulação de cuidados ou nas colisões.
+// rebanho sem entrar no save ou na simulação de cuidados.
 (()=>{
   'use strict';
   const art=globalThis.ArteRebanho||require('./arte-rebanho.js');
@@ -17,6 +17,13 @@
   function depth(part){
     // O bezerro fica diante da fachada do curtume e atrás do pinheiro.
     return (part.id==='animal-4'?part.pe+3:part.pe)*sy;
+  }
+  function apoio(part){
+    const model=models[part.id];
+    if(!model||model.key==='duck')return null;
+    // A mastigação muda a cabeça, nunca o apoio das patas.
+    return {x:part.x+part.w/2-(part.id==='animal-4'?7/sx:0),y:part.pe-1,
+      radius:model.height*.42/sx};
   }
   function pose(part,t){
     const model=models[part.id];
@@ -38,7 +45,7 @@
     if(!actor)return false;
     const {x,y,height,clock}=actor,water=actor.key==='duck';
     ctx.save();
-    if(part.id==='animal-4')ctx.translate(-7,0);
+    if(!water)ctx.translate(apoio(part).x*sx-x,0);
     if(water){
       const u=Math.round(x),v=Math.round(y)-1;
       ctx.fillStyle='#13546380';ctx.beginPath();ctx.ellipse(u,v,height*.66,2,0,0,Math.PI*2);ctx.fill();
@@ -66,6 +73,6 @@
     art.draw(ctx,actor);ctx.restore();
     return true;
   }
-  const api={depth,pose,draw};globalThis.AnimaisCidade=api;
+  const api={depth,pose,draw,apoio};globalThis.AnimaisCidade=api;
   if(typeof module!=='undefined')module.exports=api;
 })();
