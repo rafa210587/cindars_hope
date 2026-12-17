@@ -2,7 +2,7 @@
 // Inicia no exterior de cada endereço em perfil descartável. Depois da carga,
 // movimento, ações e transições passam pelo controlador de jogo sem reposicionar o herói.
 module.exports=async function({c,load,viewport,evaluate,press,click,label,until,capture,fs,path,out,assert,errors,walk}){
-  const dir='interiores-jogo',folder=path.join(out,dir);
+  const dir=process.env.PROTO_RELATORIO_CASAS==='1'?'revisao-casas':'interiores-jogo',folder=path.join(out,dir);
   fs.mkdirSync(folder,{recursive:true});
   const all=['Fazenda',...await evaluate('Object.keys(InterioresMundo)')];
   const selected=process.env.PROTO_ENDERECOS?.split(',')||all;
@@ -16,6 +16,14 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
       value.mount=(cv,api)=>{
         const ctl=mount(cv,api);
         window.here=api.state;
+        window.uses=[];
+        const use=PecasInteriores.use;
+        PecasInteriores.use=piece=>{
+          const s=api.state();
+          const near=Mundo.interiorSpots(s).find(p=>p.furniture===piece?.name);
+          window.uses.push({name:piece?.name,px:near?Math.round(Math.hypot((s.x-near.x)*1536,(s.y-near.y)*1024)):null});
+          return use(piece);
+        };
         window.go=ctl.walkTo;
         window.panel=()=>document.querySelector('#shade').hidden?'':document.querySelector('#shade').dataset.panel;
         return ctl;
@@ -38,7 +46,11 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
         Estado.salvar(s,'teste');return [p.x,p.y];
       })()`);
       await click('#secondary');await label('Retomar a última cópia de teste');
-      await until("!panel()&&here()&&document.querySelector('#near').textContent.match(/Abrir|Porta da casa/)",55);
+      // A barra exibe o estado da ferramenta. A prova de abertura é a
+      // transição após E, abaixo, sem depender de uma legenda específica.
+      await until("!panel()&&here()?.scene==="+JSON.stringify(farm?'farm':'town'),55);
+      const loaded=await evaluate('[here().x,here().y]');
+      assert.ok(Math.hypot((loaded[0]-start[0])*1536,(loaded[1]-start[1])*1024)<16,'longe da porta inicial');
       // O cursor ainda está na rua, sem a projeção inversa da planta.
       await c('Input.dispatchMouseEvent',{type:'mouseMoved',x:640,y:399,pointerType:'mouse'});
       await press('e','KeyE');
@@ -61,6 +73,7 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
         await evaluate("Object.keys(ProgramaInteriores[here().house].actions||{}).sort()"));
       for(const p of points){
         try{
+          await evaluate('window.uses.length=0');
           assert.ok(await evaluate('go('+JSON.stringify(p.route)+')'),'sem rota');
           await until('!!panel()',112);
           const result=await evaluate("({panel:panel(),counter:here().village.activeCounter,title:document.querySelector('#panelTitle').textContent,content:document.querySelector('#panelBody').innerText.length})");
@@ -68,7 +81,13 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
           if(p.counter)assert.equal(result.counter,p.counter);
           if(p.route==='farmLetter')assert.ok(await evaluate('here().village.flags.letter_read'));
           assert.ok(result.content>0,'painel vazio');
-          report.interactions.push({route:p.route,panel:p.panel,title:result.title});
+          const use=await evaluate('window.uses.at(-1)');
+          if(p.route.startsWith('furniture:')){
+            assert.equal(use?.name,p.route.slice(10),'ação sem reação da própria peça');
+            assert.ok(use.px!=null&&use.px<58,'fora de alcance '+use.px);
+            if(process.env.PROTO_RELATORIO_CASAS==='1')await capture(dir+'/'+id+'-'+use.name);
+          }
+          report.interactions.push({route:p.route,panel:p.panel,title:result.title,use});
         }catch(e){report.failures.push(p.route+' '+e.message);}
         for(let i=0;i<4&&await evaluate('!!panel()');i++)await click('#close');
       }

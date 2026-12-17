@@ -63,3 +63,47 @@ for(const house of Object.keys(InterioresMundo)){
     }
   });
 }
+
+test('plantas compactas preservam a escala do piso e os apoios dentro das salas',()=>{
+  for(const [house,source] of Object.entries(InterioresMundo)){
+    const id=house.slice(6),g=world.interiorGeo({house});
+    assert.deepEqual(g.layout.rooms.map(r=>r[0]),source.rooms.map(r=>r[0]),id);
+    const area=g.rectangles.reduce((sum,r)=>sum+(r.r-r.l)*(r.b-r.t),0);
+    assert.ok(Math.abs(area-(g.frame.r-g.frame.l)*(g.frame.b-g.frame.t))<.01,id);
+    assert.ok(g.layout.size[0]<InterioresMundo[house].size[0],id);
+    assert.equal(g.layout.size[1],InterioresMundo[house].size[1],id);
+    for(const item of g.furniture.filter(p=>p.support)){
+      const room=g.rectangles.find(r=>r.id===item.room),half=item.support.width/2;
+      const label=id+' / '+item.name;
+      assert.ok(item.x-half>=room.l&&item.x+half<=room.r,label);
+      assert.ok(item.y<=room.b&&item.y-item.support.depth>=room.t-.01,label);
+      if(item.y-item.support.depth>room.t+12)continue;
+      for(const gap of g.gaps.filter(v=>!v.vertical&&Math.abs(v.line-room.t)<.01))
+        assert.ok(item.x+half<=gap.a||item.x-half>=gap.b,label+' · passagem');
+      for(const door of g.doors.filter(d=>Math.abs(d.y-room.t)<.01))
+        assert.ok(Math.abs(item.x-door.x)>=half+21,label+' · porta');
+    }
+  }
+});
+test('acervo de cada salão preserva a função do local',()=>{
+  const pieces=id=>world.interiorGeo({house:'House_'+id}).furniture;
+  assert.equal(pieces('Chamber').filter(p=>p.name.startsWith('council_chair_')).length,8);
+  assert.equal(pieces('GateKeeper').filter(p=>p.sprite==='bed'||p.acervo==='cot').length,3);
+  assert.deepEqual(pieces('MarketHall').filter(p=>p.name.startsWith('display_table_')).map(p=>p.acervo).sort(),['cheese','produce']);
+  const smith=pieces('Blacksmith'),x=name=>smith.find(p=>p.name===name).x;
+  assert.ok(Math.abs(x('decor_heat_zone')-x('Station_Forge'))<70);
+});
+
+test('o banho só abre para o corredor e o biombo resguarda a banheira',()=>{
+  const g=world.interiorGeo({house:'House_Inn'});
+  const bath=g.rectangles.find(r=>r.id==='bath'),hall=g.rectangles.find(r=>r.id==='corridor');
+  const openings=g.gaps.filter(v=>v.vertical?
+    (v.line===bath.l||v.line===bath.r)&&v.a<bath.b&&v.b>bath.t:
+    (v.line===bath.t||v.line===bath.b)&&v.a<bath.r&&v.b>bath.l);
+  assert.equal(openings.length,1);
+  const [entry]=openings;
+  assert.ok(entry.vertical&&entry.line===hall.l&&entry.line===bath.r);
+  const tub=g.furniture.find(p=>p.name==='bath_tub'),screen=g.furniture.find(p=>p.name==='privacy_screen');
+  assert.ok(tub.x<screen.x&&screen.x<entry.line&&tub.y<screen.y);
+  assert.ok(!g.doors.some(d=>d.from==='bath'));
+});

@@ -16,7 +16,13 @@
       for(const p of geo.furniture){
         if(!p.approach||p.y<depth)continue;
         const base=ponto(p.x,p.y);
-        const [,w,h]=pecas?.[p.room+'/'+p.name]||pecas?.[p.name]||[0,p.sprite==='bed'?56:p.fixture?.width||p.support.width,p.sprite==='bed'?82:p.height];
+        // A frente e o perfil têm silhuetas diferentes. O toque acompanha a
+        // vista atual mesmo depois de a planta já ter sido projetada.
+        const size=globalThis.GiroPecas?.size?.(geo.house,p)??globalThis.MoveisVale?.interiorSize?.(p);
+        const art=pecas?.[p.room+'/'+p.name]||pecas?.[p.name];
+        const w=size?.[0]??art?.[1]??p.fixture?.width??p.support?.width;
+        const h=size?.[1]??art?.[2]??p.height;
+        if(!(w>0&&h>0))continue;
         if(Math.abs(click.x-base.x)>w*.45||click.y<base.y-h*.93||click.y>base.y+2)continue;
         depth=p.y;best=p;
       }

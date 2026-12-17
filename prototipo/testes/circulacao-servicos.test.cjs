@@ -37,11 +37,20 @@ test('a circulação dos 13 balcões permite caminhar da rua ao posto de trabalh
 test('a nave tem passagem contínua entre os bancos e os fundos da padaria ficam alcançáveis',()=>{
   const temple=world.interiorGeo({house:'House_Temple'});
   const nave=temple.rectangles.find(r=>r.id==='nave'),pews=temple.furniture.filter(p=>p.fixture?.type==='pew');
-  assert.equal(pews.length,4);
+  assert.equal(pews.length,8);
+  assert.equal(new Set(pews.map(p=>p.y)).size,4);
+  for(const p of pews){
+    assert.equal(world.collision('interior:House_Temple',p.x/1536,(p.y-6)/1024),false);
+    for(const x of [nave.l+78,nave.r-78])assert.equal(world.collision('interior:House_Temple',x/1536,p.y/1024),true);
+  }
   const x=(nave.l+nave.r)/2;
   for(let y=pews[0].y-20;y<nave.b+5;y+=3)for(const dx of [-24,0,24])
     assert.equal(world.collision('interior:House_Temple',(x+dx)/1536,y/1024),true);
   const house='House_Bakery',g=world.interiorGeo({house}),oven=g.furniture.find(f=>f.name==='oven'),back=g.servicePosts.npc_mella.back,work=g.servicePosts.npc_mella.work;
+  const ovens=g.furniture.filter(p=>p.fixture?.type==='oven');
+  assert.equal(ovens.length,2);
+  assert.equal(ovens[0].y,ovens[1].y);
+  assert.ok(Math.abs(ovens[0].x-ovens[1].x)>=80);
   assert.equal(oven.fixture.type,'oven');assert.ok(oven.fixture.width>70&&oven.fixture.height>52);
   assert.ok(world.path('interior:'+house,back,work).length>0);
   assert.equal(g.roomAt(work.x,work.y),'bakery');

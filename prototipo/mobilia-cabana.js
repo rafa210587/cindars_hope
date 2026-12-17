@@ -393,6 +393,19 @@
    else art(ctx,s,{kind:id,on:true},false);
    ctx.restore();
  }
+ // O assento lateral se alinha com o tampo, mantendo os pés na célula reservada.
+ function ajuste(s,o){
+   if(o.kind==='table'){
+     return s.village.home.items.some(a=>a.room==='ground'&&a.kind==='chair'&&a.r===o.r&&
+       (a.c===o.c-1&&orientation(a)===3||a.c===o.c+size(o)[0]&&orientation(a)===1))?-6:0;
+   }
+   if(o.kind!=='chair'||!(orientation(o)%2))return 0;
+   const items=s.village.home.items,dir=orientation(o)===1?-1:1;
+   const mesa=items.find(m=>m.room==='ground'&&m.kind==='table'&&
+     (dir>0?m.c===o.c+1:m.c+size(m)[0]===o.c)&&o.r>=m.r&&o.r<m.r+size(m)[1]);
+   if(!mesa||items.some(m=>m.room==='ground'&&m!==o&&solid(m)&&m.c<=o.c&&m.c+size(m)[0]>o.c&&m.r===o.r+1))return 0;
+   return o.r===mesa.r?6:0;
+ }
  function bloqueado(s,x,y){
    const g=grid(s);if(!g)return false;
    const u=x-g.x,v=y-g.y;
@@ -411,7 +424,7 @@
      const area={lamp:'cabLamp',table:'domestic',wardrobe:'cabWardrobe',chair:'seat',chest:'chest'}[o.kind];
      const label={lamp:o.on?'Apagar luz':'Acender luz',table:'Servir à mesa',wardrobe:'Armário · conjuntos',chair:'Sentar',chest:'Baú da casa'}[o.kind];
      const point={area,label,x:(g.x+(c+.5)*g.step)/1500,y:(g.y+(r+.5)*g.step)/1000,itemIndex:h.items.indexOf(o)};
-     if(o.kind==='chair')point.seat={x:(g.x+(o.c+.5)*g.step)*1.024,y:(g.y+(o.r+1)*g.step)*1.024,lado:orientation(o)===1?1:-1,facing:orientation(o)};
+     if(o.kind==='chair')point.seat={x:(g.x+(o.c+.5)*g.step)*1.024,y:(g.y+(o.r+1)*g.step+ajuste(s,o))*1.024,lado:orientation(o)===1?1:-1,facing:orientation(o)};
      spots.push(point);
    }
    return spots;
@@ -422,20 +435,20 @@
    let best=-Infinity,hit;
    for(const p of alvos(s)){
      const o=s.village.home.items[p.itemIndex],[w,h]=size(o);
-     const x=g.x+(o.c+w/2)*g.step,y=g.y+(o.r+h)*g.step;
+     const x=g.x+(o.c+w/2)*g.step,y=g.y+(o.r+h)*g.step+ajuste(s,o);
      if(y>=best&&Math.abs(px-x)<=w*g.step/2&&py>=y-heights[o.kind]&&py<=y+1){
        best=y;hit={...p,cabana:true};
      }
    }
    const [w,h]=size({kind:'bed',...g.leito});
-   if(!hit&&Math.abs(px-g.x-(g.leito.c+w/2)*16)<=w*8-3&&py>=g.y+g.leito.r*16&&py<=g.y+(g.leito.r+h)*16)return planta().alvos(s).find(p=>p.area==='bed');
+   if(!hit&&Math.abs(px-g.x-(g.leito.c+w/2)*16)<=w*8-3&&py>=g.y+g.leito.r*16+planta().recuoLeito(g.leito)&&py<=g.y+(g.leito.r+h)*16+planta().recuoLeito(g.leito))return planta().alvos(s).find(p=>p.area==='bed');
    return hit;
  }
  function art(ctx,s,o,live){MoveisVale.paint(ctx,s,o,live,...size(o));}
  function atores(s,actors){
    const g=grid(s);if(!g||!s.village.home)return;
    for(const o of ground(s.village.home)){
-     const [w,h]=size(o),x=(g.x+(o.c+w/2)*g.step)*1.024,y=(g.y+(o.r+(o.kind==='art'?0:h))*g.step)*1.024;
+     const [w,h]=size(o),x=(g.x+(o.c+w/2)*g.step)*1.024,y=(g.y+(o.r+(o.kind==='art'?0:h))*g.step+ajuste(s,o))*1.024;
      actors.push({x,y,height:62,depthY:solid(o)?y:(g.y-1)*1.024,draw(ctx){
        ctx.save();ctx.translate(x,y);ctx.scale(1.024,1.024);art(ctx,s,o,true);ctx.restore();
      }});

@@ -219,8 +219,17 @@
         if(on('Tapetes')&&index){
           if(local)local.mat(room,(x,y,w,h)=>rug(x,y,w,h,true),s.things);
           if(/bedroom|guest_/.test(room.id)){
-            const alta=v-y>=175;
-            rug((x+u)/2,y+(alta?116:61),Math.min(146,(u-x)*.36),alta?58:46);
+            // Em quartos rasos, o tapete fica entre os apoios e acima da divisória.
+            const alta=v-y>=200,base=alta?Math.min(116,v-y-99):51;
+            const camas=geo.furniture.filter(p=>p.room===room.id&&(p.sprite==='bed'||p.acervo==='cot')).sort((a,b)=>a.x-b.x);
+            const left=!alta&&camas.length?camas[0].x+72:x+15;
+            const right=!alta&&camas.length>1?camas[1].x-40:u-15;
+            const w=Math.floor(Math.min(126,(u-x)*.34,right-left)),h=Math.round(Math.min(alta?58:44,w*.57));
+            const cx=Math.max(left+w/2,Math.min(right-w/2,(x+u)/2));
+            if(w>=48&&globalThis.MoveisVale?.decor?.naturalWidth){
+              g.save();g.translate(Math.round(cx),Math.round(y+base+h/2));
+              MoveisVale.tapete(g,w,h);g.restore();
+            }else if(w>=48)rug(cx,y+base,w,h);
           }
           if(!local&&/visiting|shop/.test(room.id))rug((x+u)/2,v-63,150,76);
         }
@@ -321,6 +330,7 @@
       }
     }
     function furnishing(p){
+      if(globalThis.PecasInteriores?.draw(g,s.address,p,t))return;
       if(globalThis.MoveisVale?.interior(g,moveis?MoveisCidade.sentido(geo,p):p,on('Luzes')))return;
       if(moveis&&MoveisCidade.item(g,moveis,p,t,on('Luzes')))return;
       let {x,y,sprite:key,name}=p;
@@ -555,7 +565,7 @@
       }
       g.restore();
       if(on('Decoração')){
-        for(const x of [l+20,r-20])pot(x,b-15,index%2);
+        if(!index)for(const x of [l+20,r-20])pot(x,b-15,index%2);
         details();
       }
     }

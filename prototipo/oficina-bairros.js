@@ -37,6 +37,18 @@
     return special[p.name]||fixtures[p.fixture?.type]||furniture[p.sprite]||p.kind;
   }
 
+  // Pivô da fechadura no batente direito. A folha permanece travada.
+  function trinco(g,x,y,toque=0){
+    g.save();g.translate(Math.round(x)+10,Math.round(y)-25);
+    const rect=(c,u,v,w,h)=>{g.fillStyle=c;g.fillRect(u,v,w,h)};
+    rect('#191a20',-8,-6,17,13);rect('#796753',-7,-5,15,11);
+    rect('#ccaa6d',-7,-5,15,1);rect('#443829',-6,-3,13,8);
+    g.translate(Math.round(2*toque),0);
+    rect('#251a14',-5,-4,10,10);rect('#b37b34',-4,-3,8,8);
+    rect('#ffda81',-4,-3,8,2);rect('#e8ad4a',-3,-1,6,5);
+    rect('#281e1a',-2,-1,4,3);rect('#281e1a',-1,2,2,2);
+    g.restore();
+  }
   function kit({g,box,line,wood,stone,shade,ellipse,books,lantern,glow,on,t,profile,geo}){
     const {motif,theme:[a,b,c],key}=profile;
     const ink='#301c18',gold='#efaf48',paper='#ffe5a7',iron='#514b49';
@@ -158,7 +170,7 @@
         if(room.id==='entrance')rug(x-73,y+5,258,57);
         return;
       }
-      if(room.id==='nave'){rug(x,room.b-105,92,191);return;}
+      if(room.id==='nave'){rug(x,room.b-119,92,218);return;}
       if(/^(bakery|lab|forge|workshop|tannery|workfront|display)$/.test(profile.room)){
         if(/^(reception|shop|entrance|workfront)$/.test(room.id))rug(x,room.b-40,129,52);
         return;
@@ -252,7 +264,20 @@
     function partition(w){
       if(key==='Prison'&&w.privateWall&&w.top==null){
         const mid=(w.x1+w.x2)/2;
+        const door=geo.doors?.find(d=>d.y===w.y&&Math.abs(d.x-mid)<1);
+        if(!door){grade(w.x1+9,w.y-49,w.x2-w.x1-18,43);return;}
         for(const x of [w.x1+9,mid+23])grade(x,w.y-49,mid-w.x1-32,43);
+        grade(mid-23,w.y-56,46,56);
+        for(const u of [mid-22,mid+17]){
+          box('#201f20',u,w.y-55,6,54);
+          box('#837c6d',u+1,w.y-54,3,52);
+          box('#d4c7a5',u+1,w.y-54,1,52);
+        }
+        for(const v of [w.y-45,w.y-14]){
+          box('#19191b',mid-24,v,10,6);box('#817562',mid-23,v+1,8,4);
+          box('#d7c99e',mid-23,v+1,8,1);box('#1e1b1a',mid-18,v+2,2,2);
+        }
+        trinco(g,mid,w.y);
       }
       if(key==='MarketHall'&&w.top==null&&w.x2-w.x1>160&&geo.rectangles.some(r=>r.id==='entrance'&&r.t===w.y)){
         const x=w.x1+9,width=w.x2-w.x1-18;
@@ -415,6 +440,6 @@
     }
     return {surface,banner,shelf,emblem,mat,custom,stock,tabletop,icon,partition};
   }
-  globalThis.OficinaBairros={catalog,kit,label};
+  globalThis.OficinaBairros={catalog,kit,label,trinco};
   if(typeof module!=='undefined')module.exports=catalog;
 })();

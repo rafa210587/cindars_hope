@@ -182,6 +182,9 @@
           }
         }
         observed.clear();offset.clear();
+        // Ao voltar o relógio da prévia, a pose vem do novo horário.
+        // Não iniciar o despertar dos moradores ao trocar a cena de teste.
+        if(jump<0){early.clear();return;}
       }
       for(const [id,after] of now.plans){
         const before=old.plans.get(id);

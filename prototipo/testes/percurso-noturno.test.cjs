@@ -107,3 +107,12 @@ test('Pip espera a soleira ocupada e continua quando o jogador sai',()=>{
   }
   assert.equal(blocked,75);assert.ok(entered);
 });
+
+test('voltar da prévia noturna ao meio-dia não inicia uma travessia de quarto',()=>{
+  const run=P.create(world),s=state(23);
+  run.update(s,0,.04,[]);
+  s.hour=12;
+  run.update(s,1,.04,[]);
+  assert.equal(run.active.size,0);
+  assert.equal(run.waiting.size,0);
+});

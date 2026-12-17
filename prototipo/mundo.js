@@ -26,7 +26,7 @@
   }
   const salao=globalThis.SalaoEstalagem||require('./salao-estalagem.js');
   if(typeof module!=='undefined'){
-    require('./organizar-moradias.js');require('./organizar-servicos.js');require('./organizar-oficios.js');
+    require('./organizar-moradias.js');require('./organizar-servicos.js');require('./organizar-oficios.js');require('./acervo-cidade.js');
   }
   const urban=globalThis.InterioresUrbanos||require('./interiores-urbanos.js');
   const bodies=globalThis.CorposMundo||require('./corpos-mundo.js');
@@ -710,9 +710,35 @@
     if(/rug|carpet|mat/.test(key))return 'rug';
     return 'crate';
   }
+  // Em pixels do piso. A sola da peça fica em (x,y) e seu pivô no centro
+  // do apoio. O giro não desloca esse centro nem altera o desenho de origem.
+  const interiorDaPeca=new WeakMap();
+  const eixosFrente=[[0,1],[-1,0],[0,-1],[1,0]];
+  function frentePeca(p,distancia,lateral=0,costas=false){
+    const [nx,ny]=eixosFrente[p.facing??0],{width,depth}=p.support;
+    const d=((nx?width:depth)/2+distancia)*(costas?-1:1);
+    return {x:p.x+nx*d+ny*lateral,y:p.y-depth/2+ny*d-nx*lateral};
+  }
+  function orientarPeca(p,facing){
+    if(!Number.isInteger(facing)||facing<0||facing>3)throw new RangeError('Orientação inválida');
+    const apoio=p.support,lateral=!!(facing%2);
+    if(apoio&&!!apoio.lateral!==lateral){
+      p.y+=(apoio.width-apoio.depth)/2;
+      p.support={...apoio,width:apoio.depth,depth:apoio.width,lateral};
+    }
+    p.facing=facing;
+    const geo=interiorDaPeca.get(p);
+    if(geo){
+      delete navCaches['interior:'+geo.house];
+      delete geo.spots;
+      geo.servicePosts=staffStations(geo.house,geo);
+      interiorSpots(geo);
+    }
+    return p;
+  }
   function interiorGeo(s){
     if(interiorCache.has(s.house))return interiorCache.get(s.house);
-    const layout=rooms[s.house]||rooms.House_Inn,[width,height]=layout.size;
+    const layout=urban.floorPlan(s.house,rooms[s.house]||rooms.House_Inn),[width,height]=layout.size;
     const {unit,depth}=urban.measure(s.house),X=x=>W*.5+x*unit,Y=y=>H*.87-(y+height/2)*depth;
     const program=globalThis.ProgramaInteriores[s.house]||{},theme=urban.palette(program.template,s.house);
     const locked=id=>program.privateRooms?.includes(id)||/^cell_/.test(id);
@@ -723,14 +749,16 @@
       const bounds=rectangles[i];
       const props=layout.props.filter(([,px,py])=>px>=x&&px<x+w&&py>=y&&py<y+h);
       const names=props.map(p=>p[0]);
-      for(const [j,[name]] of props.entries()){
+      if(s.house==='House_Bakery'&&room==='bakery')names.push('oven_02');
+      if(s.house==='House_Temple'&&room==='nave')names.push('bench_05','bench_06','bench_07','bench_08');
+      for(const [j,name] of names.entries()){
         const sprite=timber(name),sizes={bed:76,cupboard:65,forge:64,table:38,chair:32,rug:40,kitchen_counter:50,room_lamp:29,workbench:54};
         const fixture=urban.fixture(name,s.house);
         const heightPx=fixture?.height||(sprite==='bed'&&/hund|gurd|gruta/.test(name)?89:sizes[sprite]||42);
         const fr=atlas[sprite]?.[0]||[0,0,0,16,26],visualWidth=fixture?.width||heightPx*fr[3]/fr[4];
         const narrow=sprite==='room_lamp'||sprite==='tool_rack_keyart_v4';
-        const support=sprite==='rug'?null:sprite==='bed'?{width:62,depth:62}:
-          {width:visualWidth*(['counter','fishBench'].includes(fixture?.type)?.97:narrow?.36:.78),depth:fixture?.depth||heightPx*(sprite==='table'||sprite==='workbench'?.34:.21)};
+        const support=sprite==='rug'?null:sprite==='bed'?{width:62,depth:56}:
+          {width:visualWidth*(['counter','fishBench'].includes(fixture?.type)?.97:fixture?.type==='pew'?1:narrow?.36:.78),depth:fixture?.depth||heightPx*(sprite==='table'||sprite==='workbench'?.34:.21)};
         // O fundo do armário coincide com o rodapé. A face e o alvo de caminhada
         // acompanham a profundidade do apoio, independentemente do tamanho da sala.
         const againstWall=['washstand','stove','Station_CookingStation'].includes(name)||sprite==='cupboard'||name==='personal_archive'||name==='decor_specimens';
@@ -738,8 +766,10 @@
         const [u,v]=urban.place(s.house,room,names,j);
         const px=clamp(bounds.l+(bounds.r-bounds.l)*u,bounds.l+visualWidth/2+5,bounds.r-visualWidth/2-5);
         const py=againstWall?bounds.t+support.depth:
-          clamp(bounds.t+(sprite==='bed'?89:(bounds.b-bounds.t)*v),bounds.t+(support?.depth||0)+9,bounds.b-10);
-        furniture.push({name,sprite,x:px,y:py,height:heightPx,support,room,fixture});
+          clamp(bounds.t+(sprite==='bed'?65:(bounds.b-bounds.t)*v),bounds.t+(support?.depth||0)+9,bounds.b-10);
+        const piece={name,sprite,x:px,y:py,height:heightPx,support,room,fixture};
+        if(j>=props.length)piece.supplemental=true;
+        furniture.push(piece);
       }
     }
     if(s.house==='House_Inn')salao.mobiliar(rectangles.find(r=>r.id==='salon'),furniture);
@@ -754,23 +784,13 @@
         }
       }
     }
-    const windows=rectangles.filter(r=>Math.abs(r.t-frame.t)<1).flatMap(r=>{
-      if(program.template==='detention'&&/^cell/.test(r.id))return [];
-      const tall=furniture.filter(p=>p.room===r.id&&p.sprite==='cupboard');
-      const us=r.r-r.l>460?[.27,.73]:[.52];
-      return us.map(u=>{
-        const center=r.l+(r.r-r.l)*u;
-        const x=[0,-72,72,-108,108].map(dx=>center+dx).find(px=>
-          px>r.l+38&&px<r.r-38&&tall.every(p=>Math.abs(px-p.x)>=65));
-        return {x:x??center,y:frame.t-30};
-      });
-    });
+    const windows=[];
     const roomAt=(x,y)=>rectangles.find(r=>x*W>=r.l&&x*W<=r.r&&y*H>=r.t&&y*H<=r.b)?.id;
     const walls=[],doors=[],gaps=[];
-    function partition(vertical,line,lo,hi,restricted){
+    function partition(vertical,line,lo,hi,restricted,bathEntry){
       if(hi-lo<3)return;
-      const half=Math.min(51,(hi-lo)/2-3);
-      const mid=(lo+hi)/2,segments=restricted?[[lo,hi]]:[[lo,mid-half],[mid+half,hi]];
+      const half=Math.min(bathEntry?32:51,(hi-lo)/2-3);
+      const mid=bathEntry?hi-53:(lo+hi)/2,segments=restricted?[[lo,hi]]:[[lo,mid-half],[mid+half,hi]];
       if(!restricted)gaps.push({vertical,line,a:mid-half,b:mid+half});
       for(const [a,b] of segments){
         if(vertical){for(let y=a;y<b;y+=22)walls.push({x1:line-4,x2:line+4,top:y,y:Math.min(b,y+22)});}
@@ -780,14 +800,18 @@
     for(let i=0;i<rectangles.length;i++)for(const b of rectangles.slice(i+1)){
       const a=rectangles[i],restricted=locked(a.id)||locked(b.id);
       if(s.house==='House_Fishery'&&[a.id,b.id].every(id=>['workfront','millwork'].includes(id)))continue;
-      if(Boolean(locked(a.id))!==Boolean(locked(b.id))&&(Math.abs(a.b-b.t)<.1||Math.abs(b.b-a.t)<.1)){
+      // O banho tem um único acesso lateral pelo corredor. Os hóspedes
+      // chegam aos quartos pelo outro lado, sem atravessar a área de banho.
+      const bath=s.house==='House_Inn'&&(a.id==='bath'||b.id==='bath');
+      const bathEntry=bath&&(a.id==='corridor'||b.id==='corridor');
+      if(!bath&&Boolean(locked(a.id))!==Boolean(locked(b.id))&&(Math.abs(a.b-b.t)<.1||Math.abs(b.b-a.t)<.1)){
         const lo=Math.max(a.l,b.l),hi=Math.min(a.r,b.r);
         if(hi-lo>45)doors.push({x:(lo+hi)/2,y:Math.abs(a.b-b.t)<.1?a.b:b.b,id:locked(a.id)?a.id:b.id,from:locked(a.id)?b.id:a.id,side:locked(a.id)?(a.t<b.t?1:-1):(b.t<a.t?1:-1)});
       }
       if(Math.abs(a.r-b.l)<.1||Math.abs(b.r-a.l)<.1)
-        partition(true,Math.abs(a.r-b.l)<.1?a.r:b.r,Math.max(a.t,b.t),Math.min(a.b,b.b),restricted);
+        partition(true,Math.abs(a.r-b.l)<.1?a.r:b.r,Math.max(a.t,b.t),Math.min(a.b,b.b),restricted||bath&&!bathEntry,bathEntry);
       if(Math.abs(a.b-b.t)<.1||Math.abs(b.b-a.t)<.1)
-        partition(false,Math.abs(a.b-b.t)<.1?a.b:b.b,Math.max(a.l,b.l),Math.min(a.r,b.r),restricted);
+        partition(false,Math.abs(a.b-b.t)<.1?a.b:b.b,Math.max(a.l,b.l),Math.min(a.r,b.r),restricted||bath);
     }
     // O fundo da loja de Renko liga a bancada ao estoque. A meia-parede fecha
     // a ponta oeste; a abertura à direita fica livre para o giro do atendente.
@@ -807,7 +831,7 @@
       if(s.house==='House_Manor'&&room.id==='domestic'){
         for(const p of contents){
           if(p.name==='stove')p.x=room.r-81;
-          if(p.name==='washstand')p.x=room.r-29;
+          if(p.name==='washstand')p.x=room.r-32;
         }
       }
       for(const organize of [globalThis.organizarOficios,globalThis.organizarServicos,globalThis.organizarMoradias])
@@ -818,6 +842,26 @@
     const threshold=Math.round((address?.leaf[2]||22)*W/1250*52/42);
     const geom={house:s.house,layout,X,Y,frame,threshold,windows,theme,furniture,walls,gaps,doors:privacyDoors,rectangles,roomAt,locked,program};interiorCache.set(s.house,geom);
     (globalThis.RotinasCidade||require('./rotinas-cidade.js')).addLodgings(s.house,geom);
+    AcervoCidade.arrange(s.house,rectangles,furniture);
+    for(const p of furniture){
+      const facing=program.facing?.[p.name]??p.facing;
+      if(facing!=null)orientarPeca(p,facing);
+      interiorDaPeca.set(p,geom);
+    }
+    // Verificar a composição final, incluindo as camas de hóspedes e os armários deslocados.
+    for(const r of rectangles.filter(r=>Math.abs(r.t-frame.t)<1)){
+      if(program.template==='detention'&&/^cell/.test(r.id))continue;
+      const tall=furniture.filter(p=>p.room===r.id&&
+        (p.sprite==='cupboard'||p.sprite==='bed'||p.y-r.t<45&&p.height>=42));
+      for(const u of r.r-r.l>460?[.27,.73]:[.52]){
+        const center=r.l+(r.r-r.l)*u;
+        for(let i=0;i<r.r-r.l;i+=4){
+          const x=[center-i,center+i].find(px=>px>r.l+38&&px<r.r-38&&
+            tall.every(p=>Math.abs(px-p.x)>=65)&&windows.every(w=>Math.abs(px-w.x)>=80));
+          if(x!=null){windows.push({x,y:frame.t-30});break;}
+        }
+      }
+    }
     geom.servicePosts=staffStations(s.house,geom);
     return geom;
   }
@@ -832,18 +876,20 @@
       const workItem=g.furniture.find(f=>f.name===targetName&&!g.locked(f.room));
       if(!workItem)continue;
       function atFace(item,behind){
-        const side=behind?-1:1,edge=item.y-(behind?item.support.depth:0);
         for(const dy of [14,21,29])for(const dx of [0,-12,12,-25,25]){
-          const p=clearPoint(item,item.x+dx,edge+side*dy);if(p)return p;
+          const {x,y}=frentePeca(item,dy,dx,behind);
+          const p=clearPoint(item,x,y);if(p)return p;
         }
       }
       const front=atFace(counter,false),back=atFace(counter,true),work=atFace(workItem,false);
       // A lateral voltada ao destino tem prioridade, desde que permaneça transitável.
-      const first=id==='npc_renko'?1:Math.sign(workItem.x-counter.x)||1;
+      const [nx,ny]=eixosFrente[counter.facing??0];
+      const first=id==='npc_renko'?1:Math.sign(ny*(workItem.x-counter.x)-nx*(workItem.y-counter.y))||1;
       let gate;
       for(const sign of [first,-first]){
-        const lateral=counter.x+sign*(counter.fixture.width/2+24);
-        gate=clearPoint(counter,lateral,counter.y-counter.support.depth/2);
+        const lateral=sign*(counter.fixture.width/2+24);
+        const {x,y}=frentePeca(counter,-(nx?counter.support.width:counter.support.depth)/2,lateral);
+        gate=clearPoint(counter,x,y);
         if(gate)break;
       }
       if(front&&back&&gate&&work)posts[id]={front,gate,back,work};
@@ -873,10 +919,15 @@
       if(geo.locked(p.room)||!p.support)continue;
       const action=geo.program.actions?.[p.name];
       // Aproximar pela frente no mesmo cômodo, inclusive ao tocar na decoração.
-      const dx=Math.min(24,p.support.width*.42);
+      delete p.approach;
+      // As cadeiras das mesas dão para o tampo. Chega-se pelo corredor,
+      // deixando a orientação do assento para a pose de quem senta.
+      const chair=p.sprite==='chair'||p.seat;
+      const dx=Math.min(24,(p.facing%2&&!chair?p.support.depth:p.support.width)*.42);
       let a;
       for(const [u,v] of [[0,14],[-dx,14],[dx,14],[0,23],[-dx,23],[dx,23]]){
-        const x=(p.x+u)/W,y=(p.y+v)/H;
+        const target=chair?{x:p.x+u,y:p.y+v}:frentePeca(p,v,u);
+        const x=target.x/W,y=target.y/H;
         if(geo.roomAt(x,y)===p.room&&collision(scene,x,y)){a={x,y};break;}
       }
       if(!a)continue;
@@ -1511,6 +1562,7 @@
         return;
       }
       cadeira=null;
+      if(s.scene==='farm'&&p.cabana&&p.itemIndex==null)globalThis.MoveisVale?.useKitchen(s,area);
       if(s.scene==='farm'&&p.cabStation){
         if(!s.village.cabana?.[p.cabStation===1?'bancada':'forno'])return;
         s.village.station=p.cabStation;
@@ -1644,14 +1696,15 @@
         }
       }
       if(p.action&&!p.counter&&s.village){
+        const activatePiece=()=>globalThis.PecasInteriores?.use(interiorGeo(s).furniture.find(o=>o.name===p.furniture));
         if(p.action==='shop_sael'){
           if(globalThis.RotinasCidade.plan(s,'npc_sael').place!==s.house){api.notice('Sael está fora da peixaria. Consulte a agenda de moradores.');return;}
           if(!globalThis.RotinasCidade.open(s,'npc_sael')){api.notice('Peixaria fechada · 09h–22h');return;}
-          s.village.chosen='npc_sael';s.village.activeCounter=null;s.village.node=null;
+          activatePiece();s.village.chosen='npc_sael';s.village.activeCounter=null;s.village.node=null;
           api.action('v:residents:selectshop');return;
         }
         const station={Station_Workbench:1,Station_Carpentry:1,Station_Forge:2,Station_CookingStation:3,Station_Alchemy:4,Station_Sewing:6}[p.furniture];
-        if(station)s.village.station=station;
+        activatePiece();if(station)s.village.station=station;
         const documentAction={service_mara_farm_registry:'v:services:registry',service_tovin_market_stall:'v:services:license'}[p.action];
         const id=documentAction||(p.action.startsWith('service_')?'v:services:profession:'+p.action:null);
         if(area==='services')s.village.activeCounter=null;
@@ -1659,7 +1712,11 @@
       }
       if(p.counter){
         s.village.activeCounter=null;api.action('v:services:counter:'+p.counter);
-        if(s.village.activeCounter===p.counter)api.open('market');return;
+        if(s.village.activeCounter===p.counter){
+          globalThis.PecasInteriores?.use(interiorGeo(s).furniture.find(o=>o.name===p.furniture));
+          api.open('market');
+        }
+        return;
       }
       if(area==='leave'){api.action('v:leave');return;}
       if(p.enemy){
@@ -2370,19 +2427,12 @@
           const t=tranca?.house===s.house&&tranca.leaf===d.id?(performance.now()-tranca.at)/310:1;
           // A tentativa de entrada só tensiona a folha. A travessia dos moradores controla a abertura.
           const toque=!k&&t<1?Math.sin(4*Math.PI*t)*(1-t):0;
-          ctx.save();ctx.translate(Math.round(d.x)-19,Math.round(d.y)+1);
-          ctx.beginPath();ctx.rect(0,-57,38,57);ctx.clip();
-          ctx.fillStyle='#281919';ctx.fillRect(0,-57,38,57);
-          if(k){
-            for(let j=0;j<4;j++){
-              ctx.fillStyle=['#ad7a47','#8c5733','#704128','#56321d'][j];ctx.fillRect(0,-3-3*j,38,2);
-            }
+          // A grade já faz parte da divisória da cela no jogo e na prévia.
+          if(s.house==='House_Prison'&&/^cell_/.test(d.id)){
+            if(toque)globalThis.OficinaBairros?.trinco(ctx,d.x,d.y,toque);
+            return;
           }
-          const angle=k*1.45;
-          ctx.transform(Math.cos(angle)-Math.abs(toque)*.035,-.18*Math.sin(angle)+.026*toque,0,1,0,0);
-          drawSprite(ctx,'door_wood',19,0,57,0,38);
-          if(k){ctx.fillStyle='rgba(38,19,12,'+k*.38+')';ctx.fillRect(0,-57,38,57);}
-          ctx.restore();
+          urban.roomDoor(ctx,d,k,toque,drawSprite);
         }});
         for(const wall of geom.walls)actors.push({x:(wall.x1+wall.x2)/2,y:wall.y,height:20,wall});
         for(const resident of residents){
@@ -2952,7 +3002,7 @@
   // Enquadramento local da mesma cena usada durante o jogo, sem avatar ou HUD.
   // Uma cópia evita alterar a sala atual e os caches da partida durante a comparação.
   function housePreview(canvas,state,room='ground'){
-    const sheet=[MoveisVale.sheet,MoveisVale.bedding,MoveisVale.trunk,MoveisVale.dining,MoveisVale.decor].find(img=>!img.complete);
+    const sheet=[MoveisVale.sheet,MoveisVale.bedding,MoveisVale.trunk,MoveisVale.dining,MoveisVale.decor,MoveisVale.kitchen].find(img=>!img.complete);
     if(sheet){
       sheet.addEventListener('load',()=>housePreview(canvas,state,room),{once:true});return;
     }
@@ -2999,6 +3049,6 @@
     }
     canvas.dataset.ready='true';
   }
-  globalThis.Mundo={mount,prepareRoomGrid,path,collision,combatRoute,interiorGeo,interiorClear,interiorSpots,townMap,farmMap,localMap,housePreview,places};
-  if(typeof module!=='undefined')module.exports={places,collision,path,farmNav,navGrid:grid,interiorGeo,interiorClear,interiorSpots,extraPoses,figuranteNoPiso,placaLivre,opacidadeFrente};
+  globalThis.Mundo={mount,prepareRoomGrid,path,collision,combatRoute,interiorGeo,interiorClear,interiorSpots,orientarPeca,frentePeca,townMap,farmMap,localMap,housePreview,places};
+  if(typeof module!=='undefined')module.exports={places,collision,path,farmNav,navGrid:grid,interiorGeo,interiorClear,interiorSpots,orientarPeca,frentePeca,extraPoses,figuranteNoPiso,placaLivre,opacidadeFrente};
 })();

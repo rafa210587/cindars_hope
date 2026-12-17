@@ -501,8 +501,9 @@
     for(const {x,y} of windows){
       const px=x/WORLD_W;
       if(x<cam.left-80||x>cam.right+80||y>cam.bottom+120)continue;
+      if(night){detailFrame(ctx,'curtain',x,y+14,t+px*17,1.03);continue;}
       const beam=ctx.createLinearGradient(x,y,x+23,y+110);
-      beam.addColorStop(0,night?'#c0d9ef35':'#ffe7ab4a');beam.addColorStop(1,'#fff0bc00');
+      beam.addColorStop(0,'#ffe7ab4a');beam.addColorStop(1,'#fff0bc00');
       ctx.fillStyle=beam;polygon(ctx,[[x-11,y+5],[x+11,y+5],[x+61,y+112],[x+8,y+112]]);ctx.fill();
       detailFrame(ctx,'curtain',x,y+14,t+px*17,1.03);
       for(let i=0;i<10;i++){

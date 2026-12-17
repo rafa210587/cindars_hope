@@ -92,7 +92,7 @@
     g.restore();
   }
   function scene(address,geometry){
-    const versao=(globalThis.MoveisCidade?.versao||0)*2+Number(!!globalThis.MoveisVale?.sheet.naturalWidth);
+    const versao=(globalThis.MoveisCidade?.versao||0)*8+4*Number(!!globalThis.MoveisVale?.decor?.naturalWidth)+2*Number(!!globalThis.MoveisVale?.kitchen?.naturalWidth)+Number(!!globalThis.MoveisVale?.sheet.naturalWidth);
     if(current?.address!==address||current.versao!==versao){
       current={address,versao,room:OficinaInteriores.runtime(address,geometry),images:new Map()};
     }
@@ -102,12 +102,12 @@
   // calculado uma vez em pixels nativos, inclusive quando a câmera se move.
   function layer(ctx,view,key,left,top,right,bottom,paint){
     let image=view.images.get(key);
-    if(!image){
+    if(!image||image.facing!==key.facing||image.x!==Math.floor(left)||image.y!==Math.floor(top)){
       const canvas=document.createElement('canvas'),x=Math.floor(left),y=Math.floor(top);
       canvas.width=Math.ceil(right)-x;canvas.height=Math.ceil(bottom)-y;
       const g=canvas.getContext('2d');g.imageSmoothingEnabled=false;g.translate(-x,-y);
       paint(OficinaInteriores.artist(g,view.room,0),g);
-      image={canvas,x,y};view.images.set(key,image);
+      image={canvas,x,y,facing:key.facing};view.images.set(key,image);
     }
     ctx.drawImage(image.canvas,image.x,image.y);
   }
@@ -184,21 +184,23 @@
     if(w.top==null)iso?.parede(g,w.y);
     layer(g,scene(address,geo),w,w.x1-14,(w.top??w.y)-86,w.x2+14,w.y+39,(art,c)=>{
       art.partition(w);
-      if(address==='House_Inn'&&w.y===geo.rectangles.find(q=>q.id==='salon')?.t)SalaoEstalagem.paredeSalao(c,w);
+      if(address==='House_Inn'&&w.y===geo.rectangles.find(q=>q.id==='salon')?.t)SalaoEstalagem.paredeSalao(c,w,geo.furniture);
       const cloth=weaves[address];
-      if(!cloth||w.top!=null||w.x2-w.x1<92)return;
+      if(!cloth||w.top!=null||w.x2-w.x1<50)return;
       const fromLeft=Math.round(w.x1-geo.frame.l);
       const row=Math.round(w.y-geo.frame.t);
-      if(address==='House_Temple'&&row===246&&(fromLeft===0||fromLeft===540))
+      if(address==='House_Temple'&&row===246&&(fromLeft===213||fromLeft===324))
       {
         // Mantém os tecidos entre os nichos, dentro da faixa pintada de cada parede.
-        c.save();c.translate(fromLeft?w.x1+18:w.x2-18,w.y);c.scale(.72,.72);
+        c.save();c.translate(fromLeft===213?w.x2-36:w.x1+36,w.y-18);c.scale(.34,.34);
         standard(c,0,0,cloth);c.restore();
       }
-      if(address==='House_Blacksmith'&&row===180&&(fromLeft===294||fromLeft===492))
-        standard(c,(w.x1+w.x2)/2,w.y,cloth);
-      if(address==='House_MarketHall'&&row===108&&(fromLeft===0||fromLeft===296))
-        standard(c,fromLeft?w.x1+38:w.x2-38,w.y,cloth);
+      const forge=address==='House_Blacksmith'&&row===180&&(fromLeft===294||fromLeft===492);
+      const market=address==='House_MarketHall'&&row===108&&(fromLeft===0||fromLeft===296);
+      if(forge||market){
+        c.save();c.translate(forge?(w.x1+w.x2)/2:fromLeft?w.x1+38:w.x2-38,w.y-17);
+        c.scale(.34,.34);standard(c,0,0,cloth);c.restore();
+      }
     });
     g.restore();
   }
@@ -215,6 +217,17 @@
   }
   function furniture(g,address,geo,p,t){
     const view=scene(address,geo);
+    if(globalThis.PecasInteriores?.draw(g,address,p,t)){
+      if(!p.facing&&address==='House_Inn'&&p.room==='salon')SalaoEstalagem.luz(g,p,motion?.matches?0:t);
+      return;
+    }
+    if(/^GuestBed/.test(p.name)){
+      const lift=globalThis.PecasInteriores?.activity(p);
+      if(lift&&MoveisVale.bedding.naturalWidth){
+        // Mesma pose, escala e apoio do repouso. Só a dobra da colcha se move.
+        if(MoveisVale.interior(g,p,true,lift))return;
+      }
+    }
     if(address==='House_Inn'&&p.name==='counter_npc_orlan'){
       SalaoEstalagem.recepcao(g,p,motion?.matches?0:t);return;
     }

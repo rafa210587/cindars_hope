@@ -2,7 +2,40 @@
    da parede norte até a frente; mantêm os IDs e as ações do catálogo de interiores. */
 (() => {
   const dense=new Set(['House_Inn','House_Manor','House_CarvalhoTorto','House_Registry','House_Archive','House_Prison','House_Temple','House_Chamber']);
+  // Medidas no piso, sem beiral. As alas de uma mesma fachada têm plantas
+  // próprias. Cada divisão interna indica o eixo antigo e a distância nova
+  // à esquerda, em pixels. As salas vizinhas usam a mesma parede.
+  const floorSizes={
+    // Equipamentos públicos. Preservar a nave, o salão e o eixo das celas.
+    Temple:[890,{3:648,'-3':320,1:536}],Chamber:[696,{3:496}],
+    Prison:[660,{'-3':180,0:320,3.5:490}],Registry:[696,{'-3':226,2:452}],
+    Archive:[744,{0:392}],GateKeeper:[516],
+    // A estalagem precisa de quatro dormitórios e do corredor para os banhos.
+    Inn:[1080],CarvalhoTorto:[712,{1:410}],Manor:[710,{0:352,2:352}],
+    // Lojas e anexos. O moinho fica atrás da peixaria e a reserva junto à forja.
+    Blacksmith:[678],Workshop:[548,{0:250}],MarketHall:[512,{2:316}],
+    Bakery:[576,{0:254}],Tannery:[620,{0:282}],AlchemyLab:[664,{0:300}],
+    Fishery:[512,{0:236}],AnimalYard:[496],
+    // Moradias. Preservar as alas da estufa, do estoque e do ateliê.
+    Dagna:[508],Pip:[458],Tovin:[504],Residential_1:[538,{0:260}],
+    Residential_2:[560,{0:264}],Residential_3:[540,{0:242}],Residential_4:[516]
+  };
   const measure=house=>dense.has(house)?{unit:54,depth:41}:{unit:49,depth:36};
+  function floorPlan(house,source){
+    const plan=floorSizes[house.slice(6)];
+    if(!plan)return source;
+    const [span,walls={}]=plan,{unit}=measure(house);
+    const width=span/unit,scale=width/source.size[0];
+    const axis=x=>Object.hasOwn(walls,x)?(walls[x]-span/2)/unit:x*scale;
+    const rooms=source.rooms.map(([id,x,y,w,h])=>[id,axis(x),y,axis(x+w)-axis(x),h]);
+    // Preservar a posição relativa de cada peça no cômodo de origem.
+    const props=source.props.map(([id,x,y])=>{
+      const i=source.rooms.findIndex(([,l,b,w,h])=>x>=l&&x<l+w&&y>=b&&y<b+h);
+      const [,l,,w]=source.rooms[i];
+      return [id,rooms[i][1]+(x-l)/w*rooms[i][3],y];
+    });
+    return {...source,size:[width,source.size[1]],rooms,props};
+  }
   const craft=new Set(['forge','workshop','lab','tannery','kitchen','bakery','equipment','reserve','washroom','bath','millwork','cell_01','cell_02']);
   const civic=new Set(['detention','temple_residence','civic_office','archive_residence']);
   const palettes={
@@ -99,6 +132,10 @@
   const slots=[[.20,.33],[.79,.38],[.23,.76],[.76,.77],[.50,.29],[.50,.69],[.12,.54],[.88,.55]];
   function place(house,room,names,index){
     const name=names[index],plan=plans[house+'/'+room];
+    if(house==='House_Temple'&&room==='nave'&&/^bench_0[1-8]$/.test(name)){
+      const i=Number(name.slice(-1))-1;
+      return [i%2?.715:.285,.33+Math.floor(i/2)*.159];
+    }
     if(house==='House_Manor'&&room==='study'){
       // Mesa e mapa no rodapé oeste da parede de fundo, estante a leste do acesso ao quarto.
       if(name==='study_desk')return [.30,0];
@@ -379,10 +416,10 @@
       if(name==='visitor_bench')return {type:'pipBench',width:72,height:31,depth:17};
     }
     if(house==='House_Inn'&&/^table_0[123]$/.test(name))return {type:'innTable',width:64,height:32,depth:18};
-    if(house==='House_Temple'&&/^bench_0[1-4]$/.test(name))return {type:'pew',width:111,height:33,depth:17};
+    if(house==='House_Temple'&&/^bench_0[1-8]$/.test(name))return {type:'pew',width:154,height:33,depth:17};
     if(house==='House_Temple'&&/^decor_niche_/.test(name))return {type:'shrine',width:32,height:53,depth:12};
     if(house==='House_Bakery'){
-      if(name==='oven')return {type:'oven',width:86,height:74,depth:29};
+      if(name==='oven'||name==='oven_02')return {type:'oven',width:86,height:74,depth:29};
       if(name==='bread_shelf')return {type:'breadShelf',width:64,height:63,depth:15};
       if(name==='bread_display')return {type:'breadShelf',width:68,height:36,depth:18};
       if(name==='preparation_table')return {type:'dough',width:77,height:38,depth:18};
@@ -625,6 +662,37 @@
     }
     ctx.restore();
   }
-  const api={measure,palette,threshold,place,agruparMesa,wall,architecture,fixture,drawFixture,shopFront};
+  function roomDoor(g,d,k,touch,draw){
+    g.save();g.translate(Math.round(d.x),Math.round(d.y));
+    const rect=(color,x,y,w,h)=>{g.fillStyle=color;g.fillRect(x,y,w,h);};
+    // O vão revela as tábuas do outro lado, mantendo batentes e soleira fixos.
+    rect('#2d1916',-23,-57,46,58);
+    if(k>0){
+      for(let j=0;j<6;j++){
+        const y=-52+8*j;
+        rect(j%2?'#895536':'#79462b',-17,y,34,7);
+        rect('#ab7245',-17,y,34,1);
+        rect('#44261b',j%2?-7:9,y,1,7);
+      }
+      const shade=g.createLinearGradient(0,-52,0,-4);
+      shade.addColorStop(0,'#1d1110dc');shade.addColorStop(1,'#2815122b');
+      rect(shade,-17,-52,34,48);
+    }
+    for(const x of [-22,17]){
+      rect('#784122',x,-53,5,53);rect('#c78345',x,-53,1,51);
+      rect('#482616',x,-8,5,8);rect('#ae6e36',x,-8,5,2);
+    }
+    rect('#3d2016',-24,-58,48,6);rect('#a56130',-23,-57,46,4);
+    rect('#edb465',-23,-57,46,1);rect('#ad713f',-17,-4,34,4);
+    rect('#d49856',-17,-4,34,1);
+    g.translate(-17,-3);
+    // A folha gira na dobradiça, sem recortar o topo ou reduzir a moldura.
+    const angle=k*1.27;
+    g.transform(Math.cos(angle)-Math.abs(touch)*.035,-.15*Math.sin(angle)+.026*touch,0,1,0,0);
+    draw(g,'door_wood',17,0,50,0,34);
+    if(k)rect('rgba(38,19,12,'+k*.32+')',0,-50,34,50);
+    g.restore();
+  }
+  const api={roomDoor,floorPlan,measure,palette,threshold,place,agruparMesa,wall,architecture,fixture,drawFixture,shopFront};
   globalThis.InterioresUrbanos=api;if(typeof module!=='undefined')module.exports=api;
 })();

@@ -22,12 +22,16 @@ test('cada um dos 30 moradores tem uma cama privada sem consumir vaga de hospeda
       assert.equal(plan.place,house,id);
       assert.equal(plan.anchor,f.name,id);
       assert.ok(g.locked(f.room),id);
-      for(const dx of [-39,39])for(const dy of [-88,0]){
+      // A cabeceira sobe na parede. Só o apoio de chão pertence à área caminhável.
+      const wall=g.rectangles.find(r=>r.id===f.room);
+      assert.equal(Math.round(f.y-wall.t),65,id);
+      assert.ok(f.y<=wall.b-54,id+' × divisória');
+      for(const dx of [-31,31])for(const dy of [-56,0]){
         assert.equal(g.roomAt((f.x+dx)/1536,(f.y+dy)/1024),f.room,id);
       }
       if(!f.support){
         const room=g.rectangles.find(r=>r.id===f.room);
-        assert.ok(f.y<room.b-54&&f.y>room.t+88,id+' × parede');
+        assert.ok(f.y<room.b-54&&f.y>=room.t+56,id+' × parede');
         for(const other of g.furniture.filter(p=>p!==f&&p.room===f.room)){
           const hw=other.sprite==='room_lamp'?12:39;
           assert.ok(Math.abs(f.x-other.x)>39+hw||other.y<f.y-88||f.y<other.y-other.height,id+' × '+other.name);

@@ -198,6 +198,7 @@
     r(tinta,-2,-32,4,2);r('#bea284',-4,-25,2,3);
     for(let i=0;i<2;i++)r('#fff1cf66',-4+i*5+Math.sin(t*2+i),-34-(t*5+i*4)%9,2,3);
   }
+  const recuoLeito=p=>!p.r&&!p.turn&&!p.facing?-10:0;
   function atores(s,t){
     const q=grade(s),lista=[];
     function por(x,y,h,desenhar){
@@ -208,26 +209,18 @@
     if(q.stove){
       const livre=!s.village.home?.items.some(o=>o.room==='ground'&&o.r===0&&
         (o.kind==='art'&&o.c===q.w-2||o.kind==='wardrobe'&&o.c===q.w-3));
-      por(q.stove[0]*16+8,16,56,g=>fogaoVelho(g,t,livre));
+      por(q.stove[0]*16+8,16,56,g=>MoveisVale.unit(g,'oldStove',s,t)||fogaoVelho(g,t,livre));
     }
     const [w,h]=q.leito.turn?[3,2]:[2,3],restaurada=s.village.cabana.restaurada;
-    por((q.leito.c+w/2)*16,(q.leito.r+h)*16,48,g=>{
+    por((q.leito.c+w/2)*16,(q.leito.r+h)*16+recuoLeito(q.leito),48,g=>{
       if(q.leito.facing)MoveisVale.paint(g,s,{...q.leito,kind:'bed',restaurada},true,w,h);
       else cama(g,-16,0,restaurada);
     });
     if(q.fase>=2){
-      por(149,32,58,g=>{
-        const {r}=pincel(g);
-        MoveisVale.sprite(g,'kitchen_counter',3,0,35,52);
-        for(let i=0;i<2;i++){
-          const x=-11+5*i;
-          r('#ffc26177',x,-24,4,2);r('#ffed94',x+1,-24,2,1);
-        }
-        for(let i=0;i<3;i++)r('#fff2d15c',-12+i*4+Math.sin(t*3+i),-28-(t*6+4*i)%8,2,3);
-      });
-      por(191,32,65,g=>globalThis.CasaAmpliada?.fridge(g,0,0,s));
+      por(154,24,58,g=>MoveisVale.unit(g,'kitchen',s,t));
+      por(193,24,65,g=>MoveisVale.unit(g,'domestic',s,t));
     }
-    if(q.fase===3)por(16,144,60,g=>MoveisVale.sprite(g,'cupboard',0,0,40));
+    if(q.fase===3)por(16,144,60,g=>MoveisVale.unit(g,'pantry',s,t));
     globalThis.MobiliaCabana?.atores(s,lista);
     return lista;
   }
@@ -394,7 +387,7 @@
       // Centro de cada travesseiro na folha direcional, relativo ao pé.
       const [u,v]=[[0,-32],[12,-22],[0,-24],[-12,-22]][f];
       x=(q.x+p.c*16+(p.turn?24:16)+u)*1.024;
-      y=(q.y+p.r*16+(p.turn?32:48)+v)*1.024;
+      y=(q.y+p.r*16+(p.turn?32:48)+recuoLeito(p)+v)*1.024;
     }
     noites.set(s,{x,y,f,quarto,px:s.x,py:s.y,inicio:agora});
   }
@@ -423,7 +416,7 @@
       ctx.restore();
     }
   }
-  const api={iniciarSono,sono,repousar,perimetro,giroValido,posicaoCama,comCama,cama,ativa,grade,alvos,livre,piso,atores,fachada};
+  const api={recuoLeito,iniciarSono,sono,repousar,perimetro,giroValido,posicaoCama,comCama,cama,ativa,grade,alvos,livre,piso,atores,fachada};
   globalThis.PlantaCabana=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

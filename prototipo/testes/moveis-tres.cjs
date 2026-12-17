@@ -53,6 +53,10 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
      if(!window.pecasDesenhadas){
        const draw=CanvasRenderingContext2D.prototype.drawImage;
        CanvasRenderingContext2D.prototype.drawImage=function(image,x,y){
+         if(image===MoveisVale.kitchen&&this.canvas.hasAttribute('aria-label')&&this.canvas.id!=='world'){
+           if(x===84)pecasDesenhadas.push('bancada');
+           if(x===111)pecasDesenhadas.push('despensa');
+         }
          if(image===MoveisVale.bedding&&this.canvas.hasAttribute('aria-label')&&this.canvas.id!=='world')pecasDesenhadas.push('bed');
          if(image===MoveisVale.sheet&&this.canvas.hasAttribute('aria-label')&&this.canvas.id!=='world'){
            const entry=Object.entries(QuadrosMundo).find(([,frames])=>frames[0]?.[0]===1&&frames[0][1]===x&&frames[0][2]===y);
@@ -68,7 +72,7 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
    await until('document.querySelectorAll(".cabana-comparar canvas[data-ready]").length===2',45);
    assert.deepEqual(await balance(),before);
    const drawing=await e('document.querySelectorAll(".cabana-comparar canvas")[1].toDataURL()');
-   const key={expansion:'bed',kitchen:'kitchen_counter',pantry:'cupboard',houseLibrary:'cupboard',
+   const key={expansion:'bed',kitchen:'bancada',pantry:'despensa',houseLibrary:'cupboard',
      houseCellar:'barrel_keyart_v4',houseVeranda:'bench',houseSuite:'rug'}[id];
    assert.ok(await e('pecasDesenhadas.includes("'+key+'")'),'Faltou desenhar '+key);
    if(process.env.PROTO_FOTO_OBRA)require('node:fs').writeFileSync('Library/interior-'+mode+'-'+id+'.png',Buffer.from(drawing.split(',')[1],'base64'));
@@ -105,7 +109,12 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
  await sleep(350);await until('document.querySelector("#near").textContent==='+JSON.stringify(label),18);await interact()
  };
  const move=async(title,dir,solid=true)=>{
- await select('Mover · '+title);await select(dir);
+ await select('Mover · '+title);
+ for(const orientation of ['Esquerda','Costas','Direita','Frente']){
+   await select('Girar');
+   await until('[...document.querySelectorAll("#panelBody button")].some(b=>b.textContent.startsWith("Girar")&&b.textContent.includes('+JSON.stringify(orientation)+'))',18);
+ }
+ await select(dir);
  if(solid){const detail=()=>e('[...document.querySelectorAll("button")].find(b=>b.textContent.startsWith("Mudar ponto")).textContent');const from=await detail();await select('Mudar ponto');assert.notEqual(await detail(),from)}
  await select('Mover · '+title);console.log(mode,'move',title)
  };

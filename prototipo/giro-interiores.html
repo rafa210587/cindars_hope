@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaalara · Quatro vistas dos interiores</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#11201d;color:#f8eed9;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:2rem 4% 4rem}
+h1,h2{font-family:Georgia,serif;margin:0}
+h1{font-size:clamp(1.75rem,4vw,3rem)}
+p{margin:.45rem 0 1.4rem;color:#ccd8ca;max-width:78ch}
+small{color:#edc483;letter-spacing:.12em;font-weight:700}
+nav{position:sticky;top:0;z-index:2;background:#11201df7;padding:.65rem 0;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;border-bottom:1px solid #637565}
+button,select,input{font:inherit;background:#203b34;color:inherit;border:1px solid #758377;border-radius:.4rem;padding:.46rem .72rem;min-width:0;max-width:100%}
+input{flex:1;min-width:13rem}
+button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#345e4d;border-color:#ffcd77}
+:focus-visible{outline:3px solid #ffcf85;outline-offset:2px}
+output{display:block;margin-top:1rem;color:#f0cd8c}
+article{border:1px solid #425e53;background:#20342e;border-radius:.65rem;margin:1rem auto;padding:.95rem}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;justify-content:space-between}
+h2{font-size:1.3rem;line-height:1.2}
+.meta{color:#cad4c8;font-size:.86rem;overflow-wrap:anywhere}
+.vistas{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:.85rem}
+figure{margin:0;min-width:0;text-align:center}
+canvas{display:block;width:100%;background:linear-gradient(transparent var(--piso,86%),#bdac8155 var(--piso,86%),#bdac8155 calc(var(--piso,86%) + 1px),transparent calc(var(--piso,86%) + 1px)),var(--base,#352927);image-rendering:pixelated}
+.claro{--base:#e6d6b4}
+figcaption{font-size:.85rem;margin-top:.3rem}
+@media(max-width:670px){main{padding:1rem 2%}article{padding:.6rem}.vistas{grid-template-columns:repeat(2,1fr)}nav{gap:.3rem;font-size:.88rem}select,button,input{padding:.4rem}nav>*{flex:1 1 45%}input{min-width:0}}
+</style>
+</head>
+<body>
+<main>
+<small>CINDAR’S HOPE · VAALARA</small>
+<h1>Quatro vistas dos interiores</h1>
+<p>Compare cada peça pelo mesmo ponto de apoio. A linha marca o piso. Use a prévia para repetir o movimento das peças animadas sem alterar a campanha.</p>
+<nav aria-label="Filtros">
+<input id="busca" type="search" placeholder="Buscar peça ou endereço" aria-label="Buscar peça ou endereço">
+<select id="local" aria-label="Endereço"><option value="">Todos os locais</option></select>
+<select id="grupo" aria-label="Grupo"><option value="">Todos os grupos</option></select>
+<button id="fundo" aria-pressed="false">Fundo claro</button>
+</nav>
+<output id="total" aria-live="polite">Carregando o acervo…</output>
+<section id="lista" aria-label="Peças de mobiliário"></section>
+</main>
+<script defer src="aldeia-dados.js"></script>
+<script defer src="rotinas-cidade.js"></script>
+<script defer src="interiores-programa.js"></script>
+<script defer src="mundo-dados.js"></script>
+<script defer src="moveis-vale.js"></script>
+<script defer src="salao-estalagem.js"></script>
+<script defer src="enderecos-cidade.js"></script>
+<script defer src="avenidas-cidade.js"></script>
+<script defer src="vigias-cidade.js"></script>
+<script defer src="personagem-quadros.js"></script>
+<script defer src="personagem-animado.js"></script>
+<script defer src="encontros-caverna.js"></script><script defer src="piso-caverna.js"></script>
+<script defer src="afloramentos.js"></script>
+<script defer src="fazenda-componentes-dados.js"></script>
+<script defer src="rochas-vale.js"></script><script defer src="arvoredos-vale.js"></script><script defer src="camadas-vale.js"></script><script defer src="fazenda-componentes.js"></script>
+<script defer src="interiores-fazenda/coop.js"></script>
+<script defer src="interiores-fazenda/barn.js"></script>
+<script defer src="interiores-fazenda/cheese.js"></script>
+<script defer src="interiores-fazenda/wine.js"></script>
+<script defer src="interiores-fazenda.js"></script>
+<script defer src="fazenda-visual.js"></script>
+<script defer src="interiores-urbanos.js"></script>
+<script defer src="organizar-moradias.js"></script>
+<script defer src="organizar-servicos.js"></script>
+<script defer src="organizar-oficios.js"></script>
+<script defer src="barraca-festival.js"></script>
+<script defer src="corpos-mundo.js"></script>
+<script defer src="cidade-componentes-dados.js"></script>
+<script defer src="cidade-silhuetas.js"></script>
+<script defer src="cidade-bosques.js"></script>
+<script defer src="cidade-canteiros-editaveis.js"></script>
+<script defer src="cidade-detalhes-editaveis.js"></script>
+<script defer src="cidade-ruas-editaveis.js"></script>
+<script defer src="cidade-componentes.js"></script>
+<script defer src="vale-sul.js"></script>
+<script defer src="mundo.js"></script>
+<script defer src="modulos-cenario.js"></script>
+<script defer src="oficina-bairros.js"></script>
+<script defer src="projecao-interiores.js"></script>
+<script defer src="moveis-cidade.js"></script>
+<script defer src="exclusivos-oficios.js"></script>
+<script defer src="exclusivos-servicos.js"></script>
+<script defer src="exclusivos-moradias.js"></script>
+<script defer src="acervo-cidade.js"></script>
+<script defer src="giro-atlas.js"></script>
+<script defer src="giro-pecas.js"></script>
+<script defer src="pecas-interiores.js"></script>
+<script defer src="oficina-interiores.js"></script>
+<script defer src="interiores-jogo.js"></script>
+<script defer src="giro-galeria.js"></script>
+</body></html>
