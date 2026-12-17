@@ -544,6 +544,7 @@ async function main(){
   if(process.env.PROTO_SOM_VAALARA)return require('./som-navegador.cjs')({evaluate,press,click,until,assert,errors,c,base});
   if(process.env.PROTO_VIGIAS)return require('./vigias-cidade.cjs')({c,load,evaluate,viewport,click,label,until,capture,press,sleep,assert,errors});
   if(process.env.PROTO_ABERTURA)return require('./abertura-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
+  if(process.env.PROTO_ENCOSTA)return require('./encosta-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
   if(process.env.PROTO_CONVERSA)return require('./conversa-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
   if(process.env.PROTO_MOVEIS)return require('./moveis-tres.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors});
   if(process.env.PROTO_COZINHA_CABANA)return require('./cozinha-cabana.cjs')({c,load,viewport,evaluate,sleep,until,assert,errors,out,fs,path});

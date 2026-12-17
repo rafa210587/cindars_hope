@@ -1692,8 +1692,8 @@
       if(p.node){
         if(fx?.id?.startsWith('av:mine:')&&performance.now()-fx.at<630)return;
         const id='av:mine:'+p.node;
-        // O clique escolhe o veio. A interação contextual preserva as pistas de missão.
-        if(!p.directOre&&[globalThis.Aldeia,globalThis.Marcas].some(g=>g?.actions(s,'mine')
+        // Só o atalho de mineração do mapa oferece as pistas de missão.
+        if(p.fromMineMap&&[globalThis.Aldeia,globalThis.Marcas].some(g=>g?.actions(s,'mine')
           .some(a=>!a.disabled&&(a.id.startsWith('v:mine:explore:')||a.id.startsWith('mark:observe:'))))){
           api.atStation('mine',id);return;
         }
@@ -1835,7 +1835,7 @@
       if(area==='mine'&&s.scene==='cave'){
         chase=oreRoute(s,spots,nav(s));
         if(!chase)return false;
-        p=chase.target;
+        p={...chase.target,fromMineMap:true};
       }
       if(s.scene==='farm'&&s.village?.inGreenhouse){
         if(area==='plots'){
@@ -2022,7 +2022,7 @@
       const selected=hit(s,p);
       if(cadeira&&selected?.seat!==cadeira)cadeira=null;
       if(selected?.ocupada){api.notice('Lugar ocupado');return;}
-      const dst=selected?.node?{...selected,directOre:true}:selected?.area==='plots'?{...selected,directPlot:true}:selected;
+      const dst=selected?.area==='plots'?{...selected,directPlot:true}:selected;
       if(dst?.enemy){
         if(dst.neutral)return;
         if(s.adv.target!==dst.enemy)api.action('av:target:'+dst.enemy);
@@ -2077,8 +2077,6 @@
     on(window,'pointercancel',ev=>{if(ev.pointerType!=='touch')tools?.cancel();});
     on(window,'blur',()=>{tools?.cancel();keys.clear();route=[];arrival=null;slideX=slideY=0;jumpStart=null;});
     function syncScene(s){
-      if(s.scene==='farm'&&!s.village?.inGreenhouse&&farmVisual.room(s)==='greenhouse')
-        farmVisual.enterGlass(s,s.village.glassRoom||0);
       const id=s.scene+'|'+(south.active(s)?'south':s.village?.inGreenhouse?'glass'+s.village.glassRoom:'')+'|'+(s.house||'')+'|'+(s.scene==='cave'?s.adv?.run+'-'+s.adv?.floor:anexos.dentro(s)?.id||'');
       const inside=s.scene==='farm'&&farmVisual.room(s)==='farmhouse';
       if(inside!==naCasa||sceneKey!==id||s!==stateRef){

@@ -91,6 +91,10 @@
   const corposBancadas=[[900,352,942,400],[963,352,1013,400],[1063,352,1120,398],[1142,352,1197,400],
     [927,433,995,487],[1028,423,1073,488],[1097,432,1150,487]];
   const clareira=[
+    // Gramado sob a escarpa. O portal, o quadro e os afloramentos ficam acima do limite.
+    [[286,153],[391,153],[408,155],[457,155],[461,177],[492,178],
+      [545,179],[610,178],[705,181],[717,227],[660,227],[660,340],
+      [480,347],[399,341],[300,290],[280,230]],
     [[845,340],[1215,340],[1215,505],[1195,538],[935,548],[868,548],[845,470]],
     [[585,325],[858,325],[862,578],[585,582]],
     [[430,575],[915,575],[915,612],[430,612]]
@@ -465,8 +469,9 @@
     if(pos.cabana===true)return 'farmhouse';
     const q=cabana?.grade(pos);
     if(q&&x>q.x+3&&x<q.x+q.w*16-3&&y>=q.y+2&&y<301)return 'farmhouse';
-    for(const [id,[l,t,r,b]] of Object.entries(interiorPads))
-      if((!q||id!=='farmhouse')&&x>l+3&&x<r-3&&y>=t+2&&y<b-1)return id;
+    // A soleira externa da estufa não é o piso local das alas.
+    const [l,t,r,b]=interiorPads.farmhouse;
+    if(!q&&x>l+3&&x<r-3&&y>=t+2&&y<b-1)return 'farmhouse';
     return null;
   }
   // A malha de caminhada varia apenas com os cômodos acessíveis.

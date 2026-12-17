@@ -4,6 +4,17 @@ require('../mundo-dados.js');
 const {collision,path,places}=require('../mundo.js');
 const livre=(x,y)=>collision('farm',x/1500,y/1000);
 
+test('a encosta conecta a trilha da mina, o poço e o acesso ao pomar sem atravessar obstáculos',()=>{
+  const mina={x:348/1500,y:.152};
+  for(const [x,y] of [[314,179],[348,216],[430,168],[516,210],[580,228],[525,321],[620,288]]){
+    assert.ok(livre(x,y),'gramado '+[x,y]);
+    const ponto={x:x/1500,y:y/1000};
+    assert.deepEqual(path('farm',mina,ponto).at(-1),ponto);
+  }
+  for(const [x,y] of [[431,149],[395,149],[516,159],[327,282],[411,246],[502,353],[619,271]])
+    assert.equal(livre(x,y),false,'base '+[x,y]);
+});
+
 test('a alvenaria do poço barra os pés e permite contornar a base e abastecer',()=>{
   for(const [x,y] of [[619,283],[599,275],[639,275],[619,261],[619,271]])
     assert.equal(livre(x,y),false,'pedra '+[x,y]);
