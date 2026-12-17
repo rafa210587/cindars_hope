@@ -71,6 +71,7 @@
     function rug(x,y,w,h,emblem=false){
       // Reserva o piso diante da soleira sem deslocar tapetes dos demais cômodos.
       if(index&&Math.abs(x-entry)<w/2+geo.threshold/2)y=Math.min(y,b-36-h/2);
+      if(!emblem&&globalThis.MoveisVale?.sheet.naturalWidth){MoveisVale.sprite(g,'rug',x,y+h/2,h,w);return;}
       for(const d of [0,3,6,9])box([dark,bright,warm,accent][d/3],x-w/2+d,y-h/2+d,w-2*d,h-2*d);
       for(const side of [-1,1])for(let i=-h/2+4;i<h/2;i+=5)box(warm,x+side*w/2-3,y+i,6,2);
       for(let k=-1;k<=1;k++)for(let j=-11;j<=11;j++){
@@ -320,6 +321,7 @@
       }
     }
     function furnishing(p){
+      if(globalThis.MoveisVale?.interior(g,p,on('Luzes')))return;
       if(moveis&&MoveisCidade.item(g,moveis,p,t,on('Luzes')))return;
       let {x,y,sprite:key,name}=p;
       // O fogão do Solar fica sob o acesso ao quarto. Seguir o gabarito do

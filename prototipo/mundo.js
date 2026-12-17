@@ -2502,7 +2502,7 @@
           const leito=actor.bed&&globalThis.InterioresJogo;
           // A marcha termina 5 px à direita do eixo. Centralizar a pose sobre
           // o travesseiro e manter a colcha na projeção da cama ao deitar.
-          const poseX=leito?x-5*rest:x;
+          const poseX=leito?x-11*rest:x;
           const poseY=leito?y+(actor.bed.height*.32-24)*rest:y;
           const tamanho=leito?actor.height+(53-actor.height)*rest:actor.height;
           const fade=actor.fade;
@@ -2896,6 +2896,56 @@
     ground(ctx,s.scene,s,cv);
     suavizarCena(canvas,ctx);
   }
-  globalThis.Mundo={mount,prepareRoomGrid,path,collision,combatRoute,interiorGeo,interiorClear,interiorSpots,townMap,farmMap,localMap,places};
+  // Enquadramento local da mesma cena usada durante o jogo, sem avatar ou HUD.
+  // Uma cópia evita alterar a sala atual e os caches da partida durante a comparação.
+  function housePreview(canvas,state,room='ground'){
+    const sheet=MoveisVale.sheet;
+    if(!sheet.complete){
+      sheet.addEventListener('load',()=>housePreview(canvas,state,room),{once:true});return;
+    }
+    const v=state.village;
+    const s={...state,hour:12,village:{...v,weather:'Sol',home:{...v.home,roomId:room}}};
+    const annex=room!=='ground'&&CasaAmpliada.plan(s);
+    const q=annex?null:PlantaCabana.grade(s);
+    const width=annex?annex.largura:q.w*16,height=annex?annex.profundidade:q.h*16;
+    const scale=3;
+    canvas.width=(width+20)*scale;canvas.height=(height+68)*scale;
+    const ctx=canvas.getContext('2d');
+    ctx.imageSmoothingEnabled=false;
+    ctx.scale(scale,scale);
+    ctx.translate(10,50);
+    let actors;
+    if(annex){
+      ctx.translate((width-W)/2,(height-H)/2);
+      anexos.chao(ctx,annex,drawSprite);
+      actors=anexos.atores(annex,drawSprite,img,s);
+    }else{
+      ctx.translate(-q.x,-q.y);
+      PlantaCabana.piso(ctx,s);
+      ctx.scale(1/1.024,1/1.024);
+      actors=PlantaCabana.atores(s,0);
+    }
+    actors.sort((a,b)=>(a.depthY??a.y)-(b.depthY??b.y)).forEach(a=>a.draw(ctx));
+    if(annex){
+      // As páginas do atlas podem ainda estar carregando na primeira visita.
+      const keys=['ground_deck','wall_plank','wall_stone',...annex.objetos.map(o=>o.sprite)];
+      const pending=new Set();
+      for(const key of keys){
+        const frame=atlas[key]?.[0];if(!frame)continue;
+        const src='arte/sprites-'+frame[0]+'.png';
+        if(!img(src)&&!cache.get(src).complete)pending.add(cache.get(src));
+      }
+      if(pending.size){
+        Promise.all([...pending].map(image=>new Promise(done=>{
+          image.addEventListener('load',done,{once:true});image.addEventListener('error',done,{once:true});
+        }))).then(()=>{
+          if(canvas.isConnected)housePreview(canvas,state,room);
+        });
+        return;
+      }
+    }
+    canvas.dataset.ready='true';
+  }
+  globalThis.Mundo={mount,prepareRoomGrid,path,collision,combatRoute,interiorGeo,interiorClear,interiorSpots,townMap,farmMap,localMap,housePreview,places};
   if(typeof module!=='undefined')module.exports={places,collision,path,farmNav,navGrid:grid,interiorGeo,interiorClear,interiorSpots,extraPoses,figuranteNoPiso,placaLivre,opacidadeFrente};
 })();

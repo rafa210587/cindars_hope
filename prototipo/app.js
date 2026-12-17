@@ -283,6 +283,7 @@
     }
   }
   function close(focus=true){
+    MoveisVale.panel(s,'');
     if(area==='decor'||area==='move')GestaoFazenda.get(area).cancel?.(s);
     if(bagDiscard){Mochila.cancelDiscard(s);bagDiscard=null;}
     releaseMovie?.();physicalStation=null;
@@ -946,22 +947,25 @@
     const {after,changes}=MobiliaCabana.project(s,id);
     $('panelTitle').textContent='Prévia da obra';
     const plans=node('div',null,'cabana-comparar');
-    for(const [state,title] of [[s,'Térreo atual'],[after,'Após a obra']]){
-      const g=PlantaCabana.grade(state),frame=node('figure'),canvas=node('canvas');
-      const caption=title+' · '+g.w+' × '+g.h;
+    const extra=CasaAmpliada.projects[id];
+    const views=extra?[[after,'Acesso pelo hall','hall'],[after,extra[0],id]]:
+      [[s,'Térreo atual','ground'],[after,'Após a obra','ground']];
+    for(const [state,title,room] of views){
+      const frame=node('figure'),canvas=node('canvas');
+      const g=PlantaCabana.grade(state);
+      const caption=room==='ground'?title+' · '+g.w+' × '+g.h:title;
       canvas.setAttribute('aria-label',caption);
-      MobiliaCabana.preview(state,canvas,true);
+      Mundo.housePreview(canvas,state,room);
       frame.append(node('figcaption',caption),canvas);
       plans.append(frame);
     }
-    body.append(node('strong',a.label),node('p',a.detail),plans,
-      node('p','◆ Ponto de uso     ·     Verde indica passagens e postos reservados.'));
+    body.append(node('strong',a.label),node('p',a.detail),plans);
     if(changes.length){
       const list=node('ul');
       for(const line of changes)list.append(node('li',line));
       body.append(node('strong','Ajustes necessários'),list);
     }else body.append(node('strong','Todos os móveis mantêm a posição relativa e o acesso.'));
-    body.append(node('p','Se você mudar a mobília durante a obra, a planta será recalculada na entrega.'));
+    if(!extra)body.append(node('p','Se você mudar a mobília durante a obra, a planta será recalculada na entrega.'));
     const confirm=button('Confirmar obra',()=>{
       if(!confirm.isConnected||area!=='cabPlan')return;
       back();run(a.id);
@@ -2658,6 +2662,7 @@
     if(scene!=='cave'){body.append(node('h3','Referência de composição'));const art=node('img');art.src='referencias/'+(scene==='town'?'cidade':'vale')+'.webp';art.alt='Composição de '+currentScene();body.append(art);}
   }
   function refresh(){
+    MoveisVale.panel(s,area);
     releaseMovie?.();
     const body=$('panelBody'),previous=body.scrollTop;
     const focused=body.dataset.area===area?[...body.querySelectorAll(modalFields)].indexOf(document.activeElement):-1;

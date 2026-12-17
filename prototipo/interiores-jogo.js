@@ -92,7 +92,7 @@
     g.restore();
   }
   function scene(address,geometry){
-    const versao=globalThis.MoveisCidade?.versao;
+    const versao=(globalThis.MoveisCidade?.versao||0)*2+Number(!!globalThis.MoveisVale?.sheet.naturalWidth);
     if(current?.address!==address||current.versao!==versao){
       current={address,versao,room:OficinaInteriores.runtime(address,geometry),images:new Map()};
     }
@@ -224,7 +224,7 @@
     if(address==='House_Blacksmith'||address==='House_MarketHall')mark(g,p,motion?.matches?0:t);
   }
   function quilt(g,address,geo,p){
-    g.save();g.beginPath();g.rect(p.x-24,p.y-46,48,46);g.clip();
+    g.save();g.beginPath();g.rect(p.x-35,p.y-46,70,46);g.clip();
     furniture(g,address,geo,p,0);g.restore();
   }
   function houseFloor(g,l,top,hour){
@@ -232,6 +232,9 @@
     ground(g,'farmhouse',null,hour);g.restore();
   }
   function houseItem(g,key,x,y,height,t){
+    if(globalThis.MoveisVale?.sheet.naturalWidth&&['bed','table','chair','cupboard','chest_closed'].includes(key)){
+      MoveisVale.sprite(g,key,x,y,height);return;
+    }
     const view=scene('farmhouse');
     // Os pés vêm de homeContents, mesmo quando a ala adjacente está fechada.
     const id=key+'-'+x+'-'+y;

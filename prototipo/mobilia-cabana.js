@@ -166,6 +166,7 @@
    const village={...v,homesBuilt:[...v.homesBuilt,id],cabana:{...v.cabana},
      home:{...h,items:h.items.slice(),stock:{...h.stock}}};
    const after={...s,village};
+   if(id==='houseCellar'&&!village.cellarSlots)village.cellarSlots=village.home.barrelCount=4;
    restore(after,changes);
    return {after,changes};
  }
@@ -334,9 +335,9 @@
    d.r=Math.max(0,Math.min(g.h-h,Math.floor((e.clientY-rect.top)*g.h/rect.height)));
    return true;
  }
- function preview(s,canvas,building=false){
+ function preview(s,canvas){
    const g=grid(s);if(!g)return;
-   const z=40,d=!building&&drafts.get(s);
+   const z=40,d=drafts.get(s);
    canvas.width=g.w*z;canvas.height=g.h*z;
    const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
    ctx.fillStyle='#39232a';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -358,13 +359,12 @@
      else art(ctx,s,o,false);
      ctx.restore();
    }
-   const points=building?[g.bed,...check(g,ground(s.village.home)).targets.values()]:next?.point?[next.point]:[];
-   for(const [c,r] of points){
+   if(next?.point){
+     const [c,r]=next.point;
      ctx.save();ctx.translate((c+.5)*z,(r+.5)*z);ctx.rotate(Math.PI/4);
      ctx.fillStyle='#382318';ctx.fillRect(-10,-10,20,20);
      ctx.fillStyle='#ffe291';ctx.fillRect(-8,-8,16,16);ctx.restore();
    }
-   if(building)return;
    const x=s.x*1500-g.x,y=s.y*1000-g.y;
    ctx.fillStyle='#fff7bf';ctx.beginPath();ctx.arc(x/g.step*z,y/g.step*z,4,0,Math.PI*2);ctx.fill();
  }
@@ -422,38 +422,7 @@
    if(!hit&&Math.abs(px-g.x-(g.leito.c+1)*16)<=13&&py>=g.y+g.leito.r*16&&py<=g.y+(g.leito.r+3)*16)return planta().alvos(s).find(p=>p.area==='bed');
    return hit;
  }
- function art(ctx,s,o,live){
-   const [w,h]=size(o);
-   const pic=(key,height)=>globalThis.InterioresJogo?.houseItem(ctx,key,0,0,height,0);
-   const rect=(color,x,y,width,height)=>{ctx.fillStyle=color;ctx.fillRect(x,y,width,height);};
-   switch(o.kind){
-     case 'lamp':
-       if(o.on&&live){
-         const glow=ctx.createRadialGradient(0,-18,1,0,-18,40);
-         glow.addColorStop(0,'#ffe099bd');glow.addColorStop(1,'#ffac3000');rect(glow,-40,-58,80,80);
-       }
-       rect('#3d2222',-6,-4,12,4);rect('#a96732',-4,-4,8,2);rect('#36242c',-2,-15,4,12);
-       rect('#493032',-6,-26,12,15);rect('#bc7835',-5,-25,10,13);rect(o.on?'#fff2a2':'#613f32',-4,-24,8,10);
-       rect('#e99642',-1,-24,1,10);rect('#492a26',-7,-27,14,3);rect('#a65928',-4,-29,8,3);
-       break;
-     case 'table':
-       if(o.turn)ctx.scale(.68,1.15);
-       pic('table',40);if(live)globalThis.CasaAmpliada?.dinner(ctx,0,-24,s);break;
-     case 'chair':
-       if(o.turn)ctx.scale(-1,1);pic('chair',29);break;
-     case 'chest':pic('chest_closed',28);break;
-     case 'wardrobe':pic('cupboard',49);break;
-     case 'rug':
-       for(const [i,c] of ['#421e25','#e2a257','#813344','#af4e43','#fecc73','#772733'].entries())
-         rect(c,-8*w+i,-16*h+i,16*w-2*i,16*h-2*i);
-       for(let i=-7;i<=7;i++)for(const j of [-1,1])rect('#efb562',i,-8*h+j*(7-Math.abs(i)),1,2);
-       break;
-     case 'art':
-       rect('#3b2326',-8,-18,16,14);rect('#df9f47',-7,-17,14,12);rect('#476884',-6,-16,12,10);
-       rect('#ffe8a6',1,-15,3,3);rect('#437445',-6,-10,12,4);rect('#274736',-4,-12,3,6);
-       break;
-   }
- }
+ function art(ctx,s,o,live){MoveisVale.paint(ctx,s,o,live,...size(o));}
  function atores(s,actors){
    const g=grid(s);if(!g||!s.village.home)return;
    for(const o of ground(s.village.home)){

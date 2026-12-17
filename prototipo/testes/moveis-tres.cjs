@@ -4,6 +4,7 @@
 module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors})=>{
  const mode=process.env.PROTO_MOVEIS,pad=mode==='pad';
  const mouse=mode==='mouse';
+ await c('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await viewport(...(pad||mouse?[1280,800]:[390,844]));
  if(!pad&&!mouse)await c('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
  await c('Page.addScriptToEvaluateOnNewDocument',{source:`
@@ -47,11 +48,29 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
    const before=await balance();
    const panel=extra?'home':'buildings';
    const sel=extra?'[data-action-text^="'+await e('CasaAmpliada.projects["'+id+'"][0]')+' ·"]':'[data-project="'+id+'"]';
+   // A comparação entre duas renderizações não identifica uma peça ausente nas duas.
+   await e(`(()=>{
+     if(!window.pecasDesenhadas){
+       const draw=CanvasRenderingContext2D.prototype.drawImage;
+       CanvasRenderingContext2D.prototype.drawImage=function(image,x,y){
+         if(image===MoveisVale.sheet&&this.canvas.hasAttribute('aria-label')&&this.canvas.id!=='world'){
+           const entry=Object.entries(QuadrosMundo).find(([,frames])=>frames[0]?.[0]===1&&frames[0][1]===x&&frames[0][2]===y);
+           if(entry)pecasDesenhadas.push(entry[0]);
+         }
+         return draw.apply(this,arguments);
+       };
+     }
+     window.pecasDesenhadas=[];
+   })()`);
    await e('painelTeste("'+panel+'")');
    await select(sel);
-   await until('document.querySelectorAll(".cabana-comparar canvas").length===2',18);
+   await until('document.querySelectorAll(".cabana-comparar canvas[data-ready]").length===2',45);
    assert.deepEqual(await balance(),before);
    const drawing=await e('document.querySelectorAll(".cabana-comparar canvas")[1].toDataURL()');
+   const key={expansion:'bed',kitchen:'kitchen_counter',pantry:'cupboard',houseLibrary:'cupboard',
+     houseCellar:'barrel_keyart_v4',houseVeranda:'bench',houseSuite:'rug'}[id];
+   assert.ok(await e('pecasDesenhadas.includes("'+key+'")'),'Faltou desenhar '+key);
+   if(process.env.PROTO_FOTO_OBRA)require('node:fs').writeFileSync('Library/interior-'+mode+'-'+id+'.png',Buffer.from(drawing.split(',')[1],'base64'));
    if(conflict){
      await until('document.querySelector("#panelBody").innerText.includes("Baú → coluna")',15);
      if(process.env.PROTO_FOTO_OBRA){
@@ -75,7 +94,7 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
      assert.deepEqual(bed,prev[0]);assert.deepEqual(lamp,prev[2]);
      assert.equal(Math.abs(chest[1]-prev[1][1])+Math.abs(chest[2]-prev[1][2]),1);
    }else assert.deepEqual(await layout(),prev);
-   const delivered=await state('const cv=document.createElement("canvas");MobiliaCabana.preview(s,cv,true);return cv.toDataURL()');
+   const delivered=await state('const cv=document.createElement("canvas");Mundo.housePreview(cv,s,"'+(extra?id:'ground')+'");return cv.toDataURL()');
    assert.ok(delivered===drawing,'Prévia diferente da entrega em '+id);
    console.log(mode,id,'prévia, cancelamento, contratação e entrega OK');await save();
  };

@@ -139,28 +139,21 @@
     r(luz,w-5,h-32,5,2);r(ouro,w-3,h-30,1,4);
     g.restore();
   }
+  // A mesma moldura do atlas exibida no cartão de descanso. Pés centrados no leito de 2 × 3.
   function cama(g,x,y,restaurada){
-    const {r,caixa}=pincel(g);
-    x+=3;
-    r('#160c1855',x-1,y-9,28,11);
-    caixa(x,y-45,26,43,marrom,mel);caixa(x+2,y-40,22,34,'#c7a373','#f0ce90');
-    for(const i of [0,22])caixa(x+i,y-48,4,18,marrom,ouro);
-    caixa(x+4,y-39,18,10,'#ead8af','#fff2d0','#b29a7a');
-    r('#fff4d9',x+6,y-37,14,5);r('#c8b58e',x+14,y-33,5,1);
-    const tecido=restaurada?'#953144':'#436169',borda=restaurada?'#dd5660':'#7b9284';
-    caixa(x+1,y-29,24,24,tecido,borda);
-    r(borda,x+2,y-27,22,3);r('#e5dab9',x+2,y-27,22,1);
-    for(const i of [3,6,18,21])r('#19132b35',x+i,y-24,1,17);
-    if(restaurada){
-      for(let i=0;i<5;i++)for(let j=0;j<3;j++)r(ouro,x+4+4*i,y-22+5*j+(i%2)*2,2,2);
-    }else{
-      for(const [u,v] of [[6,17],[15,22]]){
-        r('#9a6945',x+u,y-v,5,6);
-        for(let j=0;j<5;j+=2){r('#e3c48f',x+u+j,y-v,1,1);r('#e3c48f',x+u+j,y-v+5,1,1);}
+    g.save();
+    g.translate(x+16,y-3);
+    g.imageSmoothingEnabled=false;
+    MoveisVale.sprite(g,'bed',0,0,36);
+    if(!restaurada){
+      // Pequenos remendos de linho identificam a cama inicial.
+      for(const [u,v] of [[-6,-17],[5,-13]]){
+        g.fillStyle='#584225';g.fillRect(u-1,v-1,5,4);
+        g.fillStyle='#ae8754';g.fillRect(u,v,3,3);
+        g.fillStyle='#e2bc86';g.fillRect(u,v,1,1);g.fillRect(u+2,v+2,1,1);
       }
     }
-    caixa(x,y-8,26,7,marrom,mel);
-    for(const i of [0,22])caixa(x+i,y-10,4,10,marrom,ouro);
+    g.restore();
   }
   function fogaoVelho(g,t,livre){
     const {r,caixa}=pincel(g);
@@ -214,20 +207,17 @@
     por((q.leito.c+1)*16,(q.leito.r+3)*16,48,g=>cama(g,-16,0,s.village.cabana.restaurada));
     if(q.fase>=2){
       por(149,32,58,g=>{
-        const {r,caixa}=pincel(g);
-        caixa(-21,-36,49,36,marrom,mel);
-        for(const i of [-19,-8])caixa(i,-23,11,20,'#965127',mel);
-        caixa(-23,-39,52,14,'#ac7548',ouro);
-        caixa(4,-24,23,23,'#505054','#98866a');caixa(6,-19,19,13,'#342527','#80664c');
-        for(let i=0;i<12;i++)r(i%2?'#e05821':'#ffb337',10+i,-9,1,-3-Math.round(2*Math.sin(t*5+i)));
-        caixa(4,-38,23,13,ferro,'#97826d');
-        caixa(7,-48,16,17,'#50433b','#a88561');caixa(5,-49,20,4,ferro,'#ac976e');
-        for(let i=0;i<3;i++)r('#fff2d15c',9+i*5+Math.sin(t*3+i),-51-(t*6+4*i)%8,2,3);
-        caixa(-19,-43,13,12,marrom,ouro);r('#aaa18d',-18,-44,6,9);r('#dfb64a',-11,-45,3,10);
+        const {r}=pincel(g);
+        MoveisVale.sprite(g,'kitchen_counter',3,0,35,52);
+        for(let i=0;i<2;i++){
+          const x=-11+5*i;
+          r('#ffc26177',x,-24,4,2);r('#ffed94',x+1,-24,2,1);
+        }
+        for(let i=0;i<3;i++)r('#fff2d15c',-12+i*4+Math.sin(t*3+i),-28-(t*6+4*i)%8,2,3);
       });
       por(191,32,65,g=>globalThis.CasaAmpliada?.fridge(g,0,0,s));
     }
-    if(q.fase===3)por(16,144,60,g=>globalThis.InterioresJogo?.houseItem(g,'cupboard',0,0,59,t));
+    if(q.fase===3)por(16,144,60,g=>MoveisVale.sprite(g,'cupboard',0,0,40));
     globalThis.MobiliaCabana?.atores(s,lista);
     return lista;
   }
