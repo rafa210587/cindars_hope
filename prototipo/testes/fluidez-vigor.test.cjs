@@ -10,7 +10,7 @@ function measure(energy,n=4,guard=false){
 }
 test('recuperação de emergência é contínua, limitada e independente do passo',()=>{
  const low=measure(0),middle=measure(25);
- assert.ok(low>8&&low<9);assert.ok(middle-25>6&&middle-25<7);
+ assert.ok(low>6.8&&low<7);assert.ok(middle-25>5.5&&middle-25<5.75);
  assert.equal(measure(50),50+D.caveStaminaRate);
  assert.equal(measure(99),100);
  for(const start of [0,23,49,50,99])assert.ok(Math.abs(measure(start,4)-measure(start,60))<1e-7);

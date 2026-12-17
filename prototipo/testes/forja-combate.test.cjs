@@ -98,7 +98,7 @@ test('a esquiva com arco exige disparo recente e presa marcada, sem ampliar prot
   av.act(s,'av:dodge');
   assert.ok(Math.abs((start-s.y)*2048-81)<1e-6);
   assert.equal(s.energy,energy-cost);
-  assert.equal(a.grace-a.clock,.35);
+  assert.equal(a.grace-a.clock,.40);
   a.clock=2;assert.equal(av.dodgeDistance(s),54);
   a.kiteUntil=3;foe.markedUntil=2;assert.equal(av.dodgeDistance(s),54);
 });

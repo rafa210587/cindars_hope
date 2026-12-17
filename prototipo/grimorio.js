@@ -240,7 +240,7 @@ function cast(s,d,api,ally=null,foe=null){
    ally:ally?.key||'',rank:r,ammo,step:0,p,target:target?.id||null,impacts:{}};
  if(!ally)api.effect(s,'grim',s,aim,{art:d.action,rank:r,areaBonus:p.areaBonus,radius:p.radius,...(departure?{departure}:{})});
  else api.visual(s,'grim',origin,aim,{art:d.action,ally:ally.key,rank:r,areaBonus:p.areaBonus,radius:p.radius});
- if(restore.has(id))api.healPlayer(s,p.heal*(a.linkUntil>a.clock?1.35:1));
+ if(restore.has(id))api.healPlayer(s,p.heal*(a.linkUntil>a.clock?1.35:1),ally?'ally':'self');
  if(shield.has(id))api.grantBlessing(a,p.heal);
  switch(id){
  case 'S01':case 'S15':a.revealUntil=a.clock+(up?14:9);break;
@@ -295,7 +295,7 @@ function impact(s,q,api,index){
  const d=catalog[q.id],id=q.id,p=q.p,a=s.adv,up=q.rank>=2;
  function refund(code,stat,value){
    const before=s[stat];
-   s[stat]=Math.min(api.limits(s)[stat],before+value);
+   s[stat]=Math.min(api.limits(s)[stat],before+value*(stat==='mana'?api.recoveryFactor(a):1));
    if(s[stat]>before)api.passive(s,code);
  }
  const units=api.foes(s).filter(e=>api.sight(s,q.from,e));
@@ -324,7 +324,7 @@ function impact(s,q,api,index){
      if(!near)break;victims.push(near);prev=near;
    }
  }
- if(id==='S21')api.healPlayer(s,Math.ceil(p.heal/p.count));
+ if(id==='S21')api.healPlayer(s,Math.ceil(p.heal/p.count),q.ally?'ally':'self');
  const bound=['S08','O08'].includes(id)?victims[0]:null;
  api.visual(s,'grimPulse',q.from,bound||point,{...(q.departure?{departure:q.departure}:{}),art:d.action,code:id,areaBonus:p.areaBonus,radius,chained:id==='M10'&&victims.length>0,ally:q.ally,rank:q.rank,step:index});
  let last=q.from;

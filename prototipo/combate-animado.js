@@ -1214,7 +1214,28 @@
             const bladeParry=!playerHit&&(ev.art==='mirrorRiposte'||ev.art==='mirrorReturn');
             if(!bladeParry&&!(s.adv.grace>s.adv.clock)){rune(ctx,tx,ty,age/350,palette.ward,'ward');stamp(ctx,'ward',tx,ty,29,age/330);}
           }else{
-            const color=playerHit?palette.blood:col;burst(ctx,tx,ty,age/330,color,ev.down?36:23,ev.amount||0);
+            const color=playerHit?palette.blood:col;
+            if(ev.contactRadius&&age<100&&ev.amount>0){
+              const d=Math.hypot(tx-x,ty-y)||1,ux=(tx-x)/d,uy=(ty-y)/d;
+              const end=Math.max(0,d-ev.contactRadius),start=Math.min(end,Math.max(16,end*.48));
+              const bend=/spear|dagger/.test(ev.art)?0:(end-start)*.14;
+              const points=[[x+ux*start,y+uy*start],
+                [x+ux*(start+end)/2-uy*bend,y+uy*(start+end)/2+ux*bend],
+                [x+ux*end,y+uy*end]];
+              // Em um corte lateral, ligar o fio ao contato pelo arco da arma.
+              if(ev.sweepAxis&&ev.sweepAxis.x*ux+ev.sweepAxis.y*uy<.96){
+                const a=Math.atan2(ev.sweepAxis.y,ev.sweepAxis.x);
+                const delta=Math.atan2(uy,ux)-a,turn=Math.atan2(Math.sin(delta),Math.cos(delta));
+                points.length=0;
+                for(let k=0;k<=6;k++){
+                  const theta=a+turn*k/6;
+                  points.push([x+end*Math.cos(theta),y+end*Math.sin(theta)]);
+                }
+              }
+              ctx.save();ctx.globalAlpha*=.9*(1-age/100);
+              stroke(ctx,'#9ad6e0',3,points);stroke(ctx,'#fff6d9',1,points);ctx.restore();
+            }
+            burst(ctx,tx,ty,age/330,color,ev.down?36:23,ev.amount||0);
             const kind=playerHit&&ev.guarded?'ward':playerHit?'blood':family;
             stamp(ctx,kind,tx,ty,ev.down?31:23,age/330);
             if(ev.weight&&ev.amount>0&&age<210)weightAccent(ctx,ev,tx,ty,age,W,H);

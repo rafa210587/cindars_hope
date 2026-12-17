@@ -418,19 +418,41 @@
       insideBanks(px-footX,py,relief?.banks)&&insideBanks(px+footX,py,relief?.banks)&&
       !relief?.formations.some(p=>((px-p.x)/(p.rx+footX))**2+((py-p.y)/(p.ry+footY))**2<1);
   }
-  function separado(a,b){
-    const rx=(a.boss?14:8)+(b.boss?14:8);
-    const ry=(a.boss?8:a.type?5:4)+(b.boss?8:b.type?5:4);
-    return (((a.x-b.x)*W*escala)/rx)**2+(((a.y-b.y)*H*escala)/ry)**2>=1;
+  const dados=globalThis.AventuraDados||(typeof require==='function'?require('./aventura-dados.js'):null);
+  const bases={hero:[8,4],common:[8,5],size_large:[12,7],size_huge:[16,9],size_boss:[19,11],boss:[14,8]};
+  function baseDoCorpo(body){
+    const size=bases[dados?.enemies[body.type]?.size];
+    if(body.boss)return size&&size[0]>14?size:bases.boss;
+    return size||(body.type?bases.common:bases.hero);
   }
-  function move(body,x,y,nodes,others=[],approach=null){
+  function separado(a,b,margin=0){
+    const [ax,ay]=baseDoCorpo(a),[bx,by]=baseDoCorpo(b);
+    return (((a.x-b.x)*W*escala)/(ax+bx+margin))**2+(((a.y-b.y)*H*escala)/(ay+by+margin))**2>=1-1e-8;
+  }
+  const contacts=new WeakMap();
+  function encostar(hero,enemy){
+    let set=contacts.get(hero);
+    if(!set)contacts.set(hero,set=new Set());
+    set.add(enemy);
+  }
+  function contatos(hero){
+    const set=contacts.get(hero);
+    if(set)contacts.delete(hero);
+    return set;
+  }
+  function move(body,x,y,nodes,others=[],approach=null,hero=null){
     let px=clamp(body.x,.067,.946),py=clamp(body.y,.13,.918);
     const dx=clamp(x,.067,.946)-px,dy=clamp(y,.13,.918)-py;
     // Um save anterior pode ter uma criatura parada entre as rodas ou sobre um veio.
     const probe={type:body.type,boss:body.boss};
-    function allowed(x,y){
+    function allowed(x,y,step=false){
       probe.x=x;probe.y=y;
-      return clear(x,y,nodes)&&others.every(other=>separado(probe,other));
+      if(!clear(x,y,nodes))return false;
+      for(const other of others)if(!separado(probe,other)){
+        if(step&&hero===other)encostar(hero,body);
+        return false;
+      }
+      return true;
     }
     if(!allowed(px,py)){
       const onFloor=clear(px,py,nodes);
@@ -446,10 +468,32 @@
     }
     const steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx)*W,Math.abs(dy)*H)*escala/4));
     for(let i=0;i<steps;i++){
-      if(allowed(px+dx/steps,py)&&(!approach||approach(px+dx/steps,py,px,py)))px+=dx/steps;
-      if(allowed(px,py+dy/steps)&&(!approach||approach(px,py+dy/steps,px,py)))py+=dy/steps;
+      if(dx&&allowed(px+dx/steps,py,true)&&(!approach||approach(px+dx/steps,py,px,py)))px+=dx/steps;
+      if(dy&&allowed(px,py+dy/steps,true)&&(!approach||approach(px,py+dy/steps,px,py)))py+=dy/steps;
     }
     body.x=clamp(px,.067,.946);body.y=clamp(py,.13,.918);
+  }
+  // Último recurso no cerco. Um corpo comum cede um passo curto sem atravessar
+  // a parede, o herói ou outro inimigo. Não deslocar ataques já anunciados.
+  function abrirPassagem(hero,dest,nodes,enemies){
+    const dx=(dest.x-hero.x)*W*escala,dy=(dest.y-hero.y)*H*escala;
+    const length=Math.hypot(dx,dy);
+    if(!length||length>8||!clear(dest.x,dest.y,nodes))return false;
+    const near=enemies.filter(e=>!separado(hero,e,22));
+    if(near.length<2)return false;
+    const e=near.find(o=>!separado(dest,o));
+    if(!e||e.pending||e.boss||dados?.enemies[e.type]?.mini||baseDoCorpo(e)[0]>8)return false;
+    if(near.some(o=>o!==e&&!separado(dest,o)))return false;
+    const others=[hero,...enemies.filter(o=>o!==e)];
+    const sign=(e.y-hero.y)*H*dx>(e.x-hero.x)*W*dy?1:-1;
+    for(const side of [sign,-sign]){
+      const probe={type:e.type,x:e.x,y:e.y};
+      move(probe,e.x+(dx-side*dy*.8)/(W*escala),e.y+(dy+side*dx*.8)/(H*escala),nodes,others);
+      if(!separado(dest,probe)||Math.hypot((probe.x-e.x)*W,(probe.y-e.y)*H)*escala>length*1.3)continue;
+      e.x=probe.x;e.y=probe.y;hero.x=dest.x;hero.y=dest.y;
+      return true;
+    }
+    return false;
   }
   // Busca pela área conectada ao patamar, com folga para atingir o chefe pelos lados.
   function arenaPoint(f,near){
@@ -481,6 +525,6 @@
     }
     return best;
   }
-  const api={escala,escadas,patamar,clear,move,separado,cart,orePositions,attachSites,layoutNoise,arenaPoint};globalThis.PisoCaverna=api;
+  const api={escala,escadas,patamar,clear,move,separado,baseDoCorpo,encostar,contatos,abrirPassagem,cart,orePositions,attachSites,layoutNoise,arenaPoint};globalThis.PisoCaverna=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

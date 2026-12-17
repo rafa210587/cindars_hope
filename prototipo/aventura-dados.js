@@ -4,7 +4,10 @@
   const data = {
     baseManaRegen: 2,
     caveStaminaRate:4.5,
-    lowStamina:{threshold:.5,extraPerSecond:4.5},
+    lowStamina:{threshold:.5,extraPerSecond:2.5},
+    mobilityStamina:{dash:8,roll:16,delay:.65,perfectRefund:8},
+    rollTiming:{perfect:.22,protection:.40},
+    elderBalance:{windup:1.20,interval:1.15,commonDamage:.85},
     commonPacks:{earlyHp:1.32,hp:1.60,power:1.15,earlyEnd:5},
     guardianBalance:{
       boss:{hp:1.20,extra:1.40,closed:.80},mini:{hp:1.15,extra:1.10,closed:.85},

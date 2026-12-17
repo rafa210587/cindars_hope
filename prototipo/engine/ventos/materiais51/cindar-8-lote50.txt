@@ -1,0 +1,58 @@
+House_Archive	peca	Arquivo	5	22	Arquivo · reception, research, bedroom, domestic
+House_Registry	peca	Registro	16	11	Registro · reception, domestic, bedroom, archive
+House_Prison	peca	Prisão	24	6	Prisão · reception, equipment, corridor, cell_01, cell_02, service
+House_Temple	peca	Templo	10	19	Templo · vestibule, nave, consultation, sacristy, pantry, bedroom
+House_Chamber	peca	Câmara	21	10	Câmara · reception, council, office, archive
+House_MarketHall	peca	Mercado	12	26	Mercado · entrance, display, workbench, stock
+House_CarvalhoTorto	peca	Carvalho Torto	7	34	Carvalho Torto · visiting, domestic, equipment, hund_bedroom, gurd_bedroom
+House_Inn	peca	Pousada	11	30	Pousada · salon, kitchen, bath, corridor, pantry, guest_01, guest_02, orlan_bedroom, gruta_bedroom
+House_Bakery	peca	Padaria	16	25	Padaria · shop, bakery, bedroom, domestic
+House_Workshop	peca	Oficina	29	13	Oficina · reception, workshop, bedroom, domestic
+House_Blacksmith	peca	Ferraria	33	9	Ferraria · reception, forge, bedroom, domestic, reserve
+House_AlchemyLab	peca	Alquimia	28	17	Alquimia · reception, lab, bedroom, domestic
+House_Tannery	peca	Curtume	36	18	Curtume · reception, tannery, bedroom, domestic
+House_Residential_4	peca	Residência IV	28	25	Residência IV · visiting, domestic, bedroom
+House_AnimalYard	peca	Curral	40	16	Curral · support, domestic, bedroom
+House_Fishery	peca	Peixaria	19	38	Peixaria · workfront, millwork, bedroom, domestic
+House_Manor	peca	Solar	32	28	Solar · visiting, study, domestic, bedroom, washroom
+House_Pip	peca	Casa de Pip	25	32	Casa de Pip · sorting, domestic, bedroom
+House_Residential_3	peca	Residência III	33	23	Residência III · shop, atelier, bedroom, domestic
+House_Tovin	peca	Casa de Tovin	28	30	Casa de Tovin · office, domestic, bedroom
+House_Dagna	peca	Casa de Dagna	38	23	Casa de Dagna · visiting, domestic, bedroom
+House_Residential_1	peca	Residência I	35	31	Residência I · visiting, seedwork, domestic, bedroom
+House_Residential_2	peca	Residência II	40	28	Residência II · shop, stock, domestic, bedroom
+House_GateKeeper	peca	Posto da guarda	32	36	Posto da guarda · visiting, domestic, bedroom
+estrada	peca	Fazenda	32	39
+portao	peca	Vale Sul	39	39
+feria	mercado	Feira	15	29
+npc_alaric	pessoa	Ser Alaric Veyr	34	37	Mantenha a mão longe da lâmina se não pretende usá-la.
+npc_brumdar	pessoa	Brumdar Ferro-Quieto	34	11	Se a ferramenta falhou, ou o metal mentiu ou a mão apressou.
+npc_corvus	pessoa	Padre Corvus	11	21	Que Kanthor pese seus passos com justiça.
+npc_dagna	pessoa	Dagna Rocha-Morna	39	24	Pedra quente demais não e presente.
+npc_eiran	pessoa	Eiran Valeclaro	42	17	Fale baixo. Eles escutam intenção.
+npc_gruta	pessoa	Gruta Panela-Funda	13	31	Senta. Come. Depois inventa problema.
+npc_gurd	pessoa	Gurd Carvalho-Torto	9	35	Problema grande? Martelo maior.
+npc_hess	pessoa	Hess Couro-Fundo	37	19	Devagar. O couro não ensina pressa nenhuma. Curto peles; vendo couro
+npc_hund	pessoa	Hund Carvalho-Torto	8	36	Eu ouvi você chegando antes de ver.
+npc_liora	pessoa	Liora Canta-Rio	18	28	Algumas canções chegam antes de quem canta.
+npc_maelor	pessoa	Maelor Cinza	20	19	Você olha como quem ainda lembra de esquecer.
+npc_mara	pessoa	Mara Vellum	17	12	Nome, propriedade e intenção. Nessa ordem.
+npc_mella	pessoa	Mella Forno-Quente	18	26	Entra, entra! Acabou de sair do forno. Em Cindar's Hope ninguém sai com fome.
+npc_mirela	pessoa	Mirela dos Laços	35	24	Esse bolso vai rasgar antes do meio-dia.
+npc_nimble	pessoa	Nimble Galhobaixo	30	15	Essa cerca esta dois passos fora do bom senso.
+npc_orlan	pessoa	Orlan Pouso-Curto	14	30	Quem dorme aqui deixa nome, moeda e versão.
+npc_ozzra	pessoa	Ozzra Fumacazul	30	18	Não explodiu. Isso e progresso.
+npc_pip	pessoa	Pip Semente-Solta	27	33	Ei! Você e novo ou eu corri rápido demais?
+npc_renko	pessoa	Renko Três-Sorrisos	42	29	Preço justo e aquele que ainda me deixa sorrir.
+npc_sael	pessoa	Sael Maré-Quieta	21	39	Bem-vindo ao cais. A pesca e arte de quem tem paciência. Vendo peixe,
+npc_savra	pessoa	Savra Escama-Verde	29	26	Verde não significa veneno. Geralmente.
+npc_shop_seeds_tools	pessoa	Vendedor de Sementes	15	31	Bem-vindo! Temos sementes e ferramentas.
+npc_shop_weapons_armor	pessoa	Lojista de Armas	31	10	Olá! Procura armas ou armaduras?
+npc_sylveth	pessoa	Sylveth	37	32	A terra responde melhor quando você para de apressá-la.
+npc_thalindra	pessoa	Thalindra Véu-de-Lua	7	23	Arquivo aberto, mente aberta, mão limpa.
+npc_tibbet	pessoa	Tibbet Vela-Torta	17	29	Oh, olá. Desculpe a terra nas mãos. Sou Tibbet, auxiliar do Padre
+npc_tovin	pessoa	Tovin Mãos-de-Selo	29	31	Sem selo, e intenção. Com selo, e problema rastreável.
+npc_vaalara_wanderer_01	pessoa	Peregrino de Vaalara	26	20	Dizem que Vaalara nasceu de caminhos antigos, e que alguns deles ainda
+npc_velorin	pessoa	Ancião Velorin	32	30	Bem-vindo a Cindar's Hope. Sou Velorin; já vi esta aldeia nascer,
+npc_yael	pessoa	Yael Noite-Mansa	14	32	Se você me achou de dia, achou errado.
+npc_zrix	pessoa	Zrix das Estradas	22	26	Estrada boa e aquela que ainda deixa você voltar.

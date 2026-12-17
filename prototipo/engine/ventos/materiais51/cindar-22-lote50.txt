@@ -1,0 +1,6 @@
+superficie	peca	Vale Sul	6	9
+entrada	peca	Descer às galerias	7	5
+poco	peca	Lago subterrâneo	10	8
+npc_vaelrion	pessoa	Vaelrion	4	6
+npc_nymirian	pessoa	Nymirian	10	4
+veio	cristal	Veio de quartzo	4	9

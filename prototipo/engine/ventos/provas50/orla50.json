@@ -1,0 +1,711 @@
+{
+  "versao": 11,
+  "id": "orla_50",
+  "titulo": "Orla de Cristal",
+  "protagonista": "Yara",
+  "abertura": "Carregue a ampola, caminhe pelo menos três passos e entregue a nota na torre. A guardiã ensina magia.",
+  "inicio": {
+    "mapa": "duna",
+    "i": 83
+  },
+  "precos": {
+    "compra": {
+      "fibra": 3,
+      "cristal": 4
+    },
+    "venda": {
+      "fibra": 1,
+      "cristal": 2
+    }
+  },
+  "mapas": [
+    {
+      "id": "duna",
+      "nome": "O mar de vidro",
+      "tema": "sal",
+      "w": 13,
+      "h": 13,
+      "piso": ".........................................................................................................................................................................",
+      "custo": {
+        "fibra": 0,
+        "cristal": 0,
+        "moedas": 0
+      },
+      "objetos": [
+        {
+          "id": "ampola",
+          "tipo": "cristal",
+          "nome": "Ampola de luz",
+          "i": 69,
+          "texto": "Guarde uma nota do sol.",
+          "quantidade": 1
+        },
+        {
+          "id": "vigia",
+          "tipo": "pessoa",
+          "nome": "Guardiã das ondas",
+          "i": 98,
+          "texto": "O som só atravessa a areia após três passos.",
+          "carta": "Carta",
+          "respostas": [
+            {
+              "id": "a",
+              "nome": "Opção 1",
+              "texto": "Resultado 1",
+              "efeito": "moedas",
+              "quantidade": 1,
+              "eco": "Resultado 1"
+            },
+            {
+              "id": "b",
+              "nome": "Opção 2",
+              "texto": "Resultado 2",
+              "efeito": "moedas",
+              "quantidade": 1,
+              "eco": "Resultado 2"
+            }
+          ]
+        },
+        {
+          "id": "altar",
+          "tipo": "farol",
+          "nome": "Torre submersa",
+          "i": 61,
+          "texto": "Devolva o acorde guardado.",
+          "finais": [
+            {
+              "id": "a",
+              "nome": "Opção 1",
+              "titulo": "Opção 1",
+              "texto": "Resultado 1"
+            },
+            {
+              "id": "b",
+              "nome": "Opção 2",
+              "titulo": "Opção 2",
+              "texto": "Resultado 2"
+            }
+          ]
+        },
+        {
+          "id": "parede",
+          "tipo": "arvore",
+          "nome": "Cedro",
+          "i": 45,
+          "texto": ""
+        },
+        {
+          "id": "pedra",
+          "tipo": "cristal",
+          "nome": "Sal",
+          "i": 106,
+          "texto": "Sal",
+          "quantidade": 1
+        },
+        {
+          "id": "cais",
+          "tipo": "porto",
+          "nome": "Jangada",
+          "i": 125,
+          "texto": "Jangada"
+        }
+      ]
+    }
+  ],
+  "identidade": {
+    "serie": "As marés de Sílica",
+    "lema": "Escute o eco da ampola.",
+    "prologo": "O último acorde",
+    "chamada": "Explorar",
+    "cor": "#be4631"
+  },
+  "medidas": {},
+  "elenco": {
+    "player": {
+      "nome": "Yara",
+      "formato": "redondo",
+      "olhos": "abertos",
+      "sobrancelhas": "finas",
+      "nariz": "pequeno",
+      "boca": "sorriso",
+      "expressao": "natural",
+      "penteado": "coque",
+      "barba": "nenhuma",
+      "acessorio": "presilha",
+      "roupa": "tunica",
+      "capa": true,
+      "sardas": false,
+      "brincos": true,
+      "pele": "#e99b62",
+      "iris": "#b96440",
+      "cabelo": "#533049",
+      "pelo": "#533049",
+      "tecido": "#be4631",
+      "manga": "#ffbe48",
+      "calca": "#2b4150",
+      "bota": "#46292a",
+      "detalhe": "#ffdc74",
+      "piscar": 4.1
+    },
+    "vigia": {
+      "nome": "Guardiã das ondas",
+      "formato": "redondo",
+      "olhos": "abertos",
+      "sobrancelhas": "finas",
+      "nariz": "pequeno",
+      "boca": "sorriso",
+      "expressao": "natural",
+      "penteado": "coque",
+      "barba": "nenhuma",
+      "acessorio": "presilha",
+      "roupa": "tunica",
+      "capa": true,
+      "sardas": false,
+      "brincos": true,
+      "pele": "#e99b62",
+      "iris": "#b96440",
+      "cabelo": "#533049",
+      "pelo": "#533049",
+      "tecido": "#be4631",
+      "manga": "#ffbe48",
+      "calca": "#2b4150",
+      "bota": "#46292a",
+      "detalhe": "#ffdc74",
+      "piscar": 4.1
+    }
+  },
+  "modo30": "livre",
+  "gravacao50": {
+    "espacos": 3,
+    "modo": "auto"
+  },
+  "fisica30": {
+    "duna": {
+      "chao": "ilha",
+      "gravidade": 280,
+      "velocidade": 330,
+      "elasticidade": 60,
+      "aceleracao": 0,
+      "passo": 85,
+      "alvo": "",
+      "elementos": [],
+      "piso": {
+        "56": "areia",
+        "69": "areia",
+        "70": "areia",
+        "74": "areia",
+        "83": "areia",
+        "84": "areia",
+        "85": "areia",
+        "86": "areia",
+        "87": "areia",
+        "98": "areia",
+        "107": "agua",
+        "108": "agua",
+        "109": "agua",
+        "110": "agua",
+        "111": "agua"
+      },
+      "areas": {}
+    }
+  },
+  "ambiente50": {
+    "duna": {
+      "clima": "sol",
+      "estacao": "ciclo",
+      "hora": 8,
+      "diasEstacao": 7,
+      "lua": 0,
+      "intensidade": 60,
+      "sombra": 50,
+      "passosHora": 12,
+      "luzes": {}
+    }
+  },
+  "rpg50": {
+    "limite": 3,
+    "expansao": 6,
+    "pontos": 10,
+    "ritmo": 150,
+    "irrigacao": 4,
+    "reparo": 2,
+    "postos": [
+      {
+        "objeto": "vigia",
+        "servico": "tudo",
+        "inimigo": 1
+      }
+    ],
+    "itens": [
+      {
+        "nome": "Madeira",
+        "tipo": "material",
+        "valor": 2,
+        "forca": 0,
+        "duracao": 1,
+        "inicio": 5
+      },
+      {
+        "nome": "Sabre",
+        "tipo": "arma",
+        "valor": 12,
+        "forca": 4,
+        "duracao": 15,
+        "inicio": 1
+      },
+      {
+        "nome": "Gibão",
+        "tipo": "armadura",
+        "valor": 9,
+        "forca": 2,
+        "duracao": 12,
+        "inicio": 1
+      },
+      {
+        "nome": "Tônico",
+        "tipo": "pocao",
+        "valor": 4,
+        "forca": 8,
+        "duracao": 1,
+        "inicio": 2
+      },
+      {
+        "nome": "Sementes",
+        "tipo": "material",
+        "valor": 1,
+        "forca": 0,
+        "duracao": 1,
+        "inicio": 5
+      },
+      {
+        "nome": "Trigo",
+        "tipo": "material",
+        "valor": 6,
+        "forca": 0,
+        "duracao": 1,
+        "inicio": 3
+      },
+      {
+        "nome": "Leite",
+        "tipo": "material",
+        "valor": 8,
+        "forca": 0,
+        "duracao": 1,
+        "inicio": 0
+      }
+    ],
+    "classes": [
+      {
+        "nome": "Guardião",
+        "vida": 42,
+        "mana": 18,
+        "ataque": 6,
+        "defesa": 2
+      },
+      {
+        "nome": "Oráculo",
+        "vida": 28,
+        "mana": 38,
+        "ataque": 4,
+        "defesa": 1
+      }
+    ],
+    "talentos": [
+      {
+        "nome": "Brasa",
+        "classe": 0,
+        "anterior": 0,
+        "nivel": 1,
+        "efeito": "dano",
+        "forca": 9,
+        "custo": 3,
+        "recarga": 5,
+        "alcance": 310
+      },
+      {
+        "nome": "Raízes",
+        "classe": 0,
+        "anterior": 1,
+        "nivel": 2,
+        "efeito": "veneno",
+        "forca": 4,
+        "custo": 4,
+        "recarga": 10,
+        "alcance": 290
+      },
+      {
+        "nome": "Fôlego",
+        "classe": 0,
+        "anterior": 0,
+        "nivel": 1,
+        "efeito": "cura",
+        "forca": 12,
+        "custo": 3,
+        "recarga": 12,
+        "alcance": 0
+      }
+    ],
+    "inimigos": [
+      {
+        "nome": "Lobo",
+        "vida": 18,
+        "ataque": 6,
+        "defesa": 0,
+        "cerebro": "caca",
+        "velocidade": 8,
+        "intervalo": 10,
+        "alcance": 44,
+        "xp": 12,
+        "moedas": 5,
+        "produto": 1
+      }
+    ],
+    "receitas": [
+      {
+        "nome": "Talhar sabre",
+        "insumo": 1,
+        "quantidade": 3,
+        "produto": 2,
+        "unidades": 1
+      }
+    ],
+    "cultivos": [
+      {
+        "nome": "Trigo",
+        "semente": 5,
+        "produto": 6,
+        "dias": 1,
+        "unidades": 3
+      }
+    ],
+    "animais": [
+      {
+        "nome": "Vaca",
+        "racao": 6,
+        "produto": 7,
+        "dias": 1,
+        "unidades": 1,
+        "inicio": 2
+      }
+    ]
+  },
+  "blocos30": {
+    "variaveis": [
+      {
+        "id": "tom",
+        "nome": "Nota",
+        "inicio": 0,
+        "mostrar": "sim"
+      }
+    ],
+    "fluxos": [
+      {
+        "id": "b1",
+        "nome": "Afinar",
+        "objeto": "",
+        "evento": "funcao",
+        "inicio": "n1",
+        "nos": [
+          {
+            "id": "n1",
+            "op": "adicionar",
+            "prox": "n2",
+            "chave": "ecos",
+            "valor": 7,
+            "fonte": ""
+          },
+          {
+            "id": "n2",
+            "op": "estado",
+            "prox": "n3",
+            "chave": "luz",
+            "estado": "viajando"
+          },
+          {
+            "id": "n3",
+            "op": "agendar",
+            "prox": "",
+            "chave": "Ressoar",
+            "valor": 3
+          }
+        ]
+      },
+      {
+        "id": "b2",
+        "nome": "Ressoar",
+        "objeto": "",
+        "evento": "evento",
+        "inicio": "n1",
+        "nos": [
+          {
+            "id": "n1",
+            "op": "tirar",
+            "prox": "n2",
+            "chave": "ecos",
+            "variavel": "tom"
+          },
+          {
+            "id": "n2",
+            "op": "estado",
+            "prox": "n3",
+            "chave": "luz",
+            "estado": "acesa"
+          },
+          {
+            "id": "n3",
+            "op": "mensagem",
+            "prox": "",
+            "texto": "Ressoa a nota {tom}."
+          }
+        ]
+      },
+      {
+        "id": "b3",
+        "nome": "Carregar a ampola",
+        "objeto": "ampola",
+        "evento": "botao",
+        "inicio": "n1",
+        "nos": [
+          {
+            "id": "n1",
+            "op": "chamar",
+            "prox": "n2",
+            "chave": "Afinar"
+          },
+          {
+            "id": "n2",
+            "op": "mensagem",
+            "prox": "",
+            "texto": "Caminhe três passos."
+          }
+        ]
+      },
+      {
+        "id": "b4",
+        "nome": "Tocar o acorde",
+        "objeto": "altar",
+        "evento": "botao",
+        "inicio": "n1",
+        "nos": [
+          {
+            "id": "n1",
+            "op": "quando",
+            "prox": "n2",
+            "chave": "luz",
+            "estado": "acesa",
+            "senao": ""
+          },
+          {
+            "id": "n2",
+            "op": "se",
+            "prox": "n3",
+            "variavel": "tom",
+            "teste": "minimo",
+            "valor": 7,
+            "fonte": "",
+            "senao": ""
+          },
+          {
+            "id": "n3",
+            "op": "fim",
+            "prox": "",
+            "titulo": "O oceano despertou",
+            "texto": "O sétimo tom se espalha pelas dunas."
+          }
+        ]
+      }
+    ]
+  },
+  "painel20": {
+    "novo": "Seguir a maré",
+    "continuar": "Continuar",
+    "instrucoes": "Como jogar",
+    "diario": "Diário",
+    "ir": "Ir até lá ↗",
+    "tituloDiario": "Jornal",
+    "retorno": "Voltar",
+    "fibra": "",
+    "cristal": "",
+    "moedas": "",
+    "simbolo": "♫",
+    "ajudaTexto": "Carregue a ampola, caminhe pelo menos três passos e entregue a nota na torre. A guardiã ensina magia.",
+    "ouro": "#ffd073",
+    "papel": "#fff2cd",
+    "tinta": "#103445",
+    "fundo": "#113944",
+    "tema": "original",
+    "zoom": 1.12,
+    "projecao": 1,
+    "seguir": "sim",
+    "offsetX": 0,
+    "offsetY": 0,
+    "largura": 540,
+    "raio": 8,
+    "fonte": 16,
+    "missao": "esquerda",
+    "capa": "esquerda",
+    "volume": 44,
+    "ritmo": 320,
+    "tom": 0,
+    "onda": "sine",
+    "timbre": "triangle",
+    "melodia": "2 7 9 - 14 12 9 7 - 2",
+    "acordes": "0 4 7 11 5 9 12 16 9 12 16 19 7 11 14 16 2 5 9 12 7 11 14 19 0 4 7 12 -5 2 7 11",
+    "viagem": "0 7 12 16 19",
+    "giro": "4 9",
+    "coleta": "12 16",
+    "carta": "7 11 14",
+    "fim": "0 4 7 12 16 19 24",
+    "passo": "-14"
+  },
+  "efeitos50": {
+    "sequencias": [
+      {
+        "nome": "Cena 1",
+        "gatilho": "inicio",
+        "alvo": "",
+        "mapa": "",
+        "planos": [
+          {
+            "forma": "anel",
+            "cor": "#ffc863",
+            "x": 50,
+            "y": 45,
+            "quantidade": 25,
+            "duracao": 1800,
+            "velocidade": 60,
+            "tamanho": 5,
+            "som": "coleta",
+            "texto": "O último acorde",
+            "sprite": "",
+            "destinoX": 50,
+            "destinoY": 45,
+            "faixas": "nao"
+          }
+        ]
+      }
+    ]
+  },
+  "telas30": {
+    "ocultar": "sim",
+    "telas": [
+      {
+        "nome": "Principal",
+        "itens": [
+          {
+            "tipo": "janela",
+            "x": 2,
+            "y": 2,
+            "w": 30,
+            "h": 7,
+            "tamanho": 16,
+            "texto": "",
+            "cor": "#fff1c6",
+            "fundo": "#153747",
+            "acao": "diario",
+            "alvo": "",
+            "valor": "local",
+            "max": 100,
+            "pagina": 0
+          },
+          {
+            "tipo": "janela",
+            "x": 33,
+            "y": 2,
+            "w": 16,
+            "h": 7,
+            "tamanho": 16,
+            "texto": "Dia",
+            "cor": "#fff1c6",
+            "fundo": "#202f28",
+            "acao": "diario",
+            "alvo": "",
+            "valor": "dia",
+            "max": 100,
+            "pagina": 0
+          },
+          {
+            "tipo": "botao",
+            "x": 2,
+            "y": 90,
+            "w": 18,
+            "h": 7,
+            "tamanho": 16,
+            "texto": "Ampola",
+            "cor": "#fff1c6",
+            "fundo": "#153747",
+            "acao": "ir",
+            "alvo": "ampola",
+            "valor": "",
+            "max": 100,
+            "pagina": 0
+          },
+          {
+            "tipo": "botao",
+            "x": 21,
+            "y": 90,
+            "w": 18,
+            "h": 7,
+            "tamanho": 16,
+            "texto": "Guardiã",
+            "cor": "#fff1c6",
+            "fundo": "#153747",
+            "acao": "ir",
+            "alvo": "vigia",
+            "valor": "",
+            "max": 100,
+            "pagina": 0
+          },
+          {
+            "tipo": "botao",
+            "x": 40,
+            "y": 90,
+            "w": 18,
+            "h": 7,
+            "tamanho": 16,
+            "texto": "Torre",
+            "cor": "#fff1c6",
+            "fundo": "#153747",
+            "acao": "ir",
+            "alvo": "altar",
+            "valor": "",
+            "max": 100,
+            "pagina": 0
+          },
+          {
+            "tipo": "botao",
+            "x": 59,
+            "y": 90,
+            "w": 18,
+            "h": 7,
+            "tamanho": 16,
+            "texto": "Mochila",
+            "cor": "#fff1c6",
+            "fundo": "#153747",
+            "acao": "diario",
+            "alvo": "",
+            "valor": "",
+            "max": 100,
+            "pagina": 0
+          },
+          {
+            "tipo": "botao",
+            "x": 78,
+            "y": 90,
+            "w": 18,
+            "h": 7,
+            "tamanho": 16,
+            "texto": "Menu",
+            "cor": "#fff1c6",
+            "fundo": "#153747",
+            "acao": "menu",
+            "alvo": "",
+            "valor": "",
+            "max": 100,
+            "pagina": 0
+          }
+        ]
+      }
+    ]
+  }
+}

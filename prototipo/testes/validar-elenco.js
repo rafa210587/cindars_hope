@@ -1,7 +1,7 @@
 (async()=>{
   const H=HabitantesAnimados,profiles=RotinasCidade.profiles;
   const art={},keys=Object.keys(profiles);
-  await Promise.all([...keys.filter(k=>k!=='npc_nymiriano'),'oficios'].map(async id=>{
+  await Promise.all([...keys,'oficios'].map(async id=>{
     const src='arte/habitantes/'+id+'.png',im=art[src]=new Image();im.src='../'+src;await im.decode();
   }));
   const c=document.createElement('canvas');c.width=c.height=144;

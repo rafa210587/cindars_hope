@@ -1,0 +1,5 @@
+id	nome	produto	racao	dias	quantidade
+animal_chicken	Galinha	item_animal_egg	item_animal_feed	1	1
+animal_cow	Vaca	item_animal_cow_milk	item_animal_feed	1	1
+animal_goat	Cabra	item_animal_goat_milk	item_animal_feed	1	1
+animal_sheep	Ovelha	item_animal_wool	item_animal_feed	1	1

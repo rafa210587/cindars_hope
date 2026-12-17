@@ -1,5 +1,9 @@
 # Campanha por controle ou toque · protótipo de navegador
 
+## Revisão solicitada por Rafa em 17/12/2026
+
+Mostrar o layout Xbox no painel de remapeamento. Selecionar uma ação e pressionar o botão físico para vinculá-lo. Manter a troca de atribuições sem duplicatas, a persistência local e a navegação fixa dos menus.
+
 ## Adendo aprovado por Rafa em 15/12/2026 após a auditoria dos três modos
 
 Corrigir no protótipo web todos os pontos da auditoria. Preservar as alterações locais já presentes em app, mundo, controles e demais arquivos. Não editar Unity, regras de progressão, economia ou formato dos saves.

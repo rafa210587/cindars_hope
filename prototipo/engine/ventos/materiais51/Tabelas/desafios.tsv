@@ -1,0 +1,98 @@
+objeto	tarefa	origem	inicio	fim	minimo	maximo
+npc_brumdar	sq_brumdar_1	item_material_iron_ore	0	24	0	0
+entrada	sq_brumdar_2		0	24	1	10
+entrada	sq_brumdar_3	enemy_forge_tyrant_vask	0	24	0	0
+npc_ozzra	sq_ozzra_1	item_material_glowcap	0	24	0	0
+npc_ozzra	sq_ozzra_2	item_essence_ice	0	24	0	0
+entrada	sq_ozzra_3	enemy_veilkin_witch	0	24	0	0
+npc_thalindra	sq_thalindra_1	item_quest_library_book_set	0	24	0	0
+npc_thalindra	sq_thalindra_2	item_quest_creature_sample	0	24	0	0
+npc_thalindra	sq_thalindra_3	item_key_nymirian_engraving	0	24	0	0
+canteiro	sq_sylveth_1	any	0	24	0	0
+canteiro	sq_sylveth_2	item_crop_alihana_tear	0	24	0	0
+canteiro	sq_sylveth_3	item_seed_shadowroot	0	24	0	0
+entrada	sq_eiran_1		0	24	1	1
+entrada	sq_eiran_2	enemy_grimfang_packleader	0	24	0	0
+npc_eiran	sq_eiran_3	item_animal_feed	0	24	0	0
+npc_gruta	sq_gruta_1	item_crop_brigandini_grape	0	24	0	0
+npc_gruta	sq_gruta_2	item_fish_mirrorfin	0	24	0	0
+npc_gruta	sq_gruta_3	item_dish_harvest_feast	0	24	0	0
+npc_dagna	sq_dagna_1	item_material_stone	0	24	0	0
+pedreira	sq_dagna_2		0	24	15	15
+npc_dagna	sq_dagna_3	item_quest_glacier_hide	0	24	0	0
+entrada	sq_zrix_1		0	24	1	101
+entrada	sq_zrix_2		0	24	1	101
+entrada	sq_zrix_3		0	24	40	40
+npc_hund	sq_hund_1	dia	20	6	0	0
+trilha	sq_hund_2		0	24	0	0
+entrada	sq_hund_3	enemy_packlord_ruvash	0	24	0	0
+npc_mirela	sq_mirela_1	item_material_fiber	0	24	0	0
+npc_mirela	sq_mirela_2	item_quest_veil_cloth	0	24	0	0
+npc_mirela	sq_mirela_3	item_quest_midnight_dress_order	0	24	0	0
+npc_tovin	sq_tovin_1	item_quest_stamped_forms	0	24	0	0
+npc_yael	sq_tovin_2	dia	0	24	0	0
+npc_alaric	sq_tovin_3	pessoa	0	24	0	0
+npc_brumdar	sq_tovin_3	pessoa	0	24	0	0
+npc_corvus	sq_tovin_3	pessoa	0	24	0	0
+npc_dagna	sq_tovin_3	pessoa	0	24	0	0
+npc_eiran	sq_tovin_3	pessoa	0	24	0	0
+npc_gruta	sq_tovin_3	pessoa	0	24	0	0
+npc_gurd	sq_tovin_3	pessoa	0	24	0	0
+npc_hess	sq_tovin_3	pessoa	0	24	0	0
+npc_hund	sq_tovin_3	pessoa	0	24	0	0
+npc_liora	sq_tovin_3	pessoa	0	24	0	0
+npc_maelor	sq_tovin_3	pessoa	0	24	0	0
+npc_mara	sq_tovin_3	pessoa	0	24	0	0
+npc_mella	sq_tovin_3	pessoa	0	24	0	0
+npc_mirela	sq_tovin_3	pessoa	0	24	0	0
+npc_nimble	sq_tovin_3	pessoa	0	24	0	0
+npc_orlan	sq_tovin_3	pessoa	0	24	0	0
+npc_ozzra	sq_tovin_3	pessoa	0	24	0	0
+npc_pip	sq_tovin_3	pessoa	0	24	0	0
+npc_renko	sq_tovin_3	pessoa	0	24	0	0
+npc_sael	sq_tovin_3	pessoa	0	24	0	0
+npc_savra	sq_tovin_3	pessoa	0	24	0	0
+npc_sylveth	sq_tovin_3	pessoa	0	24	0	0
+npc_thalindra	sq_tovin_3	pessoa	0	24	0	0
+npc_tibbet	sq_tovin_3	pessoa	0	24	0	0
+npc_tovin	sq_tovin_3	pessoa	0	24	0	0
+npc_vaalara_wanderer_01	sq_tovin_3	pessoa	0	24	0	0
+npc_velorin	sq_tovin_3	pessoa	0	24	0	0
+npc_yael	sq_tovin_3	pessoa	0	24	0	0
+npc_zrix	sq_tovin_3	pessoa	0	24	0	0
+bancada	sq_corvus_1	item_material_wood	0	24	0	0
+npc_corvus	sq_corvus_2	dia	0	24	0	0
+House_Temple	sq_corvus_3		0	24	0	0
+npc_mara	sq_mara_1	item_quest_first_build_license_form	0	24	0	0
+npc_mara	sq_mara_2	item_quest_torn_registry_page	0	24	0	0
+npc_mara	sq_mara_3	dia	0	24	0	0
+npc_nimble	sq_nimble_1	item_material_wood	0	24	0	0
+npc_nimble	sq_nimble_2	item_quest_self_repairing_wood_sample	0	24	0	0
+npc_nimble	sq_nimble_3	dia	0	24	0	0
+npc_gurd	sq_gurd_1	item_material_stone	0	24	0	0
+House_GateKeeper	sq_gurd_2		0	24	0	0
+npc_gurd	sq_gurd_3	dia	0	24	0	0
+npc_yael	sq_yael_1	dia	0	3	0	0
+npc_yael	sq_yael_2	item_quest_dark_stone_buyer_lead	0	24	0	0
+npc_yael	sq_yael_3	dia	0	24	0	0
+npc_pip	sq_pip_1	item_quest_pip_seed_shop_parcel	0	24	0	0
+npc_pip	sq_pip_2	dia	0	24	0	0
+npc_pip	sq_pip_3	item_quest_wrong_sealed_letter	0	24	0	0
+entrada	sq_alaric_1	enemy_blackroot_sprout,enemy_cave_bat,enemy_cave_mite,enemy_cracked_bone,enemy_goblin_grashnaar_scavenger,enemy_kobold_scout,enemy_mossling,enemy_stone_rat,enemy_bandit_scavenger,enemy_cracked_golem_shard,enemy_glimmer_centipede,enemy_goblin_scrounger,enemy_grimfang_packleader,enemy_kobold_sentry,enemy_lake_lurker,enemy_mushroom_puffball,enemy_pale_grub,enemy_roost_cave_bat,enemy_rot_beetle,enemy_spore_crawler,enemy_stone_burrower,enemy_verdant_mite	0	24	0	0
+npc_alaric	sq_alaric_2	dia	0	24	0	0
+entrada	sq_alaric_3	enemy_fungal_tyrant_sprout,enemy_packlord_ruvash	0	24	0	0
+npc_renko	sq_renko_1	item_quest_renko_late_order	0	24	0	0
+npc_renko	sq_renko_2	dia	0	24	0	0
+npc_renko	sq_renko_3	dia	0	24	0	0
+npc_liora	sq_liora_1	dia	0	24	0	0
+estrada	sq_liora_2		20	6	0	0
+poco	sq_liora_3		0	24	11	25
+npc_orlan	sq_orlan_1	item_quest_traveler_supplies	0	24	0	0
+House_Inn	sq_orlan_2		0	24	0	0
+npc_orlan	sq_orlan_3	dia	0	24	0	0
+npc_savra	sq_savra_1	item_quest_trail_herb	0	24	0	0
+entrada	sq_savra_2	enemy_cave_mite,enemy_roost_cave_bat,enemy_verdant_mite	0	24	0	0
+npc_savra	sq_savra_3	item_quest_cave_underfungus	0	24	0	0
+npc_maelor	sq_maelor_1	dia	0	24	0	0
+npc_maelor	sq_maelor_2	item_quest_erased_record	0	24	0	0
+npc_maelor	sq_maelor_3	dia	0	24	0	0

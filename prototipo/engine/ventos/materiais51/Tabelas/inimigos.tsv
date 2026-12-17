@@ -1,0 +1,179 @@
+id	nome	hp	dano	defesa	xp	faixa	chefe
+enemy_meteor_ooze_king	Meteor Ooze King	200	12	5	150	1	1
+enemy_abyssal_riftstalker	Abyssal Riftstalker	95	8	0	290	6	0
+enemy_abyssal_void_reaver	Abyssal Void Reaver	95	8	0	287	6	0
+enemy_ash_crawler	Ash Crawler	65	6	0	167	4	0
+enemy_blackroot_sprout	Blackroot Sprout	25	3	0	7	1	0
+enemy_blackstone_wyvern	Blackstone Wyvern	131	12	0	367	7	0
+enemy_cave_bat	Cave Bat	17	3	0	10	1	0
+enemy_cave_mite	Cave Mite	9	3	0	16	1	0
+enemy_cinder_spitter	Cinder Spitter	57	6	0	170	4	0
+enemy_clockwork_guard	Clockwork Guard	80	7	0	227	5	0
+enemy_cold_cult_acolyte	Cold Cult Acolyte	50	5	0	107	3	0
+enemy_corrupted_bone_knight	Corrupted Bone Knight	118	12	0	347	7	0
+enemy_corrupted_draconic_spawn	Corrupted Draconic Spawn	118	12	0	347	7	0
+enemy_corrupted_lich_shard	Corrupted Lich Shard	102	9	0	353	7	0
+enemy_cracked_bone	Cracked Bone	17	3	0	10	1	0
+enemy_crystal_leaper	Crystal Leaper	50	5	0	107	3	0
+enemy_draconic_ashspitter	Draconic Ashspitter	107	9	0	370	7	0
+enemy_draconic_elder_kin	Draconic Elder Kin	126	12	0	347	7	0
+enemy_draconic_void_wyrm	Draconic Void Wyrm	118	12	0	347	7	0
+enemy_drow_arcane_adept	Drow Arcane Adept	87	8	0	287	6	0
+enemy_drow_shadow_warden	Drow Shadow Warden	103	11	0	287	6	0
+enemy_drow_shadowblade	Drow Shadowblade	95	8	0	290	6	0
+enemy_duergar_frostdelver	Duergar Frostdelver	50	5	0	110	3	0
+enemy_duergar_shieldbreaker	Duergar Shieldbreaker	50	5	0	107	3	0
+enemy_ember_tick	Ember Tick	49	6	0	179	4	0
+enemy_frost_gnawer	Frost Gnawer	42	5	0	110	3	0
+enemy_frost_wailer	Frost Wailer	50	5	0	107	3	0
+enemy_furnace_warden	Furnace Warden	73	9	0	167	4	0
+enemy_glassbone	Glassbone	50	5	0	107	3	0
+enemy_gnome_gem_madcap	Gnome Gem Madcap	72	7	0	227	5	0
+enemy_gnomorin_rune_tinker	Gnomorin Rune Tinker	72	7	0	230	5	0
+enemy_goblin_grashnaar_scavenger	Goblin Grashnaar Scavenger	17	3	0	13	1	0
+enemy_goblin_urudakh_trapper	Goblin Urudakh Trapper	27	4	0	47	2	0
+enemy_hollow_stagling	Hollow Stagling	35	4	0	47	2	0
+enemy_icebound_sentinel	Icebound Sentinel	58	8	0	107	3	0
+enemy_kobold_scout	Kobold Scout	17	3	0	10	1	0
+enemy_lava_bulwark	Lava Bulwark	81	9	0	167	4	0
+enemy_mirror_adept	Mirror Adept	80	7	0	227	5	0
+enemy_mossling	Mossling	17	3	0	10	1	0
+enemy_mycobulwark	Mycobulwark	43	7	0	47	2	0
+enemy_ninrorin_echo_shade	Ninrorin Echo Shade	92	8	0	310	6	0
+enemy_ninrorin_phasewalker	Ninrorin Phasewalker	100	8	0	307	6	0
+enemy_ninrorin_void_acolyte	Ninrorin Void Acolyte	110	9	0	347	7	0
+enemy_ninrorin_void_knight	Ninrorin Void Knight	118	12	0	347	7	0
+enemy_ninrorin_void_sentinel	Ninrorin Void Sentinel	118	12	0	347	7	0
+enemy_nyx_moth	Nyx Moth	27	4	0	50	2	0
+enemy_oathless_shade	Oathless Shade	80	7	0	227	5	0
+enemy_orc_kaand_ashcaller	Orc Kaand Ashcaller	65	6	0	167	4	0
+enemy_orc_kaand_berserker	Orc Kaand Berserker	65	6	0	167	4	0
+enemy_orc_nyx_stalker	Orc Nyx Stalker	35	4	0	47	2	0
+enemy_puzzle_golem	Puzzle Golem	96	10	0	227	5	0
+enemy_rootsnare	Rootsnare	35	4	0	47	2	0
+enemy_rune_shard	Rune Shard	72	7	0	236	5	0
+enemy_scorched_cultist	Scorched Cultist	65	6	0	167	4	0
+enemy_sealed_knight	Sealed Knight	88	10	0	227	5	0
+enemy_shadow_sentinel	Shadow Sentinel	103	11	0	287	6	0
+enemy_spore_imp	Spore Imp	27	4	0	50	2	0
+enemy_stone_rat	Stone Rat	17	3	0	13	1	0
+enemy_thorn_archer	Thorn Archer	27	4	0	47	2	0
+enemy_void_spitter	Void Spitter	87	8	0	290	6	0
+enemy_void_tick	Void Tick	79	8	0	296	6	0
+boss_archivist_of_silence	The Archivist of Silence	9000	54	14	8000	7	1
+boss_cindrathel	Cindrathel, the Broken Remembrance	5500	48	10	6000	7	1
+boss_ithryndor	Ithryndor, the Buried Dawn	14000	60	18	12000	7	1
+boss_vel_karaum	Vel-Karaum, Warden of the Arch	7000	50	16	6000	7	1
+enemy_abyssal_gatekeeper	Abyssal Gatekeeper	3000	38	10	1800	6	1
+enemy_abyssal_hound	Abyssal Hound	86	20	3	70	4	0
+enemy_abyssal_lurker	Abyssal Lurker	240	34	5	180	6	0
+enemy_ashwing_matriarch	Ashwing Matriarch	300	20	3	210	4	0
+enemy_bandit_scavenger	Bandit Scavenger	22	3	1	12	1	0
+enemy_blackstone_thrall	Blackstone Thrall	150	28	4	130	6	0
+enemy_burrow_matron	Burrow Matron	90	6	2	60	1	0
+enemy_burrowing_maggot	Burrowing Maggot	36	6	1	18	2	0
+enemy_cave_burrower_elite	Cave Burrower Elite	130	18	4	80	4	0
+enemy_cave_leaper	Cave Leaper	30	7	1	22	2	0
+enemy_cave_mite_queen	Cave Mite Queen	220	7	2	150	1	1
+enemy_cave_stalker_cat	Cave Stalker	50	8	1	38	2	0
+enemy_chromatic_hoardling	Chromatic Hoardling	55	16	2	70	5	0
+enemy_cinder_shade	Cinder Shade	56	14	1	52	4	0
+enemy_cindershard_wyrm	Cindershard Wyrm	1100	24	8	700	4	1
+enemy_coldcult_preacher	Cold Cult Preacher	42	9	1	48	3	0
+enemy_construct_sentry	Construct Sentry	150	20	9	90	5	0
+enemy_corrupt_pseudowyrm	Corrupted Pseudo-Wyrm	110	18	3	88	6	0
+enemy_corrupted_orc_champion	Corrupted Orc Champion	260	28	6	140	5	0
+enemy_corrupted_vine_horror	Corrupted Vine Horror	140	17	3	75	4	0
+enemy_cracked_golem_shard	Cracked Golem Shard	28	4	3	14	1	0
+enemy_crystal_hound	Crystal Hound	58	9	2	40	3	0
+enemy_cultist_zealot	Cultist Zealot	56	13	2	40	3	0
+enemy_deep_angler	Deep Angler	200	36	4	175	6	0
+enemy_draconic_elder	Draconic Elder	6500	52	14	4500	7	1
+enemy_draconic_guardian	Draconic Guardian	1900	32	9	1100	5	1
+enemy_draconic_wyrmling	Draconic Wyrmling	180	30	6	160	6	0
+enemy_dread_choir	Dread Choir	180	38	4	150	7	0
+enemy_dread_chorister	Dread Chorister	150	20	3	130	7	0
+enemy_earth_elemental_greater	Greater Earth Elemental	480	34	14	240	6	0
+enemy_earth_elemental_minor	Minor Earth Elemental	110	16	7	60	4	0
+enemy_ember_hound	Ember Hound	64	15	2	48	4	0
+enemy_ember_scorpion	Ember Scorpion	75	14	2	60	4	0
+enemy_emberroot_horror	Emberroot Horror	120	11	4	58	4	0
+enemy_forge_tyrant_vask	Forge-Tyrant Vask	380	22	8	220	4	0
+enemy_frost_wisp	Frost Wisp	30	9	0	28	3	0
+enemy_frostbound_revenant	Frostbound Revenant	110	12	4	60	3	0
+enemy_frostshard_wisp	Frostshard Wisp	18	5	0	22	3	0
+enemy_fungal_patriarch	Fungal Patriarch	420	11	3	280	2	1
+enemy_fungal_spreader	Fungal Spreader	40	5	1	24	2	0
+enemy_fungal_tyrant_sprout	Fungal Tyrant Sprout	160	9	2	90	2	0
+enemy_glacier_maw	Glacier Maw	280	18	4	160	3	0
+enemy_glacier_tick	Glacier Tick	14	4	0	16	3	0
+enemy_glimmer_centipede	Glimmering Centipede	6	1	0	3	1	0
+enemy_gloom_moth	Gloom Moth	18	4	0	14	2	0
+enemy_gloomspine_lurker	Gloomspine Lurker	180	20	5	95	6	0
+enemy_gnome_tinkerer	Gnome Tinkerer	76	18	3	78	5	0
+enemy_gnome_wargolem	Gnome Wargolem	520	30	12	280	5	0
+enemy_goblin_scrounger	Goblin Scrounger	16	3	1	8	1	0
+enemy_goblin_shaman	Goblin Shaman	28	6	1	20	2	0
+enemy_goblin_shredder	Goblin Shredder	28	5	1	20	2	0
+enemy_goblin_warchief	Goblin Warchief	600	34	8	380	6	0
+enemy_gravedelver_artificer_lord	Gravedelver Artificer Lord	1500	28	10	900	5	1
+enemy_gravedelver_crossbowman	Gravedelver Crossbowman	34	9	3	26	2	0
+enemy_gravedelver_runepriest	Gravedelver Runepriest	65	13	2	75	5	0
+enemy_gravedelver_warder	Gravedelver Warder	80	11	5	42	3	0
+enemy_gravelborn_twins	Gravelborn Twins	900	44	12	600	7	0
+enemy_grimfang_packleader	Grimfang Packleader	30	4	1	18	1	0
+enemy_heralds_hand	Herald's Hand	1100	48	10	650	7	0
+enemy_hoardmaw	Hoardmaw	130	26	4	110	5	0
+enemy_kobold_sentry	Kobold Sentry	12	3	0	8	1	0
+enemy_kobold_trapmaster	Kobold Trapmaster	24	5	1	20	2	0
+enemy_lake_lurker	Lake Lurker	26	5	1	16	1	0
+enemy_magma_slug	Magma Slug	130	10	5	55	4	0
+enemy_mindbound_thrall	Mindbound Thrall	75	14	3	60	6	0
+enemy_mirror_golem	Mirror Golem	160	14	7	80	5	0
+enemy_mirrorfin_shoal	Mirrorfin Shoal	12	3	0	4	3	0
+enemy_mushroom_puffball	Mushroom Puffball	12	0	0	6	1	0
+enemy_mycelial_warden	Mycelial Warden	80	7	3	42	2	0
+enemy_night_haunt	Night Haunt	84	24	1	95	5	0
+enemy_ninrorin_echo_warrior	Ninrorin Echo Warrior	72	13	3	66	5	0
+enemy_ninrorin_phantom	Ninrorin Phantom	90	22	2	85	5	0
+enemy_nyx_shade_elemental	Nyx Shade	80	16	2	78	6	0
+enemy_orc_berserker	Orc Berserker	70	15	1	40	3	0
+enemy_orc_drummer	Orc War-Drummer	45	4	2	32	2	0
+enemy_orc_grunt	Orc Grunt	44	8	2	24	2	0
+enemy_orc_warlord	Orc Warlord	720	40	9	400	6	0
+enemy_packlord_ruvash	Packlord Ruvash	130	10	3	85	2	0
+enemy_pale_grub	Pale Grub	10	1	0	3	1	0
+enemy_reality_render	Reality Render	220	28	6	140	7	0
+enemy_rime_stalker	Rime Stalker	58	14	2	44	3	0
+enemy_rimelock_colossus	Rimelock Colossus	700	16	6	420	3	1
+enemy_roost_cave_bat	Roost Cave Bat	5	1	0	3	1	0
+enemy_rot_beetle	Rot Beetle	24	2	2	9	1	0
+enemy_rotcap_cluster	Rotcap Cluster	20	2	0	14	2	0
+enemy_ruin_warden	Ruin Warden	220	23	10	120	5	0
+enemy_rune_sentry_mk2	Rune Sentry Mk.II	85	12	5	60	5	0
+enemy_runic_warbeast	Runic Warbeast	180	18	5	95	5	0
+enemy_scrounger_king	Old Scrounger King	70	5	2	55	1	0
+enemy_sealed_observer	Sealed Observer	300	22	10	120	7	0
+enemy_silence_warden	Silence Warden	500	42	14	360	7	0
+enemy_spore_amalgam	Spore Amalgam	70	6	2	40	2	0
+enemy_spore_crawler	Spore Crawler	14	2	0	6	1	0
+enemy_starfall_remnant	Starfall Remnant	420	44	12	320	7	0
+enemy_steam_golem_proto	Steam Golem Prototype	160	16	6	90	4	0
+enemy_stone_burrower	Stone Burrower	18	3	1	10	1	0
+enemy_sulfur_wyrmling	Sulfur Wyrmling	65	13	2	68	4	0
+enemy_undead_lich_acolyte	Lich Acolyte	420	26	4	260	5	0
+enemy_undead_shambler	Undead Shambler	60	10	2	30	3	0
+enemy_veilkin_blademaster	Veilkin Blademaster	320	46	7	300	7	0
+enemy_veilkin_iceblade	Veilkin Iceblade	52	10	3	44	3	0
+enemy_veilkin_pyrecaller	Veilkin Pyrecaller	55	15	1	72	4	0
+enemy_veilkin_pyromancer	Veilkin Pyromancer	70	19	2	62	4	0
+enemy_veilkin_skirmisher	Veilkin Skirmisher	52	12	3	36	3	0
+enemy_veilkin_voidassassin	Veilkin Void-Assassin	90	22	2	90	6	0
+enemy_veilkin_voidknight	Veilkin Void-Knight	260	30	9	160	7	0
+enemy_veilkin_witch	Veilkin Witch	240	16	3	150	3	0
+enemy_verdant_mite	Verdant Mite	8	1	0	4	1	0
+enemy_void_brood_larva	Void Brood Larva	18	7	0	35	6	0
+enemy_void_herald	Void Herald	4800	46	12	3000	7	1
+enemy_void_husk	Void Husk	260	40	6	260	7	0
+enemy_void_tendril_watcher	Void Tendril Watcher	280	25	8	150	7	0
+enemy_whisper_of_veyraath	Whisper of Veyraath	170	32	3	200	6	0

@@ -15,7 +15,12 @@ function trial(type,cmd,remaining,heading='right'){
   assert.ok(e.pending.sweepPx>=18&&e.pending.duration>=.68);
   for(let i=0;i<200&&end-a.clock>remaining+.001;i++)A.tick(s,.01);
   a.heading=heading;
-  if(cmd==='back')s.x=e.x+18/3072;
+  if(cmd==='inPlace'){
+    // Isolar a janela de proteção mantendo o alvo no arco do golpe.
+    const {x,y}=s;
+    assert.match(A.act(s,'av:dodge'),/Esquiva/);
+    Object.assign(s,{x,y});
+  }else if(cmd==='back')s.x=e.x+18/3072;
   else if(cmd)A.act(s,'av:'+cmd);
   for(let i=0;i<200&&!a.dead&&a.clock<end+.02;i++)A.tick(s,.01);
   assert.ok(e.uses);
@@ -27,7 +32,9 @@ for(const type of ['enemy_goblin_warchief','enemy_rimelock_colossus','enemy_drac
     assert.ok(hit.loss>early.loss&&early.loss>0);
     assert.equal(perfect.loss,0);assert.ok(perfect.opening>early.opening+.35);
     assert.equal(trial(type,'block',.10,'left').loss,hit.loss);
-    assert.equal(trial(type,'dodge',.55).loss,hit.loss);
+    assert.equal(trial(type,'inPlace',.55).loss,hit.loss);
+    assert.equal(trial(type,'inPlace',.15).loss,0);
+    assert.equal(trial(type,'dodge',.55).loss,0);
     assert.equal(trial(type,'dodge',.15).loss,0);
     assert.equal(trial(type,'back',.20).loss,0);
   });

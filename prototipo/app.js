@@ -27,7 +27,8 @@
   let atlasPage='';
   let saved=E.carregar(), s=saved||E.novo(), playing=false, mode='campanha', area='',
       physicalStation=null,lastFocus=null, world=null, toastTimer=0, noteContext='', layout=E.lerExtra('layout','campo'), lastAction='',
-      nearLabel='', storageWarned=false, lastTick=performance.now(), clockCarry=0, saveTimer=0;
+      nearLabel='', storageWarned=false, lastTick=performance.now(), saveTimer=0,
+      relaxedClock=E.lerExtra('relaxedClock',false)===true;
   const pendingNotes=[];
   let lastNotes=[];
   function readNotes(){
@@ -194,10 +195,11 @@
     controls?.reset();
     if(!state||(kind==='campanha'&&E.inspecionar().status==='invalido')){title();return;}
     dismissToast();
-    s=state; mode=kind;playing=true;nearLabel='';clockCarry=0;storageWarned=false;lastTick=performance.now();close(false);
+    s=state; mode=kind;playing=true;nearLabel='';storageWarned=false;lastTick=performance.now();close(false);
     $('game').hidden=false;$('title').hidden=true;document.body.classList.toggle('compact',layout==='lateral');
     document.querySelector('.top').hidden=false;
     updateHud();persist();if(s.adv?.dead)open('corpse');else if(kind==='campanha'&&Number.isInteger(s.intro)&&s.intro>=0)open('intro');else $('world').focus({preventScroll:true});
+    toast(Aventura.healingBlock(s),7500);
   }
   function travel(scene){
     if(s.adv?.festivalMatch){toast(Aventura.leaveFestival(s));persist();updateHud();return;}
@@ -226,7 +228,9 @@
     if(scene==='cave' && s.village)s.village.visitedCave=true;
     s.tutorial=false;nearLabel='';close(false);world?.effect('travel',road);
     const arrival=currentScene()+(discoveryXp?' · +'+discoveryXp+' XP':'');
-    E.nota(s,'Chegada · '+arrival);updateHud();persist();toast(arrival);
+    E.nota(s,'Chegada · '+arrival);updateHud();persist();
+    const warning=Aventura.healingBlock(s);
+    toast(warning||arrival,warning?7500:3000);
   }
   let guardInput=null;
   function releaseGuard(input){
@@ -278,9 +282,9 @@
     const portions=dish&&s.bag[dish];
     const ruralItem=id.startsWith('v:land:')?id.split(':')[5]:null;
     const stockBefore=s.bag[ruralItem]||0;
-    const diaAntes=s.day;
+    const lastWake=s.village?.lastWake;
     const before=s.scene,energyBefore=s.energy,floor=s.adv?.floor,origin={x:s.x,y:s.y},oldEffect=s.adv?.effect,msg=E.dispatch(s,id);lastAction=id;
-    const dormiu=(id==='v:bed:sleep'||id==='v:home:sleep')&&s.day>diaAntes;
+    const dormiu=s.village?.lastWake!==lastWake;
     if(dormiu)PlantaCabana.iniciarSono(s);
     const served=dish&&s.village.daily.meal===dish&&(s.bag[dish]||0)<portions;
     if(served)globalThis.CasaAmpliada?.serve(s);
@@ -301,7 +305,9 @@
     if(spoken||msg==='Golpe no ar.'||id.startsWith('av:ending:')&&s.adv.confirm===id.slice(3))$('toast').hidden=true;
     else if(!browsing){
       const combat=s.scene==='cave'&&!area&&/^av:(dodge|dash|block|charge|release|breathe|light|heavy|slot|magic)\b/.test(id);
-      if(!combat||s.adv?.effect===oldEffect&&s.energy===energyBefore&&/mana|vigor|munição|flechas|indisponível|silenciad/i.test(msg))toast(msg,id.startsWith('av:inspect:')?Math.min(15000,Math.max(5500,(msg?.length||0)*65)):3000);
+      const warning=Aventura.healingBlock(s);
+      if(warning&&(travelled||msg===warning))toast(warning,7500);
+      else if(!combat||s.adv?.effect===oldEffect&&s.energy===energyBefore&&/mana|vigor|munição|flechas|indisponível|silenciad/i.test(msg))toast(msg,id.startsWith('av:inspect:')?Math.min(15000,Math.max(5500,(msg?.length||0)*65)):3000);
     }
     if(s.hp<=0 && area!=='corpse')open('corpse');
     else if(dormiu||served||area&&Mochila.pendingUse(s)&&id.startsWith('pack:'))close();
@@ -392,7 +398,7 @@
     if(target){world.focus(preset==='v-noite'?'nyx':target);open(target);}
     updateHud();persist();
   }
-  function returnCampaign(){const campaign=latestCampaign();play(campaign,'campanha');if(campaign)toast('Campanha retomada');}
+  function returnCampaign(){const campaign=latestCampaign();play(campaign,'campanha');if(campaign&&!Aventura.healingBlock(campaign))toast('Campanha retomada');}
   function addGroup(body,name,items){if(!items.length)return;body.append(node('h3',name));const grid=node('div',null,'linkset');
     for(const item of items)grid.append(item);body.append(grid);}
   function jump(body){
@@ -1718,7 +1724,7 @@
         }
         draw(start);
       };
-      sheet.src='arte/habitantes/'+(key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key)+'.png';
+      sheet.src='arte/habitantes/'+key+'.png';
       return;
     }
     const id=area==='market'?AldeiaDados.shops[s.village.shop]?.npc:(area==='visitors'?s.village.visitor:s.village.chosen);
@@ -2887,6 +2893,17 @@
       const control=$('title-language').parentElement.cloneNode(true),select=control.querySelector('select');
       control.querySelector('span').textContent=Idioma.escolher('Idioma','Language');
       select.id='settings-language';select.value=Idioma.atual();body.append(control);Som.panel(body,button,toast);
+      const pace=control.cloneNode(true),speed=pace.querySelector('select');
+      pace.querySelector('span').textContent=bagText('Ritmo do relógio','Clock speed');
+      speed.id='settings-clock';
+      speed.removeAttribute('data-language-choice');
+      speed.replaceChildren(new Option(bagText('Normal','Normal'),'normal'),new Option(bagText('Relaxado','Relaxed'),'relaxed'));
+      speed.value=relaxedClock?'relaxed':'normal';
+      speed.onchange=()=>{
+        relaxedClock=speed.value==='relaxed';
+        if(!E.salvarExtra('relaxedClock',relaxedClock))toast(bagText('Ritmo válido só nesta sessão.','Clock speed applies to this session only.'));
+      };
+      body.append(pace,node('p',bagText('Minutos reais por hora na superfície e na mina. Normal 2 e 3 · Relaxado 4 e 7.','Real minutes per hour above ground and in the mine. Normal 2 and 3 · Relaxed 4 and 7.'),'info'));
     }
     else if(area==='controls'){
       controls.settings(body);
@@ -2898,10 +2915,10 @@
           'Follow the weapon sequence below stamina. X is light and Q is heavy. Continue within 0.65 s after recovery. You can queue the next attack up to 0.15 s early.'),
         bagText('Esquivar ou defender interrompe a preparação e a sequência. O golpe iniciado mantém o custo e a recarga. Flechas já disparadas continuam em voo.',
           'Dodge or guard to cancel the windup and combo. Started attacks keep their cost and cooldown. Arrows already fired stay in flight.'),
-        bagText('Impulso, rolamento e recuo já estão disponíveis. Gastam vigor. Só a esquiva dá 0,35 s de proteção.',
-          'Dash, roll and backstep are available from the start. They cost stamina. Only dodging gives 0.35 s of protection.'),
-        bagText('Esquive nos 0,15 s antes do impacto. Use o ataque leve em até 0,8 s para causar 25% de dano extra.',
-          'Dodge within 0.15 s before impact. Use a light attack within 0.8 s for 25% extra damage.'),
+        bagText('Impulso, rolamento e recuo já estão disponíveis. Gastam vigor. Só a esquiva dá 0,40 s de proteção.',
+          'Dash, roll and backstep are available from the start. They cost stamina. Only dodging gives 0.40 s of protection.'),
+        bagText('Esquive nos 0,22 s antes do impacto para recuperar metade do custo, até 8 de vigor. Use o ataque leve em até 0,8 s para causar 25% de dano extra.',
+          'Dodge within 0.22 s before impact to regain half the cost, up to 8 stamina. Use a light attack within 0.8 s for 25% extra damage.'),
         bagText('Na árvore Corpo a corpo, cada patente custa 1 ponto. Arrancada de Combate golpeia e ergue a guarda. Treino de Esquiva reduz o custo do rolamento em 10% por patente.',
           'Each melee rank costs 1 point. Battle Dash strikes and raises your guard. Dodge Training reduces dodge cost by 10% per rank.')
       ])body.append(node('p',tip,'info'));
@@ -3423,9 +3440,10 @@
     const interfaceDelta=Math.min(.5,(now-lastInterfaceTick)/1000);
     const refreshInterface=now-lastInterfaceTick>=140;
     if(refreshInterface)lastInterfaceTick=now;
-    if(!area){clockCarry+=dt;saveTimer+=dt;
+    if(!area||area==='water'&&s.village?.lure?.end>Date.now()){saveTimer+=dt;
       NoitesNyx.tick(s,dt);
-      if(clockCarry>=4){const report=E.tempo(s,1/6);if(report){world.effect('travel');toast(report);}clockCarry-=4;updateHud();}
+      const report=E.relogio(s,dt,relaxedClock);
+      if(report!==undefined){if(report)toast(report,5500);updateHud();}
       if(saveTimer>=4){persist();saveTimer=0;}
     }
     if(!area||area==='battle'){

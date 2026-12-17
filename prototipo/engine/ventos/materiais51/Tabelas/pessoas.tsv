@@ -1,0 +1,34 @@
+npc	trabalho	descanso	inicio	fim	aniversario	romance
+npc_alaric	Vigia a entrada e confere quem passa.	Confere a rota da próxima ronda.	6	22	101	1
+npc_brumdar	Confere o fio das ferramentas antes de entregá-las.	Separa o minério de procedência conhecida.	6	22	32	0
+npc_corvus	Ouve quem chegou para uma consulta.	Recolhe-se diante da balança de Kanthor.	6	22	67	0
+npc_dagna	Compara a cor e o grão das amostras de pedra.	Separa os fragmentos de minério por veios.	6	22	52	1
+npc_eiran	Espera o gato se aproximar antes de voltar a andar.	Separa a ração para os animais.	6	22	12	1
+npc_gruta	Serve uma porção quente a quem chega.	Confere o caldo e separa os ingredientes.	6	22	94	0
+npc_gurd	Verifica quais suportes precisam de reforço.	Escolhe as ferramentas do próximo reparo.	6	22	77	0
+npc_hess	Testa a flexibilidade de uma pele já curtida.	Inspeciona as peles penduradas para secar.	6	22	86	0
+npc_hund	Para para ouvir antes de prosseguir a ronda.	Confere as correias do equipamento de vigia.	6	22	89	0
+npc_liora	Experimenta uma melodia e escuta seu eco.	Deixa a última nota se perder antes de prosseguir.	6	22	23	1
+npc_maelor	Espera o movimento passar antes de seguir uma pista.	Examina em silêncio um trecho da estrada.	6	22	112	1
+npc_mara	Confere nomes e propriedades antes de assinar.	Compara os selos das escrituras.	6	22	72	0
+npc_mella	Separa um pão para quem ainda não comeu.	Confere a fornada antes de abrir a padaria.	6	22	60	0
+npc_mirela	Mede a costura no ponto que suporta mais peso.	Corta o tecido na direção da trama.	6	22	18	0
+npc_nimble	Confere as medidas antes de aceitar a encomenda.	Verifica o esquadro da peça na bancada.	6	22	63	0
+npc_orlan	Confere as chaves com o livro de hóspedes.	Confere o salão antes da próxima hospedagem.	6	22	106	0
+npc_ozzra	Compara a cor das misturas antes de oferecê-las.	Separa frascos de reagentes incompatíveis.	6	22	82	1
+npc_pip	Leva a próxima carta sem perder de vista a saída.	Ordena os envelopes pelo trajeto de entrega.	6	22	3	0
+npc_renko	Avalia a oferta antes de dizer o preço.	Reconta o estoque reservado para a banca.	6	22	37	0
+npc_sael	Observa a corrente e deixa a linha assentar.	Desembaraça as redes antes da próxima pesca.	6	22	35	0
+npc_savra	Distingue a erva medicinal da variedade irritante.	Separa as ervas já secas.	6	22	27	1
+npc_shop_seeds_tools	Bem-vindo! Temos sementes e ferramentas.	Bom cultivo!	6	22	0	0
+npc_shop_weapons_armor	Olá! Procura armas ou armaduras?	Volte sempre!	6	22	0	0
+npc_sylveth	Testa a umidade da terra antes de mexer nas mudas.	Seleciona sementes para o próximo plantio.	6	22	8	1
+npc_thalindra	Compara o relato da criatura com as fichas do arquivo.	Ordena as amostras sobre a mesa de pesquisa.	6	22	58	1
+npc_tibbet	Cuida das velas e limpa o caminho das sepulturas.	Recolhe as velas na sacristia.	6	22	75	0
+npc_tovin	Verifica assinatura e selo antes de liberar a licença.	Ordena os pedidos por selo de entrada.	6	22	109	0
+npc_vaalara_wanderer_01	Estuda o caminho por onde chegaram os viajantes.	Escuta as notícias de quem vem pela estrada.	6	22	0	0
+npc_velorin	Escuta as demandas dos moradores antes do conselho.	Revê as decisões registradas na Câmara.	6	22	5	0
+npc_yael	Espera uma abertura discreta antes de negociar.	Confere se alguém a segue antes de prosseguir.	6	22	47	1
+npc_zrix	Confere sinais de passagem antes de escolher o caminho.	Repassa os desvios conhecidos da estrada.	6	22	42	1
+npc_vaelrion	Lembro o que a cidade esqueceu.	Em repouso	6	22	0	0
+npc_nymirian	O silêncio guarda a memória da Fonte.	Em repouso	6	22	0	0

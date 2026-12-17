@@ -35,14 +35,17 @@ test('ficha, seleção e golpes usam o mesmo limite nas oito direções',()=>{
   for(const id of Object.keys(data.weapons)){
     const tiles=id==='weapon_sword_blackstone'?1.75:id==='weapon_sword_mithril'?1.45:reach[id.split('_')[1]];
     assert.ok(tiles,id);
-    for(const action of ['light','heavy'])for(let dir=0;dir<8;dir++)for(const offset of [-1,1]){
+    for(const action of ['light','heavy'])for(let dir=0;dir<8;dir++)for(const offset of [-1,0,1]){
       const s=game(),e=enemy(s);s.adv.right=id;s.adv.durability[id]=80;s.bag.item_ammo_arrow_wood=4;
-      const distance=32*tiles+offset,angle=dir*Math.PI/4;
+      const flight=/^weapon_(bow|crossbow|wand|staff)_/.test(id);
+      const distance=32*tiles+(flight?0:4)+offset,angle=dir*Math.PI/4;
       e.x=s.x+Math.cos(angle)*distance/3072;e.y=s.y+Math.sin(angle)*distance/2048;
       const label=[id,action,dir,offset].join(' ');
       assert.equal(sheet(s).reach,32*tiles,label);
-      assert.equal(av.weaponTargetInReach(s,e.id),offset<0,label);
-      const hp=e.hp;ateImpacto(s,'av:'+action);assert.equal(e.hp<hp,offset<0,label);
+      assert.equal(av.weaponTargetInReach(s,e.id),offset<=0,label);
+      const hp=e.hp,msg=ateImpacto(s,'av:'+action);
+      assert.equal(e.hp<hp,offset<=0,label);
+      assert.equal(msg==='Golpe no ar.',offset>0,label);
     }
   }
 });

@@ -1,0 +1,371 @@
+id	nome	valor	pilha	alimento	energia
+fertilizer_improved	Fertilizante Melhorado	60	99	0	0
+fertilizer_simple	Fertilizante Simples	25	99	0	0
+item_acc_amulet_anya	Amulet of Anya	600	1	0	0
+item_acc_amulet_kanthor	Amulet of Kanthor	700	1	0	0
+item_acc_amulet_nyx	Amulet of Nyx	600	1	0	0
+item_acc_amulet_senya	Amulet of Senya	650	1	0	0
+item_acc_charm_stoneheart	Charm of Stoneheart	350	1	0	0
+item_acc_charm_thandra	Charm of Thandra	600	1	0	0
+item_acc_ring_alihana	Ring of Alihana	500	1	0	0
+item_acc_ring_emberward	Ring of Emberward	450	1	0	0
+item_acc_ring_finan	Ring of Finan	600	1	0	0
+item_acc_ring_rootguard	Ring of Rootguard	450	1	0	0
+item_acc_ring_swiftcurrent	Ring of Swiftcurrent	500	1	0	0
+item_acc_ring_thoren	Ring of Thoren	400	1	0	0
+item_ammo_arrow_basic	Basic Arrows	1	999	0	0
+item_ammo_arrow_fire	Fire Arrow	8	999	0	0
+item_ammo_arrow_frost	Frost Arrow	8	999	0	0
+item_ammo_arrow_iron	Iron Arrow	4	999	0	0
+item_ammo_arrow_silver	Silver Arrow	12	999	0	0
+item_ammo_arrow_steel	Steel Arrow	6	999	0	0
+item_ammo_arrow_wood	Wooden Arrow	2	999	0	0
+item_animal_chicken_chick	Pintinho	80	99	0	0
+item_animal_cow_calf	Bezerro	260	99	0	0
+item_animal_cow_milk	Cow Milk	35	99	0	0
+item_animal_cow_milk_gold	Cow Milk (Gold)	70	99	0	0
+item_animal_cow_milk_silver	Cow Milk (Silver)	53	99	0	0
+item_animal_egg	Egg	12	99	0	0
+item_animal_egg_gold	Egg (Gold)	24	99	0	0
+item_animal_egg_silver	Egg (Silver)	18	99	0	0
+item_animal_feed	Racao Animal	8	99	0	0
+item_animal_goat_kid	Cabrito	180	99	0	0
+item_animal_goat_milk	Goat Milk	28	99	0	0
+item_animal_goat_milk_gold	Goat Milk (Gold)	56	99	0	0
+item_animal_goat_milk_silver	Goat Milk (Silver)	42	99	0	0
+item_animal_sheep_lamb	Cordeiro	180	99	0	0
+item_animal_wool	Wool	40	99	0	0
+item_animal_wool_gold	Wool (Gold)	80	99	0	0
+item_animal_wool_silver	Wool (Silver)	60	99	0	0
+item_armor_heavy_blackstone	Blackstone Heavy Armor	1400	1	0	0
+item_armor_heavy_steel	Heavy Steel Armor	520	1	0	0
+item_armor_light_leather	Leather Armor	100	1	0	0
+item_armor_light_mithril	Mithril Light Armor	700	1	0	0
+item_armor_light_studded	Studded Armor	240	1	0	0
+item_armor_medium_bromecian	Bromecian Medium Armor	820	1	0	0
+item_armor_medium_iron	Iron Armor	220	1	0	0
+item_armor_medium_steel	Steel Armor	420	1	0	0
+item_armor_robe_arcane	Arcane Robe	180	1	0	0
+item_armor_robe_meteoric	Meteoric Robe	1320	1	0	0
+item_blackstone_corrupted_shard	Corrupted Blackstone Shard	180	99	0	0
+item_tool_fishing_rod_basic	Cana Básica	0	1	0	0
+item_consumable_agua_viva	Água Viva	0	3	20	0
+item_consumable_bomb_fire	Fire Bomb	90	20	0	0
+item_consumable_bomb_frost	Frost Bomb	90	20	0	0
+item_consumable_bomb_physical	Physical Bomb	36	20	0	0
+item_consumable_bomb_shock	Shock Bomb	105	20	0	0
+item_consumable_bomb_toxic	Toxic Bomb	80	20	0	0
+item_consumable_camp_supply	Camp Supply	90	10	0	0
+item_consumable_field_dressing	Field Dressing	45	20	0	0
+item_consumable_food_bread	Bread	0	99	8	0
+item_consumable_food_carrot_stew	Carrot Stew	0	99	6	0
+item_consumable_food_crystal_jam	Crystal Jam	0	99	18	0
+item_consumable_food_egg_breakfast	Egg Breakfast	45	99	40	0
+item_consumable_food_festival_cake	Festival Cake	150	99	0	0
+item_consumable_food_goat_cheese	Goat Cheese	65	99	35	0
+item_consumable_food_grape_juice	Grape Juice	45	99	20	0
+item_consumable_food_grilled_fish	Grilled Fish	40	99	35	0
+item_consumable_food_hearty_omelette	Hearty Omelette	85	99	60	0
+item_consumable_food_miners_ration	Miner's Ration	50	99	50	10
+item_consumable_food_mirrorfin_sashimi	Mirrorfin Sashimi	90	99	40	0
+item_consumable_food_moonbean_soup	Moonbean Soup	0	99	15	0
+item_consumable_food_pepper_feast	Pepper Feast	130	99	0	0
+item_consumable_food_pumpkin_soup	Pumpkin Soup	60	99	55	0
+item_consumable_food_shadow_salad	Shadow Salad	75	99	40	0
+item_consumable_food_spicy_sunpepper	Spicy Sunpepper	0	99	20	0
+item_consumable_food_starroot_pie	Starroot Pie	0	99	30	0
+item_consumable_food_tear_tonic	Tear Tonic	110	99	0	0
+item_consumable_food_thandra_loaf	Thandra Loaf	95	99	70	0
+item_consumable_food_vale_wine	Vale Wine	120	99	0	0
+item_consumable_improvised_lure	Improvised Lure	24	20	0	0
+item_consumable_irrigator_charge	Irrigator Charge	12	99	0	0
+item_consumable_oil_fire	Fire Oil	50	99	0	0
+item_consumable_oil_frost	Frost Oil	50	99	0	0
+item_consumable_oil_poison	Poison Oil	50	99	0	0
+item_consumable_oil_shock	Shock Oil	50	99	0	0
+item_consumable_potion_antidote	Antidote	35	99	0	0
+item_consumable_potion_fire_resist	Fire Resist Potion	60	99	0	0
+item_consumable_potion_hp_medium	Medium HP Potion	90	99	0	0
+item_consumable_potion_hp_small	Small HP Potion	0	99	10	0
+item_consumable_potion_ice_resist	Ice Resist Potion	60	99	0	0
+item_consumable_potion_mp_medium	Medium MP Potion	95	99	0	0
+item_consumable_potion_mp_small	Small MP Potion	45	99	0	0
+item_consumable_potion_stamina_draught	Stamina Draught	70	99	0	0
+item_consumable_repair_kit_basic	Basic Repair Kit	25	99	0	0
+item_consumable_repair_kit_standard	Standard Repair Kit	50	99	0	0
+item_consumable_repair_kit_superior	Superior Repair Kit	100	99	0	0
+item_consumable_scroll_cast_barrier	Barrier Scroll	70	99	0	0
+item_consumable_scroll_cast_fireburst	Fireburst Scroll	60	99	0	0
+item_consumable_scroll_identify	Scroll of Identify	140	99	0	0
+item_consumable_scroll_learn_fire_spark	Scroll: Learn Fire Spark	350	99	0	0
+item_consumable_scroll_learn_minor_heal	Scroll: Learn Minor Heal	400	99	0	0
+item_crop_alihana_tear	Alihana Tear	70	99	0	0
+item_crop_alihana_tear_gold	Alihana Tear (Gold)	140	99	0	0
+item_crop_alihana_tear_silver	Alihana Tear (Silver)	105	99	0	0
+item_crop_brigandini_grape	Brigandini Grape	52	99	0	0
+item_crop_brigandini_grape_gold	Brigandini Grape (Gold)	104	99	0	0
+item_crop_brigandini_grape_silver	Brigandini Grape (Silver)	78	99	0	0
+item_crop_carrot	Carrot	0	99	0	0
+item_crop_carrot_gold	Carrot (Gold)	28	99	0	0
+item_crop_carrot_silver	Carrot (Silver)	21	99	0	0
+item_crop_crystal_berry	Crystal Berry	0	99	0	0
+item_crop_crystal_berry_gold	Crystal Berry (Gold)	96	99	0	0
+item_crop_crystal_berry_silver	Crystal Berry (Silver)	72	99	0	0
+item_crop_moonbean	Moonbean	0	99	0	0
+item_crop_moonbean_gold	Moonbean (Gold)	48	99	0	0
+item_crop_moonbean_silver	Moonbean (Silver)	36	99	0	0
+item_crop_senya_pepper	Senya Pepper	60	99	0	0
+item_crop_senya_pepper_gold	Senya Pepper (Gold)	120	99	0	0
+item_crop_senya_pepper_silver	Senya Pepper (Silver)	90	99	0	0
+item_crop_shadowroot	Shadowroot	55	99	0	0
+item_crop_shadowroot_gold	Shadowroot (Gold)	110	99	0	0
+item_crop_shadowroot_silver	Shadowroot (Silver)	83	99	0	0
+item_crop_starroot	Starroot	0	99	0	0
+item_crop_starroot_gold	Starroot (Gold)	76	99	0	0
+item_crop_starroot_silver	Starroot (Silver)	57	99	0	0
+item_crop_sunpepper	Sunpepper	0	99	0	0
+item_crop_sunpepper_gold	Sunpepper (Gold)	60	99	0	0
+item_crop_sunpepper_silver	Sunpepper (Silver)	45	99	0	0
+item_crop_thandra_wheat	Thandra Wheat	32	99	0	0
+item_crop_thandra_wheat_gold	Thandra Wheat (Gold)	64	99	0	0
+item_crop_thandra_wheat_silver	Thandra Wheat (Silver)	48	99	0	0
+item_crop_vale_pumpkin	Vale Pumpkin	44	99	0	0
+item_crop_vale_pumpkin_gold	Vale Pumpkin (Gold)	88	99	0	0
+item_crop_vale_pumpkin_silver	Vale Pumpkin (Silver)	66	99	0	0
+item_crop_wheat	Wheat	0	99	0	0
+item_crop_wheat_gold	Wheat (Gold)	24	99	0	0
+item_crop_wheat_silver	Wheat (Silver)	18	99	0	0
+item_essence_arcane	Arcane Essence	75	99	0	0
+item_essence_fire	Fire Essence	60	99	0	0
+item_essence_ice	Ice Essence	60	99	0	0
+item_essence_lightning	Lightning Essence	75	99	0	0
+item_essence_toxic	Toxic Essence	45	99	0	0
+item_essence_void	Void Essence	90	99	0	0
+item_fish_amber_trout	Amber Trout	30	99	0	0
+item_fish_cave_eel	Cave Eel	45	99	0	0
+item_fish_common	Peixe Comum	10	20	15	0
+item_fish_emberfish	Emberfish	70	99	0	0
+item_fish_frostfin	Frostfin	38	99	0	0
+item_fish_mirrorfin	Mirrorfin	55	99	0	0
+item_fish_pale	Pale Fish	24	99	0	0
+item_fish_river_perch	River Perch	14	99	0	0
+item_fish_ruin_lamprey	Ruin Lamprey	90	99	0	0
+item_fish_sun_bass	Sun Bass	22	99	0	0
+item_fish_void_angler	Void Angler	160	99	0	0
+item_fruto_mana	Mana Fruit	5000	10	0	0
+item_goddess_tear	Lagrima da Deusa	0	99	0	0
+item_key_contract_farm_registry	Farm Registry Contract	0	1	0	0
+item_key_lot_deed_east	East Lot Deed	0	1	0	0
+item_key_lot_deed_north	North Lot Deed	0	1	0	0
+item_key_lot_deed_west	West Lot Deed	0	1	0	0
+item_key_market_license	Market License	0	1	0	0
+item_key_nymirian_engraving	Nymirian Engraving	0	1	0	0
+item_key_orc_warbanner	Orc Warbanner	0	1	0	0
+item_key_warchief_crest	Warchief Crest	0	1	0	0
+item_magic_bell_of_warding	Bell of Warding	220	1	0	0
+item_magic_candle_of_the_depths	Candle of the Depths	350	1	0	0
+item_magic_hourglass_of_dawn	Hourglass of Dawn	300	1	0	0
+item_magic_lantern_of_true_sight	Lantern of True Sight	450	1	0	0
+item_magic_mirror_of_return	Mirror of Return	260	1	0	0
+item_magic_pendant_of_echoes	Pendant of Echoes	400	1	0	0
+item_magic_pouch_of_holding	Pouch of Holding	600	1	0	0
+item_magic_whetstone_eternal	Eternal Whetstone	500	1	0	0
+item_material_abyssal_fang	Abyssal Fang	150	999	0	0
+item_material_arcane_crystal	Arcane Crystal	60	999	0	0
+item_material_bromecian_alloy	Bromecian Alloy	90	999	0	0
+item_material_chitin	Chitin	10	999	0	0
+item_material_chitin_plate	Chitin Plate	22	999	0	0
+item_material_cloth	Cloth	22	999	0	0
+item_material_copper_ore	Copper Ore	0	99	0	0
+item_material_ember_fang	Ember Fang	45	999	0	0
+item_material_fiber	Fiber	6	999	0	0
+item_material_frost_core	Frost Core	45	999	0	0
+item_material_gears	Gears	60	999	0	0
+item_material_glowcap	Glowcap	14	999	0	0
+item_material_grub_meat	Grub Meat	16	999	0	0
+item_material_hide	Hide	8	999	0	0
+item_material_iron_ore	Iron Ore	0	99	0	0
+item_material_leather	Leather	15	999	0	0
+item_material_lurker_eye	Lurker Eye	150	999	0	0
+item_material_magma_chitin	Magma Chitin	60	999	0	0
+item_material_mithril_ore	Mithril Ore	80	999	0	0
+item_material_mycel_heart	Mycel Heart	70	999	0	0
+item_material_mycel_thread	Mycel Thread	24	999	0	0
+item_material_night_essence	Night Essence	130	999	0	0
+item_material_phantom_essence	Phantom Essence	110	999	0	0
+item_material_rot_gland	Rot Gland	18	999	0	0
+item_material_shade_ash	Shade Ash	50	999	0	0
+item_material_silver_ore	Silver Ore	30	999	0	0
+item_material_sinew	Sinew	20	999	0	0
+item_material_spark_dust	Spark Dust	40	999	0	0
+item_material_spores	Spores	12	999	0	0
+item_material_stabilized_blackstone	Stabilized Blackstone	200	99	0	0
+item_material_star_iron	Star Iron	120	999	0	0
+item_material_stone	Stone	0	99	0	0
+item_material_turret_core	Turret Core	90	999	0	0
+item_material_void_ichor	Void Ichor	160	999	0	0
+item_material_warden_core	Warden Core	120	999	0	0
+item_material_water	Water	1	999	0	0
+item_material_white_pelt	White Pelt	28	999	0	0
+item_material_wood	Wood	0	99	0	0
+item_material_wyrmling_scale	Wyrmling Scale	140	999	0	0
+ore_copper	Copper Ore	1	99	0	0
+item_processed_wood	Processed Wood	6	999	0	0
+item_material_processed_wood	Madeira Processada	15	99	0	0
+item_relic_alihana	Relic of Alihana	1500	1	0	0
+item_relic_anya	Relic of Anya	1500	1	0	0
+item_relic_kaand	Relic of Kaand	1500	1	0	0
+item_relic_kanthor	Relic of Kanthor	1500	1	0	0
+item_seed_alihana_tear	Alihana Tear Seed	25	99	0	0
+item_seed_brigandini_grape	Brigandini Grape Seed	20	99	0	0
+item_seed_carrot	Carrot Seed	10	1	0	0
+item_seed_crystal_berry	Crystal Berry Seed	10	1	0	0
+item_seed_moonbean	Moonbean Seed	10	1	0	0
+item_seed_senya_pepper	Senya Pepper Seed	22	99	0	0
+item_seed_shadowroot	Shadowroot Seed	20	99	0	0
+item_seed_starroot	Starroot Seed	10	1	0	0
+item_seed_sunpepper	Sunpepper Seed	10	1	0	0
+item_seed_thandra_wheat	Thandra Wheat Seed	14	99	0	0
+item_seed_vale_pumpkin	Vale Pumpkin Seed	16	99	0	0
+item_seed_wheat	Wheat Seed	10	1	0	0
+item_shield_bromecian_kite	Bromecian Kite Shield	700	1	0	0
+item_shield_buckler	Buckler	90	1	0	0
+item_shield_round_iron	Iron Round Shield	200	1	0	0
+item_shield_tower_steel	Steel Tower Shield	450	1	0	0
+item_shop_armor_leather	Armadura de Couro	35	1	0	0
+item_shop_tool_hoe_basic	Enxada Basica	20	1	0	0
+item_shop_weapon_sword_iron	Espada de Ferro	50	1	0	0
+item_shop_tool_watering_can_basic	Regador Basico	20	1	0	0
+item_spell_fireball_test	Fireball Scroll	10	1	0	0
+item_tool_bucket	Bucket	60	1	0	0
+item_tool_lantern	Lantern	120	1	0	0
+item_tool_pickaxe_iron	Iron Pickaxe	90	1	0	0
+item_tool_pickaxe_steel	Steel Pickaxe	220	1	0	0
+item_unidentified_trinket	???	120	99	0	0
+item_weapon_axe_blackstone	Blackstone Axe	1240	1	0	0
+item_weapon_axe_iron	Iron Axe	130	1	0	0
+item_weapon_axe_steel	Steel Axe	320	1	0	0
+item_weapon_bow_basic	Basic Bow	35	1	0	0
+item_weapon_bow_meteoric	Meteoric Bow	1280	1	0	0
+item_weapon_bow_steel	Steel Bow	330	1	0	0
+item_weapon_bow_wood	Wooden Bow	110	1	0	0
+item_weapon_dagger_copper	Copper Dagger	90	1	0	0
+item_weapon_dagger_mithril	Mithril Dagger	560	1	0	0
+item_weapon_dagger_steel	Steel Dagger	260	1	0	0
+item_weapon_hammer_bromecian	Bromecian Hammer	760	1	0	0
+item_weapon_hammer_iron	Iron Hammer	140	1	0	0
+item_weapon_hammer_steel	Steel Hammer	340	1	0	0
+item_weapon_spear_bromecian	Bromecian Spear	720	1	0	0
+item_weapon_spear_iron	Iron Spear	125	1	0	0
+item_weapon_spear_steel	Steel Spear	310	1	0	0
+item_weapon_staff_apprentice	Apprentice Staff	150	1	0	0
+item_weapon_staff_meteoric	Meteoric Staff	1350	1	0	0
+item_weapon_staff_oak	Oak Staff	360	1	0	0
+item_weapon_sword_blackstone	Blackstone Sword	1200	1	0	0
+item_weapon_sword_iron	Iron Sword	120	1	0	0
+item_weapon_sword_meteoric	Meteoric Sword	1300	1	0	0
+item_weapon_sword_mithril	Mithril Sword	640	1	0	0
+item_weapon_sword_silver	Silver Sword	420	1	0	0
+item_weapon_sword_steel	Steel Sword	300	1	0	0
+item_weapon_tool_shovel	Shovel	60	1	0	0
+item_weapon_wand_fire	Fire Wand	280	1	0	0
+item_weapon_wand_frost	Frost Wand	280	1	0	0
+item_weapon_wand_simple	Simple Wand	150	1	0	0
+item_wood	Madeira	1	99	0	0
+item_armor_heavy_blackstone_living_forge_q1	Blackstone Heavy Armor [Q1]	1400	1	0	0
+item_armor_heavy_blackstone_living_forge_q2	Blackstone Heavy Armor [Q2]	1400	1	0	0
+item_armor_light_mithril_living_forge_q1	Mithril Light Armor [Q1]	700	1	0	0
+item_armor_light_mithril_living_forge_q2	Mithril Light Armor [Q2]	700	1	0	0
+item_armor_medium_bromecian_living_forge_q1	Bromecian Medium Armor [Q1]	820	1	0	0
+item_armor_medium_bromecian_living_forge_q2	Bromecian Medium Armor [Q2]	820	1	0	0
+item_armor_robe_meteoric_living_forge_q1	Meteoric Robe [Q1]	1320	1	0	0
+item_armor_robe_meteoric_living_forge_q2	Meteoric Robe [Q2]	1320	1	0	0
+item_consumable_food_bread_living_forge_potency	Bread [+8% potência]	20	99	32	0
+item_consumable_food_bread_living_forge_q1	Bread [Q1]	20	99	35	0
+item_consumable_food_bread_living_forge_q2	Bread [Q2]	20	99	41	0
+item_consumable_food_bread_living_forge_q2_potency	Bread [Q2 +8% potência]	20	99	44	0
+item_shield_bromecian_kite_living_forge_q1	Bromecian Kite Shield [Q1]	700	1	0	0
+item_shield_bromecian_kite_living_forge_q2	Bromecian Kite Shield [Q2]	700	1	0	0
+item_shop_weapon_sword_iron_living_forge_q1	Espada de Ferro [Q1]	50	1	0	0
+item_shop_weapon_sword_iron_living_forge_q2	Espada de Ferro [Q2]	50	1	0	0
+item_weapon_axe_blackstone_living_forge_q1	Blackstone Axe [Q1]	1240	1	0	0
+item_weapon_axe_blackstone_living_forge_q2	Blackstone Axe [Q2]	1240	1	0	0
+item_weapon_bow_meteoric_living_forge_q1	Meteoric Bow [Q1]	1280	1	0	0
+item_weapon_bow_meteoric_living_forge_q2	Meteoric Bow [Q2]	1280	1	0	0
+item_weapon_dagger_mithril_living_forge_q1	Mithril Dagger [Q1]	560	1	0	0
+item_weapon_dagger_mithril_living_forge_q2	Mithril Dagger [Q2]	560	1	0	0
+item_weapon_hammer_bromecian_living_forge_q1	Bromecian Hammer [Q1]	760	1	0	0
+item_weapon_hammer_bromecian_living_forge_q2	Bromecian Hammer [Q2]	760	1	0	0
+item_weapon_spear_bromecian_living_forge_q1	Bromecian Spear [Q1]	720	1	0	0
+item_weapon_spear_bromecian_living_forge_q2	Bromecian Spear [Q2]	720	1	0	0
+item_weapon_staff_meteoric_living_forge_q1	Meteoric Staff [Q1]	1350	1	0	0
+item_weapon_staff_meteoric_living_forge_q2	Meteoric Staff [Q2]	1350	1	0	0
+item_weapon_sword_blackstone_living_forge_q1	Blackstone Sword [Q1]	1200	1	0	0
+item_weapon_sword_blackstone_living_forge_q2	Blackstone Sword [Q2]	1200	1	0	0
+item_weapon_sword_meteoric_living_forge_q1	Meteoric Sword [Q1]	1300	1	0	0
+item_weapon_sword_meteoric_living_forge_q2	Meteoric Sword [Q2]	1300	1	0	0
+item_weapon_sword_mithril_living_forge_q1	Mithril Sword [Q1]	640	1	0	0
+item_weapon_sword_mithril_living_forge_q2	Mithril Sword [Q2]	640	1	0	0
+scroll_cast_heal_minor	Pergaminho de Conjuracao: Cura Menor	40	20	0	0
+scroll_learn_arcane_projectile	Pergaminho: Projetil Arcano	60	10	0	0
+scroll_learn_fire_spark	Pergaminho: Faisca de Fogo	60	10	0	0
+scroll_learn_spell_arcane_barrier	Pergaminho: Barreira Arcana	100	10	0	0
+scroll_learn_spell_flame_cone	Pergaminho: Cone de Chamas	130	10	0	0
+scroll_learn_spell_ice_nova	Pergaminho: Nova de Gelo	120	10	0	0
+scroll_learn_spell_minor_heal	Pergaminho: Cura Menor	80	10	0	0
+tome_ice_studies	Tomo: Estudos do Gelo	120	1	0	0
+wand_spark	Varinha de Faiscas	90	1	0	0
+item_weapon_spear_wood	Lança · Madeira	35	1	0	0
+item_weapon_crossbow_wood	Besta · Madeira	85	1	0	0
+item_weapon_crossbow_steel	Besta · Aço	260	1	0	0
+item_weapon_crossbow_mithril	Besta · Mithril	740	1	0	0
+item_weapon_crossbow_meteoric	Besta · Meteorito	1400	1	0	0
+item_weapon_flail_iron	Mangual · Ferro	140	1	0	0
+item_weapon_flail_steel	Mangual · Aço	260	1	0	0
+item_weapon_flail_blackstone	Mangual · Pedra negra	1200	1	0	0
+item_weapon_mace_copper	Maça · Cobre	100	1	0	0
+item_weapon_mace_steel	Maça · Aço	260	1	0	0
+item_weapon_mace_bromecian	Maça · Bromécia	880	1	0	0
+item_weapon_mace_meteoric	Maça · Meteorito	1400	1	0	0
+item_armor_light_study1	Couro de patrulha	320	1	0	0
+item_armor_light_study2	Gibão do bosque	220	1	0	0
+item_armor_medium_study1	Brigandina do cais	430	1	0	0
+item_armor_medium_study2	Escamas do vale	330	1	0	0
+item_armor_heavy_study1	Guarda solar	540	1	0	0
+item_armor_heavy_study2	Bastião glacial	640	1	0	0
+item_armor_robe_study1	Manto da alvorada	270	1	0	0
+item_armor_robe_study2	Veste do eclipse	370	1	0	0
+cape_0	Capa · Brasa	180	1	0	0
+cape_1	Capa · Geada	180	1	0	0
+cape_2	Capa · Tempestade	180	1	0	0
+cape_3	Capa · Hera	180	1	0	0
+cape_4	Capa · Viajante	180	1	0	0
+cape_5	Capa · Vigília	180	1	0	0
+cape_6	Capa · Lua nova	180	1	0	0
+cape_7	Capa · Sentinela	180	1	0	0
+item_acc_amulet_maré	Amuleto · Maré	650	1	0	0
+item_acc_amulet_aurora	Amuleto · Aurora	650	1	0	0
+item_quest_library_book_set	Livros da biblioteca	0	99	0	0
+item_quest_creature_sample	Amostra de criatura	0	99	0	0
+item_dish_harvest_feast	Banquete da colheita	0	99	0	0
+item_quest_glacier_hide	Pele glacial	0	99	0	0
+item_quest_veil_cloth	Tecido do Véu	0	99	0	0
+item_quest_midnight_dress_order	Encomenda do vestido da meia-noite	0	99	0	0
+item_quest_stamped_forms	Formulário carimbado	0	99	0	0
+item_quest_first_build_license_form	Formulário da primeira licença	0	99	0	0
+item_quest_torn_registry_page	Página rasgada do registro	0	99	0	0
+item_quest_self_repairing_wood_sample	Amostra de madeira regenerativa	0	99	0	0
+item_quest_dark_stone_buyer_lead	Pista do comprador de pedra negra	0	99	0	0
+item_quest_pip_seed_shop_parcel	Encomenda de sementes do Pip	0	99	0	0
+item_quest_wrong_sealed_letter	Carta selada trocada	0	99	0	0
+item_quest_renko_late_order	Pedido atrasado do Renko	0	99	0	0
+item_quest_traveler_supplies	Suprimentos do viajante	0	99	0	0
+item_quest_trail_herb	Erva da trilha	0	99	0	0
+item_quest_cave_underfungus	Fungo subterrâneo	0	99	0	0
+item_quest_erased_record	Registro apagado	0	99	0	0
+oficina_1	Sabre	12	99	0	0
+oficina_2	Gibão	9	99	0	0
+oficina_3	Tônico	4	99	0	0
+oficina_4	Sementes	1	99	0	0
+oficina_5	Trigo	6	99	0	0
+oficina_6	Leite	8	99	0	0

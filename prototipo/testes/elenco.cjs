@@ -83,7 +83,7 @@ module.exports=async({load,walk,evaluate,viewport,capture,click,label,until,slee
   await evaluate(`(async()=>{
     const art={},H=HabitantesAnimados,profiles=RotinasCidade.profiles;
     const keys=Object.keys(profiles);
-    await Promise.all([...keys.filter(k=>k!=='npc_nymiriano'),'oficios','pausa'].map(async id=>{
+    await Promise.all([...keys,'oficios','pausa'].map(async id=>{
       const src='arte/habitantes/'+id+'.png',im=art[src]=new Image();im.src=src;await im.decode();
     }));
     const hero=new Image();hero.src='arte/personagem.png';await hero.decode();
@@ -99,7 +99,7 @@ module.exports=async({load,walk,evaluate,viewport,capture,click,label,until,slee
           const y=i*150;
           g.fillStyle=i%2?'#304140':'#243436';g.fillRect(0,y,1440,150);
           g.fillStyle='#f6d699';g.font='14px system-ui';g.fillText(key.slice(4),8,y+18);
-          const src=key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key;
+          const src=key;
           for(let n=0;n<8;n++){
             const sector=[2,1,0,7,6,5,4,3][n],angle=sector*Math.PI/4;
             const a=H.body(key,'npc',{x:340+146*n,y:y+135,dx:Math.cos(angle),dy:Math.sin(angle),moving:true,distance:(3*n+3)%20},125,1);
@@ -130,7 +130,7 @@ module.exports=async({load,walk,evaluate,viewport,capture,click,label,until,slee
           g.fillStyle='#263939';g.fillRect(x,y,238,148);
           g.fillStyle='#f6d699';g.font='13px system-ui';
           g.fillText(AldeiaDados.people[key]?.name||'Nymirian',x+12,y+17);
-          const src=key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key;
+          const src=key;
           g.drawImage(art['arte/habitantes/'+src+'.png'],0,0,96,96,x+1,y+23,120,120);
           const a=H.body(key,'npc',{x:x+175,y:y+139,dx:0,dy:1,moving:false},120,0);
           H.draw(g,a,url=>art[url]);

@@ -50,10 +50,10 @@ test('moradores apoiam os pés em piso caminhável ao percorrer sua rotina urban
   }
   for(const id of ['npc_hund','npc_eiran','npc_sylveth'])assert.ok(vistos.has(id),id);
 });
-test('29 moradores usam os 25 recortes e mapeiam oito direções do NpcWalkAnimator',()=>{
+test('30 moradores usam os 25 recortes e mapeiam oito direções do NpcWalkAnimator',()=>{
   const base=path.join(__dirname,'..','arte','habitantes');
   const actors=fs.readdirSync(base).filter(i=>i.startsWith('npc_'));
-  assert.equal(actors.length,29);
+  assert.equal(actors.length,30);
   for(const name of actors){
     const file=fs.readFileSync(path.join(base,name));assert.equal(file.readUInt32BE(16),480);assert.equal(file.readUInt32BE(20),480);
   }
@@ -169,5 +169,15 @@ test('moradores mantêm o porte relativo ao jogador ao trocar de cenário',()=>{
     const altura=H.porte(id,'farm');
     assert.equal(H.porte(id,'town'),altura);
     assert.ok(Math.abs(H.porte(id,'interior')/52-altura/42)<1e-6,id);
+  }
+});
+
+test('Hess e Sael têm a diagonal nordeste na última linha original',()=>{
+  for(const id of ['npc_sael','npc_hess'])for(let phase=0;phase<20;phase++){
+    const ne=H.gait(id,7,phase),no=H.gait(id,5,phase);
+    assert.equal(Math.floor(ne.frame/5),4);
+    assert.equal(no.frame,ne.frame);
+    assert.equal(ne.flip,false);
+    assert.equal(no.flip,true);
   }
 });

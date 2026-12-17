@@ -2,7 +2,7 @@
 (()=>{
  const $=id=>document.getElementById(id);
  const buttons=['a','b','x','y','lb','rb','lt','rt','view','start','ls','rs','up','down','left','right'];
- const commands=['Interagir','Esquiva','Ataque','Pesado','Guarda','Magia','Precisão','Técnicas','Painéis','Mochila','Mapa','Travar alvo','Dose 1','Dose 2','Anterior','Próxima'];
+ const commands=['Interagir','Esquiva','Ataque leve','Ataque pesado','Guarda','Magia','Mira precisa','Técnicas','Painéis','Mochila','Mapa','Travar alvo','Dose 1','Dose 2','Arma anterior','Próxima arma'];
  const defaults=()=>({bind:[...buttons],belt:[null,null],assist:true,scale:100,opacity:95,left:false,dead:.21});
  function element(parent,tag,label,cls){
   const el=document.createElement(tag);
@@ -327,7 +327,7 @@
   function disconnect(){
     if(padIndex!==null){reset();padIndex=null;last.clear();activate(false)}
   }
-  let blurred=false,waitNeutral=false;
+  let blurred=false,waitNeutral=false,bindings=null;
   function frame(now){
     if(playing()&&!document.hidden){
       if(keyboardAim&&cursor&&now-keyboardAim.start>=150){
@@ -340,6 +340,12 @@
     let pads;
     try{pads=navigator.getGamepads?.()}catch{return}
     const pad=pads&&Array.from(pads).find(p=>p?.connected!==false&&p?.buttons?.length>=16);
+    if(bindings){
+      if(area()!=='controls'||!bindings.root.isConnected)bindings=null;
+      else if(bindings.poll(pad,now)){
+        last.clear();waitNeutral=true;return;
+      }
+    }
     if(!pad){disconnect();return}
     if(padIndex!==pad.index){disconnect();padIndex=pad.index}
     const curr=new Set(),menu=focus.ativo();
@@ -395,10 +401,15 @@
   }
   function poll(now){requestAnimationFrame(poll);frame(now)}
   requestAnimationFrame(poll);
-  window.addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===padIndex)disconnect()});
+  window.addEventListener('gamepaddisconnected',e=>{if(e.gamepad.index===padIndex){bindings?.cancel();disconnect()}});
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&area()==='controls'&&bindings?.cancel()){
+      e.preventDefault();e.stopImmediatePropagation();
+    }
+  },true);
   function suspend(){
     if(document.activeElement?.tagName==='IFRAME'&&!document.hidden&&document.hasFocus())return;
-    blurred=true;reset();last.clear();waitNeutral=padIndex!==null;
+    bindings?.cancel();blurred=true;reset();last.clear();waitNeutral=padIndex!==null;
   }
   addEventListener('blur',suspend);addEventListener('focus',()=>{blurred=false});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else blurred=false});
@@ -452,6 +463,8 @@
   });
   function settings(body){
     const box=element(body,'div','','preferencias-pad');
+    bindings=MapaControle.create(box,buttons,commands,prefs,()=>{save();syncHints()});
+    element(box,'h3','Preferências e atalhos');
     element(box,'p','Use o direcional ou o analógico para navegar. A confirma, B volta, LB/RB percorrem opções e X/Y rolam a página.');
     const tips=element(box,'p');
     function syncHints(){
@@ -489,14 +502,7 @@
       }
       element(box,'button','Limpar conjuntos').onclick=()=>{delete state().adv.handSets;api.persist();box.remove();settings(body)};
     }
-    element(box,'h3','Botões durante o jogo');
-    const selectors=buttons.map((cmd,i)=>choose(commands[i],buttons.map((v,j)=>[j,v.toUpperCase()]),prefs.bind.indexOf(cmd),v=>{
-      const j=prefs.bind.indexOf(cmd);
-      [prefs.bind[j],prefs.bind[v]]=[prefs.bind[v],cmd];
-      selectors.forEach((sel,k)=>sel.value=prefs.bind.indexOf(buttons[k]));
-      syncHints();
-    }));
-    element(box,'button','Restaurar padrões').onclick=()=>{Object.assign(prefs,defaults());save();box.remove();settings(body)};
+    element(box,'button','Restaurar todas as preferências').onclick=()=>{Object.assign(prefs,defaults());save();box.remove();settings(body)};
   }
   return {reset,cancel,settings,blocked,handSets};
  }

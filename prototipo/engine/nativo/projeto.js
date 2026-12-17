@@ -1,16 +1,6 @@
 'use strict';
 (()=>{
-  const objeto=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
-  const igual=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
-  function seguro(v,n=0){
-    if(n>32)throw Error('Estrutura profunda demais');
-    if(v===null||typeof v==='boolean'||typeof v==='string'||Number.isFinite(v))return;
-    if(!objeto(v)&&!Array.isArray(v))throw Error('Esperado um valor JSON');
-    for(const [k,t] of Object.entries(v)){
-      if(['__proto__','prototype','constructor'].includes(k))throw Error('Chave reservada');
-      seguro(t,n+1);
-    }
-  }
+  const {objeto,igual,seguro}=typeof module==='undefined'?FormatoVaalara:require(require('node:fs').existsSync(require('node:path').join(__dirname,'formato.js'))?'./formato':'../formato');
   function criar(id,base,titulo='Cindar’s Hope'){
     return {versao:10,id,base,titulo,dados:{},mundo:{}};
   }
@@ -48,6 +38,6 @@
     if(conflitos.length)throw Error('Conflitos em '+conflitos.join(', '));
     return structuredClone(p);
   }
-  const api={criar,validar,unir};
+  const api={criar,validar,unir,seguro};
   if(typeof module!=='undefined')module.exports=api;else globalThis.ProjetoNativo=api;
 })();

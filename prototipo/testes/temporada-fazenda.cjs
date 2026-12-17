@@ -41,7 +41,8 @@ module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar
     const special=!['wheat','carrot'].includes(kind);
     const shop=special?'shop_seeds_tools':'shop_general_store';
     s.scene='town';
-    if(s.hour<9)act('market:wait');
+    // Acordar entre 6h e 8h exige esperar de uma a três horas pela loja.
+    for(let n=0;s.hour<9&&n<3;n++)act('market:wait');
     if(v.shop!==shop){act('market:choose');act('market:shop:'+shop);}
     const buy='market:'+(special?'seed':'buy')+':'+item;
     if(available(buy))act(buy,'sementes');

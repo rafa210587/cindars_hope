@@ -517,6 +517,17 @@
     "path": ".specs/a_implementar/spec_inventory_operations_and_action_readiness_v1.md"
   },
   {
+    "id": "spec_manequim_articulado_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Manequins articulados de Vaalara no protótipo web",
+    "path": ".specs/a_implementar/spec_manequim_articulado_web.md"
+  },
+  {
     "id": "spec_manifesto_remessas_vaalara_v1",
     "bucket": "Fila",
     "status": "",
@@ -977,6 +988,17 @@
     "domain": "",
     "title": "Progressão rural do protótipo v1",
     "path": ".specs/a_implementar/spec_prototipo_progressao_fazenda_v1.md"
+  },
+  {
+    "id": "spec_prototipo_sono_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Sono e energia diária no protótipo",
+    "path": ".specs/a_implementar/spec_prototipo_sono_v1.md"
   },
   {
     "id": "spec_prototipo_temporada_rebanho_v3",
@@ -1441,6 +1463,17 @@
     "path": ".specs/a_implementar/spec_vaalara_engine_web_v1.md"
   },
   {
+    "id": "spec_vaalara_estudio_31_50",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Estúdio web 31–50",
+    "path": ".specs/a_implementar/spec_vaalara_estudio_31_50.md"
+  },
+  {
     "id": "spec_vaalara_laboratorio_v2",
     "bucket": "Fila",
     "status": "",
@@ -1461,6 +1494,17 @@
     "domain": "",
     "title": "Vaalara 5–10 · projeto nativo do protótipo",
     "path": ".specs/a_implementar/spec_vaalara_nativo_v5_v10.md"
+  },
+  {
+    "id": "spec_vale_dos_ventos_independente",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Vale dos Ventos · campanha independente do Estúdio",
+    "path": ".specs/a_implementar/spec_vale_dos_ventos_independente.md"
   },
   {
     "id": "spec_validation_efficiency_harness_v1",

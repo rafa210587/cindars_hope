@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aventura de rotas</title><meta name="theme-color" content="#123849"><link rel="icon" href="data:,">
+<!--ESTILO--></head><body>
+<canvas id="jogo" aria-label="Ilhas do vale. Clique para caminhar ou use as setas."></canvas>
+<main id="capa">
+<div class="chancela"><svg viewBox="0 0 84 46" width="76" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M25 13h34v23H25zM25 13l17 14 17-14M25 13H3l8 8h14m-11 1 7 7h4m34-16h22l-8 8H59m11 1-7 7h-4"/><path d="M42 0v8M35 3l2 5m12-5-2 5"/></g></svg></div>
+<div id="serie">CORREIO AÉREO</div>
+<h1><span id="nome1"></span><em id="nome2"></em></h1>
+<div id="lema"></div><div id="partidas"><button id="continuar" hidden class="ouro">Continuar</button>
+<button id="novo" class="ouro">Iniciar viagem</button><button id="instrucoes">Como jogar</button></div>
+<small id="recuperado" role="status"></small></main>
+<div id="comandos"><button id="audio" aria-label="Ligar ou desligar música" title="Som">♫</button><button id="menu" hidden aria-label="Pausar" title="Pausar">Ⅱ</button></div>
+<div id="hud" hidden>
+<div id="topo"><div id="lugar"><small id="dia"></small><strong id="ilha"></strong></div>
+<div id="mochila"></div></div>
+<div id="missao"><small id="rota"></small><div id="meta"></div><button id="ir">Ir até lá ↗</button></div>
+<div id="rodape"><button id="diario">Diário</button><button id="aproximar" title="Aproximar" aria-label="Aproximar">+</button><button id="afastar" title="Afastar" aria-label="Afastar">−</button><button id="ajuda" title="Ajuda" aria-label="Ajuda">?</button></div>
+<div id="rotulo" hidden></div><div id="aviso" hidden role="status"></div><div id="estado" aria-live="polite"></div>
+</div>
+<div id="cortina" hidden></div>
+<div id="fundo" hidden><section role="dialog" aria-modal="true" aria-labelledby="titulo" id="janela">
+<button id="fechar" aria-label="Fechar">×</button><small id="linha"></small><h2 id="titulo"></h2><div id="conteudo"></div><div id="opcoes"></div>
+</section></div>
+<!--JOGO-->
+</body></html>

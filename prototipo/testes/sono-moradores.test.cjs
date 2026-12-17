@@ -85,12 +85,14 @@ test('sono respeita o desbloqueio da Fonte e o plantão dos anfitriões até mei
   }
 });
 
-test('após o limite das 2h, os dois plantonistas ainda podem ser vistos nas camas pela manhã',()=>{
+test('o jogador continua acordado às 2h e os dois plantonistas dormem pela manhã',()=>{
   const estado=require('../estado.js');
   for(const id of ['npc_yael','npc_maelor']){
     const s=estado.novo();aldeia.init(s);s.hour=1+50/60;
     assert.equal(rotinas.plan(s,id).place,'town');
     estado.tempo(s,1/6);
+    assert.equal(s.hour,2);
+    estado.tempo(s,4);
     assert.equal(s.hour,6);
     const {place,activity}=rotinas.plan(s,id);
     assert.equal(activity,'sleep');

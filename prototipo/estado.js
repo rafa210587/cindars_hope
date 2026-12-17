@@ -210,7 +210,7 @@
   function dispatch(s,id) {
     globalThis.Mochila?.sync(s,true);
     const prev=JSON.stringify(s);
-    const fromDay=s.day,fromHour=s.hour,fromEnergy=s.energy,fromGold=s.gold;
+    const fromDay=s.day,fromHour=s.hour,fromEnergy=s.energy,fromGold=s.gold,lastWake=s.village?.lastWake;
     function rollback(){
       for(const k of Object.keys(s))delete s[k];
       Object.assign(s,JSON.parse(prev));
@@ -227,10 +227,7 @@
         if(globalThis.Mochila && !Mochila.sync(s,s.day>fromDay)){
           rollback();return 'Mochila cheia. Guarde um item no baú para liberar espaço.';
         }
-        if(id.endsWith(':sleep') && s.day!==fromDay){
-          const quality=1-(fromHour>=22||fromHour<6?.3:0)-(s.hunger<20?.2:0);
-          s.fatigue=Math.max(0,(s.fatigue||0)-70*quality);s.sleepQuality=quality;
-        }else{
+        if(s.village?.lastWake===lastWake){
           cansaco(s,(s.day-fromDay)*24+s.hour-fromHour,Math.max(0,fromEnergy-s.energy));
         }
         if(s.adv&&s.energy<fromEnergy){
@@ -249,14 +246,26 @@
     s.fatigue=Math.min(100,(s.fatigue||0)+awake*2*(1-(globalThis.Aventura?.modifier?.(s,'FatigueGainReductionPercent')||0))*(1-((s.hour<6||s.hour>=18)?nightReduction:0))*(1-(s.adv?.meals?.fatigue?.value||0))*(1-((s.hour<6||s.hour>=18)?s.adv?.meals?.nightFatigue?.value||0:0))+spent*.1*(s.hunger<20?1.5:1));
     s.hunger=Math.max(0,(s.hunger??100)-awake*.72*(1-(globalThis.Aventura?.modifier?.(s,'HungerDrainReductionPercent')||0)));
   }
+  // Fração de um intervalo de dez minutos, independente da cena e do FPS.
+  function relogio(s,seconds,relaxed=false){
+    if(!Number.isFinite(seconds)||seconds<=0)return;
+    const minutesPerHour=s.scene==='cave'?(relaxed?7:3):(relaxed?4:2);
+    const progress=(s.clockProgress||0)+seconds/(minutesPerHour*10);
+    const steps=Math.floor(progress+1e-10);
+    s.clockProgress=Math.max(0,progress-steps);
+    if(!steps)return;
+    let notice='';
+    for(let i=0;i<steps;i++)notice=tempo(s,1/6)||notice;
+    return notice;
+  }
   function tempo(s,hours){
-    const prev=s.hour;Aldeia.advanceHours(s,hours);globalThis.Mochila?.sync(s,true);cansaco(s,hours);
-    if(prev<2&&s.hour>=2&&s.hour<6){
-      delete s.village.restedUntilSleep;globalThis.Aventura?.clearSpellBarrier(s.adv);
-      s.fatigue=Math.min(100,Math.max(0,s.fatigue-49)+25);s.scene='farm';s.house=null;
-      s.hour=6;s.x=.685;s.y=.332;s.energy=s.adv?Aventura.limits(s).energy:100;nota(s,'Às duas da manhã você desmaiou e acordou na cama.');
-      return 'Você desmaiou de cansaço e acordou na fazenda.';
-    }
+    const before=s.adv&&globalThis.Aventura?.sleepStatus(s);
+    Aldeia.advanceHours(s,hours);globalThis.Mochila?.sync(s,true);cansaco(s,hours);
+    if(!before)return;
+    const now=Aventura.sleepStatus(s);
+    if(before.remaining>1e-8&&now.remaining<=1e-8)return 'Hora de dormir. A cada hora extra você perde até 20 de vigor máximo e 20% da recuperação de vida e mana.';
+    if(now.extra>before.extra&&(now.lost>before.lost||now.reduction>before.reduction))
+      return 'Sono · −'+now.lost+' de vigor máximo e −'+now.reduction+'% de recuperação de vida e mana até dormir.';
   }
   function copiaTeste(s,preset) {
     const copy=JSON.parse(JSON.stringify(s));
@@ -273,7 +282,7 @@
   function lerExtra(key,fallback) {
     try { return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback; } catch { return fallback; }
   }
-  const api={novo,salvar,carregar,inspecionar,dispatch,copiaTeste,nota,tempo,locais,grupos,salvarExtra,lerExtra,conflito:s=>stale.has(s),inventarioInvalido:s=>invalidInventory.has(s)};
+  const api={novo,salvar,carregar,inspecionar,dispatch,copiaTeste,nota,tempo,relogio,locais,grupos,salvarExtra,lerExtra,conflito:s=>stale.has(s),inventarioInvalido:s=>invalidInventory.has(s)};
   globalThis.Estado=api;
   if (typeof module!=='undefined') module.exports=api;
 })();

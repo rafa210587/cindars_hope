@@ -21,10 +21,10 @@ const Oficina = (() => {
     violet:['#2c1a46','#522467','#853993','#b775d8','#e7b6ff'],
     ivory:['#543b38','#86705c','#b8a581','#e6d7ae','#fff5dc']
   };
-  function paint(ctx,base,opt,frame,layer='all'){
-    const costume=opt.costume;
+  function paint(ctx,base,opt,frame,layer='all',pose=Piloto.pose(opt,frame)){
+    const costume=opt.costume,fit=costume?null:opt.proportions;
     const silver=opt.metalPalette||defaultSilver;
-    const p=Piloto.pose(opt,frame),{limbs,chest,hip,head,dx,dy}=p;
+    const p=pose,{limbs,chest,hip,head,dx,dy}=p;
     const model=Mostruario.slots.weapons[opt.id]||{},family=model.family;
     const accent=({blackstone:'#bc7aec',copper:'#ff9657',meteoric:'#ff6544',mithril:'#61fafa',bromecian:'#ffc150',silver:'#fffcef',steel:'#b5d2e7',oak:'#cc8540',wood:'#af6e47',frost:'#99eaff',fire:'#ff661c'})[model.mat]||gold;
     const variant=opt.armorVariant||0,g=opt.gesture;
@@ -68,8 +68,9 @@ const Oficina = (() => {
       if(costume?.leg)return costume.leg(ctx,{foot,knee,thigh,roll},p,{part,dot,between});
       const toe=dot(foot,dx*5,dy*2-1+roll);
       const footwear=costume?.shoes||boot;
-      part(thigh,knee,costume?.thigh??6,5,costume?.pants||(plate?fabric:leather?boot:robe?fabric:hide));
-      part(knee,dot(foot,0,-2),5,4,footwear);
+      part(thigh,knee,costume?.thigh??6*(fit?.legs??1),5*(fit?.legs??1),costume?.pants||(plate?fabric:leather?boot:robe?fabric:hide));
+      const scale=costume?.legScale??fit?.legs??1;
+      part(knee,dot(foot,0,-2),5*scale,4*scale,footwear);
       part(dot(foot,0,-3),toe,4,3,footwear);
       if(costume&&!costume.equipped){
         // Sola visível também de frente. O peito do pé recebe a luz do chão.
@@ -82,24 +83,26 @@ const Oficina = (() => {
       line('#c08143',dot(knee,-3,2),dot(knee,3,2));
       line(dark,dot(knee,-3,3),dot(knee,3,3));
       if(plate){
-        part(knee,between(knee,foot,.62),5,4,silver);
+        part(knee,between(knee,foot,.62),5*scale,4*scale,silver);
         line(silver[4],dot(knee,-3,-1),dot(knee,1,-2));
         rect(gold,knee[0]+2,knee[1],2,1);
       }
     }
     function torso(){
       if(robe&&!costume?.fullApron){
+        const trim=costume?.trim??gold;
         const sway=R(p.step*3-p.ev*(p.shift[0]*.23+dx*3)+sin(p.phase)*1.5);
         const length=(costume?.hem??17)-R(8*p.ev+2*p.hit+11*(g?.knees||0));
         for(let j=0;j<=length;j++){
-          const x=hip[0]+R(sway*j/17),y=hip[1]+j-2,r=(costume?costume.waist:9)+R(j/4);
+          const x=hip[0]+R(sway*j/17),y=hip[1]+j-2;
+          const r=R(((costume?.waist??9*(fit?.waist??1))+R(j/4))*(1+((costume?.hemScale??fit?.hem??1)-1)*j/Math.max(1,length)));
           rect(ink,x-r-1,y,r*2+3);
           for(let k=-r;k<=r;k++){
             const fold=R(k*9/r),edge=j+17-length+R(A(k)*.18);
             if(edge>18)continue;
             const shade=fold<-6?1:fold<-3?3:fold<0?2:fold<3?1:fold<6?2:0;
-            rect(edge===18?ink:edge===17?gold:edge===15?fabric[4]:fabric[shade],x+k,y);
-            if(!p.back&&A(fold-3*dx)<.65)rect(j%5===0?shine:gold,x+k,y);
+            rect(edge===18?ink:edge===17?trim:edge===15?fabric[4]:fabric[shade],x+k,y);
+            if(!p.back&&A(fold-3*dx)<.65)rect(j%5===0?shine:trim,x+k,y);
           }
         }
       }
@@ -108,7 +111,9 @@ const Oficina = (() => {
         // Terminar a peça na barra, sem projetar a cintura sobre os joelhos.
         ctx.save();ctx.beginPath();ctx.rect(-80,-104,160,hip[1]+109);ctx.clip();
       }
-      part(chest,hip,costume?(side?costume.depth:costume.chest):plate?12:side?9:11,costume?costume.waist:side?8:9,bare&&!opt.farmer&&!dye&&(side||p.back)?vest:cuirass);
+      const chestWidth=costume?(side?costume.depth:costume.chest):(plate?12:side?9:11)*(fit?.chest??1);
+      const waist=costume?.waist??(side?8:9)*(fit?.waist??1);
+      part(chest,hip,chestWidth,waist,bare&&!opt.farmer&&!dye&&(side||p.back)?vest:cuirass);
       if(costume&&!costume.equipped){
         ctx.restore();
         line(ink,dot(hip,1-costume.waist,4),dot(hip,costume.waist-1,4));
@@ -154,10 +159,11 @@ const Oficina = (() => {
       if(plate){
         // Cota, peitoral sobreposto e faixa tingida entre as placas.
         const center=dot(hip,dx*4,0);
-        for(let j=0;j<12;j++){
-          const width=6-Math.max(0,j-8),x=center[0]+R(p.step*j*.18),y=center[1]+j;
+        const length=costume?.tabard??12;
+        for(let j=0;j<length;j++){
+          const width=6-Math.max(0,j-length+4),x=center[0]+R(p.step*j*.18),y=center[1]+j;
           rect(ink,x-width-1,y,width*2+3);
-          rect(j===10?gold:fabric[2],x-width,y,2*width+1);
+          rect(j===length-2?gold:fabric[2],x-width,y,2*width+1);
           rect(fabric[3],x-width+1,y,2,1);
         }
         for(let j=0;j<3;j++){
@@ -170,7 +176,8 @@ const Oficina = (() => {
         part(dot(chest,-8,-1),dot(chest,8,-1),4,4,fabric);
         gem(dot(chest,dx*5,2));
       }
-      part(dot(hip,-7,0),dot(hip,7,0),3,3,boot);
+      const beltWidth=R(waist)-2;
+      part(dot(hip,-beltWidth,0),dot(hip,beltWidth,0),3,3,boot);
       if(!p.back){rect(gold,buckle[0]-2,buckle[1]-1,5,4);rect(dark,buckle[0]-1,buckle[1],3,2);rect(shine,buckle[0]-2,buckle[1]-1,3)}
       if(!robe&&!leather&&!plate&&!mail){
         line('#713922',dot(chest,-4,0),dot(chest,0,4),2);
@@ -188,7 +195,7 @@ const Oficina = (() => {
     }
     function mantle(){
       if(!opt.cloak)return;
-      if(p.back&&costume?.cape)return costume.cape(ctx,p);
+      if((p.back||opt.cloak.civil)&&costume?.cape)return costume.cape(ctx,p);
       const {color}=opt.cloak,drift=R(sin(p.phase-.8)*(p.walk?3:1)-dx*(p.ev*8+p.hit*5));
       const end=R((opt.cloakLength||26)-p.ev*8-p.hit*3-12*(g?.knees||0));
       for(let j=0;j<end;j++){
@@ -215,7 +222,7 @@ const Oficina = (() => {
     function arm({shoulder,elbow,hand,s}){
       if(costume?.armArt)return costume.armArt(ctx,{shoulder,elbow,hand,s},p,{part,dot,between});
       const upper=between(shoulder,elbow,.68);
-      part(shoulder,elbow,costume?.arm??5,costume?.forearm??4,costume?.sleeve||(bare&&!opt.farmer?hide:fabric));
+      part(shoulder,elbow,costume?.arm??5*(fit?.arms??1),costume?.forearm??4*(fit?.arms??1),costume?.sleeve||(bare&&!opt.farmer?hide:fabric));
       if(bare&&!opt.farmer){
         const cap=between(shoulder,elbow,.4);
         part(shoulder,cap,5,5,dye||vest);
@@ -246,11 +253,12 @@ const Oficina = (() => {
         line(leather?dark:blue[0],dot(rim,-4,1),dot(rim,4,1),2);
         line(gold,dot(rim,-3,0),dot(rim,3,0));rect(shine,rim[0]-3,rim[1]);
       }else line(cloth[1],dot(upper,-3,1),dot(upper,3,1));
-      part(elbow,hand,costume?.forearm??4,3,costume?.sleeve||(plate?silver:leather?boot:bare?skin:fabric));
+      part(elbow,hand,costume?.forearm??4*(fit?.arms??1),3*(fit?.arms??1),costume?.sleeve||(plate?silver:leather?boot:bare?skin:fabric));
       const cuff=between(elbow,hand,.62);
       part(between(elbow,hand,.31),cuff,4,3,costume?.sleeve||(robe?(costume?.equipped?fabric:cloth):leather||bare?hide:silver));
       rect(bare?gold:shine,cuff[0]-1,cuff[1]-2,2);
-      part(hand,hand,costume&&!costume.equipped?4:3,costume&&!costume.equipped?4:3,costume?.skin||(leather?boot:skin));
+      const palm=costume?.palm??(costume&&!costume.equipped?4:3);
+      part(hand,hand,palm,palm,costume?.skin||(leather?boot:skin));
     }
     function face(){
       const tilt=p.headTilt||dx*(g?.fold||0)*.87;
@@ -592,6 +600,15 @@ const Oficina = (() => {
         line(ink,h,tip,3);line(hide[4],h,tip);
         const mid=dot(between(tip,float,.5),0,5);line('#e3e5ca',tip,mid);line('#e3e5ca',mid,float);
         gem(float,'#fc5945');
+      }else if(kind==='feed'){
+        const rim=dot(h,dx*5,-2);
+        oval(ink,...rim.slice(0,2),7,5);
+        oval('#a26233',rim[0],rim[1],6,4);
+        oval('#ffd078',rim[0],rim[1]-2,6,2);
+        for(let i=0;i<5;i++){
+          const u=(t-.37-i*.035)*3;
+          if(u>0&&u<1)rect(gold,rim[0]+dx*(5+6*u)+i-2,rim[1]+15*u*u,2,2);
+        }
       }else if(['sow','harvest','gather'].includes(kind)){
         for(let j=0;j<4;j++){
           const u=Math.max(0,Math.min(1,(t-.32-j*.035)*3));
@@ -687,9 +704,10 @@ const Oficina = (() => {
       sword(dot(hip,s*12,-4),[s*.48,.57],true,true);
       ctx.restore();return;
     }
-    const adorn=slot=>costume?.draw(slot,p,{ctx,rect,line,oval,gem,part,dot,between});
+    const adorn=slot=>costume?.draw?.(slot,p,{ctx,rect,line,oval,gem,part,dot,between});
     group('costas',()=>{
       if(!p.back)mantle();
+      costume?.hairBehind?.(ctx,p);
       adorn('costas');
       if(onBack&&!p.back&&!opt.hideStarter)carry();
       if(rear)held();

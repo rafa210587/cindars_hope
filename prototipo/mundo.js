@@ -1347,7 +1347,10 @@
       if(s.scene==='cave'){
         occupants=[];
         const f=s.adv?.visited?.[s.adv.run+'-'+s.adv.floor];
-        obstacles=(f?.enemies||[]).filter(e=>e.hp>0&&!e.sealed).map(e=>({...pixels(e),key:e.id,rx:(e.boss?14:8)/caveFloor.escala,ry:(e.boss?8:5)/caveFloor.escala}));
+        obstacles=(f?.enemies||[]).filter(e=>e.hp>0&&!e.sealed).map(e=>{
+          const [rx,ry]=caveFloor.baseDoCorpo(e);
+          return {...pixels(e),key:e.id,enemy:e,rx:rx/caveFloor.escala,ry:ry/caveFloor.escala};
+        });
         return;
       }
       const terrain=nav(s);
@@ -1772,7 +1775,7 @@
       if(id==='av:dodge'||id==='av:dash'){
         fx.freeDash=id==='av:dash';
         if(!fx.freeDash){
-          fx.aimDir=s.adv.heading;
+          fx.aimDir=aim?player.heading((aim.tx-aim.x)*W,(aim.ty-aim.y)*H,s.adv.heading):s.adv.heading;
           dir=before;
         }
         route=[];arrival=null;slideX=slideY=0;
@@ -2254,7 +2257,11 @@
         }
         return;
       }
-      if(passage(s,dest)&&clearPassage(nav(s),s,dest)){s.x=nx;s.y=ny;walk=true;return;}
+      const free=passage(s,dest);
+      if(free&&clearPassage(nav(s),s,dest)){s.x=nx;s.y=ny;walk=true;return;}
+      if(!free&&s.scene==='cave'&&clearPassage(nav(s),s,dest)){
+        for(const o of obstacles)if(!caveFloor.separado(dest,o.enemy))caveFloor.encostar(s,o.enemy);
+      }
       if(dx&&passage(s,{x:nx,y:s.y})&&clearPassage(nav(s),s,{x:nx,y:s.y})){s.x=nx;walk=true;}
       if(dy&&passage(s,{x:s.x,y:ny})&&clearPassage(nav(s),s,{x:s.x,y:ny})){s.y=ny;walk=true;}
       // Correção de quina: contra borda curva ou canto de canteiro, desvia em diagonal curta.
@@ -2264,6 +2271,10 @@
           const c=Math.cos(turn),sn=Math.sin(turn),ux=(dx*c-dy*sn)/length,uy=(dx*sn+dy*c)/length;
           const p={x:s.x+ux*step*.85/W,y:s.y+uy*step*.85/H};
           if(passage(s,p)&&clearPassage(nav(s),s,p)){s.x=p.x;s.y=p.y;walk=true;break;}
+        }
+        if(!walk&&s.scene==='cave'&&!a.festivalMatch&&obstacles.length>1&&clearPassage(nav(s),s,dest)){
+          const f=a.visited[a.run+'-'+a.floor];
+          walk=caveFloor.abrirPassagem(s,dest,f.nodes,obstacles.map(o=>o.enemy));
         }
       }
     }
@@ -2642,9 +2653,8 @@
           const leito=actor.bed&&globalThis.InterioresJogo;
           // O resolvedor de corpos pode desviar os pés do apoio sólido.
           // Ao deitar, ancorar a pose no travesseiro da própria cama.
-          const poseX=leito?x+(actor.bed.x-x)*rest:x;
-          const poseY=leito?y+(actor.bed.y-(/^(npc_ozzra|npc_renko|npc_pip|npc_nimble|npc_zrix)$/.test(actor.key)?25:18)-y)*rest:y;
-          const tamanho=leito?actor.height+(53-actor.height)*rest:actor.height;
+          const {x:poseX,y:poseY,height:tamanho}=leito
+            ?HabitantesAnimados.bedPose({...actor,x,y},actor.bed,rest):{x,y,height:actor.height};
           const fade=actor.fade;
           if(fade<1){ctx.save();ctx.globalAlpha*=fade;}
           const paint=()=>HabitantesAnimados.draw(ctx,{...actor,world:true,x:poseX,y:poseY,height:tamanho*actorScale(s)/mapScale(s)},img);
@@ -2696,7 +2706,7 @@
               const shown=globalThis.HeroiEquipado?.draw(ctx,base,x,y,h,s.adv,{sentado:!!assento?.sentado,
                 world:true,rural:s.scene==='farm'||s.scene==='town'||s.scene==='interior',tool:fx?.tool,toolTier:s.village?.tools?.[fx?.tool||action]||0,onTip:tools?.tip,outcrop:fx?.id?.startsWith('v:outcrop:'),dir:facing,time:t,age:poseAge,walking:walk,distance:stride,action,
                 aim:fx?.aimDir,before:fx?.before,freeDash:fx?.freeDash,guard:showGuard,recovery:fx?.recovery,jumpPhase,
-                comboStep:fx?.swing?.comboStep,finisher:fx?.swing?.finisher,
+                comboStep:fx?.swing?.comboStep,finisher:fx?.swing?.finisher,contactPhase:fx?.swing?.phase,
                 charge:charging?{age:s.adv.clock-charging.start}:null,dead:fallenAt!=null,deadTime:fallenAt==null?0:t-fallenAt,pose,skill:fx?.skill,unarmed
               });
               if(!shown)player.draw(ctx,base,x,y,h,actor.pose);

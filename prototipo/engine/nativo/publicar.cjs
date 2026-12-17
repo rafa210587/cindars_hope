@@ -9,7 +9,7 @@ function ler(f){
 }
 function verificar(root=__dirname){
   const m=ler(path.join(root,'manifesto.json'));
-  if(m.versao!==10||!m.arquivos?.['base.js']||!m.arquivos?.['index.html'])throw Error('Manifesto ausente ou incompatível');
+  if(![10,11].includes(m.versao)||!m.arquivos?.['index.html']||!(m.versao===10?m.arquivos['base.js']:m.arquivos['projeto.json']&&m.arquivos['editor.html']))throw Error('Manifesto ausente ou incompatível');
   for(const [f,h] of Object.entries(m.arquivos)){
     if(/[:\\]|(^|\/)\.\.?(\/|$)|^\//.test(f)||!/^[\da-f]{64}$/.test(h))throw Error('Referência inválida '+f);
     const local=path.join(root,f);

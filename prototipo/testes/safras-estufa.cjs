@@ -7,12 +7,11 @@ const world=require('../mundo.js'),farm=FazendaVisual;
 const wood='item_material_wood',stone='item_material_stone',grape='brigandini_grape';
 const cuts=[28,112,224],sizes=[0,8,16,32];
 const dist=(a,b)=>Math.hypot(1536*(a.x-b.x),1024*(a.y-b.y));
-const point=(x,y)=>({x:x/1500,y:y/1000});
 const cache=new Map();
 function campaign(limit,days=224){
   const s=Estado.novo(),v=s.village,diary=[],builds=[];
   assert.equal(s.gold,100);
-  let row,clock=0;
+  let row;
   const level=()=>ProjetosRurais.nivel(v,'greenhouse');
   const bag=k=>s.bag[k]||0;
   const available=id=>Aldeia.actions(s,id.split(':')[0]).some(a=>a.id==='v:'+id&&!a.disabled);
@@ -40,16 +39,14 @@ function campaign(limit,days=224){
       const pixels=dist(s,p),seconds=pixels*farm.escala/(133*Aventura.speed(s));
       if(refill)row.segundosAgua+=seconds;
       row.segundosAPe+=seconds;
-      s.x=p.x;s.y=p.y;clock+=seconds;
-      while(clock>=4){
-        Estado.tempo(s,1/6);clock-=4;assert.equal(s.day,row.dia);
-      }
+      s.x=p.x;s.y=p.y;
+      Estado.relogio(s,seconds);assert.equal(s.day,row.dia);
     }
   }
   function water(inside){
     if(!v.water){
       const saved={x:s.x,y:s.y};
-      walk(inside?EstufaVisual.spots(v).find(p=>p.area==='well'):point(620,282),true);
+      walk(farm.spots(s,world.places.farm).find(p=>p.area==='well'),true);
       assert.ok(Aldeia.atWell(s));
       const answer=act('well:fill');assert.ok(v.water>0,answer);
       walk(saved,true);
@@ -96,7 +93,7 @@ function campaign(limit,days=224){
       if(inside)walk(loc);
       else {s.x=loc.x;s.y=loc.y;}
       if(p.seed&&p.age>=Aldeia.cropDays(p.seed)&&s.energy>=2){
-        const id=p.seed.replace('item_seed_','item_crop_'),initial=bag(id);
+        const id=Aldeia.actions(s,'plots').find(a=>a.id==='v:plots:harvest').harvest.item,initial=bag(id);
         const msg=act('plots:harvest');assert.ok(bag(id)>initial,msg);
         if(inside)row.uvas+=bag(id)-initial;
       }

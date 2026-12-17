@@ -6,7 +6,7 @@ const env=vm.createContext({
   document:{createElement:()=>({getContext:()=>ctx})},
   ArsenalVisual:require('../arsenal-visual'),Grimorio:{allyLevel:()=>1}
 });
-for(const file of ['aldeia-dados','rotinas-cidade','piloto-catalogo','piloto-tecnicas','piloto-corpo','piloto-elementos','piloto-arte','elenco-articulado','habitantes-animados','gestos-equipados','grupo-campanha']){
+for(const file of ['aldeia-dados','rotinas-cidade','piloto-catalogo','piloto-tecnicas','piloto-corpo','piloto-elementos','manequim','piloto-arte','elenco-articulado','habitantes-animados','gestos-equipados','grupo-campanha']){
   vm.runInContext(fs.readFileSync(require.resolve('../'+file),'utf8'),env);
 }
 const G=env.GrupoCampanha,P=vm.runInContext('Piloto',env);

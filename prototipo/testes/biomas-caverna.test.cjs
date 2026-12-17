@@ -21,11 +21,11 @@ function caixa(){
   s.x=p.x;s.y=p.y+30/2048;a.heading='up';
   return {s,p,a};
 }
-test('rolar através da caixa quebra uma vez e custa dois PV apenas no contato',()=>{
+test('rolar através da caixa quebra uma vez sem dano durante a invulnerabilidade',()=>{
   for(const heading of ['down','up']){
     const {s,p,a}=caixa();a.heading=heading;av.act(s,'av:dodge');
     assert.equal(p.hp,heading==='up'?0:2);
-    assert.equal(s.hp,heading==='up'?98:100);
+    assert.equal(s.hp,100);
     a.clock+=3;a.heading='down';const hp=s.hp;av.act(s,'av:dodge');
     assert.equal(s.hp,hp);
   }

@@ -48,6 +48,8 @@ globalThis.GestosEquipados=(()=>{
     }else if(['fish','reel','lure','bomb'].includes(kind)){
       const cast=kind==='reel'?load*(1-out)*.5:snap;
       g.push=6*cast-4*wind;g.hand=[2+18*cast-5*wind,10-6*cast,25+18*wind+3*cast];g.pitch=.8+wind-1.04*cast;
+    }else if(kind==='feed'){
+      g.sink=6*pulse;g.lean=3*pulse;g.hand=[5+13*pulse,9-4*pulse,24-10*pulse];
     }else if(kind==='water'){
       g.hand=[2+13*pulse,10-3*pulse,23-7*pulse];g.sink=4*pulse;
     }else if(kind==='signal'||kind==='scout'||kind==='breath'||kind==='brace'){

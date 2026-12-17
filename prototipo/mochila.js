@@ -98,11 +98,13 @@
       if(!base||s[stat]>=cap)continue;
       const mod=potion?(stat==='hp'?'HealingReceivedPercent':null):'FoodEffectPercent';
       const bonus=mod&&s.adv?Aventura.modifier(s,mod):0;
-      const gain=Math.min(cap-s[stat],Math.max(0,Math.round(base*(potion?cap:1)*(1+bonus))));
+      const recoveryRate=stat==='hp'||stat==='mana'?Aventura.recoveryFactor(s.adv):1;
+      const gain=Math.min(cap-s[stat],Math.max(0,Math.round(base*(potion?cap:1)*(1+bonus)*recoveryRate)));
       if(gain)gains[stat]=gain;
     }
     if(pick==='item_consumable_agua_viva'){
-      if(s.hp<caps.hp)gains.hp=caps.hp-s.hp;
+      const hp=Math.round((caps.hp-s.hp)*Aventura.recoveryFactor(s.adv));
+      if(hp>0)gains.hp=hp;
       if(s.fatigue>0)gains.fatigue=-Math.min(40,s.fatigue);
     }
     return gains;
@@ -115,6 +117,12 @@
   }
   const cancelUse=s=>preparing.delete(s.adv);
   function consumableBlock(s,id){
+    if(potions[id]?.hp||id==='item_consumable_agua_viva'){
+      const reason=Aventura.healingBlock(s);
+      if(reason)return reason;
+    }
+    if((potions[id]?.hp||potions[id]?.mana)&&!Aventura.recoveryFactor(s.adv))
+      return local('Durma para voltar a recuperar vida e mana.','Sleep to recover health and mana again.');
     if(pendingUse(s))return local('Já está consumindo um item.','Already using an item.');
     const {group}=timing(s,id);
     const remaining=group?s.adv.cooldowns[group]-s.adv.clock:0;

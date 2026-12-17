@@ -68,8 +68,8 @@ function adaptar(nome,texto){
     const tags=arqs=>arqs.map(k=>'<script defer src="'+k+'.js"></script>').join('');
     const ponto=texto.match(/<script\b/i)?.[0];
     if(!ponto)throw Error('Página sem scripts '+nome);
-    let s=texto.replace(ponto,tags(['projeto','saves','dados','mundo-editor','base','campanha','inicio'])+ponto);
-    if(nome!=='index.html')s=s.replace(/<script defer src="(projeto|saves|dados|mundo-editor|base|campanha|inicio)\.js">/g,'<script src="$1.js">');
+    let s=texto.replace(ponto,tags(['formato','projeto','saves','dados','mundo-editor','base','campanha','inicio'])+ponto);
+    if(nome!=='index.html')s=s.replace(/<script defer src="(formato|projeto|saves|dados|mundo-editor|base|campanha|inicio)\.js">/g,'<script src="$1.js">');
     if(nome==='index.html'){
       for(const [a,b] of [['estado','aplicar-dados'],['app','aplicar-mundo']]){
         const t='<script defer src="'+a+'.js';
@@ -83,6 +83,10 @@ function adaptar(nome,texto){
 function construir(saida,arquivo){
   const dest=path.resolve(saida);
   if(fs.existsSync(dest)||dest.startsWith(origem+path.sep))throw Error('Escolha uma pasta nova fora do protótipo');
+  if(arquivo){
+    const entrada=JSON.parse(fs.readFileSync(arquivo,'utf8'));
+    if(entrada?.versao===11)return require('../ventos/publicar.cjs').publicar(dest,entrada);
+  }
   const arquivos=fontes(), hashes={};
   for(const f of arquivos)hashes[f]=sha(fs.readFileSync(path.join(origem,f)));
   const b={hash:sha(JSON.stringify(hashes)),dados:require('./dados').catalogo(),mundo:require('./mundo-editor').catalogo(),
@@ -122,7 +126,9 @@ function construir(saida,arquivo){
   gravar('campanha.js','globalThis.CampanhaNativa='+JSON.stringify(p)+';');
   gravar('projeto.json',JSON.stringify(p,null,2));
   require('../lab/estudio/empacotar.cjs')(path.join(dest,'livre.html'));
-  const extras=['livre.html'];
+  gravar('rotas.html',require('../ventos/publicar.cjs').estudio());
+  gravar('formato.js',fs.readFileSync(path.join(__dirname,'../formato.js')));
+  const extras=['livre.html','rotas.html','formato.js'];
   if(process.platform==='win32'){
     const csc=path.join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
     if(fs.existsSync(csc)){

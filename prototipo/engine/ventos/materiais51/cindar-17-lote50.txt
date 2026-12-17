@@ -1,0 +1,9 @@
+volta	peca	Fazenda	7	4
+rua	peca	Cidade	11	5
+trilha	peca	Bosque antigo	5	9
+gruta	peca	Galeria da caverna	10	10
+lua	peca	Poço sem Lua	8	12
+elmo	arvore	Pinheiro	2	6
+faisca	cristal	Afloramento	6	5
+erva	fibra	Relva	6	10
+arco	arvore	Carvalho	4	7

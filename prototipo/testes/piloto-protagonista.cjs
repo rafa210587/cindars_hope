@@ -24,7 +24,7 @@ proc.stdio[4].on('data',d=>{
   }
 });
 function c(method,params={},sid=session){const id=++counter;return new Promise((resolve,reject)=>{
-  const timeout=method==='Runtime.evaluate'&&process.argv.includes('--companhia')?240000:90000;
+  const timeout=method==='Runtime.evaluate'&&(process.argv.includes('--companhia')||process.argv.includes('--limpeza'))?240000:90000;
   waiting.set(id,{resolve,reject,timer:setTimeout(()=>{waiting.delete(id);reject(Error('Timeout '+method+' '+stderr));},timeout)});
   proc.stdio[3].write(JSON.stringify({id,method,params,sessionId:sid})+'\0');
 });}
@@ -130,8 +130,137 @@ async function main(){
   }
   if(process.argv.includes('--jogo')){
     await c('Network.enable');
-    await c('Page.navigate',{url:process.argv.includes('--batalhas')?await battleUrl():process.argv.includes('--local')?require('node:url').pathToFileURL(path.join(base,'index.html')).href:'http://127.0.0.1:8785/index.html'});
+    const elder=process.argv.includes('--anciao'),long=process.argv.includes('--corredores')||elder,skirmish=process.argv.includes('--cerco'),hitboxes=process.argv.includes('--hitboxes')||skirmish||long;
+    await c('Page.navigate',{url:process.argv.includes('--batalhas')||hitboxes?await battleUrl():process.argv.includes('--local')?require('node:url').pathToFileURL(path.join(base,'index.html')).href:'http://127.0.0.1:8785/index.html'});
     await until("document.querySelector('#start')?.onclick!=null");
+    if(process.argv.includes('--ritmo')){
+      const menu=async()=>{
+        await evaluate(`document.querySelector('#title [data-panel="system"]').click()`);
+        await until('!!document.querySelector("#settings-clock")');
+        return evaluate('document.querySelector("#settings-clock").value');
+      };
+      assert.equal(await menu(),'normal');
+      await evaluate(`(()=>{const el=document.querySelector('#settings-clock');el.value='relaxed';el.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+      await c('Page.reload');await until("document.querySelector('#start')?.onclick!=null");
+      assert.equal(await menu(),'relaxed');
+      assert.ok(await evaluate(`document.querySelector('#settings-language').value==='pt-BR'`));
+      await evaluate(`(()=>{const el=document.querySelector('#settings-clock');el.value='normal';el.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('#close').click();
+        const s=Estado.novo();s.intro=-1;s.tutorial=false;s.clockProgress=.5;Estado.salvar(s);
+        document.querySelector('#start').click();})()`);
+      await sleep(650);
+      await c('Input.dispatchKeyEvent',{type:'keyDown',key:'m',code:'KeyM'});
+      await c('Input.dispatchKeyEvent',{type:'keyUp',key:'m',code:'KeyM'});
+      await evaluate(`[...document.querySelectorAll('#panelBody button')].find(b=>b.innerText.split('\\n')[0]==='Pesca').click()`);
+      const cast=`[...document.querySelectorAll('#panelBody button')].find(b=>b.innerText.startsWith('Lançar a linha'))`;
+      await until('!!'+cast,400);
+      await sleep(150);
+      const read=()=>evaluate('document.querySelector("#time").innerText');
+      const time=await read();
+      await sleep(1100);assert.equal(await read(),time);
+      for(let i=0;i<5&&await read()===time;i++){
+        await evaluate(cast+'.click()');await sleep(2600);
+        await evaluate(`[...document.querySelectorAll('#panelBody button')].find(b=>b.innerText.startsWith('Recolher a linha')).click()`);
+      }
+      assert.notEqual(await read(),time);assert.deepEqual(errors,[]);
+      console.log('PASS · ritmo, persistência e relógio de pesca',time,await read());return;
+    }
+    if(process.argv.includes('--dia-real')){
+      await require('./dia-real.cjs')({base,c,evaluate,sleep,errors});return;
+    }
+    if(process.argv.includes('--jornada-sono')){
+      const source=fs.readFileSync(path.join(base,'mundo.js'),'utf8')
+        .replace('interact,effect,focus,walkTo,steer,walkDuringTalk,stop','update,interact,effect,focus,walkTo,steer,walkDuringTalk,stop');
+      await evaluate(source);
+      const play=fs.readFileSync(path.join(__dirname,'jornada-sono.js'),'utf8');
+      const report=[];
+      for(const [waits,limit] of [[[0,10,13,15,0],35],[[0,9,11,13,16,0],55],...[0,14,16,18].map(h=>[[h],35])]){
+        const r=await evaluate(play+'('+JSON.stringify(waits)+','+limit+',713)');
+        report.push(r);
+        for(const [i,row] of r.log.entries()){
+          if(row.label!=='acordar')continue;
+          const bed=r.log[i-1],minutes=(row.day-bed.day)*1440+row.time-bed.time;
+          assert.ok([480,540,600].includes(minutes),JSON.stringify({bed,row}));
+          assert.equal(row.awake,0);assert.equal(row.reduction,0);
+        }
+        console.log(waits,r.log.filter(x=>['bed','KO','acordar'].includes(x.label))
+          .map(x=>[x.label,x.time,x.awake,x.hp,x.limit,x.kills,x.extracted].join(' ')));
+      }
+      const dir=path.join(base,'..','Library','sono');fs.mkdirSync(dir,{recursive:true});
+      assert.equal(new Set(report.map(r=>r.initial.adv.world)).size,1);
+      fs.writeFileSync(path.join(dir,'jornada.json'),JSON.stringify(report,null,2));
+      assert.deepEqual(errors,[]);return;
+    }
+    if(process.argv.includes('--mapa-pad')){
+      const frames=()=>evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
+      const press=async(i,on)=>{await evaluate('pad.buttons['+i+'].pressed='+on);await frames()};
+      const click=async selector=>{await evaluate('document.querySelector('+JSON.stringify(selector)+').click()');await frames()};
+      const read=()=>evaluate('Estado.lerExtra("controles-v1",{}).bind');
+      const open=()=>click('#title [data-panel="controls"]');
+      const shot=async name=>{
+        const dir=path.join(base,'..','Library','hitboxes');fs.mkdirSync(dir,{recursive:true});
+        const {data}=await c('Page.captureScreenshot',{format:'png'});
+        fs.writeFileSync(path.join(dir,name+'.png'),Buffer.from(data,'base64'));
+      };
+      await evaluate(`window.pad={index:0,connected:true,id:'Xbox 360',axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))};
+        Object.defineProperty(navigator,'getGamepads',{value:()=>[pad]});true`);
+      await open();await shot('mapa-pad');
+      await press(0,true);await frames();
+      assert.ok(await evaluate('!!document.querySelector(".listening")'));
+      await press(0,false);
+      const first=await evaluate('document.querySelector(".chosen").dataset.action');
+      await press(1,true);await press(1,false);
+      assert.equal((await read())[1],first);
+      assert.equal(await evaluate('document.querySelector("#shade").hidden'),false);
+      await click('.pad-restore');
+      await click('[data-action="b"]');await press(2,true);await press(2,false);
+      assert.deepEqual((await read()).slice(0,4),['a','x','b','y']);
+      await click('[data-action="y"]');
+      await c('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'});
+      assert.ok(await evaluate('!document.querySelector(".listening")&&!document.querySelector("#shade").hidden'));
+      await click('[data-action="y"]');await evaluate('pad.connected=false');await frames();
+      assert.ok(await evaluate('!document.querySelector(".listening")'));
+      await c('Page.reload');await until("document.querySelector('#start')?.onclick!=null");await open();
+      assert.equal(await evaluate('document.querySelector(\'[data-action="b"] kbd\').textContent'),'X');
+      await click('[data-action="b"]');await click('.pin[data-pin="1"]');
+      assert.deepEqual((await read()).slice(0,4),['a','b','x','y']);
+      await viewport(390,844);await frames();await shot('mapa-pad-mobile');
+      assert.ok(await evaluate('document.querySelector("#panelBody").scrollWidth<=document.querySelector("#panelBody").clientWidth+1'));
+      assert.deepEqual(errors,[]);console.log('PASS · captura, troca, cancelamento, desconexão, persistência e toque');return;
+    }
+    if(process.argv.includes('--sono')){
+      const dir=path.join(base,'..','Library','hitboxes');fs.mkdirSync(dir,{recursive:true});
+      for(const hours of [6,14,18]){
+        await evaluate(`(()=>{
+          const s=Estado.novo();s.intro=-1;s.tutorial=false;Estado.tempo(s,${hours});
+          if(!Estado.salvar(s))throw Error('save');
+          document.querySelector('#start').click();
+        })()`);
+        await sleep(800);
+        const meter=await evaluate('document.querySelector("#meter-rest").innerText');
+        assert.ok(meter.includes(hours===6?'8h00':hours===14?'Dormir':'80%'),meter);
+        if(hours===14)assert.doesNotMatch(meter,/recup/i);
+        const shot=await c('Page.captureScreenshot',{format:'png'});
+        fs.writeFileSync(path.join(dir,'sono-'+hours+'.png'),Buffer.from(shot.data,'base64'));
+        if(hours!==18){await c('Page.reload');await until("document.querySelector('#start')?.onclick!=null");}
+      }
+      assert.deepEqual(errors,[]);return;
+    }
+    if(process.argv.includes('--nevoa')){
+      const warning=await evaluate(`(()=>{
+        const s=Estado.novo();s.intro=-1;s.tutorial=false;s.scene='cave';s.level=75;
+        s.adv.world=713;s.adv.floor=99;Aventura.view(s);
+        const msg=Aventura.act(s,'av:down'),warning=Aventura.healingBlock(s);
+        if(!warning||!msg.includes(warning)||!Estado.salvar(s))throw Error(msg);
+        document.querySelector('#start').click();return warning;
+      })()`);
+      await sleep(900);
+      assert.equal(await evaluate("document.querySelector('#toast:not([hidden])')?.textContent"),warning);
+      const dir=path.join(base,'..','Library','hitboxes');
+      fs.mkdirSync(dir,{recursive:true});
+      const shot=await c('Page.captureScreenshot',{format:'png'});
+      fs.writeFileSync(path.join(dir,'nevoa-100.png'),Buffer.from(shot.data,'base64'));
+      assert.deepEqual(errors,[]);console.log(warning);return;
+    }
     if(process.argv.includes('--batalhas')){
       await evaluate(fs.readFileSync(path.join(base,'testes/batalhas-v15.js'),'utf8'));
       const active=process.argv.includes('--v16');for(const depth of active?[20,30,45,50]:[20,30,45,50,60,100]){
@@ -143,6 +272,122 @@ async function main(){
         fs.writeFileSync(file+'.json',JSON.stringify(log,null,2));
         fs.writeFileSync(file+'.png',Buffer.from(png.split(',')[1],'base64'));
       }
+      assert.deepEqual(errors,[]);return;
+    }
+    if(hitboxes){
+      const dir=path.join(base,'..','Library','hitboxes');
+      fs.mkdirSync(dir,{recursive:true});
+      if(long){
+        await evaluate(fs.readFileSync(path.join(base,'testes/corredores-combate.js'),'utf8'));
+        if(process.argv.includes('--vigor')){
+          const tactical=process.argv.includes('--tatico'),fast=process.argv.includes('--rapido');
+          if(fast){
+            // Preserva o movimento, os impactos e a IA a cada 40 ms. Amostra somente a pintura.
+            await evaluate(fs.readFileSync(path.join(base,'mundo.js'),'utf8')
+              .replace('camera=cameraFor(s,dt,now);','if(s.scene==="cave"&&Math.round(s.adv.clock*25)%125!==0)return;camera=cameraFor(s,dt,now);'));
+          }
+          if(process.argv.includes('--humano')){
+            await evaluate('globalThis.reacaoHumana='+require('./reacao-combate.cjs').toString()+';true');
+            const folder=path.join(dir,process.argv.includes('--revisao')?'revisao-100':'',fast?'humano-amostra':'humano-completo');
+            fs.mkdirSync(folder,{recursive:true});
+            const [first,count]=process.argv.find(v=>v.startsWith('--serie='))?.slice(8).split(',').map(Number)||[101,10];
+            const route=process.argv.includes('--duelo')?'duelo':process.argv.includes('--direto')?'isolado':process.argv.includes('--recuar')?'recuar':'puxar',rush=process.argv.includes('--avancar');
+            const guard=process.argv.includes('--guarda'),slow=process.argv.includes('--lento');
+            for(let reaction=first;reaction<first+count;reaction++){
+              const plan={reserve:0,breath:100,margin:0,reaction,slow,guard,rush,exit:process.argv.includes('--escada')};
+              const tag=(plan.exit?'escada-':'')+(route==='duelo'?'chefe-':route==='isolado'?'direto-':route==='recuar'?'recuar-':'')+(rush?'avancar-':'')+(guard?'guarda':'rolar')+(slow?'-lento':'')+'-'+reaction;
+              await evaluate('window.duelo=corredor(100,false,"'+route+'",'+JSON.stringify(plan)+');true');
+              await sleep(280);
+              const {png,result:r}=await evaluate('duelo.run()');
+              fs.writeFileSync(path.join(folder,tag+'.json'),JSON.stringify(r,null,2));
+              fs.writeFileSync(path.join(folder,tag+'.png'),Buffer.from(png.split(',')[1],'base64'));
+              console.log(tag,r.seconds,r.reaction.seen,r.rolls,r.perfect,r.blocks,r.endHp,r.endPhase,r.bossHp,r.kills,r.win);
+              assert.equal(r.healing,0);assert.equal(r.refills,0);assert.equal(r.overlap,0);
+              assert.ok(r.reaction.seen>0&&r.level===75);
+            }
+            assert.deepEqual(errors,[]);return;
+          }
+          const folder=path.join(dir,fast?'vigor-amostra':tactical?'vigor-tatico':process.argv.includes('--antes')?'vigor-antes':'vigor-depois');
+          fs.mkdirSync(folder,{recursive:true});
+          const plans=tactical?[{reserve:32,breath:95,margin:6},{reserve:50,breath:120,margin:0},{reserve:0,breath:100,margin:0}]:[null];
+          for(const [i,plan] of plans.entries())if(!process.argv.includes('--contra')||i===2)for(const profile of process.argv.includes('--fuga')?['escapar']:process.argv.includes('--so-chefe')?['puxar']:tactical?['pesado','duelo','puxar']:['pesado','duelo','puxar','limpeza','recuar']){
+            const tag=profile+(tactical?'-'+i:'');
+            await evaluate('window.duelo=corredor(100,false,"'+profile+'",'+JSON.stringify(plan)+');true');
+            await sleep(450);
+            const {png,result:r}=await evaluate('duelo.run()');
+            fs.writeFileSync(path.join(folder,tag+'.png'),Buffer.from(png.split(',')[1],'base64'));
+            fs.writeFileSync(path.join(folder,tag+'.json'),JSON.stringify(r,null,2));
+            console.log(tag,r.seconds,r.mobs,r.rolls,r.failed,r.stuck,r.hits,r.endHp,r.endPhase,r.bossHp,r.kills,r.win,r.exit);
+            assert.equal(r.healing,0);assert.equal(r.refills,0);assert.equal(r.overlap,0);
+            if(profile==='escapar'){assert.ok(r.exit&&r.endHp>0);assert.equal(r.failed,0);}
+            if(profile==='puxar'&&i===2){assert.ok(r.win?.gate);assert.equal(r.floor,101);}
+          }
+          assert.deepEqual(errors,[]);return;
+        }
+        if(elder){
+          const strategy=['estender','recuar','lich','curva','puxar','isolado'].find(id=>process.argv.includes('--'+id))||'limpeza';
+          const profiles=process.argv.includes('--limpeza')?[strategy]:process.argv.includes('--reconstituir')?['historico']:['medio','pesado','duelo','natural','flanco'];
+          for(const profile of profiles){
+            await evaluate('window.duelo=corredor(100,'+(profile==='historico')+',"'+profile+'");true');
+            await sleep(450);
+            const {png,result}=await evaluate('duelo.run()');
+            const dest=path.join(dir,'anciao-'+profile);
+            fs.writeFileSync(dest+'.png',Buffer.from(png.split(',')[1],'base64'));
+            fs.writeFileSync(dest+'.json',JSON.stringify(result,null,2));
+            console.log(profile,JSON.stringify({...result,stops:result.stops.length}));
+            if(profile!=='historico'){assert.equal(result.refills,0);assert.equal(result.healing,0);}
+            assert.equal(result.overlap,0);
+          }
+          assert.deepEqual(errors,[]);return;
+        }
+        const runs=[];
+        for(const endurance of [false,true])for(const n of [60,80,95,100]){
+          await evaluate('window.duelo=corredor('+n+','+endurance+');true');
+          await sleep(450);
+          const {png,result}=await evaluate('duelo.run()');
+          console.log(JSON.stringify(result));runs.push(result);
+          fs.writeFileSync(path.join(dir,(endurance?'pressao-':'andar-')+n+'.png'),Buffer.from(png.split(',')[1],'base64'));
+          fs.writeFileSync(path.join(dir,'corredores.json'),JSON.stringify(runs,null,2));
+          assert.equal(result.overlap,0);
+          assert.ok(result.hits>0&&result.rolls>0);
+          if(endurance){
+            assert.equal(result.seconds,60);
+            assert.ok(result.dash<23&&result.turns>0);
+          }
+        }
+        assert.deepEqual(errors,[]);return;
+      }
+      await evaluate(fs.readFileSync(path.join(base,'testes/combate-alcance.js'),'utf8'));
+      for(let i=0;i<4;i++){await sleep(400);await evaluate('bancoAlcance.draw()');}
+      if(skirmish){
+        for(const pack of [false,true]){
+          const {png,result}=await evaluate('bancoAlcance.skirmish('+pack+')');
+          fs.writeFileSync(path.join(dir,pack?'cerco.png':'gigante.png'),Buffer.from(png.split(',')[1],'base64'));
+          console.log(result);
+          assert.equal(result.overlaps,0);
+          assert.ok(result.hero>80&&result.mobs>10&&result.enemy<260);
+          assert.ok(result.hp>0&&result.touches>0);
+          assert.equal(result.damage,result.touches*(pack?3:6));
+          if(pack)assert.ok(result.escape>45&&result.attacks>0&&result.touches<=4);
+          else assert.equal(result.touches,1);
+        }
+        const angles=await evaluate('bancoAlcance.contactSheet("sword_steel",false,true)');
+        fs.writeFileSync(path.join(dir,'angulos.png'),Buffer.from(angles.png.split(',')[1],'base64'));
+        assert.equal(angles.log.length,32);
+        assert.deepEqual(angles.log.filter(x=>x.miss?x.damage!==0:!x.damage),[]);
+        assert.deepEqual(errors,[]);return;
+      }
+      for(const id of ['sword_steel','sword_blackstone','dagger_steel','axe_steel','hammer_steel','spear_steel','mace_steel','flail_steel','bow_steel','crossbow_steel','wand_fire','staff_meteoric']){
+        const {png,log}=await evaluate('bancoAlcance.contactSheet("'+id+'")');
+        fs.writeFileSync(path.join(dir,id+'.png'),Buffer.from(png.split(',')[1],'base64'));
+        console.log(id,log.filter(x=>x.damage>0).length,'/',log.length);
+        assert.equal(log.length,48);
+        assert.deepEqual(log.filter(x=>!x.damage),[]);
+      }
+      const boundary=await evaluate('bancoAlcance.contactSheet("sword_steel",true)');
+      fs.writeFileSync(path.join(dir,'limite.png'),Buffer.from(boundary.png.split(',')[1],'base64'));
+      assert.equal(boundary.log.length,24);
+      assert.deepEqual(boundary.log.filter(x=>x.miss?x.damage!==0:!x.damage),[]);
       assert.deepEqual(errors,[]);return;
     }
     if(process.argv.includes('--duelos')){

@@ -1,6 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),D=require('../aventura-dados');
+const P=require('../piso-caverna');
 function arena(id='sword_steel',px=30){
   const s={scene:'cave',day:1,hour:8,gold:100,hp:100,energy:100,mana:100,level:1,xp:0,x:.5,y:.5,bag:{item_ammo_arrow_wood:10}};
   A.init(s);const a=s.adv;a.world=713;a.heading='right';a.right='weapon_'+id;a.durability[a.right]=100;
@@ -10,6 +11,128 @@ function arena(id='sword_steel',px=30){
     terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
   return {s,a,e,f};
 }
+test('o impulso bate na primeira criatura e a rolagem sai pela lateral livre do cerco',()=>{
+  for(const cmd of ['dash','dodge']){
+    const {s,e,f}=arena('sword_steel',23),start={x:s.x,y:s.y};
+    for(const dx of [-23,50,-50,78])f.enemies.push({...e,id:'vizinho'+dx,x:s.x+dx/3072});
+    A.act(s,'av:'+cmd);
+    const dx=(s.x-start.x)*3072,dy=(s.y-start.y)*2048;
+    assert.ok(f.enemies.every(o=>P.separado(s,o)));
+    if(cmd==='dash'){
+      assert.ok(dx>0&&dx<=7.001);assert.equal(dy,0);
+      A.tick(s,.04);assert.equal(s.hp,97);
+    }else{
+      assert.ok(dx>30&&Math.abs(dy)>8);
+      assert.ok(Math.hypot(dx,dy)<=A.dodgeDistance(s)+.001);
+      A.tick(s,.04);assert.equal(s.hp,100);
+    }
+  }
+});
+test('o ângulo manual e a direção livre não giram até um alvo lateral nos oito rumos',t=>{
+  const prior=globalThis.MiraControle;
+  t.after(()=>{if(prior)globalThis.MiraControle=prior;else delete globalThis.MiraControle;});
+  const dirs=['right','downright','down','downleft','left','upleft','up','upright'];
+  for(const [i,dir] of dirs.entries())for(const manual of [false,true]){
+    const angle=i*Math.PI/4;
+    globalThis.MiraControle={vetor:()=>manual?{x:Math.cos(angle),y:Math.sin(angle)}:null};
+    for(const [weapon,r,degrees,hit] of [['spear_steel',60,6,true],['spear_steel',60,19,false],
+      ['dagger_steel',28,28,true],['dagger_steel',28,50,false],['sword_steel',38,50,true],
+      ['sword_steel',38,67,false],['sword_blackstone',44,63,true],['axe_steel',46,70,false],
+      ['hammer_steel',39,20,true],['hammer_steel',39,65,false]]){
+      const {s,a,e}=arena(weapon),theta=angle+degrees*Math.PI/180;
+      a.heading=dir;if(!manual)a.target=null;
+      e.x=s.x+Math.cos(theta)*r/3072;e.y=s.y+Math.sin(theta)*r/2048;
+      const msg=A.act(s,'av:light');A.advanceWeapons(s,1);
+      assert.equal(e.hp<300,hit,[dir,manual,weapon,degrees].join(' '));
+      assert.equal(msg==='Golpe no ar.',!hit);
+    }
+  }
+});
+test('colisão durante avanço da IA respeita guarda, esquiva e imunidade de chegada',()=>{
+  for(const mode of ['normal','block','grace','dodge','stun']){
+    const {s,a,e,f}=arena('sword_steel',18);
+    if(mode==='block')A.act(s,'av:block');
+    if(mode==='grace')a.grace=1;
+    if(mode==='dodge'){a.heading='left';A.act(s,'av:dodge');e.x=s.x+18/3072;}
+    if(mode==='stun')e.postureStun=1;
+    P.move(e,s.x,s.y,f.nodes,[s],null,s);
+    assert.ok(P.separado(s,e));
+    A.tick(s,.02);
+    assert.equal(s.hp,mode==='normal'?97:100,mode);
+  }
+});
+test('um toque por aproximação, sem dano acumulado no cerco nem pulso por tempo',()=>{
+  const {s,e,f}=arena('sword_steel',17);
+  const other={...e,id:'outro',x:s.x-17/3072};f.enemies.push(other);
+  for(let i=0;i<80;i++){
+    e.x=s.x+17/3072;other.x=s.x-17/3072;
+    P.encostar(s,e);P.encostar(s,other);A.tick(s,.025);
+  }
+  assert.equal(s.hp,97);
+  e.x+=50/3072;other.x-=50/3072;A.tick(s,.025);
+  e.x=s.x+17/3072;P.encostar(s,e);A.tick(s,.025);
+  assert.equal(s.hp,94);
+  e.x+=50/3072;A.tick(s,.025);
+  e.x=s.x+17/3072;P.encostar(s,e);A.tick(s,.025);
+  assert.equal(s.hp,94);
+});
+test('a saída apertada desloca só o corpo comum livre e mantém bases separadas',()=>{
+  for(const mode of ['normal','boss','huge','windup','solo']){
+    const {s,e,f}=arena('sword_steel',17),start=s.x;
+    if(mode==='boss')Object.assign(e,{boss:true,x:s.x+23/3072});
+    if(mode==='huge')Object.assign(e,{type:'enemy_lava_bulwark',x:s.x+25/3072});
+    if(mode==='windup')e.pending={at:1};
+    if(mode!=='solo')f.enemies.push({...e,id:'outro',x:s.x-28/3072});
+    const dest={x:s.x+3/3072,y:s.y};
+    assert.equal(P.abrirPassagem(s,dest,f.nodes,f.enemies),mode==='normal',mode);
+    assert.equal(s.x,mode==='normal'?dest.x:start);
+    assert.ok(f.enemies.every(o=>P.separado(o,s)));
+  }
+});
+test('contato no perímetro e erro logo fora dele, por porte e direção',()=>{
+  const sizes={enemy_cave_mite:2,enemy_kobold_scout:4,enemy_construct_sentry:7,
+    enemy_corrupted_bone_knight:11,enemy_lava_bulwark:16,boss_ithryndor:21};
+  for(const [type,r] of Object.entries(sizes))for(const weapon of ['sword_steel','hammer_steel','spear_steel','bow_steel']){
+    for(let i=0;i<8;i++)for(const extra of [0,.01]){
+      const {s,e}=arena(weapon),angle=i*Math.PI/4;
+      const d=A.stats(s).find(x=>x.id==='reach').value+r-(weapon==='bow_steel'?4:0)+extra;
+      Object.assign(e,{type,x:s.x+Math.cos(angle)*d/3072,y:s.y+Math.sin(angle)*d/2048});
+      const label=[type,weapon,i,d].join(' ');
+      assert.equal(A.weaponTargetInReach(s,e.id),!extra,label);
+      assert.equal(A.act(s,'av:light')==='Golpe no ar.',!!extra,label);
+      A.advanceWeapons(s,1);
+      assert.equal(e.hp<300,!extra,label);
+    }
+  }
+});
+test('a mira livre não vira de costas, a seleção explícita pode virar',()=>{
+  for(const marked of [true,false]){
+    const {s,e,a}=arena('sword_steel',-30);
+    if(!marked)a.target=null;
+    assert.equal(A.act(s,'av:light')==='Golpe no ar.',!marked);
+    A.advanceWeapons(s,1);assert.equal(e.hp<300,marked);
+  }
+});
+test('o contato acompanha o corpo que se afasta durante a preparação',()=>{
+  for(const delta of [2,6]){
+    const {s,e}=arena('sword_steel',42.2);
+    A.act(s,'av:light');A.advanceWeapons(s,.05);
+    assert.equal(e.hp,300);e.x+=delta/3072;
+    A.advanceWeapons(s,.2);assert.equal(e.hp<300,delta===2);
+  }
+});
+test('borda lateral do setor, ponta da lança e cabeça do martelo com mira fixa',t=>{
+  const prior=globalThis.MiraControle;
+  t.after(()=>{if(prior)globalThis.MiraControle=prior;else delete globalThis.MiraControle;});
+  globalThis.MiraControle={vetor:()=>({x:1,y:0})};
+  for(const [weapon,x,y,expected] of [['sword_steel',20,31,true],['sword_steel',20,36,false],
+    ['spear_steel',10,7,true],['spear_steel',10,9,false],['hammer_steel',10,21,true],['hammer_steel',10,24,false]]){
+    const {s,e}=arena(weapon,x);e.y+=y/2048;
+    const msg=A.act(s,'av:light');A.advanceWeapons(s,1);
+    assert.equal(e.hp<300,expected,[weapon,x,y].join(' '));
+    assert.equal(msg==='Golpe no ar.',!expected);
+  }
+});
 test('derrubar um vizinho preserva o alvo principal e não duplica o Sifão',()=>{
   const {s,a,e,f}=arena('sword_steel',26);
   const forge=require('../equipamento-jogo');

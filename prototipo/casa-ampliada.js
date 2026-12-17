@@ -143,7 +143,11 @@
    if(owned(v,suite)){
      const next=h.bedId===suite?'ground':suite;
      add('wake:'+next,'Despertar · '+names[next],'Atual · '+names[h.bedId],blocked,()=>{h.bedId=next;return 'Ao acordar · '+names[next];});
-     if(here===suite)add('sleep','Dormir até amanhã','Despertar · '+names[h.bedId],'',()=>village().rest(s));
+     if(here===suite){
+       const early=village().earlyBed(s);
+       if(early)add('sleepNow','Dormir agora','8 a 10 horas de sono','',()=>village().rest(s,true));
+       add('sleep',early?'Dormir até amanhã':'Dormir agora',early?'Deitar às 22h e acordar entre 6h e 8h':'8 a 10 horas de sono','',()=>village().rest(s));
+     }
    }
    for(const id of Object.keys(projects)){
      if(owned(v,id))continue;

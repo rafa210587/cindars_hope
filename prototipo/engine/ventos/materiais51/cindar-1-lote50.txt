@@ -1,0 +1,13 @@
+cabana	peca	Cabana	7	5	A casa do Tecelão
+carta	peca	Correio e diário	10	7	Objetivos e descanso
+bancada	peca	Oficina	12	6
+curral	peca	Curral	4	8
+canteiro	peca	Horta	7	10
+lago	peca	Pesqueiro	12	12
+pinheiro	peca	Lenha	4	12
+pedreira	peca	Pedreira	14	7
+cidade	peca	Cindar’s Hope	11	9
+sul	peca	Vale Sul	7	14
+nogueira	arvore	Nogueira	4	4
+macieira	arvore	Macieira	12	3
+copa	arvore	Carvalho	14	4

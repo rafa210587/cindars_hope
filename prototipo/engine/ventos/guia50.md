@@ -1,0 +1,37 @@
+# Vaalara · Estúdio 50
+
+Abra index.html da pasta principal para escolher entre jogar, editar e comparar as duas versões de Cindar’s Hope. Os jogos são locais. Chrome ou Edge recente é necessário inclusive para os lançadores Windows. Extraia o ZIP antes de abrir os arquivos.
+
+## O que há na entrega
+
+- Estudio.html abre o estúdio sem campanha. Use **Jogo livre** para ligar regiões por passagens. **Rotas em branco** mantém o modo de campanhas postais.
+- Em Cindar e Orla, abra editor.html para alterar a aventura. **Salvar JSON** guarda o projeto editável. **Exportar jogo** produz um HTML independente. O JSON do projeto e as gravações da partida têm finalidades diferentes.
+- Para experimentar uma partida avançada, inicie Cindar, abra **Menu**, use **Importar partida** e escolha **Antes da escolha.json** na pasta principal. Use um espaço livre para preservar a partida em curso. Vá até Padre Corvus e escolha Conversar e negociar. No fim da lista estão as três opções. Reimporte a gravação para experimentar outro destino.
+- Para criar sua própria partida, escolha um dos três espaços no título. O salvamento é local ao navegador. Em Menu use Exportar partida para levar uma cópia. O formato desta edição difere do formato de save do protótipo original.
+
+## Cindar’s Hope
+
+Na fazenda, o menu **Caminhar até…** percorre caminhos reais. Também é possível clicar no cenário ou usar WASD e setas. Entre na cabana e clique em Cama. Vá à Horta para usar o painel de cultivo, profissões e combate. O painel Explorar oferece o cultivo por sementes do catálogo. Os estoques do RPG e da campanha ficam separados, com exibição conjunta em Mochila.
+
+Viaje pela placa Cindar’s Hope. Procure Padre Corvus, converse e use a opção de missão. As escolhas abrem novos nós de diálogo. Cumprimente moradores em dias diferentes para ganhar afinidade. As mercadorias aparecem junto às opções do comerciante. Missões sem interlocutor são entregues pelo Correio e diário da fazenda.
+
+A partir do Vale Sul, procure Galeria da caverna e selecione Descer às galerias. O painel tático tem extração, ataque e navegação. Selecione o alvo no mapa ou use o botão para escolher o mais próximo. Derrote os guardiões antes de avançar. Sair recupera a vida e mantém o estado dos andares. O painel de combate em tempo real é outra atividade.
+
+## Orla de Cristal
+
+Carregue a ampola. Cada passo aceito move o relógio do evento. Ao terceiro, a nota sai da lista e acende a luz. Visite a guardiã para experimentar a arena. Aprenda Brasa e lance a magia duas vezes, esperando a recarga. Na torre, toque o acorde. O objetivo da história pode ser atingido sem a batalha.
+
+## Oficina
+
+1. Em História, escolha título, código próprio e modo de gravação. Em Ilhas, defina as dimensões e pinte a planta. Em Peças, marque a entrada, defina nomes e coloque os atores.
+2. Em Regiões, conecte duas peças de mapas diferentes. Defina edifícios com lotes livres e porta acessível. Em Edifícios, ajuste telhado, anexos, andares e mobiliário. Física pinta terreno, colisão e zonas. Clima controla estações, hora, Lua, partículas e luzes.
+3. Sprites cria desenhos e quadros. Esqueleto permite montar anatomias e ajustar juntas, direções, gestos e camadas. Em Imagens, importe retratos e folhas pelo código do ator. Atlas aceita páginas e recortes posicionados no mundo.
+4. Em Vida, edite os registros individualmente ou por planilha, usando a ordem exibida para as colunas. As respostas ligam uma fala de origem a um destino. A primeira fala inicia a conversa. A ordem da tabela de campanha define a sequência dos objetivos. Em Rotinas, configure os horários e desenhe os percursos.
+5. RPG configura classes, talentos, equipamentos, inimigos, luta, profissões e fazenda. Vincule cada serviço a uma peça. Cavernas configura entrada, semente e profundidade. Os andares já visitados permanecem na mesma expedição.
+6. Em Blocos, crie funções e eventos com nomes distintos. Chamar função usa o nome exato. Emitir evento aciona todos os ouvintes desse nome. Agendar evento espera uma quantidade de passos. Uma lista armazena números na ordem de entrada. Mudar estado e Se estado usam o nome da mesma máquina. Abra Orla e estude os quatro fluxos.
+7. Em Interface, monte as telas, associe atalhos e arraste componentes. Em Efeitos, configure uma sequência com disparo, música, texto, quadro e partículas. Abra Diagnóstico para percorrer ações em cópia, inspecionar variáveis, conferir o replay e baixar o relatório. O simulador não opera todos os diálogos especializados.
+8. Verifique e teste antes de publicar. Ao mudar regras ou conteúdo de campanha, mantenha cópia do projeto e da gravação anteriores. A assinatura das regras protege contra a retomada em uma campanha incompatível.
+
+## Alcance das provas
+
+O projeto de Cindar é uma adaptação jogável. O original usa composição e controles próprios. A grade exterior, os edifícios e a câmera, os sistemas de luta, as regras de progressão, a economia, os inventários, os menus, o áudio e os saves têm diferenças. Os testes dos desfechos comprovam a possibilidade de percorrer este projeto. Não comprovam equivalência integral nem compatibilidade Unity.

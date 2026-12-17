@@ -125,7 +125,16 @@
     return count;
   }
   const maxHP = a=>100+Math.round(10*pendant(a,'senya'))+5*invested(a,'constitution')+(a.meals?.hpMax?.value||0)+Math.round(100*(a.meals?.feast?.value||0))+5*(a.ranks.survival_hard_skin||0);
-  const maxEnergy = a=>100+Math.round(10*pendant(a,'maré'))+2*invested(a,'breath')+(a.meals?.energyMax?.value||0)+Math.round(100*(a.meals?.feast?.value||0))+10*(a.ranks.survival_cave_lungs||0);
+  const restedEnergy = a=>100+Math.round(10*pendant(a,'maré'))+2*invested(a,'breath')+(a.meals?.energyMax?.value||0)+Math.round(100*(a.meals?.feast?.value||0))+10*(a.ranks.survival_cave_lungs||0);
+  const wakingDay=14;
+  const overtime=a=>Math.max(0,Math.floor((a?.awakeHours||0)+1e-8)-wakingDay);
+  const recoveryFactor=a=>Math.max(0,5-overtime(a))/5;
+  const maxEnergy=a=>Math.max(20,restedEnergy(a)-20*overtime(a));
+  function sleepStatus(s){
+    const a=s.adv,awake=a.awakeHours||0;
+    return {awake,remaining:Math.max(0,wakingDay-awake),limit:wakingDay,extra:overtime(a),
+      lost:restedEnergy(a)-maxEnergy(a),reduction:Math.round(100*(1-recoveryFactor(a)))};
+  }
   const maxMana=a=>100+Math.round(10*pendant(a,'nyx'))+4*invested(a,'willpower')+(a.meals?.manaMax?.value||0)+Math.round(100*(a.meals?.feast?.value||0))+10*(a.ranks.magic_mana_well||0);
   const limits=s=>({hp:maxHP(s.adv),energy:maxEnergy(s.adv),mana:maxMana(s.adv)});
   function clampVitals(s){
@@ -198,10 +207,17 @@
   const sequenciaEsquiva=a=>a.fadigaEsquiva?.ate>a.clock&&a.fadigaEsquiva.andar===a.floor&&a.fadigaEsquiva.run===a.run?a.fadigaEsquiva.acumulos:0;
   const dodgeCost=s=>{
     const sequencia=s.scene==='cave'&&!s.adv.festivalMatch?sequenciaEsquiva(s.adv):0;
-    return Math.max(1,6*staminaCost(s.adv)*(retreating(s)?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)])*(1+.25*sequencia));
+    return Math.max(1,D.mobilityStamina.roll*staminaCost(s.adv)*(retreating(s)?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)])*(1+.25*sequencia));
   };
-  const healingReceived=(s,n)=>Math.round(n*(1+modifier(s,'HealingReceivedPercent')));
-  const healPlayer=(s,n)=>{s.hp=Math.min(maxHP(s.adv),s.hp+healingReceived(s,n));};
+  const healingSealed=s=>s.scene==='cave'&&s.adv?.floor===100&&!s.adv.festivalMatch;
+  const healingBlock=s=>healingSealed(s)?trainText(
+    'A névoa do andar 100 bloqueia poções de vida e autocura. Só o roubo de vida e a cura dos companheiros restauram seus PV.',
+    'The mist on floor 100 blocks health potions and self-healing. Only life steal and healing from companions restore your HP.'):'';
+  const healingReceived=(s,n,source)=>{
+    if(healingSealed(s)&&source!=='ally'&&source!=='drain')return 0;
+    return Math.round(n*(1+modifier(s,'HealingReceivedPercent'))*recoveryFactor(s.adv));
+  };
+  const healPlayer=(s,n,source)=>{s.hp=Math.min(maxHP(s.adv),s.hp+healingReceived(s,n,source));};
   const wandProfiles={
     weapon_wand_simple:{spell:'arcane_projectile',mana:4,damage:10,charges:20},
     weapon_wand_fire:{spell:'spell_fireball',mana:5,damage:12,charges:15},
@@ -463,6 +479,7 @@
       const a=s.adv;
       if(!checkedLoadouts.has(a)){
         checkedLoadouts.add(a);
+        if(!Number.isFinite(a.awakeHours)||a.awakeHours<0)a.awakeHours=0;
         a.pick??=1;
         if(!Number.isInteger(a.deepestXpFloor)){
           // No save anterior só os marcos e snapshots comprovam a profundidade atingida.
@@ -491,7 +508,7 @@
       }
       return;
     }
-    s.adv = {world:Math.floor(Math.random()*2147483647),run:1,floor:1,visited:{},checkpoints:[1],clock:0,
+    s.adv = {world:Math.floor(Math.random()*2147483647),run:1,floor:1,visited:{},checkpoints:[1],clock:0,awakeHours:0,
       target:null,dead:false,corpse:null,barrier:0,grace:0,guard:0,effect:null,seen:{},kills:{},deepestXpFloor:0,
       right:'weapon_sword_iron',left:null,durability:{weapon_sword_iron:100,weapon_staff_apprentice:100},
       pick:1,points:0,awarded:Math.floor(s.level/2),ranks:{},slots:[null,null,null,null],tree:'melee',selected:null,
@@ -815,6 +832,26 @@
   }
   const creatureScale=globalThis.EscalaCriaturas||require('./escala-criaturas.js');
   const radiusFor=e=>Math.min(23,Math.max(11,creatureScale.altura(e.type)*.34));
+  // Uma colisão por aproximação do grupo. A folga de saída evita pulsos na borda.
+  const bodyContacts=new WeakMap();
+  function touchDamage(s,active){
+    const a=s.adv;
+    const contacts=caveFloor.contatos(s);
+    if(a.festivalMatch||ritualHere(s))return;
+    const state=bodyContacts.get(a);
+    if(state.inside)state.inside=active.some(e=>e.hp>0&&!caveFloor.separado(s,e,7));
+    if(!contacts||state.inside)return;
+    const enemy=active.find(e=>contacts.has(e)&&e.hp>0&&!e.sealed&&!e.illusion&&sight(s,s,e));
+    if(!enemy)return;
+    state.inside=true;
+    if(a.clock<state.ready||a.grace>a.clock||enemy.postureStun>a.clock||
+       enemy.recoverUntil>a.clock||enemy.landedUntil>a.clock||enemy.chargeMissUntil>a.clock)return;
+    state.ready=a.clock+1.2;
+    const outcome={art:'bodyContact',touch:true};
+    const [width]=caveFloor.baseDoCorpo(enemy);
+    const amount=suffer(s,width>=14?6:width>=12?4:3,'physical',enemy,outcome);
+    if(amount)visual(s,'impact',enemy,s,{...outcome,amount,creature:enemy.type,element:'physical'});
+  }
   function moveOnFloor(s,body,x,y,approach){
     const floor=floorState(s),others=floor.enemies.filter(e=>e!==body&&e.hp>0&&!e.sealed);
     if(body!==s&&s.hp>0)others.push(s);
@@ -825,27 +862,71 @@
       const gap=((x-o.x)*caveWidth)**2+((y-o.y)*caveHeight)**2;
       return gap>=(radiusFor(body)+radiusFor(o))**2||gap>=((px-o.x)*caveWidth)**2+((py-o.y)*caveHeight)**2;
     }):null;
-    caveFloor.move(body,x,y,floor.nodes,others,space);
+    caveFloor.move(body,x,y,floor.nodes,others,space,body===s?null:s);
   }
-  function dodgeOnFloor(s,axis,distance,canBreak=false){
+  function dashOnFloor(s,axis,distance){
+    const f=floorState(s),enemies=living(s),steps=Math.ceil(distance/2);
+    const dx=axis.x*distance/(steps*caveWidth),dy=axis.y*distance/(steps*caveHeight);
+    for(let i=0;i<steps;i++){
+      const p={x:s.x+dx,y:s.y+dy};
+      if(!caveFloor.clear(p.x,p.y,f.nodes))break;
+      const body=enemies.find(e=>!caveFloor.separado(p,e));
+      if(body){caveFloor.encostar(s,body);break;}
+      s.x=p.x;s.y=p.y;
+    }
+  }
+  function escapeAxis(s,axis,distance,nodes,enemies){
+    const near=enemies.filter(e=>dist(e,s)*1280<distance+30);
+    if(near.length<2)return axis;
+    const steps=Math.ceil(distance/2);
+    let best=axis,progress=0,blockedByBody=false,travel=0;
+    for(const degrees of [0,15,-15,30,-30,45,-45,60,-60,75,-75,90,-90,105,-105]){
+      // Na pinça entre parede e chefe, admitir 15° de recuo só sem saída útil.
+      if(Math.abs(degrees)>90&&(!blockedByBody||travel>=8))break;
+      const angle=degrees*Math.PI/180,c=Math.cos(angle),sn=Math.sin(angle);
+      const dir={x:axis.x*c-axis.y*sn,y:axis.x*sn+axis.y*c};
+      let free=0,crossed=false;
+      for(let i=1;i<=steps;i++){
+        const d=i*distance/steps,p={x:s.x+dir.x*d/caveWidth,y:s.y+dir.y*d/caveHeight};
+        if(!caveFloor.clear(p.x,p.y,nodes)){
+          if(!degrees&&!crossed)return axis;
+          break;
+        }
+        if(near.every(e=>caveFloor.separado(p,e)))free=d;
+        else crossed=true;
+      }
+      if(!degrees)blockedByBody=crossed;
+      if(!degrees&&free>=distance*.5)return axis;
+      const score=free*(.25+.75*Math.max(0,c));
+      if(score>progress){best=degrees?dir:axis;progress=score;travel=free;}
+    }
+    return best;
+  }
+  function dodgeOnFloor(s,axis,distance,rolling=false){
     const f=floorState(s),enemies=f.enemies.filter(e=>e.hp>0&&!e.sealed);
-    const blockers=enemies.filter(e=>e.boss||D.enemies[e.type]?.mini);
+    // Só a rolagem atravessa também chefes. Passos de feitiço mantêm o bloqueio.
+    const blockers=rolling?[]:enemies.filter(e=>e.boss||D.enemies[e.type]?.mini);
+    let breakables=rolling?destructibles(s):null;
+    const requested=axis;
+    if(rolling)axis=escapeAxis(s,axis,distance,f.nodes,enemies);
     const probe={x:s.x,y:s.y},steps=Math.max(1,Math.ceil(distance/2));
     const dx=axis.x*distance/(steps*caveWidth),dy=axis.y*distance/(steps*caveHeight);
-    // A esquiva pode passar por uma sola comum, mas só termina em piso livre.
+    // A rolagem atravessa corpos, mas só termina em piso livre.
     for(let i=0;i<steps;i++){
-      if(canBreak){
+      if(breakables?.length){
         const x=probe.x+dx,y=probe.y+dy;
-        const box=canBreak.find(p=>p.hp&&(((p.x-x)*caveWidth)/25)**2+(((p.y-y)*caveHeight-4)/13)**2<=1&&sight(s,probe,p));
+        const box=breakables.find(p=>p.hp&&(((p.x-x)*caveWidth)/25)**2+(((p.y-y)*caveHeight-4)/13)**2<=1&&sight(s,probe,p));
         if(box){
           damageBreakable(s,box,box.hp);
-          canBreak=false;
-          s.hp=Math.max(0,s.hp-2);
-          visual(s,'impact',box,s,{amount:2,art:'debris',element:'physical'});
-          if(!s.hp){death(s);return;}
+          breakables=null;
         }
       }
-      caveFloor.move(probe,probe.x+dx,probe.y+dy,f.nodes,blockers);
+      if(axis!==requested){
+        // Repetir a diagonal escolhida sem o deslizamento por eixo da caminhada.
+        const p={x:probe.x+dx,y:probe.y+dy};
+        if(!caveFloor.clear(p.x,p.y,f.nodes))break;
+        probe.x=p.x;probe.y=p.y;
+      }else caveFloor.move(probe,probe.x+dx,probe.y+dy,f.nodes,blockers);
       if(enemies.every(e=>caveFloor.separado(probe,e))){s.x=probe.x;s.y=probe.y;}
     }
   }
@@ -1129,8 +1210,9 @@
   const dodgeWindows=new WeakMap();
   function rewardDodge(s,at){
     const a=s.adv,r=dodgeWindows.get(a);
-    if(!r||r.until||at<r.start||at>r.start+.15+1e-8||r.key!==lunarEncounterKey(s))return;
+    if(!r||r.until||at<r.start||at>r.start+D.rollTiming.perfect+1e-8||r.key!==lunarEncounterKey(s))return;
     r.until=a.clock+.8;
+    s.energy=Math.min(maxEnergy(a),s.energy+Math.min(D.mobilityStamina.perfectRefund,r.cost/2));
     visual(s,'block',s,s,{perfectDodge:true});
   }
   function reactionReady(s){
@@ -1149,7 +1231,11 @@
     // fome, armadilhas, efeitos periódicos ou dano de duelos da aldeia.
     if(enemyAttack?.level&&s.scene==='cave'&&!a.festivalMatch){
       const depth=num((enemyAttack.level-20)/80,0,1);
-      const pressure=enemyAttack.elderPhase?1.8:enemyAttack.boss?.40:.32;
+      // A garra e a cauda já incluem potência do andar e da fase. Reservar
+      // a amplificação do Ancião para o sopro, o bote e os demais especiais.
+      const elderStrike=enemyAttack.elderPhase&&
+        (outcome?.art==='action_draconic_elder_melee'||outcome?.art==='action_draconic_void_wyrm_tail_swipe');
+      const pressure=elderStrike ? .30 : enemyAttack.elderPhase ? 1.8 : enemyAttack.boss ? .40 : .32;
       damage=Math.round(damage*(1+depth*pressure));
     }
     const protegido=!!a.spellBarrier;
@@ -1176,7 +1262,7 @@
     const absorcao=golpeChefe?damage*protecao/(18+protecao)+.245*protecao:protecao;
     damage-=absorcao;
     if(enemyAttack&&s.scene==='cave'&&!a.festivalMatch&&tactics.parado?.(a)&&!enemyAttack.boss&&
-       !protegido&&!enemyAttack.grazing&&D.enemies[enemyAttack.type||enemyAttack.creature]&&
+       !protegido&&!enemyAttack.grazing&&!outcome?.touch&&D.enemies[enemyAttack.type||enemyAttack.creature]&&
        !D.enemies[enemyAttack.type||enemyAttack.creature].mini&&incoming>0){
       // Um golpe comum não vira só 1 PV por causa da defesa plana. Manter a vantagem
       // de voltar a andares fáceis e não amplificar restos de barreiras ou raspões.
@@ -1187,6 +1273,10 @@
       damage=Math.max(damage,a.floor<5?Math.min(incoming*1.35,minimo):minimo);
     }
     if(!element||element==='physical')damage*=1-(armorProfile(s).resist||0);
+    if(s.scene==='cave'&&a.floor===100&&!a.festivalMatch&&enemyAttack&&!enemyAttack.boss){
+      const mob=D.enemies[enemyAttack.type||enemyAttack.creature];
+      if(mob&&!mob.boss&&!mob.mini)damage*=D.elderBalance.commonDamage;
+    }
     damage=Math.max(1,Math.round(damage*(1+mark(s,'DamageDealtAndTakenPercent'))));
     if(guardActive(s)&&(!enemyAttack||facingAttack(s,source))){
       if(outcome)outcome.guarded=true;
@@ -1242,6 +1332,10 @@
       a.lastDefeat={floor:a.floor,source:move?.name||D.enemies[species]?.name||'Perigo da caverna',
         damage,absorbed:Math.max(0,Math.round(incoming-damage)),energy:Math.floor(s.energy),
         condition:a.right?Math.ceil(a.durability[a.right]||0):null};
+    }
+    if(enemyAttack&&damage>0&&!outcome?.touch){
+      const contact=bodyContacts.get(a);
+      if(contact)contact.ready=Math.max(contact.ready,a.clock+.45);
     }
     s.hp=Math.max(0,s.hp-damage);
     if(enemyAttack&&(damage>0||shield>0))globalThis.Som?.impacto?.('recebido');
@@ -1491,7 +1585,7 @@
       // Guarda apenas a fração da cura para que golpes rápidos também alimentem o sifão.
       const reduced=swordLeech(directWeapon)&&!didCrit&&attackStyle!==':heavy'&&!guardOpen(a,e);
       const ratio=reduced?build.leech.sword:build.leech.base;
-      const drain=(a.leechCarry||0)+(before-e.hp)*ratio*(1+modifier(s,'HealingReceivedPercent'));
+      const drain=(a.leechCarry||0)+(before-e.hp)*ratio*(1+modifier(s,'HealingReceivedPercent'))*recoveryFactor(a);
       s.hp=Math.min(maxHP(a),s.hp+Math.floor(drain));a.leechCarry=drain%1;
     }
     if(e.hp>0&&e.hp<before&&e.pending?.id==='doomVerse'&&art!=='periodic'){
@@ -2031,7 +2125,7 @@
     const projectile=(attack.kind===1||attack.kind===2)&&!attack.beamWidth;
     return clock+duration+(projectile?Math.max(0,distance*1280-13)/380:0);
   }
-  function clashesWithPack(other,first,move,step,intervalo){
+  function clashesWithPack(other,first,move,step,intervalo,siege){
     const pending=other.pending;
     const theirFirst=pending?.follow?pending.at:(other.contactAt??pending?.at);
     if(!Number.isFinite(theirFirst))return false;
@@ -2043,7 +2137,8 @@
       // A volta começa no tick que entrega o primeiro corte. Uma marca nova deve
       // comportar também essa quantização, sem deslocar um corte já anunciado.
       const tolerance=i||j||pending?.follow&&theirMove?.sweep?Math.min(.15,step):0;
-      if(Math.abs(oursAt-theirsAt)<(other.boss||D.enemies[other.type]?.mini ? .38:intervalo)+tolerance)return true;
+      const gap=!siege&&(other.boss||D.enemies[other.type]?.mini) ? .38 : intervalo;
+      if(Math.abs(oursAt-theirsAt)<gap+tolerance)return true;
     }
     return false;
   }
@@ -2315,6 +2410,7 @@
         e.recoverUntil=Math.max(e.recoverUntil,a.clock+.72);
         e.next=Math.max(e.next,e.recoverUntil);
       }
+      if(e.elderPhase)e.next=a.clock+(e.next-a.clock)*D.elderBalance.interval;
       if(destination.id==='sparkBreath')e.breathRestUntil=e.recoverUntil;
       if(destination.lanes)e.coreExposed=e.recoverUntil;
       if(destination.id==='action_deep_angler_special'){
@@ -2644,7 +2740,8 @@
       const windup=attack.heavyPower||attack.zone||attack.pullTiles||actId==='artificerOverload'||actId==='heraldLance'||actId==='action_ember_tick_burning_bite'?attack.windup:creatureMotion.prepare(attack,e.boss)/(e.eliteAffix==='Frenzied'?1.3:1);
       // A cada terceiro ataque, uma preparação mais longa pune a esquiva por reflexo.
       const sweepTime=e.elderPhase&&actId==='action_draconic_void_wyrm_tail_swipe' ? .85 : .68;
-      const duration=frontal?Math.max(windup,(e.uses||0)%3===2?1.04:sweepTime):windup;
+      const telegraph=frontal?Math.max(windup,(e.uses||0)%3===2?1.04:sweepTime):windup;
+      const duration=telegraph*(e.elderPhase?D.elderBalance.windup:1);
       if(attack.kind!==4&&attack.kind!==10){
         const contactAt=contactTime(a.clock,duration,distance,attack);
         // Espaçar o primeiro impacto de atacantes distintos antes de anunciar o golpe.
@@ -2652,10 +2749,12 @@
         if(!duel&&group.length>=3){
           const prior=waitingForTurn.get(e);
           const since=prior?.until>=a.clock?prior.since:a.clock;
-          const interval=.52-.14*(tactics.leitura?.(a.floor)??1);
+          // Com o chefe ao alcance, abrir uma janela entre impactos de atacantes distintos.
+          const siege=group.length>=7&&group.some(o=>o.boss&&o.hp>0&&dist(s,o)*1280<=120);
+          const interval=siege ? .65 : .52-.14*(tactics.leitura?.(a.floor)??1);
           const blocked=group.some(other=>{
             if(other===e)return false;
-            if(clashesWithPack(other,contactAt,attack,a.step,interval))return true;
+            if(clashesWithPack(other,contactAt,attack,a.step,interval,siege))return true;
             const turn=waitingForTurn.get(other);
             return turn?.until>=a.clock&&turn.since+1.2<a.clock&&
               (turn.since<since||turn.since===since&&other.id<e.id)&&Math.abs(turn.contact-contactAt)<interval;
@@ -2936,17 +3035,19 @@
     syncPoints(s);
     // O GameTimeTick das três cenas concede pontos inteiros a cada segundo ativo.
     if(Math.floor(a.clock+1e-8)>previousSecond&&s.mana<maxMana(a)){
-      const earned=(a.manaCarry||0)+manaRegen(a),whole=Math.floor(earned+1e-8);
+      const earned=(a.manaCarry||0)+manaRegen(a)*recoveryFactor(a),whole=Math.floor(earned+1e-8);
       a.manaCarry=Math.max(0,earned-whole);
       s.mana=Math.min(maxMana(a),s.mana+whole);
     }
     if(s.scene!=='cave'){
+      bodyContacts.delete(a);
       const activeSeconds=num(a.clock-(a.surfaceVigorReady||0),0,dt);
       s.energy=Math.min(maxEnergy(a),s.energy+activeSeconds*surfaceVigorRegen(s));
       return '';
     }
-    crisis(s);if(crisisRank(s)===3)s.hp=Math.min(maxHP(a),s.hp+dt);
+    crisis(s);if(crisisRank(s)===3&&!healingSealed(s))s.hp=Math.min(maxHP(a),s.hp+dt*recoveryFactor(a));
     const f=floorState(s);
+    if(bodyContacts.get(a)?.floor!==f)bodyContacts.set(a,{floor:f,inside:false,ready:0});
     caveMerchant.caminhar?.(s,f,dt,caveFloor);
     const guardSeconds=heldGuards.has(s)?dt:num((a.guard||0)-(a.clock-dt),0,dt);
     if(guardSeconds>0){
@@ -2954,7 +3055,8 @@
       a.surfaceVigorReady=a.clock+D.surfaceStamina.delay;
       if(!s.energy)endGuard(s);
     }
-    recoverVigor(s,dt-guardSeconds);
+    const sinceRoll=num(a.clock-(a.rollVigorReady||0),0,dt);
+    recoverVigor(s,Math.min(sinceRoll,dt-guardSeconds));
     a.step=dt;const triggered=stepTrap(s);
     if(a.dead)return triggered;
     volatileBlasts(s,f,dt);
@@ -2978,7 +3080,7 @@
         heal:fraction=>{
           const cap=maxHP(a);
           if(s.hp>cap*.6)return false;
-          healPlayer(s,Math.round(cap*fraction));return true;
+          healPlayer(s,Math.round(cap*fraction),'ally');return true;
         },
         hit:(m,e,id,focus)=>{
           if(e.markedUntil>a.clock&&grim.rank(a,'D22')){e.markedUntil+=.3*grim.rank(a,'D22');passive(s,'D22');}
@@ -3040,6 +3142,8 @@
       if(a.dead)break;
       reveal(s,e);report=encounter(s,f,e,group)||report;
     }
+    if(dt>0&&!a.dead)touchDamage(s,active);
+    if(a.dead)return 'Você caiu. Escolha como retornar.';
     // O orçamento de IA limita quem procura ou ataca, não a duração de um efeito já aplicado.
     if(!a.dead)for(const e of f.enemies){
       if(e.hp<=0||e.sealed)continue;
@@ -3054,7 +3158,10 @@
       }
       if(!Object.keys(states).length)delete e.periodic;
     }
-    if(inCamp(s)&&!active.length){s.hp=Math.min(maxHP(a),s.hp+dt);s.energy=Math.min(maxEnergy(a),s.energy+2*(dt-guardSeconds));}
+    if(inCamp(s)&&!active.length){
+      if(!healingSealed(s))s.hp=Math.min(maxHP(a),s.hp+dt*recoveryFactor(a));
+      s.energy=Math.min(maxEnergy(a),s.energy+2*(dt-guardSeconds));
+    }
     if(dt>0&&!a.dead){
       patrolPacks(s,f,active,dt);
       for(const [i,e] of active.entries()){
@@ -3149,7 +3256,7 @@
     }
     const lockedCheckpoint=bossCheckpointFloors.has(floor)&&f.enemies.some(e=>e.boss&&e.hp>0);
     if(!lockedCheckpoint&&(floor%5===0||floor===101)&&!a.checkpoints.includes(floor))a.checkpoints.push(floor);
-    return 'Andar '+floor+' · '+bands[currentBand(a)][1]+(discoveryXp?' · +'+discoveryXp+' XP':'')+(newOre?' · +1 minério de têmpera':'');
+    return 'Andar '+floor+' · '+bands[currentBand(a)][1]+(discoveryXp?' · +'+discoveryXp+' XP':'')+(newOre?' · +1 minério de têmpera':'')+(healingSealed(s)?' · '+healingBlock(s):'');
   }
   function treeSpent(a,tree){return entries(a.ranks).reduce((n,[id,r])=>n+(D.nodes[id]?.tree===tree?r:0),0);}
   const tierSpend=[0,5,11,18,26];
@@ -3446,7 +3553,7 @@
     const heavyWeapon=/^weapon_(axe|hammer|mace)_/.test(id)||id==='weapon_sword_blackstone';
     const efficiency=heavyWeapon?1-training(a,'strength')*build.heavySaving:1;
     const energy=Math.max(1,Math.round(baseEnergy*staminaCost(a)*efficiency));
-    // Distância entre centros em blocos. A espada de mithril tem cinco pixels extras no desenho.
+    // Alcance nominal. O contato com a criatura também considera o porte dela.
     const reachTiles=id==='weapon_sword_mithril'?1.45:profile?profile[3]:D.unarmed.range;
     let range=reachTiles*caveTilePixels/1280;
     if(ranged)range=(range+.5*caveTilePixels/1280*(a.ranks.ranged_long_sight||0))*(1+lunarBonus[lunarRank(s,'alihana')]);
@@ -3508,7 +3615,7 @@
     add('Vitais','mana','Mana máxima',maxMana(a));
     add('Magia','focusPierce','Penetração da defesa de profundidade',magicFocus(a)?Math.round(build.focusPierce*100):0,'%');
     add('Magia','focusOpening','Magia com guarda de chefe aberta (máx.)',magicFocus(a)?Math.round(build.focusOpening*100):0,'%');
-    add('Vitais','manaRegen','Recuperação de mana',manaRegen(a),'/s');
+    add('Vitais','manaRegen','Recuperação de mana',manaRegen(a)*recoveryFactor(a),'/s');
     add('Vitais','energy','Vigor máximo',maxEnergy(a));
     add('Vitais','vigorRegen','Recuperação de vigor na caverna',vigorRegen(s),'/s');
     add('Vitais','surfaceVigorRegen','Recuperação de vigor na superfície',surfaceVigorRegen(s),'/s');
@@ -3543,14 +3650,29 @@
     }
     return rows;
   }
+  // Raios no plano dos pés, em pixels da caverna. Independem da colisão de circulação.
+  const bodyRadii={size_tiny:2,size_small:4,size_medium:7,size_large:11,size_huge:16,size_boss:21};
+  const bodyRadius=e=>bodyRadii[D.enemies[e.type]?.size]??(e.boss?16:7);
+  const contactEpsilon=1e-7;
+  // O alcance de voo já inclui o raio de 8 px da presa pequena de referência.
+  const flightRadius=e=>bodyRadius(e)+4;
+  const weaponLimit=(reach,e,flight)=>reach+(flight?flightRadius(e)-8:bodyRadius(e))+contactEpsilon;
+  const shoots=id=>!!timings[weaponFamily(id)]?.[2];
   function weaponTargetInReach(s,id){
     if(s.scene!=='cave'||s.adv.dead)return false;
     const e=living(s).find(e=>e.id===id);
-    return !!e&&!neutral(s,e)&&dist(s,e)<=strike(s).range&&sight(s,s,e);
+    if(!e||neutral(s,e))return false;
+    const atk=strike(s);
+    return dist(s,e)*1280<=weaponLimit(atk.range*1280,e,shoots(atk.id))&&sight(s,s,e);
   }
-  function contact(s,range){
-    const near=living(s).filter(e=>!neutral(s,e)&&dist(s,e)<=range);
+  function contact(s,range,weaponId){
+    const flight=weaponId&&shoots(weaponId);
     const mira=globalThis.MiraControle?.vetor?.(s);
+    // Sem trava explícita, o ataque físico conserva o eixo da entrada.
+    // O setor, a ponta ou a cabeça da arma selecionam os corpos no impacto.
+    if(weaponId&&!flight&&(mira||s.adv.heading&&!s.adv.target))return;
+    const near=living(s).filter(e=>!neutral(s,e)&&(weaponId?
+      dist(s,e)*1280<=weaponLimit(range*1280,e,flight):dist(s,e)<=range));
     if(mira){
       let alvo,melhor=-1;
       for(const e of near){
@@ -3563,7 +3685,11 @@
     }
     const marked=near.find(e=>e.id===s.adv.target);
     if(marked&&sight(s,s,marked))return marked;
-    return near.sort((a,b)=>dist(s,a)-dist(s,b)).find(e=>sight(s,s,e));
+    if(weaponId&&!flight&&s.adv.heading)return;
+    // Um clique explícito pode virar o herói. A assistência livre respeita a frente.
+    const facing=weaponId&&s.adv.heading&&direction(s);
+    return near.sort((a,b)=>dist(s,a)-dist(s,b)).find(e=>
+      (!facing||(e.x-s.x)*caveWidth*facing.x+(e.y-s.y)*caveHeight*facing.y>=-contactEpsilon)&&sight(s,s,e));
   }
   function direction(s){
     const dir=s.adv.heading||'down';
@@ -3589,7 +3715,7 @@
     return [...f.sites,...vessels].filter(p=>p.kind==='breakable'&&p.hp>0);
   }
   function breakableInSwing(s,range,ranged){
-    const axis=direction(s),reach=range*1280;
+    const axis=globalThis.MiraControle?.vetor?.(s)||direction(s),reach=range*1280;
     let nearest=null,best=Infinity;
     for(const site of destructibles(s)){
       const dx=(site.x-s.x)*caveWidth,dy=(site.y-s.y)*caveHeight,along=dx*axis.x+dy*axis.y;
@@ -3693,6 +3819,7 @@
     list.push({...attack,model,axis,ev,delay,speed:speed*ev.flightSpeed||0,travel:0,reach:attack.range*1280,
       origin:speed&&delay===0?{x:s.x,y:s.y}:null,arena:a.festivalMatch?.arena,elapsed:0});
     swings.set(a,list);
+    return list.at(-1);
   }
   // Atualiza apenas a mira durante a preparação. Depois da soltura o eixo é imutável.
   function trackAim(s,q,dt){
@@ -3701,7 +3828,7 @@
     if(!target||!sight(s,s,target))return;
     const dx=(target.x-s.x)*caveWidth,dy=(target.y-s.y)*caveHeight;
     const d=Math.hypot(dx,dy);
-    if(!d||d>q.reach+12)return;
+    if(!d||d>weaponLimit(q.reach,target,true)+12)return;
     const lead=Math.min(.30,d/q.speed);
     const vx=dt&&q.previous?(target.x-q.previous.x)*caveWidth/dt:0;
     const vy=dt&&q.previous?(target.y-q.previous.y)*caveHeight/dt:0;
@@ -3726,9 +3853,11 @@
     if(q.wound>0&&!resistStatus(s,e))e.wounded=a.clock+q.wound;
     const before=e.hp;
     const massive=D.massive(e);
-    const result=hit(s,e,damage*scale,massive&&heavy&&status==='stun'?'':status,false,held,s,0,ammo,true,bonus?.crit||0,null,heavy?':heavy':':light',q.origin,!!bonus);
+    const source=q.speed?q.origin:{...q.origin,contactRadius:bodyRadius(e),
+      sweepAxis:q.intact&&build.sweep[q.model]&&q.model!=='spear'&&q.model!=='hammer'?q.axis:null};
+    const result=hit(s,e,damage*scale,massive&&heavy&&status==='stun'?'':status,false,held,s,0,ammo,true,bonus?.crit||0,null,heavy?':heavy':':light',source,!!bonus);
     if(!q.speed&&e.hp<before&&(heavy||bonus))q.ev.contactHold=bonus?.055:.04;
-    if(bonus?.mana&&e.hp<before)s.mana=Math.min(maxMana(a),s.mana+bonus.mana);
+    if(bonus?.mana&&e.hp<before)s.mana=Math.min(maxMana(a),s.mana+bonus.mana*recoveryFactor(a));
     if(intact&&!ranged&&e.hp<before&&(!massive||heavy||bonus)){
       const force=q.model==='hammer'?1.35:q.model==='axe'?1.14:q.model==='mace'?.85:1;
       const weight=heldSeconds>=1.5?2.35:heldSeconds>=.9?2:heavy?1.8:1;
@@ -3736,6 +3865,21 @@
       hitPosture(a,e,D.weapons[held].damage*weight*force*leverage*(bonus?.posture||1)*(massive?.25:1)*(1+training(a,'strength')*build.posture));
     }
     return result;
+  }
+  function touchesSweep(q,along,side,angle,half,radius){
+    const reach=q.reach;
+    if(q.model==='spear'){
+      const tip=q.heavy?6:4;
+      return Math.hypot(Math.max(0,along-(reach-tip)),side)<=tip+radius;
+    }
+    if(q.model==='hammer'){
+      const head=reach*(q.heavy?.57:.5);
+      return Math.hypot(along-(reach-head),side)<=head+radius;
+    }
+    if(angle<=half)return true;
+    // A distância à borda finita do setor cobre também o canto externo.
+    const x=Math.cos(half),y=Math.sin(half),t=Math.min(reach,along*x+side*y);
+    return Math.hypot(along-t*x,side-t*y)<=radius;
   }
   function swingTarget(s,q,limit,edges){
     const f=floorState(s),{axis,origin,reach,speed}=q;
@@ -3746,10 +3890,11 @@
       if(!e.hp||object&&e.kind!=='breakable'||!object&&(e.sealed||neutral(s,e)))return;
       const dx=(e.x-origin.x)*caveWidth,dy=(e.y-origin.y)*caveHeight;
       const along=dx*axis.x+dy*axis.y,side=Math.abs(dx*axis.y-dy*axis.x);
-      const distance=Math.hypot(dx,dy),radius=object?11:e.boss?15:8;
-      if(along<0||distance>reach+(object?12:0)+1e-7)return;
+      const distance=Math.hypot(dx,dy);
+      if(along< -contactEpsilon||distance>(object?reach+12+contactEpsilon:weaponLimit(reach,e,speed)))return;
       let contact=distance;
       if(speed){
+        const radius=object?11:flightRadius(e);
         if(side>radius)return;
         const chord=Math.sqrt(radius*radius-side*side);
         if(along+chord<q.travel)return;
@@ -3757,13 +3902,13 @@
         if(contact>limit)return;
       }else if(sweep&&!object){
         const angle=Math.atan2(side,along);
-        if(angle>half||!sight(s,origin,e))return;
-        const edge=sweep[2]*(q.bonus?.edge||1)*(1-.25*distance/reach-.3*angle/half);
+        if(!touchesSweep(q,along,side,angle,half,bodyRadius(e)+contactEpsilon)||!sight(s,origin,e))return;
+        const edge=sweep[2]*(q.bonus?.edge||1)*(1-.25*Math.min(1,distance/reach)-.3*Math.min(1,angle/half));
         edges.push({e,edge,score:distance+angle*reach*.35});
         if(e.id===q.ev.target)contact=-1;
       }else{
         const width=q.model==='spear'?14:12+Math.min(q.heavy?24:16,along*.45);
-        if(side>width)return;
+        if(side>width+(object?0:bodyRadius(e)))return;
         if(e.id===q.ev.target)contact=-1;
       }
       if(contact>=first||((!sweep||object)&&!sight(s,origin,e)))return;
@@ -3831,8 +3976,8 @@
       A('heavy','Ataque pesado','Q · '+(light+3)+' vigor',empty||cooldown(s,'weapon')||(s.energy<light+3?'Vigor insuficiente':'')),
       a.charge?A('release','Liberar ataque carregado','Carga '+Math.min(100,Math.floor((a.clock-a.charge.start)*100))+'%',empty||(s.energy<light+5?'Vigor insuficiente':'')):A('charge','Preparar ataque carregado','Acumular força e liberar sobre o alvo',empty||cooldown(s,'weapon')),
       A('block','Bloquear','Guarda frontal · apare nos últimos 0,15 s · 18 de vigor por segundo',s.energy<1?'Requer 1 de vigor':''),
-      A('dash','Impulso frontal','Ctrl · 4 vigor · sem proteção',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dash')||(s.energy<4?'Vigor insuficiente':'')),
-      A('dodge','Esquivar','Proteção por 0,35 s · '+dodgeCost(s).toFixed(1)+' vigor',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dodge')||(s.energy<dodgeCost(s)?'Vigor insuficiente':'')),
+      A('dash','Impulso frontal','Ctrl · '+D.mobilityStamina.dash+' vigor · sem proteção',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dash')||(s.energy<D.mobilityStamina.dash?'Vigor insuficiente':'')),
+      A('dodge','Esquivar','Proteção por 0,40 s · '+dodgeCost(s).toFixed(1)+' vigor',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dodge')||(s.energy<dodgeCost(s)?'Vigor insuficiente':'')),
       A('magic',D.spells[a.spell].name,'Magia preparada · '+powerMana(s,a.spell,D.spells[a.spell])+' mana',castBlock(s,a.spell,D.spells[a.spell])),
       A('breathe','Recuperar o fôlego','+16 vigor e +6 mana · recarga de 5 s · expõe à reação do alvo',cooldown(s,'breathe'))];
     a.slots.forEach((id,i)=>{if(id)rows.push(A('slot:'+i,(i+1)+' · '+D.skills[id].name,'Habilidade equipada',castBlock(s,id,D.skills[id])));});
@@ -3906,6 +4051,8 @@
     }).sort((a,b)=>a.distance-b.distance||a.y-b.y||a.x-b.x||a.index-b.index);
   }
   function castBlock(s,id,d) {
+    const technique=grim.actions[id]?.id;
+    if(healingSealed(s)&&(d?.heal||id==='spell_heal'||id==='skill_survival_last_breath'||grim.restore.has(technique)||technique==='S21'))return healingBlock(s);
     if(grim.actions[id])return grim.block(s,d,grimApi);
     if(grim.aliases[id]&&ready(s,grim.aliases[id]))return 'Em recarga.';
     if(s.adv.rootUntil>s.adv.clock&&travelsOnCast(id,d))return rootedMessage;
@@ -3948,9 +4095,9 @@
       rows.push(A('integrate:'+f,'Integrar Fragmento da '+names[f],'Desperta uma função da Fonte',previous&&!a.fragments.includes(previous)?'Integre primeiro '+names[previous]:''));
     }
     const waterBlock=!a.fragments.includes('water')?'Requer o Fragmento da Água':a.waterDay===s.day&&(a.waterUses||1)>=1+modifier(s,'RelicLivingWaterPerDay')?'Retorne amanhã':'';
-    rows.push(A('water','Beber água viva','Restaura vida, vigor e mana',waterBlock),A('bottle','Encher frasco de água viva','Adicionar à mochila · consome a carga da Fonte',waterBlock));
+    rows.push(A('water','Beber água viva','Restaura vida, vigor e mana',healingBlock(s)||waterBlock),A('bottle','Encher frasco de água viva','Adicionar à mochila · consome a carga da Fonte',waterBlock));
     if(a.fragments.includes('water'))rows.push(A('purify','Purificação menor','Recupera a barreira até 8 pontos'));
-    if(a.fragments.includes('life'))rows.push(A('purifyPlus','Purificação avançada','Restaura toda a vida e recupera a barreira até 30 pontos'));
+    if(a.fragments.includes('life'))rows.push(A('purifyPlus','Purificação avançada','Restaura toda a vida e recupera a barreira até 30 pontos',healingBlock(s)));
     rows.push(A('respec','Redistribuir pontos',a.respecs?'250 moedas':'Primeira redistribuição gratuita',!a.fragments.includes('memory')?'Requer o Fragmento da Memória':a.respecs&&s.gold<250?'Ouro insuficiente':''));
     if(a.confirm==='respec')rows.unshift(A('refund','Confirmar redistribuição','Reembolsa as patentes e esvazia os quatro encaixes'));
     const fee=s.village?.flags?.service_unlock_zrix_rescue_discount?30:50;
@@ -3969,7 +4116,7 @@
   function actions(s,area) {
     init(s);const a=s.adv,rows=[];
     if(a.festivalMatch&&['mine','ascent','descent','shrine'].includes(area))return [];
-    if(a.dead)return area==='corpse'||area==='battle'||area==='shrine'?[A('tear','Usar Lágrima da Deusa','Reviver aqui com vida cheia',!a.corpse?.items.item_goddess_tear?'Sem lágrima no corpo':''),A('respawn','Despertar na Fonte','Nova incursão; os marcos permanecem')]:[];
+    if(a.dead)return area==='corpse'||area==='battle'||area==='shrine'?[A('tear','Usar Lágrima da Deusa','Reviver aqui com vida cheia',healingBlock(s)||(!a.corpse?.items.item_goddess_tear?'Sem lágrima no corpo':'')),A('respawn','Despertar na Fonte','Nova incursão; os marcos permanecem')]:[];
     switch(area){
       case 'battle':return s.scene==='cave'?combatActions(s):[];
       case 'mine':{
@@ -4320,7 +4467,7 @@
     const support=supportSpellOutput(id,d,plan.seedRank);
     if(support.healing)healPlayer(s,support.healing);
     if(d.energy&&D.spells[id])s.energy=Math.min(maxEnergy(a),s.energy+d.energy);
-    if(d.restore)s.mana=Math.min(maxMana(a),s.mana+d.restore);
+    if(d.restore)s.mana=Math.min(maxMana(a),s.mana+d.restore*recoveryFactor(a));
     if(d.shield){
       clearSpellBarrier(a);
       const points=support.barrier;
@@ -4400,7 +4547,7 @@
         dist(center,o)*1280<=blast.radius+1e-7&&sight(s,center,o)&&sight(s,caster,o));
       const hpBefore=e.hp;
       let result=hit(s,e,directPower,element,!!magical,id,s,impactDelay,ammo,true,seedCrit[offensive],spellCrit);
-      if(d.drain&&e.hp<hpBefore&&s.hp>0)healPlayer(s,(hpBefore-Math.max(0,e.hp))*d.drain);
+      if(d.drain&&e.hp<hpBefore&&s.hp>0)healPlayer(s,(hpBefore-Math.max(0,e.hp))*d.drain,'drain');
       if(blast){
         castEvent.blastPx=blast.radius;
         for(const foe of neighbors){
@@ -4595,7 +4742,7 @@
         const baseRecovery=heavy?atk.heavyRecovery:atk.lightRecovery;
         const combo=advanceCombo(s,cmd,baseRecovery);
         const bonus=combo.finisher?D.combos[weaponFamily(atk.id)]:null;
-        const range=atk.range*(bonus?.reach||1),target=contact(s,range);
+        const range=atk.range*(bonus?.reach||1),target=contact(s,range,atk.id);
         const object=breakableInSwing(s,range,ranged);
         const hitObject=object&&(!target||dist(s,object)<dist(s,target));
         const e=hitObject?null:target;
@@ -4615,9 +4762,11 @@
         const status=(ranged&&arrowStatus(s,ammo))||(heavy?'stun':'');
         const held=intact?a.right:'unarmed',gear=upgrade(a,held);
         const ev=effect(s,heavy?'heavy':'light',s,hitObject?object:e||freeAim(s,range),{...combo,art:held,recovery,charge:fraction,fromDraw:cmd==='release',flightSpeed:(ranged?arrowFlight(s):1)*(bonus?.flight||1),element:gear.element,echo:gear.runes.includes('echo')});
-        prepareSwing(s,ev,{held,heavy,heldSeconds,ammo,ranged,status,intact,damage,scale,range,bonus,
+        const swing=prepareSwing(s,ev,{held,heavy,heldSeconds,ammo,ranged,status,intact,damage,scale,range,bonus,
           wound:heavy?modifier(s,'RelicCritWindowExtendSeconds'):0});
-        return !e&&!hitObject?'Golpe no ar.':'';
+        if(e||hitObject)return '';
+        // A mira manual pode deixar de fixar um alvo ainda coberto pela borda do golpe.
+        return swingTarget(s,{...swing,origin:s},swing.reach,[])?'':'Golpe no ar.';
       }
       case 'block':{
         interruptAttack(a);
@@ -4626,9 +4775,9 @@
       }
       case 'dash':{
         const from={x:s.x,y:s.y};
-        dodgeOnFloor(s,direction(s),Math.min(36,dodgeDistance(s)*.65));
+        dashOnFloor(s,direction(s),Math.min(36,dodgeDistance(s)*.65));
         if(s.x===from.x&&s.y===from.y)return 'Caminho bloqueado.';
-        s.energy-=4;a.cooldowns.dash=a.clock+1;
+        s.energy-=D.mobilityStamina.dash;a.cooldowns.dash=a.clock+1;
         const trap=stepTrap(s,from);
         effect(s,'dodge',from,s,{actor:'player',freeDash:true});
         return trap||'Impulso frontal.';
@@ -4638,12 +4787,13 @@
         globalThis.Mochila?.cancelUse?.(s);
         const from={x:s.x,y:s.y},axis=direction(s);
         const distance=dodgeDistance(s),cost=dodgeCost(s);
-        dodgeOnFloor(s,axis,distance,destructibles(s));
-        if(a.dead)return 'Você caiu nos destroços.';
+        a.grace=Math.max(a.grace||0,a.clock+D.rollTiming.protection);
+        dodgeOnFloor(s,axis,distance,true);
         if(s.scene==='cave'&&!a.festivalMatch)
           a.fadigaEsquiva={ate:a.clock+2,andar:a.floor,run:a.run,acumulos:Math.min(2,sequenciaEsquiva(a)+1)};
-        dodgeWindows.set(a,{start:a.clock,key:lunarEncounterKey(s),from});
-        s.energy-=cost;a.grace=Math.max(a.grace||0,a.clock+.35);a.cooldowns.dodge=a.clock+dodgeRecovery(s);
+        dodgeWindows.set(a,{start:a.clock,key:lunarEncounterKey(s),from,cost});
+        a.rollVigorReady=a.clock+D.mobilityStamina.delay;
+        s.energy-=cost;a.cooldowns.dodge=a.clock+dodgeRecovery(s);
         const triggered=stepTrap(s,from);
         effect(s,'dodge',from,s,{actor:'player'});return triggered?'Esquiva. '+triggered:'Esquiva.';
       }
@@ -4661,7 +4811,7 @@
       }
       case 'breathe':{
         const e=target(s);a.cooldowns.breathe=a.clock+5;
-        s.energy=Math.min(maxEnergy(a),s.energy+16);s.mana=Math.min(maxMana(a),s.mana+6);
+        s.energy=Math.min(maxEnergy(a),s.energy+16);s.mana=Math.min(maxMana(a),s.mana+6*recoveryFactor(a));
         // Quem já se comprometeu com o golpe não ganha um segundo ataque instantâneo.
         const busy=e&&(e.pending||e.recoverUntil>a.clock||e.postureStun>a.clock||e.landedUntil>a.clock);
         const damage=e&&!busy&&dist(e,s)<.1&&sight(s,e,s)?suffer(s,Math.ceil(enemyDamage(e,D.enemies[e.type].damage)*.35),'physical',e):0;
@@ -4714,9 +4864,10 @@
       case 'water':case 'bottle':{
         a.waterUses=a.waterDay===s.day?(a.waterUses||1)+1:1;a.waterDay=s.day;
         if(cmd==='bottle'){const n=s.day%28===0?2:1;add(s,'item_consumable_agua_viva',n);return n+' frasco(s) de água viva.';}
-        s.hp=maxHP(a);s.energy=maxEnergy(a);s.mana=maxMana(a);return 'A água viva restaurou seus vitais.';
+        s.hp+=Math.round((maxHP(a)-s.hp)*recoveryFactor(a));s.energy=maxEnergy(a);
+        s.mana+=(maxMana(a)-s.mana)*recoveryFactor(a);return 'A água viva restaurou seus vitais.';
       }
-      case 'purify':case 'purifyPlus':grantBlessing(a,cmd==='purify'?8:30);if(cmd==='purifyPlus')s.hp=maxHP(a);return 'Purificação concluída · barreira '+a.barrier+'.';
+      case 'purify':case 'purifyPlus':grantBlessing(a,cmd==='purify'?8:30);if(cmd==='purifyPlus')s.hp+=Math.round((maxHP(a)-s.hp)*recoveryFactor(a));return 'Purificação concluída · barreira '+a.barrier+'.';
       case 'respec':a.confirm='respec';return 'Confirme a redistribuição na Fonte.';
       case 'refund':{
         if(a.respecs&&s.gold<250)return 'Ouro insuficiente.';
@@ -4925,7 +5076,7 @@
   }
   const spellCost=(s,id)=>D.spells[id]?{mana:powerMana(s,id,D.spells[id]),cooldown:D.spells[id].cd||1}:null;
   const grimApi={passive,direction,usable,reinforced,weaponDamage,strike,powerMana,buffDuration,staminaCost,modifier,arrow,arrowCount,spendArrows,
-    chargeItem,itemName,durabilityMax,limits,dodgeOnFloor,effect,visual,healPlayer,grantBlessing,
+    chargeItem,itemName,durabilityMax,limits,dodgeOnFloor,effect,visual,healPlayer,grantBlessing,recoveryFactor,
     sight,hit,hitPosture,resistStatus,reveal,moveOnFloor,breakByPower,w:caveWidth,h:caveHeight,
     distance:(p,q)=>dist(p,q)*1280,
     foes:s=>living(s).filter(e=>!neutral(s,e)&&!e.hidden&&!e.reassembleAt),
@@ -4960,7 +5111,7 @@
   }
   const api={guardianFocus,land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
     companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:(floor,a)=>bands[a?.visited?.[a.run+'-'+floor]?.biomeBand??bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
-  Object.assign(api,{integrity,equipmentWarning,durabilityMax,reactionReady,comboInfo});
+  Object.assign(api,{integrity,equipmentWarning,durabilityMax,reactionReady,comboInfo,healingBlock,sleepStatus,recoveryFactor});
   api.aimable=grimApi.foes;
   api.aimLanding=(s,axis,range)=>{
     const probe={...s};dodgeOnFloor(probe,axis,range);

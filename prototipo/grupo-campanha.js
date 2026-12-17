@@ -6,7 +6,7 @@ const pilots={
  npc_sylveth:['Sylveth','Cultivadora','bow_steel','light_study2','pine','cape_3','','senya','venom',.77],
  npc_liora:['Liora','Musicista','wand_simple','robe_study1','ivory','cape_2','','nyx','storm',.95]
 };
-const sheetKey=key=>key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key;
+const sheetKey=key=>key;
 function create(key){
  const fullName=AldeiaDados.people[key]?.name||'Nymiriano';
  const suit=ElencoArticulado.cast[key.slice(4)][4];

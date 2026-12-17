@@ -151,6 +151,9 @@ class UsageTests(unittest.TestCase):
         self.assertEqual(first["work"]["total"], 220)
         self.assertEqual(first["work"]["uncached"], 40)
         self.assertEqual(first["review"]["total"], 110)
+        self.assertEqual({(w["group"], w["thread"], w["total"]) for w in first["workers"]},
+                         {("agent", "agent", 110), ("review", "review", 110)})
+        self.assertEqual(last["workers"], [])
         self.assertEqual(last["work"]["total"], 110)
         self.assertEqual(last["state"], "partial")
 
@@ -164,6 +167,48 @@ class UsageTests(unittest.TestCase):
         self.assertEqual(result["warnings"], dict(invalid_records=1, turn_mismatch=1, missing_main_usage=1))
         with self.assertRaises(ValueError):
             collect(self.root, self.thread, self.day)
+
+    def test_cross_session_origin_with_reused_worker_and_nested_review(self):
+        def activity(owner, turn, parent, model="same"):
+            start = self.event(turn)
+            start["payload"].update(root_turn_id="external",
+                                    turn_attribution=dict(parent_turn_id=parent))
+            record = self.record(owner, turn, model)
+            record["payload"]["root_turn_id"] = "external"
+            return [start, record, self.event(turn, "task_complete")]
+
+        self.write(self.thread, activity(self.thread, "local1", "external") +
+                   activity(self.thread, "local2", "external"))
+        self.write("worker", activity("worker", "first", "local1") +
+                   activity("worker", "next", "local2") + activity("worker", "retry", "local2"))
+        self.write("audit", activity("audit", "check", "next", "codex-auto-review"))
+        result = collect(self.root, self.thread, self.root)
+        self.assertFalse(result["warnings"])
+        first, second = result["tasks"]
+        self.assertEqual(first["turn"], "local1")
+        self.assertEqual(first["root_turn_id"], "external")
+        self.assertEqual(first["work"]["responses"], 2)
+        self.assertEqual(first["review"]["responses"], 0)
+        self.assertEqual(second["work"]["responses"], 3)
+        self.assertEqual(second["review"]["responses"], 1)
+        self.assertEqual(second["workers"][0]["turns"], 2)
+        self.assertEqual(second["workers"][0]["first_uncached"], 40)
+
+    def test_only_unambiguous_origin_can_replace_missing_parent(self):
+        events = []
+        for turn in ("local1", "local2"):
+            row = self.record(self.thread, turn)
+            row["payload"]["root_turn_id"] = "shared"
+            events.extend([self.event(turn), row])
+        self.write("worker", [self.record("worker","shared")])
+        self.write(self.thread, events[:2])
+        result = collect(self.root, self.thread, self.root)
+        self.assertFalse(result["warnings"])
+        self.assertEqual(result["tasks"][0]["agent"]["responses"], 1)
+        self.write(self.thread, events)
+        result = collect(self.root, self.thread, self.root)
+        self.assertEqual(result["warnings"], {"unattributed_responses": 1})
+        self.assertEqual(sum(t["agent"]["responses"] for t in result["tasks"]), 0)
 
 
 if __name__ == "__main__":

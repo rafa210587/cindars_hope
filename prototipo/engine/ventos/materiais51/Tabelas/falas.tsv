@@ -1,0 +1,375 @@
+npc	id	texto
+npc_alaric	node_greeting	Alto. ...Ah, é você. Pode passar.
+npc_alaric	node_role	Alaric, sentinela do portão sul. Primeiro rosto que o viajante vê,  último que o problema encontra. Sirvo à ordem de Kanthor com a bota gasta.
+npc_alaric	node_role_2	Vinte anos de muralha. Já vi caravana, tempestade, lobo, e coisa que  prefiro chamar de lobo só pra conseguir dormir. Vinte anos ensinam a mentir  pra si mesmo.
+npc_alaric	node_town	O portão sul é o pulso da cidade. De manhã sai suor rumo à  fazenda; de noite volta cansaço e história. Conto cada um que sai e cada  um que volta.
+npc_alaric	node_town_2	A estrada pra fazenda anda segura. Mantenho assim à base de bota gasta  e olho aberto. Segurança não se herda; se vigia, turno por turno.
+npc_alaric	node_service	Não vendo nada. Vigio. Mas se precisar de orientação sobre as  estradas, pergunta certa no posto certo tem resposta honesta.
+npc_alaric	node_service_2	Registro entrada e saída de grupos grandes. Se a sua família vier  visitar, me avise que eu agilizo. Pra quem confio, o portão é mais leve.
+npc_alaric	node_advice	Saia cedo, volte antes do sol sumir. A estrada muda de cara no escuro.
+npc_alaric	node_rumor	Três noites atrás, algo grande passou rente à muralha. Não  deixou pegada no barro. O barro estava fresco. Eu olhei três vezes. Três.
+npc_alaric	node_rumor_2	O velho posto de vigia do morro leste acendeu luz semana passada. Está  abandonado há dez anos. Mandei verificar... nada. Luz não acende sozinha.  Não devia.
+npc_alaric	node_hub	Mais alguma coisa?
+npc_alaric	node_goodbye	Siga. E mantenha-se na estrada.
+npc_alaric	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_brumdar	node_greeting	Fala logo, o ferro não espera.
+npc_brumdar	node_role	Brumdar. Ferreiro, sob a bigorna de Thoren. Faço lâmina, enxada,  prego e machado. Tudo que corta ou aguenta porrada sai desta forja.
+npc_brumdar	node_role_2	Meu avô forjou a espada da estátua da praça. Bastarda, têmpera  dupla. Até hoje não faço igual. Thoren ainda não me achou digno.  Ainda.
+npc_brumdar	node_town	Cidade que tem forja acesa não morre. Pode anotar. O fogo é o último  a apagar.
+npc_brumdar	node_town_2	O minério do vale é honesto. O da caverna... o da caverna CANTA  quando bate no fogo. Metal estranho. Metal que lembra de onde veio.
+npc_brumdar	node_service	Vendo ferramenta e arma. Conserto o que você quebrar, sem julgar como  quebrou. Quase sem julgar.
+npc_brumdar	node_service_2	Traga minério da caverna e eu pago na hora. Cobre, ferro... e se achar  do escuro, do que canta, traz embrulhado. Embrulhado, ouviu?
+npc_brumdar	node_advice	Afie antes de precisar, não depois.
+npc_brumdar	node_rumor	A Dagna trouxe uma pedra da pedreira que não esquenta na forja. Fica  fria. FRIA. Guardei num balde, longe do resto. Longe de tudo.
+npc_brumdar	node_rumor_2	Pediram-me uma réplica da espada da estátua. Paguei pra ver quem  pedia... e o sujeito sumiu da cidade no dia seguinte. Não forjei. Não  vou.
+npc_brumdar	node_hub	Mais alguma coisa?
+npc_brumdar	node_goodbye	Vai. E não quebra isso de novo.
+npc_brumdar	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_corvus	node_greeting	Que a balança de Kanthor pese leve sobre você. Aqui, até o silêncio  tem peso.
+npc_corvus	node_role	Sou Corvus, guardião do templo de Kanthor em Cindar's Hope. Cuido das  oferendas, das velas, e das memórias que ninguém mais tem coragem de  carregar.
+npc_corvus	node_role_2	Antes deste manto, desci a caverna como qualquer outro. O que vi no escuro  não me afastou da Fonte de Anya — me empurrou para perto dela, de joelhos.
+npc_corvus	node_town	A cidade resiste porque ainda tem o que defender. Enquanto o Guerreiro  de pedra vigiar a praça, o povo lembra por que veio parar neste vale.
+npc_corvus	node_town_2	Dizem que Cindar's Hope foi erguida sobre uma esperança antiga. Poucos  percebem que o nome também é um aviso. Acendo vela pelos dois sentidos.
+npc_corvus	node_service	Ofereço incenso, água benta e amuletos simples. Nenhum substitui  coragem — mas todos acalmam o coração de quem vai descer ao escuro.
+npc_corvus	node_service_2	Traga fragmentos da caverna e eu os examino. O templo guarda registros  sobre a pedra negra que a cidade preferiu enterrar e esquecer.
+npc_corvus	node_advice	Desça descansado. O cansaço mata mais fundo que qualquer monstro.
+npc_corvus	node_rumor	Nas noites de Alihana, a lua branca, juram que a água da Fonte aquece  sozinha. Já senti o vapor subir diferente — e ainda não sei se rezo  ou se temo.
+npc_corvus	node_rumor_2	Um mineiro voltou do nível trinta falando de cantos no escuro. Cantos,  não gritos. Canto que chama assusta mais que grito que avisa.
+npc_corvus	node_hub	Mais alguma coisa?
+npc_corvus	node_goodbye	Que a Fonte o acompanhe.
+npc_corvus	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_dagna	node_greeting	Opa! Cuidado com o carrinho, ele desce sozinho às vezes.
+npc_dagna	node_role	Dagna, mestra da pedreira, mãos calejadas por Thoren. Corto pedra pra  casa, muro, praça e até pra base da estátua — que foi a minha  avó quem assentou.
+npc_dagna	node_role_2	Pedra é como gente: tem veio, tem humor e racha onde você menos  espera. Trinta anos lendo pedra e ela ainda me surpreende. Thoren ri de mim.
+npc_dagna	node_town	Toda casa nova da cidade tem um pedaço da minha pedreira. Isso me enche  o peito, sabia? A cidade é feita de mim, tijolo por tijolo.
+npc_dagna	node_town_2	O conselho quer calçar a rua do mercado. Ótima ideia. Péssima  estimativa de quantas carroças de pedra isso engole.
+npc_dagna	node_service	Vendo pedra bruta, pedra aparelhada e cal. Pra fundação de fazenda,  tenho preço de vizinho. Fundação boa honra Thoren.
+npc_dagna	node_service_2	Compro pedra especial da caverna. As de veia azul pagam o dobro. As que  sussurram... essas eu não compro. Sério. Nunca.
+npc_dagna	node_advice	Na caverna, bata na parede antes de confiar nela. Som oco é aviso.
+npc_dagna	node_rumor	Achei um fóssil na camada nova. Bicho grande, asa comprida. O vale  já foi fundo de mar? Ou céu de outra coisa que caiu aqui?
+npc_dagna	node_rumor_2	O pessoal do nível vinte diz que as paredes de lá 'respiram'. Pedra  não respira. Mas confesso que fui ver... e voltei calada. Bem calada.
+npc_dagna	node_hub	Mais alguma coisa?
+npc_dagna	node_goodbye	Vai pela sombra, a poeira agradece!
+npc_dagna	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_eiran	node_greeting	Ei! Você assustou as galinhas. Brincadeira, elas se assustam sozinhas.
+npc_eiran	node_role	Eiran, criador de animais sob a bênção de Thandra. Galinha, cabra,  vaca e o que mais aparecer berrando no meu portão — eu acolho e Thandra  fecunda.
+npc_eiran	node_role_2	Os bichos me entendem melhor que as pessoas. É mais sincero o relacionamento:  eu trato bem, eles produzem. Sem fofoca, sem mágoa guardada.
+npc_eiran	node_town	O leite da praça, os ovos da estalagem e a lã da Mirela saem daqui.  A cidade inteira toma café da manhã no meu quintal e nem percebe.
+npc_eiran	node_town_2	Animal sente a cidade. Quando algo vai mal, eles avisam primeiro, muito  antes da guarda. E ultimamente... andam avisando demais.
+npc_eiran	node_service	Vendo ovos, leite, lã e ração. Filhotes na primavera, para quem  tiver espaço e paciência — Thandra não dá vida a quem tem  pressa.
+npc_eiran	node_service_2	Cuido de animal de fazenda enquanto você desce a caverna. Taxa justa,  bicho volta gordo e com saudade. Não respondo por saudade.
+npc_eiran	node_advice	Galinha feliz bota mais. Música ajuda. Não pergunte como descobri.
+npc_eiran	node_rumor	As cabras se recusam a pastar perto da entrada da caverna desde a lua  passada. CABRAS. Que comem até avental. Se elas têm medo, eu tenho mais.
+npc_eiran	node_rumor_2	O galo cantou meia-noite em ponto, três noites seguidas. Meu avô  dizia que isso anuncia visita... de longe. MUITO longe. De baixo, talvez.
+npc_eiran	node_hub	Mais alguma coisa?
+npc_eiran	node_goodbye	Vai lá! E fecha o portão, pelas cabras!
+npc_eiran	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_gruta	node_greeting	HÁ! Mais um sedento! Senta que o barril tá novo e a noite é longa.
+npc_gruta	node_role	Gruta, taverneira e juíza não oficial de braço de ferro. Minha  taverna é o lugar mais barulhento e mais honesto da cidade — bêbado  não sabe mentir.
+npc_gruta	node_role_2	Herdei o balcão do meu pai. Ele dizia: sirva bem o primeiro copo e  escute o terceiro. No terceiro copo, sob a lua de Senya, é que a verdade  desaba.
+npc_gruta	node_town	A cidade trabalha de dia e desabafa aqui de noite. Eu só mantenho os  copos cheios e as brigas curtas. Senya cuida do resto da bagunça.
+npc_gruta	node_town_2	Mineiro, fazendeiro, guarda, poeta... no meu balcão todo mundo senta  no mesmo banco. Aqui não tem sobrenome, só sede.
+npc_gruta	node_service	Sirvo bebida, comida farta e música quando a Liora aparece. Também  alugo o salão pra festa de colheita — Senya abençoa quem comemora  direito.
+npc_gruta	node_service_2	Aventureiro que volta da caverna ganha o primeiro gole por minha conta.  Tradição da casa. Quem encara o escuro merece molhar a garganta.
+npc_gruta	node_advice	Nunca desça a caverna de ressaca. NUNCA.
+npc_gruta	node_rumor	Um cliente bêbado jurou que viu a estátua da praça mudar a posição  do escudo. Bêbado, claro. Claro... mas ele não bebeu mais depois daquilo.
+npc_gruta	node_rumor_2	O Zrix anda recusando cerveja. ZRIX! Ou está doente, ou viu algo na  estrada da caverna que o deixou sério demais para beber.
+npc_gruta	node_hub	Mais alguma coisa?
+npc_gruta	node_goodbye	Vai com Deus e volta com sede!
+npc_gruta	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_gurd	node_greeting	Cuidado com a vida aí embaixo! Ah, oi. Pensei que era a viga.
+npc_gurd	node_role	Gurd, mestre de obras. Casa, celeiro, muro, ponte... se fica em pé  e era pra ficar em pé, fui eu que ergui.
+npc_gurd	node_role_2	Construí meu primeiro celeiro aos quatorze. Caiu aos quinze. O segundo  está de pé até hoje. A falha é a fundação do ofício; só  os tolos constroem sem cair antes.
+npc_gurd	node_town	A cidade cresce mais rápido que minha equipe. Bom problema. Cansativo,  mas bom — cada parede minha é uma família a mais que fica.
+npc_gurd	node_town_2	A praça nova ficou bonita, né? A base da estátua fui eu que reforcei,  sobre o que a Dagna assentou. Aquilo NÃO cai nem com terremoto.
+npc_gurd	node_service	Construo e reformo. Para fazenda tenho pacote: fundação, estrutura  e telhado em dez dias, se a pedra da Dagna chegar no prazo.
+npc_gurd	node_service_2	Compro madeira de qualidade e pedra aparelhada. Material da caverna também,  se não estiver... estranho. Eu sei reconhecer pedra que não devia existir.
+npc_gurd	node_advice	Fundação primeiro, pressa depois. Sempre nessa ordem.
+npc_gurd	node_rumor	Tem uma rachadura no muro leste que conserto toda semana. Toda semana  ela volta. No mesmo desenho exato. Já não é desgaste. Vou chamar o  Corvus.
+npc_gurd	node_rumor_2	Escavando pra fundação nova, achamos tijolo ANTIGO. Mais antigo  que a cidade, talvez mais antigo que Dornécia. Quem construiu aqui antes  de nós? E o que enterrou?
+npc_gurd	node_hub	Mais alguma coisa?
+npc_gurd	node_goodbye	Vai com cuidado e longe do andaime!
+npc_gurd	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_hund	node_greeting	Tudo em ordem por aqui. Você que chegou desarruma?
+npc_hund	node_role	Hund, guarda da ronda urbana, sob a lei de Kanthor. Da praça ao portão,  passando pelo mercado, meu turno cobre tudo que respira na cidade.
+npc_hund	node_role_2	Servi na fronteira antes de vir pra cá. Lá aprendi que vigiar é  noventa por cento andar e dez por cento estar no lugar certo na hora errada.
+npc_hund	node_town	Cidade segura não é a que não tem problema. É a que resolve  rápido. E estamos resolvendo cada vez mais rápido — eu faço questão.
+npc_hund	node_town_2	A entrada da caverna é o meu pesadelo logístico. Todo dia entra  gente demais e sai gente de menos. Kanthor que me perdoe a conta que não  fecha.
+npc_hund	node_service	Mantenho o quadro de avisos e registro ocorrências. Também vendo  equipamento básico de segurança, aprovado pela guarda.
+npc_hund	node_service_2	Se vai descer fundo na caverna, deixa aviso comigo. Se não voltar em  três dias, organizamos busca. É a promessa que a lei consegue cumprir.
+npc_hund	node_advice	Ande pelo centro da rua à noite. Sombra é esconderijo.
+npc_hund	node_rumor	Pegadas estranhas no portão leste, três noites seguidas. Grandes,  descalças, e somem no meio da rua. SOMEM. Pé não evapora, cidadão.
+npc_hund	node_rumor_2	O Alaric anda dobrando o turno no portão sul sem mandato. Quando um  guarda veterano faz isso, é porque farejou algo que ainda não cabe num  relatório.
+npc_hund	node_hub	Mais alguma coisa?
+npc_hund	node_goodbye	Siga em segurança.
+npc_hund	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_liora	node_greeting	Shh... estou compondo. Pronto, perdi. Era linda. Culpa sua. Brincadeira:  era mediana.
+npc_liora	node_role	Liora, música e poeta sob a lua branca de Alihana. Canto nas tavernas,  nos festivais e para a estátua, que é o meu crítico mais honesto.
+npc_liora	node_role_2	Aprendi música ouvindo o vento nos canaviais de Vaalara. Vim pra cá  atrás de uma melodia que sonhei sob Alihana. Ainda não a encontrei inteira  — mas ouço pedaços dela vindos do chão.
+npc_liora	node_town	Cada cidade tem uma canção escondida. A desta é em tom menor,  mas com esperança no refrão. Como o nome dela, aliás. Cindar deixou  a melodia; cabe a alguém terminá-la.
+npc_liora	node_town_2	O Guerreiro da estátua... componho sobre ele há anos. Quem ergue  a espada para o céu e segura o escudo para o povo? Um protetor. Ou um pedido  de socorro fundido em bronze.
+npc_liora	node_service	Não vendo nada; ofereço. Música na praça ao entardecer, versos  por um sorriso. Se quiser uma canção sua, traga-me uma história verdadeira  — só as verdadeiras cantam.
+npc_liora	node_service_2	Para festivais e festas, toco mediante convite e janta. A Gruta sabe o  meu repertório de taverna; o Corvus, o de templo. Guardo um terceiro que  ainda não cantei para ninguém.
+npc_liora	node_advice	Cante na caverna. Os ecos respondem... e os que respondem errado, evite.
+npc_liora	node_rumor	Quando toco certa sequência de notas perto da estátua, o vento muda.  Três notas. Sempre as mesmas. Não toco mais a quarta — da última  vez, algo respondeu.
+npc_liora	node_rumor_2	A melodia que sonhei? Um mineiro a assobiou semana passada. Disse que  a ouviu 'lá embaixo, no fundo'. Ele nunca me viu cantar. Como se canta uma  canção que ninguém ensinou?
+npc_liora	node_hub	Mais alguma coisa?
+npc_liora	node_goodbye	Que a sua estrada rime.
+npc_liora	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_maelor	node_greeting	...Você também não consegue dormir?
+npc_maelor	node_role	Maelor. Eu caminho. As pessoas chamam de ronda, vigília, mania... eu  chamo de escuta. A cidade conta coisas a quem anda devagar sob a lua de Nyx.
+npc_maelor	node_role_2	Já fui marinheiro, num mar que você não encontra em nenhum mapa  de Dornécia. A água me trouxe terra adentro e levou meu nome no caminho.  Ainda procuro os dois.
+npc_maelor	node_town	De noite a cidade tira a máscara. As pedras esfriam, os sonhos vazam  pelas janelas. É o meu horário favorito, e o mais honesto.
+npc_maelor	node_town_2	A estátua do Guerreiro... eu converso com ela. Nunca responde. Mas  escuta melhor que muita gente viva — e às vezes, juro, ela parece prestes  a falar.
+npc_maelor	node_service	Não vendo nada. Mas se algo se perder na noite — um objeto, um  animal, uma pessoa — eu costumo saber onde a noite guarda as coisas que  somem.
+npc_maelor	node_service_2	Ouvi dizer que você desce a caverna. Eu sinto a caverna daqui de cima,  sabia? Ela tem... marés. Como o mar que me esqueceu. Desça na maré  baixa.
+npc_maelor	node_advice	Hoje a caverna está inquieta. Vá amanhã.
+npc_maelor	node_rumor	Há uma lua que só aparece refletida na Fonte. Não está no  céu. Olhe na água numa noite limpa e conte as luas. Conte de novo. Depois  me diga quantas viu.
+npc_maelor	node_rumor_2	As cartas que recebo cheiram a sal porque quem as envia ainda navega.  Em qual mar, eu não sei. Talvez num que corre embaixo de nós, no escuro  que a Anya esqueceu.
+npc_maelor	node_hub	Mais alguma coisa?
+npc_maelor	node_goodbye	Durma, se conseguir.
+npc_maelor	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_mara	node_greeting	Bom dia. Documentos, registros ou queixas? Atendo os três — mas  só dois com sorriso.
+npc_mara	node_role	Mara, escrivã do registro cívico, sob o selo de Merithus. Cada lote,  cada licença e cada promessa desta cidade passa pela minha mesa antes de  existir de verdade.
+npc_mara	node_role_2	Pode parecer só papel. É memória. Quando alguém não volta  da caverna, é o meu registro que jura ao mundo que aquela pessoa existiu.
+npc_mara	node_town	A cidade cresce devagar, mas cresce com nome e data. Prefiro dez casas  bem registradas a cinquenta erguidas no improviso e no esquecimento.
+npc_mara	node_town_2	O conselho discute esticar a rua do mercado. Se sair do papel, você  ouviu aqui primeiro — e por escrito, que é como as coisas duram.
+npc_mara	node_service	Emito segundas vias, autentico contratos de compra e venda, e registro  melhorias de fazenda sob fé pública.
+npc_mara	node_service_2	Também guardo mapas antigos do vale. Cópias custam pouco; os originais  não saem daqui nem por ordem da coroa de Dornécia.
+npc_mara	node_advice	Registre suas colheitas grandes. Papel hoje evita briga amanhã.
+npc_mara	node_rumor	Há um lote abandonado perto do portão sul cujo dono nunca apareceu.  Faz vinte anos. O registro continua aberto, como uma boca que não fecha.
+npc_mara	node_rumor_2	Yael pediu licença para o mercado noturno três vezes. Negada duas.  Na terceira, alguém de muito acima assinou — sob a lua de Nyx, dizem.  Curioso, não?
+npc_mara	node_hub	Mais alguma coisa?
+npc_mara	node_goodbye	Próximo!
+npc_mara	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_mirela	node_greeting	Essa costura do seu casaco... senta. Eu arrumo em dez minutos e ainda  fico sabendo a sua história.
+npc_mirela	node_role	Mirela, alfaiate da cidade. Visto noivas, mineiros e todo mundo entre  os dois. Pano é a segunda pele; eu cuido das duas.
+npc_mirela	node_role_2	Aprendi o ofício com minha avó. Ela dizia: roupa boa não esconde  quem você é — ela apresenta. Costuro essa frase em cada bainha.
+npc_mirela	node_town	Pela roupa eu sei como vai a cidade. Muito casaco rasgado de caverna?  Tempos difíceis. Muita roupa de festa? Colheita boa e coração leve.
+npc_mirela	node_town_2	A praça renovada deu vida nova à rua. Até o Brumdar passou a  limpar a fuligem da barba. Milagres existem, e usam avental.
+npc_mirela	node_service	Faço reparos, ajustes e roupas sob medida. Tecido resistente para a  caverna é o meu carro-chefe — costuro pensando em quem desce.
+npc_mirela	node_service_2	Couro de criatura da caverna rende casacos incríveis. Traga o material  e eu desconto o trabalho. Só não me diga o que era o bicho.
+npc_mirela	node_advice	Costure os bolsos por dentro. Batedores de carteira odeiam isso.
+npc_mirela	node_rumor	A Liora encomendou um vestido de palco cor de meia-noite. Disse que é  para 'a noite em que a estátua cantar'. Poetas... mas guardei o molde.
+npc_mirela	node_rumor_2	O Maelor passa aqui toda lua nova de Nyx para remendar o mesmo casaco.  Sempre o mesmo rasgo, no mesmo lugar. Nunca explica. Eu nunca pergunto.
+npc_mirela	node_hub	Mais alguma coisa?
+npc_mirela	node_goodbye	Volte para a prova final!
+npc_mirela	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_nimble	node_greeting	Não encosta nessa alavanca... tarde demais. Bom, agora você é  parte do teste.
+npc_nimble	node_role	Nimble, inventora-chefe da oficina. Crio mecanismos para a fazenda, para  a mina e, de vez em quando, para o caos puro.
+npc_nimble	node_role_2	Minha primeira invenção foi um espantalho giratório. Espantou  os corvos, duas cabras e o telhado do vizinho. Evoluí desde então. Um  pouco.
+npc_nimble	node_town	Esta cidade tem potencial mecânico ABSURDO. Imagine: esteiras da pedreira  até a forja! Roda d'água dupla! Ninguém me ouve. Ainda.
+npc_nimble	node_town_2	O Gurd construiu metade da cidade. Eu mantenho a metade que se move. Juntos,  faríamos a cidade andar — literalmente, se ele me deixasse.
+npc_nimble	node_service	Vendo dispositivos, peças e ferramentas de precisão. Conserto engenhocas,  inclusive as que não fui eu que estraguei. Inclusive essas.
+npc_nimble	node_service_2	Engrenagens antigas da caverna são um TESOURO. Traga e eu pago bem.  Ou troco por invenção. A escolha (arriscada) é sua.
+npc_nimble	node_advice	Óleo na engrenagem toda lua. TODA lua.
+npc_nimble	node_rumor	Achei um mecanismo na caverna que GIRA SOZINHO. Sem corda, sem peso, sem  mola. Está na minha bancada há três semanas. Girando. Como se lembrasse  de um trabalho que ninguém mais pediu.
+npc_nimble	node_rumor_2	A Ozzra pediu um agitador automático de poções. Combinamos que  se explodir, a culpa é dividida: sessenta por cento dela, quarenta minha.  Ela aceitou rápido demais.
+npc_nimble	node_hub	Mais alguma coisa?
+npc_nimble	node_goodbye	Volta amanhã! A versão 2 estará pronta!
+npc_nimble	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_orlan	node_greeting	Bem-vindo à Estalagem do Vale! Cama seca e sopa quente, nessa ordem  de urgência.
+npc_orlan	node_role	Orlan, dono da estalagem. Vinte quartos, uma lareira que nunca apaga e  a melhor sopa de raiz do vale. O resto é conversa, e conversa é de graça.
+npc_orlan	node_role_2	Já fui guarda de caravana. Decidi que prefiro receber viajantes a protegê-los  na estrada. Paga melhor, dói menos, e ninguém morre na minha porta.
+npc_orlan	node_town	Quem dorme bem explora melhor. Metade dos heróis desta cidade acordou  nas minhas camas — e a outra metade devia ter dormido mais.
+npc_orlan	node_town_2	A estalagem ouve tudo. Se quiser saber da cidade, sente no salão por  uma noite e apenas escute. A verdade vem com o terceiro copo.
+npc_orlan	node_service	Alugo quartos por noite e sirvo refeição quente. Hóspede tem  direito a banho, lareira e fofoca grátis. A fofoca é a melhor parte.
+npc_orlan	node_service_2	Guardo cartas e encomendas para quem vive descendo a caverna. Já salvou  muito combinado — e muita despedida que não precisou ser final.
+npc_orlan	node_advice	Durma antes de descer. A caverna cobra juros do sono atrasado, e cobra  caro.
+npc_orlan	node_rumor	Um hóspede pagou um mês adiantado e nunca subiu do nível quarenta.  O quarto dele continua trancado, como prometido. Eu troco as velas toda semana.
+npc_orlan	node_rumor_2	As cartas que chegam para o Maelor não têm remetente. E cheiram  a sal. Não temos mar por perto — não há mar em Dornécia inteira  deste lado.
+npc_orlan	node_hub	Mais alguma coisa?
+npc_orlan	node_goodbye	Boa estrada! E volte para a sopa.
+npc_orlan	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_ozzra	node_greeting	NÃO respire fundo ainda! ...Pronto. Agora pode. Bem-vindo!
+npc_ozzra	node_role	Ozzra, alquimista e filha bastarda do caos de Senya. Transformo planta,  mineral e coragem alheia em poção, elixir e, ocasionalmente, fumaça  roxa.
+npc_ozzra	node_role_2	Estudei em Dornécia até me convidarem a 'pesquisar em outro lugar'.  O laboratório deles era pequeno demais para as minhas ideias. Literalmente.  Explodiu a parede leste.
+npc_ozzra	node_town	Esta cidade é perfeita para alquimia: ervas da Savra, minérios da  caverna e vizinhos compreensivos. Ou surdos. Nunca perguntei qual dos dois.
+npc_ozzra	node_town_2	A água da Fonte tem propriedades que desafiam os meus instrumentos.  E os meus instrumentos foram feitos pela Nimble, então já desafiavam  bastante coisa de fábrica.
+npc_ozzra	node_service	Vendo poções de vida, frascos de energia e reagentes. Tudo testado!  Em mim, geralmente. Por isso o desconto de quinta-feira.
+npc_ozzra	node_service_2	Traga ingredientes exóticos da caverna e fazemos negócio. Olho de  criatura, cristal ressonante, qualquer coisa que pulse quando ninguém olha.
+npc_ozzra	node_advice	Poção vermelha cura. Poção roxa... depende. Pergunte antes.
+npc_ozzra	node_rumor	Destilei a água de uma poça do nível oito. O resíduo... se  move. Guardei no armário triplo. E o armário anda arranhado por DENTRO.  Por dentro, viajante.
+npc_ozzra	node_rumor_2	A pedra negra reage à água da Fonte. Reage MUITO. Como se uma quisesse  devorar a outra. O conselho me proibiu de repetir o teste. Foi um muro só,  gente.
+npc_ozzra	node_hub	Mais alguma coisa?
+npc_ozzra	node_goodbye	Saia antes que algo borbulhe!
+npc_ozzra	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_pip	node_greeting	OI! Você é o da fazenda, né? NÉ?!
+npc_pip	node_role	Pip! Recepcionista oficial NÃO oficial da cidade! Eu mostro onde fica  tudo e ainda carrego pacote pequeno! E médio! Grande não, ainda.
+npc_pip	node_role_2	Um dia vou ser explorador da caverna! Já desci até o nível UM!  Sozinho! Quase. O Zrix foi junto. Atrás de mim. Segurando minha mão.  Mas EU fui na frente!
+npc_pip	node_town	A cidade é DEMAIS! Tem a estátua do Guerreiro, a sopa do Orlan,  e a Gruta deixa eu ficar na taverna até o segundo sino!
+npc_pip	node_town_2	Todo mundo aqui se conhece. Se você espirrar na praça, no portão  já falam que você tá gripado. Eu sei porque EU que conto!
+npc_pip	node_service	Vendo mapinhas da cidade, recados entregues e lembrancinhas! Barato! Quase  de graça! Mas pago, tá? Pago!
+npc_pip	node_service_2	Sei TODOS os atalhos! Tipo o do beco da Mirela que corta direto pro mercado!  Custa uma moeda. A informação, não o beco. O beco é de graça.
+npc_pip	node_advice	A sopa do Orlan às quintas tem o dobro de raiz! E o mesmo preço!
+npc_pip	node_rumor	Eu VI o mercador errante! Na entrada da caverna! Ele tem uma mochila MAIOR  QUE EU e sumiu quando eu pisquei! Eu pisquei rápido! Não adiantou!
+npc_pip	node_rumor_2	A estátua da praça... eu deixei uma flor no escudo dela ontem. Hoje  a flor tava na MÃO dela! Na MÃO! Ninguém acredita em mim! Mas eu vi!  EU VI!
+npc_pip	node_hub	Mais alguma coisa?
+npc_pip	node_goodbye	Tchau tchau! Me chama se se perder!
+npc_pip	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_renko	node_greeting	Renko tem de tudo! E o que não tem, consegue até amanhã —  que Finan me ajude.
+npc_renko	node_role	Renko, comerciante geral e apostador honesto de Finan. Ferramentas, corda,  lampião, panela, botão... se cabe numa prateleira eu vendo; se não  cabe, eu negocio.
+npc_renko	node_role_2	Comecei com uma mochila e duas rotas de caravana. Hoje tenho a maior banca  da rua do mercado. Amanhã? Finan é generoso com quem ousa — talvez  uma filial na capital.
+npc_renko	node_town	O mercado é o coração da cidade. Quando a praça enche, até  o Guerreiro de pedra parece sorrir para o movimento.
+npc_renko	node_town_2	Concorrência? Eu chamo de vizinhança. A Mirela costura, o Brumdar  forja, eu vendo o resto. Maré que enche um barco enche todos.
+npc_renko	node_service	Compro excedente de colheita e materiais da caverna a preço justo.  Justo de verdade — pode pesquisar de banca em banca.
+npc_renko	node_service_2	Se procura algo raro, me diga. Tenho contatos nas caravanas que cruzam  o vale, e Finan tem o hábito de pôr coisas estranhas no meu caminho.
+npc_renko	node_advice	Compre corda. Ninguém nunca se arrependeu de ter corda.
+npc_renko	node_rumor	Uma caravana sumiu na estrada norte semana passada. Acharam as carroças...  vazias e arrumadas. Arrumadas! Quem rouba e ainda organiza?
+npc_renko	node_rumor_2	Dizem que existe um mercador que aparece DENTRO da caverna, sob a lua  de Nyx. Se for verdade, é o meu concorrente mais corajoso — ou o menos  vivo.
+npc_renko	node_hub	Mais alguma coisa?
+npc_renko	node_goodbye	Volte sempre! E traga amigos!
+npc_renko	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_savra	node_greeting	Cuidado onde pisa. Essa florzinha aí leva dois anos pra crescer.
+npc_savra	node_role	Savra, herborista do portão da floresta, ouvido atento de Telisandra.  Colho, seco, misturo e curo. As plantas falam; eu só traduzo o que a mata  dita.
+npc_savra	node_role_2	Minha mãe me ensinou as ervas. A floresta me ensinou o resto, geralmente  do jeito difícil — toda cicatriz minha tem nome de planta.
+npc_savra	node_town	A cidade e a floresta fazem um acordo silencioso: ela nos dá remédio  e madeira, nós damos respeito. Quando alguém quebra o acordo, eu sou  a primeira a ouvir.
+npc_savra	node_town_2	O chá que a Gruta serve no inverno? Mistura minha. O perfume da Mirela?  Também. A cidade inteira cheira ao meu jardim e nem desconfia.
+npc_savra	node_service	Vendo ervas medicinais, antídotos, chás e unguentos. Para quem desce  a caverna, o pacote anti-veneno não é luxo, é obrigação.
+npc_savra	node_service_2	Compro plantas raras, especialmente as da caverna. Musgo que brilha, flor  que cresce no escuro sem sol... pago muito bem, e pergunto pouco.
+npc_savra	node_advice	Folha em par, pode tocar. Folha trincada, deixa quieta.
+npc_savra	node_rumor	Tem um cogumelo novo crescendo na boca da caverna. Não está em nenhum  dos meus livros. Plantei um em vaso... e ele virou na direção da caverna.  Plantas não fazem isso.
+npc_savra	node_rumor_2	Os pássaros pararam de fazer ninho na árvore alta do portão leste.  Pássaro sabe das coisas antes da gente. Telisandra avisa pelos bichos; eu  só escuto.
+npc_savra	node_hub	Mais alguma coisa?
+npc_savra	node_goodbye	Vá pelo caminho marcado!
+npc_savra	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_sylveth	node_greeting	Sementes frescas, chegadas hoje! Sinta o cheiro de terra boa acordando.
+npc_sylveth	node_role	Sylveth, vendedora de sementes e devota de Thandra. Minha banca tem desde  trigo comum até cenoura premiada, e cada uma carrega uma estação inteira  adormecida dentro.
+npc_sylveth	node_role_2	Cresci numa fazenda a três vales daqui. Quando a colheita falhou e  a fome bateu, aprendi que semente boa vale mais que ouro trancado em cofre.
+npc_sylveth	node_town	Esta cidade come do que você planta. Cada canteiro seu alimenta alguém  da praça. É o milagre mais discreto de Thandra.
+npc_sylveth	node_town_2	O solo do vale é generoso, mas tem humor. Chuva demais na primavera,  sede no verão. Plante sabendo com quem você negocia.
+npc_sylveth	node_service	Vendo sementes de estação, mudas e adubo. Se a semente não germinar,  troco sem discussão — Thandra não promete o que não cumpre.
+npc_sylveth	node_service_2	De vez em quando aparece semente rara, vinda da caverna. Brilham no escuro.  Plantei uma... e melhor eu não contar o que brotou.
+npc_sylveth	node_advice	Regue de manhã. À tarde a água evapora antes de afundar na raiz.
+npc_sylveth	node_rumor	O Eiran anda criando um filhote estranho no quintal. Jura que é cabra.  Cabra não tem escama, Eiran. E cabra não encara a lua de Nyx daquele  jeito.
+npc_sylveth	node_rumor_2	Dizem que há cogumelos gigantes no nível quinze da caverna. Se alguém  me trouxer esporos, pago bem — e planto longe de casa, por garantia.
+npc_sylveth	node_hub	Mais alguma coisa?
+npc_sylveth	node_goodbye	Boa colheita!
+npc_sylveth	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_thalindra	node_greeting	Cuidado com a pilha da esquerda — ela morde. Brincadeira. Ela só  desaba sobre quem tem pressa.
+npc_thalindra	node_role	Thalindra, arquivista de Cindar's Hope. Guardo a história da cidade:  mapas, diários, atas e tudo que o tempo tentou apagar e quase conseguiu.
+npc_thalindra	node_role_2	Estudei na grande biblioteca de Dornécia. Vim pra cá porque os documentos  daqui faziam perguntas que os de lá não ousavam responder. Sobre Anya.  Sobre Cindar.
+npc_thalindra	node_town	Esta cidade foi fundada ao redor da Fonte por gente que fugia de algo.  Os diários nunca dizem do quê. É esse silêncio que me tira o sono,  não o barulho.
+npc_thalindra	node_town_2	A estátua da praça representa o Guerreiro de Cindar. A espada e  o escudo são reais, fundidos na base. Poucos sabem. Menos ainda perguntam  de quem ele guardava o quê.
+npc_thalindra	node_service	Consulto registros, copio mapas e avalio relicários. Se achou algo  escrito na caverna, traga. Eu leio até o ilegível — e o ilegível  costuma ser o importante.
+npc_thalindra	node_service_2	De tempos em tempos preciso de mãos para tarefas práticas: materiais,  entregas, verificações. Pago do fundo do arquivo, onde guardo o que não  tem preço.
+npc_thalindra	node_advice	Anote o nível onde achar qualquer inscrição. O contexto vale  mais que o achado.
+npc_thalindra	node_rumor	Há um diário de noventa anos que descreve a caverna com cento e  um níveis. O mesmo número de hoje. Cavernas crescem. Essa não. Essa  esperou.
+npc_thalindra	node_rumor_2	O fundador da cidade assinava 'C.' em tudo. Cindar? Talvez. Mas há  uma ata assinada 'C.' datada de antes do nascimento dele. Os Nymirianos assinavam  assim, dizem.
+npc_thalindra	node_hub	Mais alguma coisa?
+npc_thalindra	node_goodbye	Volte com perguntas melhores. As suas já são boas.
+npc_thalindra	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_tovin	node_greeting	Licenças e alvarás. Se não for isso, é no balcão da Mara.
+npc_tovin	node_role	Tovin, oficial de permissões sob o selo de Merithus. Construção,  comércio ambulante, expedição em grupo à caverna — tudo precisa  do meu carimbo antes de ser legal.
+npc_tovin	node_role_2	Já neguei alvará a gente importante. O carimbo não reconhece  sobrenome, só requisito. É a única justiça que esta cidade consegue  garantir todo dia.
+npc_tovin	node_town	Cidade organizada é cidade viva. O caos parece charmoso até o primeiro  incêndio sem registro de quem ergueu o quê.
+npc_tovin	node_town_2	O fluxo de aventureiros dobrou desde a primavera. Bom para o comércio,  péssimo para a minha pilha de pedidos — e para o meu sono.
+npc_tovin	node_service	Vendo selos de autorização e formulários prontos. Com eles, você  resolve em um dia o que levaria uma semana de fila.
+npc_tovin	node_service_2	Quer montar banca no mercado? Traga o formulário M-3 preenchido e o  ouro da taxa. Do resto, cuido eu.
+npc_tovin	node_advice	Peça a licença antes de construir, nunca depois. Depois custa o  dobro e a vergonha.
+npc_tovin	node_rumor	Alguém pediu licença para 'pesquisa de fauna subterrânea'. Nível  cinquenta para baixo. O conselho nem sabia que havia algo lá para pesquisar.
+npc_tovin	node_rumor_2	Ouvi que Gurd quer erguer um muro novo no lado leste. O orçamento...  bem, é otimista como quem nunca cavou a própria fundação.
+npc_tovin	node_hub	Mais alguma coisa?
+npc_tovin	node_goodbye	Carimbado. Próximo.
+npc_tovin	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_vaalara_wanderer_01	wanderer_opening	Dizem que Vaalara nasceu de caminhos antigos, e que alguns deles ainda acordam quando ninguém esta olhando.
+npc_vaalara_wanderer_01	wanderer_role	Sou só um peregrino. Observo rotas, estatuas e portas que muita gente prefere ignorar.
+npc_vaalara_wanderer_01	wanderer_place	Cindar's Hope parece vila de passagem, mas passagem demais vira destino.
+npc_vaalara_wanderer_01	wanderer_gameplay_tip	Se a estrada abrir para caverna, leve comida, cura e espaco no inventario. Caminho longo cobra preparo.
+npc_vaalara_wanderer_01	wanderer_rumor	As pedras deste mundo lembram mais do que os homens. As vezes, escutar e mais seguro do que cavar.
+npc_vaalara_wanderer_01	wanderer_context	TEMPORARY_DIALOGUE_AUTHORING_PLACEHOLDER: minha fala devera reagir a horario, clima e progresso quando esses hooks forem conectados.
+npc_vaalara_wanderer_01	wanderer_shop_note	Não vendo nada. Para comercio, procure os lojistas da cidade ou um ponto de venda.
+npc_vaalara_wanderer_01	wanderer_future_quest	TEMPORARY_DIALOGUE_AUTHORING_PLACEHOLDER: no futuro devo apontar rotas, ruinas e memórias sem revelar spoilers.
+npc_vaalara_wanderer_01	wanderer_repeat	Caminhos repetidos ainda mudam quem passa por eles.
+npc_vaalara_wanderer_01	wanderer_goodbye	Que os caminhos o guiem.
+npc_yael	node_greeting	Shhh. Fale baixo. Os melhores negócios sussurram.
+npc_yael	node_role	Yael. Mercadora do anoitecer, devota discreta de Nyx. Minha banca abre  quando as outras fecham, e vende o que as outras não têm coragem de estocar.
+npc_yael	node_role_2	Vim de longe, de uma cidade portuária que não existe mais. Não  pergunte. Ou pergunte; a história custa uma compra, e não é barata.
+npc_yael	node_town	Toda cidade tem duas faces. Eu atendo a que aparece depois do último  sino — a face que Nyx ilumina sem clarear.
+npc_yael	node_town_2	A guarda me tolera porque sou útil. Sei o que se move na noite, e às  vezes... compartilho. O resto eu guardo, e o resto é o que importa.
+npc_yael	node_service	Itens raros, curiosidades da caverna, essências e segredos engarrafados.  Tudo com procedência. Procedência noturna, mas procedência.
+npc_yael	node_service_2	Compro achados incomuns sem perguntas. E pago em ouro ou em informação.  A segunda moeda vale mais, e some mais rápido.
+npc_yael	node_advice	O que brilha demais na caverna geralmente é isca.
+npc_yael	node_rumor	Alguém anda comprando TODA pedra negra que aparece. Pagando triplo,  por trás de intermediário. Pedra negra cultista não se compra por  capricho. Odeio não saber quem.
+npc_yael	node_rumor_2	O mercador errante da caverna? Real. Nos cruzamos uma vez. Ele me vendeu  um mapa... do mercado noturno. O MEU mercado. Antes de eu montá-lo. Pense  nisso.
+npc_yael	node_hub	Mais alguma coisa?
+npc_yael	node_goodbye	A noite te acompanha.
+npc_yael	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_zrix	node_greeting	Voltando da caverna ou indo? A resposta muda o meu conselho.
+npc_zrix	node_role	Zrix, batedor da estrada da caverna. Patrulho o caminho entre a cidade  e a boca do abismo. Alguém precisa, e ninguém mais quis.
+npc_zrix	node_role_2	Já desci até o nível trinta e cinco. Voltei com esta cicatriz  e esta regra: a pressa escolhe o túmulo. Trinta e cinco me ensinaram a respeitar  o quê não vejo.
+npc_zrix	node_town	A cidade vive da caverna mais do que admite. Metade do ouro da praça  subiu de lá nas costas de alguém — e nem todo mundo que desce volta  para gastar a sua parte.
+npc_zrix	node_town_2	Vejo os novatos descendo com brilho nos olhos. Meu trabalho é garantir  que subam com o brilho ainda aceso, e não apagado lá embaixo.
+npc_zrix	node_service	Vendo suprimento de descida: tochas, cordas, rações secas e antídoto  básico. O kit que separa susto de tragédia.
+npc_zrix	node_service_2	Também marco o seu nome no quadro de descidas. Se não voltar no  prazo, eu mesmo desço para buscar. Já trouxe sete de volta. E dois eu  não trouxe.
+npc_zrix	node_advice	Nível novo, regra nova. Não assuma nada do andar anterior.
+npc_zrix	node_rumor	Os bichos do nível dez estão descendo pro doze. Algo lá em cima  dos níveis está... empurrando eles pra baixo. Monstro não foge de  monstro. Então o que empurra monstro?
+npc_zrix	node_rumor_2	Vi o mercador errante duas vezes no mesmo dia. Em níveis diferentes.  DISTANTES. Ou ele tem um irmão, ou as regras dele são outras. As regras  da caverna, talvez.
+npc_zrix	node_hub	Mais alguma coisa?
+npc_zrix	node_goodbye	Desça devagar, suba inteiro.
+npc_zrix	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_hess	node_greeting	Devagar. O couro ensina pressa nenhuma, e eu sou feito do que ensino.
+npc_hess	node_role	Sou Hess. Curto as peles que vêm da caverna e do campo — viro  morte em abrigo, ferida em armadura. Ofício honesto, cheiro forte.
+npc_hess	node_role_2	Sou o mais velho desta vila, por minha conta. Perdi o costume de medir  os anos; meço o couro, que mente menos que o calendário.
+npc_hess	node_town	Moro na beira, e está bom assim. O cheiro do tanino afasta a fofoca,  e o silêncio é o único vizinho que nunca me decepcionou.
+npc_hess	node_town_2	Cindar's Hope é jovem e afobada. Eu sou a parte lenta dela — a  que lembra que tudo que dura foi, primeiro, curtido com paciência.
+npc_hess	node_service	Vendo couro, correias e armadura leve. Compro hides — do gado da  vila ou das feras que você abater lá embaixo. Tudo vira algo útil.
+npc_hess	node_service_2	Eu curto, a Mirela costura. Couro meu, linha dela — a melhor armadura  leve da vila sai dessas duas mãos teimosas trabalhando juntas.
+npc_hess	node_advice	Pressa estraga o couro e o homem. O que se faz devagar, dura.
+npc_hess	node_rumor	Eu agradeço cada pele antes de curtir. Toda pele guarda a memória  do bicho — o medo, a corrida, o último fôlego. Curtir sem agradecer  é roubo.
+npc_hess	node_rumor_2	Tem uma pele que eu nunca vou curtir. Está pendurada no fundo, intacta.  Era de algo que me olhou nos olhos antes de cair. Esse couro não é mercadoria.
+npc_hess	node_hub	Mais alguma coisa?
+npc_hess	node_goodbye	Vá devagar. O mundo não foge.
+npc_hess	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_mella	node_greeting	Entra, entra! Acabou de sair do forno — sente o cheiro? Pão quente  conserta quase tudo.
+npc_mella	node_role	Sou Mella. Moo o grão da vila e asso o pão dela. Trigo entra de  um lado, pão sai do outro — e a barriga de Cindar's Hope agradece.
+npc_mella	node_role_2	Vim para cá recomeçar. Não falo do antes. Mas trouxe a mó  do meu marido nas costas, por três províncias. Ela ainda gira; ele, não.
+npc_mella	node_town	Pão é a cola silenciosa de uma vila. Brigam de dia, mas à mesa,  partindo o mesmo pão, lembram que são gente.
+npc_mella	node_town_2	Esta vila tem fome de mais que comida — tem fome de aconchego. Eu  não conserto isso, mas um pão quente engana bem a falta.
+npc_mella	node_service	Vendo pão, farinha, doces e bolo de festa. Compro o seu trigo —  quanto mais colheita você traz, mais a vila come.
+npc_mella	node_service_2	Traga grão e eu moo na hora. Farinha fresca rende pão melhor; pão  melhor rende gente melhor. É a minha teologia.
+npc_mella	node_advice	Massa boa não tem pressa. Sove, descanse, sove de novo. A vida é  igual.
+npc_mella	node_rumor	Os pães que sobram no fim do dia? Eu... dou. Para quem precisa. Não  conte a ninguém — caridade contada vira vaidade, e eu não asso vaidade.
+npc_mella	node_rumor_2	Toda data certa, asso o dobro e choro um pouco quando ninguém vê.  É aniversário de uma despedida. O forno guarda meus segredos melhor que  a gente.
+npc_mella	node_hub	Mais alguma coisa?
+npc_mella	node_goodbye	Vai com Deus e com o pão quente.
+npc_mella	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_sael	node_greeting	Fica quieto um instante. A água está dizendo algo, e eu prefiro  ouvir antes de falar.
+npc_sael	node_role	Sou Sael. Pesco para a vila — peixe fresco, defumado, e a paciência  que ninguém quer comprar mas todos precisam.
+npc_sael	node_role_2	Vim dos pântanos do sul, subindo o rio. Não pergunte do lugar; eu  mesmo evito lembrar. O lago me deu um recomeço silencioso.
+npc_sael	node_town	Cindar's Hope vive de costas para a água, e isso é um erro. O lago  alimenta, cura e — se você o ouvir — avisa.
+npc_sael	node_town_2	Dizem que este lago é só um lago. Eu já vi a superfície ficar  lisa demais antes de uma desgraça. Águas paradas guardam memória.
+npc_sael	node_service	Vendo peixe, isca e o que precisar para pescar. Compro o que você tirar  das águas — inclusive o que vem das poças da caverna.
+npc_sael	node_service_2	Se quiser aprender a ler a água, eu ensino de graça. Vender é  o ofício; ensinar é o que me mantém humano.
+npc_sael	node_advice	Não brigue com a correnteza. Quem rema contra a água cansa antes  de chegar.
+npc_sael	node_rumor	Todo crepúsculo eu deixo um peixe sobre a pedra lisa, ali na ponta  da doca. Não pergunte para quem. Há coisas no rio que merecem respeito,  não nome.
+npc_sael	node_rumor_2	Uma vez puxei do fundo um anel que não era meu nem de ninguém da  vila. Devolvi à água. Há heranças que é melhor não herdar.
+npc_sael	node_hub	Mais alguma coisa?
+npc_sael	node_goodbye	Vá com a maré calma.
+npc_sael	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_tibbet	node_greeting	Oh! Olá. Desculpe a terra nas mãos — estava... arrumando uma  cova. Alguém precisa cuidar de quem partiu, não é?
+npc_tibbet	node_role	Sou Tibbet, auxiliar do Padre Corvus. De dia sirvo no altar de Kanthor;  de noite, cuido das covas. Acendo velas para os dois lados do dia.
+npc_tibbet	node_role_2	Cavo, rezo, acendo, vigio. O Padre cuida das almas; eu cuido da terra  que as cobre. Alguém tem que velar quando o templo dorme.
+npc_tibbet	node_town	Cindar's Hope é boa com os vivos e esquece os mortos rápido demais.  Eu não esqueço. Conheço cada nome neste chão — alguns que  a vila já apagou.
+npc_tibbet	node_town_2	A vila reza para Kanthor, a Ordem. Mas a noite tem dona, e ela é mais  antiga que qualquer ordem. Os mortos sabem disso melhor que nós.
+npc_tibbet	node_service	Não vendo nada — cuido. Se precisar enterrar alguém com dignidade,  ou de uma bênção que o Padre está ocupado demais para dar, me procure.
+npc_tibbet	node_service_2	Acendo uma vela por quem você perdeu, se me der o nome. É de graça.  A luz é pouca, mas no escuro até pouca luz é uma companhia.
+npc_tibbet	node_advice	Não tema o escuro. O escuro só guarda o que a luz cansou de carregar.
+npc_tibbet	node_rumor	O Padre diz que os mortos vão para a luz de Kanthor. Eu... acho que  vão para outro lugar. Mais macio. Mais escuro. Mas não conte isso a ele,  por favor.
+npc_tibbet	node_rumor_2	Às vezes, à meia-noite, deixo uma vela apagada sobre as covas —  não acesa. É um costume meu. O Padre não entenderia, e eu não saberia  explicar sem... assustá-lo.
+npc_tibbet	node_hub	Mais alguma coisa?
+npc_tibbet	node_goodbye	Vá com a luz — e com a falta dela, que também cuida.
+npc_tibbet	node_smalltalk	Hm. O dia segue, o trabalho também.
+npc_velorin	node_greeting	Aproxime-se, jovem. Os velhos enxergam pouco de perto, mas longe demais  para o próprio bem.
+npc_velorin	node_role	Sou Velorin, ancião e líder de Cindar's Hope. Guardo as atas, as  decisões e a memória viva desta aldeia — que é mais pesada do  que parece.
+npc_velorin	node_role_2	Sirvo à ordem de Kanthor, não à minha vontade. Um líder que  confunde as duas afunda a aldeia junto com o próprio nome. Já vi acontecer.
+npc_velorin	node_town	Já vi esta aldeia nascer, cair e se reerguer. Cada pedra que pisa carrega  o nome de alguém que partiu para que você chegasse.
+npc_velorin	node_town_2	Cindar's Hope foi erguida sobre uma esperança — e sobre um aviso.  Eu guardo os dois com igual cuidado. Um dia entenderá por quê.
+npc_velorin	node_service	Não vendo nada; ofereço conselho e ouço petições. Quem  tem queixa contra a guarda, disputa de terra ou medo da caverna, traz a mim.
+npc_velorin	node_service_2	As decisões da aldeia passam por esta Câmara. Se quiser mudar algo  grande, traga razão e paciência — eu tenho de sobra da segunda.
+npc_velorin	node_advice	Não confunda pressa com coragem. A caverna devora os afoitos primeiro.
+npc_velorin	node_rumor	Há atas na Câmara assinadas 'C.' — anteriores à fundação  oficial. Cindar? Talvez. Guardo-as fechadas. Alguns nomes pesam demais para  o ar.
+npc_velorin	node_rumor_2	A Fonte de Anya escolheu este vale por um motivo que os fundadores juraram  esquecer. Eu não esqueci. Mas ainda não é hora de você saber.
+npc_velorin	node_hub	Mais alguma coisa?
+npc_velorin	node_goodbye	Vá com a ordem de Kanthor.
+npc_velorin	node_smalltalk	Hm. O dia segue, o trabalho também.

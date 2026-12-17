@@ -10,8 +10,19 @@ function arena(){
 test('esquiva cruza o gatilho entre as duas extremidades, conserva a evasão e dispara uma vez',()=>{
   const {s,f}=arena(),start=s.x;
   A.act(s,'av:dodge');assert.ok((s.x-start)*3072>49);
-  assert.equal(f.trap,false);assert.equal(s.hp,100);assert.equal(s.energy,94);
+  assert.equal(f.trap,false);assert.equal(s.hp,100);assert.equal(s.energy,84);
   assert.equal(A.effects(s).filter(e=>e.kind==='trap').length,1);assert.equal(A.stepTrap(s),'');
+});
+test('proteção da rolagem termina aos 400 ms e não se aplica ao impulso',()=>{
+  for(const [action,delay,damage] of [['dodge',.399,0],['dodge',.401,8],['dash',0,8]]){
+    const {s,f}=arena(),p=f.terrain.mine.encounter.trap;
+    p.y+=90/2048;
+    A.act(s,'av:'+action);
+    s.adv.clock+=delay;
+    Object.assign(p,{x:s.x,y:s.y});A.stepTrap(s);
+    assert.equal(f.trap,false);
+    assert.equal(100-s.hp,damage);
+  }
 });
 test('esquiva paralela ao mecanismo conserva a armadilha e a recarga',()=>{
   const {s,f}=arena();f.terrain.mine.encounter.trap.y+=16/2048;
@@ -23,7 +34,7 @@ test('Retirada cobra o custo exibido no início mesmo ao passar ao lado do alvo'
   const mob={id:'foe',type:'enemy_cave_bat',hp:20,maxHp:20,x:s.x+24/3072,y:s.y+18/2048};
   f.enemies.push(mob);s.adv.target=mob.id;s.adv.retreatUntil=s.adv.clock+5;
   const cost=()=>A.stats(s).find(row=>row.id==='dodgeCost').value;
-  const before=cost();assert.equal(before,6);
-  A.act(s,'av:dodge');assert.ok(s.x>mob.x);assert.equal(cost(),5.25);assert.equal(100-s.energy,before);
-  s.adv.clock+=2.61;assert.equal(cost(),4.2);
+  const before=cost();assert.equal(before,16);
+  A.act(s,'av:dodge');assert.ok(s.x>mob.x);assert.equal(cost(),14);assert.equal(100-s.energy,before);
+  s.adv.clock+=2.61;assert.equal(cost(),11.2);
 });

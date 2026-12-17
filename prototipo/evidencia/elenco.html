@@ -36,7 +36,7 @@ a{color:#ffd485}input{accent-color:#ffcf7d;flex:1;min-width:90px}
     $('who').value=$('who').value?'':keys[row*6+col];
   };
   names.forEach((name,i)=>$('dir').add(new Option(name,i)));
-  await Promise.all([...keys.filter(k=>k!=='npc_nymiriano'),'oficios','pausa'].map(async key=>{
+  await Promise.all([...keys,'oficios','pausa'].map(async key=>{
     const src='arte/habitantes/'+key+'.png',im=art[src]=new Image();im.src='../'+src;await im.decode();
   }));
   let t=0,last=0,playing=true;
@@ -79,7 +79,7 @@ a{color:#ffd485}input{accent-color:#ffcf7d;flex:1;min-width:90px}
       a.activity=profile[moving?'work':mode]?.[0]||mode;
       if($('compare').checked){
         a.height=key?155:102;
-        const source=id==='npc_nymiriano'?'npc_vaalara_wanderer_01':id;
+        const source=id;
         g.save();g.translate(x+w*.26,a.y);if(a.flip)g.scale(-1,1);
         g.drawImage(art['arte/habitantes/'+source+'.png'],a.frame%5*96,Math.floor(a.frame/5)*96,96,96,
           -a.height/2,-a.height*94/96,a.height,a.height);

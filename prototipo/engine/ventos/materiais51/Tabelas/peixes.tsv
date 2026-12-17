@@ -1,0 +1,20 @@
+objeto	item	peso	noite	estacoes	minimo	maximo
+poco	item_fish_common	90	0		1	10
+poco	item_fish_pale	40	0		1	10
+poco	item_fish_cave_eel	22	0		1	10
+poco	item_fish_cave_eel	60	0		26	40
+poco	item_fish_frostfin	35	0		26	40
+poco	item_fish_mirrorfin	12	0		26	40
+lago	item_fish_common	120	0		0	0
+lago	item_fish_river_perch	50	0		0	0
+lago	item_fish_sun_bass	18	0	Verao	0	0
+lago	item_fish_amber_trout	11	0	Outono	0	0
+lago	item_fish_mirrorfin	1	1		0	0
+lago	item_fish_pale	1	1		0	0
+lago	item_fish_common	120	0	Inverno	0	0
+lago	item_fish_frostfin	40	0	Inverno	0	0
+lago	item_fish_mirrorfin	1	1	Inverno	0	0
+lago	item_fish_pale	1	1	Inverno	0	0
+lua	item_fish_cave_eel	30	1		0	0
+lua	item_fish_ruin_lamprey	14	1		0	0
+lua	item_fish_void_angler	5	1		0	0

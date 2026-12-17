@@ -151,5 +151,106 @@ globalThis.bancoAlcance=(()=>{
       return {log,png:sheet.toDataURL()};
     }finally{Date.now=now;performance.now=perf}
   }
-  return {record,draw,live};
+  // IA parada, mesmo relógio para pose e impacto, cenário sem obstáculos no laboratório.
+  function contactSheet(id,boundary=false,angles=false){
+    const types=['enemy_cave_mite','enemy_kobold_scout','enemy_construct_sentry',
+      'enemy_corrupted_bone_knight','enemy_lava_bulwark','boss_ithryndor'];
+    const headings=['right','downright','down','downleft','left','upleft','up','upright'];
+    const sheet=document.createElement('canvas'),log=[];
+    sheet.width=8*180;sheet.height=(angles?4:boundary?3:6)*200;
+    const c=sheet.getContext('2d'),now=Date.now,perf=performance.now;
+    c.imageSmoothingEnabled=false;
+    floor.nodes=[];floor.sites=[];
+    floor.terrain={...floor.terrain,mine:{...floor.terrain.mine,rows:Array(64).fill('.'.repeat(96))},formations:[]};
+    Date.now=()=>Math.floor(epoch+t);performance.now=()=>t;
+    try{
+      a.right='weapon_'+id;a.durability[a.right]=100;
+      const reach=Aventura.stats(s).find(x=>x.id==='reach').value;
+      const cases=angles||boundary?Array(angles?4:3).fill('enemy_kobold_scout'):types;
+      for(const [row,type] of cases.entries())for(const [i,heading] of headings.entries()){
+        const flight=/^(bow|crossbow|wand|staff)_/.test(id);
+        const degrees=angles?[6,19,50,67][row]:0;
+        if(angles){a.right=row<2?'weapon_spear_steel':'weapon_sword_steel';a.durability[a.right]=100;}
+        const angle=i*Math.PI/4+degrees*Math.PI/180,d=angles?(row<2?60:38):boundary?[44.2,47.2,48.2][row]:
+          Math.min(94,reach+[2,4,7,11,16,21][row]-(flight?4:0)-.5);
+        const dx=Math.cos(angle)*d,dy=Math.sin(angle)*d;
+        const unit={id:type+i,type,x:s.x+dx/3072,y:s.y+dy/2048,boss:row===5,hp:500,maxHp:500,next:1e6,phase:1};
+        floor.enemies=[unit];a.target=angles?null:unit.id;a.heading=heading;s.energy=100;
+        a.clock+=5;t+=5000;draw();t+=300;draw();
+        a.heading=heading;
+        const msg=Aventura.act(s,'av:light');
+        const miss=angles?row%2===1:boundary&&row===2;
+        if(msg!==(miss?'Golpe no ar.':''))throw Error([id,type,i,msg].join(' '));
+        world.effect('av:light');
+        const swing=Aventura.effects(s).findLast(ev=>ev.kind==='light');
+        for(let k=0;k<120&&!swing.done;k++){
+          t+=10;a.clock+=.01;Aventura.advanceWeapons(s,.01);
+        }
+        if(!swing.done)throw Error('Golpe sem resolução');
+        draw();
+        const damage=500-unit.hp;
+        log.push({type,heading,damage,miss});
+        const x=i*180,y=row*200;
+        const side=row===5?264:row===4?208:180;
+        c.drawImage(canvas,Math.round(480+dx*.45-side/2),Math.round(302+dy*.45-side/2-18-row*6),side,side,x,y,180,180);
+        c.fillStyle='#13242b';c.fillRect(x,y+180,180,20);
+        c.font='12px sans-serif';c.fillStyle=damage?'#fde1ab':'#ff7368';
+        const label=angles?(row<2?'Lança ':'Espada ')+degrees+'°':d.toFixed(1)+' px';
+        c.fillText(['E','SE','S','SO','O','NO','N','NE'][i]+'   '+label+'    −'+damage+' PV',x+8,y+194);
+      }
+      return {log,png:sheet.toDataURL()};
+    }finally{Date.now=now;performance.now=perf}
+  }
+  // Câmera, movimento, piso e IA do jogo. Só o elenco e as entradas são controlados.
+  function skirmish(pack){
+    const sheet=document.createElement('canvas');sheet.width=1200;sheet.height=600;
+    const c=sheet.getContext('2d'),now=Date.now,perf=performance.now;
+    const A=Aventura,P=PisoCaverna,log=[],events=new Set();
+    Date.now=()=>Math.floor(epoch+t);performance.now=()=>t;
+    try{
+      Object.assign(s,{x:start.x+72/3072,y:start.y,hp:100,energy:100});
+      a.grace=0;a.clock+=6;t+=6000;a.right=pack?'weapon_spear_steel':'weapon_sword_steel';
+      a.durability[a.right]=100;floor.trap=false;
+      floor.enemies=(pack?[[17,0],[9,14],[-10,14],[-17,0],[-10,-14],[9,-14]]:[[120,24]]).map(([dx,dy],i)=>{
+        const x=s.x+dx/3072,y=s.y+dy/2048,type=pack?'enemy_kobold_scout':'enemy_lava_bulwark';
+        if(!P.clear(x,y,floor.nodes))throw Error('Posição inicial bloqueada');
+        return {type,id:type+i,x,y,postX:x,postY:y,hp:260,maxHp:260,next:0,phase:1,level:1};
+      });
+      a.target=floor.enemies[0].id;
+      const initial=s.x,unit=floor.enemies[0],gap=(p,q)=>Math.hypot((p.x-q.x)*3072,(p.y-q.y)*2048);
+      let hero=0,mobs=0,overlaps=0,touches=0,damage=0,attacks=0,escape=0;
+      for(let i=0;i<120&&!a.dead;i++){
+        const before={x:s.x,y:s.y},positions=floor.enemies.map(o=>({x:o.x,y:o.y}));
+        const [dx,dy]=pack?(i<42?[1,0]:i<58?[0,1]:[-1,0]):
+          (i<19?[1,0]:i<29?[0,1]:i<51?[-1,0]:i<64?[0,-1]:i<95?[1,0]:[-1,0]);
+        if(!pack&&i>=85&&i<105)world.steer((unit.x-s.x)*3072,(unit.y-s.y)*2048);
+        else world.steer(dx,dy);
+        if(i>5&&A.weaponTargetInReach(s,unit.id)&&!(a.cooldowns.weapon>a.clock)){
+          const prior=s.energy;A.act(s,'av:light');if(prior>s.energy)world.effect('av:light');
+        }
+        t+=32;draw();A.tick(s,.032);
+        hero+=gap(s,before);escape=Math.max(escape,(s.x-initial)*3072);
+        floor.enemies.forEach((o,j)=>{
+          mobs+=gap(o,positions[j]);
+          if(o.hp>0&&!P.separado(s,o))overlaps++;
+        });
+        for(const ev of A.effects(s))if(!events.has(ev)){
+          events.add(ev);
+          if(ev.kind==='impact'&&ev.target==='player'){
+            if(ev.art==='bodyContact'){touches++;damage+=ev.amount;}else attacks++;
+          }
+        }
+        if([0,7,12,16,20,25,32,41,50,62,75,86,94,104,119].includes(i)){
+          const x=log.length%5*240,y=Math.floor(log.length/5)*200;
+          c.drawImage(canvas,360,187,240,178,x,y,240,178);
+          c.fillStyle='#172a28';c.fillRect(x,y+178,240,22);
+          c.fillStyle='#ffdf98';c.font='13px sans-serif';
+          c.fillText(((i+1)*.032).toFixed(2)+' s    PV '+Math.ceil(s.hp)+'    Alvo '+unit.hp+'    Toques '+touches,x+5,y+194);
+          log.push(i);
+        }
+      }
+      return {png:sheet.toDataURL(),result:{pack,hero,mobs,escape,overlaps,touches,damage,attacks,hp:s.hp,enemy:unit.hp}};
+    }finally{world.steer(0,0);Date.now=now;performance.now=perf}
+  }
+  return {record,draw,live,contactSheet,skirmish};
 })();

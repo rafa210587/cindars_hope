@@ -1,0 +1,6 @@
+ampola	cristal	Ampola de luz	5	6	Guarde uma nota do sol.
+vigia	pessoa	Guardiã das ondas	8	8	O som só atravessa a areia após três passos.
+altar	farol	Torre submersa	10	5	Devolva o acorde guardado.
+parede	arvore	Cedro	7	4
+pedra	cristal	Sal	3	9
+cais	porto	Jangada	9	10

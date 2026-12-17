@@ -64,12 +64,13 @@ const resourceValue=(s,id)=>Math.max(0,id==='energy'?Math.floor(s[id]):Math.ceil
 const paths={
   hp:'M1 3h2V1h4v2h2V1h4v2h2v6h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1z',
   mana:'M7 0h2v3h2v3h2v3h1v4h-2v2H4v-2H2V9h1V6h2V3h2z',
-  energy:'M7 0h7l-5 6h5L4 16l2-7H2z'
+  energy:'M7 0h7l-5 6h5L4 16l2-7H2z',
+  rest:'M6 1h4v2H7v5h2v2h5v-1h1v3h-2v2H5v-1H3v-2H1V5h2V3h3z'
 };
 function glyph(id){
   const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
   icon.setAttribute('viewBox','0 0 16 16');icon.setAttribute('aria-hidden','true');
-  icon.innerHTML='<path fill="currentColor" d="'+paths[id]+'"/><path fill="#fff5d1" d="'+({hp:'M3 4h3v2H3z',mana:'M4 9h2v3H4z',energy:'M8 1h3L6 7z'})[id]+'"/>';
+  icon.innerHTML='<path fill="currentColor" d="'+paths[id]+'"/><path fill="#fff5d1" d="'+({hp:'M3 4h3v2H3z',mana:'M4 9h2v3H4z',energy:'M8 1h3L6 7z',rest:'M12 2h1v2h2v1h-2v2h-1V5h-2V4h2z'})[id]+'"/>';
   return icon;
 }
 function set(el,value){if(el.textContent!==String(value))el.textContent=value}
@@ -83,12 +84,24 @@ function update(s,max,test,tr){
   if(get('hero-points').getAttribute('aria-label')!==pointsLabel)get('hero-points').setAttribute('aria-label',pointsLabel);
   get('hero-test').hidden=!test;
   meters.parentElement.classList.toggle('under-fear',s.scene==='cave'&&s.adv.fearUntil>s.adv.clock);
-  for(const id of resources){
+  const rest=Aventura.sleepStatus(s);
+  for(const id of [...resources,'rest']){
     let el=get('meter-'+id);
     if(!el){
       el=document.createElement('div');el.className='meter';el.id='meter-'+id;
       const label=document.createElement('span');label.append(glyph(id),document.createElement('span'));
       el.append(label,document.createElement('b'),document.createElement('i'),document.createElement('em'));meters.append(el);
+    }
+    if(id==='rest'){
+      const mins=Math.round(rest.remaining*60);
+      const time=Math.floor(mins/60)+'h'+String(mins%60).padStart(2,'0');
+      set(el.children[0].lastChild,tr('Energia','Energy'));
+      set(el.children[1],mins?time:rest.extra?'−'+rest.reduction+'%':tr('Dormir','Sleep'));
+      set(el.children[3],mins?'/ '+rest.limit+'h':rest.extra?tr('recup.','regen'):'');
+      el.style.setProperty('--amount',mins/(rest.limit*60)*100+'%');
+      el.classList.toggle('low',mins<=120);
+      el.title=tr('Tempo até precisar dormir.','Time until bedtime.')+' '+tr('Vigor máximo','Max stamina')+' −'+rest.lost+' · '+tr('Recuperação de vida e mana','Health and mana recovery')+' −'+rest.reduction+'%';
+      continue;
     }
     const v=resourceValue(s,id);
     set(el.children[0].lastChild,id==='hp'?tr('Vida','HP'):id==='mana'?'Mana':tr('Vigor','Stamina'));

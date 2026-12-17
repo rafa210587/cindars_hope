@@ -23,6 +23,7 @@ const Piloto = (() => {
   const frames=(action,id)=>action==='shot'&&Tecnica.family(id)==='crossbow'?44:actions[action][1];
   function duration(action,id){
     const w=profile(id);
+    if(id==='weapon_tool_shovel'&&['light','heavy'].includes(action))return .6;
     const base=action==='shot'?w.recover:['light','heavy'].includes(action)?Tecnica.moves[Tecnica.family(id)][action==='light'?2:3]:actions[action][2];
     return ['light','heavy','shot'].includes(action)&&Mostruario.read(id).runes?.includes('swift')?base/1.12:base;
   }
@@ -78,7 +79,7 @@ const Piloto = (() => {
     staff:{bend:1,advance:1,pitch:.84},
     wand:{bend:1,advance:2,pitch:.94}
   };
-  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher},frame){
+  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase},frame){
     const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
     const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
     const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
@@ -160,7 +161,7 @@ const Piloto = (() => {
     if(sentado){sink+=7;push+=2;}
     const lean=g?g.lean:push*.48+ev*(forward>0?4:1);
     // Mudar a altura do quadril sem encurtar os braços nem a passada.
-    const bodyHeight=h=>stance?h+(stance.hip-25)*(stance.equipped?1:clamp((h-2)/23)):h;
+    const bodyHeight=h=>stance?h+(stance.hip-25)*(stance.equipped?1:clamp((h-2)/23))+(stance.torso||0)*clamp((h-25)/13):h;
     const point=(f,r,h)=>[round(f*dx-r*dy),round((f*dy+r*dx)*.55-bodyHeight(h)),f*dy+r*dx];
     const sway=ev*lateral*6+(walk?sin(phase)*1.15:0);
     const hip=point(push*.42,step*.45+sway*.8,25-sink);
@@ -216,7 +217,7 @@ const Piloto = (() => {
       const lead=lateral?s===lateral:s===-forward;
       const stretch=dodge?track([[0,0],[.15,lead?.06:.38],[lead?.55:.37,1],[.73,lead?.92:.44],[1,0]],t):0;
       const spread=(walk?4.3:5)+(stance?.spread??0)+ready*(raised?1:2)+stretch*(lateral?9:2);
-      const footF=stride*(stance?.compact?.78:1)-s*(ready*(cut?6:3)+2*combat+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
+      const footF=stride*((!stance?.equipped&&stance?.strideScale)||(stance?.compact?.78:1))-s*(ready*(cut?6:3)+2*combat+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
       const up=lift+(dodge?track(lead?[[0,0],[.32,8],[.68,0],[1,0]]:[[0,0],[.21,0],[.55,9],[.88,0]],t):0)+extension*(1-extension)*(s<0?14:5);
       const foot=point(footF*(1-.6*air)-s*air*6,spread*s,2+up+air*(s<0?8:4));
       if(stance?.equipped)foot[1]+=stance.hip-25;
@@ -224,6 +225,14 @@ const Piloto = (() => {
       const knee=point((g?.knees||0)*(s<0?7:2)+(footF+push*.42)*.48+3+up*.78+ev*3+(walk?1.6*sin(Math.PI*swing):0)+air*(s<0?6:2),spread*s+sway*.42,13-sink*.43+up*.65+air*(s<0?6:3)-(s>0?3:0)*(g?.knees||0));
       if(stance?.equipped)knee[1]+=round((stance.hip-25)*.5);
       const thigh=point(push*.42,4*s+step*.45+sway*.8,24-sink);
+      // Na diagonal a passada em profundidade pode esconder uma canela inteira.
+      // Separe as pistas em tela sem alterar apoio vertical, profundidade ou mãos.
+      if(walk&&Math.abs(dx)>.5&&Math.abs(dy)>.5&&!g&&!air){
+        const lane=-s*Math.sign(dy),width=6.6+(stance?.spread??0)*.65;
+        foot[0]=round(lane*width+footF*dx*.43);
+        knee[0]=round(lane*(width-1)+footF*dx*.24+dx*(2+up*.5));
+        thigh[0]+=lane;
+      }
       const socket=sockets[s<0?0:1];
       const shoulder=point(...socket);
       let f=walk?5-7.4*s*cos(phase-.24):5,r=10*s,h=21-sink+(walk?1.3*cos(phase-.24)**2:0);
@@ -437,6 +446,15 @@ const Piloto = (() => {
         l.hand[0]+=sweep*6;l.elbow[0]+=sweep*3;
         l.near=l.shoulder[2]>=chest[2];
       }
+    }
+    // A câmera encurta o braço em profundidade. Alinhe o fio ao rumo no quadro de contato.
+    if(cut&&family==='sword'&&contactPhase&&!joined){
+      const delta=Math.abs(frame-Math.floor(contactPhase*n));
+      const blend=Math.max(0,1-delta/Math.max(2,n*.16));
+      const angle=Math.atan2(blade[1],blade[0]),turnTo=a-angle;
+      const theta=angle+Math.atan2(sin(turnTo),cos(turnTo))*blend;
+      const length=mix(Math.hypot(blade[0],blade[1]),1,blend);
+      blade[0]=cos(theta)*length;blade[1]=sin(theta)*length;
     }
     // O suporte pertence ao antebraço anatômico esquerdo em todos os rumos.
     let buckler=null;

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../">
+<title>Catálogo de moradores · Cindar’s Hope</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f1c583;--ink:#101f1e;--line:#37504a}
+body{margin:0;background:#0e1b1a;color:#f6ead1;font:15px system-ui}
+main{max-width:1480px;margin:auto;padding:0 3vw 20px}
+header,nav,.bar,.controls{display:flex;align-items:center;gap:8px}
+header{height:70px;border-bottom:1px solid var(--line);margin-bottom:20px;gap:16px}
+strong,h1,h2{font-family:Georgia,serif;margin:0}
+strong{font-size:24px}header span{color:var(--gold)}
+small,.tag{font:bold 11px system-ui;text-transform:uppercase;letter-spacing:1.6px;color:var(--gold)}
+header a{margin-left:auto;color:#bccfc5;text-decoration:none}
+.layout{display:grid;grid-template-columns:clamp(264px,24vw,345px) 1fr;gap:26px}
+aside{background:#152725;border:1px solid var(--line);border-radius:14px;padding:14px;align-self:start}
+.bar{justify-content:space-between}
+h2{font-size:21px}h1{font-size:clamp(23px,2.3vw,36px);line-height:1.16}
+input,button,select{color:inherit;font:inherit;border:1px solid #45615a;background:#203633;border-radius:8px;padding:9px;min-height:38px;cursor:pointer}
+input[type=search]{width:100%;margin:13px 0;background:#10201e;cursor:text}
+button:hover,select:hover{background:#33524b}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
+button:disabled{opacity:.4;cursor:default}
+button.active,#play{background:var(--gold);color:#251d15;border-color:var(--gold);font-weight:700}
+#list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-height:calc(100dvh - 238px);overflow:auto;scrollbar-width:thin;padding:2px;scrollbar-color:#59736a transparent}
+#list button{display:grid;justify-items:center;align-content:end;padding:4px 0 7px;min-width:0;font-size:12px;line-height:1.3;background:#203432;border:1px solid #314944;color:#dfebde}
+#list button:hover{background:#39544a}
+#list button.active{background:#47513c;color:#ffe0a1;border-color:var(--gold)}
+#list canvas{width:min(100%,80px);height:auto}
+canvas{display:block;image-rendering:pixelated}
+article{min-width:0}nav{min-height:51px;margin-bottom:14px}
+nav div{flex:1}nav button{font-size:22px;padding:6px 14px}
+#stage{position:relative;overflow:hidden;border-radius:14px;border:1px solid #758879;background:radial-gradient(ellipse at 50% 48%,#b4c4a9,#829b88 65%,#617e74)}
+#stage.dark{background:#203137}#stage.light{background:#e6d6b6}
+#stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#152f2610 1px,transparent 1px),linear-gradient(90deg,#152f2610 1px,transparent 1px);background-size:32px 32px;background-position:center;pointer-events:none}
+#large{width:100%;height:clamp(258px,40dvh,500px);position:relative;touch-action:pan-y}
+#stage button,#angle{position:absolute;top:12px;background:#142723de;color:#fff1cf;border:0;font-size:13px}
+#angle{left:12px;padding:7px 10px;border-radius:6px}#bg{right:12px}
+#views{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0}
+#views button{padding:4px 0;font-size:12px;min-width:0;background:#799184;color:#112823;border:2px solid transparent}
+#views button:hover{background:#a9b99f}
+#views .active{background:#c4cca7;border-color:#f7ca71;box-shadow:inset 0 0 0 1px #5a5433}
+#views canvas{width:100%;max-height:11dvh;object-fit:contain}
+#views.single{display:block;padding:10px;text-align:center;color:#c6d5c8}
+.controls{flex-wrap:wrap;margin:10px 0}
+#move{flex:1;min-width:140px;font-weight:bold}
+#phase{flex:1;min-width:90px;padding:0;accent-color:var(--gold)}
+#counter{min-width:66px;color:#d3e2d9;font-variant-numeric:tabular-nums}
+#quick{display:flex;flex-wrap:wrap;gap:6px}
+#quick button{font-size:13px;min-height:33px;padding:5px 12px;border-radius:20px}
+footer{color:#9bb4aa;font-size:13px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:850px){
+.layout{display:flex;flex-direction:column;gap:12px}aside{width:100%;padding:9px}
+#list{display:flex;max-height:none;overflow-x:auto}#list button{min-width:77px}#list canvas{width:55px}
+aside .bar{display:none}input[type=search]{margin:0 0 5px;min-height:32px;padding:5px 8px}
+header{height:50px;margin-bottom:10px}header small,header a{display:none}strong{font-size:21px}
+#large{height:clamp(195px,31dvh,340px)}#views{gap:3px}#views button{font-size:10px}
+nav{margin:0 0 8px}nav button{padding:5px 11px}
+.controls{gap:5px;font-size:13px}#phase{min-width:58px}#counter{display:none}
+}
+</style>
+<main>
+<header><strong><span>✦</span> Cindar’s Hope</strong><small> /　 Catálogo de moradores</small><a href="testes/atelie-movimento.html" target="_blank">Ateliê de movimento ↗</a></header>
+<p id="status" role="status">Preparando os personagens…</p>
+<div class="layout" hidden>
+<aside><div class="bar"><h2>Moradores</h2><small id="total"></small></div>
+<input id="search" type="search" placeholder="Buscar personagem…" aria-label="Buscar personagem">
+<div id="list"></div></aside>
+<article>
+<nav><div><small id="position"></small><h1 id="name" aria-live="polite"></h1></div>
+<button id="back" aria-label="Morador anterior" title="Anterior (←)">←</button><button id="next" aria-label="Próximo morador" title="Próximo (→)">→</button></nav>
+<div id="stage"><canvas id="large" aria-label="Movimento ampliado"></canvas><span id="angle"></span><button id="bg">◐ Fundo</button></div>
+<div id="views"></div>
+<div class="controls"><button id="prevMove" aria-label="Movimento anterior">‹</button><select id="move" aria-label="Movimento"></select><button id="nextMove" aria-label="Próximo movimento">›</button>
+<select id="speed" aria-label="Velocidade"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select>
+<button id="compare" aria-pressed="false" title="Comparar a caminhada com a folha original">Comparar sprite</button><button id="tour" title="Trocar de morador automaticamente a cada 5 segundos">Passeio</button></div>
+<div class="controls"><button id="play">Pausar</button><button id="prevFrame" aria-label="Quadro anterior">−1</button><input type="range" id="phase" min="0" max="99" value="0" aria-label="Quadro do movimento"><button id="nextFrame" aria-label="Próximo quadro">+1</button><output id="counter"></output></div>
+<div id="quick"></div>
+<footer>← → moradores　 ·　 ↑ ↓ movimentos　 ·　 Espaço pausa　 ·　 1–8 direção　 ·　 , e . quadro a quadro<br>As sugestões são da rotina do morador. O seletor também permite simular outras ações sem alterar a campanha.</footer>
+</article></div></main>
+<script src="arcos-visuais.js"></script><script src="arsenal-visual.js"></script><script src="aldeia-dados.js"></script><script src="rotinas-cidade.js"></script>
+<script src="piloto-catalogo.js"></script><script src="piloto-tecnicas.js"></script><script src="piloto-corpo.js"></script><script src="piloto-elementos.js"></script><script src="manequim.js"></script><script src="piloto-arte.js"></script><script src="elenco-articulado.js"></script><script src="habitantes-animados.js"></script>
+<script src="personagem-quadros.js"></script><script src="equipamento-jogo.js"></script><script src="heroi-equipado.js"></script>
+<script src="aventura-dados.js"></script>
+<script src="oficio-visual.js"></script>
+<script src="magias-visuais.js"></script>
+<script src="sobrevivencia-visual.js"></script>
+<script src="gestos-equipados.js"></script>
+<script src="grupo-campanha.js"></script>
+<script src="moveis-vale.js"></script>
+<script src="testes/pose-morador.js"></script>
+<script src="testes/catalogo-npcs.js"></script>
+</html>

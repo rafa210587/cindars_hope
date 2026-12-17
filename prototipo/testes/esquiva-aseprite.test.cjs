@@ -40,12 +40,12 @@ test('a esquiva usa a folha de 24 poses, com seis cels de 310 ms somados em cada
     assert.equal(world.PersonagemAnimado.pose({...base,dir,age:.31}).action,'');
   });
 });
-test('a esquiva preserva o deslocamento físico e continua consumindo seis de vigor',()=>{
+test('a esquiva preserva o deslocamento físico e consome dezesseis de vigor',()=>{
   const s={scene:'cave',day:1,hour:8,gold:100,hp:100,energy:100,mana:100,level:1,xp:0,x:.5,y:.6,bag:{}};
   av.init(s);
   av.view(s);s.adv.visited['1-1'].nodes=[];
   const x=s.x,y=s.y;
   assert.equal(av.act(s,'av:dodge'),'Esquiva.');
   assert.ok(Math.abs(Math.hypot((s.x-x)*3072,(s.y-y)*2048)-54)<1e-8);
-  assert.equal(s.energy,94);
+  assert.equal(s.energy,84);
 });

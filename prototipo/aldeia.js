@@ -576,20 +576,37 @@
   function advanceHours(s,n=1){
     init(s);
     if(!Number.isFinite(n)||n<0)return;
+    if(s.adv)s.adv.awakeHours=(s.adv.awakeHours||0)+n;
     s.hour+=n;
-    while(s.hour>=24){s.hour-=24;dawn(s);}rural().get('lunar').check(s);
+    if(Math.abs(s.hour-Math.round(s.hour))<1e-8)s.hour=Math.round(s.hour);
+    while(s.hour>=24-1e-8){s.hour=Math.max(0,s.hour-24);dawn(s);}rural().get('lunar').check(s);
     globalThis.Mochila?.updateMeals?.(s);
+    if(s.adv&&globalThis.Aventura)s.energy=Math.min(s.energy,vitalLimits(s).energy);
   }
   const vitalLimits=s=>s.adv&&globalThis.Aventura?Aventura.limits(s):{hp:100,energy:100,mana:100};
-  function rest(s){
+  const earlyBed=s=>s.hour<16&&(s.hour>=6||s.village.lastWake>=s.day*24);
+  function rest(s,now=false){
     const project=s.village.construction;
-    s.hour=8;const maintenance=dawn(s);rural().get('home')?.wake?.(s);
-    let news=project?.move?' '+s.village.moveNotice:project&&!s.village.construction?' Obra concluída · '+(blueprint[project.id]?.name||project.name||'Reserva de feno')+'.':'';
+    const hours=8+Math.floor(Math.random()*3),start=!now&&earlyBed(s)?22:s.hour;
+    const overnight=start+hours>=24-1e-8;
+    s.hour=overnight?Math.max(0,start+hours-24):start+hours;
+    if(s.adv)s.adv.awakeHours=0;
+    const maintenance=overnight?dawn(s):0;
+    s.village.lastWake=s.day*24+s.hour;
+    s.sleepQuality=1-(start>=22||start<6?.3:0)-(s.hunger<20?.2:0);
+    s.fatigue=Math.max(0,(s.fatigue||0)-70*s.sleepQuality);
+    rural().get('home')?.wake?.(s);
+    let news=overnight&&project?.move?' '+s.village.moveNotice:project&&!s.village.construction?' Obra concluída · '+(blueprint[project.id]?.name||project.name||'Reserva de feno')+'.':'';
     if(s.adv&&globalThis.Aventura?.restElder?.(s.adv))news+=' O Ancião recuperou a vida da fase atual.';
     delete s.village.restedUntilSleep;if(s.adv){
       globalThis.Aventura?.clearSpellBarrier(s.adv);s.adv.wandCharges={};
       if(bonus(s,'RelicMonthlyCalendarReveal'))s.village.dreamMonth=Math.floor((s.day-1)/28);
-    }globalThis.Mochila?.updateMeals?.(s);Object.assign(s,vitalLimits(s));return 'Dia '+s.day+' · Você descansou.'+news+' '+(rural().get('nyx')?.report(s)||'')+' '+rural().get('care').warning(s.village)+(s.village.lastReceipt?' A remessa rendeu '+s.village.lastReceipt+' ouro.':'')+(maintenance?' Manutenção da fazenda · −'+maintenance+' ouro.':'');}
+    }
+    globalThis.Mochila?.updateMeals?.(s);Object.assign(s,vitalLimits(s));
+    const minutes=Math.round(s.hour*60)%1440;
+    const wake='Dia '+s.day+' · Você dormiu '+hours+' horas e acordou às '+Math.floor(minutes/60)+'h'+String(minutes%60).padStart(2,'0')+'.';
+    return wake+news+' '+(overnight&&rural().get('nyx')?.report(s)||'')+' '+rural().get('care').warning(s.village)+(overnight&&s.village.lastReceipt?' A remessa rendeu '+s.village.lastReceipt+' ouro.':'')+(maintenance?' Manutenção da fazenda · −'+maintenance+' ouro.':'');
+  }
   const routines=globalThis.RotinasCidade||require('./rotinas-cidade.js');
   const nightNpc=routines.night;
   const open=routines.open;
@@ -724,8 +741,8 @@
       }
       case 'service_unlock_alaric_extended_patrol':daily('Requisitar cobertura da patrulha','Neutraliza a próxima armadilha na chegada',0,()=>{a.patrolNextTrap=true;},a.patrolNextTrap?'A patrulha já está de prontidão.':'');break;
       case 'service_unlock_renko_rotating_rare_stock':{const id=stock[(s.day-1)%stock.length];daily('Comprar do estoque raro',label(id),Math.ceil(basePrice(id)*1.25),()=>paidItem(s,id,1,Math.ceil(basePrice(id)*1.25)));break;}
-      case 'service_unlock_liora_rest_song':daily('Ouvir a canção de repouso','Recupera 25 de mana e vigor',0,()=>{const max=vitalLimits(s);s.energy=Math.min(max.energy,s.energy+25);s.mana=Math.min(max.mana,s.mana+25);});break;
-      case 'service_unlock_orlan_reserved_room':daily('Descansar no quarto reservado','Acorde na manhã seguinte',0,()=>rest(s));break;
+      case 'service_unlock_liora_rest_song':daily('Ouvir a canção de repouso','Recupera até 25 de mana e vigor',0,()=>{const max=vitalLimits(s);s.energy=Math.min(max.energy,s.energy+25);s.mana=Math.min(max.mana,s.mana+25*(globalThis.Aventura?.recoveryFactor(s.adv)??1));});break;
+      case 'service_unlock_orlan_reserved_room':daily('Descansar no quarto reservado','Dormir de 8 a 10 horas',0,()=>rest(s,true));break;
       case 'service_unlock_savra_antidote_bench':daily('Preparar antídoto','Uma glândula de podridão',0,()=>{transformed(s,{item_material_rot_gland:1},'item_consumable_potion_antidote');},!s.bag.item_material_rot_gland?'Traga uma glândula.':'');break;
       case 'service_unlock_maelor_night_guide':daily('Seguir Maelor ao encontro de Nyx','Use a lente de Luandil na noite de Nyx (dia 21)',0,()=>{v.flags.nyx=true;},v.flags.nyx?'Caminho já descoberto.':lunar.event(s.day)!=='nyx'||s.hour<20?'Volte na noite do dia 21, a partir das 20h.':!s.bag.luandil_lens?'Traga a lente de Luandil.':'');break;
     }
@@ -1409,7 +1426,9 @@
         const cost=area==='tavern'?50:0;
         const bed=area==='tavern'&&(s.scene!=='interior'||s.house!=='House_Inn'||!['guest_01','guest_02'].includes(v.room))?'Use uma cama no quarto de hóspedes da Estalagem.':'';
         const warning=s.adv&&globalThis.Aventura?.restElder?.(s.adv,true)?' · O Ancião recuperará a vida da fase atual.':'';
-        opt(area+':sleep',cost?'Pagar a diária e dormir':'Dormir até amanhã',(cost?'50 ouro':'Recupera vida, mana e energia')+warning,bed||(s.gold<cost?'Ouro insuficiente.':''),()=>{s.gold-=cost;return rest(s);});
+        const early=earlyBed(s),price=cost?'50 ouro · ':'',blocked=bed||(s.gold<cost?'Ouro insuficiente.':'');
+        if(early)opt(area+':sleepNow','Dormir agora',price+'8 a 10 horas de sono'+warning,blocked,()=>{s.gold-=cost;return rest(s,true);});
+        opt(area+':sleep',early?'Dormir até amanhã':'Dormir agora',price+(early?'Deitar às 22h e acordar entre 6h e 8h':'8 a 10 horas de sono')+warning,blocked,()=>{s.gold-=cost;return rest(s);});
       }
       if(area!=='festival')opt(area+':wait','Aguardar 1 hora','O horário altera o atendimento da cidade.','',()=>{advanceHours(s);return 'Agora são '+Math.floor(s.hour)+'h.';});
       const event=festivals[yearDay(s)];
@@ -2058,7 +2077,7 @@
       try{v.index=index;return actions(s,'plots').find(a=>a.id==='v:plots:'+id);}
       finally{v.index=old;}
     },
-    blueprint,projectReturn,advanceHours,calendar,eventoNaPraca,visitante,shopLocal,bancaNyx,
+    blueprint,projectReturn,advanceHours,earlyBed,calendar,eventoNaPraca,visitante,shopLocal,bancaNyx,
     canRegrow:(s,i)=>{const id=s.village.plots[i]?.seed;return !!crops[id]?.regrow&&inSeason(s,id,i);},
     cropDays:id=>crops[id]?.days,unlock:(s,id)=>{init(s).unlocks[id]=true;},label,homeName,roomName};
   // Inclui os itens concedidos por encontros e pedidos que não têm ficha de loja.

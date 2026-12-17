@@ -1,0 +1,38 @@
+*{box-sizing:border-box}body{margin:0;background:#0e1d27;color:#fff1d9;font:15px/1.4 system-ui;color-scheme:dark}header,nav,.barra{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #38515d;background:#132631;padding:16px 3vw}strong,h2{font:27px Georgia}small{font:700 11px system-ui;letter-spacing:1px;color:#ffca79}small{margin-left:7px}button,select,input,textarea{color:inherit;background:#1c3746;border:1px solid #44606c;border-radius:7px;font:inherit;padding:9px 11px;min-width:0;max-width:100%}button{font-weight:600;cursor:pointer}button:hover,select:hover{border-color:#ffdf9e}button:disabled{opacity:.4}.primario,button.ativo{background:#ffcf79;color:#123544}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,30%);gap:18px;padding:20px 2.5vw}section,aside{background:#152b38;border:1px solid #314c59;border-radius:12px;overflow:hidden;align-self:start}.barra{padding:12px 16px}.barra label{display:flex;align-items:center;gap:10px}#base{margin-left:auto}canvas{display:block;width:100%;cursor:crosshair;touch-action:none;image-rendering:pixelated}output{color:#b8dfd7;flex:1;font-size:14px;min-width:175px}output.erro{color:#ffb795}aside{max-height:calc(100vh - 120px);overflow:auto}#abas{gap:5px;position:sticky;top:0;background:#11232f;padding:12px;z-index:2}#abas button{font-size:14px;padding:8px;flex:1}#form{padding:4px 18px 24px}#form label{display:block;color:#d5e6e8;font-size:14px;margin:13px 0}#form input,#form select,#form textarea{display:block;width:100%;margin-top:5px;background:#0d202c;color:#fff5df;font-size:15px}textarea{resize:vertical;min-height:94px}#form input[type=color]{height:45px;padding:3px}p{font-size:14px;color:#b3d1d6}h2{margin:14px 0}h3,summary{color:#ffd78e;font-weight:600;font-size:16px}details{border-top:1px solid #405866;padding:14px 0}summary{cursor:pointer}#form button{margin:4px 5px 4px 0}dialog{width:96vw;height:95vh;background:#112632;color:#fff;border:1px solid #5b777f;border-radius:8px;padding:8px}dialog::backdrop{background:#000b}iframe{display:block;border:0;margin-top:8px;width:100%;height:calc(100% - 54px)}@media(max-width:910px){main{grid-template-columns:1fr}aside{max-height:none}button,select{font-size:14px;padding:7px}header{padding:10px}.barra{padding:10px}}
+
+#boneco{background:linear-gradient(90deg,#101f31 50%,#eadab8 50%);image-rendering:pixelated;cursor:default;border-radius:8px}#form input[type=range]{accent-color:#ffd082;padding:0;cursor:pointer}#form output{float:right;text-align:right;min-width:48px;color:#ffda90}#abas button{font-size:13px;padding:7px 5px}
+
+.criador #mapa,.criador .barra:has(#ferramenta) label,.criador .barra:has(#ilha) label,#palco:empty{display:none}
+.criador main{grid-template-columns:minmax(0,1fr) minmax(420px,34%)}
+.criador section{position:sticky;top:10px}
+#palco{padding:0 16px}#palco .barra{justify-content:center;padding:12px 0 0}
+#boneco{cursor:pointer;touch-action:pan-y}
+.acoes,.destino{display:flex;align-items:center;gap:5px;margin-top:7px}
+#form .acoes button,#form .destino button{padding:8px;margin:0;flex:1;font-size:14px}
+#form .destino select{flex:1.5;margin:0}
+.guias{padding:12px 0;border-top:1px solid #405866}
+#form .campos:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#form .campos label{margin:0;min-width:0}
+#form .campos p,#form .campos label:has(input[type=range]){grid-column:1/-1}
+#form .campos input[type=checkbox]{width:24px;height:24px;accent-color:#ffce78}
+#form .campos p{margin:3px 0}
+@media(max-width:910px){.criador main{grid-template-columns:1fr}.criador section{position:static}.acoes,.destino{flex-wrap:wrap}.criador #palco{padding:0 6px}.criador #form{padding:4px 10px 20px}}
+
+#abas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:9px}
+#abas button{font-size:12px;padding:7px 2px}
+.pares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+#form .pares label{margin:6px 0}#form canvas{cursor:pointer;max-width:100%}
+#planta{font:15px/1.25 monospace;letter-spacing:3px;height:19em}
+#form input[type=checkbox]{width:22px;height:22px;accent-color:#ffc373}
+#form label{min-width:0}
+#form button{font-size:14px}
+@media(min-width:911px){main{grid-template-columns:minmax(0,1fr) minmax(415px,33%)}}
+
+#abas{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#abas button{padding:6px 2px;min-height:30px}
+#form .componente30{margin:0}
+#form details[open] summary{padding-bottom:6px}
+#form select{max-width:100%}
+#form textarea#mapa-arte{font-size:12px;line-height:1.1;letter-spacing:1px}
+@media(min-width:911px){aside{max-height:calc(100vh - 122px)}}
+@media(max-width:550px){#abas{grid-template-columns:repeat(3,minmax(0,1fr));position:static}}

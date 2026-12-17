@@ -152,6 +152,13 @@ test('cajado cura abaixo de 60% em combate com recarga, varinha não cura',()=>{
  assert.ok(group.equip(s.village,key,{...gear,id:'weapon_staff_oak'}));
  av.tick(s,.1);assert.equal(s.hp,45);av.tick(s,.1);assert.equal(s.hp,45);
 });
+test('a névoa do andar 100 permite a cura do companheiro de cajado',()=>{
+ const {s}=cave(),a=s.adv;s.hp=40;
+ a.floor=100;a.visited['1-100']={...a.visited['1-1'],depth:100};
+ assert.ok(group.equip(s.village,key,{...gear,id:'weapon_staff_oak'}));
+ assert.match(av.healingBlock(s),/névoa/);
+ av.tick(s,.1);assert.equal(s.hp,45);
+});
 test('foco de arco pressiona postura e varinha aproveita exposição',()=>{
  function shot(id,focused,exposed){
    const {s,e}=cave();e.hp=e.maxHp=500;

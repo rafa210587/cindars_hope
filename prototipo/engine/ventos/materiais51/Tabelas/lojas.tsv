@@ -1,0 +1,29 @@
+id	npc	nome	compra	venda
+shop_blacksmith	npc_brumdar	Blacksmith	1	0.6
+shop_brumdar	npc_brumdar	Brumdar Ferro-Quieto - blacksmith_repair_upgrade	1	0.6
+shop_cave_supplies	npc_zrix	Cave Supplies	1	0.6
+shop_corvus	npc_corvus	Padre Corvus - healing_blessing_temple	1	0.6
+shop_dagna	npc_dagna	Dagna Rocha-Morna - ore_mining_cave	1	0.6
+shop_eiran	npc_eiran	Eiran Valeclaro - animals_pets_feed	1	0.6
+shop_general_store	npc_renko	General Store	1	0.6
+shop_gruta	npc_gruta	Gruta Panela-Funda - tavern_food_rumors	1	0.6
+shop_gurd	npc_gurd	Gurd Carvalho-Torto - heavy_clearance	1	0.6
+shop_hess	npc_hess	Tanoaria do Hess	1	0.6
+shop_hund	npc_hund	Hund Carvalho-Torto - guard_transport	1	0.6
+shop_mara	npc_mara	Mara Vellum - licenses_contracts	1	0.6
+shop_mella	npc_mella	Padaria da Mella	1	0.6
+shop_mirela	npc_mirela	Mirela dos Laços - tailor_bags_clothing	1	0.6
+shop_nimble	npc_nimble	Nimble Galhobaixo - construction_buildings_move	1	0.6
+shop_orlan	npc_orlan	Orlan Pouso-Curto - inn_lodging_news	1	0.6
+shop_ozzra	npc_ozzra	Ozzra Fumacazul - alchemy_potions_fertilizer	1	0.6
+shop_pip	npc_pip	Pip Semente-Solta - tutorial_delivery	1	0.6
+shop_renko	npc_renko	Renko Três-Sorrisos - general_store_bargain	1	0.6
+shop_sael	npc_sael	Pescaria do Sael	1	0.6
+shop_savra	npc_savra	Savra Escama-Verde - herbs_antidote_forest	1	0.6
+shop_seeds_tools	npc_sylveth	Sementes e Utensilios	1	0.6
+shop_sylveth	npc_sylveth	Sylveth - seeds_crops_herbs	1	0.6
+shop_thalindra	npc_thalindra	Thalindra Véu-de-Lua - archive_lore_quests_blueprints	1	0.6
+shop_tovin	npc_tovin	Tovin Mãos-de-Selo - permits_altars_registry	1	0.6
+shop_weapons_armor	npc_shop_weapons_armor	Armas e Armaduras	1	0.6
+shop_yael	npc_yael	Yael Noite-Mansa - night_shop_rare_items	1	0.6
+shop_zrix	npc_zrix	Zrix das Estradas - maps_cave_contracts	1	0.6

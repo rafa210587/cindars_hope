@@ -49,8 +49,11 @@ test('atacantes desviam para o lado oposto ao aliado à frente, sem reagir a mor
   assert.equal(turn(-18,5),0);assert.equal(turn(36,8,0),0);assert.equal(turn(36,40),0);
 });
 test('o primeiro ataque após dano real usa o kit do limiar nos dois marcos',()=>{
-  for(const depth of [80,90])for(const [index,fraction] of [1,.661,.331].entries()){
+  // sample arredonda para cima. Começar um PV acima do limiar, mesmo com
+  // os 1.632 PV do Arauto e o golpe de um PV deste personagem.
+  for(const depth of [80,90])for(const [index,fraction] of [1,.66,.33].entries()){
     const r=sample(E,A,P,raw,depth,fraction,'parado');assert.ok(r.hit>0);
+    if(index)assert.ok(Math.ceil(r.maxHp*fraction)>r.maxHp*fraction);
     assert.equal(r.phaseAfterBlow,index+1);assert.equal(r.releases[0]?.art,ids[depth][index]);
   }
 });
@@ -75,7 +78,7 @@ test('esquiva evita portal, confusão e fenda; fenda sem defesa causa dano e rep
     assert.ok(A.act(s,'av:dodge'));const afterDodge=[s.x,s.y];release(s,e);
     assert.equal(s.hp,hp);assert.deepEqual([s.x,s.y],afterDodge);
     assert.ok(!(a.confusedUntil>a.clock));
-    const caught=sample(E,A,P,raw,depth,ratio===.25?.331:.661,'parado').result;
+    const caught=sample(E,A,P,raw,depth,ratio===.25?.33:.66,'parado').result;
     if(depth===90&&ratio===.25){assert.ok(caught.after.hp<caught.before.hp);assert.notEqual(caught.before.x,caught.after.x);}
     if(depth===90&&ratio===.55)assert.equal(caught.confusion,true);
     if(depth===80)assert.notDeepEqual(before,[caught.after.x,caught.after.y]);

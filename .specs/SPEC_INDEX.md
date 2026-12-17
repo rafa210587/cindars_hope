@@ -3,9 +3,9 @@
 > Gerado por `tools/generate_spec_index.ps1`. NAO editar a mao -- rode o script.
 > Indice compacto para descoberta barata de specs (status por pasta + cabecalho).
 
-Total: **560** specs
+Total: **564** specs
 - Fila-FABLE: 5
-- Fila: 133
+- Fila: 137
 - Closeout-MVP: 12
 - Build-Validated: 12
 - Implementado: 309
@@ -62,6 +62,7 @@ Total: **560** specs
 | spec_ficha_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_ficha_vaalara_v1.md |
 | spec_habilidades_previa_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_habilidades_previa_vaalara_v1.md |
 | spec_inventory_operations_and_action_readiness_v1 | Fila | CODE_COMPLETE | QUALITY_IMPROVEMENTS | - | .specs/a_implementar/spec_inventory_operations_and_action_readiness_v1.md |
+| spec_manequim_articulado_web | Fila | - | - | - | .specs/a_implementar/spec_manequim_articulado_web.md |
 | spec_manifesto_remessas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_manifesto_remessas_vaalara_v1.md |
 | spec_mapa_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_mapa_vaalara_v1.md |
 | spec_marcas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_marcas_vaalara_v1.md |
@@ -104,6 +105,7 @@ Total: **560** specs
 | spec_prototipo_navegador_integral_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_navegador_integral_v1.md |
 | spec_prototipo_pressao_combate_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_pressao_combate_v1.md |
 | spec_prototipo_progressao_fazenda_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_progressao_fazenda_v1.md |
+| spec_prototipo_sono_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_sono_v1.md |
 | spec_prototipo_temporada_rebanho_v3 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_temporada_rebanho_v3.md |
 | spec_prototipo_terreno_livre_v4 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_terreno_livre_v4.md |
 | spec_semantic_navigation_pilot_v1 | Fila | - | - | - | .specs/a_implementar/spec_semantic_navigation_pilot_v1.md |
@@ -146,8 +148,10 @@ Total: **560** specs
 | spec_vaalara_autoria_v3 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_autoria_v3.md |
 | spec_vaalara_capacidades_v4 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_capacidades_v4.md |
 | spec_vaalara_engine_web_v1 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_engine_web_v1.md |
+| spec_vaalara_estudio_31_50 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_estudio_31_50.md |
 | spec_vaalara_laboratorio_v2 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_laboratorio_v2.md |
 | spec_vaalara_nativo_v5_v10 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_nativo_v5_v10.md |
+| spec_vale_dos_ventos_independente | Fila | - | - | - | .specs/a_implementar/spec_vale_dos_ventos_independente.md |
 | spec_validation_efficiency_harness_v1 | Fila | CODE_COMPLETE — contratos de tooling PASS; integração real coordenada separadamente | SOLID_AI — continuidade de qualidade e organização | Core | .specs/a_implementar/spec_validation_efficiency_harness_v1.md |
 | spec_validation_human_playmode_smoke_v1 | Fila | A implementar | WAVE VALIDATION — Rede de Validação Humana Final | Core / Validation | .specs/a_implementar/spec_validation_human_playmode_smoke_v1.md |
 | spec_validation_outcomes_and_test_cleanup_v1 | Fila | CODE_COMPLETE | QUALITY_IMPROVEMENTS | - | .specs/a_implementar/spec_validation_outcomes_and_test_cleanup_v1.md |

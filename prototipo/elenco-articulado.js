@@ -18,7 +18,7 @@ globalThis.ElencoArticulado=(()=>{
   // Altura relativa, largura, ombro, respiração, traje, tecido, manga,
   // mãos, pernas, botas, capa, topo, queixo, raio e centro por vista.
   const cast={
-    corvus:[.83,.99,7,3.4,'robe','flax','flax','pale','flax','oak','flax',13,55,14,[46,43,51,49,48]],
+    corvus:[.83,.99,7,3.4,'robe','cream','sky','pale','sky','oak','sky',13,55,14,[46,43,51,49,48]],
     dagna:[.83,1.12,9,2.5,'leather','umber','oak','skin','coal','oak',null,10,51,18,[46,52,51,48,43]],
     eiran:[.81,.95,7,2.4,'leather','pine','pine','skin','oak','umber',null,12,48,20,[47,44,46,48,47]],
     gruta:[.81,1.18,10,2.1,'robe','rose','cream','orc','rose','oak',null,13,48,20,[46,44,44,47,48]],
@@ -34,7 +34,7 @@ globalThis.ElencoArticulado=(()=>{
     ozzra:[.8,.93,7,2.1,'leather','umber','umber','olive','umber','oak',null,9,48,23,[49,45,44,48,47]],
     pip:[.77,1.07,8,1.8,'leather','umber','flax','skin','umber','skin',null,12,56,21,[45,44,43,44,46]],
     renko:[.77,1.06,8,2.2,'leather','rose','rose','orc','umber','oak',null,5,51,25,[46,44,49,48,47]],
-    sael:[.85,.91,7,3.2,'leather','sea','sea','azure','coal','coal',null,4,45,20,[50,46,48,48,47]],
+    sael:[.93,1,9,3.2,'leather','sea','sea','azure','coal','coal',null,4,45,20,[50,46,48,48,47]],
     savra:[.8,1,8,2.7,'leather','pine','pine','olive','pine','olive',null,5,49,22,[47,44,44,48,48]],
     sylveth:[.81,.94,7,2.5,'leather','pine','pine','pale','flax','oak',null,8,49,20,[46,46,46,48,47]],
     thalindra:[.84,.92,7,3,'robe','sky','sky','pale','sky','oak','sky',9,47,18,[48,45,48,48,48]],
@@ -43,34 +43,33 @@ globalThis.ElencoArticulado=(()=>{
     vaalara_wanderer_01:[.84,1.08,8,2.9,'robe','ash','ash','olive','ash','oak','ash',8,48,22,[48,45,47,48,47]],
     velorin:[.85,1,8,3.2,'robe','iron','iron','pale','iron','coal','ash',8,55,16,[46,43,49,48,47]],
     yael:[.84,.92,7,2.3,'leather','sky','sky','azure','iron','oak',null,5,46,19,[45,44,48,48,48]],
-    zrix:[.8,1.04,8,2.1,'leather','umber','umber','olive','umber','oak','oak',5,47,22,[48,45,46,48,48]],
+    zrix:[.79,1.13,10,2.6,'leather','umber','umber','oak','umber','oak',null,16,49,23,[49,39,53,48,39]],
     alaric:[.81,1.06,9,2.7,'steel','iron','iron','iron','iron','iron',null,12,51,17,[48,45,49,48,48]],
     brumdar:[.79,1.17,10,2.9,'leather','oak','skin','oak','oak','oak',null,10,57,19,[49,50,46,50,49]],
     liora:[.85,1.05,8,2.8,'robe','cream','cream','pale','cream','hide','plum',8,48,21,[48,47,48,49,48]],
   };
-  cast.nymiriano=cast.vaalara_wanderer_01.slice();
-  cast.nymiriano[3]=3.5;
+  cast.nymiriano=[.84,.98,8,3.5,'robe','sea','sea','azure','sky','oak',null,10,44,17,[47,44,43,47,44]];
   // Grade local do esqueleto. Altura de quadril, caixa torácica, cintura,
   // profundidade de perfil, braço, coxa, abertura dos pés e largura final.
   // As medidas de roupa e pele são independentes das colisões do mapa.
   const shape={
-    alaric:[25,13,10,10,6,6,1,1.25],brumdar:[21,13,11,10,6,7,2,1.25],
-    corvus:[27,10,9,9,4,5,0,1.17],dagna:[23,14,12,10,5,6,1.6,1.28],
-    eiran:[24,10,8,8,4,5,0,1.13],gruta:[23,13,13,12,6,7,2,1.27],
-    gurd:[25,15,11,10,6,6,2,1.26],hess:[23,14,12,11,6,7,1,1.32],
-    hund:[26,12,10,9,5,6,1,1.2],liora:[24,10,9,9,4,5,0,1.15],
+    alaric:[25,13,10,10,6,6,1,1.25],brumdar:[24,13,11,11,6,7,2,1.19],
+    corvus:[27,11,10,9,4.6,5,1.4,1.17],dagna:[23,14,12,10,5,6,1.6,1.28],
+    eiran:[24,10,8,8,4,5,0,1.13],gruta:[24,13,12,11,5.6,6.5,2,1.24],
+    gurd:[25,16,11,12,7,6,2,1.26],hess:[25,13,11,10,5,7,1,1.16],
+    hund:[26,13,10,10,6,6,1,1.2],liora:[24,10,9,9,4,5,0,1.15],
     maelor:[28,9,7,7,4,5,0,1.08],mara:[27,9,8,8,4,5,0,1.08],
     mella:[22,12,12,11,5,6,1,1.24],mirela:[23,11,9,9,5,6,0,1.15],
     nimble:[22,11,9,9,5,6,1,1.19],orlan:[22,13,13,11,5,7,1,1.29],
     ozzra:[21,10,8,8,4,5,0,1.12],pip:[21,10,9,8,4,5,1,1.16],
-    renko:[22,11,10,9,5,6,1,1.20],sael:[29,10,8,8,4,5,0,1.1],
+    renko:[22,11,10,9,5,6,1,1.20],sael:[25,11,9,9,5,5,1,1.06],
     savra:[21,11,10,9,5,6,1,1.18],sylveth:[24,10,8,8,4,5,0,1.11],
     thalindra:[28,10,8,8,4,5,0,1.13],tibbet:[22,11,11,10,5,6,1,1.18],
     tovin:[22,12,11,10,5,6,1,1.21],vaalara_wanderer_01:[23,12,10,10,5,6,1,1.22],
     velorin:[27,12,10,10,5,6,1,1.21],yael:[29,9,7,7,4,5,0,1.04],
-    zrix:[22,12,10,10,5,6,1,1.22]
+    zrix:[24,14,12,11,6,7,1,1.24]
   };
-  shape.nymiriano=shape.vaalara_wanderer_01;
+  shape.nymiriano=[26,11,9,9,5,5,1,1.13];
   // Centro do gibão nas cinco vistas, linha da cintura e barra, centro da
   // manga e da bota na vista frontal. Os recortes acompanham ossos distintos.
   const tailoring={
@@ -88,78 +87,342 @@ globalThis.ElencoArticulado=(()=>{
     thalindra:[[48,46,49,48,48],59,84,64,49],tibbet:[[46,44,48,48,47],66,84,67,36],
     tovin:[[45,44,46,48,47],64,76,66,36],vaalara_wanderer_01:[[48,45,47,48,47],62,82,35,42],
     velorin:[[46,43,49,48,47],61,84,32,44],yael:[[47,44,48,48,48],60,72,62,52],
-    zrix:[[48,45,46,48,48],64,77,67,42]
+    zrix:[[49,42,48,47,42],64,78,66,48]
   };
-  tailoring.nymiriano=tailoring.vaalara_wanderer_01;
+  tailoring.nymiriano=[[47,43,42,47,43],57,80,34,47];
   function patch(ctx,sheet,pt,x,y,w,h,rx,ry,flip=false,row=0){
     ctx.save();ctx.translate(pt[0],pt[1]);if(flip)ctx.scale(-1,1);
     ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.clip();
     ctx.drawImage(sheet,x-w,y+row*96-h,w*2,h*2,-rx,-ry,rx*2,ry*2);
     ctx.restore();
   }
-  function clothes(id,a,sheet){
+  // O tecido se move com o quadril. Nenhuma mão, arma ou mecha vem da capa.
+  function drape(ctx,p,top,end,neck,base,drift,palette,border,trim,stole=false){
+    const length=end-top[1];
+    for(let j=0;j<=length;j++){
+      const t=j/length,cx=Math.round(top[0]+drift*t),w=Math.round(neck+(base-neck)*t);
+      let last,start=-w;
+      for(let x=-w;x<=w+1;x++){
+        const v=x/w,edge=w-Math.abs(x),h=length-j-Math.round(v*v*3);
+        const pleat=Math.cos(v*10+1.2*t)-v*.65+t*.45;
+        let col=palette[pleat<-.7?1:pleat<.35?2:pleat<1.1?3:4];
+        if(stole){
+          const band=Math.abs(x-Math.round(p.dx*w*.7));
+          if(band<4)col=band===3?trim:colors.sky[band<2?2:1];
+        }
+        if(h<0||x>w)col=null;
+        else if(!edge||!h)col=ink;
+        else if(h===1||edge===1)col=border;
+        else if(h===2||edge===2)col=trim;
+        if(col!==last){
+          if(last){ctx.fillStyle=last;ctx.fillRect(cx+start,top[1]+j,x-start,1)}
+          last=col;start=x;
+        }
+      }
+    }
+  }
+  const mantles={
+    corvus:['sky','#14203c','#e3b352',16],velorin:['iron','#172136','#b3d1df',17],
+    liora:['plum','#3d1c51','#e6b367',18],thalindra:['sky','#18233e','#f1c673',15]
+  };
+  function mantle(ctx,p,id,leg){
+    const [pal,edge,trim,r]=mantles[id],side=Math.abs(p.dx)>.95;
+    const drift=Math.round((p.walk?2:1)*Math.sin(p.phase-.7)-p.dx*(side?9:5));
+    drape(ctx,p,[p.chest[0]-Math.round(p.dx*4),p.chest[1]-4],p.hip[1]+leg-6,
+      side?6:10,side?10:r,drift,colors[pal],edge,trim);
+  }
+  function vestment(ctx,p,leg,waist,scale){
+    const [x,y]=p.hip,side=Math.abs(p.dx)>.95;
+    const hem=y+leg-8,sway=Math.round(Math.sin(p.phase-.6)*(p.walk?1.6:.4));
+    drape(ctx,p,[x,y-2],hem,Math.round(waist),Math.round((waist+6)*scale),sway,
+      colors.cream,colors.sky[1],'#d6a34a',!p.back);
+    if(!p.back){
+      const mid=p.chest[0]+Math.round(p.dx*(side?6:4));
+      for(let j=p.chest[1]-3;j<y-2;j++){
+        const w=j<p.chest[1]+2?4:3;
+        ctx.fillStyle=colors.sky[0];ctx.fillRect(mid-w,j,2*w+1,1);
+        ctx.fillStyle=gold;ctx.fillRect(mid-w+1,j,2*w-1,1);
+        ctx.fillStyle=colors.sky[2];ctx.fillRect(mid-w+2,j,2*w-3,1);
+      }
+    }
+    const buckle=x+Math.round(p.dx*(side?7:5));
+    ctx.fillStyle=colors.sky[0];ctx.fillRect(x-9,y-3,19,5);
+    ctx.fillStyle=colors.sky[2];ctx.fillRect(x-8,y-2,17,3);
+    ctx.fillStyle=gold;ctx.fillRect(x-8,y-2,17,1);
+    if(!p.back){
+      ctx.fillStyle='#734421';ctx.fillRect(buckle-2,y-3,5,5);
+      ctx.fillStyle='#f3ca65';ctx.fillRect(buckle-1,y-2,3,3);
+      ctx.fillStyle='#fff2a3';ctx.fillRect(buckle-1,y-2,1,1);
+    }
+  }
+  // A passada é medida no esqueleto local, separada da velocidade no mapa.
+  const strideById={
+    alaric:1.04,brumdar:1.25,corvus:.87,dagna:1.09,eiran:1.04,gruta:.97,
+    gurd:1.13,hess:1.07,hund:1.11,liora:.92,maelor:1.06,mara:.97,
+    mella:.9,mirela:.96,nimble:.91,orlan:.97,ozzra:.86,pip:.96,
+    renko:.92,sael:.91,savra:.93,sylveth:.99,thalindra:.94,tibbet:.88,
+    tovin:.94,vaalara_wanderer_01:.93,nymiriano:.92,velorin:.89,yael:1.03,zrix:1.05
+  };
+  // Acabamento na costura do punho, sem alterar pele, cabelo ou equipamento.
+  // A largura acompanha o braço. Os dois lados recebem a luz pela esquerda.
+  const cuffs={
+    alaric:['iron','#d7ae58'],dagna:['oak','#b88b62'],eiran:['pine','#cb9a4f'],
+    gruta:['cream','#9e5332'],hess:['umber','#c68142'],liora:['plum','#edbd6c'],
+    maelor:['coal','#8292af'],mara:['jade','#efc685'],mella:['cream','#c47747'],
+    mirela:['rose','#fac257'],nimble:['oak','#afbc61'],orlan:['oak','#dcb883'],
+    ozzra:['umber','#4da8ac'],pip:['hide','#f6cb74'],renko:['rose','#cf8f41'],
+    sael:['sea','#63ccd1'],savra:['pine','#edb240'],sylveth:['pine','#c4dd76'],
+    thalindra:['sky','#deaf65'],tibbet:['cream','#b38242'],tovin:['sky','#dfb456'],
+    nymiriano:['sea','#90e3e8'],velorin:['iron','#c4d2d4'],yael:['sky','#9cc4ef'],
+    zrix:['oak','#c19259']
+  };
+  function cuffSeam(ctx,id,elbow,hand,r){
+    const trim=cuffs[id];if(!trim)return;
+    const [cloth,thread]=trim;
+    const x=Math.round(elbow[0]*.34+hand[0]*.66),y=Math.round(elbow[1]*.34+hand[1]*.66);
+    const dx=hand[0]-elbow[0],dy=hand[1]-elbow[1],length=Math.hypot(dx,dy);
+    if(length<3)return;
+    const w=Math.min(4,Math.round(r*.72));
+    for(let i=-w;i<=w;i++)for(let j=-1;j<=1;j++){
+      ctx.fillStyle=j===0&&Math.abs(i)<w?thread:colors[cloth][j<0?2:0];
+      ctx.fillRect(x+Math.round((i*dy+j*dx)/length),y+Math.round((j*dy-i*dx)/length),1,1);
+    }
+  }
+  const profileInset={eiran:8,liora:9,maelor:8,mirela:9,nimble:8,ozzra:8,pip:7,renko:8,sael:8,
+    savra:8,sylveth:8,thalindra:9,tibbet:9,tovin:8,velorin:9,yael:8};
+  function clothes(id,a,sheet,build,hemScale){
     const [centers,belt,end,sleeve,boot]=tailoring[id],row=Math.floor(a.frame/5);
-    const [leg,chest,waist,depth,arm,thigh]=shape[id],fit=cast[id];
+    const [leg,chest,waist,depth,arm,thigh]=build,fit=cast[id];
     const cloth=colors[fit[5]],fabric=colors[fit[6]],skin=colors[fit[7]],pants=colors[fit[8]],shoes=colors[fit[9]];
     const small=id==='nimble'||id==='pip',side=row===2;
     return {
-      cape(ctx,p){
-        const x=centers[row],w=id==='zrix'?34:row===3?30:29;
-        const bottom=id==='zrix'?86:87;
-        ctx.save();ctx.translate(...p.chest.slice(0,2));if(a.flip)ctx.scale(-1,1);
-        const r=id==='liora'?23:id==='zrix'?25:21;
-        ctx.drawImage(sheet,x-w,row*96+36,2*w,bottom-36,-r,-6,2*r,leg+14);
-        ctx.restore();
-      },
+      cape(ctx,p){mantle(ctx,p,id,leg)},
       panel(ctx,p,{part,dot}){
         const r=side?depth:chest,b=side?Math.min(waist,depth):waist;
         const skirt=fit[4]==='robe'||['mara','orlan','dagna','brumdar','hess','savra','sylveth'].includes(id);
-        const hem=fit[4]==='robe'&&['gruta','mella'].includes(id)?leg-4:id==='dagna'?12:id==='brumdar'?11:skirt?Math.min(leg-5,Math.round((end-belt)*.68)):8;
+        const hem=id==='gruta'?leg-9:id==='mella'?leg-8:id==='dagna'?12:id==='brumdar'?11:skirt?Math.min(leg-5,Math.round((end-belt)*.68)):8;
         const sway=Math.round(Math.sin(p.phase-.6)*(p.walk?2:1));
         const [x,y]=p.hip,top=p.chest[1]-6;
         ctx.save();ctx.beginPath();ctx.rect(-80,-104,160,104+y+hem);ctx.clip();
         part(p.chest,p.hip,r,b,cloth);
         ctx.restore();
+        if(id==='corvus'){vestment(ctx,p,leg,b,hemScale);return;}
+        if(row>=3&&(id==='gurd'||id==='hund')){
+          // A nuca cobre a borda reta do painel entre os ombros.
+          patch(ctx,sheet,dot(p.chest,0,-6),centers[3],42,13,8,r-1,8,a.flip,3);
+        }
         // A barra abre abaixo do cinto sem incluir os braços da folha.
         // Os perfis dos dois anões têm um braço pintado sobre o gibão.
         // Use só o miolo do colete e a barra limpa, mesmo ao mover o cotovelo.
         const dwarf=id==='dagna'||id==='brumdar';
         const apron=['orlan','gruta','mella'].includes(id);
-        const source=dwarf||apron?(row>=3?3:0):row;
+        // O perfil dos orcs inclui o braço inteiro, até a luva. O miolo
+        // frontal deixa a silhueta livre para a passada articulada.
+        if(id==='sael'&&row>=3){
+          // A costura diagonal e as abas do casaco ficam atrás do cinto.
+          ctx.save();
+          ctx.translate(x,y);
+          if(a.flip)ctx.scale(-1,1);
+          const drift=sway*(a.flip?-1:1);
+          ctx.beginPath();
+          ctx.moveTo(-r,top-y);ctx.lineTo(r,top-y);ctx.lineTo(b,0);
+          ctx.lineTo(b+5+drift,10);ctx.lineTo(2+drift,12);
+          ctx.lineTo(-b-5+drift,10);ctx.lineTo(-b,0);
+          ctx.closePath();ctx.clip();
+          ctx.drawImage(sheet,38,3*96+37,20,19,-r,top-y,2*r,y-top);
+          ctx.drawImage(sheet,36,3*96+56,24,16,-b-7,0,2*b+14,12);
+          ctx.restore();
+          return;
+        }
+        if(id==='hess'&&row>=3){
+          // Couro entre as ombreiras. A cauda e a cabeça entram em seus próprios planos.
+          patch(ctx,sheet,dot(p.chest,0,1),49,54,10,9,r+1,12,a.flip,3);
+          patch(ctx,sheet,dot(p.hip,0,3),41,71,8,6,b,8,a.flip,0);
+          part(dot(p.hip,-b,0),dot(p.hip,b,0),2,2,colors.oak);
+          return;
+        }
+        const orcProfile=side&&(id==='gurd'||id==='hund');
+        // As mangas e os dedos pintados sobre o perfil não pertencem ao tronco.
+        const cleanSide=side&&profileInset[id];
+        const source=id==='zrix'?(row>=3?3:0):id==='thalindra'&&row<3?0:id==='gruta'?(row>=3?4:0):orcProfile||cleanSide?0:dwarf||apron?(row>=3?3:0):row;
         const cx=centers[source],srcTop=Math.max(35,belt-25);
-        const width=apron?12:dwarf?(id==='dagna'?14:13):side?depth+3:Math.round(chest*1.24);
-        const flare=dwarf||id==='orlan'?1:apron?3:skirt?(fit[4]==='robe'?6:3):1;
+        const width=id==='thalindra'?8:id==='zrix'?10:cleanSide||(orcProfile?11:apron?12:dwarf?(id==='dagna'?14:13):side?depth+3:Math.round(chest*1.24));
+        const opening=dwarf||id==='orlan'?1:apron?3:skirt?(fit[4]==='robe'?6:3):1;
+        const flare=Math.round((b+opening)*hemScale-b);
         const shift=p.chest[0]-x;
+        if(orcProfile){
+          // Base contínua sob a alça, inclusive com o braço à frente do corpo.
+          part(dot(p.chest,-p.dx*6,-5),dot(p.chest,-p.dx*7,3),6,6,cloth);
+          patch(ctx,sheet,dot(p.chest,-p.dx*2,-7),47,44,10,7,10,6,a.flip,3);
+        }
         ctx.save();ctx.translate(x,y);if(a.flip)ctx.scale(-1,1);
         ctx.beginPath();
         const delta=shift*(a.flip?-1:1);
         ctx.moveTo(delta-r,top-y);ctx.lineTo(delta+r,top-y);
         ctx.lineTo(b+1,0);ctx.lineTo(b+flare+sway,hem-3);ctx.lineTo(b+flare+sway-2,hem-1);
         ctx.lineTo(sway,hem+1);ctx.lineTo(-b-flare+sway+2,hem-1);ctx.lineTo(-b-flare+sway,hem-3);ctx.lineTo(-b-1,0);ctx.closePath();ctx.clip();
-        const edge=apron?12:dwarf?(id==='dagna'?11:12):width+(skirt?flare:0),drawWidth=r+flare+1;
+        const edge=id==='zrix'?11:cleanSide||(id==='hess'?13:apron?12:dwarf?(id==='dagna'?11:12):width+(skirt?flare:0)),drawWidth=r+flare+1;
         // Painéis superior e inferior têm escalas próprias para manter a fivela no quadril.
         if(dwarf&&row===1)ctx.translate(-1,0);
         const baker=id==='mella'&&source===0;
         // A tábua e os dedos da padeira pertencem à camada das mãos.
         const seam=baker?49:belt;
-        ctx.drawImage(sheet,cx-width,source*96+srcTop,width*2,seam-srcTop,-r-1,top-y,2*r+2,y-top);
-        const start=baker?68:belt;
-        ctx.drawImage(sheet,cx-edge,source*96+start,edge*2,end-start,-drawWidth,0,drawWidth*2,hem+1);
+        if((side||row===1)&&['orlan','maelor','thalindra','nymiriano'].includes(id)){
+          // A frente aponta para a esquerda neste espaço. No giro a abertura
+          // da roupa chega à silhueta e a lateral ocupa o centro do tronco.
+          if(p.dx*(a.flip?-1:1)>0)ctx.scale(-1,1);
+          const w=Math.ceil(drawWidth+Math.abs(delta)+2);
+          const band=(sx,sy,sw,sh,left,right,from,to)=>{
+            ctx.drawImage(sheet,sx,sy,sw,sh,left,from,right-left,to-from);
+          };
+          const neck=top-y;
+          if(id==='orlan'){
+            // O avental envolve a cintura. O colete continua por baixo do braço.
+            const join=side?-3:7;
+            band(48,3*96+45,9,18,join,w,neck,1);
+            band(51,3*96+63,8,16,join,w,1,hem+1);
+            band(side?44:37,46,side?12:19,19,-r-2,join,neck,1);
+            band(side?44:36,65,side?10:18,15,-w,join,1,hem+1);
+          }else if(id==='maelor'){
+            band(39,3*96+44,14,24,-w,w,neck,hem+1);
+            if(!side)band(44,44,14,22,-r-2,4,neck,hem-2);
+          }else{
+            const blue=id==='thalindra';
+            const join=side?-b:-4;
+            // Faixas sem medalhão nem cabelo, com a barra bordada da túnica.
+            band(51,blue?50:48,blue?6:4,blue?11:12,-w,w,neck,1);
+            if(blue)band(52,62,9,18,-w,w,1,hem+1);
+            else{
+              band(51,60,4,10,-w,w,1,hem-6);
+              band(53,70,6,10,-w,w,hem-6,hem+1);
+            }
+            if(!side)band(blue?42:40,44,13,blue?18:16,join-7,join+6,neck,1);
+            band(blue?46:44,blue?62:60,10,blue?17:20,join-(side?4:6),join+(side?2:6),1,hem+1);
+          }
+          ctx.restore();return;
+        }
+        if(baker&&side){
+          patch(ctx,sheet,[delta,-9],47,49,10,6,r+1,11,false,3);
+          ctx.drawImage(sheet,32,2*96+68,28,14,-drawWidth,0,drawWidth*2,hem+1);
+          ctx.restore();return;
+        }
+        if(id==='gruta'){
+          // Vestido de fundo e avental acompanham a rotação do peito.
+          // A fivela fica inteira no painel superior e a saia começa abaixo dela.
+          const front=row===0,diag=row===1;
+          const dir=a.flip?-1:1;
+          const buckle=front?0:Math.round(p.dx*dir*(side?10:6));
+          const waistY=3,apronWidth=front?11:diag?10:6;
+          const green=['#1e170f','#292410','#373319','#494624','#625b30'];
+          part([delta,top-y+7],[0,hem-5],r,b+3,green);
+          if(side)patch(ctx,sheet,[delta-3,-10],30,49,5,6,7,9,false);
+          if(row>=3||side||diag){
+            // As pregas verdes vêm da saia, abaixo do cabelo e acima dos pés.
+            const start=side?-r-1:diag?4:-drawWidth;
+            const stop=side?0:drawWidth;
+            if(row>=3)ctx.drawImage(sheet,32,3*96+63,32,19,start,-2,stop-start,hem+3);
+            else ctx.drawImage(sheet,32,3*96+67,13,15,start,-1,stop-start,hem+2);
+          }
+          if(row<3){
+            const sx=diag?33:38,sw=diag?21:19,sy=diag?96:0;
+            const neckline=side?46:42;
+            ctx.drawImage(sheet,sx,sy+neckline,sw,65-neckline,delta+buckle-apronWidth,top-y,apronWidth*2,waistY+y-top);
+            ctx.drawImage(sheet,sx,sy+65,sw,16,buckle-apronWidth-1,waistY,apronWidth*2+2,hem+1-waistY);
+          }
+          ctx.restore();return;
+        }
+        if(orcProfile&&id==='gurd'){
+          ctx.drawImage(sheet,36,srcTop,12,seam-srcTop,delta,top-y,r+1,y-top);
+          ctx.drawImage(sheet,37,3*96+srcTop,10,seam-srcTop,delta-r-1,top-y,r+1,y-top);
+
+        }else ctx.drawImage(sheet,cx-width,source*96+srcTop,width*2,seam-srcTop,-r-1,top-y,2*r+2,y-top);
+        if(orcProfile){
+          // A fivela fica na frente do quadril, fora do arco do cotovelo.
+          part([-6,3],[6,3],5,5,pants);
+          part([-9,0],[9,0],3,3,colors.umber);
+          ctx.drawImage(sheet,cx-10,belt-3,20,5,-10,-2,20,5);
+          patch(ctx,sheet,[10,0],cx,belt-1,4,4,3,3);
+        }else{
+          const start=baker?68:belt;
+          ctx.drawImage(sheet,cx-edge,source*96+start,edge*2,end-start,-drawWidth,0,drawWidth*2,hem+1);
+        }
         ctx.restore();
       },
       armArt(ctx,{shoulder,elbow,hand,s},p,{part,between}){
+        if(id==='gurd'||id==='hund'){
+          // A face externa do braço vem da coluna neutra. Mantenha o volume
+          // mesmo quando o antebraço aponta para a câmera.
+          const gurd=id==='gurd',r=arm,flip=s<0;
+          const biceps=between(shoulder,elbow,.32);
+          if(side){
+            const root=[shoulder[0]-Math.sign(p.dx)*3,shoulder[1]-2];
+            part(root,elbow,r+1,r-2,skin);
+            patch(ctx,sheet,root,gurd?67:65,gurd?41:35,6,6,r,r,flip);
+          }
+          part(shoulder,elbow,r,r-2,skin);
+          part(elbow,hand,r-1,r-3,skin);
+          patch(ctx,sheet,biceps,gurd?68:66,gurd?44:43,6,9,r,r+2,flip);
+          if(side&&gurd){
+            patch(ctx,sheet,[shoulder[0],shoulder[1]-2],67,41,6,7,r,r,flip);
+          }
+          if(!gurd)patch(ctx,sheet,shoulder,65,35,7,5,r+1,5,flip);
+          const cuff=between(elbow,hand,.38);
+          ctx.save();
+          ctx.translate(...cuff);
+          ctx.rotate(Math.atan2(elbow[0]-hand[0],hand[1]-elbow[1]));
+          patch(ctx,sheet,[0,0],gurd?71:68,gurd?59:54,6,5,r-.5,5,flip);
+          ctx.restore();
+          part(hand,hand,r-2,r-2,skin);
+          patch(ctx,sheet,hand,gurd?70:68,gurd?66:62,5,4,r-2,r-3,flip);
+          return;
+        }
+        if(id==='gruta'){
+          const bend=between(elbow,between(shoulder,hand,.5),.35);
+          const wrist=between(bend,hand,.64);
+          part(shoulder,bend,arm,arm-.6,colors.cream);
+          part(bend,wrist,arm-.5,arm-1,colors.cream);
+          patch(ctx,sheet,between(shoulder,bend,.25),29,48,5,5,arm-1,arm-1,s<0);
+          part(wrist,hand,4,3.6,colors.orc);
+          cuffSeam(ctx,id,bend,hand,arm);
+          part(hand,hand,3.6,3.6,colors.orc);
+          return;
+        }
+        if(id==='corvus'){
+          const cuff=between(elbow,hand,.58);
+          part(shoulder,elbow,arm+1,arm,colors.cream);
+          part(shoulder,between(shoulder,elbow,.33),arm+1,arm+1,colors.sky);
+          part(elbow,cuff,arm,arm+.5,colors.cream);
+          part(cuff,cuff,arm,arm,colors.sky);
+          const badge=between(shoulder,elbow,.22);
+          ctx.fillStyle='#142346';ctx.fillRect(badge[0]-3,badge[1]+1,7,2);
+          ctx.fillStyle=gold;ctx.fillRect(badge[0]-3,badge[1]+1,7,1);
+          ctx.fillRect(badge[0],badge[1]-1,1,4);
+          ctx.fillStyle=shine;ctx.fillRect(badge[0],badge[1]+1,1,1);
+          ctx.fillStyle=gold;ctx.fillRect(cuff[0]-2,cuff[1],5,1);
+          part(hand,hand,3,3,skin);return;
+        }
+        if(id==='sael'){
+          const cuff=between(elbow,hand,.68);
+          part(shoulder,elbow,arm,arm+1,cloth);
+          part(elbow,cuff,arm+1,arm,cloth);
+          patch(ctx,sheet,between(shoulder,elbow,.55),67,48,5,7,arm,6,s<0);
+          patch(ctx,sheet,cuff,69,57,5,3,arm,3,s<0);
+          part(hand,hand,3.5,3,skin);
+          return;
+        }
         const flip=sleeve<48?s<0:s>0;
         const r=arm-.25;
         const cuff=between(elbow,hand,.68);
         part(shoulder,elbow,r,r-.5,fabric);
-        part(elbow,cuff,r-.5,3,fabric);
+        part(elbow,hand,r-.5,3,fabric);
         const armor=['brumdar','dagna','alaric','hund','hess'].includes(id);
         const y=armor?44:49;
         patch(ctx,sheet,shoulder,sleeve,y,6,7,armor?r+1.4:r,armor?r+1.4:r+1,flip);
         patch(ctx,sheet,elbow,sleeve+(sleeve<48?-2:2),55,5,6,r,r,flip);
         patch(ctx,sheet,cuff,sleeve+(sleeve<48?-2:2),id==='orlan'?53:60,5,5,4,4,flip);
+        cuffSeam(ctx,id,elbow,hand,r);
         part(hand,hand,3,3,skin);
-        if(['gurd','hund','dagna','brumdar','alaric','orlan','nimble'].includes(id))
+        if(['dagna','brumdar','alaric','orlan','nimble'].includes(id))
           patch(ctx,sheet,hand,sleeve+2,66,5,5,3.6,3.6,flip);
       },
       leg(ctx,{thigh:root,knee,foot,roll},p,{part,dot,between}){
@@ -176,8 +439,22 @@ globalThis.ElencoArticulado=(()=>{
   }
   const usesProp=(id,a,work)=>work&&!['sleep','listen','guard','greet'].includes(a.activity)&&!['liora','mella','tibbet','tovin'].includes(id);
   const pairedProp=work=>[3,5,16,17,21,23].includes(work.row);
+  // Ajustes em unidades do esqueleto. Compensar o comprimento no quadril
+  // mantém o porte ao alongar o tórax, sem escalar cabelo ou equipamento.
+  const torsoFit={sael:4};
+  // Relação com o porte pintado nas cinco vistas. Uma escala por morador,
+  // nunca por rumo ou fase, para preservar os contatos durante o giro.
+  const sizeFit={alaric:.98,corvus:.96,eiran:.97,gruta:.98,gurd:.97,hess:.97,hund:.98,
+    liora:.97,maelor:.97,mara:.98,mella:1.01,nimble:1.03,orlan:1.02,ozzra:1.03,
+    renko:1.03,savra:1.05,sylveth:1.03,thalindra:.95,vaalara_wanderer_01:.94,
+    nymiriano:.96,velorin:.95,yael:.98,zrix:.92};
+  const groundFit={alaric:2,corvus:3,dagna:1,eiran:1,gruta:3,gurd:3,hess:3,hund:3,
+    liora:1,maelor:2,mara:2,mella:3,mirela:2,nimble:2,orlan:3,ozzra:1,pip:1,renko:1,
+    sael:3,savra:3,sylveth:1,thalindra:2,tibbet:2,tovin:1,vaalara_wanderer_01:2,
+    nymiriano:5,velorin:3,yael:2,zrix:6};
   function stance(id,span,a,work){
-    const u=work?.contact||0,bend=work?.bend||0,hands=[null,null];
+    // A pausa ereta não deve recuar a cabeça atrás do peito.
+    const u=work?.contact||0,bend=Math.max(0,work?.bend||0),hands=[null,null];
     if(id==='liora'){
       hands[0]=[10,-6,31];
       hands[1]=[11,5,28+(work?4*Math.sin(a.clock*14):0)];
@@ -188,9 +465,26 @@ globalThis.ElencoArticulado=(()=>{
       hands[1]=[6+10*u,9-4*u,high];
       if(['read','trade','cook','craft'].includes(a.activity))hands[0]=[10,-6,26+2*u];
     }
-    if(['corvus','velorin'].includes(id))hands[0]=[9,-16,34];
+    if(['corvus','velorin'].includes(id)){
+      const profile=a.sector===0||a.sector===4;
+      const cross=a.sector===3||a.sector===7;
+      hands[0]=[profile?27:cross?-5:8,profile?-8:-21,30];
+    }
     if(['ozzra','savra','tibbet','renko','nimble'].includes(id))hands[1]=[7+5*u,14,29+3*u];
-    if(['gruta','tovin'].includes(id))hands[0]=[8+5*u,-14,id==='gruta'?29+3*u:31];
+    if(id==='tibbet'&&!work)hands[1]=[a.sector%4===0?19:a.sector===1?0:8,18,26];
+    if(id==='gruta'){
+      span=15;
+      // A mão livre passa por fora da saia na diagonal frontal.
+      if(a.sector===3&&!work)hands[1]=[10-3*Math.cos((a.stepFrame||0)*Math.PI/10),19,21];
+      hands[0]=[a.sector%4===0?16:a.sector===3?6:10,-16,30];
+    }
+    if(id==='zrix'&&!work)hands[1]=[10,14,29];
+    if(id==='tovin')hands[0]=[8+5*u,-14,31];
+    if(id==='sael'&&!work){
+      // A rede pesa no punho direito. Em perfil, afaste a mão do centro do casaco.
+      const reach=a.sector%4===0?15:9;
+      hands[1]=[reach,15,23+Math.sin((a.stepFrame||0)*Math.PI/10)];
+    }
     if(id==='pip'){
       hands[0]=[8+7*u,-11,28+4*u];hands[1]=[7,11,28];
     }
@@ -210,23 +504,53 @@ globalThis.ElencoArticulado=(()=>{
         else if(!(['corvus','velorin'].includes(id)&&i===0))hands[i]=null;
       }
     }
+    if(work&&a.activity==='guard'){
+      hands[0]=[6,-10,24+u];hands[1]=[7+u,8,24+2*u];
+    }
+    if(work&&a.activity==='greet'){
+      hands[1]=[5+u*3,13+5*Math.sin((a.sinceStop??a.clock)*10)*u,23+20*u];
+      hands[0]=null;
+    }
+    if(a.activity==='sleep')hands.fill(null);
     const [hip,chest,,,,,spread]=shape[id];
-    return {compact:id==='dagna'||id==='brumdar',span:Math.max(span,chest-2),hip,spread,hands,forward:bend*.68,bend:bend*.76,turn:work?.32*u:0};
+    return {torso:torsoFit[id]||0,strideScale:strideById[id],compact:id==='dagna'||id==='brumdar',span:Math.max(span,chest-2)+Math.round((shoulderFit[id]||0)*.75),hip,spread,hands,forward:bend*.68,bend:bend*.76,turn:work?.32*u:0};
   }
   // O retrato acompanha a cabeça projetada. A mandíbula afunila antes
   // da gola para excluir o ombro e os objetos ao lado do rosto.
   // Contorno inferior por vista. Cada trio é y, margem esquerda e direita.
   // Inclui as orelhas, tranças e abas. Exclui ombreiras e itens da folha.
+  // As folhas de Corvus e Velorin usam o mesmo desenho para a cabeça.
+  const elderViews=[[33,29,62,40,36,56,51,41,52,57,44,49,60,46,47],[33,26,59,40,29,49,49,33,44,55,35,42,60,37,39],[29,34,66,35,35,66,39,34,67,45,30,64,52,29,64,56,31,63],[31,35,68,35,34,67,41,40,61,50,41,61,56,45,58,62,49,52],[31,31,61,39,33,62,43,41,64,49,44,65,54,49,60,59,54,57]];
   const masks={
+    vaalara_wanderer_01:[[23,24,73,30,28,70,35,35,61,43,40,58,49,46,53],[23,24,59,30,26,57,36,25,52,41,26,49,45,29,44,49,33,39],[29,39,76,37,35,76,40,36,76,43,55,76,47,60,74,49,65,70],[33,25,72,36,30,66,41,37,62],[31,26,58,38,26,61,43,25,47,47,31,40]],
+    alaric:[[39,29,68,46,34,62,52,39,58],[40,27,64,48,31,56,52,34,50],[37,31,66,45,35,65,52,48,61],[39,32,65,47,34,61],[38,30,64,49,35,59]],
+    gruta:[[30,24,73,36,31,65,41,38,56,45,44,51],[30,27,65,35,31,57,40,33,52,44,36,47],[29,37,66,36,45,65,42,48,64,47,51,60],[33,25,74,40,34,74,49,35,76,57,38,69,63,45,60,66,50,53],[33,29,69,39,38,70,43,44,74,50,46,74,55,49,73,61,53,68,65,59,63]],
+    hess:[[32,21,63,38,24,60,44,29,49],[32,20,58,41,23,51,46,28,41],[35,20,55,43,19,44,47,24,38],[42,30,68,50,33,64],[40,32,70,50,37,67]],
+    liora:[[35,29,70,41,30,68,46,43,54],[36,27,70,42,29,64,46,30,54,48,32,36],[37,31,67,44,31,61,48,45,56],[43,29,68,51,28,65,57,31,61,62,35,51,65,41,46],[40,27,66,46,38,71,54,41,70,59,50,68,62,55,60]],
+    maelor:[[39,30,70,45,38,60,49,44,56],[40,32,69,46,39,56,49,45,52],[39,31,65,46,39,61,50,50,57],[40,27,63,48,35,57],[39,29,64,48,36,58]],
+    mara:[[36,31,65,44,34,61,48,41,55],[37,29,65,44,33,54,51,37,46],[38,29,67,46,39,63,52,50,59],[37,31,66,43,36,60,46,43,51],[38,33,67,44,37,59,47,43,53]],
+    mella:[[32,23,64,39,33,59,42,40,51],[32,26,69,41,34,56,45,40,50],[37,24,64,46,37,62,49,47,56],[42,29,67,49,34,61],[37,29,66,48,42,60]],
+    mirela:[[44,20,72,46,36,58,48,42,52,49,45,49],[43,25,74,45,35,53,47,39,48,48,42,45],[43,30,73,46,35,56,48,40,47,49,43,45],[36,25,71,45,28,68,53,32,65,56,37,62,59,39,59,61,46,54],[35,27,71,43,27,61,47,29,54,53,31,51,56,35,49,59,37,46,61,40,42]],
+    orlan:[[34,27,65,43,34,60,47,40,53],[35,27,65,43,30,56,47,35,49],[40,29,64,46,29,50,50,34,43],[38,30,65,45,37,58],[38,30,67,46,39,61]],
+    ozzra:[[38,23,74,46,32,65,52,41,56],[37,23,70,45,31,58,51,35,48],[38,27,68,46,31,57,51,35,48],[37,25,72,44,30,64,52,33,60],[40,25,72,51,32,60]],
+    sael:[[34,30,76,40,37,67,44,45,58],[34,30,73,42,37,56,45,40,50],[38,29,69,45,34,56,48,38,44],[43,25,68,49,36,60],[40,26,67,49,30,52]],
+    savra:[[36,21,70,42,27,64,48,39,54],[34,26,69,39,32,63,44,32,54,48,34,42],[36,28,68,41,30,63,44,27,58,47,27,52,51,34,42],[43,27,67,51,33,60],[43,28,69,50,37,63]],
+    sylveth:[[34,23,70,43,32,61,47,40,54],[35,30,70,44,34,59,48,39,49],[37,28,66,46,36,63,50,52,59],[39,27,68,50,36,59],[38,26,66,48,33,60]],
+    thalindra:[[34,26,70,40,35,61,43,43,54],[36,27,63,42,32,52,45,36,44],[37,26,66,40,32,63,44,46,61,46,53,57],[38,27,69,46,33,64,53,36,60,58,42,55,61,47,50],[36,30,65,42,35,68,46,49,70,51,52,69,56,57,65,60,61,63]],
+    yael:[[35,23,70,43,32,61,47,40,53],[38,24,68,46,31,55,50,37,45],[40,28,68,49,36,63,52,51,59],[43,27,69,50,36,58],[40,26,67,50,35,60]],
+    eiran:[[38,26,72,45,32,65,51,41,54],[38,24,74,46,29,59,52,36,50],[37,24,70,45,31,68,52,48,62],[42,25,70,51,34,61],[40,25,75,51,38,65]],
+    zrix:[[36,28,69,43,34,65,49,45,54],[37,18,61,44,20,50,48,24,45,52,30,39],[34,29,79,39,32,79,42,34,74,46,37,60,51,42,53,54,46,49],[35,29,68,40,34,63,46,41,55,50,47,50],[34,19,60,37,29,60,43,31,62,49,39,65,54,47,66,58,57,64]],
+    nymiriano:[[37,26,68,40,36,58,43,43,51,45,45,49],[38,26,65,41,34,47,43,39,44,45,40,42],[35,26,65,38,32,45,40,36,39],[42,26,67,45,36,59,48,40,55,51,44,51,53,46,48],[37,23,65,39,37,65,43,40,66,49,46,65,53,48,61,56,50,57,57,54,56]],
+    gurd:[[30,30,65,36,34,61,45,38,58],[30,25,57,38,28,53,46,33,48],[31,40,75,38,45,73,46,53,66],[29,33,63,36,36,60,42,40,56],[30,25,58,37,29,48,42,32,46]],
+    hund:[[30,34,64,36,33,61,45,38,56],[20,34,55,29,33,57,38,31,52,43,36,46],[31,42,70,38,44,68,45,51,64],[24,34,59,34,36,56,38,44,50],[24,28,54,33,30,48,37,36,44]],
     dagna:[[32,20,72,40,24,69,47,33,59,51,36,56],[31,28,78,39,32,71,44,35,60,51,39,57],[31,29,78,40,32,82,46,42,68,50,45,51],[31,17,79,44,19,75,56,24,70,62,36,58],[34,16,67,42,17,52,54,17,48,60,25,41]],
-    pip:[[37,19,72,45,25,63,54,35,54],[38,19,68,49,26,55,55,35,52],[38,17,66,48,22,52,56,28,43],[35,20,75,47,25,66,51,37,56],[38,18,70,48,25,62,51,32,55]],
-    nimble:[[38,17,78,44,31,65,49,40,56],[38,14,73,44,28,59,49,33,49],[39,22,78,47,40,66,52,52,61],[39,22,70,47,33,60],[38,20,66,47,33,59]],
-    brumdar:[[31,24,74,37,34,65,48,35,62,57,41,56],[32,23,73,39,30,56,55,32,49],[32,24,75,39,27,48,53,29,43],[31,23,73,37,31,65,58,35,62],[32,22,72,43,29,52,55,33,45]],
-    renko:[[38,12,81,44,27,67,54,36,56],[38,13,80,47,26,60,55,32,47],[40,22,81,48,43,73,57,56,72],[38,16,78,49,33,61],[39,23,78,47,28,58,52,32,46]],
-    tibbet:[[32,26,78,42,28,71,48,33,61,63,44,50],[33,27,76,44,28,60,60,33,44],[34,30,77,47,40,74,57,56,68],[31,17,68,42,23,68,52,33,58],[35,30,76,46,30,67,53,33,56]],
-    tovin:[[33,16,75,42,29,61,53,30,55,60,39,48],[33,17,75,42,24,57,56,29,47],[35,18,73,43,24,56,55,26,42],[34,19,80,46,32,69,52,41,61],[34,25,80,45,34,69,52,41,65]],
-    corvus:[[15,20,59,40,26,60,56,39,52],[16,18,55,40,24,54,55,29,44],[20,14,61,42,16,62,55,23,57],[24,30,73,54,30,64],[22,30,73,55,31,64]],
-    velorin:[[15,20,59,40,26,60,55,39,52],[16,18,55,40,24,54,55,29,44],[20,14,61,42,16,62,55,23,57],[24,30,73,54,30,64],[22,30,73,55,31,64]]
+    pip:[[37,19,72,45,25,63,54,35,54],[38,19,68,49,26,55,55,35,52],[38,17,66,48,22,52,56,28,43],[34,25,71,42,29,64,46,44,56],[34,26,71,42,34,64,46,49,55]],
+    nimble:[[38,17,78,44,31,65,49,40,56],[38,22,73,43,33,59,49,36,49],[39,22,78,47,40,66,52,52,61],[39,22,70,47,33,60],[38,20,66,47,33,59]],
+    brumdar:[[31,24,74,37,34,65,48,35,62,57,41,56],[32,23,73,39,30,56,55,32,49],[32,24,75,39,27,48,53,29,43],[31,23,73,37,37,64,54,39,61,59,45,54],[32,22,72,43,29,52,55,33,45]],
+    renko:[[38,12,81,44,27,67,54,36,56],[37,18,80,42,29,61,49,34,54,55,38,49],[36,22,81,41,39,70,48,47,67,54,56,64],[38,16,78,49,33,61],[39,23,78,47,28,58,52,32,46]],
+    tibbet:[[32,26,78,42,28,71,48,33,61,59,42,52,65,46,48],[33,27,76,44,29,60,53,34,51,60,38,45,63,41,43],[34,30,77,47,44,72,55,53,67,62,60,64],[31,17,68,42,23,68,52,33,58],[35,30,76,46,30,67,53,33,56]],
+    tovin:[[33,16,75,42,29,61,53,30,55,60,39,48],[33,17,75,42,24,57,56,29,47],[35,18,73,43,32,56,50,34,49,56,35,42,60,36,38],[35,24,70,42,35,62,46,42,54],[34,27,72,41,36,64,45,40,57]],
+    corvus:elderViews,velorin:elderViews
   };
   function edges(points,y){
     let i=0;
@@ -235,63 +559,232 @@ globalThis.ElencoArticulado=(()=>{
     const t=(y-points[i])/(points[i+3]-points[i]);
     return [1,2].map(k=>Math.round(points[i+k]*(1-t)+points[i+k+3]*t));
   }
+  const shoulderFit={eiran:1,maelor:2,mara:2,ozzra:2,pip:2,thalindra:2,tibbet:2,
+    yael:2,nymiriano:-1,dagna:2,gurd:-2,hess:-1,hund:1,renko:2,sael:1,tovin:2,vaalara_wanderer_01:1};
+  const neckFit={
+    alaric:[3,3],maelor:[2,3],eiran:[1,0],nymiriano:[3,0],mirela:[2,0],orlan:[3,1],mara:[1,1],thalindra:[2,3],
+    yael:[2,3],liora:[1,2],corvus:[1,1],dagna:[1,1],velorin:[1,1],
+    nimble:[2,2],ozzra:[3,2],pip:[3,1],renko:[2,2],sylveth:[1,1]
+  };
   const heads=new WeakMap();
-  function portrait(ctx,p,a,sheet,fit,work){
-    const [,end,radius,centers]=fit.slice(11),row=Math.floor(a.frame/5);
-    const id=a.key.slice(4),build=shape[id],mask=masks[id]?.[row];
-    const sign=a.flip?-1:1,center=centers[row],cy=row*96;
+  // Compensação do topo visível por vista, em pixels do manequim.
+  // Medida em ciclo completo com os pés no mesmo eixo. Mantém o balanço da marcha.
+  const crownLift={
+    alaric:[-3,0,1,-3,3],
+    brumdar:[-2,-1,2,0,-1],
+    corvus:[-1,-1,-1,2,1],
+    dagna:[-1,-2,-1,2,-1],
+    eiran:[-2,3,1,0,-1],
+    gruta:[-1,-1,1,1,-1],
+    gurd:[-2,0,2,1,1],
+    hess:[-3,1,-2,1,3],
+    hund:[-2,2,2,2,2],
+    liora:[-2,-2,3,3,0],
+    maelor:[-1,0,1,0,1],
+    mara:[-3,1,3,4,0],
+    mella:[-4,-1,4,4,4],
+    mirela:[-1,-1,0,2,-2],
+    nimble:[-6,-1,0,7,4],
+    orlan:[-2,-1,1,2,1],
+    ozzra:[0,0,1,0,-1],
+    pip:[-1,0,2,0,-1],
+    renko:[-4,1,4,3,4],
+    sael:[-6,-5,2,5,9],
+    savra:[-6,-6,3,2,6],
+    sylveth:[-3,-1,3,0,0],
+    thalindra:[0,1,1,-1,1],
+    tibbet:[0,0,1,1,0],
+    tovin:[1,0,-1,1,1],
+    vaalara_wanderer_01:[-2,1,2,2,1],
+    nymiriano:[1,2,0,-1,-1],
+    velorin:[-1,-1,0,2,2],
+    yael:[-4,3,4,2,4],
+    zrix:[1,3,1,-2,-3]
+  };
+  // A nuca encontra a gola em cada vista (frente, 3/4, perfil, costas, 3/4 de costas).
+  // Não recalcular a altura pela extensão da barba, do cabelo ou da touca.
+  const napeY={
+    alaric:[41,41,42,41,41],brumdar:[45,45,45,45,45],dagna:[40,40,41,40,41],
+    eiran:[42,42,42,42,42],gruta:[40,40,40,40,40],gurd:[39,39,39,39,39],
+    hess:[34,34,42,44,44],hund:[38,38,39,38,38],liora:[40,40,40,40,40],
+    maelor:[40,40,40,40,40],mara:[39,39,39,39,39],mella:[36,36,37,36,36],
+    mirela:[39,39,39,39,39],nimble:[38,38,38,38,38],orlan:[39,39,39,39,39],
+    ozzra:[39,39,39,39,39],pip:[45,45,45,45,45],renko:[39,39,39,39,39],
+    sael:[35,35,35,35,35],savra:[39,39,39,39,39],sylveth:[38,38,38,38,38],
+    tibbet:[42,42,42,42,42],tovin:[41,41,41,41,41],velorin:[42,42,42,42,42],
+    yael:[37,37,37,37,37],nymiriano:[37,37,37,37,37]
+  };
+  // Vistas com mudança de centro ou profundidade. [x, y, avanço, altura da gola].
+  const collars={
+    hess:[[42,34,0,8],[42,34,0,8],[42,42,0,8],[50,44,0,8],[51,44,0,8]],
+    sael:[[54,35,0,8],[46,35,0,8],[48,35,0,8],[48,35,0,8],[47,35,0,8]],
+    gruta:[[48,41,0,7],[46,41,0,7],[48,42,0,7],[47,40,0,7],[46,41,0,7]],
+    corvus:[[46,42,0,7],[44,42,0,7],[50,42,0,7],[49,42,0,7],[47,42,0,7]],
+    thalindra:[[48,39,0,7],[45,40,1,7],[48,41,0,7],[48,40,0,7],[49,40,0,7]],
+    zrix:[[49,44,0,7],[39,43,0,7],[51,43,0,7],[48,42,0,7],[42,41,0,7]],
+    vaalara_wanderer_01:[[48,41,0,6],[40,42,0,6],[51,42,0,6],[48,41,0,6],[44,41,0,6]]
+  };
+  // O intervalo entre mechas deixa livre a área da manga e da harpa.
+  const lioraLocks=[
+    [[40,32,41,46,28,39,51,31,35,54,33,34],[40,59,67,46,62,69,50,64,68,53,65,66]],
+    [[39,55,65,44,58,69,50,62,71,55,62,67,58,63,65]],
+    [[40,34,47,46,30,47,51,31,44,58,30,44,62,35,44,65,39,41]]
+  ];
+  // Cabelo que passa por trás dos ombros, no mesmo pivô da face.
+  // A borda acompanha os cachos da vista de três quartos.
+  const grutaUnderHair=[32,46,64,46,55,73,51,59,76,54,60,75,55,61,72,57,61,73,58,62,74,59,62,71,60,63,68,62,64,66];
+  const rearLocks={
+    gruta:[
+      [[26,31,40,39,24,35,46,23,26],[26,56,64,39,61,76,47,70,75]],
+      [[26,51,73,37,58,77,43,63,78,48,68,77,52,73,80,55,76,78,56,76,77]],
+      [[24,35,48,35,24,46,43,19,40,46,18,36,50,17,33,54,16,32,62,22,27,67,23,25]]
+    ]
+  };
+  const headLocks={
+    gruta:[
+      [[34,35,41,49,33,40,57,35,37],[34,57,63,49,57,63,57,59,62]],
+      [[33,33,37,47,30,35,55,31,33],[34,50,57,48,48,55,57,49,53]],
+      [[32,48,52,45,46,52,57,48,53,61,49,51]],[],
+      [[35,36,40,42,32,37,48,31,34]]
+    ],
+    nymiriano:[
+      [[36,29,39,44,29,39,48,26,35,54,28,34,58,30,32],[36,54,63,44,55,65,48,59,66,54,61,65,58,62,64]],
+      [[38,29,34,43,31,37,48,29,34,53,31,32],[36,47,64,41,46,66,45,52,67,50,55,66,55,57,63,59,59,61]],
+      [[35,44,63,39,45,65,43,47,66,49,49,65,55,49,62,61,53,58]],
+      [[42,27,36,46,28,34,52,31,32],[42,59,67,46,60,66,52,61,63]]
+    ],
+    mirela:[
+      [[44,22,35,48,23,35,52,25,31,56,26,28],[44,58,68,48,58,67,52,61,66,55,63,65]],
+      [[43,26,35,48,26,35,51,29,32,53,30,31],[43,53,69,47,53,69,51,57,66,55,60,62]],
+      [[43,55,71,48,49,70,53,56,69,56,56,66,60,57,61,62,58,60]]
+    ],
+    liora:lioraLocks,
+    thalindra:[
+      [[32,30,36,45,28,34,52,30,32],[32,60,66,45,62,68,52,64,66]],
+      [[32,55,62,39,56,65,45,59,69,49,61,67,53,62,63]],
+      [[32,32,40,40,27,42,49,26,37,55,29,32]],
+    ],
+    corvus:[
+      [],
+      [[31,51,57,37,52,58,41,55,57]],
+      [[38,53,65,43,57,65,50,59,65,55,62,64]]
+    ]
+  };
+  function portrait(ctx,p,a,sheet,fit,work,rear=false){
+    const row=Math.floor(a.frame/5);
+    const id=a.key.slice(4),build=shape[id],mask=masks[id][row];
+    const pin=collars[id]?.[row];
+    const sign=a.flip?-1:1,center=pin?.[0]??fit[14][row],cy=row*96;
     const zoom=(build[0]+46)/(96*fit[0]);
     const zoomX=zoom/(fit[1]*.35+build[7]*.65);
-    const bottom=mask?mask.at(-3):end;
-    const anchor=fit[11]+(end-fit[11])*.55;
+    const view=rear?row+5:row;
+    const locks=rear?rearLocks[id]?.[row]:headLocks[id==='velorin'?'corvus':id]?.[row];
+    if(rear&&!locks)return;
+    const bottom=locks?Math.max(rear?(row===1?63:0):mask.at(-3),...locks.map(lock=>lock.at(-3))):mask.at(-3);
+    function copyRow(target,y,ox,oy){
+      // Complete o volume oculto usando mechas das costas, sem copiar a manga.
+      if(rear&&id==='gruta'&&(row===1||row===2)&&y>=32&&y<63){
+        const [start,end]=edges(grutaUnderHair,y);
+        const width=row===2?Math.min(18,64-y):end-start;
+        const left=row===2?Math.round(36-(y-32)*.36):start;
+        target.drawImage(sheet,40,3*96+30+Math.floor((y-32)*.8),width,1,left-ox,y-oy,width,1);
+      }
+      if(locks){
+        for(const lock of locks)if(y>=lock[0]&&y<lock.at(-3)){
+          const [x,end]=edges(lock,y);
+          target.drawImage(sheet,x,cy+y,end-x,1,x-ox,y-oy,end-x,1);
+        }
+        if(rear||y>=mask.at(-3))return;
+      }
+      const [l,u]=edges(mask,y);
+      // A copa tem arte própria. Conserve apenas as orelhas, o nariz e a face por baixo.
+      if(id==='vaalara_wanderer_01'&&y<[22,22,26,28,30][row])return;
+      // De perfil, a ombreira antiga fica entre cabelo e barba.
+      if(mask===elderViews[2]&&y>=39){
+        const hair=Math.round(47-(y-39)*.84);
+        if(y<46)target.drawImage(sheet,l,cy+y,hair-l,1,l-ox,y-oy,hair-l,1);
+        else target.drawImage(sheet,50,3*96+y,hair-l,1,l-ox,y-oy,hair-l,1);
+        const beard=y<43?54:59;
+        if(u>beard)target.drawImage(sheet,beard,cy+y,u-beard,1,beard-ox,y-oy,u-beard,1);
+      }else target.drawImage(sheet,l,cy+y,u-l,1,l-ox,y-oy,u-l,1);
+    }
+    const anchor=pin?.[1]??napeY[id][row];
+    const [side=0,diagonal=0]=neckFit[id]||[];
+    const advance=pin?.[2]??(row===2?side:row===1?diagonal:0);
+    const offsetX=row===0&&id==='yael'?-2:Math.sign(p.dx)*advance;
     // Formar a máscara na resolução original, sem descartar linhas de olhos
     // e contornos antes da redução final para a câmera.
     const inspect=work?.row===16?work.contact:0;
-    ctx.save();ctx.translate(p.head[0],p.head[1]+Math.round(2*inspect));
-    if(inspect&&typeof sheet==='object'){
+    const lift=crownLift[id][row];
+    const rise=Math.max(-2,Math.min(2,lift));
+    const scaleY=zoom*(1+(lift-rise)/26);
+    const collarY=(pin?.[3]??8)-rise;
+    ctx.save();ctx.translate((p.walk&&row===0?p.chest[0]:p.head[0])+Math.round(offsetX*zoomX),p.head[1]+Math.round(2*inspect)+collarY);
+    if(typeof sheet==='object'&&typeof document!=='undefined'){
       // Inclinar a máscara inteira. Girar as linhas individualmente abre
       // frestas entre as fileiras de pixels no rosto.
       if(!heads.has(sheet))heads.set(sheet,[]);
       const views=heads.get(sheet);
-      if(!views[row]){
+      if(!views[view]){
         const surface=Object.assign(document.createElement('canvas'),{width:96,height:96});
         const out=surface.getContext('2d');
         for(let y=0;y<bottom;y++){
-          const [l,u]=edges(mask,y);
-          out.drawImage(sheet,l,cy+y,u-l,1,l,y,u-l,1);
+          copyRow(out,y,0,0);
         }
-        views[row]=surface;
+        if(id==='vaalara_wanderer_01')hood(out,row,false);
+        views[view]=surface;
       }
-      ctx.rotate(p.dx*.22*inspect);ctx.scale(sign*zoomX,zoom);
-      ctx.drawImage(views[row],-center,-Math.round(anchor));
+      ctx.rotate(p.dx*.22*inspect);ctx.scale(sign*zoomX,scaleY);
+      ctx.drawImage(views[view],-center,-Math.round(anchor));
       ctx.restore();return;
     }
-    ctx.scale(sign*zoomX,zoom);
+    ctx.scale(sign*zoomX,scaleY);
 
     for(let y=0;y<bottom;y++){
-      const t=Math.max(0,(y-end+12)/12),dx=Math.round(row===2?sign*Math.sign(p.dx)*t*5:0);
-      const r=Math.round((radius+5)*(1-t)+(p.back?radius*.8:8)*t);
-      let [l,u]=mask?edges(mask,y):[center+dx-r,center+dx+r];
-      if(!mask&&y<end-10){l=Math.min(l,center-26);u=Math.max(u,center+26);}
-      if(id==='ozzra'&&y>41)l=Math.max(l,33);
-      if(id==='savra'&&y>31)l=Math.max(l,row===2?29:32);
-
-
-      ctx.drawImage(sheet,l,cy+y,u-l,1,l-center,y-Math.round(anchor),u-l,1);
+      copyRow(ctx,y,center,Math.round(anchor));
     }
-    if(id==='vaalara_wanderer_01'||id==='nymiriano'){
-      const top=fit[11]-Math.round(anchor);
-      const rim=(points,color)=>{
-        ctx.beginPath();
-        for(let i=0;i<points.length;i+=2)ctx.lineTo(points[i],top+points[i+1]);
-        ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke();
-      };
-      const peak=[8,11,18,12,13][row]-fit[11];
-      rim([-8,peak+14,-4,peak+10,1,peak+8,5,peak+10],'#59687c');
-      if(row===0)rim([-13,21,-7,17,-1,14,5,15,12,21],'#1f2533');
-      if(row>=3)rim([-12,29,-7,33,1,36,10,31],'#212938');
+    if(id==='vaalara_wanderer_01'){
+      ctx.translate(-center,-Math.round(anchor));
+      hood(ctx,row,false);
     }
     ctx.restore();
+  }
+  // Coordenadas da copa em cada vista. A borda inferior também guia a costura.
+  const hoods=[
+    [33,26,38,17,46,12,55,12,61,17,65,25,62,36,58,31,49,24,42,28,35,37],
+    [30,30,35,21,43,16,51,17,57,23,62,33,56,36,53,41,48,33,42,28,36,28,30,30],
+    [39,32,43,24,52,18,60,18,69,23,73,27,67,28,60,34,55,43,51,40,51,36,45,33],
+    [33,31,36,24,42,20,49,18,57,21,63,26,65,34,63,42,56,47,47,49,37,43],
+    [31,29,33,22,41,17,49,18,57,22,63,30,65,38,60,44,49,47,42,44,39,37,35,32]
+  ];
+  const travelling=[
+    {cloth:['#151829','#22283a','#30394e','#424f68','#576783','#8291a7'],trim:'#d6a659'},
+    {cloth:['#121d2a','#1c3040','#294a54','#39616a','#50777c','#749494'],trim:'#79b6ac'}
+  ];
+  function hood(ctx,row,archive){
+    const edge=hoods[row],{cloth:pal,trim}=travelling[+archive];
+    const path=(a,b)=>{
+      ctx.beginPath();ctx.moveTo(edge[a],edge[a+1]);
+      for(let i=a+2;i<b;i+=2)ctx.lineTo(edge[i],edge[i+1]);
+    };
+
+    ctx.save();path(0,edge.length);ctx.closePath();ctx.clip();
+    const cx=[49,44,55,48,45][row],top=[12,16,18,18,17][row];
+    for(let y=top;y<50;y++)for(let x=cx-22;x<=cx+22;x++){
+      const u=x-cx,v=y-top;
+      const band=Math.floor(5.9-Math.abs(u+4)*.19-v*.14+Math.cos(u*.46+v*.29)*.55);
+      ctx.fillStyle=pal[Math.min(5,Math.max(1,band))];ctx.fillRect(x,y,1,1);
+    }
+    path([12,14,10,14,14][row],row===2?18:edge.length);
+    ctx.lineWidth=7;ctx.strokeStyle=pal[0];ctx.stroke();
+    ctx.lineWidth=4;ctx.strokeStyle=trim;ctx.stroke();
+    ctx.restore();path(0,edge.length);ctx.closePath();ctx.lineWidth=1.45;ctx.strokeStyle=pal[0];ctx.stroke();
+    if(row===1){
+      // A orelha atravessa a borda lateral do capuz.
+      ctx.fillStyle='#211d16';ctx.beginPath();ctx.moveTo(52,32);ctx.lineTo(64,28);ctx.lineTo(64,31);ctx.lineTo(54,39);ctx.fill();
+      ctx.fillStyle='#878532';ctx.beginPath();ctx.moveTo(53,33);ctx.lineTo(62,30);ctx.lineTo(55,37);ctx.fill();
+      ctx.fillStyle='#4b4b19';ctx.fillRect(54,34,3,1);
+    }
   }
   const gold='#d99a36',ink='#201718',shine='#ffe5a1';
   // Peças rígidas conservam a pixel art da folha de identidade.
@@ -300,13 +793,14 @@ globalThis.ElencoArticulado=(()=>{
     dagger:[0,20,66,[14,62,21,61,25,66,28,65,27,69,43,86,44,90,39,89,22,73,19,75,20,70,15,69]],
     plait:[2,63,43,[58,22,65,25,68,36,72,54,68,57,63,53,60,41,56,36]],
     curls:[2,69,47,[56,26,68,29,74,36,81,47,78,58,69,63,66,50,62,38]],
+    zrixTail:[4,51,67,[49,60,61,64,74,71,82,80,81,88,72,85,58,80,48,75]],
     hessTail:[2,57,70,[56,62,62,63,70,67,76,76,81,85,73,87,63,82,55,75]],
     savraTail:[2,58,73,[57,66,67,68,73,65,82,65,76,72,67,79,57,80]],
     bouquet:[0,67,64,[60,55,65,49,74,51,79,60,75,68,68,74,60,69]],
-    staff:[0,69,52,[62,19,66,11,72,10,77,17,73,26,77,36,72,42,71,90,67,90,68,36,64,33,66,25]],
+    staff:[0,69,52,[62,19,66,11,72,10,77,17,73,26,77,36,72,42,71,45,67,45,68,36,64,33,66,25]],
     harp:[0,44,59,[36,49,49,47,55,50,53,61,45,74,38,82,28,81,26,72,30,68,39,69]],
     loaf:[0,48,61,[35,56,40,51,55,50,60,54,62,61,58,65,37,65]],
-    mug:[0,74,60,[69,45,81,46,85,56,81,63,69,63]],
+    mug:[0,74,57,[67,47,80,47,81,51,81,62,79,64,68,64,67,61]],
     bottle:[0,26,61,[21,56,25,44,28,44,28,52,32,57,30,66,23,67]],
     net:[0,34,63,[32,57,37,63,40,83,23,86,26,71,30,62]],
     sprig:[0,23,61,[15,40,20,37,30,48,29,55,26,62,21,60]],
@@ -330,6 +824,28 @@ globalThis.ElencoArticulado=(()=>{
     const l=Math.min(...x),top=Math.min(...y),w=Math.max(...x)-l,h=Math.max(...y)-top;
     ctx.drawImage(sheet,l,row*96+top,w,h,l,top,w,h);ctx.restore();
   }
+  function travelCloak(p,{rect,line,dot,gem},archivist,scale){
+    const {chest,dx,phase,walk,back}=p;
+    const {trim,cloth:folds}=travelling[+archivist];
+    const drift=Math.sin(phase-.8)*(walk?3:1);
+    for(let j=0;j<34;j++){
+      const u=j/34,w=Math.round((9+u*(Math.abs(dx)>.9?4:11))*(1+u*(scale-1)));
+      const x=chest[0]+Math.round(drift*u-dx*(6+8*u)),y=chest[1]-4+j;
+      for(let i=-w;i<=w;i++){
+        const q=i/w,fold=Math.cos(q*12+u*.6);
+        const hem=33-j-Math.round(q*q*4+fold+u*Math.sin(phase+q*3));
+        if(hem<0)continue;
+        const level=Math.max(1,Math.min(4,Math.round(2.5+fold-q*.55-u*.5)));
+        const edge=w-Math.abs(i);
+        rect(!edge||!hem?folds[0]:hem===2||edge===2?trim:hem===4&&i%5===0?'#fcdf9a':folds[level],x+i,y);
+      }
+    }
+    if(back){
+      const pin=dot(chest,-dx*7,10);
+      for(const s of [-1,1])line(trim,dot(chest,-dx*6+s*10,3),pin);
+      gem(pin,trim);
+    }
+  }
   function adorn(slot,p,d,id,a,work,load,sheet){
     const {ctx,rect,line,oval,gem,part,dot,between}=d;
     const {chest,hip,dx,dy,back,limbs}=p;
@@ -338,19 +854,25 @@ globalThis.ElencoArticulado=(()=>{
     const sway=Math.round(Math.sin(p.phase-.7)*(p.walk?3:1));
     const far=slot==='costas',near=slot==='maos';
     identity(slot,p,d,id,sheet);
+    if(a.activity==='sleep'||a.activity==='greet'&&work)return;
     if(slot===(back?'roupa':'costas')){
       const root=dot(chest,-dx*10+(id==='pip'?dy*5:0),3);
       if(id==='pip'&&!back){
-        const roll=dot(root,Math.round(sway*.5)+(side?-dx*2:dy*3),4);
+        const roll=dot(root,Math.round(sway*.5)+(side?-dx*2:dx>.1?-11:dy*7),4);
         piece(ctx,sheet,'bedroll',roll,side?dx>0:dx<0,side?.95:1);
       }
       if(['hund','eiran'].includes(id)){
         const tip=dot(root,14,-19),end=dot(root,-7,14);
         line(ink,end,tip,5);line(colors.oak[2],end,tip,3);
+        if(id==='hund'){
+          const blade=dot(tip,-4,4);
+          part(blade,dot(blade,-6,-4),3,5,colors.iron);
+          line('#efdfc8',dot(blade,-10,-4),dot(blade,-7,-8),1);
+        }
         for(let i=0;i<3;i++)rect(gold,tip[0]-i*2,tip[1]+i*3,3,2);
       }
     }
-    if(id==='pip'&&back&&slot==='maos'){
+    if(id==='pip'&&back&&slot==='roupa'){
       piece(ctx,sheet,'pack',dot(chest,-dx*8+sway*.5,6),dx<0,.94);
     }
     if(id==='renko'&&slot===(back?'roupa':'maos')){
@@ -364,19 +886,32 @@ globalThis.ElencoArticulado=(()=>{
       if(behind?far:near)paint(limb.hand);
     };
     if((id==='corvus'||id==='velorin')&&(!work||a.activity==='listen'))held(left,pt=>{
-      piece(ctx,sheet,'staff',pt,back,.87);
-      oval('#c68856',...pt.slice(0,2),3,2);
+      const [x,y,z]=pt;
+      const base=Math.round(Math.min(2,z*.55)),start=[x,y-10];
+      line('#482b19',start,[x,base],3);
+      line('#ce9136',start,[x,base-1],1);
+      rect('#ffdb77',x-1,base-3,2,2);
+      piece(ctx,sheet,'staff',pt,back,.81);
+      part(pt,pt,3,3,colors.pale);
     });
-    if(id==='vaalara_wanderer_01'||id==='nymiriano'){
-      if(slot==='roupa'&&!back){
-        const brooch=dot(chest,dx*6,5);
+    if(id==='vaalara_wanderer_01'){
+      if(slot===(back?'roupa':'costas'))travelCloak(p,d,false,globalThis.Manequim?.proportions(a.key,a.previewRig?.proportions).hem??1);
+      if(slot==='maos'){
+        const {cloth,trim}=travelling[0];
+        const brooch=dot(chest,dx*7,4);
+        const neck=dot(p.head,dx*2,11);
+        part(neck,dot(chest,0,-2),9,11,cloth);
         for(const s of [-1,1]){
-          const rim=dot(chest,s*9,-2);
-          line(colors.ash[0],rim,brooch,4);line(colors.ash[3],rim,brooch,2);
+          const rim=dot(chest,s*(side?9:12),-3+Math.round(dx*s*2));
+          part(neck,rim,6,4,cloth);
+          line(cloth[0],rim,brooch,3);line(trim,rim,brooch);
         }
-        gem(brooch,'#a89b6c');
-        line(ink,dot(hip,-9,0),dot(hip,9,0),3);
-        rect('#a89b6c',hip[0]+dx*5-2,hip[1]-2,4,4);
+        if(!back)gem(brooch,trim);
+      }
+      if(slot==='roupa'&&!back){
+        line(ink,dot(hip,-9,0),dot(hip,9,0),4);
+        line(colors.oak[2],dot(hip,-9,0),dot(hip,9,0),2);
+        gem(dot(hip,dx*8,0),travelling[0].trim);
       }
     }
     if(id==='pip'&&a.activity==='deliver'){
@@ -428,6 +963,16 @@ globalThis.ElencoArticulado=(()=>{
       part([x-10,y],[x+10,y],3,3,colors.oak);
       piece(ctx,sheet,'loaf',[x,y-2],false,.79);
     }
+    if(id==='zrix'&&!work)held(right,pt=>{
+      const tip=dot(pt,Math.round(dx*3)+2,-10),base=dot(pt,-1,5);
+      line(ink,tip,base,6);
+      line('#bc8757',tip,base,4);
+      line('#ffe3ae',dot(tip,-1,0),dot(base,-1,0),2);
+      oval(ink,...tip,3,2);
+      oval('#ffe7b4',...tip,2,1);
+      rect('#9d5e38',tip[0]-1,tip[1],2);
+      part(pt,dot(pt,1,1),3,3,colors.oak);
+    });
     if(id==='tovin')held(right,([x,y])=>{
       piece(ctx,sheet,'book',[x,y],dx<0,.8);
       oval('#cd8845',x,y,3,2);
@@ -437,8 +982,13 @@ globalThis.ElencoArticulado=(()=>{
       oval('#d59651',x,y,3,2);
 
     });
-    if(id==='gruta')held(left,([x,y])=>{
-      piece(ctx,sheet,'mug',[x,y],back,.85);
+    if(id==='gruta'&&(!work||a.activity==='listen'))held(left,([x,y])=>{
+      const s=side?Math.sign(dx):back?-1:1;
+      const cx=x+s*7;
+      line(colors.oak[0],[x,y-4],[cx,y-4],3);
+      line(colors.oak[0],[x,y+2],[cx,y+2],3);
+      piece(ctx,sheet,'mug',[cx,y],s<0,.91);
+      part([x,y],[x,y+1],3,2,colors.orc);
     });
     if(['ozzra','renko','savra','nimble','dagna','sylveth','sael'].includes(id))held(right,pt=>{
       const [x,y]=pt;
@@ -453,7 +1003,8 @@ globalThis.ElencoArticulado=(()=>{
         piece(ctx,sheet,'sprig',pt,back,.9);
 
       }else if(id==='sael'){
-        piece(ctx,sheet,'net',pt,back,.84);
+        piece(ctx,sheet,'net',pt,back,.98);
+        part(pt,pt,3,3,colors.azure);
       }else{
         const tip=dot(pt,8*dx+6*dy,10);
         line(ink,pt,tip,4);line('#bfc8ce',pt,tip,2);
@@ -477,40 +1028,96 @@ globalThis.ElencoArticulado=(()=>{
     const id=a.key.slice(4),fit=cast[id];
     const [height,width,span,period,suit,cloth,sleeve,skin,pants,shoe,cape]=fit;
     const action=a.moving?'walk':'idle',frame=a.moving?a.stepFrame:Math.floor((a.clock/period%1)*12);
-    const [hip,chest,waist,depth,arm,thigh,,scaleX]=shape[id];
-    const wanderer=id==='vaalara_wanderer_01'||id==='nymiriano';
-    const costume={fullApron:id==='gruta'||id==='mella',...(wanderer?{}:clothes(id,a,sheet)),id,chest,waist,depth,arm,thigh,forearm:Math.max(4,arm-1),hem:hip-4,sleeve:colors[sleeve],skin:colors[skin],pants:colors[pants],shoes:colors[shoe],
+    const build=shape[id].slice();
+    const tuning=globalThis.Manequim?.proportions(a.key,a.previewRig?.proportions);
+    if(tuning&&id!=='brumdar'){
+      for(const [i,k] of ['','chest','waist','chest','arms','legs'].entries()){
+        if(k)build[i]=Math.round(build[i]*tuning[k]*10)/10;
+      }
+    }
+    const [hip,chest,waist,depth,arm,thigh,,scaleX]=build;
+    const wanderer=id==='vaalara_wanderer_01';
+    const costume={fullApron:id==='gruta'||id==='mella',...(wanderer?{}:clothes(id,a,sheet,build,id==='brumdar'?1:tuning?.hem??1)),id,chest,waist,depth,arm,thigh,forearm:Math.max(4,arm-1),hem:hip-4,sleeve:colors[sleeve],skin:colors[skin],pants:colors[pants],shoes:colors[shoe],
       draw:(slot,p,d)=>adorn(slot,p,d,id,a,work,load,sheet)};
+
+    if(rearLocks[id])costume.hairBehind=(ctx,p)=>portrait(ctx,p,a,sheet,fit,work,true);
     const opt={dir:Piloto.dirs[a.sector],id:'weapon_sword_iron',carry:'back',empty:true,action,
       suit,livery:colors[cloth],metalPalette:colors.iron,cloak:cape?{color:colors[cape][2]}:null,
       cloakLength:34,stance:stance(id,span,a,work),costume,portrait:(ctx,p)=>portrait(ctx,p,a,sheet,fit,work)};
     opt.pauldrons=false;
+    if(wanderer){
+      const outfit=travelling[0];
+      costume.legScale=tuning?.legs??1;
+      costume.hemScale=tuning?.hem??1;
+      opt.cloak=null;
+      opt.livery=costume.sleeve=outfit.cloth;
+      costume.trim=outfit.trim;
+      costume.armArt=(ctx,{shoulder,elbow,hand},p,{part,between})=>{
+        const sleeveWidth=6*(tuning?.arms??1);
+        part(shoulder,elbow,sleeveWidth,sleeveWidth-1,outfit.cloth);
+        part(elbow,hand,sleeveWidth-1,sleeveWidth-2,outfit.cloth);
+        const cuff=between(elbow,hand,.62);
+        part(cuff,cuff,4,4,colors.oak);
+        part(hand,hand,3,3,costume.skin);
+      };
+    }
+    if(mantles[id])opt.cloak={color:colors[mantles[id][0]][2],civil:true};
     opt.cloakLength=hip+11;
-    return {opt,frame,height:height*72/(hip+46),width:.35*width+.65*scaleX};
+    return {opt,frame,lift:groundFit[id]||0,height:height*(sizeFit[id]||1)*72/(hip+46+opt.stance.torso),width:.35*width+.65*scaleX};
   }
   // Uma superfície por identidade. A pose só é redesenhada quando o
   // quadro muda. A posição no mundo não entra na chave da animação.
   const byContext=new WeakMap();
+  // Barba, punhos e cauda cruzam a cintura nessas folhas. Na locomoção
+  // civil a célula inteira preserva a oclusão que o artista desenhou.
+  const intact=new Set(['npc_gurd','npc_hund','npc_hess']);
   function draw(ctx,a,work,sheet,load){
-    const {opt,frame,height,width}=options(a,work,sheet,load);
+    if(a.key==='npc_brumdar'&&globalThis.Manequim&&!work){
+      const {opt,frame}=options(a,work,sheet,load);
+      const size=a.height/96;
+      ctx.save();ctx.scale(size,size);ctx.translate(-48,-93);
+      Manequim.paint(ctx,a,sheet,Piloto.pose(opt,frame),a.previewRig);
+      ctx.restore();return;
+    }
+    const armor=a.previewRig?.armor;
+    if(intact.has(a.key)&&!work&&!armor&&!a.previewRig?.proportions&&!globalThis.Manequim?.hasProfile(a.key)){
+      const size=Math.round(a.height),col=a.frame%5,row=Math.floor(a.frame/5);
+      const breath=a.moving?0:Math.round(size*.009*Math.sin(a.clock*2*Math.PI/cast[a.key.slice(4)][3]));
+      ctx.save();
+      if(!a.world)ctx.imageSmoothingEnabled=false;
+      if(a.flip)ctx.scale(-1,1);
+      ctx.drawImage(sheet,col*96,row*96,96,96,-Math.round(size/2),-Math.round(size*93/96)-breath,size,size+breath);
+      ctx.restore();
+      return;
+    }
+    const {opt,frame,height,width,lift}=options(a,work,sheet,load);
     let last=byContext.get(ctx);
     if(!last){last=new Map();byContext.set(ctx,last);}
     if(!last.has(a.key))last.set(a.key,{buffer:Object.assign(document.createElement('canvas'),{width:320,height:288}).getContext('2d')});
     const entry=last.get(a.key),buffer=entry.buffer;
     const tick=work||a.key==='npc_tibbet'?Math.floor(a.clock*24):0;
-    const stamp=[a.sector,opt.action,frame,a.activity,tick,work?.frame,Math.round((work?.contact||0)*32)].join('/');
+    const stamp=[a.sector,opt.action,frame,a.activity,tick,work?.frame,Math.round((work?.contact||0)*32),JSON.stringify(a.previewRig?.proportions),armor?.suit,armor?.armorVariant].join('/');
     if(entry.stamp!==stamp||entry.sheet!==sheet){
       buffer.setTransform(2,0,0,2,0,0);
       buffer.clearRect(0,0,160,144);
       let complete=true;
       const resolve=url=>{const image=load(url);if(!image)complete=false;return image;};
       opt.costume.draw=(slot,p,d)=>adorn(slot,p,d,a.key.slice(4),a,work,resolve,sheet);
+      if(armor){
+        const {chest,depth,waist,arm,forearm,thigh,hem,skin}=opt.costume;
+        const dims=Manequim.proportions(a.key,a.previewRig.proportions);
+        Object.assign(opt,armor,{livery:null,metalPalette:null,cloak:null,costume:{
+          hairBehind:opt.costume.hairBehind,equipped:true,chest,depth,waist,arm,forearm,thigh,hem,skin,hemScale:dims.hem,legScale:dims.legs,
+          palm:Math.max(3,Math.round(arm*.65)),draw:(slot,p,d)=>identity(slot,p,d,a.key.slice(4),sheet)
+        }});
+      }
       Oficina.paint(buffer,null,opt,frame);
       entry.sheet=sheet;entry.stamp=complete?stamp:null;
     }
     const z=height*a.height/72,k=z*width;
     ctx.save();if(!a.world)ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(buffer.canvas,Math.round(-80*k),Math.round(-107*z),Math.round(160*k),Math.round(144*z));
+    // Alinhe o apoio pelo porte sem cancelar a oscilação da passada.
+    ctx.drawImage(buffer.canvas,Math.round(-80*k),Math.round(-(105+lift)*z),Math.round(160*k),Math.round(144*z));
     ctx.restore();
   }
   function companion(key,dir,sheet){
@@ -549,6 +1156,12 @@ globalThis.ElencoArticulado=(()=>{
   function identity(slot,p,d,id,sheet){
     const {ctx,dot,part,gem}=d,{dx,dy,hip,back,head}=p;
     if(slot==='costas'&&(id==='brumdar'||id==='dagna'))part(dot(head,0,6),p.chest,6,8,colors.oak);
+    if(slot==='costas'&&id==='brumdar'&&back&&Math.abs(dx)>.1){
+      // Na diagonal a ponta da barba passa por trás da ombreira.
+      const chin=dot(head,Math.sign(dx)*11,6);
+      patch(ctx,sheet,chin,36,44,5,6,5,8,dx>0,2);
+      patch(ctx,sheet,dot(chin,0,6),36,49,4,5,4,5,dx>0,2);
+    }
     if(slot!==(back?'roupa':'costas'))return;
     const sway=Math.round(Math.sin(p.phase-.7)*(p.walk?3:1));
     if(id==='dagna'||id==='sylveth'||id==='brumdar'){
@@ -569,9 +1182,11 @@ globalThis.ElencoArticulado=(()=>{
       }
     }
     const side=Math.abs(dx)<.1?1:-Math.sign(dx);
-    if(id==='hess'||id==='savra'){
-      const root=dot(hip,side*(back?2:7),5);
+    if(id==='hess'||id==='savra'||id==='zrix'){
+      const axial=id==='zrix'&&Math.abs(dx)<.1;
+      const root=axial?dot(hip,0,back?4:9):dot(hip,side*(back?2:7),5);
       ctx.save();ctx.translate(...root);ctx.rotate(side*sway*.05);
+      if(axial)ctx.rotate(back?.54:.18);
       piece(ctx,sheet,id+'Tail',[0,0],side<0,.86);ctx.restore();
     }
     if(id==='sael'||id==='ozzra'){
@@ -586,7 +1201,7 @@ globalThis.ElencoArticulado=(()=>{
   }
   // Mesma ordem dos trabalhos de Aldeia. A prévia não executa o trabalho
   // nem consulta o inventário do herói.
-  const jobs=['sow','water','harvest','axe','fish','sow','hammer','gather','pick'];
+  const jobs=['sow','water','harvest','axe','fish','feed','hammer','gather','pick'];
   function jobPortrait(key,job,sheet){
     const dir='downright',body=companion(key,dir,sheet),kind=jobs[job];
     const repair='skill_crafting_quick_repair';

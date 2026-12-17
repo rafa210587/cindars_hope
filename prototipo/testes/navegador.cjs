@@ -23,7 +23,7 @@ proc.stdio[4].on('data',d=>{
     if(msg.method==='Tracing.dataCollected')require('./ritmo-cenas.cjs').events?.(msg.params.value);
     if(msg.method==='Tracing.tracingComplete')require('./ritmo-cenas.cjs').finish?.();
     if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails.exception?.description||msg.params.exceptionDetails.text);
-    if(msg.method==='Log.entryAdded'&&msg.params.entry.level==='error')errors.push(msg.params.entry.text+((process.env.PROTO_ATLAS_LUNAR||process.env.PROTO_PINHA||process.env.PROTO_COMBOS_VAALARA||process.env.PROTO_FLUIDEZ)&&msg.params.entry.url?' · '+msg.params.entry.url:''));
+    if(msg.method==='Log.entryAdded'&&msg.params.entry.level==='error')errors.push(msg.params.entry.text+((process.env.PROTO_POSTURA||process.env.PROTO_ATLAS_LUNAR||process.env.PROTO_PINHA||process.env.PROTO_COMBOS_VAALARA||process.env.PROTO_FLUIDEZ)&&msg.params.entry.url?' · '+msg.params.entry.url:''));
   }
 });
 function c(method,params={},sid=session){const id=++counter;return new Promise((resolve,reject)=>{
@@ -508,7 +508,9 @@ async function main(){
     console.log(graphics);
   }
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
-  await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);await load();
+  await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);
+  if(process.env.PROTO_POSTURA==='1')return require('./postura-npcs.cjs')({c,evaluate,until,errors,assert,fs,path,base});
+  await load();
   if(process.env.PROTO_ENGINE==='1')return require('./engine-navegador.cjs')({c,evaluate,until,assert,errors,viewport,capture,base});
   if(process.env.PROTO_COMBOS_VAALARA)return require('./combos-navegador.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,fs,path,out,viewport,record});
   if(process.env.PROTO_MOBILIDADE==='1')return require('./mobilidade-navegador.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,fs,path,out});

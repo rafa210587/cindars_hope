@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ateliê de movimento · Cindar’s Hope</title>
+<style>
+body{margin:3vw auto;width:min(94%,1250px);background:#12211f;color:#f7eacb;font:16px system-ui}
+h1{font: bold 30px Georgia;margin:.4em 0}header{color:#edbc73;letter-spacing:.15em;font-size:12px}
+nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+button,select{background:#263f39;color:inherit;border:1px solid #967c51;border-radius:6px;font:inherit;padding:9px;cursor:pointer}
+button:hover{background:#4a6259}input{accent-color:#edbc73;width:min(320px,60vw)}
+canvas{width:100%;image-rendering:pixelated;border-radius:8px;display:block}
+p,output{color:#d0d7c8;line-height:1.5}
+#measures{display:flex;gap:14px;flex-wrap:wrap}
+#measures label{flex:1;min-width:130px}
+#measures input{display:block;width:100%}
+#measures output{float:right;color:#fac276}
+</style>
+<header>CINDAR’S HOPE　 / 　ELENCO</header>
+<h1>Ateliê de movimento</h1>
+<nav><select id="npc" aria-label="Morador"></select><select id="action" aria-label="Movimento"></select>
+<button id="play">Pausar</button><button id="prev">←</button><button id="next">→</button>
+<select id="speed" aria-label="Velocidade"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<select id="reference" aria-label="Comparar com"><option>Manequim do piloto</option><option>Folha original</option><option>Protagonista</option></select>
+<button id="bg">Mudar fundo</button></nav>
+<section id="tailor">
+<nav><label>Armadura do protagonista <select id="gear"><option value="">Roupa do morador</option></select></label></nav>
+<div id="measures"></div>
+<nav><button id="revert">Restaurar NPC</button><button id="saveFit">Exportar ajustes</button>
+<button id="readFit">Importar ajustes</button><input hidden type="file" accept=".json" id="fitFile"><output id="fitStatus"></output></nav>
+</section>
+<nav id="fitting">
+<strong>Brumdar</strong>
+<select id="outfit" aria-label="Traje"><option value="forge">Ferreiro</option><option value="shirt">Túnica</option><option value="steel">Armadura</option></select>
+<select id="only" aria-label="Isolar peça"><option value="">Conjunto completo</option><option value="head">Cabeça</option><option value="beard">Barba</option><option value="braids">Tranças</option><option value="torso">Tronco</option><option value="shoulders">Ombros</option><option value="arms">Braços</option><option value="gloves">Luvas</option><option value="belt">Cinto e avental</option><option value="legs">Pernas</option><option value="boots">Botas</option></select>
+<label><input id="bones" style="width:auto" type="checkbox"> Mostrar juntas</label>
+</nav>
+<nav><input id="progress" aria-label="Fase" type="range" min="0" max="19" value="0"><output id="info"></output></nav>
+<canvas id="stage" width="1280" height="840"></canvas>
+<p>Compare o NPC acima com a folha original, o esqueleto ou o protagonista abaixo. Experimente armaduras durante a caminhada e em repouso. Para isolar peças do Brumdar, selecione Roupa do morador. As trocas são visuais e não alteram o inventário. As ações fora da rotina são simulações de teste.</p>
+<script src="../arcos-visuais.js"></script><script src="../arsenal-visual.js"></script><script src="../aldeia-dados.js"></script><script src="../rotinas-cidade.js"></script>
+<script src="../piloto-catalogo.js"></script><script src="../piloto-tecnicas.js"></script><script src="../piloto-corpo.js"></script><script src="../piloto-elementos.js"></script><script src="../manequim.js"></script><script src="../piloto-arte.js"></script><script src="../elenco-articulado.js"></script><script src="../habitantes-animados.js"></script>
+<script src="../personagem-quadros.js"></script><script src="../equipamento-jogo.js"></script><script src="../heroi-equipado.js"></script>
+<script>
+(async()=>{
+  const H=HabitantesAnimados,profiles=RotinasCidade.profiles,art={},ctx=stage.getContext('2d');
+  const ids=Object.keys(profiles);
+  const hero=new Image();hero.src='../arte/personagem.png';await hero.decode();
+  for(const [key,item] of Object.entries(Mostruario.slots.armor))gear.add(new Option(item.name,key));
+  gear.onchange=()=>draw();
+  for(const key of ids)npc.add(new Option(key.slice(4).replaceAll('_',' '),key));
+  npc.value='npc_brumdar';
+  reference.selectedIndex=1;
+  const names=['Caminhar','Repousar','Vigiar','Examinar','Cuidar','Cozinhar','Fabricar','Ler','Negociar','Escutar','Tocar','Pescar','Rezar','Entregar','Dormir','Cumprimentar'];
+  'walk idle guard examine tend cook craft read trade listen play fish pray deliver sleep greet'.split(' ').forEach((v,i)=>action.add(new Option(names[i],v)));
+  await Promise.all(['oficios',...ids].map(async key=>{
+    const path='arte/habitantes/'+key+'.png',im=new Image();im.src='../'+path;await im.decode();art[path]=im;
+  }));
+  const backgrounds=['#869780','#222433','#eee1bf'];
+  const edits=new Map(),controls=new Map();
+  for(const [key,name] of Object.entries({chest:'Peito',waist:'Cintura',hem:'Barra',arms:'Braços',legs:'Pernas'})){
+    const label=document.createElement('label'),slider=document.createElement('input'),value=document.createElement('output');
+    Object.assign(slider,{type:'range',min:80,max:140,step:1});
+    label.append(name,value,slider);measures.append(label);controls.set(key,{slider,value});
+    slider.oninput=()=>{
+      const id=npc.value,fit=Manequim.proportions(id,edits.get(id));
+      fit[key]=+slider.value/100;edits.set(id,fit);sync();draw();
+    };
+  }
+  function sync(){
+    const id=npc.value,fit=Manequim.proportions(id,edits.get(id));
+    for(const [key,{slider,value}] of controls){
+      slider.value=Math.round(fit[key]*100);value.value=slider.value+'%';
+    }
+    fitStatus.value=edits.has(id)?'Prévia local · exporte antes de sair':'Medidas do jogo';
+  }
+  revert.onclick=()=>{edits.delete(npc.value);sync();draw()};
+  saveFit.onclick=()=>{
+    const data=Object.fromEntries(edits);
+    data[npc.value]=Manequim.proportions(npc.value,edits.get(npc.value));
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    link.download='proporcoes-elenco.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  readFit.onclick=()=>fitFile.click();
+  fitFile.onchange=async()=>{
+    try{
+      const rows=Object.entries(JSON.parse(await fitFile.files[0].text()));
+      if(!rows.length||rows.some(([id,f])=>!ids.includes(id)||Object.keys(f).length!==controls.size||
+        [...controls.keys()].some(k=>!Number.isFinite(f[k])||f[k]<.8||f[k]>1.4)))throw Error();
+      for(const [id,f] of rows)edits.set(id,f);
+      npc.value=rows[0][0];sync();draw();
+    }catch{fitStatus.value='Arquivo inválido. Confira os NPCs e as cinco medidas.'}
+    fitFile.value='';
+  };
+  sync();
+  let theme=0,paused=false,elapsed=0,last=performance.now();
+  const period=()=>action.value==='walk'?20/profiles[npc.value].speed:action.value==='idle'?ElencoArticulado.cast[npc.value.slice(4)][3]:H.period(action.value);
+  const count=()=>action.value==='idle'?12:20;
+  function mannequin(a,x,y){
+    const {opt,frame,width,height}=ElencoArticulado.options(a,H.workPose(a),null,null);
+    const p=Piloto.pose(opt,frame),scale=height*a.height/72;
+    ctx.save();ctx.translate(x,y-3*scale);ctx.scale(scale*width,scale);ctx.lineCap='round';
+    const link=(u,v,r,color)=>{
+      if(u===v){ctx.beginPath();ctx.arc(u[0],u[1],r/2,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();return}
+      ctx.beginPath();ctx.moveTo(u[0],u[1]);ctx.lineTo(v[0],v[1]);
+      ctx.lineWidth=r;ctx.strokeStyle=color;ctx.stroke();
+    };
+    const limbs=p.limbs.slice().sort((l,r)=>l.shoulder[2]-r.shoulder[2]);
+    function limb(l){
+      const c=l.s<0?'#264653':'#804b35';
+      for(const [u,v,w] of [[l.thigh,l.knee,opt.costume.thigh],[l.knee,l.foot,4],[l.shoulder,l.elbow,opt.costume.arm],[l.elbow,l.hand,opt.costume.forearm]]){
+        link(u,v,w*1.8,c);link(u,v,.9,'#f9deb3');
+        link(u,u,2.7,'#fab55d');link(v,v,2.7,'#fab55d');
+      }
+    }
+    limb(limbs[0]);
+    link(p.chest,p.hip,opt.costume.waist*1.8,'#3f5153');
+    link(p.chest,p.head,9,'#3f5153');link(p.head,p.head,20,'#d0c6a6');
+    link(p.chest,p.hip,1,'#f9deb3');link(limbs[0].shoulder,limbs[1].shoulder,1,'#f9deb3');
+    limb(limbs[1]);ctx.restore();
+  }
+  function draw(){
+    const key=npc.value,v=action.value,walk=v==='walk',cycle=period(),phase=(elapsed/cycle)%1,n=Math.floor(phase*count());
+    const fit=key==='npc_brumdar'&&!gear.value&&(walk||v==='idle');
+    fitting.style.display=fit?'flex':'none';
+    tailor.hidden=!walk&&v!=='idle';
+    progress.max=count()-1;progress.value=n;
+    info.value='Fase '+(n+1)+' de '+count()+'　·　'+cycle.toFixed(2)+' s por ciclo';
+    ctx.imageSmoothingEnabled=false;ctx.fillStyle=backgrounds[theme];ctx.fillRect(0,0,1280,840);
+    ctx.fillStyle='#263634';ctx.fillRect(0,0,1280,44);ctx.fillRect(0,422,1280,34);
+    ctx.fillStyle='#fff2cb';ctx.textAlign='center';ctx.font='18px system-ui';
+    ctx.fillText(reference.value.toUpperCase(),640,446);
+    for(let i=0;i<8;i++){
+      const col=i%4,row=Math.floor(i/4),x=160+320*col,y=216+187*row;
+      if(i<4)ctx.fillText(['Leste  /  Oeste','Sudeste  /  Noroeste','Sul  /  Norte','Sudoeste  /  Nordeste'][i],x,29);
+      const a=H.body(key,'npc',{x,y,dx:Math.cos(i*Math.PI/4),dy:Math.sin(i*Math.PI/4),moving:walk,distance:phase*20,sinceStop:elapsed},H.porte(key,"town")*3,elapsed);
+      a.activity=v;
+      if(fit)a.previewRig={outfit:outfit.value,only:only.value,bones:bones.checked};
+      if(!tailor.hidden&&edits.has(key))a.previewRig={...a.previewRig,proportions:edits.get(key)};
+      if(!tailor.hidden&&gear.value)a.previewRig={...a.previewRig,armor:HeroiEquipado.look({worn:{armor:gear.value}},{dir:Piloto.dirs[a.sector]})};
+      H.draw(ctx,a,p=>art[p]);
+      if(!reference.selectedIndex){mannequin(a,x,y+412);continue}
+      if(reference.selectedIndex===2){
+        const look=HeroiEquipado.look({worn:{armor:gear.value}},{dir:Piloto.dirs[a.sector]});
+        const scale=42*3/66;
+        ctx.save();ctx.translate(x-80*scale,y+412-104*scale);ctx.scale(scale,scale);
+        Oficina.paint(ctx,hero,{...look,action:walk?'walk':'idle'},n);ctx.restore();continue;
+      }
+      ctx.save();ctx.translate(x,y+412);if(a.flip)ctx.scale(-1,1);
+      const im=art['arte/habitantes/'+key+'.png'];
+      ctx.drawImage(im,a.frame%5*96,Math.floor(a.frame/5)*96,96,96,-a.height/2,-a.height*93/96,a.height,a.height);ctx.restore();
+    }
+  }
+  const pause=value=>{paused=value;play.textContent=value?'Reproduzir':'Pausar'};
+  const seek=n=>{pause(true);elapsed=((n+count())%count()+.01)*period()/count();draw()};
+  prev.onclick=()=>seek(+progress.value-1);next.onclick=()=>seek(+progress.value+1);
+  progress.oninput=()=>seek(+progress.value);play.onclick=()=>pause(!paused);
+  bg.onclick=()=>{theme=(theme+1)%3;draw()};
+  reference.onchange=draw;
+  outfit.onchange=only.onchange=bones.onchange=draw;
+  npc.onchange=action.onchange=()=>{elapsed=0;sync();draw()};
+  document.onkeydown=e=>{
+    if(e.target.matches('select,input,button'))return;
+    if(e.key==='ArrowLeft')prev.click();if(e.key==='ArrowRight')next.click();
+    if(e.key===' '){e.preventDefault();play.click()}
+  };
+  function tick(now){if(!paused){elapsed+=Math.max(0,now-last)*.001*Number(speed.value);draw()}last=now;requestAnimationFrame(tick)}
+  draw();requestAnimationFrame(tick);
+})().catch(e=>{info.value=e.message;throw e});
+</script>
+</html>

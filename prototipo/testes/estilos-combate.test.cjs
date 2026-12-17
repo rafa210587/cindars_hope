@@ -24,7 +24,7 @@ test('marcos e limites da Destreza, sem aumentar invulnerabilidade',()=>{
  a.worn.cape='cape_2';near(A.dodgeRecovery(s),.7);
  a.rootUntil=a.clock+2;assert.equal(A.speed(s),0);
  a.rootUntil=0;a.grace=0;A.act(s,'av:dodge');
- near(a.grace-a.clock,.35);near(a.cooldowns.dodge-a.clock,.7);
+ near(a.grace-a.clock,.40);near(a.cooldowns.dodge-a.clock,.7);
 });
 test('a superfície acumula uma única aceleração sem afetar cadência, esquiva ou raízes',()=>{
  const s=hero({dexterity:75}),a=s.adv,base=sheet(s);
@@ -54,8 +54,8 @@ test('pesos combinados correspondem à marcha, esquiva e regeneração nas duas 
 test('Treino de Esquiva e Pulmões da Caverna combinam com Fôlego e cobram o valor projetado',()=>{
  const s=hero({breath:75}),a=s.adv;
  a.ranks[G.catalog.C12.storage]=2;a.ranks[G.catalog.S02.storage]=2;
- near(A.limits(s).energy,270);near(A.dodgeCost(s),3.84);
- const before=s.energy;A.act(s,'av:dodge');near(before-s.energy,3.84);
+ near(A.limits(s).energy,270);near(A.dodgeCost(s),10.24);
+ const before=s.energy;A.act(s,'av:dodge');near(before-s.energy,10.24);
  near(sheet(s).vigorRegen,5.85);
 });
 test('Guarda Elemental, retirada, votos e vínculo aplicam custos e prazos sem alongar a proteção',()=>{

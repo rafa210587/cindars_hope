@@ -42,15 +42,32 @@ Sessões sem chamadas de terminal podem não ter marcador. Verifique a cobertura
 depois do fim do turno. Uma sessão aberta no Windows pode manter a data do arquivo
 desatualizada. A cobertura não inclui conversas arquivadas, apagadas ou em outra máquina.
 
-O adaptador aceita apenas comandos isolados com caminhos simples relativos e barras
-normais. Aceita `git status`, `git diff` com `--cached` opcional e caminhos após `--`,
-`node --test` com arquivos de teste opcionais e repórter TAP, e leituras simples por
-`Get-Content` de XML ou log em Logs e TestResults. Não intercepta builds, execução da
-Unity, filtros de testes, pipelines ou comandos compostos. Ao ler XML, o código zero
+O adaptador usa caminhos simples relativos com barras normais.
+Aceita `git status`, `git diff` com `--cached` ou `--staged`, contexto
+`-U2` e caminhos após `--`. Agrupa por arquivo as buscas `rg -n` e `rg -n -i`
+com termo simples ou alternativas entre aspas simples e opção final como `-g '*.test.cjs'`.
+Preserva cada linha e seu número. Para um arquivo explícito, mantém a saída integral
+porque o formato `linha:texto` já dispensa o caminho.
+Para saída legível por programas, use `rg --json`. Para ler contexto de código,
+use `rg -n -C 4 nome arquivo` e confira o contrato completo antes de editar.
+
+O adaptador de `node --test` aceita arquivos múltiplos, repórter TAP opcional,
+curingas simples e seleção por nome. Exemplos de comandos independentes no PowerShell
+
+```powershell
+node --test prototipo/testes/*.test.cjs
+node --test --test-name-pattern 'giro em quatro' prototipo/testes/mobilia-cabana.test.cjs
+```
+
+O próprio Node resolve o curinga. Confira a seleção de arquivos e a quantidade de casos.
+A seleção por nome preserva os nomes aprovados e não substitui a suíte exigida.
+Para ler XML ou log em Logs e TestResults, use `Get-Content` simples.
+Builds, execução da Unity e saídas enviadas a pipelines continuam intactos.
+Ao ler XML, o código zero
 indica leitura do arquivo, nunca aprovação da execução. Confira o processo original.
 
-O terminal mantém stderr e o código do processo. Só substitui stdout se tiver mais
-de 1 KiB, o resumo for menor e a cópia integral tiver sido salva em `raw/`.
+O terminal mantém stderr e o código do processo. Só substitui stdout quando
+o resumo com cabeçalho é menor e a cópia integral foi salva em `raw/`.
 Essas cópias podem conter informações locais sensíveis. Não as publique. Leia a
 cópia com `Get-Content -Raw`. Para consumidores de dados completos, prefira
 `git status --porcelain`, `git diff --no-color`, leitura explícita com `-Raw` ou
@@ -98,7 +115,77 @@ se o Python estiver indisponível ou o formato for incompatível.
 python tools/codex/task_usage.py
 python tools/codex/task_usage.py --all
 python tools/codex/task_usage.py --thread UUID_DA_CONVERSA --all
+python tools/codex/task_usage.py --workers --all
+python tools/codex/task_usage.py --filters
 ```
+
+`--workers` detalha cada agente e revisão por turno, em ordem decrescente de
+entrada sem cache mais saída. Esses valores já integram os grupos correspondentes.
+O fechamento automático guarda o detalhamento mesmo quando a consulta padrão o oculta.
+Em cada linha de agente ou revisão, `turns` conta os turnos locais desse executor.
+`first_uncached` soma a entrada sem cache da primeira resposta registrada em cada
+um deles. Esse valor já faz parte de `uncached`. Uma retomada com muito histórico
+pode aumentar essa parcela. Ela também inclui as instruções e a tarefa nova.
+
+`--filters` agrega os arquivos locais em `Logs/harness/filters` de todas as sessões
+desde a ativação da telemetria. Os registros diários usam hora UTC e identificador
+de sessão no nome do arquivo. Não gravam o comando nem seu conteúdo. `routed`
+indica encaminhamento, enquanto `filtered` comprova substituição. Não some essas
+etapas como duas chamadas. `saved_bytes` desconta o cabeçalho e mede apenas bytes.
+`compound` e `unsupported` classificam por aproximação comandos deixados intactos.
+`disabled`, `runner_error`, `parser_fallback`, `storage_error` e `no_saving`
+distinguem modo bruto, falha do processo, formato incompatível, falha de gravação e
+resumo sem ganho. Se o terminal não iniciar ou a telemetria falhar, pode faltar o
+resultado do encaminhamento. Dados incompletos não certificam economia.
+
+### Filtros e observação de comandos compostos
+
+Em sequências ASCII de duas a seis instruções separadas por `;`, só a última
+busca `rg -n` com caminhos explícitos pode ser agrupada. O PowerShell executa o
+prefixo original uma vez, inclusive as seleções de linhas. Exemplos
+
+```powershell
+Set-Location prototipo; rg -n 'player|actor' testes -g '*.test.cjs'
+Get-Content tools/codex/README.md -First 3; rg -n 'def|return' tools/codex
+```
+
+`search_location` exige `Set-Location` inicial, opcionalmente com `-LiteralPath`,
+para uma pasta relativa existente no projeto. `search_batch` identifica sequências
+sem essa troca. O prefixo restante aceita apenas buscas simples com caminhos ou
+`Get-Content` simples, opcionalmente com `-First N` ou `| Select-Object [-Skip N] -First N`.
+Bytes contabilizados cobrem só a busca final. `no_match` mantém o código 1 do rg.
+Leituras sem busca final, redirecionamentos, expressões e testes compostos passam intactos.
+
+O hook existente de terminal usa o parser do Windows PowerShell em
+`tools/codex/Measure-CommandShape.ps1`. A classificação não executa o texto recebido
+nem participa da decisão de reescrever, autorizar ou bloquear uma chamada.
+Para comandos
+fora dessa lista, a métrica opcional `ast` descreve a estrutura observada.
+Ela não contém comandos, caminhos, padrões de busca ou conteúdo dos arquivos.
+
+Consulte `python -B tools/codex/task_usage.py --filters`. O grupo `observed_ast`
+é uma segunda classificação das mesmas chamadas, sem acréscimo ao total de comandos
+ou aos bytes economizados. Registros anteriores podem não ter esse campo.
+`observed_ast_v2` mostra apenas a parte desse total com `ast_version=2`.
+O histórico anterior continua intacto. A classificação ampliada diferencia Node
+inline, script e verificação de sintaxe, inventário de arquivos, busca de texto,
+mudança de diretório, Python, processos e ambiente. Os rótulos são observações
+sintáticas e não autorizam a execução ou a transformação de um comando.
+
+- `tap_tail`, `read_range`, `search_match` e `git_multi` exemplificam a família e
+  o tipo de seleção observado. `tail` indica seleção das últimas linhas, `range`
+  indica recorte, `match` indica busca em texto e `multi` indica múltiplas etapas.
+- `read_batch` identifica sequências com formatos de leitura reconhecidos.
+  O nome não garante independência dos comandos nem ausência de efeitos colaterais.
+- `dynamic`, `redirect`, `write`, `mixed_batch` e os demais rótulos indicam
+  a primeira limitação reconhecida. O parser do Windows PowerShell pode registrar
+  `parse_error` para sintaxe válida em versões mais novas. Entradas acima de 8.192
+  caracteres recebem `oversize`. Uma exceção interna produz `observer_error`.
+
+O modo observação não mede a cobertura dos testes nem substitui o relatório integral.
+Conserve o log original e confira todas as falhas mesmo quando o comando solicitado
+já limitar a saída. Rode `python -B tools/codex/test_context_automation.py` para
+verificar os casos de sintaxe, a privacidade dos eventos e a equivalência do roteamento.
 
 Cada tarefa corresponde a um turno principal do Codex. A consulta padrão usa
 `CODEX_THREAD_ID` e mostra o último turno. Para uma tarefa que abrange vários pedidos,
@@ -106,8 +193,16 @@ some apenas os turnos correspondentes em `--all`. Use o histórico em uma consul
 posterior para incluir a resposta final de um turno que estava `partial`.
 
 O monitor lê os registros locais em `CODEX_HOME/sessions` ou `~/.codex/sessions`.
-Exige a conversa principal deste projeto. Agrupa por `root_turn_id`, conta cada
-`response_id` uma vez e compara as somas com o acumulado de cada turno.
+Exige a conversa principal deste projeto. Agrupa pelo turno local da conversa,
+conta cada `response_id` uma vez e compara as somas com o acumulado de cada turno.
+Uma tarefa enviada por outra conversa conserva a origem em `root_turn_id`.
+Agentes e revisões seguem a cadeia de `parent_turn_id`. Se faltar o vínculo,
+o monitor só usa a origem quando ela identifica um único turno local. Casos
+ambíguos geram `unattributed_responses`. Ao comparar conversas, agrupe pela origem
+e deduplique as respostas antes de somar. Não misture relatórios de sessões diferentes
+apenas porque elas compartilham uma origem.
+Um relatório íntegro mais recente que cubra os turnos concluídos supera o aviso
+anterior em `--coverage`, preservando o arquivo de diagnóstico em `incomplete/`.
 `work` soma `main` e `agent`. `review` traz revisões automáticas à parte.
 `input` já inclui `cached`. `uncached` é a diferença. `reasoning` é informado
 à parte e não deve ser adicionado de novo a `output`. `total` soma entrada e saída.

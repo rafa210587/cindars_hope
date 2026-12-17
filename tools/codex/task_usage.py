@@ -1,5 +1,6 @@
 """Aggregate local Codex per-response usage without exporting prompts or tool content."""
 import argparse
+from datetime import datetime, timezone
 from collections import Counter, defaultdict
 import json
 import os
@@ -8,6 +9,64 @@ import re
 import sys
 
 FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens")
+
+
+def skipped_command(cmd):
+    """Categorize without storing commands, arguments or output."""
+    cmd = cmd if isinstance(cmd, str) else ""
+    family = next((name for name, pattern in (
+        ("tap", r"\bnode(?:\.exe)? --test\b"), ("diff", r"\bgit diff\b"),
+        ("status", r"\bgit status\b"), ("read", r"\bGet-Content\b"),
+        ("search", r"\brg\b"), ("node", r"\bnode\b"))
+        if re.search(pattern, cmd, re.I)), "other")
+    return family, "compound" if re.search(r"[;|\n&<>]", cmd) else "unsupported"
+
+
+def record_filter(store, session, family, reason, size=0, returned=0, shape=None):
+    """Best-effort local metrics. A failed write cannot suppress a tool result."""
+    if not re.fullmatch(r"[a-fA-F0-9-]{36}", session):
+        return
+    try:
+        now = datetime.now(timezone.utc)
+        path = store/"filters"/(now.date().isoformat()+"-"+session+".jsonl")
+        if not path.resolve().is_relative_to(store.parent.parent.resolve()):
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        event = dict(utc=now.isoformat(timespec="seconds"), mode=family, reason=reason,
+                     raw_bytes=size, returned_bytes=returned)
+        if shape and re.fullmatch(
+                r"(?:read|search|git|tap|inventory|text_search)_(?:range|tail|match|multi)|read_batch|mixed_batch|"
+                r"node_(?:inline|check|script|other)|inventory|text_search|git_other|change_directory|"
+                r"python|process|environment|"
+                r"simple|other|empty|oversize|unsupported|other_pipeline|dynamic|redirect|"
+                r"write|parse_error|observer_error", shape):
+            event["ast"] = shape
+            event["ast_version"] = 2
+        with path.open("ab") as stream:
+            stream.write((json.dumps(event, separators=(",", ":"))+"\n").encode())
+    except (OSError, RuntimeError):
+        return
+
+
+def filter_report(store):
+    report = defaultdict(Counter)
+    observed = Counter()
+    current = Counter()
+    invalid = 0
+    for path in (store/"filters").glob("*.jsonl"):
+        with path.open("rb") as stream:
+            for line in stream:
+                try:
+                    event = json.loads(line)
+                    delta = event["raw_bytes"] - event["returned_bytes"]
+                    report[event["mode"]].update({event["reason"]: 1, "saved_bytes": delta})
+                    if "ast" in event:
+                        observed[event["ast"]] += 1
+                        if event.get("ast_version") == 2:
+                            current[event["ast"]] += 1
+                except (TypeError, KeyError, ValueError):
+                    invalid += 1
+    return dict(modes=report, observed_ast=observed, observed_ast_v2=current, invalid=invalid)
 
 
 def counters(usage):
@@ -23,6 +82,20 @@ def summarize(values):
                 uncached=inp-cached, output=out, reasoning=reasoning, total=inp+out)
 
 
+def local_turn(turn, origin, tasks, parents, by_origin):
+    """Walk local ancestry first. A shared external origin alone need not be unique."""
+    visited = set()
+    while turn and turn not in visited:
+        if turn in tasks:
+            return turn
+        visited.add(turn)
+        turn = parents.get(turn)
+    candidates = by_origin.get(origin, ())
+    if len(candidates) == 1:
+        return next(iter(candidates))
+    return None
+
+
 def collect(folder, thread, project):
     if not re.fullmatch(r"[a-fA-F0-9-]{32,36}", thread):
         raise ValueError("Set CODEX_THREAD_ID or supply --thread UUID")
@@ -31,7 +104,12 @@ def collect(folder, thread, project):
         raise ValueError("Expected one local session for this thread")
     root = roots[0]
     tasks = {}
+    origins = {}
+    parents = {}
+    pending = defaultdict(Counter)
+    initial = {}
     groups = defaultdict(lambda: defaultdict(Counter))
+    workers = defaultdict(lambda: defaultdict(Counter))
     seen = set()
     totals = defaultdict(Counter)
     reported = {}
@@ -52,24 +130,33 @@ def collect(folder, thread, project):
                     continue
                 owner = meta["id"]
                 for line in stream:
-                    if b'token_usage_record' not in line and (
-                            path != root or not any(k in line for k in
-                            (b'task_started', b'task_complete', b'turn_aborted'))):
+                    if (b'token_usage_record' not in line and b'task_started' not in line
+                            and (path != root or not any(k in line for k in
+                                 (b'task_complete', b'turn_aborted')))):
                         continue
                     try:
                         obj = json.loads(line)
                         p = obj["payload"]
+                        if obj["type"] == "event_msg" and p.get("type") == "task_started":
+                            local = p["turn_id"]
+                            attribution = p.get("turn_attribution") or {}
+                            if attribution.get("parent_turn_id"):
+                                parents[local] = attribution["parent_turn_id"]
+                            if path == root:
+                                tasks[local] = "partial"
+                                origins[local] = p.get("root_turn_id") or attribution.get("root_turn_id") or local
+                            continue
                         if obj["type"] == "event_msg" and path == root:
-                            if p.get("type") == "task_started":
-                                tasks[p["turn_id"]] = "partial"
-                            elif p.get("type") in ("task_complete", "turn_aborted"):
+                            if p.get("type") in ("task_complete", "turn_aborted"):
                                 if p.get("turn_id") in tasks:
                                     tasks[p["turn_id"]] = p["type"]
                         if obj["type"] != "token_usage_record" or p.get("thread_id") != owner:
                             continue
-                        turn = p["root_turn_id"]
-                        if p["session_id"] != thread or turn not in tasks:
+                        if p["session_id"] != thread:
                             continue
+                        origin = p["root_turn_id"]
+                        if owner == thread and p["turn_id"] in tasks and origin:
+                            origins[p["turn_id"]] = origin
                         response = p["response_id"]
                         if not response:
                             raise ValueError("missing response ID")
@@ -83,7 +170,9 @@ def collect(folder, thread, project):
                         group = ("review" if p.get("model") == "codex-auto-review"
                                  else "main" if owner == thread else "agent")
                         values["responses"] = 1
-                        groups[turn][group].update(values)
+                        bucket = (owner, p["turn_id"], origin, group)
+                        pending[bucket].update(values)
+                        initial.setdefault(bucket, values["input_tokens"] - values["cached_input_tokens"])
                     except (ValueError, KeyError, TypeError, AttributeError):
                         warnings["invalid_records"] += 1
         except (OSError, KeyError, json.JSONDecodeError):
@@ -92,6 +181,21 @@ def collect(folder, thread, project):
             warnings["unreadable_files"] += 1
     if not tasks:
         raise ValueError("No attributed tasks in this session")
+    by_origin = defaultdict(set)
+    for local, origin in origins.items():
+        by_origin[origin].add(local)
+    # Resolve only after reading every file. Review logs can precede their parent agent.
+    for (owner, local, origin, group), values in pending.items():
+        turn = local_turn(local, origin, tasks, parents, by_origin)
+        if turn is None or origins[turn] != origin:
+            warnings["unattributed_responses"] += values["responses"]
+            continue
+        groups[turn][group].update(values)
+        if group != "main":
+            worker = workers[turn][group, owner]
+            worker.update(values)
+            worker["first_uncached"] += initial[owner, local, origin, group]
+            worker["turns"] += 1
     for key in totals:
         if totals[key] != reported[key]:
             warnings["turn_mismatch"] += 1
@@ -100,7 +204,12 @@ def collect(folder, thread, project):
         parts = groups[turn]
         if not parts["main"]:
             warnings["missing_main_usage"] += 1
-        rows.append(dict(turn=turn, state=state, main=summarize(parts["main"]),
+        breakdown = [dict(group=kind, thread=owner, turns=values["turns"],
+                          first_uncached=values["first_uncached"], **summarize(values))
+                     for (kind, owner), values in workers[turn].items()]
+        breakdown.sort(key=lambda d: d["uncached"] + d["output"], reverse=True)
+        rows.append(dict(turn=turn, root_turn_id=origins[turn], state=state,
+                         workers=breakdown, main=summarize(parts["main"]),
                          agent=summarize(parts["agent"]), review=summarize(parts["review"]),
                          work=summarize(parts["main"] + parts["agent"])))
     return dict(thread=thread, warnings=dict(warnings), tasks=rows)
@@ -143,6 +252,10 @@ def coverage(folder, project, since):
                     if name == "usage" and row[name]:
                         turns = {t["turn"] for t in data["tasks"] if t["main"]["responses"]}
             row["missing_usage"] = len(completed-turns)
+            if row["incomplete"] and row["usage"] and not row["missing_usage"]:
+                # Retain the diagnostic file, but a newer verified snapshot supersedes it.
+                row["incomplete"] = ((store/"incomplete"/(session+".json")).stat().st_mtime_ns >=
+                                     (store/"usage"/(session+".json")).stat().st_mtime_ns)
             sessions.append(row)
         except (OSError, KeyError, TypeError, ValueError):
             unreadable += 1
@@ -153,11 +266,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--thread", default=os.getenv("CODEX_THREAD_ID", ""))
     parser.add_argument("--all", action="store_true", help="Show every recorded user turn")
+    parser.add_argument("--workers", action="store_true", help="Include per-agent and per-review breakdowns")
+    parser.add_argument("--filters", action="store_true", help="Project filter decisions and bytes saved")
     parser.add_argument("--coverage", action="store_true", help="Audit sessions active since hooks.json changed")
     args = parser.parse_args()
     folder = Path(os.getenv("CODEX_HOME") or Path.home()/".codex")/"sessions"
     try:
         project = Path(__file__).resolve().parents[2]
+        if args.filters:
+            report = filter_report(project/"Logs"/"harness")
+            print(json.dumps(report, separators=(",", ":")))
+            return 2 if report["invalid"] else 0
         if args.coverage:
             report = coverage(folder, project, (project/".codex/hooks.json").stat().st_mtime)
             print(json.dumps(report, separators=(",", ":")))
@@ -170,6 +289,9 @@ def main():
         return 2
     if not args.all:
         result["tasks"] = result["tasks"][-1:]
+    if not args.workers:
+        for row in result["tasks"]:
+            row.pop("workers")
     print(json.dumps(result, separators=(",", ":")))
     return 2 if result["warnings"] else 0
 

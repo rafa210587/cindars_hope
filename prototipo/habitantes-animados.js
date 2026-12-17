@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const W=1536,H=1024;
-  const ids=new Set(['alaric','brumdar','corvus','dagna','eiran','gruta','gurd','hess','hund','liora','maelor','mara','mella','mirela','nimble','orlan','ozzra','pip','renko','sael','savra','sylveth','thalindra','tibbet','tovin','vaalara_wanderer_01','velorin','yael','zrix'].map(id=>'npc_'+id));
+  const ids=new Set(['alaric','brumdar','corvus','dagna','eiran','gruta','gurd','hess','hund','liora','maelor','mara','mella','mirela','nimble','orlan','ozzra','pip','renko','sael','savra','sylveth','thalindra','tibbet','tovin','vaalara_wanderer_01','velorin','yael','zrix','nymiriano'].map(id=>'npc_'+id));
   const idleColumn=new Map([...ids].map((key,i)=>[key,i]));
   const rebanho=globalThis.Rebanho||(typeof require==="function"?require("./rebanho.js"):null);
   const urban={
@@ -30,8 +30,8 @@
     duck:[.62,.12,.5,.23,.61],rabbit:[.55,.14,.35,.22,.53],pig:[.54,.10,.47,.24,.77]};
   const rowBySector=[2,1,0,1,2,4,3,4],flipBySector=[false,true,false,false,true,false,false,true];
   // Algumas folhas foram desenhadas de perfil esquerdo ou com a diagonal de costas invertida.
-  const leftProfile=new Set('brumdar dagna hess mirela orlan ozzra pip sael savra tovin'.split(' '));
-  const rightRear=new Set('brumdar dagna mara mirela orlan ozzra pip savra tovin'.split(' '));
+  const leftProfile=new Set('nymiriano brumdar dagna hess mirela orlan ozzra pip sael savra tovin'.split(' '));
+  const rightRear=new Set('brumdar dagna hess mara mirela orlan ozzra pip sael savra tovin'.split(' '));
   function gait(key,sector,distance){
     const row=rowBySector[sector],id=key.slice(4);
     const reverse=row===2?leftProfile.has(id):row===4&&rightRear.has(id);
@@ -43,9 +43,13 @@
   const clerks=globalThis.TrajetoAtendentes||(typeof require==='function'?require('./trajeto-atendentes.js'):null);
   function occupancy(s,id){return routines.presence(s,id)?.place||null;}
   // Referência do protagonista em mundo.js. A profissão ou a visita não muda a estatura.
-  const alturas={npc_gruta:60,npc_gurd:56,npc_hund:55,npc_hess:55,npc_velorin:54,
-    npc_mirela:53,npc_orlan:53,npc_alaric:54,npc_mella:52,npc_tovin:52,npc_mara:51,
-    npc_pip:44,npc_nimble:45,npc_renko:46,npc_zrix:46,npc_ozzra:47,npc_brumdar:47,npc_dagna:47};
+  // Atlas 96, área pintada ~81%. tools/aseprite/RACE_TRAITS_REFERENCE.md
+  const alturas={
+    npc_gruta:60,npc_hess:60,npc_savra:60,npc_zrix:60,
+    npc_gurd:55,npc_hund:55,npc_brumdar:40,npc_dagna:40,
+    npc_pip:35,npc_nimble:35,npc_renko:35,npc_ozzra:35,npc_tibbet:35,npc_tovin:35,
+    npc_alaric:54,npc_mirela:53,npc_orlan:53,npc_mella:52,npc_mara:51
+  };
   function porte(id,scene){
     return (alturas[id]??50)*(scene==='interior'?52/42:1);
   }
@@ -149,8 +153,8 @@
     if(kind==='animal'&&actor.behavior&&globalThis.ArteRebanho){
       ArteRebanho.draw(ctx,actor);return true;
     }
-    const sprite=key==='npc_nymiriano'?'npc_vaalara_wanderer_01':key;
-    const sheet=load('arte/habitantes/'+sprite+'.png');if(!sheet)return false;
+
+    const sheet=load('arte/habitantes/'+key+'.png');if(!sheet)return false;
     ctx.save();ctx.translate(Math.round(x),Math.round(y));
     if(kind==='npc'){
       ElencoArticulado.draw(ctx,actor,workPose(actor),sheet,load);
@@ -369,6 +373,12 @@
     }
     ctx.restore();
   }
-  const api={sono,porte,town,farm,interior,figurante,draw,body,build,travel,occupancy,workPose,gait,extra,period:verb=>gestures[verb]?.[1]||1};
+  // A cabeça repousa no travesseiro. Preservar o porte mesmo debaixo da colcha.
+  function bedPose(actor,bed,rest){
+    const size=actor.height*42/52;
+    return {x:actor.x+(bed.x-actor.x)*rest,y:actor.y+(bed.y-63+size*.81-actor.y)*rest,
+      height:actor.height+(size-actor.height)*rest};
+  }
+  const api={bedPose,sono,porte,town,farm,interior,figurante,draw,body,build,travel,occupancy,workPose,gait,extra,period:verb=>gestures[verb]?.[1]||1};
   globalThis.HabitantesAnimados=api;if(typeof module!=='undefined')module.exports=api;
 })();

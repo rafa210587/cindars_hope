@@ -1,6 +1,6 @@
 (()=>{
  'use strict';
- const [M,Modelos]=typeof module==='undefined'?[Mundo,globalThis.Modelos]:[require('./mundo'),require('./modelos')];
+ const [M,Modelos]=typeof module==='undefined'?[globalThis.MotorRotas??Mundo,globalThis.Modelos]:[require('./mundo'),require('./modelos')];
  function migrar(v){
    if(v?.versao===3)return M.validar(v,false);
    if(![1,2].includes(v?.versao))throw Error('Formato de projeto desconhecido.');
@@ -57,16 +57,17 @@
    const bytes=new TextEncoder().encode(JSON.stringify(valor));
    return Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes))).join('-');
  }
+ function historico(retomar){
  async function pacote(p,log){
    const dados={formato:4,projeto:await hash(p),comandos:structuredClone(log)};
    return {...dados,assinatura:await hash(dados)};
  }
  async function restaurar(p,v){
-   if(Array.isArray(v))return {s:M.retomar(p,v),log:v,legado:true};
+   if(Array.isArray(v))return {s:retomar(p,v),log:v,legado:true};
    if(v?.formato!==4||v.projeto!==await hash(p))throw Error('A gravação pertence a outro projeto ou versão.');
    const {assinatura,...dados}=v;
    if(assinatura!==await hash(dados))throw Error('Gravação danificada.');
-   return {s:M.retomar(p,v.comandos),log:v.comandos};
+   return {s:retomar(p,v.comandos),log:v.comandos};
  }
  async function carregar(p,key,db,anterior=false){
    const backup=['reserva',...key];
@@ -88,6 +89,8 @@
    else if(!await db(['reserva',...key]))await db(['reserva',...key],novo);
    await db(key,novo);
  }
- const api={migrar,hash,pacote,restaurar,carregar,gravar};
+ return {pacote,restaurar,carregar,gravar};
+ }
+ const api={migrar,hash,historico,...historico(M.retomar)};
  if(typeof module!=='undefined')module.exports=api;else globalThis.Arquivo=api;
 })();

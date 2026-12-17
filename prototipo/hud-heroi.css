@@ -26,6 +26,8 @@
 #meter-hp,.char-vitals [data-vital=hp]{--tone:#f2605b}
 #meter-mana,.char-vitals [data-vital=mana]{--tone:#5abaff}
 #meter-energy,.char-vitals [data-vital=energy]{--tone:#91cf59}
+#game #meter-rest{--tone:#c69df3;grid-template-columns:5em minmax(0,1fr) 3.5em 2.9em}
+#game #meter-rest.low{--tone:#ffb15c}
 .meter>span,.char-vitals dt{display:flex;gap:5px;align-items:center}
 .meter svg,.char-vitals dt svg{color:var(--tone);width:15px;height:16px;flex:none;shape-rendering:crispEdges;filter:drop-shadow(0 2px #160c1e)}
 #game .meter i,.hero-growth progress{width:100%;min-width:0;box-sizing:border-box;height:11px;border:2px solid var(--hud-track);background:var(--hud-track);box-shadow:0 1px #735049;border-radius:2px}
@@ -55,6 +57,7 @@
 @media(max-width:900px),(max-height:600px),(any-pointer:coarse){
  #game .vitals{width:204px;font-size:11px;padding:3px 5px;gap:4px;border-width:6px;border-image-width:10px}
  #game .meter{grid-template-columns:14px minmax(0,1fr) 2em 2.7em;gap:3px}
+ #game #meter-rest{grid-template-columns:14px minmax(0,1fr) 3.5em 2.9em}
  .meter>span span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  .meter svg{width:13px;height:13px}
  #hero-class{font-size:13px}

@@ -1,0 +1,794 @@
+npc	origem	texto	destino
+npc_alaric	node_greeting	Quem é você?	node_role
+npc_alaric	node_greeting	Como vão as coisas na cidade?	node_town
+npc_alaric	node_greeting	Em que você trabalha?	node_service
+npc_alaric	node_greeting	Algum conselho?	node_advice
+npc_alaric	node_greeting	Ouviu algo interessante?	node_rumor
+npc_alaric	node_greeting	Adeus.	node_goodbye
+npc_alaric	node_role	Conte mais.	node_role_2
+npc_alaric	node_role	Voltar.	node_hub
+npc_alaric	node_role_2	Voltar.	node_hub
+npc_alaric	node_town	E o que mais?	node_town_2
+npc_alaric	node_town	Voltar.	node_hub
+npc_alaric	node_town_2	Voltar.	node_hub
+npc_alaric	node_service	Interessante, continue.	node_service_2
+npc_alaric	node_service	Voltar.	node_hub
+npc_alaric	node_service_2	Voltar.	node_hub
+npc_alaric	node_advice	Voltar.	node_hub
+npc_alaric	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_alaric	node_rumor	Voltar.	node_hub
+npc_alaric	node_rumor_2	Voltar.	node_hub
+npc_alaric	node_hub	Quem é você?	node_role
+npc_alaric	node_hub	Como vão as coisas na cidade?	node_town
+npc_alaric	node_hub	Em que você trabalha?	node_service
+npc_alaric	node_hub	Algum conselho?	node_advice
+npc_alaric	node_hub	Ouviu algo interessante?	node_rumor
+npc_alaric	node_hub	Adeus.	node_goodbye
+npc_alaric	node_goodbye	Até logo.	
+npc_alaric	node_smalltalk	Voltar.	node_hub
+npc_brumdar	node_greeting	Quem é você?	node_role
+npc_brumdar	node_greeting	Como vão as coisas na cidade?	node_town
+npc_brumdar	node_greeting	Em que você trabalha?	node_service
+npc_brumdar	node_greeting	Algum conselho?	node_advice
+npc_brumdar	node_greeting	Ouviu algo interessante?	node_rumor
+npc_brumdar	node_greeting	Adeus.	node_goodbye
+npc_brumdar	node_role	Conte mais.	node_role_2
+npc_brumdar	node_role	Voltar.	node_hub
+npc_brumdar	node_role_2	Voltar.	node_hub
+npc_brumdar	node_town	E o que mais?	node_town_2
+npc_brumdar	node_town	Voltar.	node_hub
+npc_brumdar	node_town_2	Voltar.	node_hub
+npc_brumdar	node_service	Mostre o que você vende.	
+npc_brumdar	node_service	Interessante, continue.	node_service_2
+npc_brumdar	node_service	Voltar.	node_hub
+npc_brumdar	node_service_2	Voltar.	node_hub
+npc_brumdar	node_advice	Voltar.	node_hub
+npc_brumdar	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_brumdar	node_rumor	Voltar.	node_hub
+npc_brumdar	node_rumor_2	Voltar.	node_hub
+npc_brumdar	node_hub	Quem é você?	node_role
+npc_brumdar	node_hub	Como vão as coisas na cidade?	node_town
+npc_brumdar	node_hub	Em que você trabalha?	node_service
+npc_brumdar	node_hub	Algum conselho?	node_advice
+npc_brumdar	node_hub	Ouviu algo interessante?	node_rumor
+npc_brumdar	node_hub	Adeus.	node_goodbye
+npc_brumdar	node_goodbye	Até logo.	
+npc_brumdar	node_smalltalk	Voltar.	node_hub
+npc_corvus	node_greeting	Quem é você?	node_role
+npc_corvus	node_greeting	Como vão as coisas na cidade?	node_town
+npc_corvus	node_greeting	Em que você trabalha?	node_service
+npc_corvus	node_greeting	Algum conselho?	node_advice
+npc_corvus	node_greeting	Ouviu algo interessante?	node_rumor
+npc_corvus	node_greeting	Adeus.	node_goodbye
+npc_corvus	node_role	Conte mais.	node_role_2
+npc_corvus	node_role	Voltar.	node_hub
+npc_corvus	node_role_2	Voltar.	node_hub
+npc_corvus	node_town	E o que mais?	node_town_2
+npc_corvus	node_town	Voltar.	node_hub
+npc_corvus	node_town_2	Voltar.	node_hub
+npc_corvus	node_service	Mostre o que você vende.	
+npc_corvus	node_service	Fale-me da Fonte adormecida.	
+npc_corvus	node_service	Interessante, continue.	node_service_2
+npc_corvus	node_service	Voltar.	node_hub
+npc_corvus	node_service_2	Voltar.	node_hub
+npc_corvus	node_advice	Voltar.	node_hub
+npc_corvus	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_corvus	node_rumor	Voltar.	node_hub
+npc_corvus	node_rumor_2	Voltar.	node_hub
+npc_corvus	node_hub	Quem é você?	node_role
+npc_corvus	node_hub	Como vão as coisas na cidade?	node_town
+npc_corvus	node_hub	Em que você trabalha?	node_service
+npc_corvus	node_hub	Algum conselho?	node_advice
+npc_corvus	node_hub	Ouviu algo interessante?	node_rumor
+npc_corvus	node_hub	Adeus.	node_goodbye
+npc_corvus	node_goodbye	Até logo.	
+npc_corvus	node_smalltalk	Voltar.	node_hub
+npc_dagna	node_greeting	Quem é você?	node_role
+npc_dagna	node_greeting	Como vão as coisas na cidade?	node_town
+npc_dagna	node_greeting	Em que você trabalha?	node_service
+npc_dagna	node_greeting	Algum conselho?	node_advice
+npc_dagna	node_greeting	Ouviu algo interessante?	node_rumor
+npc_dagna	node_greeting	Adeus.	node_goodbye
+npc_dagna	node_role	Conte mais.	node_role_2
+npc_dagna	node_role	Voltar.	node_hub
+npc_dagna	node_role_2	Voltar.	node_hub
+npc_dagna	node_town	E o que mais?	node_town_2
+npc_dagna	node_town	Voltar.	node_hub
+npc_dagna	node_town_2	Voltar.	node_hub
+npc_dagna	node_service	Mostre o que você vende.	
+npc_dagna	node_service	Interessante, continue.	node_service_2
+npc_dagna	node_service	Voltar.	node_hub
+npc_dagna	node_service_2	Voltar.	node_hub
+npc_dagna	node_advice	Voltar.	node_hub
+npc_dagna	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_dagna	node_rumor	Voltar.	node_hub
+npc_dagna	node_rumor_2	Voltar.	node_hub
+npc_dagna	node_hub	Quem é você?	node_role
+npc_dagna	node_hub	Como vão as coisas na cidade?	node_town
+npc_dagna	node_hub	Em que você trabalha?	node_service
+npc_dagna	node_hub	Algum conselho?	node_advice
+npc_dagna	node_hub	Ouviu algo interessante?	node_rumor
+npc_dagna	node_hub	Adeus.	node_goodbye
+npc_dagna	node_goodbye	Até logo.	
+npc_dagna	node_smalltalk	Voltar.	node_hub
+npc_eiran	node_greeting	Quem é você?	node_role
+npc_eiran	node_greeting	Como vão as coisas na cidade?	node_town
+npc_eiran	node_greeting	Em que você trabalha?	node_service
+npc_eiran	node_greeting	Algum conselho?	node_advice
+npc_eiran	node_greeting	Ouviu algo interessante?	node_rumor
+npc_eiran	node_greeting	Adeus.	node_goodbye
+npc_eiran	node_role	Conte mais.	node_role_2
+npc_eiran	node_role	Voltar.	node_hub
+npc_eiran	node_role_2	Voltar.	node_hub
+npc_eiran	node_town	E o que mais?	node_town_2
+npc_eiran	node_town	Voltar.	node_hub
+npc_eiran	node_town_2	Voltar.	node_hub
+npc_eiran	node_service	Mostre o que você vende.	
+npc_eiran	node_service	Interessante, continue.	node_service_2
+npc_eiran	node_service	Voltar.	node_hub
+npc_eiran	node_service_2	Voltar.	node_hub
+npc_eiran	node_advice	Voltar.	node_hub
+npc_eiran	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_eiran	node_rumor	Voltar.	node_hub
+npc_eiran	node_rumor_2	Voltar.	node_hub
+npc_eiran	node_hub	Quem é você?	node_role
+npc_eiran	node_hub	Como vão as coisas na cidade?	node_town
+npc_eiran	node_hub	Em que você trabalha?	node_service
+npc_eiran	node_hub	Algum conselho?	node_advice
+npc_eiran	node_hub	Ouviu algo interessante?	node_rumor
+npc_eiran	node_hub	Adeus.	node_goodbye
+npc_eiran	node_goodbye	Até logo.	
+npc_eiran	node_smalltalk	Voltar.	node_hub
+npc_gruta	node_greeting	Quem é você?	node_role
+npc_gruta	node_greeting	Como vão as coisas na cidade?	node_town
+npc_gruta	node_greeting	Em que você trabalha?	node_service
+npc_gruta	node_greeting	Algum conselho?	node_advice
+npc_gruta	node_greeting	Ouviu algo interessante?	node_rumor
+npc_gruta	node_greeting	Adeus.	node_goodbye
+npc_gruta	node_role	Conte mais.	node_role_2
+npc_gruta	node_role	Voltar.	node_hub
+npc_gruta	node_role_2	Voltar.	node_hub
+npc_gruta	node_town	E o que mais?	node_town_2
+npc_gruta	node_town	Voltar.	node_hub
+npc_gruta	node_town_2	Voltar.	node_hub
+npc_gruta	node_service	Mostre o que você vende.	
+npc_gruta	node_service	Interessante, continue.	node_service_2
+npc_gruta	node_service	Voltar.	node_hub
+npc_gruta	node_service_2	Voltar.	node_hub
+npc_gruta	node_advice	Voltar.	node_hub
+npc_gruta	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_gruta	node_rumor	Voltar.	node_hub
+npc_gruta	node_rumor_2	Voltar.	node_hub
+npc_gruta	node_hub	Quem é você?	node_role
+npc_gruta	node_hub	Como vão as coisas na cidade?	node_town
+npc_gruta	node_hub	Em que você trabalha?	node_service
+npc_gruta	node_hub	Algum conselho?	node_advice
+npc_gruta	node_hub	Ouviu algo interessante?	node_rumor
+npc_gruta	node_hub	Adeus.	node_goodbye
+npc_gruta	node_goodbye	Até logo.	
+npc_gruta	node_smalltalk	Voltar.	node_hub
+npc_gurd	node_greeting	Quem é você?	node_role
+npc_gurd	node_greeting	Como vão as coisas na cidade?	node_town
+npc_gurd	node_greeting	Em que você trabalha?	node_service
+npc_gurd	node_greeting	Algum conselho?	node_advice
+npc_gurd	node_greeting	Ouviu algo interessante?	node_rumor
+npc_gurd	node_greeting	Adeus.	node_goodbye
+npc_gurd	node_role	Conte mais.	node_role_2
+npc_gurd	node_role	Voltar.	node_hub
+npc_gurd	node_role_2	Voltar.	node_hub
+npc_gurd	node_town	E o que mais?	node_town_2
+npc_gurd	node_town	Voltar.	node_hub
+npc_gurd	node_town_2	Voltar.	node_hub
+npc_gurd	node_service	Mostre o que você vende.	
+npc_gurd	node_service	Interessante, continue.	node_service_2
+npc_gurd	node_service	Voltar.	node_hub
+npc_gurd	node_service_2	Voltar.	node_hub
+npc_gurd	node_advice	Voltar.	node_hub
+npc_gurd	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_gurd	node_rumor	Voltar.	node_hub
+npc_gurd	node_rumor_2	Voltar.	node_hub
+npc_gurd	node_hub	Quem é você?	node_role
+npc_gurd	node_hub	Como vão as coisas na cidade?	node_town
+npc_gurd	node_hub	Em que você trabalha?	node_service
+npc_gurd	node_hub	Algum conselho?	node_advice
+npc_gurd	node_hub	Ouviu algo interessante?	node_rumor
+npc_gurd	node_hub	Adeus.	node_goodbye
+npc_gurd	node_goodbye	Até logo.	
+npc_gurd	node_smalltalk	Voltar.	node_hub
+npc_hund	node_greeting	Quem é você?	node_role
+npc_hund	node_greeting	Como vão as coisas na cidade?	node_town
+npc_hund	node_greeting	Em que você trabalha?	node_service
+npc_hund	node_greeting	Algum conselho?	node_advice
+npc_hund	node_greeting	Ouviu algo interessante?	node_rumor
+npc_hund	node_greeting	Adeus.	node_goodbye
+npc_hund	node_role	Conte mais.	node_role_2
+npc_hund	node_role	Voltar.	node_hub
+npc_hund	node_role_2	Voltar.	node_hub
+npc_hund	node_town	E o que mais?	node_town_2
+npc_hund	node_town	Voltar.	node_hub
+npc_hund	node_town_2	Voltar.	node_hub
+npc_hund	node_service	Mostre o que você vende.	
+npc_hund	node_service	Interessante, continue.	node_service_2
+npc_hund	node_service	Voltar.	node_hub
+npc_hund	node_service_2	Voltar.	node_hub
+npc_hund	node_advice	Voltar.	node_hub
+npc_hund	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_hund	node_rumor	Voltar.	node_hub
+npc_hund	node_rumor_2	Voltar.	node_hub
+npc_hund	node_hub	Quem é você?	node_role
+npc_hund	node_hub	Como vão as coisas na cidade?	node_town
+npc_hund	node_hub	Em que você trabalha?	node_service
+npc_hund	node_hub	Algum conselho?	node_advice
+npc_hund	node_hub	Ouviu algo interessante?	node_rumor
+npc_hund	node_hub	Adeus.	node_goodbye
+npc_hund	node_goodbye	Até logo.	
+npc_hund	node_smalltalk	Voltar.	node_hub
+npc_liora	node_greeting	Quem é você?	node_role
+npc_liora	node_greeting	Como vão as coisas na cidade?	node_town
+npc_liora	node_greeting	Em que você trabalha?	node_service
+npc_liora	node_greeting	Algum conselho?	node_advice
+npc_liora	node_greeting	Ouviu algo interessante?	node_rumor
+npc_liora	node_greeting	Adeus.	node_goodbye
+npc_liora	node_role	Conte mais.	node_role_2
+npc_liora	node_role	Voltar.	node_hub
+npc_liora	node_role_2	Voltar.	node_hub
+npc_liora	node_town	E o que mais?	node_town_2
+npc_liora	node_town	Voltar.	node_hub
+npc_liora	node_town_2	Voltar.	node_hub
+npc_liora	node_service	Interessante, continue.	node_service_2
+npc_liora	node_service	Voltar.	node_hub
+npc_liora	node_service_2	Voltar.	node_hub
+npc_liora	node_advice	Voltar.	node_hub
+npc_liora	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_liora	node_rumor	Voltar.	node_hub
+npc_liora	node_rumor_2	Voltar.	node_hub
+npc_liora	node_hub	Quem é você?	node_role
+npc_liora	node_hub	Como vão as coisas na cidade?	node_town
+npc_liora	node_hub	Em que você trabalha?	node_service
+npc_liora	node_hub	Algum conselho?	node_advice
+npc_liora	node_hub	Ouviu algo interessante?	node_rumor
+npc_liora	node_hub	Adeus.	node_goodbye
+npc_liora	node_goodbye	Até logo.	
+npc_liora	node_smalltalk	Voltar.	node_hub
+npc_maelor	node_greeting	Quem é você?	node_role
+npc_maelor	node_greeting	Como vão as coisas na cidade?	node_town
+npc_maelor	node_greeting	Em que você trabalha?	node_service
+npc_maelor	node_greeting	Algum conselho?	node_advice
+npc_maelor	node_greeting	Ouviu algo interessante?	node_rumor
+npc_maelor	node_greeting	Adeus.	node_goodbye
+npc_maelor	node_role	Conte mais.	node_role_2
+npc_maelor	node_role	Voltar.	node_hub
+npc_maelor	node_role_2	Voltar.	node_hub
+npc_maelor	node_town	E o que mais?	node_town_2
+npc_maelor	node_town	Voltar.	node_hub
+npc_maelor	node_town_2	Voltar.	node_hub
+npc_maelor	node_service	O que a noite diz sobre a caverna?	
+npc_maelor	node_service	Interessante, continue.	node_service_2
+npc_maelor	node_service	Voltar.	node_hub
+npc_maelor	node_service_2	Voltar.	node_hub
+npc_maelor	node_advice	Voltar.	node_hub
+npc_maelor	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_maelor	node_rumor	Voltar.	node_hub
+npc_maelor	node_rumor_2	Voltar.	node_hub
+npc_maelor	node_hub	Quem é você?	node_role
+npc_maelor	node_hub	Como vão as coisas na cidade?	node_town
+npc_maelor	node_hub	Em que você trabalha?	node_service
+npc_maelor	node_hub	Algum conselho?	node_advice
+npc_maelor	node_hub	Ouviu algo interessante?	node_rumor
+npc_maelor	node_hub	Adeus.	node_goodbye
+npc_maelor	node_goodbye	Até logo.	
+npc_maelor	node_smalltalk	Voltar.	node_hub
+npc_mara	node_greeting	Quem é você?	node_role
+npc_mara	node_greeting	Como vão as coisas na cidade?	node_town
+npc_mara	node_greeting	Em que você trabalha?	node_service
+npc_mara	node_greeting	Algum conselho?	node_advice
+npc_mara	node_greeting	Ouviu algo interessante?	node_rumor
+npc_mara	node_greeting	Adeus.	node_goodbye
+npc_mara	node_role	Conte mais.	node_role_2
+npc_mara	node_role	Voltar.	node_hub
+npc_mara	node_role_2	Voltar.	node_hub
+npc_mara	node_town	E o que mais?	node_town_2
+npc_mara	node_town	Voltar.	node_hub
+npc_mara	node_town_2	Voltar.	node_hub
+npc_mara	node_service	Mostre o que você vende.	
+npc_mara	node_service	Interessante, continue.	node_service_2
+npc_mara	node_service	Voltar.	node_hub
+npc_mara	node_service_2	Voltar.	node_hub
+npc_mara	node_advice	Voltar.	node_hub
+npc_mara	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_mara	node_rumor	Voltar.	node_hub
+npc_mara	node_rumor_2	Voltar.	node_hub
+npc_mara	node_hub	Quem é você?	node_role
+npc_mara	node_hub	Como vão as coisas na cidade?	node_town
+npc_mara	node_hub	Em que você trabalha?	node_service
+npc_mara	node_hub	Algum conselho?	node_advice
+npc_mara	node_hub	Ouviu algo interessante?	node_rumor
+npc_mara	node_hub	Adeus.	node_goodbye
+npc_mara	node_goodbye	Até logo.	
+npc_mara	node_smalltalk	Voltar.	node_hub
+npc_mirela	node_greeting	Quem é você?	node_role
+npc_mirela	node_greeting	Como vão as coisas na cidade?	node_town
+npc_mirela	node_greeting	Em que você trabalha?	node_service
+npc_mirela	node_greeting	Algum conselho?	node_advice
+npc_mirela	node_greeting	Ouviu algo interessante?	node_rumor
+npc_mirela	node_greeting	Adeus.	node_goodbye
+npc_mirela	node_role	Conte mais.	node_role_2
+npc_mirela	node_role	Voltar.	node_hub
+npc_mirela	node_role_2	Voltar.	node_hub
+npc_mirela	node_town	E o que mais?	node_town_2
+npc_mirela	node_town	Voltar.	node_hub
+npc_mirela	node_town_2	Voltar.	node_hub
+npc_mirela	node_service	Mostre o que você vende.	
+npc_mirela	node_service	Interessante, continue.	node_service_2
+npc_mirela	node_service	Voltar.	node_hub
+npc_mirela	node_service_2	Voltar.	node_hub
+npc_mirela	node_advice	Voltar.	node_hub
+npc_mirela	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_mirela	node_rumor	Voltar.	node_hub
+npc_mirela	node_rumor_2	Voltar.	node_hub
+npc_mirela	node_hub	Quem é você?	node_role
+npc_mirela	node_hub	Como vão as coisas na cidade?	node_town
+npc_mirela	node_hub	Em que você trabalha?	node_service
+npc_mirela	node_hub	Algum conselho?	node_advice
+npc_mirela	node_hub	Ouviu algo interessante?	node_rumor
+npc_mirela	node_hub	Adeus.	node_goodbye
+npc_mirela	node_goodbye	Até logo.	
+npc_mirela	node_smalltalk	Voltar.	node_hub
+npc_nimble	node_greeting	Quem é você?	node_role
+npc_nimble	node_greeting	Como vão as coisas na cidade?	node_town
+npc_nimble	node_greeting	Em que você trabalha?	node_service
+npc_nimble	node_greeting	Algum conselho?	node_advice
+npc_nimble	node_greeting	Ouviu algo interessante?	node_rumor
+npc_nimble	node_greeting	Adeus.	node_goodbye
+npc_nimble	node_role	Conte mais.	node_role_2
+npc_nimble	node_role	Voltar.	node_hub
+npc_nimble	node_role_2	Voltar.	node_hub
+npc_nimble	node_town	E o que mais?	node_town_2
+npc_nimble	node_town	Voltar.	node_hub
+npc_nimble	node_town_2	Voltar.	node_hub
+npc_nimble	node_service	Mostre o que você vende.	
+npc_nimble	node_service	Interessante, continue.	node_service_2
+npc_nimble	node_service	Voltar.	node_hub
+npc_nimble	node_service_2	Voltar.	node_hub
+npc_nimble	node_advice	Voltar.	node_hub
+npc_nimble	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_nimble	node_rumor	Voltar.	node_hub
+npc_nimble	node_rumor_2	Voltar.	node_hub
+npc_nimble	node_hub	Quem é você?	node_role
+npc_nimble	node_hub	Como vão as coisas na cidade?	node_town
+npc_nimble	node_hub	Em que você trabalha?	node_service
+npc_nimble	node_hub	Algum conselho?	node_advice
+npc_nimble	node_hub	Ouviu algo interessante?	node_rumor
+npc_nimble	node_hub	Adeus.	node_goodbye
+npc_nimble	node_goodbye	Até logo.	
+npc_nimble	node_smalltalk	Voltar.	node_hub
+npc_orlan	node_greeting	Quem é você?	node_role
+npc_orlan	node_greeting	Como vão as coisas na cidade?	node_town
+npc_orlan	node_greeting	Em que você trabalha?	node_service
+npc_orlan	node_greeting	Algum conselho?	node_advice
+npc_orlan	node_greeting	Ouviu algo interessante?	node_rumor
+npc_orlan	node_greeting	Adeus.	node_goodbye
+npc_orlan	node_role	Conte mais.	node_role_2
+npc_orlan	node_role	Voltar.	node_hub
+npc_orlan	node_role_2	Voltar.	node_hub
+npc_orlan	node_town	E o que mais?	node_town_2
+npc_orlan	node_town	Voltar.	node_hub
+npc_orlan	node_town_2	Voltar.	node_hub
+npc_orlan	node_service	Mostre o que você vende.	
+npc_orlan	node_service	Interessante, continue.	node_service_2
+npc_orlan	node_service	Voltar.	node_hub
+npc_orlan	node_service_2	Voltar.	node_hub
+npc_orlan	node_advice	Voltar.	node_hub
+npc_orlan	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_orlan	node_rumor	Voltar.	node_hub
+npc_orlan	node_rumor_2	Voltar.	node_hub
+npc_orlan	node_hub	Quem é você?	node_role
+npc_orlan	node_hub	Como vão as coisas na cidade?	node_town
+npc_orlan	node_hub	Em que você trabalha?	node_service
+npc_orlan	node_hub	Algum conselho?	node_advice
+npc_orlan	node_hub	Ouviu algo interessante?	node_rumor
+npc_orlan	node_hub	Adeus.	node_goodbye
+npc_orlan	node_goodbye	Até logo.	
+npc_orlan	node_smalltalk	Voltar.	node_hub
+npc_ozzra	node_greeting	Quem é você?	node_role
+npc_ozzra	node_greeting	Como vão as coisas na cidade?	node_town
+npc_ozzra	node_greeting	Em que você trabalha?	node_service
+npc_ozzra	node_greeting	Algum conselho?	node_advice
+npc_ozzra	node_greeting	Ouviu algo interessante?	node_rumor
+npc_ozzra	node_greeting	Adeus.	node_goodbye
+npc_ozzra	node_role	Conte mais.	node_role_2
+npc_ozzra	node_role	Voltar.	node_hub
+npc_ozzra	node_role_2	Voltar.	node_hub
+npc_ozzra	node_town	E o que mais?	node_town_2
+npc_ozzra	node_town	Voltar.	node_hub
+npc_ozzra	node_town_2	Voltar.	node_hub
+npc_ozzra	node_service	Mostre o que você vende.	
+npc_ozzra	node_service	Interessante, continue.	node_service_2
+npc_ozzra	node_service	Voltar.	node_hub
+npc_ozzra	node_service_2	Voltar.	node_hub
+npc_ozzra	node_advice	Voltar.	node_hub
+npc_ozzra	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_ozzra	node_rumor	Voltar.	node_hub
+npc_ozzra	node_rumor_2	Voltar.	node_hub
+npc_ozzra	node_hub	Quem é você?	node_role
+npc_ozzra	node_hub	Como vão as coisas na cidade?	node_town
+npc_ozzra	node_hub	Em que você trabalha?	node_service
+npc_ozzra	node_hub	Algum conselho?	node_advice
+npc_ozzra	node_hub	Ouviu algo interessante?	node_rumor
+npc_ozzra	node_hub	Adeus.	node_goodbye
+npc_ozzra	node_goodbye	Até logo.	
+npc_ozzra	node_smalltalk	Voltar.	node_hub
+npc_pip	node_greeting	Quem é você?	node_role
+npc_pip	node_greeting	Como vão as coisas na cidade?	node_town
+npc_pip	node_greeting	Em que você trabalha?	node_service
+npc_pip	node_greeting	Algum conselho?	node_advice
+npc_pip	node_greeting	Ouviu algo interessante?	node_rumor
+npc_pip	node_greeting	Adeus.	node_goodbye
+npc_pip	node_role	Conte mais.	node_role_2
+npc_pip	node_role	Voltar.	node_hub
+npc_pip	node_role_2	Voltar.	node_hub
+npc_pip	node_town	E o que mais?	node_town_2
+npc_pip	node_town	Voltar.	node_hub
+npc_pip	node_town_2	Voltar.	node_hub
+npc_pip	node_service	Mostre o que você vende.	
+npc_pip	node_service	Interessante, continue.	node_service_2
+npc_pip	node_service	Voltar.	node_hub
+npc_pip	node_service_2	Voltar.	node_hub
+npc_pip	node_advice	Voltar.	node_hub
+npc_pip	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_pip	node_rumor	Voltar.	node_hub
+npc_pip	node_rumor_2	Voltar.	node_hub
+npc_pip	node_hub	Quem é você?	node_role
+npc_pip	node_hub	Como vão as coisas na cidade?	node_town
+npc_pip	node_hub	Em que você trabalha?	node_service
+npc_pip	node_hub	Algum conselho?	node_advice
+npc_pip	node_hub	Ouviu algo interessante?	node_rumor
+npc_pip	node_hub	Adeus.	node_goodbye
+npc_pip	node_goodbye	Até logo.	
+npc_pip	node_smalltalk	Voltar.	node_hub
+npc_renko	node_greeting	Quem é você?	node_role
+npc_renko	node_greeting	Como vão as coisas na cidade?	node_town
+npc_renko	node_greeting	Em que você trabalha?	node_service
+npc_renko	node_greeting	Algum conselho?	node_advice
+npc_renko	node_greeting	Ouviu algo interessante?	node_rumor
+npc_renko	node_greeting	Adeus.	node_goodbye
+npc_renko	node_role	Conte mais.	node_role_2
+npc_renko	node_role	Voltar.	node_hub
+npc_renko	node_role_2	Voltar.	node_hub
+npc_renko	node_town	E o que mais?	node_town_2
+npc_renko	node_town	Voltar.	node_hub
+npc_renko	node_town_2	Voltar.	node_hub
+npc_renko	node_service	Mostre o que você vende.	
+npc_renko	node_service	Interessante, continue.	node_service_2
+npc_renko	node_service	Voltar.	node_hub
+npc_renko	node_service_2	Voltar.	node_hub
+npc_renko	node_advice	Voltar.	node_hub
+npc_renko	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_renko	node_rumor	Voltar.	node_hub
+npc_renko	node_rumor_2	Voltar.	node_hub
+npc_renko	node_hub	Quem é você?	node_role
+npc_renko	node_hub	Como vão as coisas na cidade?	node_town
+npc_renko	node_hub	Em que você trabalha?	node_service
+npc_renko	node_hub	Algum conselho?	node_advice
+npc_renko	node_hub	Ouviu algo interessante?	node_rumor
+npc_renko	node_hub	Adeus.	node_goodbye
+npc_renko	node_goodbye	Até logo.	
+npc_renko	node_smalltalk	Voltar.	node_hub
+npc_savra	node_greeting	Quem é você?	node_role
+npc_savra	node_greeting	Como vão as coisas na cidade?	node_town
+npc_savra	node_greeting	Em que você trabalha?	node_service
+npc_savra	node_greeting	Algum conselho?	node_advice
+npc_savra	node_greeting	Ouviu algo interessante?	node_rumor
+npc_savra	node_greeting	Adeus.	node_goodbye
+npc_savra	node_role	Conte mais.	node_role_2
+npc_savra	node_role	Voltar.	node_hub
+npc_savra	node_role_2	Voltar.	node_hub
+npc_savra	node_town	E o que mais?	node_town_2
+npc_savra	node_town	Voltar.	node_hub
+npc_savra	node_town_2	Voltar.	node_hub
+npc_savra	node_service	Mostre o que você vende.	
+npc_savra	node_service	Interessante, continue.	node_service_2
+npc_savra	node_service	Voltar.	node_hub
+npc_savra	node_service_2	Voltar.	node_hub
+npc_savra	node_advice	Voltar.	node_hub
+npc_savra	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_savra	node_rumor	Voltar.	node_hub
+npc_savra	node_rumor_2	Voltar.	node_hub
+npc_savra	node_hub	Quem é você?	node_role
+npc_savra	node_hub	Como vão as coisas na cidade?	node_town
+npc_savra	node_hub	Em que você trabalha?	node_service
+npc_savra	node_hub	Algum conselho?	node_advice
+npc_savra	node_hub	Ouviu algo interessante?	node_rumor
+npc_savra	node_hub	Adeus.	node_goodbye
+npc_savra	node_goodbye	Até logo.	
+npc_savra	node_smalltalk	Voltar.	node_hub
+npc_sylveth	node_greeting	Quem é você?	node_role
+npc_sylveth	node_greeting	Como vão as coisas na cidade?	node_town
+npc_sylveth	node_greeting	Em que você trabalha?	node_service
+npc_sylveth	node_greeting	Algum conselho?	node_advice
+npc_sylveth	node_greeting	Ouviu algo interessante?	node_rumor
+npc_sylveth	node_greeting	Adeus.	node_goodbye
+npc_sylveth	node_role	Conte mais.	node_role_2
+npc_sylveth	node_role	Voltar.	node_hub
+npc_sylveth	node_role_2	Voltar.	node_hub
+npc_sylveth	node_town	E o que mais?	node_town_2
+npc_sylveth	node_town	Voltar.	node_hub
+npc_sylveth	node_town_2	Voltar.	node_hub
+npc_sylveth	node_service	Mostre o que você vende.	
+npc_sylveth	node_service	Interessante, continue.	node_service_2
+npc_sylveth	node_service	Voltar.	node_hub
+npc_sylveth	node_service_2	Voltar.	node_hub
+npc_sylveth	node_advice	Voltar.	node_hub
+npc_sylveth	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_sylveth	node_rumor	Voltar.	node_hub
+npc_sylveth	node_rumor_2	Voltar.	node_hub
+npc_sylveth	node_hub	Quem é você?	node_role
+npc_sylveth	node_hub	Como vão as coisas na cidade?	node_town
+npc_sylveth	node_hub	Em que você trabalha?	node_service
+npc_sylveth	node_hub	Algum conselho?	node_advice
+npc_sylveth	node_hub	Ouviu algo interessante?	node_rumor
+npc_sylveth	node_hub	Adeus.	node_goodbye
+npc_sylveth	node_goodbye	Até logo.	
+npc_sylveth	node_smalltalk	Voltar.	node_hub
+npc_thalindra	node_greeting	Quem é você?	node_role
+npc_thalindra	node_greeting	Como vão as coisas na cidade?	node_town
+npc_thalindra	node_greeting	Em que você trabalha?	node_service
+npc_thalindra	node_greeting	Algum conselho?	node_advice
+npc_thalindra	node_greeting	Ouviu algo interessante?	node_rumor
+npc_thalindra	node_greeting	Adeus.	node_goodbye
+npc_thalindra	node_role	Conte mais.	node_role_2
+npc_thalindra	node_role	Voltar.	node_hub
+npc_thalindra	node_role_2	Voltar.	node_hub
+npc_thalindra	node_town	E o que mais?	node_town_2
+npc_thalindra	node_town	Voltar.	node_hub
+npc_thalindra	node_town_2	Voltar.	node_hub
+npc_thalindra	node_service	Mostre o que você vende.	
+npc_thalindra	node_service	Interessante, continue.	node_service_2
+npc_thalindra	node_service	Voltar.	node_hub
+npc_thalindra	node_service_2	Voltar.	node_hub
+npc_thalindra	node_advice	Voltar.	node_hub
+npc_thalindra	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_thalindra	node_rumor	Voltar.	node_hub
+npc_thalindra	node_rumor_2	Voltar.	node_hub
+npc_thalindra	node_hub	Quem é você?	node_role
+npc_thalindra	node_hub	Como vão as coisas na cidade?	node_town
+npc_thalindra	node_hub	Em que você trabalha?	node_service
+npc_thalindra	node_hub	Algum conselho?	node_advice
+npc_thalindra	node_hub	Ouviu algo interessante?	node_rumor
+npc_thalindra	node_hub	Adeus.	node_goodbye
+npc_thalindra	node_goodbye	Até logo.	
+npc_thalindra	node_smalltalk	Voltar.	node_hub
+npc_tovin	node_greeting	Quem é você?	node_role
+npc_tovin	node_greeting	Como vão as coisas na cidade?	node_town
+npc_tovin	node_greeting	Em que você trabalha?	node_service
+npc_tovin	node_greeting	Algum conselho?	node_advice
+npc_tovin	node_greeting	Ouviu algo interessante?	node_rumor
+npc_tovin	node_greeting	Adeus.	node_goodbye
+npc_tovin	node_role	Conte mais.	node_role_2
+npc_tovin	node_role	Voltar.	node_hub
+npc_tovin	node_role_2	Voltar.	node_hub
+npc_tovin	node_town	E o que mais?	node_town_2
+npc_tovin	node_town	Voltar.	node_hub
+npc_tovin	node_town_2	Voltar.	node_hub
+npc_tovin	node_service	Mostre o que você vende.	
+npc_tovin	node_service	Interessante, continue.	node_service_2
+npc_tovin	node_service	Voltar.	node_hub
+npc_tovin	node_service_2	Voltar.	node_hub
+npc_tovin	node_advice	Voltar.	node_hub
+npc_tovin	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_tovin	node_rumor	Voltar.	node_hub
+npc_tovin	node_rumor_2	Voltar.	node_hub
+npc_tovin	node_hub	Quem é você?	node_role
+npc_tovin	node_hub	Como vão as coisas na cidade?	node_town
+npc_tovin	node_hub	Em que você trabalha?	node_service
+npc_tovin	node_hub	Algum conselho?	node_advice
+npc_tovin	node_hub	Ouviu algo interessante?	node_rumor
+npc_tovin	node_hub	Adeus.	node_goodbye
+npc_tovin	node_goodbye	Até logo.	
+npc_tovin	node_smalltalk	Voltar.	node_hub
+npc_vaalara_wanderer_01	wanderer_opening	Quem é você?	wanderer_role
+npc_vaalara_wanderer_01	wanderer_opening	Fale da cidade	wanderer_place
+npc_vaalara_wanderer_01	wanderer_opening	Algum rumor?	wanderer_rumor
+npc_vaalara_wanderer_01	wanderer_opening	Adeus	
+npc_vaalara_wanderer_01	wanderer_role	Voltar	wanderer_opening
+npc_vaalara_wanderer_01	wanderer_place	Voltar	wanderer_opening
+npc_vaalara_wanderer_01	wanderer_gameplay_tip	Voltar	wanderer_opening
+npc_vaalara_wanderer_01	wanderer_rumor	Outro assunto	wanderer_opening
+npc_vaalara_wanderer_01	wanderer_context	Voltar	wanderer_opening
+npc_vaalara_wanderer_01	wanderer_shop_note	Voltar	wanderer_opening
+npc_vaalara_wanderer_01	wanderer_future_quest	Voltar	wanderer_opening
+npc_vaalara_wanderer_01	wanderer_repeat	Voltar	wanderer_opening
+npc_yael	node_greeting	Quem é você?	node_role
+npc_yael	node_greeting	Como vão as coisas na cidade?	node_town
+npc_yael	node_greeting	Em que você trabalha?	node_service
+npc_yael	node_greeting	Algum conselho?	node_advice
+npc_yael	node_greeting	Ouviu algo interessante?	node_rumor
+npc_yael	node_greeting	Adeus.	node_goodbye
+npc_yael	node_role	Conte mais.	node_role_2
+npc_yael	node_role	Voltar.	node_hub
+npc_yael	node_role_2	Voltar.	node_hub
+npc_yael	node_town	E o que mais?	node_town_2
+npc_yael	node_town	Voltar.	node_hub
+npc_yael	node_town_2	Voltar.	node_hub
+npc_yael	node_service	Mostre o que você vende.	
+npc_yael	node_service	Interessante, continue.	node_service_2
+npc_yael	node_service	Voltar.	node_hub
+npc_yael	node_service_2	Voltar.	node_hub
+npc_yael	node_advice	Voltar.	node_hub
+npc_yael	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_yael	node_rumor	Voltar.	node_hub
+npc_yael	node_rumor_2	Voltar.	node_hub
+npc_yael	node_hub	Quem é você?	node_role
+npc_yael	node_hub	Como vão as coisas na cidade?	node_town
+npc_yael	node_hub	Em que você trabalha?	node_service
+npc_yael	node_hub	Algum conselho?	node_advice
+npc_yael	node_hub	Ouviu algo interessante?	node_rumor
+npc_yael	node_hub	Adeus.	node_goodbye
+npc_yael	node_goodbye	Até logo.	
+npc_yael	node_smalltalk	Voltar.	node_hub
+npc_zrix	node_greeting	Quem é você?	node_role
+npc_zrix	node_greeting	Como vão as coisas na cidade?	node_town
+npc_zrix	node_greeting	Em que você trabalha?	node_service
+npc_zrix	node_greeting	Algum conselho?	node_advice
+npc_zrix	node_greeting	Ouviu algo interessante?	node_rumor
+npc_zrix	node_greeting	Adeus.	node_goodbye
+npc_zrix	node_role	Conte mais.	node_role_2
+npc_zrix	node_role	Voltar.	node_hub
+npc_zrix	node_role_2	Voltar.	node_hub
+npc_zrix	node_town	E o que mais?	node_town_2
+npc_zrix	node_town	Voltar.	node_hub
+npc_zrix	node_town_2	Voltar.	node_hub
+npc_zrix	node_service	Mostre o que você vende.	
+npc_zrix	node_service	Interessante, continue.	node_service_2
+npc_zrix	node_service	Voltar.	node_hub
+npc_zrix	node_service_2	Voltar.	node_hub
+npc_zrix	node_advice	Voltar.	node_hub
+npc_zrix	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_zrix	node_rumor	Voltar.	node_hub
+npc_zrix	node_rumor_2	Voltar.	node_hub
+npc_zrix	node_hub	Quem é você?	node_role
+npc_zrix	node_hub	Como vão as coisas na cidade?	node_town
+npc_zrix	node_hub	Em que você trabalha?	node_service
+npc_zrix	node_hub	Algum conselho?	node_advice
+npc_zrix	node_hub	Ouviu algo interessante?	node_rumor
+npc_zrix	node_hub	Adeus.	node_goodbye
+npc_zrix	node_goodbye	Até logo.	
+npc_zrix	node_smalltalk	Voltar.	node_hub
+npc_hess	node_greeting	Quem é você?	node_role
+npc_hess	node_greeting	Como vão as coisas na cidade?	node_town
+npc_hess	node_greeting	Em que você trabalha?	node_service
+npc_hess	node_greeting	Algum conselho?	node_advice
+npc_hess	node_greeting	Ouviu algo interessante?	node_rumor
+npc_hess	node_greeting	Adeus.	node_goodbye
+npc_hess	node_role	Conte mais.	node_role_2
+npc_hess	node_role	Voltar.	node_hub
+npc_hess	node_role_2	Voltar.	node_hub
+npc_hess	node_town	E o que mais?	node_town_2
+npc_hess	node_town	Voltar.	node_hub
+npc_hess	node_town_2	Voltar.	node_hub
+npc_hess	node_service	Mostre o que você vende.	
+npc_hess	node_service	Interessante, continue.	node_service_2
+npc_hess	node_service	Voltar.	node_hub
+npc_hess	node_service_2	Voltar.	node_hub
+npc_hess	node_advice	Voltar.	node_hub
+npc_hess	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_hess	node_rumor	Voltar.	node_hub
+npc_hess	node_rumor_2	Voltar.	node_hub
+npc_hess	node_hub	Quem é você?	node_role
+npc_hess	node_hub	Como vão as coisas na cidade?	node_town
+npc_hess	node_hub	Em que você trabalha?	node_service
+npc_hess	node_hub	Algum conselho?	node_advice
+npc_hess	node_hub	Ouviu algo interessante?	node_rumor
+npc_hess	node_hub	Adeus.	node_goodbye
+npc_hess	node_goodbye	Até logo.	
+npc_hess	node_smalltalk	Voltar.	node_hub
+npc_mella	node_greeting	Quem é você?	node_role
+npc_mella	node_greeting	Como vão as coisas na cidade?	node_town
+npc_mella	node_greeting	Em que você trabalha?	node_service
+npc_mella	node_greeting	Algum conselho?	node_advice
+npc_mella	node_greeting	Ouviu algo interessante?	node_rumor
+npc_mella	node_greeting	Adeus.	node_goodbye
+npc_mella	node_role	Conte mais.	node_role_2
+npc_mella	node_role	Voltar.	node_hub
+npc_mella	node_role_2	Voltar.	node_hub
+npc_mella	node_town	E o que mais?	node_town_2
+npc_mella	node_town	Voltar.	node_hub
+npc_mella	node_town_2	Voltar.	node_hub
+npc_mella	node_service	Mostre o que você vende.	
+npc_mella	node_service	Interessante, continue.	node_service_2
+npc_mella	node_service	Voltar.	node_hub
+npc_mella	node_service_2	Voltar.	node_hub
+npc_mella	node_advice	Voltar.	node_hub
+npc_mella	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_mella	node_rumor	Voltar.	node_hub
+npc_mella	node_rumor_2	Voltar.	node_hub
+npc_mella	node_hub	Quem é você?	node_role
+npc_mella	node_hub	Como vão as coisas na cidade?	node_town
+npc_mella	node_hub	Em que você trabalha?	node_service
+npc_mella	node_hub	Algum conselho?	node_advice
+npc_mella	node_hub	Ouviu algo interessante?	node_rumor
+npc_mella	node_hub	Adeus.	node_goodbye
+npc_mella	node_goodbye	Até logo.	
+npc_mella	node_smalltalk	Voltar.	node_hub
+npc_sael	node_greeting	Quem é você?	node_role
+npc_sael	node_greeting	Como vão as coisas na cidade?	node_town
+npc_sael	node_greeting	Em que você trabalha?	node_service
+npc_sael	node_greeting	Algum conselho?	node_advice
+npc_sael	node_greeting	Ouviu algo interessante?	node_rumor
+npc_sael	node_greeting	Adeus.	node_goodbye
+npc_sael	node_role	Conte mais.	node_role_2
+npc_sael	node_role	Voltar.	node_hub
+npc_sael	node_role_2	Voltar.	node_hub
+npc_sael	node_town	E o que mais?	node_town_2
+npc_sael	node_town	Voltar.	node_hub
+npc_sael	node_town_2	Voltar.	node_hub
+npc_sael	node_service	Mostre o que você vende.	
+npc_sael	node_service	Interessante, continue.	node_service_2
+npc_sael	node_service	Voltar.	node_hub
+npc_sael	node_service_2	Voltar.	node_hub
+npc_sael	node_advice	Voltar.	node_hub
+npc_sael	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_sael	node_rumor	Voltar.	node_hub
+npc_sael	node_rumor_2	Voltar.	node_hub
+npc_sael	node_hub	Quem é você?	node_role
+npc_sael	node_hub	Como vão as coisas na cidade?	node_town
+npc_sael	node_hub	Em que você trabalha?	node_service
+npc_sael	node_hub	Algum conselho?	node_advice
+npc_sael	node_hub	Ouviu algo interessante?	node_rumor
+npc_sael	node_hub	Adeus.	node_goodbye
+npc_sael	node_goodbye	Até logo.	
+npc_sael	node_smalltalk	Voltar.	node_hub
+npc_tibbet	node_greeting	Quem é você?	node_role
+npc_tibbet	node_greeting	Como vão as coisas na cidade?	node_town
+npc_tibbet	node_greeting	Em que você trabalha?	node_service
+npc_tibbet	node_greeting	Algum conselho?	node_advice
+npc_tibbet	node_greeting	Ouviu algo interessante?	node_rumor
+npc_tibbet	node_greeting	Adeus.	node_goodbye
+npc_tibbet	node_role	Conte mais.	node_role_2
+npc_tibbet	node_role	Voltar.	node_hub
+npc_tibbet	node_role_2	Voltar.	node_hub
+npc_tibbet	node_town	E o que mais?	node_town_2
+npc_tibbet	node_town	Voltar.	node_hub
+npc_tibbet	node_town_2	Voltar.	node_hub
+npc_tibbet	node_service	Interessante, continue.	node_service_2
+npc_tibbet	node_service	Voltar.	node_hub
+npc_tibbet	node_service_2	Voltar.	node_hub
+npc_tibbet	node_advice	Voltar.	node_hub
+npc_tibbet	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_tibbet	node_rumor	Voltar.	node_hub
+npc_tibbet	node_rumor_2	Voltar.	node_hub
+npc_tibbet	node_hub	Quem é você?	node_role
+npc_tibbet	node_hub	Como vão as coisas na cidade?	node_town
+npc_tibbet	node_hub	Em que você trabalha?	node_service
+npc_tibbet	node_hub	Algum conselho?	node_advice
+npc_tibbet	node_hub	Ouviu algo interessante?	node_rumor
+npc_tibbet	node_hub	Adeus.	node_goodbye
+npc_tibbet	node_goodbye	Até logo.	
+npc_tibbet	node_smalltalk	Voltar.	node_hub
+npc_velorin	node_greeting	Quem é você?	node_role
+npc_velorin	node_greeting	Como vão as coisas na cidade?	node_town
+npc_velorin	node_greeting	Em que você trabalha?	node_service
+npc_velorin	node_greeting	Algum conselho?	node_advice
+npc_velorin	node_greeting	Ouviu algo interessante?	node_rumor
+npc_velorin	node_greeting	Adeus.	node_goodbye
+npc_velorin	node_role	Conte mais.	node_role_2
+npc_velorin	node_role	Voltar.	node_hub
+npc_velorin	node_role_2	Voltar.	node_hub
+npc_velorin	node_town	E o que mais?	node_town_2
+npc_velorin	node_town	Voltar.	node_hub
+npc_velorin	node_town_2	Voltar.	node_hub
+npc_velorin	node_service	Interessante, continue.	node_service_2
+npc_velorin	node_service	Voltar.	node_hub
+npc_velorin	node_service_2	Voltar.	node_hub
+npc_velorin	node_advice	Voltar.	node_hub
+npc_velorin	node_rumor	Tem mais alguma história?	node_rumor_2
+npc_velorin	node_rumor	Voltar.	node_hub
+npc_velorin	node_rumor_2	Voltar.	node_hub
+npc_velorin	node_hub	Quem é você?	node_role
+npc_velorin	node_hub	Como vão as coisas na cidade?	node_town
+npc_velorin	node_hub	Em que você trabalha?	node_service
+npc_velorin	node_hub	Algum conselho?	node_advice
+npc_velorin	node_hub	Ouviu algo interessante?	node_rumor
+npc_velorin	node_hub	Adeus.	node_goodbye
+npc_velorin	node_goodbye	Até logo.	
+npc_velorin	node_smalltalk	Voltar.	node_hub

@@ -65,7 +65,8 @@ for(const [phase,uses,radius] of [[1,2,48],[2,2,48],[2,3,76]])test('Ancião · �
     assert.equal(p.radiusPx,radius);
     const protectedFactor=A.depthDefense(s,e);
     s.y+=offset/2048;
-    for(let i=0;i<20&&!a.dead;i++)A.tick(s,.05);
+    for(let i=0;i<40&&e.pending===p&&!a.dead;i++)A.tick(s,.05);
+    assert.notEqual(e.pending,p,'O golpe anunciado deve ser resolvido em até 2 s');
     if(phase===2&&offset>radius){
       assert.ok(e.recoverUntil>a.clock+.8);
       assert.ok(A.depthDefense(s,e)>protectedFactor);
