@@ -6,7 +6,7 @@ Rules são invariantes do projeto (o *que não pode driftar*). Skills explicam w
 
 ## Active Rules
 
-- [Task model routing](./task-model-routing.md) — economical per-task selection, supported host overrides, risk-based escalation and unchanged quality gates.
+- [Task model routing](./task-model-routing.md) — model selection only on explicit user request.
 
 **Validation & Spec Lifecycle**
 1. [Validation Truth](./validation-truth.md) — exit code 0 ou não passou; falha de script nunca é secundária; sem claims prematuros de aceitação; níveis de validação honestos

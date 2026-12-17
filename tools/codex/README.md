@@ -8,6 +8,117 @@ Materializa o harness do Codex a partir da fonte canônica `.claude/`. A geraç�
 preferências locais e compartilha os scripts de guard; paridade de arquivos não comprova
 que o host carregou ou executou os hooks nesta sessão.
 
+## Filtros e consumo
+
+Execute na raiz com Python 3.10+ e biblioteca padrão. O adaptador Windows usa
+`python.exe`, Windows PowerShell e Git no PATH. Não altera modelos nem envia dados.
+
+### Automação do projeto
+
+No Codex, revise os três registros de `context-automation.ps1` em Configurações → Hooks
+ou `/hooks` na CLI. A confiança é vinculada à definição do comando. Depois da revisão,
+abra uma sessão nova neste checkout. Uma sessão antiga pode conservar as regras anteriores.
+Os demais hooks do projeto têm funções próprias e revisão independente.
+
+| Evento | Evidência local em `Logs/harness/` |
+|---|---|
+| SessionStart | `sessions/<id>.json` registra inicialização ou retomada |
+| PreToolUse | `shell/<id>.json` registra a primeira chamada de terminal observada |
+| Stop | `usage/<id>.json` guarda o histórico agregado por turno e atualiza parciais anteriores |
+
+O evento Stop ocorre antes do fechamento definitivo do registro. O último turno pode
+ficar parcial até a próxima leitura. `incomplete/<id>.json` registra falhas de leitura
+sem destruir o último histórico válido. As revisões automáticas ficam separadas.
+Os registros incluem subagentes atribuídos à mesma sessão e tarefa principal.
+Interrupções ou encerramento forçado podem impedir Stop.
+
+Use `python tools/codex/task_usage.py --coverage` para localizar sessões principais
+ativas desde a alteração de `.codex/hooks.json`, incluindo a conversa corrente.
+O comando compara os turnos concluídos nos arquivos locais com os snapshots disponíveis.
+O código 2 indica lacunas, amostra vazia ou erro de leitura. Um marcador de terminal
+prova a observação do evento. Confirme a reescrita com um comando isolado como
+`node --test prototipo/testes/aldeia.test.cjs` e confira o cabeçalho `view=tap`.
+Sessões sem chamadas de terminal podem não ter marcador. Verifique a cobertura
+depois do fim do turno. Uma sessão aberta no Windows pode manter a data do arquivo
+desatualizada. A cobertura não inclui conversas arquivadas, apagadas ou em outra máquina.
+
+O adaptador aceita apenas comandos isolados com caminhos simples relativos e barras
+normais. Aceita `git status`, `git diff` com `--cached` opcional e caminhos após `--`,
+`node --test` com arquivos de teste opcionais e repórter TAP, e leituras simples por
+`Get-Content` de XML ou log em Logs e TestResults. Não intercepta builds, execução da
+Unity, filtros de testes, pipelines ou comandos compostos. Ao ler XML, o código zero
+indica leitura do arquivo, nunca aprovação da execução. Confira o processo original.
+
+O terminal mantém stderr e o código do processo. Só substitui stdout se tiver mais
+de 1 KiB, o resumo for menor e a cópia integral tiver sido salva em `raw/`.
+Essas cópias podem conter informações locais sensíveis. Não as publique. Leia a
+cópia com `Get-Content -Raw`. Para consumidores de dados completos, prefira
+`git status --porcelain`, `git diff --no-color`, leitura explícita com `-Raw` ou
+inicie o host com `CINDARS_RAW_OUTPUT=1`. O modo bruto preserva o monitoramento.
+
+Testes isolados com `python -B tools/codex/test_harness_tools.py` e
+`python -B tools/codex/test_context_automation.py` verificam os filtros e o adaptador.
+O segundo invoca os comandos Windows diretamente em duas sessões de teste. A confiança
+e o disparo pelo aplicativo precisam de evidência própria.
+
+### Filtrar saídas
+
+Guarde o código de saída imediatamente após o processo original. Exemplo em PowerShell 7
+com uma saída nova e exclusiva para a execução corrente.
+
+```powershell
+$dir = New-Item -ItemType Directory -Path (Join-Path Logs ([guid]::NewGuid().ToString()))
+$tap = Join-Path $dir.FullName 'node.tap'
+node --test --test-reporter=tap prototipo/testes/aldeia.test.cjs > $tap
+$runner = $LASTEXITCODE
+python tools/codex/harness_filter.py tap $tap --exit-code $runner
+```
+
+Mantenha stderr visível ou salve-o separadamente. Use o mesmo formato de comando com
+`unity` para XML NUnit, `log` para logs de compilação ou `diff` para a saída de
+`git diff --no-color --no-ext-diff`. Use arquivos UTF-8. Consulte a saída completa
+se o Python estiver indisponível ou o formato for incompatível.
+
+- `tap` aceita o plano simples do Node e conserva diagnósticos, SKIP e TODO.
+  Planos aninhados e cancelamentos exigem leitura do original.
+- `unity` confere totais com casos e mostra falhas. Confira nomes, filtro, atualidade,
+  logs e artefatos com o validador existente em `tools/unity`. O resumo não verifica esses requisitos.
+- `diff` omite contexto inalterado. Confira linhas vizinhas, consumidores e arquivos novos
+  antes de concluir a revisão. `log` mostra ocorrências com linhas próximas e o fim do
+  arquivo. Avisos C# com código e mensagem idênticos mostram o primeiro exemplo e
+  os números das demais linhas no log. Uma busca sem ocorrências não comprova sucesso.
+- O código zero indica que a visualização terminou sem falha detectada. Um resultado
+  negativo nos testes retorna 1. Entrada incompatível ou incompleta retorna 2.
+  Se a leitura for válida, um código original diferente de zero tem precedência.
+  Preserve sempre o resultado original. Nunca encadeie o resumo como substituto do gate.
+
+### Consumo por tarefa
+
+```powershell
+python tools/codex/task_usage.py
+python tools/codex/task_usage.py --all
+python tools/codex/task_usage.py --thread UUID_DA_CONVERSA --all
+```
+
+Cada tarefa corresponde a um turno principal do Codex. A consulta padrão usa
+`CODEX_THREAD_ID` e mostra o último turno. Para uma tarefa que abrange vários pedidos,
+some apenas os turnos correspondentes em `--all`. Use o histórico em uma consulta
+posterior para incluir a resposta final de um turno que estava `partial`.
+
+O monitor lê os registros locais em `CODEX_HOME/sessions` ou `~/.codex/sessions`.
+Exige a conversa principal deste projeto. Agrupa por `root_turn_id`, conta cada
+`response_id` uma vez e compara as somas com o acumulado de cada turno.
+`work` soma `main` e `agent`. `review` traz revisões automáticas à parte.
+`input` já inclui `cached`. `uncached` é a diferença. `reasoning` é informado
+à parte e não deve ser adicionado de novo a `output`. `total` soma entrada e saída.
+São tokens registrados, sem conversão em créditos, custo ou limite do plano.
+
+O JSON contém IDs e métricas, sem prompts ou saídas de ferramentas. O monitor depende
+dos arquivos locais disponíveis e do formato `token_usage_record`. Sessões apagadas,
+arquivadas ou sem atribuição podem faltar. Avisos ou código 2 indicam dados insuficientes
+ou inconsistentes. Não trate campos ausentes como consumo zero. O monitor não cria um
+banco paralelo e não modifica os registros do Codex.
+
 ## Como rodar
 
 Para auditar descoberta e referências canônicas sem carregar todo o corpus no contexto:

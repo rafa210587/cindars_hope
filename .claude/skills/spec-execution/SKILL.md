@@ -43,6 +43,10 @@ or reports by default; do not skip a risk introduced by the actual diff.
    EditMode, PlayMode e contratos de tooling têm diretórios/assemblies próprios.
 4. **Validação:** seguir /validate-spec. Obter gates aplicáveis uma vez por estado dos
    inputs; pode reutilizar evidência de subagent verificada. Não exigir builds por fase.
+   Map each criterion to current evidence in the existing plan or report. After a change,
+   reassess dependencies and rerun affected checks, including integration. Preserve all
+   mandatory gates and direct visual comparisons. Reopen raw evidence when a summary
+   cannot establish coverage, freshness or the result.
 5. **Revisão:** conferir diff, critérios, consumidores, falhas, wiring e save afetados.
    Usar non-regression-review; refactor relevante usa solid-refactoring.
 6. **Evidence:** use the risk table below; create a report only for integration/keyart.

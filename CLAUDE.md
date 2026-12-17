@@ -26,9 +26,9 @@ work. A bugfix request does not authorize a new feature. Reuse existing tests/ev
 only missing coverage. A reversible wording fix needs inspection, not a new test suite.
 
 The owner may complete a small fix, bounded edit and its behavior test in the same context. Delegate when an independent slice, specialization or risk-based review justifies coordination; do not delegate every edit automatically.
-Define ownership, inputs, acceptance criteria and evidence when delegating. Preserve concurrent work; inspect artifacts and results before accepting summaries. Reuse valid gates over equivalent inputs.
+For delegation use [delegated-execution](.claude/skills/delegated-execution/SKILL.md). Prefer isolated context for independent slices. Preserve concurrent work and verify artifacts before reusing evidence.
 Use independent review for higher-risk changes (save contracts, cross-system gameplay, architecture, substantial visual integration). Auditors are read-only; `unity-validator` may run tools and write evidence, without fixing runtime.
-Before execution or delegation, apply [task model routing](.claude/rules/task-model-routing.md): choose the most economical available model suited to the slice's risk and validation, with escalation when needed. This project authorizes that selection; an explicit user model choice takes precedence. Apply overrides only through supported host controls; otherwise retain the configured model and report the limitation. Reasoning effort is not model selection. Do not translate Claude aliases into Codex models.
+Keep the configured model and reasoning settings, including role constraints. Consult [task model routing](.claude/rules/task-model-routing.md) only when the user requests model selection.
 
 ## Invariants and conflicts
 
@@ -41,4 +41,12 @@ Commits remain in Portuguese. Push, PR/MR and prohibited Git operations remain s
 
 Use English for new or migrated AI instructions and supporting resources; preserve identifiers and validator-consumed literals. Keep conversation, user-facing game text and human documentation in the requested language; this session uses Portuguese.
 Select skills by the task, then load only relevant references, templates or examples. Discoverability is not a guarantee of correct selection or of every configured agent being available in the current session.
-For working-tree discovery, start with `pwsh -File tools/codex/Get-ChangeSummary.ps1`; inspect exact affected paths before editing. Bound search/log output, report omitted counts, and retrieve details when needed. Never truncate skill instructions, decisive errors or evidence required for a conclusion.
+
+## Context and tool output
+
+- Start working-tree discovery with `pwsh -File tools/codex/Get-ChangeSummary.ps1 -MaxResults 5`. Check exact affected paths before editing. Reuse unchanged material already in context. Refresh affected inputs after edits, concurrent work or uncertainty about freshness.
+- Group related reads. Search by path and symbol, then read the relevant ranges. For exploratory output start around 1,000 tokens when supported. Count omitted matches and expand as needed. Always retrieve complete applicable instructions, contracts and decisive evidence.
+- Run all required checks. Keep full logs and artifacts accessible. Return scope, inputs, command, exit code, counts (including skipped cases), failures and artifact paths. Inspect failures in full before concluding. Wait for long runs without repeatedly printing unchanged logs.
+- Trusted project hooks can summarize standalone shell commands and record usage at Stop. A `view=` header points to the full original. Read it with `Get-Content -Raw` when needed. Use explicit raw commands for programmatic consumers. For unsupported commands use `python tools/codex/harness_filter.py MODE FILE --exit-code CODE` on saved output. Keep all validators and visual checks. A filtered view never certifies a gate.
+- Avoid a second usage scan when Stop is active. Use `python tools/codex/task_usage.py` for live estimates or missing hooks and `--coverage` to audit observed sessions. See [usage and filters](tools/codex/README.md#filtros-e-consumo). Missing telemetry never blocks work.
+- During long work, carry forward decisions, changed paths, verified results and open criteria at phase boundaries. Reuse the existing plan or report. Continue authorized work without forcing a new session or dropping validation.

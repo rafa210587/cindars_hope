@@ -65,7 +65,7 @@ try {
 *** Delete File: tools/five.cs
 *** End Patch
 '@
-    foreach ($inputData in @($patch, @{patch = $patch}, @{input = $patch}, (@{patch = $patch} | ConvertTo-Json -Compress))) {
+    foreach ($inputData in @($patch, @{patch = $patch}, @{input = $patch}, @{command = $patch}, (@{patch = $patch} | ConvertTo-Json -Compress))) {
         $operations = @(ConvertFrom-EditToolPayload -RawJson (ConvertTo-Payload 'apply_patch' $inputData))
         Assert-GuardContract ($operations.Count -eq 4) 'multi-file operations preserved'
         Assert-GuardContract ($operations[0].Operation -eq 'Add' -and $operations[0].IsFullWrite) 'add is a full write'
@@ -104,6 +104,8 @@ try {
         [void](Invoke-GuardFixture 'protected-path-guard.ps1' (ConvertTo-Payload 'apply_patch' $movePatch) 2)
     }
     [void](Invoke-GuardFixture 'protected-path-guard.ps1' (ConvertTo-Payload 'apply_patch' "*** Begin Patch`n*** Delete File: docs_old/x.md`n*** End Patch") 2)
+    [void](Invoke-GuardFixture 'protected-path-guard.ps1' (ConvertTo-Payload 'apply_patch' @{command="*** Begin Patch`n*** Delete File: docs_old/x.md`n*** End Patch"}) 2)
+    [void](Invoke-GuardFixture 'protected-path-guard.ps1' (ConvertTo-Payload 'apply_patch' @{command=$patch; input=$patch}) 2)
 
     # Marcador sintetico, sem chave nem credencial real; nao deve ser ecoado pelo guard.
     $privateMarker = '-----BEGIN ' + 'PRIVATE KEY-----'

@@ -58,6 +58,11 @@ function ConvertFrom-EditToolPayload {
     if ($null -ne $inputData -and $inputData -isnot [string]) {
         $patch = $inputData.patch
         if ($null -eq $patch) { $patch = $inputData.input }
+        # Codex Bash/apply_patch use tool_input.command. Reject ambiguous envelopes.
+        if ($null -ne $inputData.command) {
+            if ($null -ne $patch) { throw 'Ambiguous apply_patch payload.' }
+            $patch = $inputData.command
+        }
     }
     if ($patch -isnot [string]) { throw 'apply_patch requires a patch string.' }
     $lines = $patch -split '\r?\n'

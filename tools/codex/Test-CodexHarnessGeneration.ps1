@@ -75,7 +75,8 @@ try {
     Assert-HarnessContract ($result.ExitCode -eq 0) ("generation succeeds: " + $result.Output)
     $generated = Get-Content -LiteralPath (Join-Path $fixtureRoot '.codex/hooks.json') -Raw | ConvertFrom-Json
     Assert-HarnessContract ($generated.hooks.PreToolUse[0].matcher -eq 'Bash|PowerShell|shell|exec_command') 'shell matcher translated'
-    Assert-HarnessContract ($generated.hooks.PreToolUse[1].matcher -eq 'Edit|Write|apply_patch|write_file') 'edit matcher translated'
+    Assert-HarnessContract ($generated.hooks.PreToolUse[1].matcher -eq 'Bash|PowerShell|shell|exec_command' -and $generated.hooks.PreToolUse[1].hooks[0].commandWindows.Contains('context-automation.ps1')) 'context adapter shell matcher translated after guard'
+    Assert-HarnessContract ($generated.hooks.PreToolUse[2].matcher -eq 'Edit|Write|apply_patch|write_file') 'edit matcher translated'
     foreach ($eventProperty in $settings.hooks.PSObject.Properties) {
         $generatedRoutes = @($generated.hooks.($eventProperty.Name))
         $fixtureRoutes = @($eventProperty.Value)
@@ -86,8 +87,8 @@ try {
             Assert-HarnessContract ($expected -eq $actual) ('hook order/options: ' + $eventProperty.Name)
         }
     }
-    Assert-HarnessContract ($generated.hooks.PreToolUse[2].matcher -eq 'CustomTool' -and $generated.hooks.PreToolUse[2].note -eq 'route option retained') 'custom matcher and route properties retained'
-    Assert-HarnessContract ((($generated.hooks.Stop[0].hooks.command) -join "`n") -match 'sync-harness-and-tracing.ps1') 'Stop sync retained'
+    Assert-HarnessContract ($generated.hooks.PreToolUse[-1].matcher -eq 'CustomTool' -and $generated.hooks.PreToolUse[-1].note -eq 'route option retained') 'custom matcher and route properties retained'
+    Assert-HarnessContract ((($generated.hooks.Stop[1].hooks.command) -join "`n") -match 'sync-harness-and-tracing.ps1') 'Stop sync retained'
     Assert-HarnessContract ([System.IO.File]::ReadAllText((Join-Path $fixtureRoot 'AGENTS.md')).StartsWith('Hand-written instructions remain.')) 'hand-written AGENTS preserved'
     Assert-HarnessContract ([System.IO.File]::ReadAllText((Join-Path $fixtureRoot '.codex/agents/architecture-reviewer.toml')).Contains('sandbox_mode = "read-only"')) 'reviewer routing preserved'
     $configPath = Join-Path $fixtureRoot '.codex/config.toml'

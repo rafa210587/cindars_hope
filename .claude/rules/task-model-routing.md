@@ -1,9 +1,8 @@
 # Task model routing
 
-Before executing a task/spec or delegating a cohesive slice, select the most economical
-available model that can meet its quality and risk requirements. This project authorizes
-per-task model selection and escalation without repeated approval. An explicit user model
-choice and higher-priority host restrictions take precedence.
+Keep the configured model and reasoning settings for execution and delegation by default.
+Apply the guidance below only within an explicit user request for model selection.
+Respect fixed user choices, host restrictions and role constraints throughout.
 
 ## Selection
 

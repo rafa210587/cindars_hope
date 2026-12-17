@@ -24,7 +24,11 @@ Delegated implementation, tooling, docs, asset wiring or bugfix work.
 
 ## Procedure
 
-1. Delegate a cohesive slice with minimal context. Do not require a build at every listed step.
+1. Reuse the same executor for follow-up on its slice when available. For independent work
+   default to `fork_turns="none"` when supported. Pass the objective, applicable user constraints,
+   ownership, acceptance criteria, gates and paths to current inputs, including visual references.
+   Inherit history if essential decisions or evidence cannot be transferred reliably.
+   Keep independent reviews separate from implementation. Do not require a build at every step.
 2. Require created/edited files, commands, exit codes, log/XML paths and omissions.
 3. Check artifacts and the diff, including small requirements and removals.
 4. Inspect evidence: inputs, tool/configuration, result and executed cases.

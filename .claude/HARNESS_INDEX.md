@@ -129,6 +129,10 @@ Use `.claude/skills/<name>/SKILL.md` when task matches:
 | `aseprite-authoring` | Edit existing pixel art as layered Aseprite candidates through CLI/Lua while preserving source, animation and import contracts |
 | `visual-asset-review` | Review static sprites and actual transparency against an approved reference |
 | `sprite-animation-review` | Review contacts, gait, timing and frame continuity |
+| `companion-visual-integration` | Verify NPC identity across routine, following, combat and equipment transitions in the browser |
+| `isometric-character-motion` | Refine eight-direction humanoid poses, gait and actions in the prototype |
+| `isometric-creature-animation` | Author and integrate isometric monster and boss motion with gameplay timing |
+| `layered-character-equipment` | Fit modular equipment layers to NPC poses and check hand placement and occlusion |
 | `sprite-scene-integration` | Integrate approved sprites; check import, scale, sorting and collision |
 | `scene-composition-review` | Review integrated scenes: room boundaries, perspective, actor-relative scale, pixel density and occlusion; reject incoherent visuals despite green tests |
 | `scene-physics-review` | Audit effective 2D solids, door clearance and live Player/NPC circulation; distinguish casts, traversal and unresolved stalls |
@@ -157,6 +161,6 @@ Delegate via `.claude/agents/`:
 ## Rules
 - [Bounded visual iteration](rules/visual-iteration-budget.md): scene/reference revisions; show evidence, select a small round, reuse pertinent gates and stop low-return retries.
 
-- [Task model routing](rules/task-model-routing.md): before execution/delegation, select an economical model by slice risk, apply supported overrides and escalate without weakening gates.
+- [Task model routing](rules/task-model-routing.md) applies only to explicit user requests for model selection.
 
 [Invariantes canônicas](rules/RULES.md). Leia as rules aplicáveis ao escopo; cópias Codex em `.codex/rules/`.

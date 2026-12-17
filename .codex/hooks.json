@@ -1,5 +1,16 @@
 {
     "hooks":  {
+                  "SessionStart":  [
+                                       {
+                                           "hooks":  [
+                                                         {
+                                                             "type":  "command",
+                                                             "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/context-automation.ps1",
+                                                             "commandWindows":  "powershell -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 (Join-Path (git rev-parse --show-toplevel) \u0027.claude/hooks/context-automation.ps1\u0027)\""
+                                                         }
+                                                     ]
+                                       }
+                                   ],
                   "PreToolUse":  [
                                      {
                                          "matcher":  "Bash|PowerShell|shell|exec_command",
@@ -7,6 +18,16 @@
                                                        {
                                                            "type":  "command",
                                                            "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/pre-bash-guard.ps1"
+                                                       }
+                                                   ]
+                                     },
+                                     {
+                                         "matcher":  "Bash|PowerShell|shell|exec_command",
+                                         "hooks":  [
+                                                       {
+                                                           "type":  "command",
+                                                           "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/context-automation.ps1",
+                                                           "commandWindows":  "powershell -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 (Join-Path (git rev-parse --show-toplevel) \u0027.claude/hooks/context-automation.ps1\u0027)\""
                                                        }
                                                    ]
                                      },
@@ -40,6 +61,16 @@
                                       }
                                   ],
                   "Stop":  [
+                               {
+                                   "hooks":  [
+                                                 {
+                                                     "type":  "command",
+                                                     "timeout":  45,
+                                                     "command":  "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/hooks/context-automation.ps1",
+                                                     "commandWindows":  "powershell -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 (Join-Path (git rev-parse --show-toplevel) \u0027.claude/hooks/context-automation.ps1\u0027)\""
+                                                 }
+                                             ]
+                               },
                                {
                                    "hooks":  [
                                                  {
