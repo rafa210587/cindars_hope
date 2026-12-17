@@ -510,7 +510,6 @@ globalThis.ElencoArticulado=(()=>{
     }
     const z=height*a.height/72,k=z*width;
     ctx.save();if(!a.world)ctx.imageSmoothingEnabled=false;
-    if(a.activity==='sleep'&&work){const amount=a.restAmount??1;ctx.rotate(-.88*amount);ctx.scale(1-.22*amount,1-.22*amount);}
     ctx.drawImage(buffer.canvas,Math.round(-80*k),Math.round(-107*z),Math.round(160*k),Math.round(144*z));
     ctx.restore();
   }

@@ -298,45 +298,15 @@
       }
       box(gold,x-2,y+5,4,5);
     }
-    function details(only){
+    function details(){
       if(index){
-        if(!only&&local){
+        if(local){
           const candidates=[mid,mid-70,mid+70,l+110,r-110];
           const x=candidates.find(x=>windows.every(w=>Math.abs(w.x-x)>65));
           g.save();moveis?.projecao?.parede(g,top);
           if(x&&on(s.profile.motif))local.banner(x,top-65);
           g.restore();
-        }else if(!only)embroidery(mid-26,top-28);
-        if(only===null)return;
-        // Símbolos da atividade da casa, montados nas paredes livres.
-        let shelfIndex=0;
-        for(const w of geo.walls){
-          if(w.top!=null||w.x2-w.x1<106)continue;
-          if(geo.doors?.some(d=>d.y===w.y&&Math.abs(d.x-(w.x1+w.x2)/2)<60))continue;
-          const x=(w.x1+w.x2)/2,y=w.y-9;
-          if(geo.furniture.some(p=>Math.abs(p.x-x)<(p.name.startsWith('display_table')?83:63)&&p.y>y-21&&p.y<y+(p.name.startsWith('display_table')?120:77)))continue;
-          shelfIndex++;
-          if(only&&only!==w)continue;
-          const decor=moveis?.acabamento[1+shelfIndex%2];
-          if(decor!=null&&(!s.profile||on(s.profile.motif))&&MoveisCidade.desenhar(g,'paredes',decor,x,y+6,52,w.privateWall?44:31))continue;
-          wood(x-35,y,70,5);wood(x-29,y+3,5,4);wood(x+22,y+3,5,4);
-          if(local){if(on(s.profile.motif))local.shelf(x,y,shelfIndex);}
-          else if(index===1||index===4){
-            if(index===4){
-              for(const j of [-22,-6,10,22]){
-                box(gold,x+j,y+3,2,8);
-                for(const d of [-1,1])line(d<0?'#46522d':'#829443',x+j,y+8,x+j+d*4,y+14,2);
-                ellipse('#ab7694',x+j,y+14,3,3);
-              }
-            }else{pot(x-20,y,1);pot(x+19,y);box(gold,x-6,y-12,12,12);ellipse(cream,x,y-12,6,3);}
-          }else if(index===3){
-            for(let j=0;j<5;j++){
-              box(dark,x-25+10*j,y-16,9,16);
-              box([bright,accent,'#41928c','#d08532','#889748'][j],x-24+10*j,y-15,7,14);
-              box(warm,x-24+10*j,y-9,7,2);
-            }
-          }else{books(x-27,y,6);lantern(x+22,y);}
-        }
+        }else embroidery(mid-26,top-28);
       }else{
         wood(24,-60,94,46);box('#4b3120',29,-55,84,35);
         for(let j=0;j<3;j++){
@@ -449,6 +419,63 @@
       local?.stock(p);
       g.restore();
     }
+    // Vista frontal elevada. O coroamento contínuo indica a espessura da
+    // divisória. Os objetos da casa ficam nas paredes do fundo ou nos móveis.
+    function divisoria(w){
+      const x=Math.round(w.x1),y=Math.round(w.y),largura=Math.round(w.x2)-x;
+      const h=w.privateWall?54:40,topo=y-h;
+      const alvenaria=moveis?.acabamento[3]||w.stone;
+      const cor=moveis?.painel[0]||accent;
+      box('#2918214f',x,y+1,largura,4);
+      box('#301c1b',x,topo,largura,h+1);
+      if(largura<8)return;
+      const fim=x+largura-2;
+      // Argamassa e pedra em juntas desencontradas, ou reboco com textura fina.
+      box(alvenaria?'#65534a':warm,x+2,topo+6,largura-4,h-10);
+      if(alvenaria){
+        for(let k=0;topo+7+k*11<y-6;k++){
+          const v=topo+7+k*11;
+          for(let a=x+2-(k%2)*12;a<fim;a+=25){
+            const u=Math.max(a,x+2),span=Math.min(a+24,fim)-u;
+            if(span<2)continue;
+            box((a+k)%3?'#9d8672':'#b0997d',u,v,span,10);
+            box('#dfcda28c',u,v,span,1);
+            box('#3e272a66',u,v+8,span,2);
+          }
+        }
+      }else{
+        for(let a=x+4;a<fim-4;a+=7){
+          const v=topo+11+((a*67+y*23)%10);
+          box('#8c4b292a',a,v,2+(a%3),1);
+          box('#ffefb747',a+1,v+1,2,1);
+        }
+        const lambril=y-(w.privateWall?20:15);
+        box('#4b271a',x+1,lambril,largura-2,y-lambril-2);
+        box(cor,x+2,lambril+2,largura-4,y-lambril-5);
+        for(let a=x+5;a<fim-1;a+=12){
+          box('#28131c66',a,lambril+2,1,y-lambril-6);
+          box('#ffdfa13d',a+1,lambril+2,1,y-lambril-6);
+        }
+        box('#bc7845',x+2,lambril,largura-4,1);
+      }
+      box('#4c28194d',x+2,topo+7,largura-4,4);
+      box('#42271c',x+1,y-5,largura-2,5);
+      box('#a66236',x+2,y-5,largura-4,2);
+      const n=Math.max(1,Math.round(largura/144));
+      for(let j=0;j<=n;j++){
+        const a=x+Math.round((largura-8)*j/n);
+        box('#3b231d',a,topo+6,8,h-5);
+        box('#89502d',a+1,topo+7,5,h-8);
+        box('#c68044',a+1,topo+7,1,h-8);
+        box('#593321',a+4,topo+12,1,9);
+        box('#ce9458',a+2,y-6,2,2);
+      }
+      box('#241818',x,topo,largura,8);
+      box('#88502e',x+1,topo+1,largura-2,5);
+      box('#c38951',x+1,topo+1,largura-2,3);
+      box('#efbb7b',x+2,topo+1,largura-4,1);
+      for(let a=x+15;a<fim-12;a+=23)box('#75402366',a,topo+3,10,1);
+    }
     function divider(w){
       if(w.top!=null){
         const x=w.x1-2,y=w.top-13,h=w.y-w.top;
@@ -462,11 +489,8 @@
           wood(x-1,y+h,15,14);box('#ffce7b',x+2,y+h+1,8,2);
         }
       }
-      else wall(w.x1,w.y,w.x2-w.x1,w.privateWall?54:34);
+      else divisoria(w);
       if(local&&on(s.profile.motif))local.partition(w);
-      if(moveis&&moveis[3]!=null&&w.top==null&&w.x2-w.x1>120&&w.x1===l&&w.y>b-180){
-        MoveisCidade.desenhar(g,moveis[0],moveis[3],w.x1+44,w.y-3,25,28);
-      }
     }
     function backdrop(split){
       if(on('Assoalho'))floor();
@@ -530,7 +554,7 @@
       g.restore();
       if(on('Decoração')){
         for(const x of [l+20,r-20])pot(x,b-15,index%2);
-        details(split?null:undefined);
+        details();
       }
     }
     function finish(){
@@ -540,7 +564,7 @@
         v.addColorStop(0,'#eac15b03');v.addColorStop(1,'#1e0e1544');box(v,l-12,top-70,r-l+25,b-top+84);
       }
     }
-    return {backdrop,finish,furnishing,partition(w){divider(w);details(w);}};
+    return {backdrop,finish,furnishing,partition:divider};
   }
   function paint(g,map,state,s,mode,disabled,hero,t){
     const {geometry:geo,index}=s,{frame:{l,r,t:top,b},windows}=geo;

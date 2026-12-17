@@ -915,7 +915,7 @@
       canvas.style.cssText='display:block;width:auto;max-width:100%;height:auto;max-height:30vh;margin:0 auto 8px;image-rendering:pixelated;cursor:pointer';
       canvas.setAttribute('aria-label','Planta da casa. Escolha uma posição ou use as setas abaixo.');
       const planta=node('div',null,'cabana-planta');
-      planta.append(canvas,node('p','Escolha um móvel e toque no piso ou use as setas. Verde indica passagem reservada.'));
+      planta.append(canvas,node('p','Toque num móvel ou escolha Mover. Ajuste com as setas ou toque no piso. O losango indica onde usar.'));
       host.append(planta);
       canvas.onclick=ev=>{if(MobiliaCabana.apontar(s,canvas,ev))refresh();};
       MobiliaCabana.preview(s,canvas);

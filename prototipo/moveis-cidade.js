@@ -24,44 +24,46 @@
     domestico:[[83,21,304,395],[486,16,280,401],[853,23,335,393],[35,429,404,385],[452,434,350,383],[879,427,303,389],[47,896,378,301],[508,836,240,397],[878,840,286,382]]
   };
   // Nome da folha e pares largura/altura no espaço lógico da planta.
+  // Folhas de interior mostram tampo e frente no eixo horizontal. Os pares de
+  // cadeiras da estalagem continuam voltados um para o outro nas mesas.
   const casas={
-    AnimalYard:['apoio',{'support/meal_table':[4,60,46,'cais'],clean_equipment_store:[5,53,46,'cais'],feed_store:[6,52,45,'cais']},3],
-    Prison:['apoio',{register_table:[0,58,48,'estudos'],visitor_bench:[14,57,38,'cais'],uniform_chest:[7,49,38],decor_weapon_rack:[8,44,45],cell_bench_01:[15,56,38,'cais'],cell_bench_02:[15,56,38,'cais'],decor_cell_wash_01:[6,42,39],decor_cell_wash_02:[6,42,39],service_store:[7,43,39],barred_gate_01:[15,49,56,'nobre'],barred_gate_02:[15,49,56,'nobre']}],
-    Temple:['solenes',{bench_01:[0,117,55,'nobre'],bench_02:[0,117,55,'nobre'],bench_03:[0,117,55,'nobre'],bench_04:[0,117,55,'nobre'],kanthor_altar:[1,86,70,'nobre'],decor_niche_w:[2,49,58,'nobre'],decor_niche_e:[2,49,58,'nobre'],counter_npc_corvus:[4,89,53,'nobre'],offerings_store:[5,43,40],materials_cabinet:[5,60,73,'nobre'],consultation_table:[6,57,51,'nobre'],archive_shelf:[1,54,68,'estudos']},3],
-    Chamber:['solenes',{council_table:[8,68,51,'nobre'],council_chair_01:[9,34,40,'nobre'],council_chair_02:[9,34,40,'nobre'],council_chair_03:[9,34,40,'nobre'],council_chair_04:[9,34,40,'nobre'],velorin_desk:[10,63,49,'nobre'],decor_seal:[11,49,51,'nobre'],archive_shelf_01:[1,51,66,'estudos'],archive_shelf_02:[7,55,68,'estudos'],decor_notice_board:[15,62,56,'estudos']},3],
-    Manor:['solenes',{stove:[12,46,55,'apoio'],linen_store:[7,46,38,'apoio'],sofa:[12,64,48,'nobre'],chair_01:[13,34,42,'nobre'],chair_02:[13,34,42,'nobre'],visiting_table:[14,56,47,'nobre'],study_desk:[10,58,48,'nobre'],library_shelf:[1,54,68,'estudos'],decor_map:[12,62,54,'estudos'],dining_table:[8,59,45,'nobre']},15],
-    MarketHall:['comercio',{display_table_01:[8,78,76,'rua'],display_table_02:[9,78,76,'rua'],decor_goods_01:[10,44,40,'rua'],decor_goods_02:[12,47,42,'rua'],Station_Workbench:[8,60,51,'artesaos'],stock_shelf:[11,78,82,'rua'],decor_notice_board:[15,57,55,'estudos']}],
-    Residential_2:['comercio',{display_01:[10,68,50,'rua'],display_02:[12,68,50,'rua'],display_03:[13,68,50,'rua'],counter_npc_renko:[14,135,65,'estudos'],stock_shelf:[11,74,78,'rua']}],
-    Residential_3:['comercio',{decor_mannequin:[14,36,65,'rua'],counter_npc_mirela:[13,91,57,'rua'],cutting_table:[15,58,48,'artesaos'],fabric_roll_01:[13,44,47,'rua'],fabric_roll_02:[13,44,42,'rua'],Station_Sewing:[15,64,57,'rua']}],
-    Fishery:['comercio',{basket_store:[7,68,52,'cais'],decor_mill_mechanism:[3,55,47,'cais'],net_rack:[0,77,71,'cais'],rod_rack:[1,75,68,'cais'],cleaning_table:[2,170,83,'cais']}],
-    Archive:['estudos',{counter_npc_thalindra:[0,85,56],book_shelf_w:[1,67,78],book_shelf_e:[1,67,78],research_table:[2,58,48],analysis_bench:[3,56,48],decor_scrolls:[4,42,44],decor_specimens:[5,43,40],service_thalindra_analysis:[3,55,46]}],
-    Registry:['estudos',{form_shelf:[10,65,65],authentication_table:[8,56,46],counter_npc_mara:[6,85,56],farm_registry:[9,57,48],closed_archive_shelf_01:[7,66,74],closed_archive_shelf_02:[7,66,74]}],
-    Pip:['estudos',{letter_sorting_table:[10,83,65],visitor_bench:[14,78,46,'cais'],decor_route_bags:[11,59,54]}],
-    Tovin:['estudos',{decor_license_board:[15,58,54],counter_npc_tovin:[14,86,56],market_license:[8,57,47],personal_archive:[7,46,52]}],
-    GateKeeper:['estudos',{decor_gate_map:[12,67,57],equipment_rack:[13,46,53,'cais']}],
-    Blacksmith:['artesaos',{Station_Forge:[0,71,76],anvil:[1,60,53],ore_store:[2,46,44],counter_npc_brumdar:[3,85,54],decor_tools:[4,35,46],decor_heat_zone:[5,41,43],service_brumdar_repair_discount:[6,62,50],tool_display:[7,51,43],tool_reserve:[4,36,43]}],
-    Workshop:['artesaos',{order_desk:[7,55,46],counter_npc_nimble:[10,85,55],bench:[6,54,46],wood_store:[9,47,41],decor_saws:[11,46,49],Station_Carpentry:[8,60,51]}],
-    Tannery:['artesaos',{leather_display:[12,55,43],decor_barrels:[14,37,40],counter_npc_hess:[12,85,52],hide_rack:[13,39,55],work_table:[15,59,46],vat_01:[14,40,40],vat_02:[14,40,40]}],
-    AlchemyLab:['ervas',{counter_npc_ozzra:[0,85,55,'botica'],display_shelf:[1,52,67,'botica'],workbench:[2,60,51,'botica'],Station_Alchemy:[3,54,55,'botica'],decor_vials_01:[4,40,26,'botica'],decor_vials_02:[4,35,22,'botica'],service_ozzra_relic_identification:[5,50,48,'botica'],reagent_cabinet:[7,58,68,'botica']},6],
-    Dagna:['botica',{mining_gear_niche:[12,42,44],decor_stone_samples:[13,45,43]}],
-    Residential_1:['botica',{visiting_table:[14,54,44],seed_table:[10,57,49],seed_store:[11,43,42],decor_seed_labels:[15,46,35]}],
-    Residential_4:['botica',{herb_niche:[9,45,52],decor_dried_herbs:[8,46,44],visiting_table:[14,53,45]}],
+    AnimalYard:['apoio',{'support/meal_table':[0,60,46],clean_equipment_store:[1,53,46],feed_store:[2,52,45]},3],
+    Prison:['apoio',{register_table:[9,58,48],visitor_bench:[13,57,38],uniform_chest:[7,49,38],decor_weapon_rack:[8,44,45],cell_bench_01:[5,56,38],cell_bench_02:[5,56,38],decor_cell_wash_01:[6,42,39],decor_cell_wash_02:[6,42,39],service_store:[7,43,39],barred_gate_01:[4,49,56],barred_gate_02:[4,49,56]}],
+    Temple:['solenes',{bench_01:[0,117,55],bench_02:[0,117,55],bench_03:[0,117,55],bench_04:[0,117,55],kanthor_altar:[1,86,70],decor_niche_w:[2,49,58],decor_niche_e:[2,49,58],counter_npc_corvus:[4,89,53],offerings_store:[5,43,40],materials_cabinet:[7,60,73,'escrita'],consultation_table:[7,57,51],archive_shelf:[1,54,68,'escrita']},3],
+    Chamber:['solenes',{council_table:[8,68,51],council_chair_01:[9,34,40],council_chair_02:[9,34,40],council_chair_03:[9,34,40],council_chair_04:[9,34,40],velorin_desk:[10,63,49],decor_seal:[11,49,51],archive_shelf_01:[1,51,66,'escrita'],archive_shelf_02:[7,55,68,'escrita'],decor_notice_board:[15,62,56,'escrita']},3],
+    Manor:['solenes',{stove:[12,46,55,'apoio'],linen_store:[7,46,38,'apoio'],sofa:[12,64,48],chair_01:[13,34,42],chair_02:[13,34,42],visiting_table:[14,56,47],study_desk:[10,58,48],library_shelf:[1,54,68,'escrita'],decor_map:[12,62,54,'escrita'],dining_table:[8,59,45]},15],
+    MarketHall:['comercio',{display_table_01:[0,78,76],display_table_02:[1,78,76],decor_goods_01:[2,44,40],decor_goods_02:[6,47,42],Station_Workbench:[8,60,51,'oficios'],stock_shelf:[3,78,82],decor_notice_board:[15,57,55,'escrita']}],
+    Residential_2:['comercio',{display_01:[2,68,50],display_02:[6,68,50],display_03:[7,68,50],counter_npc_renko:[14,135,65,'escrita'],stock_shelf:[3,74,78]}],
+    Residential_3:['comercio',{decor_mannequin:[8,36,65],counter_npc_mirela:[9,91,57],cutting_table:[10,58,48],fabric_roll_01:[11,44,47],fabric_roll_02:[11,44,42],Station_Sewing:[12,64,57]}],
+    Fishery:['comercio',{basket_store:[10,68,52,'apoio'],decor_mill_mechanism:[11,55,47,'apoio'],net_rack:[13,77,71],rod_rack:[14,75,68],cleaning_table:[15,170,83]}],
+    Archive:['escrita',{counter_npc_thalindra:[0,85,56],book_shelf_w:[1,67,78],book_shelf_e:[1,67,78],research_table:[2,58,48],analysis_bench:[3,56,48],decor_scrolls:[4,42,44],decor_specimens:[5,43,40],service_thalindra_analysis:[3,55,46]}],
+    Registry:['escrita',{form_shelf:[10,65,65],authentication_table:[8,56,46],counter_npc_mara:[6,85,56],farm_registry:[9,57,48],closed_archive_shelf_01:[7,66,74],closed_archive_shelf_02:[7,66,74]}],
+    Pip:['escrita',{letter_sorting_table:[10,83,65],visitor_bench:[13,78,46],decor_route_bags:[11,59,54]}],
+    Tovin:['escrita',{decor_license_board:[15,58,54],counter_npc_tovin:[14,86,56],market_license:[8,57,47],personal_archive:[7,46,52]}],
+    GateKeeper:['escrita',{decor_gate_map:[12,67,57],equipment_rack:[14,46,53,'apoio']}],
+    Blacksmith:['oficios',{Station_Forge:[0,71,76],anvil:[1,60,53],ore_store:[2,46,44],counter_npc_brumdar:[3,85,54],decor_tools:[4,35,46],decor_heat_zone:[5,41,43],service_brumdar_repair_discount:[6,62,50],tool_display:[7,51,43],tool_reserve:[4,36,43]}],
+    Workshop:['oficios',{order_desk:[8,55,46,'escrita'],counter_npc_nimble:[10,85,55],bench:[6,54,46],wood_store:[9,47,41],decor_saws:[11,46,49],Station_Carpentry:[8,60,51]}],
+    Tannery:['oficios',{leather_display:[12,55,43],decor_barrels:[14,37,40],counter_npc_hess:[12,85,52],hide_rack:[13,39,55],work_table:[15,59,46],vat_01:[14,40,40],vat_02:[14,40,40]}],
+    AlchemyLab:['ervas',{counter_npc_ozzra:[0,85,55],display_shelf:[1,52,67],workbench:[2,60,51],Station_Alchemy:[3,54,55],decor_vials_01:[4,40,26],decor_vials_02:[4,35,22],service_ozzra_relic_identification:[5,50,48],reagent_cabinet:[7,58,68]},6],
+    Dagna:['ervas',{mining_gear_niche:[12,42,44],decor_stone_samples:[13,45,43]}],
+    Residential_1:['ervas',{visiting_table:[14,54,44],seed_table:[10,57,49],seed_store:[11,43,42],decor_seed_labels:[15,46,35]}],
+    Residential_4:['ervas',{herb_niche:[9,45,52],decor_dried_herbs:[8,46,44],visiting_table:[14,53,45]}],
     Inn:['estalagem',{
-      lareira:[1,94,85,'balcao'],tonel:[6,70,64],adega:[4,62,67,'balcao'],
-      despensa:[5,63,67,'balcao'],malas:[11,53,38,'balcao'],barris:[6,62,57],
+      lareira:[12,94,85,'apoio'],tonel:[6,70,64],adega:[3,62,67,'comercio'],
+      despensa:[2,63,67,'domestico'],malas:[6,53,38,'domestico'],barris:[6,62,57],
       seat_01:[6,31,47,'balcao'],seat_02:[7,31,47,'balcao'],
       seat_03:[6,31,47,'balcao'],seat_04:[7,31,47,'balcao'],
       seat_05:[6,31,47,'balcao'],seat_06:[7,31,47,'balcao'],
-      service_orlan_daily_dish:[15,68,52,'apoio'],service_gruta_thermal_bath:[6,41,33,'apoio'],counter_npc_orlan:[8,100,56,'cais'],counter_npc_gruta:[0,90,56],table_01:[1,77,69],table_02:[9,83,57,'balcao'],table_03:[9,79,56,'cais'],
-      bath_tub:[10,97,65,'cais'],privacy_screen:[11,54,65,'cais'],Station_CookingStation:[12,50,55,'cais'],food_store:[6,43,43]
+      service_orlan_daily_dish:[15,68,52,'apoio'],service_gruta_thermal_bath:[6,41,33,'apoio'],counter_npc_orlan:[0,100,56],counter_npc_gruta:[0,90,56],table_01:[1,77,69],table_02:[1,83,57],table_03:[1,79,56],
+      bath_tub:[3,97,65],privacy_screen:[4,54,65],Station_CookingStation:[5,50,55],food_store:[2,43,43,'domestico']
     },8],
     CarvalhoTorto:['estalagem',{
-      guard_rack:[13,48,54,'cais'],work_tool_store:[4,42,48,'artesaos'],family_table:[9,59,43,'cais'],seat_01:[7,29,43],seat_02:[7,29,43],seat_03:[7,29,43],seat_04:[7,29,43]
+      guard_rack:[14,48,54,'apoio'],work_tool_store:[4,42,48,'oficios'],family_table:[15,59,43,'apoio'],seat_01:[7,29,43],seat_02:[7,29,43],seat_03:[7,29,43],seat_04:[7,29,43]
     },8],
     Bakery:['padaria',{
-      counter_npc_mella:[0,85,46,'balcao'],oven:[1,88,84,'balcao'],preparation_table:[2,76,47,'balcao'],
-      bread_display:[3,68,48,'balcao'],flour_store:[4,43,39],bread_shelf:[5,67,73,'balcao'],
-      customer_seat_01:[6,23,35,'balcao'],customer_seat_02:[7,23,35,'balcao']
+      counter_npc_mella:[0,85,46],oven:[1,88,84],preparation_table:[2,76,47],
+      bread_display:[3,68,48],flour_store:[4,43,39],bread_shelf:[5,67,73],
+      customer_seat_01:[6,23,35],customer_seat_02:[6,23,35]
     },8,7]
   };
   for(const d of Object.values(casas))d.folhas=new Set([d[0],...Object.values(d[1]).map(a=>a[3]).filter(Boolean)]);
@@ -101,7 +103,7 @@
   for(const [id,d] of Object.entries(casas)){
     d.acabamento=acabamento[id];
     d.painel=paineis[id];
-    d.id=id;d.folhas.add('balcao');
+    d.id=id;
     d.colcha=colcha[id];
   }
   const fontes=new Map(),texturas=new Map();
@@ -147,13 +149,14 @@
   }
   // Cama vista dos pés. Cabeceira e travesseiro ficam acima da faixa
   // que InterioresJogo.quilt redesenha por cima do morador adormecido.
+  // O topo da dobra em -49 passa para -46 após a escala e o recuo de 3 px.
   function cama(g,p,dados){
     const n=dados.colcha;
     const cor=['#533a87','#5c7a38','#315c89','#b56029','#8c3033','#336044','#3a5978','#257272',
       '#36456d','#8b3344','#692a57','#934728','#61783c','#335744','#903e65','#214d77'][n];
     const linha=['#e2a3f7','#ffd587','#9ed6d9','#ffcf82','#f5a76c','#abce72','#a7d5ef','#6ad8ce',
       '#c4dbff','#f7a8a1','#e6afd8','#ffcb85','#c1df87','#fadd86','#efafcf','#81cde2'][n];
-    g.save();g.translate(Math.round(p.x),Math.round(p.y));
+    g.save();g.translate(Math.round(p.x),Math.round(p.y)-3);g.scale(.84,.88);
     const rect=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
     const borda='#301b18',mel='#cf8540',madeira='#884323',luz='#ffc777';
     rect('#170e1655',-28,-52,59,55);
@@ -232,13 +235,6 @@
       if(!base)return false;
       spec=base.slice(1);nome='domestico';
     }
-    const base=/^storage_/.test(p.name)?8:/^(domestic_pantry|pantry)$/.test(p.name)?4:
-      p.name==='meal_table'?9:p.name==='washstand'?10:/chest/.test(p.name)?11:
-      /^assento_/.test(p.name)?(p.name.endsWith('_-1')?6:7):null;
-    if(!p.seat&&/^(waiting_seat|visitor_seat|consultation_seat|seat_)/.test(p.name))
-      spec=[Number(p.name.slice(-1))%2?6:7,23,33,'balcao'];
-    if(base!==null&&!pecas[p.room+'/'+p.name])spec=[base,spec[1],spec[2],'balcao'];
-
     nome=spec[3]||nome;
     const [i,w,h]=spec,x=Math.round(p.x),y=Math.round(p.y);
     if(!fontes.get(nome)?.naturalWidth)return false;
@@ -249,7 +245,7 @@
     }
     g.save();
     const virar=!p.seat&&/^(chair_02|council_chair_02|seat_02)$/.test(p.name);
-    if(virar&&(nome!=='balcao'||(i!==6&&i!==7))){g.translate(2*x,0);g.scale(-1,1);}
+    if(virar){g.translate(2*x,0);g.scale(-1,1);}
     desenhar(g,nome,i,x,y,w,h);
     g.restore();
     if(acesa&&(['oven','Station_Forge','Station_Alchemy'].includes(p.name)||p.sprite==='room_lamp')){

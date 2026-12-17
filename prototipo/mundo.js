@@ -2467,6 +2467,7 @@
         if(iso){
           ctx.save();
           if(actor.draw&&!actor.furnishing)iso.parede(ctx,y);
+          else if(actor.bed)iso.emPe(ctx,actor.bed.x,actor.bed.y);
           else iso.emPe(ctx,x,y);
         }
         try{
@@ -2498,15 +2499,20 @@
           if(actor.kind!=='npc')shadow(x,y,height*.68*actorScale(s)/mapScale(s));
           // A colcha modular começa mais acima que no atlas. Alinhar só a pose ao travesseiro.
           const rest=actor.restAmount??1;
-          const poseY=actor.bed&&globalThis.InterioresJogo?y+(actor.bed.height*.32-39)*rest:y;
+          const leito=actor.bed&&globalThis.InterioresJogo;
+          // A marcha termina 5 px à direita do eixo. Centralizar a pose sobre
+          // o travesseiro e manter a colcha na projeção da cama ao deitar.
+          const poseX=leito?x-5*rest:x;
+          const poseY=leito?y+(actor.bed.height*.32-24)*rest:y;
+          const tamanho=leito?actor.height+(53-actor.height)*rest:actor.height;
           const fade=actor.fade;
           if(fade<1){ctx.save();ctx.globalAlpha*=fade;}
-          const paint=()=>HabitantesAnimados.draw(ctx,{...actor,world:true,y:poseY,height:actor.height*actorScale(s)/mapScale(s)},img);
+          const paint=()=>HabitantesAnimados.draw(ctx,{...actor,world:true,x:poseX,y:poseY,height:tamanho*actorScale(s)/mapScale(s)},img);
           if(actor.kind==='npc')composeSprite(ctx,paint);else paint();
           if(fade<1)ctx.restore();
           if(actor.bed&&rest>.35){
             const bed=actor.bed;
-            if(rest>.85)HabitantesAnimados.sono(ctx,x,poseY-actor.height,t,actor.key);
+            if(rest>.85)HabitantesAnimados.sono(ctx,bed.x,bed.y-79,t,actor.key);
             if(globalThis.InterioresJogo){InterioresJogo.quilt(ctx,s.house,interiorGeo(s),bed);continue;}
             ctx.save();ctx.beginPath();ctx.rect(bed.x-bed.height,bed.y-bed.height*.48,bed.height*2,bed.height*.48);
             ctx.clip();drawSprite(ctx,bed.sprite,bed.x,bed.y,bed.height);ctx.restore();

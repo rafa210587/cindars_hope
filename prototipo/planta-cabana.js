@@ -20,12 +20,33 @@
       for(let r=6;r<9;r++)for(let c=0;c<2;c++)blocked.push([c,r]);
       targets.push([2,8]);
     }
-    return {w,h,step,x,y,door,bed,edit,stove,blocked,targets,fase};
+    return {w,h,step,x,y,door,bed,leito:{c:1,r:0,use:2},edit,stove,blocked,targets,fase};
   });
+  const plantas=new WeakMap();
   function grade(s){
     if(!ativa(s))return null;
     const ids=s.village.homesBuilt||[];
-    return fases[ids.includes('pantry')?3:ids.includes('kitchen')?2:ids.includes('expansion')?1:0];
+    const g=fases[ids.includes('pantry')?3:ids.includes('kitchen')?2:ids.includes('expansion')?1:0];
+    const p=s.village.cabana.bedPlace;
+    if(!p||typeof p!=='object')return g;
+    const q=plantas.get(p);
+    if(q?.fase===g.fase&&q.leito.c===p.c&&q.leito.r===p.r&&q.leito.use===p.use)return q;
+    const nova=comCama(g,p);
+    if(nova)plantas.set(p,nova);
+    return nova||g;
+  }
+  function comCama(g,p){
+    const {c,r,use}=p;
+    if(![c,r,use].every(Number.isInteger)||c<0||r<0||c+2>g.w||r+3>g.h)return null;
+    const bed=[[c,r+3],[c,r-1],[c+1,r+3],[c+1,r-1],[c-1,r],[c+2,r],[c-1,r+1],[c+2,r+1],[c-1,r+2],[c+2,r+2]][use];
+    if(!bed||bed[0]<0||bed[1]<0||bed[0]>=g.w||bed[1]>=g.h)return null;
+    const blocked=g.blocked.slice(6),targets=g.targets.filter(a=>a!==g.bed);
+    if(targets.some(([x,y])=>x===bed[0]&&y===bed[1]))return null;
+    for(let y=r;y<r+3;y++)for(let x=c;x<c+2;x++){
+      if(blocked.some(([a,b])=>x===a&&y===b))return null;
+      blocked.unshift([x,y]);
+    }
+    return {...g,bed,leito:{c,r,use},blocked,targets:[...targets,bed]};
   }
   function alvo(q,area,label,[c,r]){
     return {area,label,x:(q.x+16*c+8)/1500,y:(q.y+16*r+8)/1000,cabana:true};
@@ -120,25 +141,26 @@
   }
   function cama(g,x,y,restaurada){
     const {r,caixa}=pincel(g);
-    r('#160c1855',x-2,y-10,36,13);
-    caixa(x,y-58,32,56,marrom,mel);caixa(x+1,y-52,30,45,'#c7a373','#f0ce90');
-    for(const i of [0,27])caixa(x+i,y-62,5,25,marrom,ouro);
-    caixa(x+4,y-49,24,12,'#ead8af','#fff2d0','#b29a7a');
-    r('#fff0ce',x+7,y-46,16,4);r('#c8b58e',x+17,y-42,9,1);
+    x+=3;
+    r('#160c1855',x-1,y-9,28,11);
+    caixa(x,y-45,26,43,marrom,mel);caixa(x+2,y-40,22,34,'#c7a373','#f0ce90');
+    for(const i of [0,22])caixa(x+i,y-48,4,18,marrom,ouro);
+    caixa(x+4,y-39,18,10,'#ead8af','#fff2d0','#b29a7a');
+    r('#fff4d9',x+6,y-37,14,5);r('#c8b58e',x+14,y-33,5,1);
     const tecido=restaurada?'#953144':'#436169',borda=restaurada?'#dd5660':'#7b9284';
-    caixa(x+1,y-37,30,31,tecido,borda);
-    r(borda,x+2,y-34,27,3);r('#cbd1ae',x+2,y-34,27,1);
-    for(const i of [3,7,21,26])r('#19132b35',x+i,y-29,2,20);
+    caixa(x+1,y-29,24,24,tecido,borda);
+    r(borda,x+2,y-27,22,3);r('#e5dab9',x+2,y-27,22,1);
+    for(const i of [3,6,18,21])r('#19132b35',x+i,y-24,1,17);
     if(restaurada){
-      for(let i=0;i<5;i++)for(let j=0;j<3;j++)r(ouro,x+5+5*i,y-26+6*j+(i%2)*2,2,2);
+      for(let i=0;i<5;i++)for(let j=0;j<3;j++)r(ouro,x+4+4*i,y-22+5*j+(i%2)*2,2,2);
     }else{
-      for(const [u,v] of [[7,22],[18,29]]){
-        r('#9a6945',x+u,y-v,7,7);
-        for(let j=0;j<7;j+=3){r('#e3c48f',x+u+j,y-v,1,2);r('#e3c48f',x+u+j,y-v+6,1,2);}
+      for(const [u,v] of [[6,17],[15,22]]){
+        r('#9a6945',x+u,y-v,5,6);
+        for(let j=0;j<5;j+=2){r('#e3c48f',x+u+j,y-v,1,1);r('#e3c48f',x+u+j,y-v+5,1,1);}
       }
     }
-    caixa(x,y-9,32,8,marrom,mel);
-    for(const i of [0,27])caixa(x+i,y-12,5,12,marrom,ouro);
+    caixa(x,y-8,26,7,marrom,mel);
+    for(const i of [0,22])caixa(x+i,y-10,4,10,marrom,ouro);
   }
   function fogaoVelho(g,t,livre){
     const {r,caixa}=pincel(g);
@@ -189,7 +211,7 @@
         (o.kind==='art'&&o.c===q.w-2||o.kind==='wardrobe'&&o.c===q.w-3));
       por(q.stove[0]*16+8,16,56,g=>fogaoVelho(g,t,livre));
     }
-    por(32,48,62,g=>cama(g,-16,0,s.village.cabana.restaurada));
+    por((q.leito.c+1)*16,(q.leito.r+3)*16,48,g=>cama(g,-16,0,s.village.cabana.restaurada));
     if(q.fase>=2){
       por(149,32,58,g=>{
         const {r,caixa}=pincel(g);
@@ -342,7 +364,7 @@
     }
     g.restore();
   }
-  const api={cama,ativa,grade,alvos,livre,piso,atores,fachada};
+  const api={comCama,cama,ativa,grade,alvos,livre,piso,atores,fachada};
   globalThis.PlantaCabana=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

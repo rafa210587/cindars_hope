@@ -224,7 +224,7 @@
     if(address==='House_Blacksmith'||address==='House_MarketHall')mark(g,p,motion?.matches?0:t);
   }
   function quilt(g,address,geo,p){
-    g.save();g.beginPath();g.rect(p.x-39,p.y-p.height*.48,78,p.height*.48+2);g.clip();
+    g.save();g.beginPath();g.rect(p.x-24,p.y-46,48,46);g.clip();
     furniture(g,address,geo,p,0);g.restore();
   }
   function houseFloor(g,l,top,hour){

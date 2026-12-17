@@ -87,3 +87,40 @@ test('save anterior ao fogão devolve móvel sobreposto uma vez e libera o perso
  assert.ok(E.salvar(loaded,'teste',storage));
  assert.equal(E.carregar('teste',storage).village.home.stock.lamp,1);
 });
+
+test('mover cama e escolher acesso preserva unicidade, toque, acordar e ampliação',()=>{
+ const s=start(),v=s.village,h=v.home;
+ const canvas={getBoundingClientRect:()=>({left:0,top:0,width:600,height:500})};
+ const tap=(c,r)=>assert.ok(M.apontar(s,canvas,{clientX:100*c+40,clientY:100*r+40}));
+ tap(1,1);tap(2,2);assert.ok(row(s,'edit','place').disabled);
+ run(s,'edit','cancel');assert.equal(v.cabana.bedPlace,undefined);
+ run(s,'edit','move:bed');run(s,'edit','1');run(s,'edit','use');run(s,'edit','place');
+ assert.equal(v.cabana.bedPlace.c,0);
+ assert.notEqual(v.cabana.bedPlace.use,2);
+ assert.equal(h.items.length,0);
+ const bed=P.grade(s),a=C.bedAnchor(s);
+ assert.equal(M.alvo(s,bed.x+16,bed.y+20).area,'bed');
+ assert.ok(P.livre(s,a.x,a.y,true));assert.equal(P.livre(s,bed.x+8,bed.y+8,true),false);
+ assert.ok(C.valid(v));s.gold=150;run(s,'buy','bed');run(s,'edit','bed');
+ assert.deepEqual(C.bedAnchor(s),a);assert.equal(h.stock.bed,0);
+ let data;const storage={getItem:()=>data,setItem:(_,v)=>{data=v;}};
+ assert.ok(E.salvar(s,'teste',storage));const copy=E.carregar('teste',storage);
+ assert.deepEqual(C.bedAnchor(copy),a);assert.ok(copy.village.cabana.restaurada);
+ for(const phase of ['expansion','kitchen','pantry']){
+   copy.village.homesBuilt.push(phase);C.dawn(copy);C.prepare(copy);
+   assert.equal(P.alvos(copy).filter(p=>p.area==='bed').length,1);
+   const pt=C.bedAnchor(copy);assert.ok(P.livre(copy,pt.x,pt.y,true));assert.ok(C.valid(copy.village));
+ }
+ copy.village.cabana.bedPlace.use=999;assert.ok(!C.valid(copy.village));
+});
+test('reposicionar móvel conserva o estado, altera uso e dispensa depósito',()=>{
+ const s=start(),h=s.village.home;
+ h.items.push({kind:'lamp',c:4,r:0,on:true,room:'ground'});
+ run(s,'edit','move:0');run(s,'edit','0');run(s,'edit','cancel');
+ assert.equal(h.items[0].r,0);
+ run(s,'edit','move:0');run(s,'edit','0');run(s,'edit','use');run(s,'edit','place');
+ assert.equal(h.items.length,1);assert.equal(h.items[0].r,1);assert.ok(h.items[0].on);
+ assert.equal(h.stock.lamp,undefined);assert.equal(h.items[0].original,undefined);
+ const a=M.alvos(s)[0];assert.equal(a.area,'cabLamp');assert.ok(P.livre(s,a.x*1500,a.y*1000,true));
+ assert.equal(h.items[0].use,1);assert.ok(C.valid(s.village));
+});
