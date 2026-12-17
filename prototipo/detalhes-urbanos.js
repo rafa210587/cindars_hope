@@ -103,7 +103,7 @@
       if(fruto&&i%2===0){box('#84241a',u,v,4,4);box('#de5120',u,v,3,2);box('#ffd480',u,v,1,1);}
     }
   }
-  function aplicar(actor,t){
+  function aplicar(actor,t,s){
     const p=actor.componente;
     // A mureta que curva por trás do banco não pode cortar os pés do assento.
     if(/^canteiro-(oeste|leste)-norte-face$/.test(p.id))actor.depthY=332*sy;
@@ -114,7 +114,23 @@
     if(p.id==='tenda-violeta'){
       // A ponta decorativa do piso se estende além do balcão, até a rua.
       actor.depthY=241*sy;
-      actor.draw=layer(p.id,p.x,p.y,p.w,p.h,caravana);
+      const fase=(s?.village&&globalThis.Aldeia?.bancaNyx?.(s))||'fechada';
+      const base=layer(p.id+'/'+fase,p.x,p.y,p.w,p.h,b=>caravana(b,fase));
+      actor.draw=ctx=>{
+        base(ctx);
+        if(fase==='fechada')return;
+        ctx.save();ctx.translate(p.x*sx,p.y*sy);ctx.scale(sx/2,sy/2);
+        const tempo=movimentoReduzido?.matches?0:(t||0);
+        for(const [x,y] of [[54,36],[94,47],[134,35],[82,128],[153,168],[179,176]]){
+          ctx.globalAlpha=.4+.21*Math.sin(tempo*2.2+x);
+          ctx.drawImage(luzCaravana(),x-21,y-21);
+        }
+        if(fase==='lunar'){
+          ctx.globalAlpha=.8+.18*Math.cos(tempo*2.2);
+          ctx.drawImage(luzCaravana(),115,193,60,40);
+        }
+        ctx.restore();
+      };
       return true;
     }
     if(p.id.startsWith('cerca-solar-horta-')&&p.tipo==='folhagem-baixa'){
@@ -145,7 +161,18 @@
     box(['#b08c5d','#c79e68','#d4b07b'][k%3],x+1,y+1,w-2,6);
     box('#ebcb93',x+2,y+1,w-5,1);box('#9b774a',x+4,y+4,2,1);
   }
-  function caravana(b){
+  const movimentoReduzido=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  function luzCaravana(){
+    if(!cache.has('luz-nyx')){
+      const c=document.createElement('canvas');c.width=c.height=42;
+      const g=c.getContext('2d'),halo=g.createRadialGradient(21,21,1,21,21,21);
+      halo.addColorStop(0,'#fffbea');halo.addColorStop(.35,'#df83ffb0');halo.addColorStop(1,'#913cfe00');
+      g.fillStyle=halo;g.fillRect(0,0,42,42);cache.set('luz-nyx',c);
+    }
+    return cache.get('luz-nyx');
+  }
+  function caravana(b,fase){
+    const aberta=fase!=='fechada',lunar=fase==='lunar';
     const {g,box,line,wood,stone,shade,flowers}=b;
     let seed=37;
     const rand=n=>((seed=Math.imul(seed,1664525)+1013904223>>>0)%n);
@@ -169,7 +196,17 @@
         ['#35182d','#481f43','#612e5e','#813e72','#ab558a','#d387ad'];
       shade(x+w/2,y+h-5,w+16,20);
       box('#271528',x+5,y+38,w-10,h-38);
-      for(let i=0;i<3;i++){
+      if(!aberta){
+        // A lona baixada cobre o vão inteiro entre as vigas.
+        for(let i=11;i<w-10;i++){
+          const u=x+i,k=Math.round(2+Math.cos(i*.53)+.45*Math.cos(i*.31));
+          box(cores[k],u,y+49,1,h-50);
+          box(cores[0],u,y+h-9,1,7);
+          box('#b77643',u,y+h-8,1,2);
+        }
+        box(cores[0],x+w/2-2,y+52,3,h-54);
+        box('#ca9755',x+w/2,y+52,1,h-56);
+      }else for(let i=0;i<3;i++){
         const u=x+w*.5-13+i*13;
         box('#926038',u,y+54,1,18+i*4);
         box('#663647',u-4,y+70+i*4,9,12);
@@ -210,11 +247,33 @@
         box('#8a492b',x+w/2-r,y+j-4,r*2+1,1);
         box('#ffd06c',x+w/2-r,y+j-4,r+1,1);
       }
+      if(!aberta){
+        // Fecho de latão na junção das duas abas.
+        const u=x+Math.floor(w/2),v=y+h-25;
+        box('#321d25',u-6,v-4,13,10);box('#bc7840',u-5,v-3,11,8);
+        box('#ffdb82',u-4,v-2,9,2);box('#38202a',u-1,v,3,4);
+        return;
+      }
       wood(x+21,y+h-18,w-42,16);
+      box('#c28240',x+20,y+h-19,w-40,5);box('#ffcf7f',x+20,y+h-18,w-40,1);
       for(let j=27;j<w-25;j+=11){
         const u=x+j,v=y+h-29+rand(5);
         box('#201627',u,v,9,11);box(['#935bbe','#bd495f','#428082'][rand(3)],u+1,v+3,7,7);
         box('#d49e57',u+3,v-2,3,4);box('#fff6c2',u+2,v+4,2,3);
+      }
+      if(azul){
+        // Faixa da banca voltada à rua, à esquerda da copa do bosque.
+        const u=x+42,v=y+h-15;
+        box('#311c36',u-13,v-2,27,21);box('#df994c',u-12,v-1,25,19);
+        box(lunar?'#512981':'#302352',u-10,v-1,21,17);
+        for(let j=-6;j<=6;j++){
+          const raio=Math.round(Math.sqrt(36-j*j));
+          const recorte=Math.round(Math.sqrt(Math.max(0,25-(j+2)**2)));
+          box(lunar?'#fffcdb':'#eab363',u-raio,v+8+j,Math.min(raio+3-recorte,2*raio+1),1);
+        }
+        if(lunar){
+          box('#f3dbff',u+5,v+3,1,5);box('#ffebfc',u+3,v+5,5,1);
+        }
       }
     }
     toldo(24,22,126,136,false);
@@ -228,6 +287,11 @@
         if(i-dernier<20)continue;
         dernier=i;
         box('#45243c',u-1,v,3,9);box('#da9051',u-3,v+5,7,4);
+        if(!aberta){
+          box('#3d233a',u-5,v+9,11,10);box('#75455f',u-3,v+9,7,8);
+          box('#a97981',u-3,v+9,2,7);box('#ae6939',u-2,v+19,5,2);
+          continue;
+        }
         box('#763895',u-5,v+9,11,10);box('#bc75df',u-4,v+9,8,8);
         box('#fff2ee',u-2,v+10,4,5);box('#efae53',u-2,v+19,5,2);
         const halo=g.createRadialGradient(u,v+13,1,u,v+13,16);

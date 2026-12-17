@@ -588,6 +588,10 @@
   const routines=globalThis.RotinasCidade||require('./rotinas-cidade.js');
   const nightNpc=routines.night;
   const open=routines.open;
+  function bancaNyx(s){
+    if(!s?.village||!open(s,'npc_yael')||!shopLocal(s,'shop_yael'))return 'fechada';
+    return lunar.event(s.day)==='nyx'&&s.village.flags.nyx?'lunar':'aberta';
+  }
   const publicStalls=new Map([['shop_general_store','Banca de mantimentos'],['shop_seeds_tools','Banca de sementes e utensílios'],['shop_weapons_armor','Banca de armas e armaduras']]);
   function indoorShop(s,id){
     const npc=D.shops[id]?.npc,home=D.homes[s.house];
@@ -2049,7 +2053,7 @@
       try{v.index=index;return actions(s,'plots').find(a=>a.id==='v:plots:'+id);}
       finally{v.index=old;}
     },
-    blueprint,projectReturn,advanceHours,calendar,eventoNaPraca,visitante,shopLocal,
+    blueprint,projectReturn,advanceHours,calendar,eventoNaPraca,visitante,shopLocal,bancaNyx,
     canRegrow:(s,i)=>{const id=s.village.plots[i]?.seed;return !!crops[id]?.regrow&&inSeason(s,id,i);},
     cropDays:id=>crops[id]?.days,unlock:(s,id)=>{init(s).unlocks[id]=true;},label,homeName,roomName};
   // Inclui os itens concedidos por encontros e pedidos que não têm ficha de loja.

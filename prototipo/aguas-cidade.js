@@ -105,17 +105,64 @@
       oval(g,'#b9f2ef',a,b,3-d,2-d);rect(g,'#f3ffff',a,b-10*d*(1-d)-1,1.5,1);
     }
   }
+  // O arco cedeu junto à margem oeste. Coordenadas locais a partir do primeiro pilar.
+  function desabamento(g,r){
+    function viga(x,y,u,v){
+      line(g,ink,x,y,u,v,3);
+      line(g,'#874725',x+.5,y+.5,u+.5,v+.5,2);
+      line(g,'#d99548',x+.5,y+.5,u+.5,v+.5,.5);
+      line(g,'#efbd74',u+.5,v+.5,u+2,v+1.5,.5);
+    }
+    viga(49,418,44,423);
+    viga(48,430,41,436);
+    viga(49,433,46,442);
+    viga(21,432,31,435);
+    viga(22,438,27,445);
+    for(const [x,y] of [[47,429],[23,432]]){
+      rect(g,ink,x,y-5,3,13);
+      rect(g,'#9f592a',x+.5,y-5,2,12);
+      rect(g,'#eeb363',x+.5,y-5,1,11);
+      rect(g,'#422918',x,y+3,3,1);
+    }
+    oval(g,'#190f10a1',14,433,14,5);
+    pedra(g,21,426,8,12,r);
+    // Bloco principal com a face fraturada à sombra e líquen na crista.
+    poly(g,'#242527',[[2,429],[4,417],[10,409],[20,408],[25,415],[27,431],[21,435],[9,435]]);
+    poly(g,'#504e47',[[3,428],[5,418],[24,415],[26,430],[21,434],[9,434]]);
+    poly(g,'#777261',[[3,428],[5,417],[12,418],[16,424],[14,433],[9,433]]);
+    poly(g,'#979078',[[5,417],[10,410],[20,409],[24,415],[16,422],[11,418]]);
+    poly(g,'#383937',[[18,425],[24,416],[26,430],[21,434],[15,434]]);
+    line(g,'#cbc298',5,417,10,410);
+    line(g,'#d8cfaa',10,410,19,409);
+    line(g,'#b6b08d',5,417,10,418,.5);
+    line(g,'#393632',15,410,12,415,.5);
+    line(g,'#393632',12,415,14,416,.5);
+    line(g,'#393632',14,416,11,420,.5);
+    line(g,'#393632',11,420,10,427);
+    for(let i=0;i<16;i++){
+      const x=6+r(13),y=413+r(16);
+      rect(g,y<419?'#c4b69066':'#36342d66',x,y,1+r(2),.5);
+    }
+    pedra(g,22,436,6,7,r);
+    pedra(g,7,437,5,7,r);
+    pedra(g,14,438,4,5,r);
+    pedra(g,56,430,4,5,r);
+    pedra(g,61,428,2.5,3,r);
+  }
   function ponte(g,p){
-    const r=seed(p.x),l=p.w-6,grande=p.w>90;
+    const r=seed(p.x),l=p.w-6,grande=p.id==='ponte-do-rio';
     const piso=i=>(grande?432:204)+Math.pow(2*i/l-1,2)*(grande?8:4);
     g.translate(p.x+3,0);
+    const rompido=i=>grande&&i>=24&&i<49;
     function balaustre(z){
       for(let i=0;i<l;i+=9){
+        if(rompido(i))continue;
         const y=piso(i)+z;
         rect(g,ink,i,y-8,2.5,11);rect(g,'#97643a',i+.5,y-7,1.5,9);
         rect(g,'#edba70',i+.5,y-7,.5,8);
       }
       for(let i=-1;i<=l;i++){
+        if(rompido(i))continue;
         const y=piso(i)+z;
         rect(g,ink,i,y-8,1,4);rect(g,'#9c5527',i,y-7,1,2);rect(g,'#dc9f55',i,y-7.5,1,1);
       }
@@ -127,11 +174,13 @@
       }
     }
     for(let x=0;x<l;x++){
+      if(rompido(x))continue;
       const y=piso(x);
       rect(g,'#111b1e73',x,y+9,1,4+Math.sin(x*.16)*1.5);
     }
     balaustre(-11);
     for(let i=0;i<l;i++){
+      if(rompido(i))continue;
       const y=piso(i);
       rect(g,ink,i,y-13,1,23);
       rect(g,['#80512d','#e3a357','#bd7638','#c67d40','#b96b31'][i%5],i,y-12,1,14);
@@ -139,6 +188,7 @@
       rect(g,'#62361e',i,y+3,1,5);rect(g,'#994e22',i,y+4,1,1);
     }
     balaustre(3);
+    if(grande)desabamento(g,r);
   }
   function cais(g){
     const pts=EnderecosCidade.fishBridge.dockOutline;

@@ -369,22 +369,25 @@
       g.translate(14,(y-top)*2);
       const slope=(v-y)/(u-x),n=Math.round((u-x)/8);
       g.save();g.transform(1,slope,0,1,0,0);
-      b.box('#2a221e',0,-27,(u-x)*2,27);
+      b.box('#2a221e',0,-17,(u-x)*2,17);
       for(let j=0;j<n;j++){
         const a=Math.round(j*2*(u-x)/n),w=Math.round((j+1)*2*(u-x)/n)-a;
-        for(let row=0;row<3;row++){
-          b.stone(a,-22+row*7,w+1,8,i+j+row);
-          b.box('#30282135',a,-21+row*7,w,6);
+        for(let row=0;row<2;row++){
+          b.stone(a,-15+row*7,w+1,8,i+j+row);
+          b.box('#30282135',a,-14+row*7,w,6);
         }
-        b.stone(a,-29,w+1,9,i+j);
-        if((i+j)%3===0)b.box('#76702b',a+3,-21,7,2);
+        if((i+j)%3===0)b.box('#76702b',a+3,-3,7,2);
       }
       g.restore();
-      for(const a of i===1?[0,u-x]:[u-x]){
-        for(let j=0;j<4;j++)b.stone(2*a-9,2*slope*a-34+j*9,18,10,i+j);
-        b.stone(2*a-11,2*slope*a-40,22,10,2);
-        b.box('#513f2d',2*a-4,2*slope*a-36,8,4);
-        if(i%2)ModulosCenario.foliage(b,2*a-1,2*slope*a+3,i,'#e8bd55');
+      const madeira=globalThis.MuralhasCidade||require('./muralhas-cidade.js');
+      madeira.paliçada(b.box,0,-16,(u-x)*2,2*(v-y)-16,x);
+      // O trecho mais próximo da câmera tem que mostrar a face inteira do poste.
+      for(const a of [0,u-x]){
+        const base=2*slope*a;
+        for(let j=0;j<2;j++)b.stone(2*a-9,base-16+j*9,18,10,i+j);
+        b.stone(2*a-11,base-20,22,6,2);
+        madeira.poste(b.box,2*a,base-19);
+        if((i+(a?1:0))%2)ModulosCenario.foliage(b,2*a-1,base+3,i,'#e8bd55');
       }
       const depthY=(y+v)*.5*sy;
       parts.push({x:(x+u)*.5*sx,y:depthY,depthY,height:tile.height*.5*sy,draw(ctx){

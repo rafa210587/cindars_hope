@@ -68,8 +68,8 @@ function linha(p){
  if(t==='banca'){sample(x+a/2,pe-6);return finish('Apoio da banca');}
  const apoios={
  'varal-do-solar':[[781,583],[831,583]],'lenha-da-forja':[[945,308],[976,308]],'carroca-da-forja':[[939,414],[952,421],[956,412],[972,418],[968,403]],
- 'fonte-central':[[634,359]],'quadro-da-camara':[[706,214],[733,214]],'mina-norte':[[614,51],[616,57],[646,51],[646,57],[630,55,true]],
- 'ponte-das-ruinas':[[75,198,true]],'cais-do-moinho':[[235,609,true],[243,610]],'escada-do-templo':[[400,227,true]],
+ 'fonte-central':[[634,359]],'quadro-da-camara':[[706,214],[733,214]],'mina-norte':[[614,51],[616,57],[646,51],[646,57],[630,55],[631,76,true]],
+ 'ponte-das-ruinas':[[75,198],[114,202,true]],'ponte-do-rio':[[48,425],[77,421,true]],'cais-do-moinho':[[235,609,true],[243,610]],'escada-do-templo':[[400,227,true]],
  'muralha-porto':[[355,598]],
  'caixa-oeste-oficinas':[[939,349,true]],'caixa-leste-camara':[[1052,222]],'cepo':[[1000,421]],'bigorna':[[1057,419]],'cerca-lenha':[[957,284],[973,275],[988,266]],'mesa-pousada':[[149,400],[194,399]]
  };

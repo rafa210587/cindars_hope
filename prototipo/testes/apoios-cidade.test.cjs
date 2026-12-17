@@ -14,12 +14,12 @@ test('os pés dos bancos e as linhas de todas as cercas resistem à passagem',()
     for(let j=0;j<=40;j++)assert.ok(!livre(x+(u-x)*j/40,y+(v-y)*j/40),id);
   }
 });
-test('a rua contorna os apoios e passa pelo centro da mina',()=>{
-  for(const [x,y] of [[614,51],[616,57],[646,51],[646,57],[95,197],[477,245],[706,214],[733,214],
+test('a rua contorna os apoios e chega até a guarda da mina',()=>{
+  for(const [x,y] of [[630,55],[614,51],[616,57],[646,51],[646,57],[95,197],[477,245],[706,214],[733,214],
     [1052,222],[1000,421],[1057,419],[945,308],[956,412],[972,418],[939,414],[952,421],[976,168]]){
     assert.ok(!livre(x,y),x+','+y);
   }
-  for(const [x,y] of [[630,55],[957,414.826],[1013,413]])assert.ok(livre(x,y),x+','+y);
+  for(const [x,y] of [[631,76],[957,414.826],[1013,413]])assert.ok(livre(x,y),x+','+y);
 });
 
 const matriz=require('./matriz-colisoes-cidade.cjs');

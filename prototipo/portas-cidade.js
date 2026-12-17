@@ -189,10 +189,12 @@
         stone(x-30,1469,61,10,2);
         for(let j=0;j<3;j++){
           const u=x+lado*(34+j*15);
-          for(let i=0;i<5;i++)stone(u-8,1394+i*11-j*5,17,12,j+i);
-          stone(u-9,1386-j*5,19,10,2);
+          for(let i=1;i<5;i++)stone(u-8,1394+i*11-j*5,17,12,j+i);
+          stone(u-9,1400-j*5,19,10,2);
           ModulosCenario.foliage(ModulosCenario.brush(g),u,1458-j*4,j,'#fff8be');
         }
+        const [a,b]=lado===1?[x+27,x+73]:[x-73,x-27];
+        globalThis.MuralhasCidade?.paliçada(box,a,1402+7*lado,b,1402-7*lado,3);
         for(const u of [x-18,x+4])stone(u,1355,15,21,1);
         box('#2d2120',x-9,1340,18,27);box('#95662e',x-7,1343,14,21);
         box('#e58928',x-5,1345,10,15);box('#ffe77e',x-3,1347,6,11);

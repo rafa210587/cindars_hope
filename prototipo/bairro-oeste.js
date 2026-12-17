@@ -115,6 +115,18 @@
     fiada(g,329,560,347,567,3);
     fiada(g,347,567,374,587,4);
     pilar(g,329,574,4);pilar(g,347,585,6);pilar(g,374,600,4);
+    const madeira=globalThis.MuralhasCidade;
+    if(madeira){
+      g.save();g.scale(.5,.5);
+      const sobre=base=>(c,x,y,w,h)=>{
+        const pe=base??(x<694?1118+(x-658)*13/36:1131+(x-694)*40/54);
+        g.fillStyle=c;g.fillRect(x,pe+(y-pe)*.67,w,h*.67);
+      };
+      madeira.paliçada(sobre(),658,1118,694,1131,3);
+      madeira.paliçada(sobre(),694,1131,748,1171,6);
+      for(const [x,y] of [[658,1118],[694,1121],[748,1167]])madeira.poste(sobre(y),x,y);
+      g.restore();
+    }
     for(const [x,y] of [[331,574],[334,578],[340,579],[350,588],[354,589],[363,597]])mato(g,x,y);
   });
   bairro.porto=cais;
