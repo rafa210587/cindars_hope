@@ -4,6 +4,8 @@ const Oficina = (() => {
   const ink='#241922',gold='#e7aa49',shine='#ffeab0',dark='#543225';
   const vest=['#4c2923','#764126','#995630','#b9773d','#ce914c'];
   const linen=['#69482f','#98704a','#c8a87a','#e9ce99','#ffedbe'];
+  const canvasPants=['#45251d','#6b391e','#925126','#b67235','#d89648'];
+  const rolledLinen=['#393639','#60574c','#898679','#ada996','#ddd1b0'];
   const cloth=['#754223','#ac6630','#dda44b','#ffda79','#ffe69d'];
   const hide=['#46242a','#753421','#a34c29','#ce7638','#f8aa59'];
   const moss=['#142f36','#1b4946','#297063','#51a389','#91c995'];
@@ -30,6 +32,7 @@ const Oficina = (() => {
     const variant=opt.armorVariant||0,g=opt.gesture;
     const bare=!['robe','leather','mail','steel'].includes(opt.suit);
     const robe=opt.suit==='robe',leather=opt.suit==='leather',mail=opt.suit==='mail',plate=opt.suit==='steel';
+    const farmShirt=bare&&opt.farmer&&!costume;
     const dye=opt.livery||dyes[opt.dye],fabric=dye||(robe?[blue,dyes.wine,dyes.ivory,dyes.violet][variant]:
       leather?[moss,hide,ice,dyes.ocean,dyes.pine][variant]:plate?dyes.wine:opt.farmer?linen:cloth);
     const steel=[silver,['#171828','#303146','#4d5267','#8288a4','#bec7ee'],['#4b2d24','#966334','#c68c48','#f7c468','#fff5bf'],ice][variant%4];
@@ -68,11 +71,16 @@ const Oficina = (() => {
       if(costume?.leg)return costume.leg(ctx,{foot,knee,thigh,roll},p,{part,dot,between});
       const toe=dot(foot,dx*5,dy*2-1+roll);
       const footwear=costume?.shoes||boot;
-      part(thigh,knee,costume?.thigh??6*(fit?.legs??1),5*(fit?.legs??1),costume?.pants||(plate?fabric:leather?boot:robe?fabric:hide));
+      part(thigh,knee,costume?.thigh??6*(fit?.legs??1),5*(fit?.legs??1),costume?.pants||(plate?fabric:leather?boot:robe?fabric:farmShirt?canvasPants:hide));
       const scale=costume?.legScale??fit?.legs??1;
       part(knee,dot(foot,0,-2),5*scale,4*scale,footwear);
       part(dot(foot,0,-3),toe,4,3,footwear);
-      if(costume&&!costume.equipped){
+      if(farmShirt){
+        const [x,y]=toe;
+        oval(ink,x,y,4,3);oval(boot[2],x,y-1,3,2);
+        rect(vest[3],x-2,y-2,3,1);
+        line(boot[0],dot(foot,-2*dx,2),dot(toe,dx,2),2);
+      }else if(costume&&!costume.equipped){
         // Sola visível também de frente. O peito do pé recebe a luz do chão.
         const [x,y]=toe;
         oval(ink,x,y,5,3);oval(footwear[2],x,y-1,4,2);
@@ -107,13 +115,18 @@ const Oficina = (() => {
         }
       }
       if(costume?.panel)return costume.panel(ctx,p,{part,dot,between});
-      if(costume&&!costume.equipped){
+      if(farmShirt){
+        // A camisa termina no cinto. O quadril acompanha o tecido da calça.
+        part(dot(hip,-4,1),dot(hip,4,1),5,5,canvasPants);
+        ctx.save();ctx.beginPath();ctx.rect(-80,-104,160,hip[1]+105);ctx.clip();
+      }else if(costume&&!costume.equipped){
         // Terminar a peça na barra, sem projetar a cintura sobre os joelhos.
         ctx.save();ctx.beginPath();ctx.rect(-80,-104,160,hip[1]+109);ctx.clip();
       }
       const chestWidth=costume?(side?costume.depth:costume.chest):(plate?12:side?9:11)*(fit?.chest??1);
       const waist=costume?.waist??(side?8:9)*(fit?.waist??1);
       part(chest,hip,chestWidth,waist,bare&&!opt.farmer&&!dye&&(side||p.back)?vest:cuirass);
+      if(farmShirt)ctx.restore();
       if(costume&&!costume.equipped){
         ctx.restore();
         line(ink,dot(hip,1-costume.waist,4),dot(hip,costume.waist-1,4));
@@ -130,9 +143,17 @@ const Oficina = (() => {
         line(dark,dot(end,-7,0),dot(end,7,0));
         for(const j of [-5,0,5])rect(gold,end[0]+j,end[1]+1,1,1);
       }
+      if(farmShirt){
+        // Dobras de tecido sob os suspensórios.
+        for(const s of [-1,1]){
+          const seam=dot(hip,s*3,-4);
+          line(fabric[2],dot(seam,s,-5),seam);
+          line(fabric[4],dot(seam,-1,-3),dot(seam,-1,-1));
+        }
+      }
       for(const s of (bare&&p.back&&!opt.farmer?[]:[-1,1])){
         const top=dot(chest,s*(side?4:7)+dx*3,-3);
-        const end=dot(hip,s*(side?2:5)+dx*4,-2);
+        const end=dot(hip,s*(farmShirt&&p.back?1:side?2:5)+dx*4,-2);
         line(ink,top,end,4);line(robe?gold:boot[2],top,end,2);
         line(robe?shine:hide[3],dot(top,-1,0),dot(end,-1,0));
         if(!p.back)gem(between(top,end,.56),gold);
@@ -179,7 +200,7 @@ const Oficina = (() => {
       const beltWidth=R(waist)-2;
       part(dot(hip,-beltWidth,0),dot(hip,beltWidth,0),3,3,boot);
       if(!p.back){rect(gold,buckle[0]-2,buckle[1]-1,5,4);rect(dark,buckle[0]-1,buckle[1],3,2);rect(shine,buckle[0]-2,buckle[1]-1,3)}
-      if(!robe&&!leather&&!plate&&!mail){
+      if(!robe&&!leather&&!plate&&!mail&&!(farmShirt&&p.back)){
         line('#713922',dot(chest,-4,0),dot(chest,0,4),2);
         line('#713922',dot(chest,0,4),dot(chest,4,0),2);
         rect(shine,chest[0],chest[1]+5,1,2);
@@ -254,9 +275,15 @@ const Oficina = (() => {
         line(gold,dot(rim,-3,0),dot(rim,3,0));rect(shine,rim[0]-3,rim[1]);
       }else line(cloth[1],dot(upper,-3,1),dot(upper,3,1));
       part(elbow,hand,costume?.forearm??4*(fit?.arms??1),3*(fit?.arms??1),costume?.sleeve||(plate?silver:leather?boot:bare?skin:fabric));
-      const cuff=between(elbow,hand,.62);
-      part(between(elbow,hand,.31),cuff,4,3,costume?.sleeve||(robe?(costume?.equipped?fabric:cloth):leather||bare?hide:silver));
-      rect(bare?gold:shine,cuff[0]-1,cuff[1]-2,2);
+      if(farmShirt){
+        // A dobra e o punho seguem o eixo do antebraço mesmo com a ferramenta erguida.
+        part(between(shoulder,elbow,.72),elbow,5,4.5,fabric);
+        part(elbow,between(elbow,hand,.32),4.3,4,rolledLinen);
+      }else{
+        const cuff=between(elbow,hand,.62);
+        part(between(elbow,hand,.31),cuff,4,3,costume?.sleeve||(robe?(costume?.equipped?fabric:cloth):leather||bare?hide:silver));
+        rect(bare?gold:shine,cuff[0]-1,cuff[1]-2,2);
+      }
       const palm=costume?.palm??(costume&&!costume.equipped?4:3);
       part(hand,hand,palm,palm,costume?.skin||(leather?boot:skin));
     }

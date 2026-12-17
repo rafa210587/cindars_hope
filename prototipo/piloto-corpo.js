@@ -79,7 +79,7 @@ const Piloto = (() => {
     staff:{bend:1,advance:1,pitch:.84},
     wand:{bend:1,advance:2,pitch:.94}
   };
-  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,posture,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase},frame){
+  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,posture,stepWidth=0,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase},frame){
     const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
     const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
     const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
@@ -223,6 +223,8 @@ const Piloto = (() => {
       const roll=walk?track([[0,-1],[.12,0],[.43,0],[.58,2],[.74,1],[.94,-1],[1,-1]],gait):0;
       const lead=lateral?s===lateral:s===-forward;
       const stretch=dodge?track([[0,0],[.15,lead?.06:.38],[lead?.55:.37,1],[.73,lead?.92:.44],[1,0]],t):0;
+      // A largura da base muda a projeção lateral, preservando a fase de apoio.
+      const open=walk&&!g&&!air&&!sentado&&!crouch&&!sprint?stepWidth:0;
       const spread=(walk?4.3:5)+(stance?.spread??0)+ready*(raised?1:2)+stretch*(lateral?9:2);
       const footF=stride*((!stance?.equipped&&stance?.strideScale)||(stance?.compact?.78:1))-s*(ready*(cut?6:3)+2*combat+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
       const up=lift+(dodge?track(lead?[[0,0],[.32,8],[.68,0],[1,0]]:[[0,0],[.21,0],[.55,9],[.88,0]],t):0)+extension*(1-extension)*(s<0?14:5);
@@ -239,6 +241,10 @@ const Piloto = (() => {
         foot[0]=round(lane*width+footF*dx*.43);
         knee[0]=round(lane*(width-1)+footF*dx*.24+dx*(2+up*.5));
         thigh[0]+=lane;
+      }
+      if(open){
+        const out=-s*dy*open;
+        foot[0]+=round(out);knee[0]+=round(out*.8);thigh[0]+=round(out*.45);
       }
       const socket=sockets[s<0?0:1];
       const shoulder=point(...socket);
@@ -367,7 +373,7 @@ const Piloto = (() => {
           }
         }
         const sx=chest[0]-round(s*span*dy+dx*posture.depth*.24);
-        const sy=chest[1]+round(s*span*dx*(stance ? .25 : .55))-(stance?2:0);
+        const sy=chest[1]+round(s*span*dx*(posture.shoulderSlope??(stance ? .25 : .55)))-(stance?2:0);
         elbow[0]+=round((sx-shoulder[0])*.5);
         elbow[1]+=round((sy-shoulder[1])*.5);
         shoulder[0]=sx;shoulder[1]=sy;

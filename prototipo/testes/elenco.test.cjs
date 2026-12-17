@@ -426,3 +426,23 @@ test('Gurd mantém os membros articulados nos gestos e usa as duas mãos na entr
     if(activity==='greet'||activity==='listen')assert.ok(hands[[3,4,5].includes(i)?0:1][2]>40);
   }
 });
+
+test('passada do herói separa as botas sem deslocar apoio, arma ou gesto',()=>{
+  const P=env.Piloto;
+  for(const armor of [null,'item_armor_heavy_steel'])for(const dir of P.dirs){
+    const look=env.HeroiEquipado.look({worn:{armor}},{dir});
+    for(let n=0;n<P.frames('walk',look.id);n++){
+      const opt={...look,carry:'back',action:'walk'};
+      const p=P.pose(opt,n),base=P.pose({...opt,stepWidth:0},n);
+      for(const [i,l] of p.limbs.entries()){
+        assert.deepEqual(l.hand,base.limbs[i].hand);
+        assert.deepEqual(l.foot.slice(1),base.limbs[i].foot.slice(1));
+      }
+      if(Math.abs(p.dy)>.9)assert.ok(Math.abs(p.limbs[0].foot[0]-p.limbs[1].foot[0])>=11);
+    }
+    for(const action of ['light','heavy','guard','dodge']){
+      const opt={...look,action};
+      assert.deepEqual(P.pose(opt,3).limbs,P.pose({...opt,stepWidth:0},3).limbs);
+    }
+  }
+});
