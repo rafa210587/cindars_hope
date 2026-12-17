@@ -39,7 +39,7 @@ test('Pincéis de bioma guardam o relevo e distinguem piso transitável de barre
  const p=mundo(),m=p.mapas[0],a=p.fisica30.rio;
  a.piso=['areia','trilha','neve','bosque','lava','rio','colina'].reduce((r,k,i)=>({...r,[i]:k}),{});
  F.validar(p);assert.deepEqual(F.ocupadas(p,m),[4,5,6]);
- globalThis.Paisagem={pos:()=>[0,0]};
+ globalThis.Paisagem={...require("./paisagem"),pos:()=>[0,0]};
  try{const g=contexto();F.pintar(g,p,m,1,false);assert.ok(g.tracos.some(t=>t[0]==='translate'&&t[2]===-26))}finally{delete globalThis.Paisagem}
 });
 test('Ala em L compartilha a soleira e reserva o lote real sem atravessar a rua',()=>{
