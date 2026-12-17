@@ -35,7 +35,7 @@ test('bancada e compra descontam uma única vez, prévia e cancelamento não gas
  assert.ok(saved&&M.hasChest(saved));run(saved,'edit','store:0');assert.ok(!M.hasChest(saved));
  assert.equal(saved.village.home.stock.chest,1);
 });
-test('porta, cama e postos ficam alcançáveis. Obra devolve peça sem encaixe uma única vez',()=>{
+test('porta, cama e postos ficam alcançáveis. Obra desloca cadeira bloqueada uma única vez',()=>{
  const s=start(),h=s.village.home,g=P.grade(s);
  const chair=(c,r)=>({kind:'chair',c,r,room:'ground'});
  assert.equal(M.check(g,[chair(...g.door)]),null);
@@ -43,9 +43,34 @@ test('porta, cama e postos ficam alcançáveis. Obra devolve peça sem encaixe u
  assert.equal(M.check(g,[chair(3,3),chair(4,4),chair(2,4)]),null);
  h.items=[chair(0,0)];assert.ok(C.valid(s.village));
  s.village.homesBuilt.push('expansion');C.dawn(s);C.prepare(s);
- assert.equal(h.stock.chair,1);assert.equal(h.items.length,0);assert.ok(s.village.cabana.aviso);
- run(s,'edit','chair');run(s,'edit','turn');run(s,'edit','place');
+ assert.ok(!h.stock.chair);assert.equal(h.items.length,1);assert.ok(s.village.cabana.aviso);
+ run(s,'edit','move:0');run(s,'edit','turn');run(s,'edit','place');
  assert.equal(M.alvos(s)[0].seat.lado,1);assert.ok(C.valid(s.village));
+});
+test('prévia da despensa reserva móveis sem conflito e desloca o baú para o lugar livre mais próximo',()=>{
+ const s=start(),v=s.village,h=v.home;
+ v.homesBuilt.push('expansion','kitchen');C.dawn(s);
+ h.items=[{room:'ground',kind:'chest',c:2,r:5,use:2},{room:'ground',kind:'lamp',c:2,r:4,on:true}];
+ assert.ok(C.valid(v));
+ const before=JSON.stringify(s),{after,changes}=M.project(s,'pantry');
+ assert.equal(JSON.stringify(s),before);
+ assert.equal(changes.length,1);assert.match(changes[0],/Baú/);
+ const [chest,lamp]=after.village.home.items;
+ assert.equal(Math.abs(chest.c-2)+Math.abs(chest.r-8),1);
+ assert.deepEqual(lamp,{room:'ground',kind:'lamp',c:2,r:7,on:true});
+ v.homesBuilt.push('pantry');C.dawn(s);C.prepare(s);
+ assert.deepEqual(h.items,after.village.home.items);
+ assert.ok(C.valid(v));assert.ok(M.hasChest(s));
+});
+test('se apenas o acesso for bloqueado pela despensa, o móvel permanece no piso',()=>{
+ const s=start(),v=s.village;
+ v.homesBuilt.push('expansion','kitchen');C.dawn(s);
+ v.home.items=[{room:'ground',kind:'lamp',c:2,r:4,use:0,on:true}];
+ const {after,changes}=M.project(s,'pantry');
+ assert.match(changes[0],/novo acesso/);
+ const [lamp]=after.village.home.items;
+ assert.equal(lamp.c,2);assert.equal(lamp.r,7);assert.notEqual(lamp.use,0);
+ assert.ok(lamp.on);assert.ok(C.valid(after.village));
 });
 test('mesa requer assento adjacente e usa o consumo da mochila antes da cozinha',()=>{
  const s=start(),h=s.village.home,food='item_consumable_food_bread';

@@ -9,3 +9,9 @@
  .cabana-planta {position:static;margin-bottom:10px}
  #panelBody .cabana-planta canvas {width:auto !important;max-height:28vh !important}
 }
+.cabana-comparar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.cabana-comparar figure {display:flex;flex-direction:column;align-items:center;justify-content:space-between;margin:0;padding:8px;background:#291920;border:2px solid #a47246;color:#ffe4ad;text-align:center}
+#panelBody .cabana-comparar canvas {width:auto;max-width:100%;height:auto;max-height:29vh;margin-top:8px;image-rendering:pixelated}
+#panelBody[data-area="cabPlan"] {line-height:1.45}
+#panelBody[data-area="cabPlan"] li {color:#ffcf80}
+#panelBody #cab-confirm {margin:6px 8px 6px 0;background:#244e40}

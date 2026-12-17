@@ -936,7 +936,42 @@
     }
     host.append(list);
   }
+  let pendingProject;
+  function showProject(a){
+    pendingProject=a;
+    open('cabPlan',area);
+  }
+  function projectPanel(body){
+    const a=pendingProject,id=a.id.split(':').at(-1);
+    const {after,changes}=MobiliaCabana.project(s,id);
+    $('panelTitle').textContent='Prévia da obra';
+    const plans=node('div',null,'cabana-comparar');
+    for(const [state,title] of [[s,'Térreo atual'],[after,'Após a obra']]){
+      const g=PlantaCabana.grade(state),frame=node('figure'),canvas=node('canvas');
+      const caption=title+' · '+g.w+' × '+g.h;
+      canvas.setAttribute('aria-label',caption);
+      MobiliaCabana.preview(state,canvas,true);
+      frame.append(node('figcaption',caption),canvas);
+      plans.append(frame);
+    }
+    body.append(node('strong',a.label),node('p',a.detail),plans,
+      node('p','◆ Ponto de uso     ·     Verde indica passagens e postos reservados.'));
+    if(changes.length){
+      const list=node('ul');
+      for(const line of changes)list.append(node('li',line));
+      body.append(node('strong','Ajustes necessários'),list);
+    }else body.append(node('strong','Todos os móveis mantêm a posição relativa e o acesso.'));
+    body.append(node('p','Se você mudar a mobília durante a obra, a planta será recalculada na entrega.'));
+    const confirm=button('Confirmar obra',()=>{
+      if(!confirm.isConnected||area!=='cabPlan')return;
+      back();run(a.id);
+    });
+    confirm.id='cab-confirm';
+    const cancel=button('Cancelar',back);cancel.id='cab-cancel';
+    body.append(confirm,cancel);
+  }
   function actionPanel(body){
+    if(area==='cabPlan'){projectPanel(body);return;}
     const modo={cabEdit:'edit',cabBuy:'buy',cabCraft:'craft',cabWardrobe:'wardrobe'}[area];
     if(modo){painelMobilia(body,modo);return;}
     const cabana=s.village?.cabana;
@@ -1142,6 +1177,7 @@
             const reply=['residents','visitors'].includes(area)&&a.id.includes(':say:');
             const shop=dialogue&&a.id.endsWith(':selectshop'),talk=dialogue&&a.id.endsWith(':talk');
             const control=button(a.label,()=>{
+              if(!cabana?.legacy&&a.id.startsWith('v:home:build:')){showProject(a);return;}
               if(!a.id.startsWith('av:repairSet:')){run(a.id);return;}
               const confirm=button(bagText('Confirmar reparo do conjunto','Confirm set repair'),()=>run(a.id),a.detail);
               const cancel=button(bagText('Cancelar','Cancel'),()=>{
@@ -1398,7 +1434,8 @@
     for(const id of Object.keys(Aldeia.blueprint).sort((a,b)=>order(a)-order(b))){
       const b=Aldeia.blueprint[id],a=active.get(id),building=job?.id===id;
       const [place,tools,color]=ObrasRurais.plans[id];
-      const card=a?button(a.label,()=>run(a.id),'',a.disabled):node('article',b.name);
+      const preview=!v.cabana?.legacy&&['expansion','kitchen','pantry'].includes(id);
+      const card=a?button(a.label,()=>preview?showProject(a):run(a.id),'',a.disabled):node('article',b.name);
       if(a?.disabled)card.querySelector('small')?.remove();
       card.classList.add('farm-project',building?'working':!a?'finished':a.disabled?'locked':'available');
       card.dataset.project=id;
@@ -1418,7 +1455,7 @@
         card.append(node('small',(id==='cheese'?'Leite de primeira':'Uvas comuns')+' · '+input+' → '+output+' ouro em '+days+(days===1?' noite':' noites'),'farm-value'));
         if(a)card.append(node('small',batches+' lotes cobrem o ouro da obra com insumos próprios.'));
       }
-      if(a&&!job)card.append(node('span',a.disabled||'Contratar obra','farm-reason'));
+      if(a&&!job)card.append(node('span',a.disabled||(preview?'Ver prévia da obra':'Contratar obra'),'farm-reason'));
       if(a&&a.disabled)card.setAttribute('aria-disabled','true');
       cards.append(card);
     }

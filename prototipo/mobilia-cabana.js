@@ -88,21 +88,50 @@
      return {draft,point};
    }
  }
- function restore(s){
+ // A porta ancora o piso. Cabeceiras, quadros e armários acompanham a parede norte.
+ function* candidates(g,o,atOrigin){
+   const wall=['art','wardrobe'].includes(o.kind)||o.kind==='bed'&&!o.r;
+   const [w,h]=size(o),spots=[];
+   if(atOrigin)spots.push(o);
+   else{
+     for(let r=0;r<=(wall?0:g.h-h);r++)for(let c=0;c<=g.w-w;c++)
+       if(c!==o.c||r!==o.r)spots.push({...o,c,r});
+     const distance=p=>Math.abs(p.c-o.c)+Math.abs(p.r-o.r);
+     spots.sort((a,b)=>distance(a)-distance(b));
+   }
+   for(const spot of spots){
+     yield spot;
+     if(spot.use!=null)for(let use=0;use<2*(w+h);use++)
+       if(use!==spot.use)yield {...spot,use};
+   }
+ }
+ function restore(s,changes=[]){
    const v=s.village,h=v.home,b=v.cabana;
    if(!b||b.legacy)return;
    let g=grid(s);if(!g)return;
    const [x,y]=g.door;
    const mudou=b.anchor&&(b.anchor[0]!==x||b.anchor[1]!==y);
+   const shift=o=>({...o,c:o.c+x-b.anchor[0],r:['art','wardrobe'].includes(o.kind)||o.kind==='bed'&&!o.r?0:o.r+y-b.anchor[1]});
+   const report=(o,p)=>{
+     const name=o.kind==='bed'&&!b.restaurada?'Cama velha':catalog[o.kind][0];
+     if(!p)changes.push(name+' → depósito');
+     else{
+       const moved=o.c!==p.c||o.r!==p.r,access=o.use!==p.use;
+       if(moved||access)changes.push(name+' → coluna '+(p.c+1)+', linha '+(p.r+1)+(access?' · novo acesso':''));
+     }
+   };
    if(mudou&&b.bedPlace){
-     const p=b.bedPlace;
-     const next={...p,c:p.c+x-b.anchor[0],r:p.r===0?0:p.r+y-b.anchor[1]};
+     const next=shift({kind:'bed',...b.bedPlace});
      delete b.bedPlace;
      const base=grid(s);
-     for(const candidate of [next,p]){
-       if(check(planta().comCama(base,candidate),[])){b.bedPlace=candidate;break;}
+     bedSearch:for(const here of [true,false])for(const candidate of candidates(base,next,here)){
+       if(check(planta().comCama(base,candidate),[])){
+         const {c,r,use}=candidate;
+         b.bedPlace={c,r,use};break bedSearch;
+       }
      }
      g=grid(s);
+     report(next,g.leito);
    }
    const instalar=g.stove&&!b.fogao;
    if(instalar&&s.scene==='farm'&&v.farmHouseDoor&&s.x*1500>=g.x+g.stove[0]*16-4&&
@@ -111,17 +140,34 @@
    }
    if(instalar)b.fogao=true;
    if(mudou||instalar&&!check(g,ground(h))){
-     const kept=[];let count=0;
-     for(const o of h.items){
-       if(o.room!=='ground'){kept.push(o);continue;}
-       const next=!mudou?o:{...o,c:o.c+x-b.anchor[0],r:['art','wardrobe'].includes(o.kind)?0:o.r+y-b.anchor[1]};
-       if(check(g,[...ground({items:kept}),next]))kept.push(next);
-       else{h.stock[o.kind]=(h.stock[o.kind]||0)+1;count++;}
-     }
-     h.items=kept;h.revision++;drafts.delete(s);
-     if(count)b.aviso='Obra concluída · móveis devolvidos ao depósito: '+count;
+     const proposed=h.items.map(o=>mudou&&o.room==='ground'?shift(o):o);
+     const kept=proposed.map(o=>o.room==='ground'?null:o);
+     const fits=(i,o)=>{
+       kept[i]=o;
+       if(check(g,kept.filter(p=>p?.room==='ground')))return true;
+       kept[i]=null;return false;
+     };
+     // Reservar primeiro as posições válidas, inclusive os acessos escolhidos.
+     proposed.forEach((o,i)=>{if(!kept[i])fits(i,o);});
+     if(mudou)for(const here of [true,false])proposed.forEach((o,i)=>{
+       if(!kept[i])for(const p of candidates(g,o,here))if(fits(i,p))break;
+     });
+     proposed.forEach((o,i)=>{
+       if(!kept[i])h.stock[o.kind]=(h.stock[o.kind]||0)+1;
+       report(o,kept[i]);
+     });
+     h.items=kept.filter(Boolean);h.revision++;drafts.delete(s);
+     if(changes.length)b.aviso='Obra concluída · '+changes.join(' · ');
    }
    b.anchor=[x,y];
+ }
+ function project(s,id){
+   const v=s.village,h=v.home,changes=[];
+   const village={...v,homesBuilt:[...v.homesBuilt,id],cabana:{...v.cabana},
+     home:{...h,items:h.items.slice(),stock:{...h.stock}}};
+   const after={...s,village};
+   restore(after,changes);
+   return {after,changes};
  }
  function valid(v){
    const b=v.cabana,h=v.home;
@@ -288,9 +334,9 @@
    d.r=Math.max(0,Math.min(g.h-h,Math.floor((e.clientY-rect.top)*g.h/rect.height)));
    return true;
  }
- function preview(s,canvas){
+ function preview(s,canvas,building=false){
    const g=grid(s);if(!g)return;
-   const z=40,d=drafts.get(s);
+   const z=40,d=!building&&drafts.get(s);
    canvas.width=g.w*z;canvas.height=g.h*z;
    const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
    ctx.fillStyle='#39232a';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -312,12 +358,13 @@
      else art(ctx,s,o,false);
      ctx.restore();
    }
-   if(next?.point){
-     const [c,r]=next.point;
+   const points=building?[g.bed,...check(g,ground(s.village.home)).targets.values()]:next?.point?[next.point]:[];
+   for(const [c,r] of points){
      ctx.save();ctx.translate((c+.5)*z,(r+.5)*z);ctx.rotate(Math.PI/4);
      ctx.fillStyle='#382318';ctx.fillRect(-10,-10,20,20);
      ctx.fillStyle='#ffe291';ctx.fillRect(-8,-8,16,16);ctx.restore();
    }
+   if(building)return;
    const x=s.x*1500-g.x,y=s.y*1000-g.y;
    ctx.fillStyle='#fff7bf';ctx.beginPath();ctx.arc(x/g.step*z,y/g.step*z,4,0,Math.PI*2);ctx.fill();
  }
@@ -416,6 +463,6 @@
      }});
    }
  }
- const api={actions,preview,miniatura,apontar,alvo,alvos,atores,bloqueado,hasChest,hasTable,toggle,valid,restore,check};
+ const api={actions,preview,project,miniatura,apontar,alvo,alvos,atores,bloqueado,hasChest,hasTable,toggle,valid,restore,check};
  globalThis.MobiliaCabana=api;if(typeof module!=='undefined')module.exports=api;
 })();

@@ -538,6 +538,7 @@ async function main(){
   if(process.env.PROTO_FILME_SOM)return require('./filme-som.cjs')({evaluate,press,click,until,assert,errors,c,base,walk,sleep,viewport});
   if(process.env.PROTO_SOM_VAALARA)return require('./som-navegador.cjs')({evaluate,press,click,until,assert,errors,c,base});
   if(process.env.PROTO_VIGIAS)return require('./vigias-cidade.cjs')({c,load,evaluate,viewport,click,label,until,capture,press,sleep,assert,errors});
+  if(process.env.PROTO_MOVEIS)return require('./moveis-tres.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors});
   if(process.env.PROTO_COZINHA_CABANA)return require('./cozinha-cabana.cjs')({c,load,viewport,evaluate,sleep,until,assert,errors,out,fs,path});
   if(process.env.PROTO_CABANA)return require('./cabana-navegador.cjs')({c,load,viewport,evaluate,press,click,label,until,capture,errors,sleep,walk});
   if(process.env.PROTO_GRIMORIO)return require('./grimorio-navegador.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});

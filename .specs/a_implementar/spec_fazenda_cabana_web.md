@@ -2,6 +2,12 @@
 
 **Aprovada pelo jogador em 16/12/2026.** Escopo integral do [refinamento](../../docs/refinements/a_implementar/ref_fazenda_cabana_e_mobilia_web_v1.md), inclusive tabelas de preço, utilidade, prazo, migração e testes. Sala incluída no terreno. Forno opcional. Somente prototipo/ e seus testes, sem Unity.
 
+## Revisão aprovada em 16/12/2026 · prévia das ampliações
+
+Nas obras do térreo, preservar móveis e acessos pelas âncoras da porta e da parede. Resolver conflitos primeiro pelo acesso e depois por uma posição próxima livre. Usar o depósito só se faltar espaço. Antes de cobrar, mostrar a planta prevista e as alterações, permitir cancelar e confirmar uma vez. Recalcular na entrega se o jogador editar a casa durante a obra. Validar nos três modos, com recarga e conflitos.
+
+**Evidência da prévia em 16/12/2026** · 1.380 testes Node passaram. Chromium em perfis descartáveis com `PROTO_MOVEIS=mouse|pad|touch` e `node prototipo/testes/navegador.cjs`. Repetir com `PROTO_CONFLITO_OBRA=1` para o baú sobre a entrada da despensa. Recursos, painel inicial, posição e dias de obra preparados por código. Edição, uso, cancelamento e confirmação pela interface. Teclado e mouse, controle emulado e toque emulado passaram nas sete obras com comparação da planta prevista e entregue, recarga e uso da mobília. O baú foi realocado uma célula e pôde ser aberto após recarga. Nenhum erro registrado pelo runner. Aceitação em aparelhos físicos pendente.
+
 ## Revisão aprovada em 16/12/2026 · cozinha velha
 
 A cabana inicial e a sala ampliada têm fogão a lenha junto à parede de fundo. O jogador usa a mochila e a estação de cozinha existente para preparar pão, ovos, peixe grelhado e sopa de abóbora. A cozinha pronta substitui o fogão antigo, libera as demais receitas conforme os requisitos atuais e dá acesso à geladeira. Preservar cozinha urbana, campanhas legadas, custos, fila de preparo e prazos. Devolver ao depósito os móveis incompatíveis com o novo espaço. Validar alcance, bloqueio de receitas avançadas, entrega da obra e recarga.
