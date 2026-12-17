@@ -11,7 +11,7 @@ const exe = process.env.CHROME_PATH || [
 ].find(fs.existsSync);
 if (!exe) throw Error('Defina CHROME_PATH para um navegador Chromium.');
 const raiz=path.resolve(process.argv[2]), jogo=path.join(raiz,'index.html'),editor=path.join(raiz,'editor.html');
-const original=path.resolve(__dirname,'../../index.html');
+const original=process.env.VAALARA_REFERENCIA?path.resolve(process.env.VAALARA_REFERENCIA,'index.html'):path.resolve(__dirname,'../../index.html');
 const out=path.resolve(process.argv[3]||path.join(__dirname,'evidencia'));
 const {createHash}=require('node:crypto');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -45,7 +45,7 @@ proc.stdio[4].on('data',d => {
     const cb = waiting.get(id);
     if (cb) error ? cb.reject(Error(error.message)) : cb.resolve(result);
     if (method === 'Runtime.exceptionThrown')
-      errors.push(params.exceptionDetails.exception?.description || params.exceptionDetails.text);
+      errors.push([params.exceptionDetails.url,params.exceptionDetails.lineNumber,params.exceptionDetails.exception?.description || params.exceptionDetails.text].join(' '));
     if (method === 'Log.entryAdded' && params.entry.level === 'error')
       errors.push(params.entry.text+' '+(params.entry.url || ''));
     if (method === 'Runtime.consoleAPICalled' && params.type === 'error')
@@ -80,6 +80,35 @@ async function main() {
   session = (await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   for (const domain of ['Page','Runtime','Log']) await c(domain+'.enable');
   await c('Emulation.setDeviceMetricsOverride',{width:1360,height:900,deviceScaleFactor:1,mobile:false});
+  if(process.argv[4]){
+    const novo=path.resolve(process.argv[4],'index.html');
+    const abrir=async f=>{
+      const url=pathToFileURL(f).href;
+      await c('Page.navigate',{url});
+      for(let i=0;i<120;i++){if(await evaluate('location.href==='+JSON.stringify(url)+' && document.readyState==="complete"'))break;await sleep(70);}
+      await sleep(450);
+    };
+    for(const f of ['atlas-lunar','bestiario-iso','companheiros','giro-interiores','grimorio','previa-modular','propostas-13','protagonista','livre']){
+      await abrir(path.join(raiz,f+'.html'));
+      console.log(f,await evaluate('document.title'));
+    }
+    await abrir(jogo);
+    await evaluate('location.hash="gravacoes"');
+    await until('!!document.querySelector("dialog[open] > div")?.shadowRoot');
+    await abrir(novo);
+    assert.deepEqual(await evaluate('[document.querySelector("h1").textContent,Aldeia.label("fertilizer_improved"),Aldeia.label("item_autor_cedro"),CidadeComponentes.porId.get("poste-1").x,Estado.novo().village.buildingLevels.coop]'),['Vale dos Ventos','Adubo do vale','Cedro de Vaalara',106,1]);
+    await c('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+    await c('Emulation.setTouchEmulationEnabled',{enabled:true});
+    const pos=await evaluate('(()=>{const r=document.querySelector("#start").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
+    await c('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[pos]});
+    await c('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await until('!document.querySelector("#game").hidden && Estado.inspecionar().status==="pronto"');
+    await sleep(1500);
+    const shot=await c('Page.captureScreenshot',{format:'png'});
+    fs.writeFileSync(path.join(out,'derivado-mobile.png'),Buffer.from(shot.data,'base64'));
+    assert.deepEqual(errors,[]);
+    console.log('PASS páginas, gravações, derivação e toque emulado');return;
+  }
   await c('Page.addScriptToEvaluateOnNewDocument',{source:`
     Date.now=()=>1797465600000;
     crypto.getRandomValues=valores=>valores.fill(912375);
@@ -111,7 +140,7 @@ async function main() {
     return sha(bytes);
   }
   const clicar=seletor=>evaluate('document.querySelector('+JSON.stringify(seletor)+').click()');
-  const resultado={};
+  const resultado={base:JSON.parse(fs.readFileSync(path.join(raiz,'projeto.json'),'utf8')).base};
   for(const [tipo,file] of [['original',original],['nativo',jogo]]){
     await ir(file);
     await until('document.querySelector("#start")?.offsetWidth>0');
@@ -148,7 +177,7 @@ async function main() {
   fs.writeFileSync(path.join(out,'comparacao.json'),JSON.stringify(resultado,null,2));
   console.log('Imagens diferentes',resultado.diferencas);
   assert.deepEqual(Object.keys(ref.estado).filter(k=>atual.estado[k]!==ref.estado[k]),[]);assert.equal(atual.inicial,ref.inicial);
-  assert.deepEqual(atual.salvar,ref.salvar);
+  assert.deepEqual(atual.salvar,[]);assert.deepEqual(resultado.diferencas,[]);
   await ir(editor);
   await until('document.getElementById("titulo")?.value');
   await print('editor');
@@ -158,9 +187,13 @@ async function main() {
   await campo('[data-dados=registro]','fertilizer_improved');
   await campo('[data-dados=name]','Adubo do vale');
   await print('dados');
+  await campo('[data-dados=codigo]','do_vale');
+  await clicar('[data-dados=duplicar]');
+  await clicar('#desfazer');await clicar('#refazer');
   await clicar('#testar');
   await until('typeof Vaalara!=="undefined" && Vaalara.teste && document.querySelector("#start")?.offsetWidth>0');
   assert.deepEqual(await evaluate('[document.querySelector("h1").textContent,Aldeia.label("fertilizer_improved")]'),['Vale dos Ventos','Adubo do vale']);
+  assert.ok(await evaluate('AldeiaDados.items.item_autor_do_vale'));
   await clicar('#start');await until('!document.querySelector("#game").hidden');
   await ir(jogo);
   assert.notEqual(await evaluate('Aldeia.label("fertilizer_improved")'),'Adubo do vale');

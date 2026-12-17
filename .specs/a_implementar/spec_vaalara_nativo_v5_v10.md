@@ -14,3 +14,16 @@ O adaptador v4 resume missões e refaz mapas. O Clássico copia scripts com alte
 
 ## 23. Verificação
 Executar node --test nos módulos, testes existentes relevantes e Chrome. Falha de contrato ou divergência bloqueia alegação de paridade. Registrar métricas, comandos e riscos, sem declarar teste de hardware ou homologação humana.
+
+## 24. Encerramento técnico da entrega web
+
+A verificação de aceitação conjunta compara a campanha de referência e o pacote por inventário, estados e capturas, testa autoria, recuperação, junção e publicação e conserva falhas da regressão. Evidência em prototipo/engine/nativo/evidencia/RELATORIO.md e instruções em prototipo/engine/nativo/README.md. Distribuição local em C:/Users/Rafa/.codex/visualizations/2026/12/17/01a28201-bb07-7cf2-a1f3-63b1ca0d1d6f/Vaalara-10-Campanha.zip. A ferramenta de colaboração continua inativa.
+
+- node --test *.test.cjs no diretório nativo aprovou 25 de 25. Chrome passou na comparação de 41 cenários e cinco imagens, no editor de 31 áreas, na derivação e nas telas auxiliares. A verificação do ZIP validou 1.778 arquivos.
+- node paridade.cjs e a repetição das suítes com falhas após suprir as fichas de inimigos retornaram 1. Houve 1.495 aprovações em 1.507 de ambos os lados, 12 falhas coincidentes e nenhuma divergência nas 247 suítes. Os testes cobrem uma revisão congelada do protótipo.
+- Promoção NO. Entrega web com validação parcial, sem atestar equivalência total, aceitação humana ou migração. Falhas herdadas, aparelho físico, controle, áudio, outros percursos e integração completa da Unity continuam sem aprovação. A ponte leu dados sem alterar Assets.
+
+Unity validation: NOT RUN
+Reason: entrega web e ponte de leitura, sem instalação no projeto Unity
+Command attempted: nenhum comando do Unity Editor. Comparação de dados via node ponte-unity.cjs
+Residual risk: Unity compile not validated locally

@@ -1,0 +1,7 @@
+---
+name: vaalara-projeto-nativo
+description: Fluxo opcional para editar uma campanha nativa já empacotada com o Estúdio 10.
+---
+
+Não está instalado. Use somente com autorização para adotar o fluxo.
+Leia guia.md e colaboracao.md na distribuição. No diretório da distribuição rode node publicar.cjs verificar. Preserve um ancestral de projeto.json. Não edite os JS gerados. Consulte a lista de módulos e o catálogo. Faça uma alteração isolada e exporte JSON ou use um arquivo de alterações do mesmo esquema. Valide com node publicar.cjs validar arquivo.json. Em caso de conflito, preserve as entradas e resolva explicitamente. Teste o projeto no navegador em perfil separado e registre evidência. Não modifique o protótipo, saves reais, roteamento ou outras sessões.

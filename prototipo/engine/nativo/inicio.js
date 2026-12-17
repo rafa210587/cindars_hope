@@ -24,6 +24,8 @@
   });
   if(p.titulo!=='Cindar’s Hope'&&document.querySelector('#start')){
     document.title=p.titulo;
+    const marca=document.getElementById('brand');
+    if(marca?.lastChild?.nodeType===3)marca.lastChild.textContent=' '+p.titulo;
     document.querySelector('h1').textContent=p.titulo;
   }
 })();
