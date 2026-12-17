@@ -6,6 +6,7 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
  await until('base.naturalWidth>0');
  if(process.env.PROTO_GALERIA_TECNICAS){
    await viewport(1120,1000);
+   await evaluate("document.documentElement.style.overflow='hidden';true");
    await evaluate(`(()=>{
      const sheet=document.createElement('canvas');sheet.width=1120;sheet.height=1000;
      sheet.style.cssText='position:fixed;top:0;left:0;z-index:10000';document.body.append(sheet);
@@ -20,7 +21,7 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
      sheet.id='finais';return true;
    })()`);
    await capture('patentes-finais','png');
-   await evaluate("document.getElementById('finais').remove();t=0;n=3;render();compare(2);playing=false;age=1330;paint();true");
+   await evaluate("document.documentElement.style.overflow='';document.getElementById('finais').remove();t=0;n=3;render();compare(2);playing=false;age=1330;paint();true");
    await viewport(1440,960);
    await capture('guarda-travessia','png');
  }

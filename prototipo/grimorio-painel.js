@@ -398,7 +398,6 @@ function paint(){
  const targets=chain?[[dist-24,0],[dist+23,-62],[dist+70,0],[dist+23,62]]
    .slice(0,d.id==='M10'?4:3).map(([u,v])=>loc(u,v)):self&&d.damage?[loc(52,-30),loc(-52,30)]:t===0&&n===11?[loc(87,(c*s>0?-1:1)*60)]:t===1&&n===20?[-2,-1,0,1,2].map(j=>loc(dist-23*Math.abs(j),j*40)):multi?(t===1&&[8,21].includes(n)?[loc(66,-18),loc(109),loc(153,18)]:[loc(dist-26,-47),[x,y],loc(dist-24,47)]):[[x,y]];
  const show=(d.damage||(!self&&!(t===4&&[5,21].includes(n))&&!(t===3&&[11,15,16,24].includes(n))&&!(t===2&&[14,16,23].includes(n))));
- if(t===3&&n===24)for(let j=1;j<11*ease(time-.48);j++){let [u,v]=loc(j*12,j%2?10:-10);halo(gold,u,v,17);spark(gold,u,v,4)}
  if(passive){ if(t===3){let cc=({12:blue,14:fire,17:acid,7:gold,4:fire})[n]||green;for(let j=0;j<5;j++){let [u,v]=loc(43+j*12,j%2?12:-12);oval(cc+'77',u,v,12,6);spark(cc,u,v-8*sin(time*5+j),2)}}}
  const action=t===0?([3,7,8,14,19,23,24].includes(n)?'guard':[9,10,13,16].includes(n)?'heavy':n===12?'dodge':'light'):t===1?(n===1||passive?'aim':'shot'):t===3&&[7,11,19].includes(n)?'dodge':t===3&&n===4?'guard':t===4&&n===2?'draw':'idle';
  let hand;

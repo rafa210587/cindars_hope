@@ -16,7 +16,7 @@ const names={15:'Soldados orcs',25:'Arqueiros de espinhos',30:'Colosso Trava-Gel
 let sub=`[Script Info]
 ScriptType: v4.00+
 PlayResX: 1280
-PlayResY: ${['restantes','impactos'].includes(take)?782:720}
+PlayResY: ${['restantes','impactos','finais'].includes(take)?782:720}
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
 Style: Title,Georgia,28,&H00CEEBFF,&H00000000,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,4,0,0,0,1
@@ -28,7 +28,7 @@ function time(ms){const t=Math.max(0,Math.round((ms-start)/10));return '0:'+Stri
 function line(from,to,x,txt,style='Label'){
  sub+='Dialogue: 0,'+time(from)+','+time(to)+','+style+',,0,0,0,,{\\pos('+x+',30)}'+txt+'\n';
 }
-const review=take==='restantes'||take==='impactos';
+const review=take==='restantes'||take==='impactos'||take==='finais';
 if(review){
  const groups=['Corpo a corpo','Arco','Magia','Sobrevivência','Ofício'];
  for(const [i,[ms,name]] of data.frames.slice(0,-1).entries()){
@@ -36,7 +36,7 @@ if(review){
   const until=data.frames[i+1][0];
   line(ms,until,34,String(i+1).padStart(2,'0')+' / '+(data.frames.length-1)+'    ·    '+groups[d.k]);
   line(ms,until,440,name,'Title');
-  line(ms,until,1160,d.id);
+  line(ms,until,1070,take==='finais'?'Patente  '+'I'.repeat(data.frames[i][3]):d.id);
  }
 }
 for(const [i,r] of data.results.entries()){

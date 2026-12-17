@@ -151,7 +151,7 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
     return;
   }
   if(process.env.PROTO_FLUIDEZ==='avanco')return await require('./avanco-fraquezas.cjs').film({evaluate,scene,sleep,dir});
-  if(['poderes','escolas','restantes','impactos'].includes(process.env.PROTO_FLUIDEZ)){
+  if(['poderes','escolas','restantes','impactos','finais'].includes(process.env.PROTO_FLUIDEZ)){
     await evaluate(`(()=>{
       const s=Estado.novo();Aventura.preset(s,'av-bioma-0');
       const a=s.adv,f=a.visited[a.run+'-'+a.floor];
@@ -172,21 +172,28 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
     const frames=[],results=[];
     const escolas='M10 M08 M06 M20 M15 M21 C06 C10 C21 C24 D16 D21 D23 D10 S08 S20 S24 O05 O08 O23 O21 O24'.split(' ');
     const restantes=process.env.PROTO_FLUIDEZ==='restantes';
-    const playlist=process.env.PROTO_FLUIDEZ==='impactos'?
+    const finais=process.env.PROTO_FLUIDEZ==='finais';
+    const playlist=finais?['C24','D24','S24','O24','M24'].flatMap(id=>[1,2,3].map(rank=>[id,id==='M24'?3100+rank*2000:id==='D24'?2140:1850,rank])):
+      process.env.PROTO_FLUIDEZ==='impactos'?
       'M24 M23 M11 C10 C13 C20 O03 O18 O20 O21'.split(' ').map(id=>[id,({M24:7200,M11:6100,C20:1950,O18:1900,O20:2600,O21:2050})[id]||1550]):
       restantes?
       (await evaluate('Object.values(Grimorio.actions).map(d=>d.id)')).filter(id=>!escolas.includes(id))
         .map(id=>[id,({M24:7100,M11:6100,M18:2600,C20:1950,S21:2250,D24:1900,O18:1900,O20:2600})[id]||1450]):
       process.env.PROTO_FLUIDEZ==='escolas'?escolas.map(id=>[id,({M21:2400,D10:3300,O21:2050})[id]||1500]):
       [['M10',1500],['M18',3200],['M05',1500],['M03',1550],['M23',1700],['M24',5700],['D10',3000],['C05',1500]];
-    for(const [id,wait] of playlist){
+    for(const [id,wait,rank=2] of playlist){
       const row=await evaluate(`(()=>{
         const s=live,a=s.adv,d=Grimorio.catalog['${id}'],f=a.visited[a.run+'-'+a.floor];
-        if(${restantes||process.env.PROTO_FLUIDEZ==='impactos'}){
+        if(${finais||restantes||process.env.PROTO_FLUIDEZ==='impactos'}){
           window.posTeste??={x:s.x,y:s.y};
           Object.assign(s,window.posTeste);
           s.hp=d.id==='S18'?1:65;
           a.cooldowns={};a.grimReady=0;
+          if(${finais}){
+            delete a.grimRescue;delete a.grimForgeDay;
+            a.vowUntil=0;a.rescueUntil=0;a.retreatUntil=0;
+            for(const e of f.enemies)e.hp=e.maxHp=3000;
+          }
         }
         const gear=['weapon_sword_iron','weapon_bow_basic','weapon_staff_apprentice','weapon_sword_iron','weapon_hammer_iron'][d.k];
         if(Grimorio.supplies[d.id])s.bag[Grimorio.supplies[d.id]]=2;
@@ -196,13 +203,13 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
             [[39,0],[-32,-23],[0,44],[150,49]]:[[d.k?114:34,0],[164,-38],[205,15],[150,49]])[j];
           Object.assign(e,{x:s.x+dx/3072,y:s.y+dy/2048,stun:a.clock+30,distracted:a.clock+30,next:a.clock+30});
         }
-        s.mana=100;s.energy=100;a.heading='right';a.ranks[d.storage]=2;
+        s.mana=100;s.energy=100;a.heading='right';a.ranks[d.storage]=${rank};
         a.slots[0]=d.action;a.target=f.enemies[0].id;
         const t=Date.now()-epoch,msg=Aventura.act(s,'av:slot:0');
         return [t,d.name,msg];
       })()`);
       if(row[1]!==row[2])throw Error(id+' '+row[2]);
-      console.log(id,row);frames.push(row);
+      if(finais)row.push(rank);console.log(id,row);frames.push(row);
       await sleep(wait);
     }
     frames.push([await evaluate('Date.now()-epoch')]);

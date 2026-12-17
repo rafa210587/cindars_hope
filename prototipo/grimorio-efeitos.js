@@ -971,10 +971,10 @@ function impactArt(ctx,d,ev,age,W,H){
      const rise=ease((p-.12)*3.6);
      for(let j=1-rank;j<rank;j++){
        const theta=-PI/2+j*.49;
-       const at=(l,w=0)=>[x+cos(theta)*l-sin(theta)*w,y-24+sin(theta)*l+cos(theta)*w];
-       const tip=26+rise*(21+rank*4);
+       const at=(l,w=0)=>[x+cos(theta)*l-sin(theta)*w,y-37+sin(theta)*l+cos(theta)*w];
+       const tip=35+rise*(11+rank*3);
        ctx.save();ctx.globalAlpha*=rise;
-       line(wood,...at(tip-33),...at(tip-20),4);
+       line(wood,...at(tip-31),...at(tip-20),4);
        line(gold,...at(tip-22,-7),...at(tip-22,7),3);
        ribbon(box,t=>at(tip-21+t*23),8,['#73312e','#ff7026',gold,'#fffbc5'],22);
        ctx.restore();

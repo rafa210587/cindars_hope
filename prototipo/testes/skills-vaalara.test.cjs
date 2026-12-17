@@ -84,6 +84,22 @@ test('cerco vem de fora da câmera e usa o destino de cada pulso',()=>{
   }
 });
 
+test('cada poder final ganha desenho próprio por patente com raio e pulso fixos',()=>{
+  const finals=Object.values(book.actions).filter(d=>d.tier===6);
+  assert.equal(finals.length,5);
+  for(const d of finals){
+    const signatures=new Set();
+    for(let rank=1;rank<=3;rank++){
+      const ev={kind:'grimPulse',rank,code:d.id,radius:37,step:0};
+      // Depois da faísca inicial, para exigir diferenças na silhueta da técnica.
+      const age=d.id==='M24'?165:d.id==='D24'?230:520;
+      signatures.add(JSON.stringify(sample(d.id,age,ev)));
+      assert.deepEqual(sample(d.id,1151,ev),[]);
+    }
+    assert.equal(signatures.size,3,d.id);
+  }
+});
+
 test('leque acompanha a mira nos dois lados e não emite após o contato',()=>{
   for(const dir of [1,-1]){
     const tips=sample('D05',350,{tx:.5+dir*.03}).filter(m=>m[0]==='fillRect');
