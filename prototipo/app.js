@@ -11,10 +11,6 @@
     skills:'Habilidades',bestiary:'Bestiário',interior:'Interior',menu:'Jogo pausado',controls:'Controles',
     jump:'Escolher jornada',notes:'Anotações',reference:'Comparar com o jogo',animation:'Comparar animações',powers:'Golpes e poderes',history:'Diário da campanha',
     reset:'Iniciar nova campanha',travel:'Mapa de viagem',doors:'Distritos e endereços',visitors:'Visitas na fazenda',system:'Som e tela',intro:'A chegada',catalog:'Catálogos do jogo',marks:'Marcas dos deuses'};
-  const prologo=['A estrada terminou aqui. Depois de dias de viagem, você chega a uma fazenda esquecida nos arredores de Cindar’s Hope.',
-    'O antigo dono se foi e deixou a terra para você. Os campos estão secos, mas a fonte que dorme sob o solo ainda guarda um propósito.',
-    'Dizem que a cidade vive em torno de um templo antigo, e que Corvus, o guardião, espera por alguém há muito tempo.',
-    'Por ora, descanse. Amanhã o trabalho começa. Talvez uma carta deixada na sua cama tenha as primeiras respostas.'];
   const routes={farm:['plots','animals','water','farmhouse','greenhouse','chest','workshop','bed','shipping','forest','buildings','shrine','visitors','companions'],
     town:['market','tavern','residents','services','quests','companions','shrine','doors'],interior:['interior'],
     cave:['battle','mine','descent','ascent','corpse']};
@@ -366,12 +362,17 @@
       const slot=preparedAction?(s.adv.slots.indexOf(preparedAction)>=0?s.adv.slots.indexOf(preparedAction):Math.max(0,s.adv.slots.findIndex(value=>!value))):0;
       const target=preparedAction?document.querySelector('#prepared-slot-'+slot):document.querySelector('#prepared-spell');
       target?.focus({preventScroll:true});preparedAction='';
-    }else $('close').focus({preventScroll:true});
+    }else if(id==='intro')$('panelBody').querySelector('.arrival-next').focus({preventScroll:true});
+    else $('close').focus({preventScroll:true});
   }
   function back(){
     if(area==='decor'||area==='move')GestaoFazenda.get(area).cancel?.(s);
     if(area==='bagDiscard'){Mochila.cancelDiscard(s);bagDiscard=null;}
-    if(area==='intro'){s.intro=-1;persist();}
+    if(area==='intro'){
+      s.intro=-1;persist();
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        $('game').animate([{opacity:0},{opacity:1}],{duration:850,easing:'ease-out'});
+    }
     if(playing&&s.adv?.dead){open('corpse');return;}
     const previous=trail.pop();
     if(!previous){close();return;}
@@ -1169,7 +1170,10 @@
           else MoveisVale.unit(ctx,'domestic',s);
           row.append(icon,document.createTextNode(table?VidaDomestica.tableHint(s,acts.length):info[0]));
           body.append(row);info=[];
-        }else if(area==='residents'&&physicalStation.id?.startsWith('npc:'))acts=acts.filter(a=>!a.id.startsWith('v:residents:choose:'));
+        }else if(conversation()){
+          // A estação identifica a pessoa. Cada resposta tem seu próprio ID de ação.
+          acts=acts.filter(a=>!a.id.startsWith('v:residents:choose:'));
+        }
         else if(physicalStation.id?.startsWith('anexo:')){
           if(g!==Aldeia)continue;
           const id=physicalStation.id.slice(6),post=physicalStation.posto;
@@ -1300,6 +1304,12 @@
           if(secondary.childElementCount){extra.append(secondary);list.append(extra);}
         }
         if(list.childElementCount)body.append(list);
+        if(dialogue&&conversation()&&info.length>2){
+          const notes=node('details',null,'talk-notes');
+          notes.append(node('summary',bagText('Rotina e amizade','Schedule and friendship')));
+          for(const line of info.slice(2))notes.append(node('p',line,'talk-extra'));
+          body.append(notes);
+        }
       }
     }
     if(area==='shrine')sourceBook(body);
@@ -1625,7 +1635,7 @@
     card.append(title,bond);
     if(head.includes('Aniversário'))card.append(node('p',bagText('Aniversário hoje','Birthday today'),'talk-birthday'));
     if(info[1])card.append(node('blockquote',info[1],'talk-line'));
-    for(const line of info.slice(2))card.append(node('p',line,'talk-extra'));
+    if(!conversation())for(const line of info.slice(2))card.append(node('p',line,'talk-extra'));
     stage.append(card);body.append(stage);return true;
   }
   function partySpecialty(gear){
@@ -2725,7 +2735,7 @@
     $('shade').dataset.panel=area;
     $('shade').classList.toggle('near-talk',!!conversation());
     $('shade').dataset.patron=area==='marks'&&s.scene==='cave'?Marcas.currentCaveMark(s)?.god||'':'';
-    $('shade').querySelector('.dialog').toggleAttribute('data-vale',!['character','skills','inventory'].includes(area));
+    $('shade').querySelector('.dialog').toggleAttribute('data-vale',!['intro','character','skills','inventory'].includes(area));
     const pages=[['inventory','Mochila','Backpack'],['character','Personagem','Character'],['skills','Talentos','Talents']];
     if(pages.some(([id])=>id===area)){
       const rail=node('nav',null,'folio-tabs');rail.setAttribute('aria-label',bagText('Páginas do personagem','Character pages'));
@@ -2751,8 +2761,10 @@
     if(area==='skills')$('panelTag').textContent='Alihana · Senya · Nyx';
     if(area==='bagDiscard'){bagDiscardPanel(body);}
     else if(area==='intro'){
-      const p=node('p',prologo[s.intro], 'intro-text');body.append(p);
-      body.append(button(s.intro===3?'Chegar à fazenda':'Continuar',()=>{if(++s.intro>=prologo.length){s.intro=-1;close();}else refresh();persist();}),button('Pular introdução',back));
+      const stop=AberturaVaalara.mount(body,s.intro,{
+        text:bagText,save(index){s.intro=index;persist();},finish:back
+      });
+      releaseMovie=()=>{stop();releaseMovie=null;};
     }else if(area==='jump')jump(body);
     else if(area==='catalog')catalog(body);
     else if(area==='notes')notesPanel(body);

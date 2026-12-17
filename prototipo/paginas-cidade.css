@@ -125,7 +125,7 @@
  #shade[data-panel=calendar] .lunar-almanac li{border-radius:5px}
 }
 
-/* Conversa no mapa. A área livre acima da faixa recebe apenas caminhada. */
+/* Conversa no mapa. A área livre ao redor do painel recebe caminhada. */
 #shade.near-talk{align-items:end;justify-items:center;justify-content:center;padding:8px 10px max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent 60%,#0f0b164d);backdrop-filter:none}
 #shade.near-talk .dialog[data-vale]{width:min(750px,100%);max-height:47svh;min-height:0;height:auto;margin:0 auto;align-self:end}
 #shade.near-talk #panelBody{padding:0 0 7px;overflow-y:auto}
@@ -135,14 +135,43 @@
 #shade.near-talk #panelBody .talk-title h3{font-size:18px}
 #shade.near-talk #panelBody .talk-line{font-size:16px;padding:4px 8px;margin:0}
 #shade.near-talk #panelBody .talk-extra{font-size:13px;margin:0}
-#shade.near-talk #panelBody .talk-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px 8px 0}
+#shade.near-talk #panelBody .action-list.talk-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px 8px 0;margin:0}
+#shade.near-talk #panelBody .action-list.talk-options:has(>.talk-bye:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+#shade.near-talk #panelBody .talk-notes{padding:0 12px;color:#ecc99a;font:14px/1.35 var(--serif)}
+#shade.near-talk #panelBody .talk-notes summary{cursor:pointer;padding:7px 0}
 #shade.near-talk #panelBody .talk-options :is(button,summary){min-height:40px;font-size:14px;padding:5px}
+#shade.near-talk #panelBody .talk-options button.blocked{background:#211c2e;color:#dacbc5;border:1px solid #715776;box-shadow:none}
+#shade.near-talk #panelBody .talk-options button.blocked small{color:#d7c4c9}
+#shade.near-talk #panelBody .talk-options .talk-gifts summary{padding-inline:20px}
 #shade.near-talk #panelBody .talk-options>.talk-bye:last-child{grid-column:auto}
 #shade.near-talk #close{right:4px;top:4px;width:42px;height:42px}
 @media(max-width:600px){
- #shade.near-talk #panelBody .talk-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #shade.near-talk #panelBody .action-list.talk-options,
+ #shade.near-talk #panelBody .action-list.talk-options:has(>.talk-bye:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
  #shade.near-talk #panelBody .talk-face{align-self:center}
  #shade.near-talk #panelBody .talk-options :is(button,summary){min-height:44px}
  #shade.near-talk #panelBody .talk-card{margin-right:3px;padding:6px}
  #shade.near-talk #panelBody .talk-title{padding-right:38px}
+}
+@media(min-width:1024px) and (min-height:560px){
+ #shade.near-talk{
+   justify-content:end;align-items:center;padding:0 max(16px,env(safe-area-inset-right)) 0 0;
+   background:linear-gradient(90deg,transparent 55%,#10091738);
+ }
+ #shade.near-talk .dialog[data-vale]{
+   align-self:center;width:min(40vw,510px);max-height:calc(100svh - 160px);margin:0;
+ }
+ #shade.near-talk #panelBody .talk-stage{grid-template-columns:25% minmax(0,1fr)}
+ #shade.near-talk #panelBody .talk-face{width:100%;height:clamp(125px,22svh,182px);object-fit:contain;object-position:center bottom}
+ #shade.near-talk #panelBody .talk-card{margin:8px 7px 8px 0;padding:10px}
+ #shade.near-talk #panelBody .talk-title{padding-right:36px}
+ #shade.near-talk #panelBody .talk-line{padding:6px;line-height:1.35}
+ #shade.near-talk #panelBody .action-list.talk-options,
+ #shade.near-talk #panelBody .action-list.talk-options:has(>.talk-bye:nth-child(4):last-child){
+   grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 9px 0;gap:7px;
+ }
+ #shade.near-talk #panelBody .action-list.talk-options>.talk-reply,
+ #shade.near-talk #panelBody .action-list.talk-options>.talk-bye:nth-child(odd){grid-column:1/-1}
+ #shade.near-talk #panelBody .talk-options :is(button,summary){min-height:44px}
+ #shade.near-talk #panelBody .talk-notes summary{padding:10px 0}
 }

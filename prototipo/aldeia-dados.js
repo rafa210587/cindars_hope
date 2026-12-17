@@ -361,7 +361,7 @@ globalThis.AldeiaDados = {
     "npc_liora": {"name":"Liora Canta-Rio","hello":"Algumas canções chegam antes de quem canta.","bye":"Que seu sono não minta.","shop":""},
     "npc_maelor": {"name":"Maelor Cinza","hello":"Você olha como quem ainda lembra de esquecer.","bye":"Guarde silêncio até ele servir.","shop":""},
     "npc_mara": {"name":"Mara Vellum","hello":"Nome, propriedade e intenção. Nessa ordem.","bye":"Leve isto a serio. A cidade sobrevive por acordos.","shop":"shop_mara"},
-    "npc_mella": {"name":"Mella Forno-Quente","hello":"Entra, entra! Acabou de sair do forno. Em Cindar's Hope ninguém sai","bye":"Não esquece de comer. Volta amanhã, tem fornada nova ao amanhecer.","shop":"shop_mella"},
+    "npc_mella": {"name":"Mella Forno-Quente","hello":"Entra, entra! Acabou de sair do forno. Em Cindar's Hope ninguém sai com fome.","bye":"Não esquece de comer. Volta amanhã, tem fornada nova ao amanhecer.","shop":"shop_mella"},
     "npc_mirela": {"name":"Mirela dos Laços","hello":"Esse bolso vai rasgar antes do meio-dia.","bye":"Volte com tecido ou necessidade.","shop":"shop_mirela"},
     "npc_nimble": {"name":"Nimble Galhobaixo","hello":"Essa cerca esta dois passos fora do bom senso.","bye":"Volte quando tiver material ou arrependimento.","shop":"shop_nimble"},
     "npc_orlan": {"name":"Orlan Pouso-Curto","hello":"Quem dorme aqui deixa nome, moeda e versão.","bye":"Volte antes da última chave.","shop":"shop_orlan"},

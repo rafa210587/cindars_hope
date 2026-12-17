@@ -3,9 +3,9 @@
 > Gerado por `tools/generate_spec_index.ps1`. NAO editar a mao -- rode o script.
 > Indice compacto para descoberta barata de specs (status por pasta + cabecalho).
 
-Total: **559** specs
+Total: **560** specs
 - Fila-FABLE: 5
-- Fila: 132
+- Fila: 133
 - Closeout-MVP: 12
 - Build-Validated: 12
 - Implementado: 309
@@ -24,6 +24,7 @@ Total: **559** specs
 | prototipo_continuidade_combate | Fila | - | - | - | .specs/a_implementar/prototipo_continuidade_combate.md |
 | prototipo_prontidao_espada | Fila | - | - | - | .specs/a_implementar/prototipo_prontidao_espada.md |
 | prototipo_reacao_vaalara | Fila | - | - | - | .specs/a_implementar/prototipo_reacao_vaalara.md |
+| spec_abertura_vaalara_web | Fila | - | - | - | .specs/a_implementar/spec_abertura_vaalara_web.md |
 | spec_bau_pilhas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_bau_pilhas_vaalara_v1.md |
 | spec_cave_biome_art_profiles_runtime | Fila | A implementar | CAVE_VISUALS — camada de apresentação por bioma | Cave | .specs/a_implementar/spec_cave_biome_art_profiles_runtime.md |
 | spec_cave_decor_placement_runtime | Fila | A implementar | CAVE_VISUALS — art pass do decor | Cave | .specs/a_implementar/spec_cave_decor_placement_runtime.md |

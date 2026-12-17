@@ -1459,7 +1459,7 @@ globalThis.VaalaraLocales = {
   "Ensopado da caravana": "Caravan Stew",
   "Ensopado de cenoura": "Carrot Stew",
   "Entra, entra! Acabou de sair do forno — sente o cheiro? Pão quente  conserta quase tudo.": "Come in, come in! Just out of the oven — can you smell it? Hot bread fixes almost everything.",
-  "Entra, entra! Acabou de sair do forno. Em Cindar's Hope ninguém sai": "Come in, come in, come out of the oven, in Cindar's Hope, nobody leaves.",
+  "Entra, entra! Acabou de sair do forno. Em Cindar's Hope ninguém sai com fome.": "Come in, come in! Fresh from the oven. Nobody leaves Cindar's Hope hungry.",
   "Entrada": "Entry",
   "Entrada da estufa": "Greenhouse entrance",
   "Entrada da mina": "Mine entry",

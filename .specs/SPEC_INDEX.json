@@ -99,6 +99,17 @@
     "path": ".specs/a_implementar/prototipo_reacao_vaalara.md"
   },
   {
+    "id": "spec_abertura_vaalara_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "A chegada a Cindar’s Hope",
+    "path": ".specs/a_implementar/spec_abertura_vaalara_web.md"
+  },
+  {
     "id": "spec_bau_pilhas_vaalara_v1",
     "bucket": "Fila",
     "status": "",

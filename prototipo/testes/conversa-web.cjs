@@ -1,7 +1,8 @@
 'use strict';
 module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors,click})=>{
  const mode=process.env.PROTO_CONVERSA;
- await viewport(...(mode==='touch'?[390,844]:[1280,800]));
+ const farm=mode==='farm';
+ await viewport(...(mode==='touch'?[390,844]:farm?[1220,650]:[1280,800]));
  if(mode==='touch')await c('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
  await c('Page.addScriptToEvaluateOnNewDocument',{source:`
  let engine;
@@ -13,7 +14,9 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
  Object.defineProperty(navigator,'getGamepads',{value:()=>[pad]});
  `});
  await load();await sleep(400);await click('#start');await sleep(450);await press('Escape','Escape');await until('!!partida()&&shade.hidden');
- await e(`Object.assign(partida(),{scene:'town',x:.502,y:.69});HabitantesAnimados.town=()=>[{kind:'npc',key:'npc_pip',x:771,y:685,height:44,dx:0,dy:1,moving:false}];true`);
+ if(farm)await e(`Object.assign(partida(),{scene:'farm',x:.62,y:.36,hour:6});partida().village.visitor='npc_mella';
+ HabitantesAnimados.farm=()=>[{kind:'npc',key:'npc_mella',x:952,y:348,height:44,dx:0,dy:1,moving:false}];true`);
+ else await e(`Object.assign(partida(),{scene:'town',x:.502,y:.69});HabitantesAnimados.town=()=>[{kind:'npc',key:'npc_pip',x:771,y:685,height:44,dx:0,dy:1,moving:false}];true`);
  await sleep(600);
  const frame=()=>e('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(1))))');
  const btn=async i=>{for(const on of [true,false]){await e('pad.buttons['+i+'].pressed='+on);await frame()}};
@@ -26,7 +29,25 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
  const before=await e('JSON.stringify([partida().bag,partida().village.node,partida().gold])');
  console.log(await e('[partida().x,partida().y,shade.firstElementChild.getBoundingClientRect().toJSON(),panelBody.scrollWidth,panelBody.clientWidth]'));
  require('fs').writeFileSync('Library/dialog-'+mode+'.png',Buffer.from((await c('Page.captureScreenshot',{format:'png'})).data,'base64'));
- assert.ok(await e('!shade.hidden&&panelBody.scrollWidth<=panelBody.clientWidth&&shade.firstElementChild.offsetHeight<=innerHeight*.48'));
+ assert.ok(await e(`(()=>{
+   const box=shade.firstElementChild.getBoundingClientRect();
+   if(shade.hidden||panelBody.scrollWidth>panelBody.clientWidth)return false;
+   return innerWidth>=1024&&innerHeight>=560
+     ? box.left>innerWidth*.55&&box.right<=innerWidth&&box.top>=79&&box.bottom<=innerHeight-79
+     : box.height<=innerHeight*.48&&box.top>innerHeight*.48;
+ })()`));
+ assert.ok(await e(`[...panelBody.querySelectorAll('.talk-options button')].some(b=>b.offsetWidth&&b.getBoundingClientRect().bottom<=panelBody.getBoundingClientRect().bottom)`));
+ if(farm){
+   assert.ok(await e(`panelBody.innerText.includes('Mella')&&panelBody.innerText.includes('Conversar')&&
+     [...panelBody.querySelectorAll('.talk-options>button')].every(b=>b.getBoundingClientRect().bottom<=panelBody.getBoundingClientRect().bottom)
+     && !!panelBody.querySelector('.talk-bye')`));
+   await click('.talk-options button');
+   await until("!!panelBody.querySelector('.talk-reply')");
+   await click('.talk-reply');
+   assert.ok(await e("!shade.hidden&&partida().village.node!=='node_greeting'"));
+   assert.deepEqual(errors,[]);
+   return;
+ }
  if(mode==='touch')await touch(372,395);
  else {
    await e('window.originalFocus=document.activeElement;true');
