@@ -1,4 +1,4 @@
 interface:
   display_name: "Fidelidade do manequim de NPC"
   short_description: "Revisar silhueta, roupa e movimento por vista"
-  default_prompt: "Use $npc-rig-fidelity para comparar um NPC à folha original e corrigir as poses no catálogo."
+  default_prompt: "Use $npc-rig-fidelity para auditar a folha, reconstruir as camadas pelo método do Sael e conferir as poses no catálogo e no jogo."

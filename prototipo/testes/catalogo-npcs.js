@@ -19,6 +19,14 @@
   const hash=location.hash.slice(1).split('/');
   let key=keys.find(k=>k===hash[0])||keys[0],dir=Number(hash[2])>=0&&Number(hash[2])<8&&Number.isInteger(+hash[2])?+hash[2]:1;
   if(Array.from(move.options).some(o=>o.value===hash[1]))move.value=hash[1];
+  let study=new URLSearchParams(location.search).get('estudo')!=='0';
+  const studyFor=(k,id)=>study&&k==='npc_sael'&&['idle','walk','fish'].includes(id);
+  $('study').onclick=()=>{
+    study=!study;
+    const url=new URL(location.href);
+    if(study)url.searchParams.set('estudo','1');else url.searchParams.set('estudo','0');
+    history.replaceState(null,'',url);render();
+  };
   let filtered=keys,playing=true,tour=false,elapsed=0,tourTime=0,cycle=1,frames=20,job,fixed,angle;
   await Promise.all(['personagem',...keys.concat('oficios').map(k=>'habitantes/'+k)].map(async id=>{
     const img=new Image(),url='arte/'+id+'.png';img.src=url;await img.decode();art[url]=img;
@@ -31,7 +39,7 @@
   function canvas(b,w,h){
     const c=document.createElement('canvas');c.width=w;c.height=h;b.prepend(c);return c;
   }
-  function draw(c,k,id,i,t,z,base=.79){
+  function draw(c,k,id,i,t,z,base=.79,preview=true){
     const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
     g.save();g.imageSmoothingEnabled=false;
     g.translate(Math.round(c.width/2),Math.round(c.height*base));g.scale(z,z);
@@ -39,13 +47,13 @@
     if(task==null&&id!=='sleep'){
       g.fillStyle='#13292044';g.beginPath();g.ellipse(0,0,12,3,0,0,7);g.fill();
     }
-    desenharMorador(g,art,{key:k,id,job:task},t,i);
+    desenharMorador(g,art,{key:k,id,job:task,study:preview?studyFor(k,id):undefined},t,i);
     g.restore();
   }
   for(const k of keys){
     const short=k==='npc_nymiriano'?'Nymiriano':k==='npc_vaalara_wanderer_01'?'Peregrino':k[4].toUpperCase()+k.slice(5);
     const b=button($('list'),short,()=>select(k),label(k));
-    buttons.set(k,b);draw(canvas(b,82,80),k,'idle',1,0,1.16,.91);
+    buttons.set(k,b);draw(canvas(b,82,80),k,'idle',1,0,1.16,.91,false);
   }
   for(let i=0;i<8;i++){
     const b=button($('views'),small[i],()=>direction(i),names[i]);
@@ -64,7 +72,7 @@
     g.clearRect(0,0,w,h);
     g.save();g.imageSmoothingEnabled=false;
     g.font='bold 13px system-ui';g.textAlign='center';
-    for(const [j,title] of ['Original','Articulado'].entries()){
+    for(const [j,title] of ['Original',studyFor(key,'walk')?'Por camadas':key==='npc_sael'?'Versão anterior':'Articulado'].entries()){
       const x=Math.round((j+.5)*mid);
       g.fillStyle='#132920';g.fillText(title,x,h-9);
       g.save();g.translate(x,foot);g.scale(z,z);
@@ -72,12 +80,13 @@
         if(flip)g.scale(-1,1);
         g.scale(size/96,size/96);
         g.drawImage(sprite,frame%5*96,Math.floor(frame/5)*96,96,96,-48,-93,96,96);
-      }else desenharMorador(g,art,{key,id:'walk'},elapsed,angle);
+      }else desenharMorador(g,art,{key,id:'walk',study:studyFor(key,'walk')},elapsed,angle);
       g.restore();
       g.fillStyle='#102b3655';g.fillRect(x,40,1,Math.max(0,foot-40));
     }
     // Guias do peito e quadril do manequim, sem redimensionar o resultado para igualá-lo à fonte.
     const actor=H.body(key,'npc',{dx:Math.cos(angle*Math.PI/4),dy:Math.sin(angle*Math.PI/4),moving:true,distance:t},size,elapsed);
+    if(studyFor(key,'walk'))actor.previewRig={study:SaelCamadas};
     const {opt,frame:step,height,lift}=ElencoArticulado.options(actor,null,sprite,url=>art[url]);
     const pose=Piloto.pose(opt,step),factor=height*size/72;
     g.fillStyle='#102b36ab';g.fillRect(0,foot,w,1);
@@ -89,6 +98,9 @@
     g.restore();
   }
   function render(){
+    $('study').hidden=key!=='npc_sael'||!['walk','idle','fish'].includes(move.value);
+    $('study').classList.toggle('active',study);
+    $('study').setAttribute('aria-pressed',String(study));
     $('compare').hidden=move.value!=='walk';
     $('compare').classList.toggle('active',comparing);
     $('compare').setAttribute('aria-pressed',String(comparing));

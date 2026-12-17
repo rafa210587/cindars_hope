@@ -1,3 +1,161 @@
+// Figurino de Sael. Coordenadas da primeira célula de cada vista (96 px).
+globalThis.SaelCamadas=(()=>{
+  'use strict';
+  // Cada máscara lista faixas [altura, esquerda inclusiva, direita exclusiva].
+  // Cabeça, gola e cabelo compartilham a mesma escala nos dois eixos.
+  const views=[
+    {x:54,top:4,head:[0,30,78,36,30,78,38,40,69,41,49,59],
+      coat:[37,46,60,41,40,65,57,43,64,66,43,63,69,44,62]},
+    {x:48,top:5,head:[0,29,74,37,29,74,39,35,64,42,40,55],
+      coat:[38,44,58,43,39,60,58,41,62,66,41,63,70,42,60]},
+    {x:47,top:14,head:[10,26,71,42,26,71,44,32,57,47,39,49],
+      coat:[43,44,52,48,41,55,62,39,55,70,40,55]},
+    {x:45,top:18,head:[15,22,67,47,22,67,50,32,57],
+      coat:[47,37,53,52,34,54,65,36,53,70,33,56,77,32,60,81,34,55]},
+    {x:45,top:20,head:[16,26,68,47,26,68,51,36,55],
+      coat:[48,39,53,53,37,53,65,37,52,72,34,55,80,32,56,84,40,53]}
+  ];
+  function trace(ctx,rows){
+    ctx.beginPath();
+    for(let i=0;i<rows.length;i+=3)ctx.lineTo(rows[i+1],rows[i]);
+    for(let i=rows.length-3;i>=0;i-=3)ctx.lineTo(rows[i+2],rows[i]);
+    ctx.closePath();ctx.clip();
+  }
+  function layer(ctx,img,row,mask,source,target,flip){
+    ctx.save();ctx.translate(...target);ctx.scale(flip?-1:1,1);
+    ctx.translate(-source[0],-source[1]);trace(ctx,mask);
+    let x=96,right=0;
+    for(let i=0;i<mask.length;i+=3){x=Math.min(x,mask[i+1]);right=Math.max(right,mask[i+2]);}
+    const y=mask[0],h=mask[mask.length-3]-y;
+    ctx.drawImage(img,x,row*96+y,right-x,h,x,y,right-x,h);ctx.restore();
+  }
+  const fabric=['#091417','#102729','#163638','#20504d','#34605a'];
+  const pants=['#101414','#152020','#1d2c2a','#263a37','#30463f'];
+  // Pivôs em relação à gola projetada. Primeiro o braço livre, depois o da rede.
+  // O primeiro par de cada lado é a costura. O segundo é o punho em repouso.
+  const arms=[
+    [[10,1,15,23],[-10,1,-15,20]],
+    [[9,1,15,23],[-8,2,-14,20]],
+    [[4,1,8,23],[-4,2,-14,18]],
+    [[-10,-2,-15,19],[10,-2,15,17]],
+    [[-8,-3,-12,16],[7,-2,12,16]]
+  ];
+  function attach(p,a,work){
+    const row=Math.floor(a.frame/5);
+    const swing=p.walk?Math.sin(a.stepFrame*Math.PI/10):0;
+    // A passada parte da bacia. O peito avança um pouco mais que o cinto.
+    // O peso da rede limita a oscilação sem puxar a cabeça junto com a mão.
+    const lean=p.walk&&!work?Math.round(p.dx*(row===2?2:1)):0;
+    const chest=[p.chest[0]+lean,p.chest[1],p.chest[2]];
+    const limbs=p.limbs.map(l=>{
+      const bearing=l.s>0;
+      // Espelhar a direção, preservando a mão que carrega a rede.
+      const lateral=row===1||row===2||row===4;
+      const mirror=lateral&&a.flip;
+      const side=Number(bearing!==mirror);
+      const [sx,sy,wx,wy]=arms[row][side];
+      const sign=mirror?-1:1;
+      const at=(x,y,z)=>[chest[0]+Math.round(x),chest[1]+Math.round(y),z];
+      const shoulder=at(sx*sign,sy,l.shoulder[2]);
+      const arc=swing*(bearing?-1.5:4);
+      const reach=row===2?(bearing?13:-7)*p.dx:wx*sign;
+      const horizontal=reach+p.dx*arc;
+      // A mão descreve um arco, sem alongar o braço quando passa atrás do corpo.
+      const radius=row===2?(bearing?Math.hypot(reach-sx*sign,15):22):Math.hypot(wx-sx,wy-sy);
+      const drop=Math.sqrt(Math.max(0,radius**2-(horizontal-sx*sign)**2));
+      const hand=work?l.hand:at(horizontal,sy+drop+p.dy*arc*.3,l.hand[2]);
+      const elbow=[Math.round((shoulder[0]+hand[0])*.5+Math.sign(sx)*sign*1.5-p.dx*2),
+        Math.round((shoulder[1]+hand[1])*.5+1),l.elbow[2]];
+      return {...l,shoulder,elbow,hand};
+    });
+    return {...p,chest,limbs,lean};
+  }
+  function fit(opt,a,img){
+    const row=Math.floor(a.frame/5),v=views[row],flip=a.flip;
+    const c=opt.costume;
+    opt.stance.span=row===2?9:12;
+    // Unidades do atlas por unidade do esqueleto. O quadro da pose só move os encaixes.
+    const scale=75/(96*.85);
+    const start=p=>[p.chest[0],p.chest[1]-35-(row<2?2:0)];
+    opt.portrait=(ctx,p)=>{
+      const [x,y]=start(p);
+      ctx.save();ctx.translate(x+Math.sign(p.lean),y);ctx.scale(scale,scale);
+      layer(ctx,img,row,v.head,[v.x,v.top],[0,0],flip);
+      ctx.restore();
+    };
+    c.panel=(ctx,p,{part,dot})=>{
+      const [x,y]=start(p),back=row>=3,side=row===2;
+      const collar=v.coat[0]-v.top,neck=[x,y+Math.round(collar*scale)];
+      part(dot(neck,0,-2),dot(neck,0,7),6,9,fabric);
+      part(dot(neck,0,5),p.hip,side?8:10,side?8:10,fabric);
+      if(back||side){
+        // Lateral e costas têm painéis inteiros de tecido, livres dos punhos.
+        const h=p.hip[1]+15-neck[1],w=side?8:11;
+        const drift=Math.round(-p.dx*(side?4:2)+Math.sin(p.phase)*1.4)-p.lean;
+        ctx.save();ctx.translate(...neck);
+        ctx.beginPath();ctx.moveTo(-w,3);ctx.lineTo(w,3);ctx.lineTo(w,h-14);
+        ctx.lineTo(drift+w+2,h-2);ctx.lineTo(drift,h+1);
+        ctx.lineTo(drift-w-2,h-1);ctx.lineTo(-w,h-14);ctx.closePath();ctx.clip();
+        ctx.fillStyle='#0c1819';ctx.fillRect(-24,0,48,h+2);
+        for(let i=0;i<h-1;i++){
+          const d=Math.max(0,(i-h+14)/14),r=w+Math.round(d*2)-1;
+          ctx.drawImage(img,36,3*96+Math.floor(60+i*14/h),18,1,Math.round(d*drift)-r,i,2*r,1);
+        }
+        ctx.restore();
+      }else{
+        for(const s of [-1,1]){
+          const hem=dot(p.hip,s*11-p.dx*3,10);
+          part(dot(p.hip,s*8,-3),hem,4,3,fabric);
+        }
+      }
+      ctx.save();ctx.translate(...neck);ctx.scale(scale,scale);
+      ctx.beginPath();ctx.rect(-30,-1,60,back?22:36);ctx.clip();
+      layer(ctx,img,row,v.coat,[v.x,v.coat[0]],[0,0],flip);
+      ctx.restore();
+    };
+    c.armArt=(ctx,{shoulder,elbow,hand},p,{part,between})=>{
+      const cuff=between(elbow,hand,.68);
+      // A manga gira na costura. A sobreposição cobre o encontro com o antebraço.
+      part(shoulder,elbow,5,5,fabric);
+      part(elbow,cuff,5,4,fabric);
+      part(cuff,hand,3,3,fabric);
+      ctx.save();ctx.translate(shoulder[0],shoulder[1]);
+      const tilt=Math.atan2(shoulder[0]-elbow[0],elbow[1]-shoulder[1]);
+      const reverse=shoulder[0]<p.chest[0];
+      ctx.rotate(tilt+(reverse?-.22:.22));
+      layer(ctx,img,0,[40,64,68,46,64,71,54,65,75,57,66,74],[66,44],[0,0],reverse);
+      ctx.restore();
+      part(cuff,cuff,4,4,['#081619','#102329','#16353a','#21474a','#245652']);
+      part(hand,hand,3.4,3,['#041529','#082757','#0e438e','#135fb3','#1d7ad3']);
+    };
+    const leg=c.leg;
+    c.leg=(ctx,bones,p,d)=>{
+      const stride=row===2&&p.walk?Math.round((bones.foot[0]-p.hip[0])*.16):0;
+      const foot=d.dot(bones.foot,stride,row===0?0:row===1?-1:row>=3?-3:-2);
+      leg(ctx,{...bones,foot},p,d);
+      d.part(bones.thigh,bones.knee,6,5,pants);
+    };
+
+  }
+  function tail(ctx,p,img){
+    const sign=Math.abs(p.dx)<.1?(p.back?-1:1):-Math.sign(p.dx);
+    ctx.save();ctx.translate(p.hip[0]+sign*9,p.hip[1]+16);
+    ctx.rotate(sign*Math.sin(p.phase)*.09);
+    ctx.save();ctx.scale(sign,1);
+    ctx.beginPath();ctx.moveTo(-7,-6);ctx.quadraticCurveTo(-3,-1,3,1);
+    ctx.strokeStyle='#0c1931';ctx.lineWidth=3;ctx.stroke();
+    ctx.strokeStyle='#2667aa';ctx.lineWidth=1;ctx.stroke();ctx.restore();
+    layer(ctx,img,0,[58,80,90,69,79,90,76,74,88,78,68,85,83,66,82],[68,78],[0,0],sign<0);
+    ctx.restore();
+  }
+  function net(ctx,img,pt,back){
+    ctx.save();ctx.translate(pt[0],pt[1]);ctx.scale(.89,.89);
+    layer(ctx,img,0,[60,32,40,68,26,41,84,22,40,92,22,40],[38,63],[0,0],back);
+    ctx.restore();
+  }
+  return {attach,net,id:'sael-camadas',fit,tail};
+})();
+
 /* Roupa e anatomia locais. O corpo inteiro é desenhado por Oficina.paint.
    Cabeças e adornos vêm da coluna neutra das folhas 5 × 5. */
 globalThis.ElencoArticulado=(()=>{
@@ -34,7 +192,7 @@ globalThis.ElencoArticulado=(()=>{
     ozzra:[.8,.93,7,2.1,'leather','umber','umber','olive','umber','oak',null,9,48,23,[49,45,44,48,47]],
     pip:[.77,1.07,8,1.8,'leather','umber','flax','skin','umber','skin',null,12,56,21,[45,44,43,44,46]],
     renko:[.77,1.06,8,2.2,'leather','rose','rose','orc','umber','oak',null,5,51,25,[46,44,49,48,47]],
-    sael:[.93,1,9,3.2,'leather','sea','sea','azure','coal','coal',null,4,45,20,[50,46,48,48,47]],
+    sael:[.85,.91,7,3.2,'leather','sea','sea','azure','coal','coal',null,4,45,20,[50,46,48,48,47]],
     savra:[.8,1,8,2.7,'leather','pine','pine','olive','pine','olive',null,5,49,22,[47,44,44,48,48]],
     sylveth:[.81,.94,7,2.5,'leather','pine','pine','pale','flax','oak',null,8,49,20,[46,46,46,48,47]],
     thalindra:[.84,.92,7,3,'robe','sky','sky','pale','sky','oak','sky',9,47,18,[48,45,48,48,48]],
@@ -56,13 +214,13 @@ globalThis.ElencoArticulado=(()=>{
     alaric:[25,13,10,10,6,6,1,1.25],brumdar:[24,13,11,11,6,7,2,1.19],
     corvus:[27,11,10,9,4.6,5,1.4,1.17],dagna:[23,14,12,10,5,6,1.6,1.28],
     eiran:[24,10,8,8,4,5,0,1.13],gruta:[24,13,12,11,5.6,6.5,2,1.24],
-    gurd:[25,16,11,12,7,6,2,1.26],hess:[25,13,11,10,5,7,1,1.16],
+    gurd:[25,16,11,12,7,6,2,1.20],hess:[25,13,11,10,5,7,1,1.16],
     hund:[26,13,10,10,6,6,1,1.2],liora:[24,10,9,9,4,5,0,1.15],
     maelor:[28,9,7,7,4,5,0,1.08],mara:[27,9,8,8,4,5,0,1.08],
     mella:[22,12,12,11,5,6,1,1.24],mirela:[23,11,9,9,5,6,0,1.15],
     nimble:[22,11,9,9,5,6,1,1.19],orlan:[22,13,13,11,5,7,1,1.29],
     ozzra:[21,10,8,8,4,5,0,1.12],pip:[21,10,9,8,4,5,1,1.16],
-    renko:[22,11,10,9,5,6,1,1.20],sael:[25,11,9,9,5,5,1,1.06],
+    renko:[22,11,10,9,5,6,1,1.20],sael:[29,10,8,8,4,5,0,1.1],
     savra:[21,11,10,9,5,6,1,1.18],sylveth:[24,10,8,8,4,5,0,1.11],
     thalindra:[28,10,8,8,4,5,0,1.13],tibbet:[22,11,11,10,5,6,1,1.18],
     tovin:[22,12,11,10,5,6,1,1.21],vaalara_wanderer_01:[23,12,10,10,5,6,1,1.22],
@@ -160,7 +318,7 @@ globalThis.ElencoArticulado=(()=>{
     alaric:1.04,brumdar:1.25,corvus:.87,dagna:1.09,eiran:1.04,gruta:.97,
     gurd:1.13,hess:1.07,hund:1.11,liora:.92,maelor:1.06,mara:.97,
     mella:.9,mirela:.96,nimble:.91,orlan:.97,ozzra:.86,pip:.96,
-    renko:.92,sael:.91,savra:.93,sylveth:.99,thalindra:.94,tibbet:.88,
+    renko:.92,sael:1.08,savra:.93,sylveth:.99,thalindra:.94,tibbet:.88,
     tovin:.94,vaalara_wanderer_01:.93,nymiriano:.92,velorin:.89,yael:1.03,zrix:1.05
   };
   // Acabamento na costura do punho, sem alterar pele, cabelo ou equipamento.
@@ -188,6 +346,16 @@ globalThis.ElencoArticulado=(()=>{
       ctx.fillRect(x+Math.round((i*dy+j*dx)/length),y+Math.round((j*dy-i*dx)/length),1,1);
     }
   }
+  const neckline={
+    alaric:[45,46,47,42,44],dagna:[46,46,46,53,51],eiran:[48,52,51,45,46],
+    gurd:[44,45,44,42,42],hess:[45,46,47,49,49],hund:[44,44,44,45,45],
+    liora:[46,46,45,55,50],maelor:[48,48,49,45,44],mara:[46,49,48,44,46],
+    mirela:[47,46,46,55,54],nimble:[47,47,47,47,47],orlan:[47,47,47,45,45],
+    ozzra:[49,48,47,46,46],pip:[48,48,48,45,45],renko:[47,47,47,46,46],
+    savra:[49,48,50,50,49],sylveth:[47,46,46,47,46],thalindra:[44,44,45,51,50],
+    tibbet:[50,49,49,47,47],tovin:[54,54,55,45,46],zrix:[48,49,47,49,49],
+    nymiriano:[43,42,41,47,46],velorin:[49,49,49,50,50],yael:[46,47,47,48,47]
+  };
   const profileInset={eiran:8,liora:9,maelor:8,mirela:9,nimble:8,ozzra:8,pip:7,renko:8,sael:8,
     savra:8,sylveth:8,thalindra:9,tibbet:9,tovin:8,velorin:9,yael:8};
   function clothes(id,a,sheet,build,hemScale){
@@ -204,8 +372,14 @@ globalThis.ElencoArticulado=(()=>{
         const sway=Math.round(Math.sin(p.phase-.6)*(p.walk?2:1));
         const [x,y]=p.hip,top=p.chest[1]-6;
         ctx.save();ctx.beginPath();ctx.rect(-80,-104,160,104+y+hem);ctx.clip();
-        part(p.chest,p.hip,r,b,cloth);
+        part(p.chest,p.hip,id==='gurd'?r-5:r,b,cloth);
         ctx.restore();
+        if(id==='gurd'&&row===0){
+          // As duas alças ficam dentro dos braços, com a fivela na bacia.
+          ctx.drawImage(sheet,31,34,33,29,p.chest[0]-14,top-1,28,y-top+1);
+          ctx.drawImage(sheet,32,63,31,13,x-13,y,26,10);
+          return;
+        }
         if(id==='corvus'){vestment(ctx,p,leg,b,hemScale);return;}
         if(row>=3&&(id==='gurd'||id==='hund')){
           // A nuca cobre a borda reta do painel entre os ombros.
@@ -218,22 +392,6 @@ globalThis.ElencoArticulado=(()=>{
         const apron=['orlan','gruta','mella'].includes(id);
         // O perfil dos orcs inclui o braço inteiro, até a luva. O miolo
         // frontal deixa a silhueta livre para a passada articulada.
-        if(id==='sael'&&row>=3){
-          // A costura diagonal e as abas do casaco ficam atrás do cinto.
-          ctx.save();
-          ctx.translate(x,y);
-          if(a.flip)ctx.scale(-1,1);
-          const drift=sway*(a.flip?-1:1);
-          ctx.beginPath();
-          ctx.moveTo(-r,top-y);ctx.lineTo(r,top-y);ctx.lineTo(b,0);
-          ctx.lineTo(b+5+drift,10);ctx.lineTo(2+drift,12);
-          ctx.lineTo(-b-5+drift,10);ctx.lineTo(-b,0);
-          ctx.closePath();ctx.clip();
-          ctx.drawImage(sheet,38,3*96+37,20,19,-r,top-y,2*r,y-top);
-          ctx.drawImage(sheet,36,3*96+56,24,16,-b-7,0,2*b+14,12);
-          ctx.restore();
-          return;
-        }
         if(id==='hess'&&row>=3){
           // Couro entre as ombreiras. A cauda e a cabeça entram em seus próprios planos.
           patch(ctx,sheet,dot(p.chest,0,1),49,54,10,9,r+1,12,a.flip,3);
@@ -245,7 +403,9 @@ globalThis.ElencoArticulado=(()=>{
         // As mangas e os dedos pintados sobre o perfil não pertencem ao tronco.
         const cleanSide=side&&profileInset[id];
         const source=id==='zrix'?(row>=3?3:0):id==='thalindra'&&row<3?0:id==='gruta'?(row>=3?4:0):orcProfile||cleanSide?0:dwarf||apron?(row>=3?3:0):row;
-        const cx=centers[source],srcTop=Math.max(35,belt-25);
+        // Começar no tecido abaixo da mandíbula, sem duplicar queixo no peito.
+
+        const cx=centers[source],srcTop=neckline[id]?.[source]??Math.max(35,belt-25);
         const width=id==='thalindra'?8:id==='zrix'?10:cleanSide||(orcProfile?11:apron?12:dwarf?(id==='dagna'?14:13):side?depth+3:Math.round(chest*1.24));
         const opening=dwarf||id==='orlan'?1:apron?3:skirt?(fit[4]==='robe'?6:3):1;
         const flare=Math.round((b+opening)*hemScale-b);
@@ -352,8 +512,21 @@ globalThis.ElencoArticulado=(()=>{
         if(id==='gurd'||id==='hund'){
           // A face externa do braço vem da coluna neutra. Mantenha o volume
           // mesmo quando o antebraço aponta para a câmera.
-          const gurd=id==='gurd',r=arm,flip=s<0;
+          const gurd=id==='gurd',r=gurd?Math.max(6.35,arm*.86):arm,flip=s<0;
           const biceps=between(shoulder,elbow,.32);
+          if(gurd&&row===0){
+            part(shoulder,elbow,r-.75,r-2,skin);
+            part(elbow,hand,r-1,r-3,skin);
+            patch(ctx,sheet,elbow,70,49,5,5,5,5,s>0);
+            ctx.save();ctx.translate(shoulder[0],shoulder[1]);
+            if(s>0)ctx.scale(-1,1);
+            ctx.rotate(Math.atan2((s>0?-1:1)*(shoulder[0]-elbow[0]),elbow[1]-shoulder[1])+.17);
+            ctx.drawImage(sheet,63,33,16,21,-6,-6,13,18);ctx.restore();
+            const wrist=between(elbow,hand,.47);
+            patch(ctx,sheet,wrist,71,59,6,6,r,6,s>0);
+            patch(ctx,sheet,hand,70,67,5,5,5,5,s>0);
+            return;
+          }
           if(side){
             const root=[shoulder[0]-Math.sign(p.dx)*3,shoulder[1]-2];
             part(root,elbow,r+1,r-2,skin);
@@ -366,6 +539,7 @@ globalThis.ElencoArticulado=(()=>{
             patch(ctx,sheet,[shoulder[0],shoulder[1]-2],67,41,6,7,r,r,flip);
           }
           if(!gurd)patch(ctx,sheet,shoulder,65,35,7,5,r+1,5,flip);
+          if(gurd)patch(ctx,sheet,elbow,70,49,5,5,5,5,flip);
           const cuff=between(elbow,hand,.38);
           ctx.save();
           ctx.translate(...cuff);
@@ -401,15 +575,6 @@ globalThis.ElencoArticulado=(()=>{
           ctx.fillStyle=gold;ctx.fillRect(cuff[0]-2,cuff[1],5,1);
           part(hand,hand,3,3,skin);return;
         }
-        if(id==='sael'){
-          const cuff=between(elbow,hand,.68);
-          part(shoulder,elbow,arm,arm+1,cloth);
-          part(elbow,cuff,arm+1,arm,cloth);
-          patch(ctx,sheet,between(shoulder,elbow,.55),67,48,5,7,arm,6,s<0);
-          patch(ctx,sheet,cuff,69,57,5,3,arm,3,s<0);
-          part(hand,hand,3.5,3,skin);
-          return;
-        }
         const flip=sleeve<48?s<0:s>0;
         const r=arm-.25;
         const cuff=between(elbow,hand,.68);
@@ -426,7 +591,18 @@ globalThis.ElencoArticulado=(()=>{
           patch(ctx,sheet,hand,sleeve+2,66,5,5,3.6,3.6,flip);
       },
       leg(ctx,{thigh:root,knee,foot,roll},p,{part,dot,between}){
-        const toe=dot(foot,p.dx*(small?3:4),p.dy-1+roll);
+        // Projeção da ponta da bota em direção à câmera.
+        const tipY=({savra:[2,1,0,0,-1],hess:[1,1,0,-1,-2],zrix:[0,0,0,-2,0]})[id]?.[row]??0;
+        const toe=dot(foot,p.dx*(small?3:4),p.dy-1+roll+tipY);
+        if(id==='gurd'){
+          const ankle=dot(foot,0,-3);
+          part(root,knee,thigh-.5,thigh-1,colors.umber);
+          part(knee,ankle,thigh-1,4,colors.umber);
+          patch(ctx,sheet,between(root,knee,.6),39,74,5,4,5,4,false);
+          patch(ctx,sheet,between(knee,ankle,.5),40,81,5,4,5,4,false);
+          patch(ctx,sheet,toe,40,86,6,5,5,4,false);
+          return;
+        }
         part(root,knee,thigh+1,thigh,pants);
         const ankle=dot(foot,0,-3);
         const compact=id==='dagna'||id==='brumdar';
@@ -438,20 +614,20 @@ globalThis.ElencoArticulado=(()=>{
     };
   }
   const usesProp=(id,a,work)=>work&&!['sleep','listen','guard','greet'].includes(a.activity)&&!['liora','mella','tibbet','tovin'].includes(id);
-  const pairedProp=work=>[3,5,16,17,21,23].includes(work.row);
+  const pairedProp=(work,id)=>[3,5,16,17,21,23].includes(work.row)||id==='gurd'&&[10,11].includes(work.row);
   // Ajustes em unidades do esqueleto. Compensar o comprimento no quadril
   // mantém o porte ao alongar o tórax, sem escalar cabelo ou equipamento.
-  const torsoFit={sael:4};
+  const torsoFit={hess:2,gurd:5,savra:2};
   // Relação com o porte pintado nas cinco vistas. Uma escala por morador,
   // nunca por rumo ou fase, para preservar os contatos durante o giro.
-  const sizeFit={alaric:.98,corvus:.96,eiran:.97,gruta:.98,gurd:.97,hess:.97,hund:.98,
+  const sizeFit={alaric:.98,corvus:.96,eiran:.97,gruta:.98,gurd:.97,hess:.93,hund:.98,
     liora:.97,maelor:.97,mara:.98,mella:1.01,nimble:1.03,orlan:1.02,ozzra:1.03,
-    renko:1.03,savra:1.05,sylveth:1.03,thalindra:.95,vaalara_wanderer_01:.94,
+    renko:1.03,savra:1.01,sylveth:1.03,thalindra:.95,vaalara_wanderer_01:.94,
     nymiriano:.96,velorin:.95,yael:.98,zrix:.92};
-  const groundFit={alaric:2,corvus:3,dagna:1,eiran:1,gruta:3,gurd:3,hess:3,hund:3,
+  const groundFit={alaric:2,corvus:3,dagna:1,eiran:3,gruta:3,gurd:3,hess:3,hund:3,
     liora:1,maelor:2,mara:2,mella:3,mirela:2,nimble:2,orlan:3,ozzra:1,pip:1,renko:1,
-    sael:3,savra:3,sylveth:1,thalindra:2,tibbet:2,tovin:1,vaalara_wanderer_01:2,
-    nymiriano:5,velorin:3,yael:2,zrix:6};
+    sael:0,savra:3,sylveth:1,thalindra:2,tibbet:2,tovin:1,vaalara_wanderer_01:2,
+    nymiriano:5,velorin:3,yael:2,zrix:8};
   function stance(id,span,a,work){
     // A pausa ereta não deve recuar a cabeça atrás do peito.
     const u=work?.contact||0,bend=Math.max(0,work?.bend||0),hands=[null,null];
@@ -459,7 +635,7 @@ globalThis.ElencoArticulado=(()=>{
       hands[0]=[10,-6,31];
       hands[1]=[11,5,28+(work?4*Math.sin(a.clock*14):0)];
     }else if(id==='mella'){
-      hands[0]=[10+3*u,-7,27+u*3];hands[1]=[10+3*u,7,27+u*3];
+      hands[0]=[13+3*u,-10,25+u*3];hands[1]=[13+3*u,10,25+u*3];
     }else if(work&&a.activity!=='sleep'){
       const high=a.activity==='craft'?35-14*u:26-work.reach;
       hands[1]=[6+10*u,9-4*u,high];
@@ -470,21 +646,22 @@ globalThis.ElencoArticulado=(()=>{
       const cross=a.sector===3||a.sector===7;
       hands[0]=[profile?27:cross?-5:8,profile?-8:-21,30];
     }
-    if(['ozzra','savra','tibbet','renko','nimble'].includes(id))hands[1]=[7+5*u,14,29+3*u];
-    if(id==='tibbet'&&!work)hands[1]=[a.sector%4===0?19:a.sector===1?0:8,18,26];
+    if(['ozzra','savra','tibbet','renko','nimble'].includes(id))hands[1]=[7+5*u,id==='savra'&&!work?18:14,29+3*u];
+    if(!work&&['ozzra','renko','nimble','tibbet','zrix','dagna'].includes(id)){
+      if(a.sector%4===0)hands[1]=[19,7,28];
+      if(a.sector===5||a.sector===7)hands[1]=[a.sector===5?-8:10,18,28];
+    }
+    if(id==='savra'&&!work)hands[1]=[a.sector%4===0?20:12,19,26];
+    if(id==='tibbet'&&!work&&[1,2,3,6].includes(a.sector))hands[1]=[a.sector===1?0:8,18,26];
     if(id==='gruta'){
       span=15;
       // A mão livre passa por fora da saia na diagonal frontal.
       if(a.sector===3&&!work)hands[1]=[10-3*Math.cos((a.stepFrame||0)*Math.PI/10),19,21];
-      hands[0]=[a.sector%4===0?16:a.sector===3?6:10,-16,30];
+      hands[0]=[a.sector%4===0?13:a.sector===3?6:9,-14,29];
     }
-    if(id==='zrix'&&!work)hands[1]=[10,14,29];
+    if(id==='zrix'&&!work&&[1,2,3,6].includes(a.sector))hands[1]=[10,14,29];
     if(id==='tovin')hands[0]=[8+5*u,-14,31];
-    if(id==='sael'&&!work){
-      // A rede pesa no punho direito. Em perfil, afaste a mão do centro do casaco.
-      const reach=a.sector%4===0?15:9;
-      hands[1]=[reach,15,23+Math.sin((a.stepFrame||0)*Math.PI/10)];
-    }
+    if(id==='sael'&&a.sector===2&&!work)hands[1]=[6,14,24];
     if(id==='pip'){
       hands[0]=[8+7*u,-11,28+4*u];hands[1]=[7,11,28];
     }
@@ -495,7 +672,7 @@ globalThis.ElencoArticulado=(()=>{
     // Os objetos de ofício substituem o adorno de mão. A mão próxima
     // acompanha o objeto de perfil e as duas palmas o apoiam de frente.
     if(usesProp(id,a,work)){
-      const pair=pairedProp(work);
+      const pair=pairedProp(work,id);
       const side=a.sector===4||a.sector===3||a.sector===5?0:1;
       const reach=work.row===16?15+3*u:pair?12+4*u:9+6*u;
       const lift=work.row===16?26+7*u:a.activity==='craft'?36-14*u:26-work.reach;
@@ -510,6 +687,26 @@ globalThis.ElencoArticulado=(()=>{
     if(work&&a.activity==='greet'){
       hands[1]=[5+u*3,13+5*Math.sin((a.sinceStop??a.clock)*10)*u,23+20*u];
       hands[0]=null;
+    }
+    if(id==='gurd'&&work){
+      const near=[3,4,5].includes(a.sector)?0:1,sign=near?1:-1;
+      if(a.activity==='greet'){
+        hands[1-near]=null;
+        hands[near]=[8+4*u,sign*(18+5*Math.sin((a.sinceStop??a.clock)*10)*u),22+26*u];
+      }
+      if(a.activity==='pray'){
+        hands[0]=[12,-4,32+5*u];
+        hands[1]=[12,4,32+5*u];
+      }
+      if(a.activity==='listen'){
+        hands[1-near]=null;
+        hands[near]=[7,sign*14,25+20*u];
+      }
+      if(a.activity==='fish')hands[near]=[16+2*u,sign*14,28+2*u];
+      if(a.activity==='deliver'){
+        hands[0]=[12+6*u,-7,29];
+        hands[1]=[12+6*u,7,29];
+      }
     }
     if(a.activity==='sleep')hands.fill(null);
     const [hip,chest,,,,,spread]=shape[id];
@@ -560,7 +757,7 @@ globalThis.ElencoArticulado=(()=>{
     return [1,2].map(k=>Math.round(points[i+k]*(1-t)+points[i+k+3]*t));
   }
   const shoulderFit={eiran:1,maelor:2,mara:2,ozzra:2,pip:2,thalindra:2,tibbet:2,
-    yael:2,nymiriano:-1,dagna:2,gurd:-2,hess:-1,hund:1,renko:2,sael:1,tovin:2,vaalara_wanderer_01:1};
+    yael:2,nymiriano:-1,dagna:2,gurd:2,hess:0,hund:1,renko:2,sael:1,tovin:2,vaalara_wanderer_01:1};
   const neckFit={
     alaric:[3,3],maelor:[2,3],eiran:[1,0],nymiriano:[3,0],mirela:[2,0],orlan:[3,1],mara:[1,1],thalindra:[2,3],
     yael:[2,3],liora:[1,2],corvus:[1,1],dagna:[1,1],velorin:[1,1],
@@ -572,32 +769,32 @@ globalThis.ElencoArticulado=(()=>{
   const crownLift={
     alaric:[-3,0,1,-3,3],
     brumdar:[-2,-1,2,0,-1],
-    corvus:[-1,-1,-1,2,1],
+    corvus:[-1,-1,-1,2,0],
     dagna:[-1,-2,-1,2,-1],
     eiran:[-2,3,1,0,-1],
     gruta:[-1,-1,1,1,-1],
-    gurd:[-2,0,2,1,1],
-    hess:[-3,1,-2,1,3],
+    gurd:[-3,-3,0,-1,-1],
+    hess:[0,3,0,2,5],
     hund:[-2,2,2,2,2],
     liora:[-2,-2,3,3,0],
     maelor:[-1,0,1,0,1],
     mara:[-3,1,3,4,0],
-    mella:[-4,-1,4,4,4],
+    mella:[-3,-1,3,4,4],
     mirela:[-1,-1,0,2,-2],
-    nimble:[-6,-1,0,7,4],
+    nimble:[-5,-1,0,7,4],
     orlan:[-2,-1,1,2,1],
     ozzra:[0,0,1,0,-1],
     pip:[-1,0,2,0,-1],
     renko:[-4,1,4,3,4],
     sael:[-6,-5,2,5,9],
-    savra:[-6,-6,3,2,6],
+    savra:[-3,-3,4,3,7],
     sylveth:[-3,-1,3,0,0],
     thalindra:[0,1,1,-1,1],
     tibbet:[0,0,1,1,0],
     tovin:[1,0,-1,1,1],
     vaalara_wanderer_01:[-2,1,2,2,1],
     nymiriano:[1,2,0,-1,-1],
-    velorin:[-1,-1,0,2,2],
+    velorin:[-1,-1,0,2,1],
     yael:[-4,3,4,2,4],
     zrix:[1,3,1,-2,-3]
   };
@@ -716,10 +913,12 @@ globalThis.ElencoArticulado=(()=>{
     // e contornos antes da redução final para a câmera.
     const inspect=work?.row===16?work.contact:0;
     const lift=crownLift[id][row];
-    const rise=Math.max(-2,Math.min(2,lift));
-    const scaleY=zoom*(1+(lift-rise)/26);
+    const rise=lift;
+    const scaleY=zoom;
     const collarY=(pin?.[3]??8)-rise;
-    ctx.save();ctx.translate((p.walk&&row===0?p.chest[0]:p.head[0])+Math.round(offsetX*zoomX),p.head[1]+Math.round(2*inspect)+collarY);
+    // A nuca do Gurd acompanha o peito também nas diagonais da passada.
+    const neckX=p.walk&&(row===0||id==='gurd'&&!work)?p.chest[0]:p.head[0];
+    ctx.save();ctx.translate(neckX+Math.round(offsetX*zoomX),p.head[1]+Math.round(2*inspect)+collarY);
     if(typeof sheet==='object'&&typeof document!=='undefined'){
       // Inclinar a máscara inteira. Girar as linhas individualmente abre
       // frestas entre as fileiras de pixels no rosto.
@@ -846,6 +1045,7 @@ globalThis.ElencoArticulado=(()=>{
       gem(pin,trim);
     }
   }
+  const gurdGrips={1:[15,19,32],2:[14,19,32],4:[13,19,38],8:[13,18,35],9:[12,22,48]};
   function adorn(slot,p,d,id,a,work,load,sheet){
     const {ctx,rect,line,oval,gem,part,dot,between}=d;
     const {chest,hip,dx,dy,back,limbs}=p;
@@ -853,7 +1053,7 @@ globalThis.ElencoArticulado=(()=>{
     const side=Math.abs(dx)>.95;
     const sway=Math.round(Math.sin(p.phase-.7)*(p.walk?3:1));
     const far=slot==='costas',near=slot==='maos';
-    identity(slot,p,d,id,sheet);
+    identity(slot,p,d,id,sheet,a.previewRig?.study);
     if(a.activity==='sleep'||a.activity==='greet'&&work)return;
     if(slot===(back?'roupa':'costas')){
       const root=dot(chest,-dx*10+(id==='pip'?dy*5:0),3);
@@ -882,12 +1082,14 @@ globalThis.ElencoArticulado=(()=>{
     }
     // Acessórios junto ao pulso conservam a mão anatômica ao virar.
     const held=(limb,paint)=>{
-      const behind=back||(side&&!limb.near);
+      // A pega de perfil precisa ficar visível além da manga.
+      const outer=side&&['nimble','ozzra','renko','tibbet','savra','dagna'].includes(id);
+      const behind=!outer&&(back||(side&&!limb.near));
       if(behind?far:near)paint(limb.hand);
     };
     if((id==='corvus'||id==='velorin')&&(!work||a.activity==='listen'))held(left,pt=>{
       const [x,y,z]=pt;
-      const base=Math.round(Math.min(2,z*.55)),start=[x,y-10];
+      const base=Math.round(Math.min(1,z*.55)),start=[x,y-10];
       line('#482b19',start,[x,base],3);
       line('#ce9136',start,[x,base-1],1);
       rect('#ffdb77',x-1,base-3,2,2);
@@ -923,7 +1125,7 @@ globalThis.ElencoArticulado=(()=>{
       return;
     }
     if(usesProp(id,a,work)){
-      const pair=pairedProp(work);
+      const pair=pairedProp(work,id);
       const arm=dx<-.1?left:right;
       const pt=pair?between(left.hand,h,back&&Math.abs(dx)>.1?(dx>0?.15:.85):.5):arm.hand;
       const [x,y]=pt;
@@ -931,9 +1133,12 @@ globalThis.ElencoArticulado=(()=>{
         const art=load('arte/habitantes/oficios.png');
         if(art){
           const ore=work.row===16;
-          const size=ore?26:27;
+          // Coordenadas da empunhadura na célula de 32 px. O punho é o pivô.
+          const grip=id==='gurd'?gurdGrips[work.row]:null;
+          const size=grip?.[2]??(ore?26:27);
           ctx.save();ctx.translate(x+(back&&ore?dx*7:0),y-(ore?4:pair?2:0));
           if(dx<-.1)ctx.scale(-1,1);
+          if(grip)ctx.translate((16-grip[0])*size/32,(16-grip[1])*size/32);
           ctx.drawImage(art,work.frame*32,work.row*32,32,32,-size/2,-size/2,size,size);
           ctx.restore();
           if(pair&&!back){
@@ -960,8 +1165,10 @@ globalThis.ElencoArticulado=(()=>{
     });
     if(id==='mella'&&slot===(back?'costas':'maos')){
       const [x,y]=between(h,left.hand,.5);
-      part([x-10,y],[x+10,y],3,3,colors.oak);
-      piece(ctx,sheet,'loaf',[x,y-2],false,.79);
+      const w=side?6:10;
+      part([x-w,y],[x+w,y],2,2,colors.oak);
+      piece(ctx,sheet,'loaf',[x,y-2],false,side?.55:.7);
+      for(const l of limbs)if(!side||l.near)part(l.hand,l.hand,3,3,colors.skin);
     }
     if(id==='zrix'&&!work)held(right,pt=>{
       const tip=dot(pt,Math.round(dx*3)+2,-10),base=dot(pt,-1,5);
@@ -993,7 +1200,7 @@ globalThis.ElencoArticulado=(()=>{
     if(['ozzra','renko','savra','nimble','dagna','sylveth','sael'].includes(id))held(right,pt=>{
       const [x,y]=pt;
       if(id==='dagna'){
-        piece(ctx,sheet,'dagger',pt,dx<-.1,.63);return;
+        piece(ctx,sheet,'dagger',pt,dx<-.1,.51);return;
       }
       if(id==='nimble'){piece(ctx,sheet,'hammer',pt,dx<0,.9);oval('#df8f40',x,y,3,2);return;}
       if(id==='ozzra'){
@@ -1003,8 +1210,8 @@ globalThis.ElencoArticulado=(()=>{
         piece(ctx,sheet,'sprig',pt,back,.9);
 
       }else if(id==='sael'){
-        piece(ctx,sheet,'net',pt,back,.98);
-        part(pt,pt,3,3,colors.azure);
+        if(a.previewRig?.study)a.previewRig.study.net(ctx,sheet,dot(pt,0,-2),back);
+        else piece(ctx,sheet,'net',pt,back,.84);
       }else{
         const tip=dot(pt,8*dx+6*dy,10);
         line(ink,pt,tip,4);line('#bfc8ce',pt,tip,2);
@@ -1023,6 +1230,82 @@ globalThis.ElencoArticulado=(()=>{
       }
       oval('#ffcc88',...h.slice(0,2),2,2);return;
     }
+  }
+  // Encaixes locais para a roupa civil. O esqueleto continua sendo Piloto.pose.
+  // O tecido acompanha as juntas, e nunca determina a posição delas.
+  function fitCivilian(opt,a,sheet,id){
+    const row=Math.floor(a.frame/5),side=row===2,back=row>=3;
+    const c=opt.costume,mirror=a.flip;
+    const gurd=id==='gurd',baker=id==='mella';
+    // A manga é presa à costura e ao cotovelo. A luva tem seu próprio eixo.
+    function sleeve(ctx,from,to,uv,width,reverse){
+      const [sx,sy,w,h]=uv,dx=to[0]-from[0],dy=to[1]-from[1];
+      const length=Math.max(2,Math.hypot(dx,dy));
+      ctx.save();ctx.translate(from[0],from[1]);
+      ctx.rotate(Math.atan2(-dx,dy));if(reverse)ctx.scale(-1,1);
+      const cap=width*.4;
+      ctx.beginPath();ctx.roundRect(-width/2,-cap,width,length+cap+2,cap);ctx.clip();
+      ctx.drawImage(sheet,sx,sy,w,h,-width/2,-cap,width,length+cap+2);
+      ctx.restore();
+    }
+    if(gurd){
+      c.armArt=(ctx,{shoulder,elbow,hand,s},p,{part,between})=>{
+        const r=c.arm*.88,reverse=shoulder[0]<p.chest[0];
+        part(shoulder,elbow,r,r-2,c.skin);
+        part(elbow,hand,r-1,r-3,c.skin);
+        sleeve(ctx,shoulder,elbow,[63,37,11,16],2*r,reverse);
+        patch(ctx,sheet,shoulder,68,43,5,6,r,r,reverse);
+        const guard=between(elbow,hand,.29);
+        patch(ctx,sheet,elbow,70,49,5,5,r-.9,r-1,reverse);
+        sleeve(ctx,guard,hand,[66,54,11,12],2*r-2,reverse);
+        patch(ctx,sheet,hand,70,67,5,5,r-1,r-1,reverse);
+      };
+      c.leg=(ctx,{thigh,knee,foot,roll},p,{part,dot,between})=>{
+        const r=c.thigh,ankle=dot(foot,0,-4),reverse=p.dx<0;
+        const toe=dot(foot,p.dx*3,roll-1);
+        part(thigh,knee,r,r-1,colors.umber);
+        part(knee,ankle,r-1,4,colors.umber);
+        sleeve(ctx,thigh,knee,[49,70,13,11],r*1.9,reverse);
+        sleeve(ctx,knee,ankle,[35,76,10,10],r*1.5,reverse);
+        patch(ctx,sheet,knee,55,80,6,4,r-.8,4,reverse);
+        part(ankle,toe,4,4,colors.umber);
+        if(side)patch(ctx,sheet,toe,34,87,7,5,7,4,reverse,2);
+        else patch(ctx,sheet,toe,55,87,7,5,6,4,reverse);
+      };
+      return;
+    }
+    c.armArt=(ctx,{shoulder,elbow,hand},p,{part,between})=>{
+      const reverse=shoulder[0]<p.chest[0],r=c.arm;
+      const fabric=baker?colors.oak:colors.olive;
+      part(shoulder,elbow,r,r-1,fabric);
+      part(elbow,hand,r-1,3,fabric);
+      sleeve(ctx,shoulder,elbow,baker?[38,2*96+45,10,11]:[59,45,9,13],r*2,reverse);
+      const cuff=between(elbow,hand,.57);
+      patch(ctx,sheet,elbow,baker?42:63,baker?53:55,4,4,r-.5,r-.5,reverse,baker?2:0);
+      part(cuff,cuff,4,4,baker?colors.cream:colors.oak);
+      part(hand,hand,3.5,3,c.skin);
+    };
+    if(!baker)return;
+    c.panel=(ctx,p,{part,dot})=>{
+      const [x,y]=p.hip,[u,v]=p.chest;
+      const w=side?8:10,hem=y+16,trail=Math.round(-p.dx*3+Math.sin(p.phase));
+      part(p.chest,p.hip,w,w,colors.oak);
+      // A faixa limpa abaixo da tábua fornece apenas o tecido. O laço fica nas costas.
+      ctx.save();ctx.beginPath();ctx.moveTo(u-w,v-5);ctx.lineTo(u+w,v-5);
+      ctx.lineTo(x+w,y);ctx.lineTo(x+trail+w+3,hem-2);
+      ctx.quadraticCurveTo(x+trail,hem+2,x+trail-w-3,hem-2);
+      ctx.lineTo(x-w,y);ctx.closePath();ctx.clip();
+      ctx.fillStyle='#713512';ctx.fillRect(x-22,v-6,44,44);
+      ctx.drawImage(sheet,39,3*96+48,16,15,u-w,v-5,w*2,y-v+6);
+      ctx.drawImage(sheet,32,3*96+63,30,19,x+trail-16,y-1,32,16);
+      if(!back){
+        const front=side?Math.sign(p.dx)*7:Math.round(p.dx*5);
+        const apron=side?5:8;
+        ctx.drawImage(sheet,41,38,11,10,u+front-apron,v-5,apron*2,y-v+6);
+        ctx.drawImage(sheet,36,68,22,13,x+front-apron-1,y-1,apron*2+2,15);
+      }
+      ctx.restore();
+    };
   }
   function options(a,work,sheet,load){
     const id=a.key.slice(4),fit=cast[id];
@@ -1045,6 +1328,10 @@ globalThis.ElencoArticulado=(()=>{
       suit,livery:colors[cloth],metalPalette:colors.iron,cloak:cape?{color:colors[cape][2]}:null,
       cloakLength:34,stance:stance(id,span,a,work),costume,portrait:(ctx,p)=>portrait(ctx,p,a,sheet,fit,work)};
     opt.pauldrons=false;
+    // O encaixe depende da largura e profundidade deste corpo, em unidades do rig.
+    const gurdGesture=id==='gurd'&&a.activity!=='sleep';
+    if((!work||gurdGesture)&&!a.previewRig?.armor&&id!=='sael')
+      opt.posture={advance:shape[id][3]>=11?1:2,depth:shape[id][3],reach:id==='gurd'?6:0};
     if(wanderer){
       const outfit=travelling[0];
       costume.legScale=tuning?.legs??1;
@@ -1063,15 +1350,19 @@ globalThis.ElencoArticulado=(()=>{
     }
     if(mantles[id])opt.cloak={color:colors[mantles[id][0]][2],civil:true};
     opt.cloakLength=hip+11;
-    return {opt,frame,lift:groundFit[id]||0,height:height*(sizeFit[id]||1)*72/(hip+46+opt.stance.torso),width:.35*width+.65*scaleX};
+    if(!a.previewRig?.armor&&(gurdGesture||!work&&['mella','savra'].includes(id)))
+      fitCivilian(opt,a,sheet,id);
+    const coat=a.previewRig?.study&&!a.previewRig.armor;
+    if(coat)a.previewRig.study.fit(opt,a,sheet,work);
+    return {opt,frame,lift:coat?1.5:groundFit[id]||0,height:height*(coat ? .93 : 1)*(sizeFit[id]||1)*72/(hip+46+opt.stance.torso),width:.35*width+.65*scaleX};
   }
   // Uma superfície por identidade. A pose só é redesenhada quando o
   // quadro muda. A posição no mundo não entra na chave da animação.
   const byContext=new WeakMap();
-  // Barba, punhos e cauda cruzam a cintura nessas folhas. Na locomoção
-  // civil a célula inteira preserva a oclusão que o artista desenhou.
-  const intact=new Set(['npc_gurd','npc_hund','npc_hess']);
   function draw(ctx,a,work,sheet,load){
+    if(a.key==='npc_sael'&&!a.previewRig?.armor&&a.previewRig?.study!==false&&
+       (!work||a.activity==='fish')&&a.activity!=='sleep')
+      a={...a,previewRig:{...a.previewRig,study:SaelCamadas}};
     if(a.key==='npc_brumdar'&&globalThis.Manequim&&!work){
       const {opt,frame}=options(a,work,sheet,load);
       const size=a.height/96;
@@ -1080,23 +1371,13 @@ globalThis.ElencoArticulado=(()=>{
       ctx.restore();return;
     }
     const armor=a.previewRig?.armor;
-    if(intact.has(a.key)&&!work&&!armor&&!a.previewRig?.proportions&&!globalThis.Manequim?.hasProfile(a.key)){
-      const size=Math.round(a.height),col=a.frame%5,row=Math.floor(a.frame/5);
-      const breath=a.moving?0:Math.round(size*.009*Math.sin(a.clock*2*Math.PI/cast[a.key.slice(4)][3]));
-      ctx.save();
-      if(!a.world)ctx.imageSmoothingEnabled=false;
-      if(a.flip)ctx.scale(-1,1);
-      ctx.drawImage(sheet,col*96,row*96,96,96,-Math.round(size/2),-Math.round(size*93/96)-breath,size,size+breath);
-      ctx.restore();
-      return;
-    }
     const {opt,frame,height,width,lift}=options(a,work,sheet,load);
     let last=byContext.get(ctx);
     if(!last){last=new Map();byContext.set(ctx,last);}
     if(!last.has(a.key))last.set(a.key,{buffer:Object.assign(document.createElement('canvas'),{width:320,height:288}).getContext('2d')});
     const entry=last.get(a.key),buffer=entry.buffer;
     const tick=work||a.key==='npc_tibbet'?Math.floor(a.clock*24):0;
-    const stamp=[a.sector,opt.action,frame,a.activity,tick,work?.frame,Math.round((work?.contact||0)*32),JSON.stringify(a.previewRig?.proportions),armor?.suit,armor?.armorVariant].join('/');
+    const stamp=[a.previewRig?.study?.id,a.sector,opt.action,frame,a.activity,tick,work?.frame,Math.round((work?.contact||0)*32),JSON.stringify(a.previewRig?.proportions),armor?.suit,armor?.armorVariant].join('/');
     if(entry.stamp!==stamp||entry.sheet!==sheet){
       buffer.setTransform(2,0,0,2,0,0);
       buffer.clearRect(0,0,160,144);
@@ -1111,7 +1392,9 @@ globalThis.ElencoArticulado=(()=>{
           palm:Math.max(3,Math.round(arm*.65)),draw:(slot,p,d)=>identity(slot,p,d,a.key.slice(4),sheet)
         }});
       }
-      Oficina.paint(buffer,null,opt,frame);
+      const study=!armor&&a.previewRig?.study;
+      const pose=study?.attach?.(Piloto.pose(opt,frame),a,work);
+      Oficina.paint(buffer,null,opt,frame,'all',pose);
       entry.sheet=sheet;entry.stamp=complete?stamp:null;
     }
     const z=height*a.height/72,k=z*width;
@@ -1153,7 +1436,7 @@ globalThis.ElencoArticulado=(()=>{
     }
     return {height:height*49*66/72,width,native,opt:{livery:opt.livery,portrait:opt.portrait,stance,costume}};
   }
-  function identity(slot,p,d,id,sheet){
+  function identity(slot,p,d,id,sheet,study){
     const {ctx,dot,part,gem}=d,{dx,dy,hip,back,head}=p;
     if(slot==='costas'&&(id==='brumdar'||id==='dagna'))part(dot(head,0,6),p.chest,6,8,colors.oak);
     if(slot==='costas'&&id==='brumdar'&&back&&Math.abs(dx)>.1){
@@ -1184,11 +1467,13 @@ globalThis.ElencoArticulado=(()=>{
     const side=Math.abs(dx)<.1?1:-Math.sign(dx);
     if(id==='hess'||id==='savra'||id==='zrix'){
       const axial=id==='zrix'&&Math.abs(dx)<.1;
-      const root=axial?dot(hip,0,back?4:9):dot(hip,side*(back?2:7),5);
+      const root=axial?dot(hip,0,back?4:9):dot(hip,side*(back?2:7),id==='savra'?9:5);
       ctx.save();ctx.translate(...root);ctx.rotate(side*sway*.05);
       if(axial)ctx.rotate(back?.54:.18);
+      if(id==='savra'&&back)ctx.rotate(side*.82);
       piece(ctx,sheet,id+'Tail',[0,0],side<0,.86);ctx.restore();
     }
+    if(id==='sael'&&study)return study.tail(ctx,p,sheet);
     if(id==='sael'||id==='ozzra'){
       const pal=id==='sael'?colors.azure:colors.umber;
       const curve=Array.from({length:10},(_,i)=>dot(hip,side*(6+i*2)+sway*i/7,3+7*Math.sin(i*.51)));

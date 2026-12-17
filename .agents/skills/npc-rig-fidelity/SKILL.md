@@ -1,17 +1,25 @@
 ---
 name: npc-rig-fidelity
-description: Revisar e corrigir a fidelidade de um personagem articulado à arte aprovada de Cindar’s Hope. Aplicar o método do Brumdar quando houver recortes, perda de volume, poses estranhas, pés flutuantes, roupa sem contraste ou acessórios soltos durante giros, gestos e trocas de equipamento.
+description: Revisar e corrigir a fidelidade de um personagem articulado à arte aprovada de Cindar’s Hope. Aplicar a montagem por camadas do Sael e a revisão do Brumdar quando houver recortes, perda de volume, poses estranhas, pés flutuantes, roupa sem contraste ou acessórios soltos durante giros, gestos e trocas de equipamento.
 ---
 
 # Fidelidade do manequim por personagem
 
 Trabalhe um personagem por vez. Use o Brumdar como referência de acabamento. Preserve a anatomia, as cores, o ofício e a escala do personagem em análise. O método está em `prototipo/manequim.js`, em especial nas cinco vistas, na separação das peças e no encaixe das juntas. Para criação de folhas consulte também `npc-walk-animation`.
 
+## Procedimento obrigatório para cada personagem
+
+Leia [Método do Sael](metodo-sael.md) antes de editar. Comece pela aprovação da própria folha, parte por parte. Preencha a ficha do método para cada ID e rota visual. Em lote, separe a lista de IDs que receberam apenas mudanças comuns dos que tiveram as próprias peças reconstruídas e revisadas. Só declare o método completo após validar as peças, os contatos e o movimento no jogo.
+
 ## 1. Diagnosticar antes de editar
 
 - Abra a referência aprovada e `prototipo/arte/habitantes/<id>.png`. Compare em escala nativa e ampliada com `testes/atelie-movimento.html` e `testes/catalogo-npcs.html` servidos da raiz do protótipo. No catálogo, a URL guarda personagem, ação e direção. Pause no defeito.
 - Anote ID, ação, direção, fase, roupa, objeto, diferença observada e causa provável. Distinga traço ausente na fonte, máscara estreita, pivô errado, ordem de desenho e erro de escala. Repita com o lado oposto.
 - Meça na célula de 96 px a linha das solas, centros do quadril, cinto e crânio, limites do queixo, ombros, mãos, largura do peito e barra. Compare a mesma fase. Na caminhada há 20 passos de animação por ciclo, cinco colunas na folha e oito rumos projetados. Consulte `HabitantesAnimados.gait` para a linha, coluna e reflexão reais.
+
+## Prova por camadas antes de trocar o desenho
+
+Use [o protocolo de silhueta](silhueta.md) quando cabeça, tórax ou roupa perderem a identidade do sprite. Compare a arte, a última versão aceita e o estudo. Preserve a versão jogável até revisar os três conjuntos na mesma fase.
 
 ## 2. Corrigir de dentro para fora
 
@@ -67,3 +75,9 @@ Use a Gruta como caso de regressão. Abra `testes/catalogo-npcs.html#npc_gruta/w
 3. Marque o centro entre as solas, fivela, esterno, ombros, queixo, topo do cabelo e punhos. Compare segmentos e inclinação. Ajuste o comprimento do tórax separado do quadril, alcance do punho separado da largura da manga, apoio separado da colisão. Observe mãos livres, objetos nas costas e passagem do braço diante do tronco. Use tecidos sem mão ou equipamento impresso. Faça a camada de trás continuar sob o membro articulado.
 4. No PowerShell defina $env:PROTO_POSTURA='1' e execute node prototipo/testes/navegador.cjs. Inspecione Library/postura-npcs/alturas.json e as pranchas PNG. O teste mede 20 fases em oito rumos por morador. A faixa de 1,5 px entre médias do topo é uma triagem. Confira também comparison, com altura, base e diferença para a fonte por quadro. Abra revisar.json para as vistas com diferença média absoluta acima de 3 px na altura ou 2 px na base. Compare a variação da própria folha antes de mudar o porte. Use escala constante por ID para evitar saltos. Cauda, cajado, chifres e rede podem definir os extremos. Qualquer diferença persistente exige inspeção da anatomia antes de calibrar.
 5. Use Sael sul e perfis para detectar tórax curto, manga estreita e rede misturada à perna. Confira Hess NE pela orientação dos chifres, Zrix SO/NO pela altura e cauda, Peregrino SO pela orelha e nariz. Reprove prancha que corte acessórios. Revise a 1× e ampliado com outro revisor, em movimento e com armadura. Registre o que ainda diverge por ID antes de repetir a solução no elenco.
+
+## Critérios de aceitação do porte
+
+Use [a ficha de silhueta](silhueta.md) para cada ID. Antes de alterar o rig, meça a folha e o jogo com a mesma câmera e o protagonista ao lado. Registre altura média da figura, topo relativo ao solo, base dos pés, largura dos ombros e comprimento visível do tronco. Meça largura sem objetos carregados. Confira separadamente a figura inteira com acessórios. Não transfira as medidas do Sael para os demais.
+
+Reprove variação de escala por fase ou direção, deformação da cabeça para compensar altura, costura que desliza no tórax e cópia de pele ou mandíbula na textura da roupa. Confira na saída de jogo, sem parâmetros de estudo. Execute node --test prototipo/testes/elenco.test.cjs e o teste PROTO_POSTURA. Registre a lista residual de vistas por ID mesmo com os testes verdes. Não conclua fidelidade só pela média.

@@ -57,3 +57,7 @@ Affected file/direction/frames, evidence, diagnosis and smallest suggested corre
 ## Source comparison for articulated residents
 
 Follow the calibration in [npc-rig-fidelity](../npc-rig-fidelity/SKILL.md) whenever a sprite sheet exists. Pair source and runtime by actor, facing, stance and gait phase on the same ground line. Check direction independently from the renderer. A stable height through a turn can still hide a shortened torso, tilted jaw or displaced feet. Record missing references, visible deviations, deliberate asymmetry and which poses were actually played. Never infer action fidelity from the walk boards alone.
+
+## Shoulder and scale regression
+
+Run a shared-ground lineup including the playable hero at gameplay scale. Reject individually fitted thumbnails as scale evidence. Check both shoulder offsets from the chest across the full loop and the last-to-first transition. Trace collar, jaw, shoulder seam and cuff separately at native size and enlarged. Inspect the torso without the head for duplicated facial details. Follow the [Sael checklist](../npc-rig-fidelity/silhueta.md). Compare the hero's feet, grips and weapon or tool contacts before and after. Report which directions exceed source tolerances, which actions were played, and any untested equipment. A passing pose test covers only the joints it measures.

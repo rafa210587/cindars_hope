@@ -79,7 +79,7 @@ const Piloto = (() => {
     staff:{bend:1,advance:1,pitch:.84},
     wand:{bend:1,advance:2,pitch:.94}
   };
-  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase},frame){
+  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,posture,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase},frame){
     const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
     const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
     const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
@@ -169,6 +169,13 @@ const Piloto = (() => {
     const profileView=abs(dx)>.99&&(walk||idle)&&!g;
     const head=point(push+lean-(profileView?1:0),step*.18+sway*(walk?.48:1.42),53-sink-ev*2-(g?.bowHead||0));
     const span=stance?.span??8;
+    const anchored=posture&&(walk||idle)&&!g&&!sentado&&!air&&!crouch&&!brace&&!turn&&
+      !drive&&!shield&&!inHand&&!offhand&&!stance?.equipped&&!readiness&&!sprint;
+    const lead=anchored&&walk?round(posture.advance*dx):0;
+    if(anchored){
+      chest[0]+=lead;
+      head[0]=chest[0]+(walk?Math.sign(lead):0);
+    }
     const sockets=[-1,1].map(s=>[push-s*span*sin(twist)-(profileView?2:0),s*span*cos(twist)+sway,38-sink+step*s*.8+(profileView?1:0)]);
     const joined=two&&!dual&&!bow&&(readyCarry||cut||guard||(change&&draw>.29));
     const extension=family==='spear'&&cut?thrust(heavy,t):0;
@@ -345,6 +352,25 @@ const Piloto = (() => {
       if(stance&&!stance.equipped){
         for(const joint of [shoulder,elbow,hand])joint[1]-=round((joint[2]-chest[2])*.3);
         shoulder[1]-=2;
+      }
+      if(anchored){
+        // Fixar a costura no tórax sem mover o punho resolvido pela cinemática.
+        if(posture.reach&&!stance?.hands[s<0?0:1]){
+          const extension=round(posture.reach*abs(dy));
+          hand[1]+=extension;elbow[1]+=round(extension*.36);
+          if(profileView){
+            // O punho distante avança além do cinto quando o outro braço recua.
+            const near=shoulder[2]>=chest[2];
+            const arc=round((hand[0]-chest[0]-dx*3)*.48);
+            const advance=arc+round(dx*posture.reach*(near?-.65:1.2));
+            hand[0]+=advance;elbow[0]+=round(advance*.45);
+          }
+        }
+        const sx=chest[0]-round(s*span*dy+dx*posture.depth*.24);
+        const sy=chest[1]+round(s*span*dx*(stance ? .25 : .55))-(stance?2:0);
+        elbow[0]+=round((sx-shoulder[0])*.5);
+        elbow[1]+=round((sy-shoulder[1])*.5);
+        shoulder[0]=sx;shoulder[1]=sy;
       }
       if(shaftDepth&&joined&&s<0){
         const supportDepth=gripDistance*(axis[0]*dy+axis[1]*dx);

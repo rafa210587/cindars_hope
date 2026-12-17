@@ -48,6 +48,8 @@ test('o elenco completo projeta as articulações do piloto e mantém as suas pr
           // A copa é desenhada à parte. A folha fornece o rosto e as orelhas.
           const row=Math.floor(a.frame/5),start=[22,22,26,28,30][row],end=[49,49,49,41,47][row];
           assert.deepEqual(heads.map(([,x,y])=>y),Array.from({length:end-start},(_,j)=>row*96+start+j));
+        }else if(key==='npc_sael'){
+          assert.ok(heads.length>=5 && heads.some(([,x,y,w,h])=>h>=32&&w>=38),key);
         }else assert.ok(heads.length>15,key);
         for(const [src,x,y,w,h] of heads){
           assert.ok(src.endsWith((key)+'.png'));
@@ -313,5 +315,114 @@ test('a capa é tecido independente e o cajado usa somente o ornamento da folha'
         assert.ok(Math.abs(p.limbs[0].hand[0]-p.head[0])>=9,key+' rosto '+i);
       }
     }
+  }
+});
+
+test('Sael no estudo mantém as duas mangas presas à gola nos oito rumos',()=>{
+  const study=env.SaelCamadas;
+  for(let i=0;i<8;i++){
+    const anchors=[new Set(),new Set()],wrists=[[],[]];
+    for(let n=0;n<20;n++){
+      const a=actor('npc_sael',i,n);
+      a.previewRig={study};
+      const {opt,frame}=env.ElencoArticulado.options(a,null,'sheet',x=>x);
+      const pose=env.Piloto.pose(opt,frame);
+      const p=study.attach(pose,a,null);
+      assert.equal(p.chest[0]-pose.chest[0],[2,1,0,-1,-2,-1,0,1][i]);
+      assert.deepEqual(p.hip,pose.hip);
+      if(i===0||i===4){
+        const [free,net]=p.limbs;
+        assert.ok((free.hand[0]-p.chest[0])*p.dx<0);
+        assert.ok((net.hand[0]-p.chest[0])*p.dx>0);
+      }
+      assert.equal(study.attach({...pose,walk:false},a,null).lean,0);
+      p.limbs.forEach(({shoulder,hand},j)=>{
+        const x=shoulder[0]-p.chest[0],y=shoulder[1]-p.chest[1];
+        anchors[j].add([x,y].join('/'));
+        assert.ok(Math.abs(x)<=11&&Math.abs(y)<=3);
+        wrists[j].push([hand[0]-shoulder[0],hand[1]-shoulder[1]]);
+      });
+      const fishing=study.attach(pose,a,{row:1});
+      assert.equal(fishing.lean,0);
+      fishing.limbs.forEach((limb,j)=>assert.deepEqual(limb.hand,pose.limbs[j].hand));
+    }
+    for(const anchor of anchors)assert.equal(anchor.size,1);
+    for(const cycle of wrists)cycle.forEach(([x,y],n)=>{
+      const [u,v]=cycle[(n+1)%cycle.length];
+      assert.ok(Math.hypot(x-u,y-v)<=3,'salto no punho '+i+'/'+n);
+    });
+    assert.ok(new Set(wrists[0].map(String)).size>1);
+  }
+});
+
+test('costuras acompanham o peito sem mudar a passada ou os contatos do protagonista',()=>{
+  const P=env.Piloto;
+  for(const key of [...Object.keys(profiles),'player'])for(let i=0;i<8;i++){
+    const offsets=new Set();
+    for(let n=0;n<20;n++){
+      const a=actor(key,i,n);
+      const hero=key==='player';
+      const {opt,frame}=hero?{opt:{...env.HeroiEquipado.look({worn:{}},{dir:P.dirs[i]}),carry:'back',action:'walk'},frame:n}:
+        env.ElencoArticulado.options(a,null,'sheet',x=>x);
+      const raw=P.pose(opt,frame);
+      const p=key==='npc_sael'?env.SaelCamadas.attach(raw,a,null):raw;
+      offsets.add(p.limbs.map(l=>[l.shoulder[0]-p.chest[0],l.shoulder[1]-p.chest[1]]).join());
+      if(hero)for(const action of ['walk','light','heavy','guard','dodge']){
+        const f=n%P.frames(action,opt.id);
+        const actual=P.pose({...opt,action},f),previous=P.pose({...opt,action,posture:null},f);
+        for(const [j,limb] of actual.limbs.entries())for(const joint of ['foot','hand'])
+          assert.deepEqual(limb[joint],previous.limbs[j][joint],action);
+      }
+    }
+    assert.equal(offsets.size,1,key+' '+i);
+  }
+});
+
+test('Gurd alterna a mão visível além da cintura nos dois perfis',()=>{
+  for(const i of [0,4]){
+    const extremes=[-Infinity,-Infinity];
+    for(let n=0;n<20;n++){
+      const {opt,frame}=env.ElencoArticulado.options(actor('npc_gurd',i,n),null,'sheet',x=>x);
+      const p=env.Piloto.pose(opt,frame);
+      for(const l of p.limbs){
+        const k=Number(l.near);
+        extremes[k]=Math.max(extremes[k],(l.hand[0]-p.hip[0])*p.dx);
+      }
+    }
+    assert.ok(extremes[0]>17&&extremes[1]>8,extremes.join('/'));
+  }
+});
+test('a barba de Brumdar continua abaixo da maçã do rosto nas diagonais traseiras',()=>{
+  for(const i of [5,7]){
+    const a=actor('npc_brumdar',i,0);
+    const {opt,frame}=env.ElencoArticulado.options(a,null,'sheet',x=>x);
+    const outline=[];
+    const ctx=new Proxy({lineTo:(x,y)=>outline.push([x,y])},{get:(o,k)=>o[k]||(()=>{})});
+    env.Manequim.paint(ctx,a,'sheet',env.Piloto.pose(opt,frame),{only:'braids'});
+    for(const [x,y] of [[68,44],[68,51],[42,55],[33,52]]){
+      let inside=false;
+      for(let j=0;j<outline.length;j++){
+        const [u,v]=outline[j],[r,t]=outline[(j+1)%outline.length];
+        if((v>y)!==(t>y)&&x<u+(r-u)*(y-v)/(t-v))inside=!inside;
+      }
+      assert.ok(inside,[i,x,y].join('/'));
+    }
+  }
+});
+
+test('Gurd mantém os membros articulados nos gestos e usa as duas mãos na entrega e oração',()=>{
+  for(let i=0;i<8;i++)for(const activity of ['guard','greet','listen','craft','pray','deliver','fish']){
+    const a=actor('npc_gurd',i,0,false);
+    a.activity=activity;
+    a.clock=a.sinceStop=H.period(activity)/2;
+    const {opt}=env.ElencoArticulado.options(a,H.workPose(a),'sheet',x=>x);
+    assert.ok(opt.posture);
+    const hands=opt.stance.hands;
+    if(activity==='pray'||activity==='deliver'){
+      assert.ok(hands.every(Boolean));
+      assert.equal(hands[0][2],hands[1][2]);
+      assert.equal(hands[0][1],-hands[1][1]);
+    }
+    if(activity==='greet'||activity==='listen')assert.ok(hands[[3,4,5].includes(i)?0:1][2]>40);
   }
 });

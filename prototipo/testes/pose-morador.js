@@ -1,6 +1,6 @@
 'use strict';
 // Mesmo desenho nas capturas de validação e no catálogo interativo.
-globalThis.desenharMorador=function(g,art,{key,id,job},t,i){
+globalThis.desenharMorador=function(g,art,{key,id,job,study},t,i){
   const H=HabitantesAnimados,sword='weapon_sword_iron',bow='weapon_bow_wood';
   const load=url=>art[url];
   if(job<9)return GrupoCampanha.drawWorker(g,{key,job},0,0,1,load,t);
@@ -17,6 +17,7 @@ globalThis.desenharMorador=function(g,art,{key,id,job},t,i){
   }
   const a=H.body(key,'npc',{x:0,y:0,dx:Math.cos(i*Math.PI/4),dy:Math.sin(i*Math.PI/4),moving:id==='walk',distance:t*RotinasCidade.profiles[key].speed,sinceStop:t},H.porte(key,'town'),t);
   a.activity=id;
+  if(study===false&&key==='npc_sael')a.previewRig={study:false};
   if(id==='sleep'){
     const bed={sprite:'bed',x:0,y:0,facing:0};
     MoveisVale.interior(g,bed);

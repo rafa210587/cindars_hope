@@ -7,9 +7,9 @@ globalThis.Manequim=(()=>{
   const views=[
     {shoulders:[[30,41],[69,41]],belt:[49,60],width:17,head:[49,34],outline:[30,10,68,10,67,34,62,39,60,53,49,56,39,53,36,38,30,34]},
     {shoulders:[[33,42],[65,44]],belt:[49,60],width:16,head:[48,34],outline:[31,13,66,12,70,37,59,37,56,48,50,55,36,56,31,51]},
-    {shoulders:[[44,46],[53,48]],belt:[48,64],width:16,head:[48,35],outline:[28,16,61,15,62,40,49,41,46,45,40,58,30,58]},
+    {shoulders:[[44,46],[53,48]],belt:[48,64],width:16,head:[48,35],outline:[27,15,61,15,62,40,53,40,47,45,45,53,41,57,40,60,31,60,27,55]},
     {shoulders:[[32,40],[69,40]],belt:[50,61],width:18,head:[50,34],outline:[34,12,66,12,69,33,62,39,61,58,41,58,38,37,34,35]},
-    {shoulders:[[33,42],[57,44]],belt:[47,62],width:17,head:[48,34],outline:[32,12,69,12,69,48,62,42,53,39,47,46,43,58,37,58,34,47,31,48]}
+    {shoulders:[[33,42],[57,44]],belt:[47,62],width:17,head:[48,34],outline:[28,11,72,11,72,54,66,55,65,42,60,39,54,39,50,43,45,49,44,58,38,58,38,51,35,56,30,56,30,46,32,34]}
   ];
   const round=Math.round;
   // Multiplicadores em relação às medidas de cada atlas. Não alteram a passada.
@@ -130,6 +130,10 @@ globalThis.Manequim=(()=>{
         ctx.closePath();ctx.clip();ctx.translate(-belt[0],-belt[1]);
         const span=Math.max(chest,waist,hem);
         piece(cloth,add(belt,0,-4),span*2+4,40,flip,0,'bar');
+        if(!plate&&!plain&&row>0){
+          piece([3,38,50,23,10],add(belt,0,-10),span*2,21,flip,0,'bar');
+          piece([3,38,64,22,11],add(belt,0,8),span*2,16,flip,0,'bar');
+        }
         if(plate){
           for(let i=0;i<5;i++)piece([2,47,44,13,9],add(belt,0,-17+i*7),span*2+4,13,flip,0,'bar');
         }else if(!plain){
@@ -149,9 +153,15 @@ globalThis.Manequim=(()=>{
     };
     function hair(){
       if(!show('braids'))return;
-      if(row===2||row===1){
-        const root=add(head,(flip?-1:1)*(row===2?14:12),-5);
-        const tip=add(root,(flip?-1:1)*(5+2*Math.sin(p.phase)),row===2?24:17);
+      if(row===2){
+        // A mecha de perfil continua atrás da ombreira até a presilha.
+        ctx.save();ctx.translate(...head);if(flip)ctx.scale(-1,1);
+        ctx.drawImage(sheet,59,2*96+23,14,34,11,-12,14,34);
+        ctx.restore();
+      }
+      if(row===1){
+        const root=add(head,(flip?-1:1)*12,-5);
+        const tip=add(root,(flip?-1:1)*(5+2*Math.sin(p.phase)),17);
         segment([2,63,32,5,19],root,tip,6,flip);
         piece([2,65,51,5,5],tip,6,6,flip);
       }

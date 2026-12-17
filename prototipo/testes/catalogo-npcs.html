@@ -78,14 +78,14 @@ nav{margin:0 0 8px}nav button{padding:5px 11px}
 <div id="views"></div>
 <div class="controls"><button id="prevMove" aria-label="Movimento anterior">‹</button><select id="move" aria-label="Movimento"></select><button id="nextMove" aria-label="Próximo movimento">›</button>
 <select id="speed" aria-label="Velocidade"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select>
-<button id="compare" aria-pressed="false" title="Comparar a caminhada com a folha original">Comparar sprite</button><button id="tour" title="Trocar de morador automaticamente a cada 5 segundos">Passeio</button></div>
+<button id="study" hidden aria-pressed="false">Sael por camadas</button><button id="compare" aria-pressed="false" title="Comparar a caminhada com a folha original">Comparar sprite</button><button id="tour" title="Trocar de morador automaticamente a cada 5 segundos">Passeio</button></div>
 <div class="controls"><button id="play">Pausar</button><button id="prevFrame" aria-label="Quadro anterior">−1</button><input type="range" id="phase" min="0" max="99" value="0" aria-label="Quadro do movimento"><button id="nextFrame" aria-label="Próximo quadro">+1</button><output id="counter"></output></div>
 <div id="quick"></div>
 <footer>← → moradores　 ·　 ↑ ↓ movimentos　 ·　 Espaço pausa　 ·　 1–8 direção　 ·　 , e . quadro a quadro<br>As sugestões são da rotina do morador. O seletor também permite simular outras ações sem alterar a campanha.</footer>
 </article></div></main>
 <script src="arcos-visuais.js"></script><script src="arsenal-visual.js"></script><script src="aldeia-dados.js"></script><script src="rotinas-cidade.js"></script>
-<script src="piloto-catalogo.js"></script><script src="piloto-tecnicas.js"></script><script src="piloto-corpo.js"></script><script src="piloto-elementos.js"></script><script src="manequim.js"></script><script src="piloto-arte.js"></script><script src="elenco-articulado.js"></script><script src="habitantes-animados.js"></script>
-<script src="personagem-quadros.js"></script><script src="equipamento-jogo.js"></script><script src="heroi-equipado.js"></script>
+<script src="piloto-catalogo.js"></script><script src="piloto-tecnicas.js"></script><script src="piloto-corpo.js?encaixe=6"></script><script src="piloto-elementos.js"></script><script src="manequim.js?v=barba5"></script><script src="piloto-arte.js"></script><script src="elenco-articulado.js?v=postura4&encaixe=ossos10"></script><script src="habitantes-animados.js"></script>
+<script src="personagem-quadros.js"></script><script src="equipamento-jogo.js"></script><script src="heroi-equipado.js?encaixe=6"></script>
 <script src="aventura-dados.js"></script>
 <script src="oficio-visual.js"></script>
 <script src="magias-visuais.js"></script>
@@ -93,6 +93,6 @@ nav{margin:0 0 8px}nav button{padding:5px 11px}
 <script src="gestos-equipados.js"></script>
 <script src="grupo-campanha.js"></script>
 <script src="moveis-vale.js"></script>
-<script src="testes/pose-morador.js"></script>
-<script src="testes/catalogo-npcs.js"></script>
+<script src="testes/pose-morador.js?v=postura4"></script>
+<script src="testes/catalogo-npcs.js?v=postura4"></script>
 </html>
