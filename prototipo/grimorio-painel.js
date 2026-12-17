@@ -391,7 +391,7 @@ function paint(){
  ctx.imageSmoothingEnabled=false;stage(time);if(!base.naturalWidth)return;
  const a=facing*PI/4,c=cos(a),s=sin(a),self=passive||Grimorio.self.has(d.id);
  const chain=d.id==='M10'||d.id==='O23'||d.id==='D16';
- const dist=self?0:chain?94:t===0?74:t===4?134:123,loc=(u,v=0,h=0)=>[160+c*(u-dist/2)-s*v,134+.61*(s*(u-dist/2)+c*v)-h];
+ const dist=self?0:chain?94:t===0?74:t===4?134:123,loc=(u,v=0,h=0)=>[160+c*(u-dist/2)-s*v,(d.id==='C24'?151:134)+.61*(s*(u-dist/2)+c*v)-h];
  const move=t===3&&n===6?27-55*ease(f):t===0&&[1,11,13,16].includes(n)?(n===11?48*ease(f*1.6):n===16?34*sin(PI*f):29*pulse):t===2&&n===16?dist*ease((f-.34)*3):t===1&&n===11?-22*pulse:t===3&&[7,11,19].includes(n)?64*ease(f)-32:0;
  const [hx,hy]=loc(move,0,t===0&&n===13?24*pulse:0),[x,y]=loc(dist);
  const multi=t===2&&[10,18,24].includes(n)||t===1&&[5,8,20,21].includes(n)||t===4&&[20,23].includes(n);
@@ -402,6 +402,11 @@ function paint(){
  const action=t===0?([3,7,8,14,19,23,24].includes(n)?'guard':[9,10,13,16].includes(n)?'heavy':n===12?'dodge':'light'):t===1?(n===1||passive?'aim':'shot'):t===3&&[7,11,19].includes(n)?'dodge':t===3&&n===4?'guard':t===4&&n===2?'draw':'idle';
  let hand;
  const drawHero=()=>{oval('#08141599',hx,hy,21,6);hand=actor(hx,hy,action,f)};
+ if(d.id==='C24'){
+   ctx.save();ctx.scale(1.25,1.25);
+   GrimorioEfeitos.guardianBehind(ctx,hx/1.25,hy/1.25,age-1150,rank);
+   ctx.restore();
+ }
  const entities=[[hy,drawHero]];
  if(show)targets.forEach(([u,v],j)=>entities.push([v,()=>{
    const delay=d.id==='M10'?j*.029:0;

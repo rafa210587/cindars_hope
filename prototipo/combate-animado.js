@@ -288,6 +288,15 @@
     }
     ctx.restore();
   }
+  function drawGuardians(ctx,s,t,W,H){
+    if(!s.adv||s.adv.dead)return;
+    const f=frame(s,t);
+    for(const ev of f.events){
+      if(ev.kind!=='grimPulse'||ev.code!=='C24'||ev.ally&&ev.ally!==s.village?.party?.[0])continue;
+      const owner=ev.ally?ev:s;
+      globalThis.GrimorioEfeitos?.guardianBehind(ctx,owner.x*W,owner.y*H,f.now-ev.at,ev.rank||1);
+    }
+  }
   function drawGround(ctx,s,v,t,W,H){
     if(!s.adv)return;
     const f=frame(s,t),catalog=globalThis.AventuraDados;
@@ -1296,7 +1305,7 @@
     const base=artBase(e,atlas);
     drawSprite(ctx,atlas[base]?base:atlas[base+'_idle']?base+'_idle':base+'_walk',0,0,52);
   }
-  const api={portrait,studyFrame,castArt,element,shape,drawEnemy,drawEffects,drawGround,drawShield,footprint,heroRim,contactAge};
+  const api={portrait,studyFrame,castArt,element,shape,drawEnemy,drawEffects,drawGuardians,drawGround,drawShield,footprint,heroRim,contactAge};
   globalThis.CombateAnimado=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();

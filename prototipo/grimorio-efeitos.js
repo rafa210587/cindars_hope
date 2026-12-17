@@ -561,79 +561,25 @@ function campaignMagic(ctx,d,ev,seconds,W,H,hand,step=ev.step||0){
  magic(ctx,{n,rank,hx,hy,x,y,hand:hand||loc(13,0,27),a,R,time,targets,loc,dist,move:dist,step,areaBonus:ev.areaBonus,facing:round(a*4/PI)});
  ctx.restore();
 }
-// Fragmentos ancorados no contato. Cada pulso desenha somente a sua própria fase.
-// Meio corpo de Kanthor. O manto termina acima dos ombros do portador.
-const guardian=[
-'          aaaabbb          ',
-'        aabbbbbcca         ',
-'       abbbbbbbbcda        ',
-'      abbaabbbbbbda        ',
-'     abbaaabaaaabcd        ',
-'    abbaaabbeeeebcd        ',
-'   aabbaaabbcdecbd         ',
-'  aabbaaaabbbccbd          ',
-' aaabaaaabbbabbbdbbbaa     ',
-'  aaaaabbcddbaabbbcccbaa   ',
-'   aabccdddcbaabbccddddba  ',
-'  abcdccbbbcddcccbbbbbcca  ',
-' abddcbaaaabcdddcbbaaabbca ',
-' acbcbaabbabbdcbbbcdddcbaa ',
-'abbbaabcddbbbdbaabcbbbcbaa ',
-'abaaabbccbbabdbabbcbbbcbaa ',
-' aaabbbbbbaacdcaaabccccbaa ',
-'  abbaaabaabcdcbaabbbbbaa  ',
-'  abaaabaaabcbcbabaabbaa   ',
-'  aaaa aa  bbabb aa  aa    ',
-'   aa   a   a a  a    a    '
-];
-const heraldry=[
-'    ggggg    ',
-'gggglllllgggg',
-'gbbbbbbbbbbbg',
-'gggggglgggggg',
-'gcbbbbgbbbbcg',
-'gcgggglggggcg',
-'gccbabgbabccg',
-' gccabgbaccg ',
-'  gccbgbccg  ',
-'   gccgccg   ',
-'    gclcg    ',
-'     glg     ',
-'      g      '
-];
-const oathInk={a:'#111829',b:'#233956',c:'#5595b7',d:'#e2ac5e',e:'#fff2a7',g:'#ffc867',l:'#fff6c9'};
-function crest(box,rows,x,y,scale){
- const left=x-Math.floor(rows[0].length*scale/2);
- rows.forEach((row,i)=>{
-   for(let j=0;j<row.length;){
-     const key=row[j],start=j++;
-     while(row[j]===key)j++;
-     if(key!==' ')box(oathInk[key],left+start*scale,y+i*scale,(j-start)*scale,scale);
-   }
- });
+// Kanthor surge atrás do herói. Os fragmentos de guarda ficam à frente dos pés.
+function guardianBehind(ctx,x,y,age,rank){
+ if(age<0||age>=1150)return;
+ const p=age/1150;
+ globalThis.FonteKanthor?.drawOath(ctx,x,y,p,rank);
 }
 function oath(ctx,x,y,p,rank){
  const {box,line}=brushes(ctx);
- const rise=ease(p*3.6),breath=sin(PI*p);
- const top=y-75-10*rise;
- ctx.save();
- ctx.globalAlpha*=clamp(p*9)*(.44+.53*cos((p-.27)*PI*1.55)**2);
- crest(box,guardian,x,top,2);
- // Espada baixa e escudo do brasão, como na referência da praça.
- line('#223148',x-29,top+30,x-9,top+47,6);
- line('#9cdeeb',x-29,top+29,x-9,top+46,2);
- line('#e7b965',x-30,top+37,x-21,top+27,3);
- crest(box,heraldry,x+19,top+22,2);
- ctx.restore();
+ const rise=ease(p*4),sway=sin(p*PI);
  for(const side of [-1,1]){
-   if(rank===3)ribbon(box,t=>[x+side*(26+19*sin(PI*t)),y-9-62*t*rise],5*breath,['#284764','#569eb6','#ffcd78','#fffde0']);
-   for(let j=0;j<rank;j++){
-     const f=ease((p-.065*j)*4.2);
-     if(f<=0)continue;
-     const u=x+side*(13+f*(9+j*10)),v=y-13-14*j-6*breath-12*(1-f);
-     ctx.save();ctx.globalAlpha*=f;
-     crest(box,heraldry,u,v,j===0&&rank===3?1.5:1);
-     ctx.restore();
+   const u=x+side*(16+8*rise),v=y-2-4*sway;
+   // Os dois lados da guarda se fecham como placas de um único escudo.
+   const plate=t=>[u+side*(5*sin(PI*t)-8*t),v-(10+rank*3)*t*rise+3*sin(PI*t)];
+   ribbon(box,plate,4+rank,['#19364f','#39799a','#ffd16b','#fff3be'],22);
+   for(let j=0;j<rank*2;j++){
+     const f=(p*1.12+j*.31)%1;
+     const a=x+side*(16+rank*5+7*sin(j*5+p*4)),b=y-3-f*(25+rank*14);
+     line(j%2?'#9edee2':'#ffca67',a,b,a+side,b+2+3*f,1);
+     box('#fff4b4',a,b,2);
    }
  }
 }
@@ -1217,5 +1163,5 @@ function fields(ctx,s,W,H){
    ctx.restore();
  }
 }
-globalThis.GrimorioEfeitos={discharge,ignition,crystal,draw,fields,mastery,flourish,magic,brushes,campaignMagic};
+globalThis.GrimorioEfeitos={guardianBehind,discharge,ignition,crystal,draw,fields,mastery,flourish,magic,brushes,campaignMagic};
 })();

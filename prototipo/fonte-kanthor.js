@@ -264,5 +264,46 @@
     }
     g.restore();
   }
-  globalThis.FonteKanthor={draw};
+  // A aparição usa a mesma escultura da praça, sem água nem pedestal.
+  const apparitions=[];
+  function drawOath(ctx,x,y,p,rank){
+    if(!apparitions[rank]){
+      const cv=document.createElement('canvas');cv.width=120;cv.height=174;
+      const g=cv.getContext('2d');g.translate(60,0);
+      guardian(tools(g));
+      // Metal azulado e ouro, preservando o desenho e a balança do monumento.
+      const tones=new Map([[ink,'#101528'],[dark,'#111930'],[deep,'#172742'],
+        [steel,'#2c5073'],[mid,'#508eaa'],[light,'#9ddae1'],[pearl,'#fff2ba'],
+        [bronze,'#a15b24'],[gold,'#ffbf49'],[shine,'#fff5c5']].map(([a,b])=>
+          [parseInt(a.slice(1),16),parseInt(b.slice(1),16)]));
+      const pixels=g.getImageData(0,0,120,174),data=pixels.data;
+      for(let i=0;i<data.length;i+=4){
+        if(!data[i+3])continue;
+        const c=tones.get(data[i]*65536+data[i+1]*256+data[i+2]);
+        if(c!==undefined){data[i]=c>>16;data[i+1]=(c>>8)&255;data[i+2]=c&255;}
+      }
+      g.putImageData(pixels,0,0);
+      // A borda inferior da aparição se desfaz em faixas de pedra.
+      if(rank<3){
+        const end=rank===1?86:137;
+        g.globalCompositeOperation='destination-out';
+        g.fillStyle='#000';
+        for(let i=0;i<6;i++){
+          g.globalAlpha=(i+1)/7;
+          g.fillRect(-60,end-18+i*3,120,3);
+        }
+        g.globalAlpha=1;g.fillRect(-60,end,120,174-end);
+      }
+      apparitions[rank]=cv;
+    }
+    const width=[0,64,72,80][rank],height=Math.round(width*174/120);
+    const rise=Math.min(1,p*4),fade=Math.min(1,(1-p)*3.6);
+    const top=Math.round(y-[0,78,94,114][rank]+12*(1-rise)**2+3*(1-fade));
+    ctx.save();ctx.imageSmoothingEnabled=false;
+    ctx.globalAlpha*=rise*fade*(.88+.12*Math.cos((p-.25)*Math.PI*2));
+    const reveal=Math.ceil(height*Math.min(1,.28+rise));
+    ctx.drawImage(apparitions[rank],0,0,120,174*reveal/height,Math.round(x)-width/2,top,width,reveal);
+    ctx.restore();
+  }
+  globalThis.FonteKanthor={draw,drawOath};
 })();

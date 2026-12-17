@@ -62,6 +62,16 @@ test('os 30 moradores podem retornar de cada turno à soleira de seu dormitório
   assert.deepEqual([...sampled].sort(),ids.sort());
 });
 
+test('Tovin pode interromper a ronda das 6h e voltar para casa em qualquer trecho',()=>{
+  const s=state(6),home=roads.door(routines.plan(state(3),'npc_tovin').place);
+  const verify=auditor();
+  for(let i=0;i<300;i++){
+    const actor=residents.town(s,i/10).find(a=>a.key==='npc_tovin');
+    assert.ok(actor);
+    verify(actor,home,'Tovin aos '+i/10+' s');
+  }
+});
+
 test('o cache evita novas consultas por quadro, não expõe mutações e respeita mudança de revisão',()=>{
   let probes=0,closed=false;
   const w={...world,collision(...args){probes++;return !closed&&world.collision(...args);}};

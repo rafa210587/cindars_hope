@@ -16,7 +16,8 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
        t=k;n=24;facing=0;compare(r);playing=false;age=[1440,2005,1375,1550,1620][k];paint();
        const x=9+(r-1)*368,y=200*k;
        g.fillText(Grimorio.catalog['CDMSO'[k]+'24'].name+'  ·  '+'I'.repeat(r),x+180,y+25);
-       g.drawImage($('film'),0,20,320,146,x,y+31,360,164);
+       if(k===0)g.drawImage($('film'),0,0,320,166,x,y+31,360,164);
+       else g.drawImage($('film'),0,20,320,146,x,y+31,360,164);
      }
      sheet.id='finais';return true;
    })()`);
