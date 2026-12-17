@@ -102,6 +102,13 @@ async function main() {
     assert.deepEqual(errors,[]);
   }
   await conferir('farm');
+  const mapas=await evaluate('BaseNativa.mundo.mapas.map(m=>m.id)');
+  for (const id of mapas) {
+    await mudar('#regiao-mundo',id);
+    await sleep(180);
+    assert.match(await evaluate(status),/^Prévia do jogo/,'Falha de prévia em '+id+' · '+await evaluate(status));
+    assert.deepEqual(errors,[]);
+  }
   await mudar('#regiao-mundo','town');
   await mudar('#conteudo article select','poste-1');
   await mudar('#conteudo article input[type=number]',106);
@@ -110,7 +117,18 @@ async function main() {
   await mudar('#conteudo article input[type=number]',545);
   await conferir('inn');
   await mudar('#regiao-mundo','coop');
-  await mudar('#conteudo article select','movel-1');
+  await sleep(450);
+  const pos=await evaluate(`(() => {
+    const r=document.querySelector('#conteudo iframe').getBoundingClientRect();
+    const m=BaseNativa.mundo.mapas.find(m=>m.id==='coop'), o=m.pecas[1];
+    const k=Math.min((r.width-2)/(m.w+28),(r.height-2)/(m.h+66));
+    return {x:r.left+r.width/2+(o.x-m.w/2)*k,y:r.top+r.height/2+(o.y+47-8-(m.h+66)/2)*k,k};
+  })()`);
+  for(const type of ['mousePressed','mouseMoved','mouseReleased']) {
+    await c('Input.dispatchMouseEvent',{type,x:pos.x+(type==='mousePressed'?0:4*pos.k),y:pos.y,
+      button:'left',buttons:type==='mouseReleased'?0:1,clickCount:1});
+  }
+  await until('document.querySelector("#conteudo article select").value==="movel-1" && document.querySelector("#conteudo article input[type=number]").valueAsNumber===68');
   await mudar('#conteudo article input[type=number]',65);
   await conferir('coop');
   await mudar('#regiao-mundo','south');
@@ -131,7 +149,7 @@ async function main() {
     Mundo.interiorGeo({house:'House_Inn'}).furniture[0].x,
     AnexosFazenda.planos.coop.objetos[1].x,Estado.novo().village.buildingLevels.mill]`),[106,545,65,1]);
   assert.deepEqual(errors,[]);
-  console.log('PASS · prévias e projeto testado · '+out);
+  console.log('PASS · '+mapas.length+' prévias, arraste e projeto testado · '+out);
 }
 main().finally(async () => {
   session = undefined;

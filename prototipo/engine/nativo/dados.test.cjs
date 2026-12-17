@@ -124,3 +124,58 @@ test('aplicação nativa preserva receitas ocultas, instâncias, caminhos de di�
   assert.equal(AventuraDados.build.critCap,.7);
   assert.equal(AventuraDados.loot.loot_family_beast.chance,.4);
 });
+
+test('duplicação dá identidade estável e recusa colisão, origem falsa, remoção vinculada ou cópia incompleta',()=>{
+  const primeira=D.duplicar(base,{},'items','item_material_wood','cedro');
+  const segunda=D.duplicar(base,primeira,'recipes','recipe_processed_wood','tabuas');
+  assert.equal(primeira.recipes,undefined);
+  assert.equal(base.items.item_autor_cedro,undefined);
+  assert.throws(()=>D.duplicar(base,primeira,'items','item_material_stone','cedro'));
+  for (const slug of ['','../item','<script>','a:b','id com espaço','X']) {
+    assert.throws(()=>D.duplicar(base,{},'items','item_material_wood',slug));
+  }
+  assert.throws(()=>D.duplicar(base,{},'recipes','recipe_fantasma','id'));
+  assert.throws(()=>D.duplicar(base,{},'enemies','enemy_meteor_ooze_king','chefao'));
+  assert.throws(()=>D.validar(base,{items:{item_material_wood:{origem:'item_material_stone'}}}));
+  assert.throws(()=>D.validar(base,{items:{item_autor_falso:{origem:'item_material_wood'}}}));
+  segunda.recipes.recipe_autor_tabuas.ingredients={item_autor_cedro:4};
+  assert.equal(D.validar(base,{recipes:segunda.recipes,items:segunda.items}),true);
+  delete segunda.items.item_autor_cedro;
+  assert.throws(()=>D.validar(base,segunda));
+});
+
+test('o módulo real reconhece o novo item, monta um lote com a nova receita e registra a fabricação',()=>{
+  const E=require('../../estado.js');
+  let p=D.duplicar(base,{},'items','item_material_wood','cedro');
+  p=D.duplicar(base,p,'items','item_material_processed_wood','tabua');
+  p=D.duplicar(base,p,'recipes','recipe_processed_wood','tabuas');
+  p.items.item_autor_cedro.name='Madeira de cedro';
+  p.items.item_autor_tabua.name='Tábua de cedro';
+  const r=p.recipes.recipe_autor_tabuas;
+  r.name='Serrar cedro';
+  r.output='item_autor_tabua';
+  r.ingredients={item_autor_cedro:4};
+  r.qty=2;
+  const loja={shop_blacksmith:{stock:{item_autor_cedro:[3,1,20,'']}}};
+  const recompensa=structuredClone(base.loot.loot_family_beast.fixed);
+  recompensa[0].id='item_autor_tabua';
+  const projeto={shops:loja,loot:{loot_family_beast:{fixed:recompensa}},recipes:p.recipes,items:p.items};
+  D.aplicar(JSON.parse(JSON.stringify(projeto)));
+  assert.ok(Aldeia.knownItem('item_autor_cedro'));
+  assert.ok(Aldeia.knownItem('item_autor_tabua'));
+  assert.equal(AldeiaDados.items.item_autor_cedro.name,'Madeira de cedro');
+  assert.equal(AldeiaDados.shops.shop_blacksmith.stock.item_autor_cedro[2],20);
+  assert.equal(AventuraDados.loot.loot_family_beast.fixed[0].id,'item_autor_tabua');
+  const s=E.novo();
+  s.bag.item_autor_cedro=9;
+  const plano=Aldeia.workshopPlan(s,'pocket','recipe_autor_tabuas',2);
+  assert.equal(plano.blocked,'');
+  assert.deepEqual(plano.ingredients,{item_autor_cedro:8});
+  assert.equal(plano.output,'item_autor_tabua');
+  assert.equal(plano.qty,4);
+  Aldeia.orderCraft(s,plano);
+  assert.equal(s.bag.item_autor_cedro,1);
+  assert.equal(s.village.jobs.at(-1).id,'recipe_autor_tabuas');
+  assert.equal(s.village.jobs.at(-1).output,'item_autor_tabua');
+  assert.notEqual(AldeiaDados.recipes.recipe_processed_wood.output,'item_autor_tabua');
+});

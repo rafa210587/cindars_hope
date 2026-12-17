@@ -77,12 +77,12 @@
   const saudacao=id=>Object.hasOwn(saudacoes,id)?saudacoes[id]:undefined;
 
   function fontes() {
+    let caminho;
     if (typeof module!=='undefined') {
-      require('../../aldeia-dados.js');
-      require('../../aventura-dados.js');
-      require('../../grimorio.js');
-      require('../../aldeia.js');
-      require('../../aventura.js');
+      const path=require('node:path');
+      const pasta=require('node:fs').existsSync(path.join(__dirname,'aldeia.js'))?__dirname:path.resolve(__dirname,'../..');
+      caminho=path.join(pasta,'aldeia.js');
+      for (const nome of ['aldeia-dados','aventura-dados','grimorio','aldeia','aventura']) require(path.join(pasta,nome+'.js'));
     }
     const d=globalThis.AldeiaDados, a=globalThis.AventuraDados;
     const {items,recipes,shops,people,festivals,animals}=d;
@@ -90,7 +90,7 @@
     let crops=globalThis.CultivosNativos;
     if (!crops && typeof module!=='undefined') {
       // A tabela local não tem export próprio. Leia somente suas linhas literais, sem executar o arquivo.
-      const src=require('node:fs').readFileSync(require.resolve('../../aldeia.js'),'utf8');
+      const src=require('node:fs').readFileSync(caminho,'utf8');
       const tabela=src.match(/const varieties=(\[[\s\S]*?\]);/);
       if (!tabela) throw Error('Tabela de cultivos ausente.');
       const linhas=JSON.parse(tabela[1].replaceAll("'",'"'));
@@ -164,8 +164,42 @@
       Object.entries(saque).every(([chave,tipo])=>tem(r,chave)&&valorValido(base,tipo,r[chave])) && r.min<=r.max);
     return false;
   }
+  // Um ID novo deriva sempre de um modelo nativo. Resolver todos os IDs antes
+  // dos vínculos torna a validação independente da ordem dos grupos no JSON.
+  const prefixos={items:'item_autor_',recipes:'recipe_autor_'};
+  function comCopias(base,alteracoes) {
+    const acesso={...base};
+    for (const [g,prefixo] of Object.entries(prefixos)) {
+      acesso[g]={...base[g]};
+      const novos=Object.entries(alteracoes[g]||{}).filter(([k])=>!tem(base[g],k));
+      if (novos.length>500) throw Error('Limite de 500 duplicatas por catálogo.');
+      for (const [k,r] of novos) {
+        if (!k.startsWith(prefixo) || !/^[a-z][a-z0-9_]{0,29}$/.test(k.slice(prefixo.length)) ||
+            !objeto(r) || !tem(r,'origem') || !tem(base[g],r.origem))
+          throw Error('Código ou modelo inválido para a cópia '+k+'.');
+        if (!Object.keys(base[g][r.origem]).every(campo=>tem(r,campo)))
+          throw Error('Cópia incompleta: '+k);
+        acesso[g][k]=base[g][r.origem];
+      }
+    }
+    return acesso;
+  }
+  function duplicar(base,alteracoes,g,origem,codigo) {
+    if (!tem(prefixos,g)||!tem(base[g],origem)||typeof codigo!=='string')
+      throw Error('Escolha um item ou receita de referência.');
+    const chave=prefixos[g]+codigo;
+    if (tem(base[g],chave)||tem(alteracoes[g]||{},chave)) throw Error('Esse código já existe.');
+    const nova=structuredClone(alteracoes);
+    const grupo=nova[g]??={};
+    const modelo={...base[g][origem],...grupo[origem]};
+    grupo[chave]={origem,...structuredClone(modelo),name:'Cópia de '+modelo.name.slice(0,110)};
+    validar(base,nova);
+    return nova;
+  }
   function validar(base,alteracoes) {
     if (!objeto(alteracoes)) throw Error('Esperado um objeto de alterações.');
+    const nativa=base;
+    base=comCopias(base,alteracoes);
     for (const [g,grupo] of Object.entries(alteracoes)) {
       if (!tem(campos,g)||!tem(base,g)||!objeto(grupo)) throw Error('Catálogo inválido: '+g);
       const [nome,formato]=campos[g];
@@ -173,6 +207,7 @@
         if (!tem(base[g],id)||!objeto(linha)) throw Error(nome+' · registro inválido: '+id);
         const original=base[g][id];
         for (const [k,v] of Object.entries(linha)) {
+          if (k==='origem' && !tem(nativa[g],id)) continue;
           if (!tem(formato,k)||!tem(original,k)||!valorValido(base,formato[k],v,original[k],id))
             throw Error(nome+' · '+id+' · confira '+(rotulos[k]||k)+'.');
         }
@@ -195,6 +230,15 @@
     // Não substituir o catálogo nem os registros. O jogo guarda referências na inicialização.
     for (const [g,grupo] of Object.entries(structuredClone(alteracoes))) {
       for (const [id,linha] of Object.entries(grupo)) {
+        if (tem(linha,'origem')) {
+          // O item recebe apenas atributos comuns, sem herdar efeitos especiais
+          // de armas, chaves de história ou scripts associados ao ID original.
+          const modelo=tabelas[g][linha.origem];
+          tabelas[g][id]=g==='items'?
+            {name:modelo.name,value:modelo.value,stack:modelo.stack??99,food:modelo.food??0,energy:modelo.energy??0}:
+            structuredClone(modelo);
+          delete linha.origem;
+        }
         const destino=tabelas[g][id];
         if (g==='items') {
           if (linha.name) alias[id]=linha.name;
@@ -218,7 +262,9 @@
   }
   function montar(el,base,alteracoes,onChange) {
     validar(base,alteracoes);
+    const nativa=base;
     let dados=alteracoes;
+    base=comCopias(nativa,dados);
     let grupo='items', id=Object.keys(base.items)[0];
     function criar(pai,tag,t='') {
       const nodo=document.createElement(tag);
@@ -297,22 +343,27 @@
       desenhar();
     }
 
+    function receber(nova) {
+      validar(nativa,nova);
+      onChange(nova);
+      dados=nova;
+      base=comCopias(nativa,dados);
+      aviso.textContent='Alterações aplicadas ao projeto.';
+    }
     function publicar(k,v) {
       const nova=structuredClone(dados);
       const grupoAtual=nova[grupo]??={};
       const registro=grupoAtual[id]??={};
       if (k===null) delete grupoAtual[id];
       else {
-        if (JSON.stringify(v)===JSON.stringify(base[grupo][id][k])) delete registro[k];
+        if (!registro.origem && JSON.stringify(v)===JSON.stringify(base[grupo][id][k])) delete registro[k];
         else registro[k]=v;
         if (!Object.keys(registro).length) delete grupoAtual[id];
       }
       if (!Object.keys(grupoAtual).length) delete nova[grupo];
       try {
-        validar(base,nova);
-        onChange(nova);
-        dados=nova;
-        aviso.textContent='Alterações aplicadas ao projeto.';
+        receber(nova);
+        if (!tem(base[grupo],id)) {listar();return;}
         if (registros.selectedIndex>=0) {
           const nome=titulo(grupo,id);
           registros.selectedOptions[0].textContent=(dados[grupo]?.[id]?'◆ ':'')+(nome?nome+' · ':'')+id;
@@ -418,10 +469,31 @@
       if (!id) {criar(painel,'p','Nenhum registro encontrado.');return;}
       criar(painel,'small',id);
       criar(painel,'h2',titulo(grupo,id)||campos[grupo][0]);
-      if (dados[grupo]?.[id]) botao(painel,'Restaurar registro',()=>publicar(null));
+      const copia=dados[grupo]?.[id]?.origem;
+      if (dados[grupo]?.[id]) botao(painel,copia?'Excluir cópia':'Restaurar registro',()=>publicar(null));
+      if (copia) criar(painel,'p','Modelo · '+copia);
+      if (tem(prefixos,grupo) && !copia) {
+        const detalhes=criar(painel,'details');
+        criar(detalhes,'summary',grupo==='items'?'Duplicar como item comum':'Duplicar receita');
+        criar(detalhes,'p','Código fixo com letras minúsculas, números e sublinhado. Use uma letra no início.');
+        const codigo=criar(criar(detalhes,'label',prefixos[grupo]),'input');
+        codigo.dataset.dados='codigo';
+        codigo.placeholder=grupo==='items'?'cedro':'tabua_de_cedro';
+        codigo.maxLength=30;
+        botao(detalhes,'Criar cópia',()=>{
+          const slug=codigo.value.trim();
+          try {
+            receber(duplicar(nativa,dados,grupo,id,slug));
+            busca.value='';
+            id=prefixos[grupo]+slug;
+            listar();
+          } catch (e) {aviso.textContent=e.message;}
+        }).dataset.dados='duplicar';
+      }
       const valores={...base[grupo][id],...dados[grupo]?.[id]};
       let grade;
       for (const [k,v] of Object.entries(valores)) {
+        if (k==='origem') continue;
         const t=campos[grupo][1][k];
         if (typeof v==='number') {
           grade??=criar(painel,'div');
@@ -436,7 +508,7 @@
     }
     listar();
   }
-  const api={catalogo,validar,aplicar,montar,nomeItem,saudacao};
+  const api={catalogo,validar,aplicar,montar,nomeItem,saudacao,duplicar};
   if (typeof module!=='undefined') module.exports=api;
   else globalThis.DadosNativos=api;
 })();

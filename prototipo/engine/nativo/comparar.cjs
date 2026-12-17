@@ -86,12 +86,16 @@ async function main() {
     let seed=52;
     Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
     window.seedFixa=()=>{seed=52};
-    const raf=requestAnimationFrame.bind(window);
-    window.requestAnimationFrame=f=>raf(()=>f(2400));
+    let contador=0;
+    const callbacks=new Map();
+    window.requestAnimationFrame=f=>{callbacks.set(++contador,f);return contador};
+    window.cancelAnimationFrame=id=>callbacks.delete(id);
+    window.avancar=()=>{for(const [id,f] of Array.from(callbacks)){callbacks.delete(id);f(2400)}};
+
     performance.now=()=>2400;
     document.addEventListener('DOMContentLoaded',()=>{
       const style=document.createElement('style');
-      style.textContent='*{animation-play-state:paused!important;transition:none!important;caret-color:transparent!important}';
+      style.textContent='*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}';
       document.head.append(style);
     });
   `});
@@ -101,7 +105,7 @@ async function main() {
     await until('location.href==='+JSON.stringify(url)+' && document.readyState==="complete"');
   };
   async function print(nome){
-    await sleep(700);
+    for(let i=0;i<8;i++){await evaluate('avancar()');await sleep(80);}
     const bytes=Buffer.from((await c('Page.captureScreenshot',{format:'png'})).data,'base64');
     fs.writeFileSync(path.join(out,nome+'.png'),bytes);
     return sha(bytes);
@@ -111,6 +115,7 @@ async function main() {
   for(const [tipo,file] of [['original',original],['nativo',jogo]]){
     await ir(file);
     await until('document.querySelector("#start")?.offsetWidth>0');
+    await evaluate('avancar()');
     const rotas=await evaluate(`(()=>{
       seedFixa();
       const s=Estado.novo(),lista=[...new Set(Estado.grupos().flatMap(g=>[...g.presets,...(g.biomeJourneys||[])]).map(r=>r[0]))];
