@@ -300,7 +300,7 @@
           }
           spark(...arc[0],3);
         }
-      }else if(phase>0&&d.k===1){
+      }else if(phase>0&&d.k===1&&id!=='D24'){
         const count=id==='D05'?3:id==='D20'?5:id==='D23'?4:1;
         for(let j=0;j<count;j++){
           const fan=(j-(count-1)/2)*.75/count;

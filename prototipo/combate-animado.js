@@ -1175,7 +1175,7 @@
         }
         // Apenas o desenho acompanha o portador. O ponto de dano continua o do pulso.
         const code=ev.code||globalThis.Grimorio?.actions?.[ev.art]?.id;
-        const owner=!ev.ally&&['M06','D23','C05','C21','S23'].includes(code);
+        const owner=!ev.ally&&['M06','D23','C05','C21','S23','C24','S24','O24'].includes(code);
         const captive=ev.target!=null&&['S08','O08'].includes(code)&&v?.enemies?.find(e=>e.id===ev.target);
         const fx=owner?{...ev,x:s.x,y:s.y,tx:s.x,ty:s.y}:captive?{...ev,tx:captive.x,ty:captive.y}:ev;
         if(powers?.drawEvent)powers.drawEvent(ctx,fx,age,W,H);

@@ -4,6 +4,26 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
  await c('Page.navigate',{url:pathToFileURL(path.join(base,'grimorio.html')).href});
  await until('document.readyState==="complete" && typeof paint==="function"');
  await until('base.naturalWidth>0');
+ if(process.env.PROTO_GALERIA_TECNICAS){
+   await viewport(1120,1000);
+   await evaluate(`(()=>{
+     const sheet=document.createElement('canvas');sheet.width=1120;sheet.height=1000;
+     sheet.style.cssText='position:fixed;top:0;left:0;z-index:10000';document.body.append(sheet);
+     const g=sheet.getContext('2d');g.fillStyle='#16242a';g.fillRect(0,0,1120,1000);
+     g.fillStyle='#f7d9a1';g.font='bold 19px Georgia';g.textAlign='center';
+     for(let k=0;k<5;k++)for(let r=1;r<=3;r++){
+       t=k;n=24;facing=0;compare(r);playing=false;age=[1440,2005,1375,1550,1620][k];paint();
+       const x=9+(r-1)*368,y=200*k;
+       g.fillText(Grimorio.catalog['CDMSO'[k]+'24'].name+'  ·  '+'I'.repeat(r),x+180,y+25);
+       g.drawImage($('film'),0,20,320,146,x,y+31,360,164);
+     }
+     sheet.id='finais';return true;
+   })()`);
+   await capture('patentes-finais','png');
+   await evaluate("document.getElementById('finais').remove();t=0;n=3;render();compare(2);playing=false;age=1330;paint();true");
+   await viewport(1440,960);
+   await capture('guarda-travessia','png');
+ }
  let checked=0;
  for(let school=0;school<5;school++)checked+=await evaluate(`(()=>{
    const seen=new Set(),original=PoderesVisuais.drawEvent;

@@ -493,6 +493,10 @@ function magic(ctx,{n,rank,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facin
  if(d<-.69||d>1.7)continue;
  if(d<0){
    const q=-d/.69,xx=u-54*q,yy=v-6-130*q;
+   if(rank>=2)for(const side of [-1,1]){
+     ribbon(box,t=>[xx-23*t+side*(5+8*sin(t*PI)),yy-50*t],rank===3?7:4,
+       rank===3?['#6c318a','#dc4587','#ffa84d','#fff8bb']:['#9a3125','#ef5822','#ffc93f']);
+   }
    for(let k=3;k>=0;k--)flame(ctx,xx-k*4,yy-k*8,3-Math.floor(k/2),Math.floor(time*16)+j+k,k%2);
    for(let k=-5;k<=5;k++){
      const width=round(7-Math.abs(k)*.7);
@@ -500,10 +504,18 @@ function magic(ctx,{n,rank,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facin
      box(k%4?'#a83a22':'#ff7c1a',xx-width+2,yy+k-2,width,1);
    }
    line('#ffd248',xx-3,yy-5,xx+2,yy-1,2);
+   if(rank===3){
+     line('#fff59d',xx-4,yy-4,xx+3,yy-1,2);line('#ff9a36',xx+3,yy-1,xx-1,yy+3,2);
+     for(let i=0;i<5;i++)box('#fff7ac',xx-7*i+9*sin(j+i),yy-11*i,2,3);
+   }
  }else{
    const impactRadius=step==null?Grimorio.pulsePoint('M24',{radius:R},j,{x:0,y:0},1,1).radius:R;
    fireballSplash(ctx,u,v,d,impactRadius,'meteor',j);
    debris(ctx,u,v,d,impactRadius,rock,j);
+   if(rank>=2&&d<.29)for(let k=0;k<rank+1;k++){
+     const b=j+k*tau/(rank+1),r=impactRadius*clamp(d*5);
+     ribbon(box,t=>[u+cos(b)*r*t,v+sin(b)*r*.72*t-18*sin(t*PI)*(1-d*3)],5*(1-d*3),rank===3?['#963278','#ff6952',gold,'#fff7ca']:['#ac3726',fire,gold],18);
+   }
  }
  }}
  if(n===20){
@@ -550,9 +562,104 @@ function campaignMagic(ctx,d,ev,seconds,W,H,hand,step=ev.step||0){
  ctx.restore();
 }
 // Fragmentos ancorados no contato. Cada pulso desenha somente a sua própria fase.
+// Meio corpo de Kanthor. O manto termina acima dos ombros do portador.
+const guardian=[
+'          aaaabbb          ',
+'        aabbbbbcca         ',
+'       abbbbbbbbcda        ',
+'      abbaabbbbbbda        ',
+'     abbaaabaaaabcd        ',
+'    abbaaabbeeeebcd        ',
+'   aabbaaabbcdecbd         ',
+'  aabbaaaabbbccbd          ',
+' aaabaaaabbbabbbdbbbaa     ',
+'  aaaaabbcddbaabbbcccbaa   ',
+'   aabccdddcbaabbccddddba  ',
+'  abcdccbbbcddcccbbbbbcca  ',
+' abddcbaaaabcdddcbbaaabbca ',
+' acbcbaabbabbdcbbbcdddcbaa ',
+'abbbaabcddbbbdbaabcbbbcbaa ',
+'abaaabbccbbabdbabbcbbbcbaa ',
+' aaabbbbbbaacdcaaabccccbaa ',
+'  abbaaabaabcdcbaabbbbbaa  ',
+'  abaaabaaabcbcbabaabbaa   ',
+'  aaaa aa  bbabb aa  aa    ',
+'   aa   a   a a  a    a    '
+];
+const heraldry=[
+'    ggggg    ',
+'gggglllllgggg',
+'gbbbbbbbbbbbg',
+'gggggglgggggg',
+'gcbbbbgbbbbcg',
+'gcgggglggggcg',
+'gccbabgbabccg',
+' gccabgbaccg ',
+'  gccbgbccg  ',
+'   gccgccg   ',
+'    gclcg    ',
+'     glg     ',
+'      g      '
+];
+const oathInk={a:'#111829',b:'#233956',c:'#5595b7',d:'#e2ac5e',e:'#fff2a7',g:'#ffc867',l:'#fff6c9'};
+function crest(box,rows,x,y,scale){
+ const left=x-Math.floor(rows[0].length*scale/2);
+ rows.forEach((row,i)=>{
+   for(let j=0;j<row.length;){
+     const key=row[j],start=j++;
+     while(row[j]===key)j++;
+     if(key!==' ')box(oathInk[key],left+start*scale,y+i*scale,(j-start)*scale,scale);
+   }
+ });
+}
+function oath(ctx,x,y,p,rank){
+ const {box,line}=brushes(ctx);
+ const rise=ease(p*3.6),breath=sin(PI*p);
+ const top=y-75-10*rise;
+ ctx.save();
+ ctx.globalAlpha*=clamp(p*9)*(.44+.53*cos((p-.27)*PI*1.55)**2);
+ crest(box,guardian,x,top,2);
+ // Espada baixa e escudo do brasão, como na referência da praça.
+ line('#223148',x-29,top+30,x-9,top+47,6);
+ line('#9cdeeb',x-29,top+29,x-9,top+46,2);
+ line('#e7b965',x-30,top+37,x-21,top+27,3);
+ crest(box,heraldry,x+19,top+22,2);
+ ctx.restore();
+ for(const side of [-1,1]){
+   if(rank===3)ribbon(box,t=>[x+side*(26+19*sin(PI*t)),y-9-62*t*rise],5*breath,['#284764','#569eb6','#ffcd78','#fffde0']);
+   for(let j=0;j<rank;j++){
+     const f=ease((p-.065*j)*4.2);
+     if(f<=0)continue;
+     const u=x+side*(13+f*(9+j*10)),v=y-13-14*j-6*breath-12*(1-f);
+     ctx.save();ctx.globalAlpha*=f;
+     crest(box,heraldry,u,v,j===0&&rank===3?1.5:1);
+     ctx.restore();
+   }
+ }
+}
+function lunarFlight(ctx,q,j,left,W,H,focus){
+ const {box,line}=brushes(ctx),rank=q.rank||1;
+ const p=clamp(1-left/.32),x=q.from.x*W,y=q.from.y*H-23;
+ const dx=focus.x*W-x,dy=focus.y*H-18-y;
+ const len=Math.hypot(dx,dy)||1,curve=(j-1)*(22+6*rank);
+ const at=t=>[x+t*dx-sin(t*PI)*dy/len*curve,y+t*dy+sin(t*PI)*(dx/len*curve-9)];
+ const tail=f=>at(Math.max(0,p-(1-f)*(.25+.09*rank)));
+ const col=['#80dcff','#ffe597','#c9a4ff'][j];
+ ribbon(box,tail,4+rank,['#472665','#9075dc',col,'#fffcef'],32);
+ const [u,v]=at(p),[a,b]=at(p-.045),theta=Math.atan2(v-b,u-a);
+ for(const side of [-1,1])line('#fffde0',u,v,u-9*cos(theta+side*.5),v-9*sin(theta+side*.5),2);
+ if(rank>=2)for(const side of [-1,1]){
+   const [m,n]=tail(.32);
+   line(col,m,n,m-9*cos(theta+side*.7),n-9*sin(theta+side*.7),2);
+ }
+ if(rank===3)for(let i=0;i<4;i++){
+   const [m,n]=tail(i/4);
+   box('#fff3aa',m+5*sin(i*3+p*6),n+7*cos(i*3+p*6),2);
+ }
+}
 function impactArt(ctx,d,ev,age,W,H){
  const id=d.id,n=d.i,step=ev.step||0;
- const ms=age,span=d.k<2?480:720;
+ const ms=age,span=n===24?(id==='D24'?570:1150):d.k<2?480:720;
  if(ms<0||ms>=span)return;
  const p=ms/span,q=1-(1-p)**3,lift=sin(PI*p);
  const x=ev.tx*W,y=ev.ty*H,h=y-18;
@@ -672,9 +779,7 @@ function impactArt(ctx,d,ev,age,W,H){
  case 'C23':
    for(let j=-1;j<=1;j++)shield(x+j*(15+12*q),h+10-9*lift+Math.abs(j)*5,11,metal);
    break;
- case 'C24':
-   for(const side of [-1,1])wing(x+side*8,h-2,side,19,gold);
-   shield(x,h-20,9,gold);break;
+ case 'C24':oath(ctx,x,y,p,rank);break;
  case 'D01':case 'D18':{
    const u=x,v=y-53-4*lift;
    if(n===18)ribbon(box,t=>[u-10*sin(t*PI),v+22*(t-.5)],8,['#44246a',violet,ice,'#fffadf']);
@@ -746,12 +851,24 @@ function impactArt(ctx,d,ev,age,W,H){
      for(const side of [-1,1])line(light,u,v,u+sin(tip)*9+side*cos(tip)*5,v-cos(tip)*7+side*sin(tip)*4,2);
    }
    break;
- case 'D24':
-   ribbon(box,t=>{
-     const b=a+step*tau/3+q*1.3+t*2.6,r=18+9*lift;
-     return [x+cos(b)*r,h+sin(b)*r*.86];
-   },9*(1-p*p),['#41316c',violet,ice,light],46);
+ case 'D24':{
+   const colors=['#88ddff','#ffdf83','#c89fff'],col=colors[step]||ice;
+   const b=a+step*tau/3+q*1.1,r=14+rank*3+8*lift;
+   ribbon(box,t=>[x+cos(b+3*t)*r,h+sin(b+3*t)*r*.9],(7+2*rank)*(1-p*p),['#392457','#7554bb',col,'#fff9d2'],48);
+   if(rank>=2)ribbon(box,t=>[x+cos(b+3*t+.24)*(r-7),h+sin(b+3*t+.24)*(r-7)*.9],4*(1-p),['#67479f',col,light]);
+   if(rank===3){
+     for(let j=0;j<=step;j++){
+       const u=x+(j-1)*15,v=y-47-6*lift-(j===1?6:0);
+       for(let k=-5;k<=5;k++){
+         const w=Math.sqrt(28-k*k);
+         box(colors[j],u-w,v+k,2*w,1);
+         if(j!==1)box('#362859',u-w+(j===0?3:-1),v+k,Math.max(1,2*w-2),1);
+       }
+     }
+     spray(x,h,col,25,5,b,2);
+   }
    spark(ice,x,h,6);break;
+ }
  case 'S01':
    for(const side of [-1,1])for(let j=0;j<2;j++){
      const r=reach*(q*.8+.2)-j*9;
@@ -826,11 +943,20 @@ function impactArt(ctx,d,ev,age,W,H){
  case 'S23':
    for(let i=0;i<3;i++){gust(-1,q*4+i*2.1,green);leaf(x+cos(i*2.1+q*4)*30,y-8+sin(i*2.1+q*4)*14,1);}
    break;
- case 'S24':
+ case 'S24':{
+   const bloom=ease(p*3.8);
    for(const side of [-1,1]){
-     wing(x+side*7,h,side,23,green);
-     for(let i=0;i<3;i++)leaf(x+side*(10+i*7),y-42*p-i*5,side);
-   }spark(light,x,y-45,5);break;
+     for(let i=0;i<3+rank;i++){
+       const u=x+side*8,v=h+6-i*2;
+       const size=(18+rank*5-i*1.6)*bloom;
+       ribbon(box,t=>[u+side*size*(t+.18*sin(t*PI)),v-t*(9+i*7+9*lift)*bloom+5*sin(t*PI)],9-i*.5,
+         ['#17464d','#349c81',i%2?green:'#8fffe0','#fffecb']);
+     }
+     for(let j=0;j<rank*2;j++)leaf(x+side*(16+j*4+8*sin(j+p*5)),y-56*p-j*4,side);
+     if(rank===3)ribbon(box,t=>[x+side*(7+37*t),y-51-10*sin(t*PI)+8*t+5*cos(p*6+t*5)],6*lift,['#307887','#6ef9d0',light]);
+   }
+   spark(light,x,y-47-9*lift,4+rank);break;
+ }
  case 'O01':case 'O06':case 'O10':case 'O24':{
    const u=x+17,v=y-6;
    if(n!==1){
@@ -841,7 +967,20 @@ function impactArt(ctx,d,ev,age,W,H){
    line(wood,u+12,top-12,u,top,4);box('#504458',u-6,top-5,12,9);box(metal,u-6,top-3,11,5);
    if(n===6||n===24)flame(ctx,u,v-11,n===24?2:1,Math.floor(ms/64),false);
    if(n===10)shield(x-12,h,9,ice);
-   if(n===24)for(const side of [-1,1])wing(x+side*6,h-12,side,17,gold);
+   if(n===24){
+     const rise=ease((p-.12)*3.6);
+     for(let j=1-rank;j<rank;j++){
+       const theta=-PI/2+j*.49;
+       const at=(l,w=0)=>[x+cos(theta)*l-sin(theta)*w,y-24+sin(theta)*l+cos(theta)*w];
+       const tip=26+rise*(21+rank*4);
+       ctx.save();ctx.globalAlpha*=rise;
+       line(wood,...at(tip-33),...at(tip-20),4);
+       line(gold,...at(tip-22,-7),...at(tip-22,7),3);
+       ribbon(box,t=>at(tip-21+t*23),8,['#73312e','#ff7026',gold,'#fffbc5'],22);
+       ctx.restore();
+     }
+     if(rank>=2)for(const side of [-1,1])flame(ctx,x+side*(18+15*rise),y-3,rank-1,Math.floor(ms/60),side<0);
+   }
    if(n===6)for(let j=0;j<6;j++){
      const b=j*2.4;
      ribbon(box,t=>[x+cos(b)*reach*t*q,y+sin(b)*reach*.74*t*q-6*sin(t*PI)],6,['#933431','#fb7727',gold]);
@@ -1044,6 +1183,15 @@ function fields(ctx,s,W,H){
        if(left>duration)break;
        const point=Grimorio.pulsePoint(q.id,p,j,q,W,H);
        siegeFlight(ctx,q.id,j,left,point.x*W,point.y*H,duration);
+     }
+   }
+   if(q.id==='D24'){
+     const enemies=a.visited?.[a.run+'-'+a.floor]?.enemies;
+     const focus=enemies?.find(e=>e.id===q.target&&e.hp>0)||q;
+     for(let j=q.step;j<3;j++){
+       const left=Grimorio.windMs(Grimorio.catalog.D24)/1000+Grimorio.pulseDelay(p,j)-age;
+       if(left>.32)break;
+       if(left>0)lunarFlight(ctx,q,j,left,W,H,focus);
      }
    }
    if(q.id==='D10'){
