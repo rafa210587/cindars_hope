@@ -27,7 +27,7 @@ test('a proteção nega só um golpe fatal; objeto, carga restante e recompensa 
   for(const smash of [true,false]){
     const {s,e}=isolated(68),v=e.soulVessel,start=s.adv.kills[e.type]||0;e.hp=1;
     assert.equal(A.view(s).sites.find(o=>o.lichOwner===e.id)?.id,v.id);
-    if(smash){Object.assign(s,{x:v.x,y:v.y});A.act(s,'av:smash:'+v.id);assert.equal(v.hp,0);}
+    if(smash){const old=s.adv.heading;Object.assign(v,{x:s.x+12/3072,y:s.y});s.adv.heading='right';ateImpacto(s,'av:light');s.adv.heading=old;s.adv.clock+=2;assert.equal(v.hp,0);}
     ateImpacto(s,'av:light');assert.equal(e.hp,smash?0:1);
     const back=restored(s),foe=back.adv.visited['128-68'].enemies.find(o=>o.id===e.id);
     assert.deepEqual(foe.soulVessel,v);

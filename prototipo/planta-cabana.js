@@ -260,15 +260,6 @@
       }
     }
     r('#26182255',l-4,-5,w+8,10);
-    for(let j=0;j<8;j++){
-      const y=j*6+1;
-      const dx=j>3?(j-3)*6:0;
-      for(let i=0;i<3;i++){
-        const x=dx-18+i*12;
-        caixa(x,y,13,7,['#b3885d','#ba946a','#b39775'][hash(i,j)%3],'#e4c186','#725233');
-        r('#946947',x+3+hash(i,j)%6,y+3,2,1);
-      }
-    }
     const h=[49,56,60,70][f];
     tora(l,-h,w,h);
     for(let j=-h+2;j< -7;j+=6){

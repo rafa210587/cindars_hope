@@ -239,6 +239,7 @@
     return {x,y,angle:hand.angle,reach,tipX:x+Math.cos(hand.angle)*reach,tipY:y+Math.sin(hand.angle)*reach};
   }
   function trail(c,ev,age,W,H){
+    if(ev.cancelled)return;
     if(ev.projectile){
       if(!ev.flight||ev.done)return;
       const w=weapon(ev.art),x=ev.flight.x*W,y=ev.flight.y*H-17;
@@ -249,6 +250,12 @@
       const blend=clamp(distance/36);
       c.save();c.translate(grip?grip.tipX*(1-blend)+x*blend:x,grip?grip.tipY*(1-blend)+y*blend:y);
       c.rotate(angle);
+      if(ev.finisher){
+        const glow=w.family==='bow'?'#ffda83':'#b8eaff';
+        c.globalAlpha*=.8;
+        for(const side of [-1,1])line(c,glow,1,[[-28,side*4],[-15,side*3],[-6,side*2]]);
+        c.globalAlpha/=.8;
+      }
       if(w.family==='bow'){
         bows.arrow(c,-20,0,1,0,20,w.colors[1]);
         if(ev.element&&typeof Encanto!=='undefined')Encanto.make(c,ev.element,Math.floor(age/24))?.arrow([0,0],1,0,distance);
@@ -268,6 +275,17 @@
       arrowFlight(c,ev,age,W,H,release,(m.w.contact-m.w.wind)*m.duration*1000/(ev.flightSpeed||1),m.w.colors);return;
     }
     if(!m.active||m.t<w.wind)return;
+    if(ev.finisher&&m.t<w.contact+.12){
+      const tip=heldGeometry(ev,age,W,H);
+      if(tip){
+        const pulse=clamp((m.t-w.wind)/(w.contact-w.wind))*clamp((w.contact+.12-m.t)/.12);
+        c.save();c.globalAlpha*=pulse;
+        c.translate(tip.tipX,tip.tipY);c.rotate(tip.angle);
+        const color=family==='staff'||family==='wand'?'#b8eaff':'#ffda83';
+        for(const side of [-1,1])line(c,color,1.5,[[-9,side*6],[-3,side*2],[2,0]]);
+        c.restore();
+      }
+    }
     if(family==='wand'||family==='staff'){
       if(m.t<w.contact){
         const tip=heldGeometry(ev,age,W,H);if(!tip)return;

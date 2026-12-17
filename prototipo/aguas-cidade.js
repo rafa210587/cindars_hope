@@ -90,19 +90,66 @@
     }
   }
   function queda(g,p,t){
-    const [x,y,w,h,dx]=p.id==='queda-alta'?[101,66,16,45,-23]:p.id==='queda-do-templo'?[54,239,21,65,-9]:[64,450,34,35,4];
-    for(let j=-1;j<=h;j++){
-      const f=j/h,u=x+dx*f,b=w*(.4+.16*f+.05*Math.cos(j*.3));
-      rect(g,'#13607b',u-b,y+j,2*b,1);
-      for(let i=0;i<w;i++){
-        const phase=Math.sin(i*4.17+f*2)+Math.sin(i*7+Math.sqrt(Math.max(0,f))*18-t*7);
-        const k=Math.max(0,Math.min(5,Math.floor(2+phase*1.26+Math.pow(f,6)*2)));
-        rect(g,['#12759a','#238eb3','#44b8d0','#73d8e7','#abebeb','#e2fffc'][k],u-b+i*b*2/w,y+j,1.5,1);
+    const moinho=p.id==='queda-do-moinho';
+    const [x,y,w,h,dx]=p.id==='queda-alta'?[101,66,16,45,-23]:moinho?[59,447,28,28,6]:[54,239,21,65,-9];
+    const r=seed(848),fim=y+h;
+    // Ombreiras desiguais, com blocos que terminam dentro da água.
+    oval(g,'#07354388',x+dx,fim+1,w*.94,6);
+    for(const lado of [-1,1]){
+      const n=Math.ceil(h/8);
+      for(let i=0;i<=n;i++){
+        const f=i/n,a=x+dx*f+lado*(w*(.48+.1*f)+r(4)),b=y+f*h;
+        pedra(g,a,b,6+r(4),10+r(6),r);
+        if(i===n){
+          pedra(g,a+lado*4,b+2,5,6,r);
+          rect(g,'#6cb4aa',a-5,b+2,9,.5);
+        }
       }
     }
-    for(let i=0;i<35;i++){
-      const d=(i*.317+t*.87)%1,a=x+dx+Math.sin(i*7.3)*w*(.44+d*.24),b=y+h+Math.sin(i*4)*2;
-      oval(g,'#b9f2ef',a,b,3-d,2-d);rect(g,'#f3ffff',a,b-10*d*(1-d)-1,1.5,1);
+    if(moinho){
+      pedra(g,31,470,10,19,r);pedra(g,38,475,7,11,r);
+      pedra(g,88,465,10,17,r);pedra(g,94,470,7,12,r);
+    }
+    oval(g,'#209eac99',x+dx,fim+2,w*.76,5);
+    for(let j=-4;j<=h;j++){
+      const f=Math.max(0,j/h),u=x+dx*f,b=w*(.42+.14*f*f);
+      const v=y+j,cor=j<0?'#2199ae99':'#126882';
+      if(!moinho||j>=3)rect(g,cor,u-b,v,b*2,1);
+      for(let i=0;i<w;i++){
+        const a=u-b+2*b*i/w+.6*Math.sin(f*5+i);
+        const onda=Math.sin(i*3.77)+.55*Math.sin(i*.62+f*6)+.48*Math.sin(Math.sqrt(f+.08)*23-t*8+i*.43);
+        const k=Math.min(5,Math.max(0,Math.floor(2+onda+f**5*2)));
+        if(moinho&&j<3){
+          if(j<Math.round(1.8*Math.sin(i*.72)+1.2*Math.sin(i*3.4))-1)continue;
+          rect(g,j<0?'#67d3dc58':'#47bbcca8',a,v,1.35,1);
+          continue;
+        }
+        if(j<0&&i%3)continue;
+        rect(g,j<0?'#7cdadf99':['#12607a','#188aa8','#39b1c5','#69d6de','#9dece8','#e5fffa'][k],a,v,1.35,1);
+      }
+    }
+    // A corrente se divide na crista. Fragmentos avançam sobre a primeira
+    // linha animada e deixam duas passagens de larguras diferentes.
+    if(moinho){
+      for(const [a,b,l,h] of [[45,451,6,8],[49,454,4,6],[72,451,6,8],
+        [68,452,4,5],[57,450,3.5,5],[59,452,2.5,3],[53,448,1.8,2]]){
+        pedra(g,a,b,l,h,r);
+        rect(g,'#124655',a-l*.7,b,l*1.4,1);
+        rect(g,'#86d5d2',a-l*.6,b+.5,l*.9,.5);
+      }
+      for(const a of [52,55,62,65,67]){
+        const f=(t*1.9+a*.37)%1;
+        rect(g,f<.55?'#cefff7':'#87e5e4',a+f,448+f*6,1.5,1);
+      }
+    }
+    for(let i=0;i<6;i++){
+      const d=(t*.62+i*.37)%1;
+      rect(g,'#91eeed88',x+dx+Math.cos(i*4)*w*.55-4*d,fim+3+d*6,2+6*d,.6);
+    }
+    for(let i=0;i<w*1.4;i++){
+      const d=(i*.317+t*.87)%1,a=x+dx+Math.sin(i*7.3)*w*(.43+d*.22),b=fim+Math.sin(i*4)*1.6+d;
+      oval(g,i%3?'#97e7e8':'#d3fcf7',a,b,2.6-d,1.8-d);
+      rect(g,'#f3ffff',a,b-13*d*(1-d)-1,1.2,1);
     }
   }
   // O arco cedeu junto à margem oeste. Coordenadas locais a partir do primeiro pilar.
@@ -191,7 +238,10 @@
     if(grande)desabamento(g,r);
   }
   function cais(g){
-    const pts=EnderecosCidade.fishBridge.dockOutline;
+    // As tábuas continuam sob a fundação. A faixa coberta pela casa
+    // fica fora do contorno caminhável.
+    const pts=EnderecosCidade.fishBridge.dockOutline.map(([x,y])=>
+      x>=219&&x<=261&&y<=574?[x,553]:[x,y]);
     for(const [x,y] of [[132,594],[149,603],[168,613],[188,627],[207,639],[225,650],[241,641],[257,632]]){
       oval(g,'#0d4458',x,y,5,2);
       rect(g,'#55afb6',x-4,y+1,8,.5);
@@ -231,33 +281,48 @@
     line(g,'#693b20',151,615,158,620,3);
   }
   function roda(g,t){
-    g.save();g.translate(303,577);g.transform(.76,-.32,0,1,0,0);
-    for(const x of [-9,0]){
-      for(const [c,r] of [[ink,21],['#98552a',19],['#472410',16]]){
-        g.beginPath();g.arc(x,0,r,0,Math.PI*2);g.strokeStyle=c;g.lineWidth=3;g.stroke();
+    // O eixo atravessa a viga do porão. As pás mergulham no canal.
+    oval(g,'#0a3747a8',290,580,17,6);
+    g.save();g.translate(292,561);g.transform(.54,-.21,0,1,0,0);
+    const aro=(x,raio,cor,d)=>{
+      g.beginPath();g.arc(x,0,raio,0,Math.PI*2);g.strokeStyle=cor;g.lineWidth=d;g.stroke();
+    };
+    aro(-10,20,ink,5);aro(-10,20,'#83492a',3);
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6+t*.64,u=Math.cos(a),v=Math.sin(a);
+      const x=21*u,y=21*v;
+      if(u<.25||v>0){
+        poly(g,ink,[[x-11,y],[x,y],[x+u*3-v*2,y+v*3+u*2],[x-11+u*3-v*2,y+v*3+u*2]]);
+        line(g,v>.4?'#725335':'#c17c3d',x-10,y,x-1,y,1.7);
+        line(g,'#e0a04f',x-10,y,x-1,y,.5);
       }
-      for(let i=0;i<12;i++){
-        const a=i*Math.PI/6+t*.64,u=Math.cos(a),v=Math.sin(a);
-        if(x===0){line(g,ink,0,0,17*u,17*v,3);line(g,'#c48037',0,0,17*u,17*v,1.5);}
-        else if(u<0||v>0){
-          line(g,ink,x+21*u,21*v,21*u,21*v,4);
-          line(g,'#bb7234',x+21*u,21*v,21*u,21*v,2);
-        }
-      }
+      line(g,ink,-1,-1,x-1,y-1,3);
+      line(g,'#9e5a28',-.5,-.5,x-.5,y-.5,1.8);
+      line(g,'#efb557',0,0,x,y,.5);
     }
-    oval(g,ink,0,0,5,5);oval(g,'#da923f',0,0,4,4);oval(g,'#6e4127',0,0,2,2);g.restore();
-    for(let i=0;i<10;i++){
-      const d=(i*.23+t)%1;
-      rect(g,'#befff8',291+Math.cos(i)*8-d*6,599-16*d*(1-d),2,1);
+    aro(0,19.5,ink,5);aro(0,19.5,'#a5612f',3.5);aro(0,20.6,'#e3a258',.8);
+    aro(0,18.2,'#60351e',.75);
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6+t*.64,x=19.5*Math.cos(a),y=19.5*Math.sin(a);
+      oval(g,ink,x,y,1.3,1.3);rect(g,'#dfa35e',x-.5,y-.5,1,1);
+    }
+    for(const [r,c] of [[5,ink],[4,'#b57432'],[3,'#493731'],[2,'#988573']])oval(g,c,0,0,r,r);
+    rect(g,'#f3d49e',-1,-1,2,1);g.restore();
+    for(let i=0;i<20;i++){
+      const d=(i*.237+t*.86)%1,x=289+Math.cos(i)*9-d*5;
+      rect(g,i%2?'#54c3cc':'#b7f4ee',x,581+Math.sin(i)*2+4*d,2+3*d,.8);
+      if(i%3===0)rect(g,'#befff8',x,581-18*d*(1-d),1,1);
     }
   }
   function ruina(g){
     const r=seed(117);
     g.save();
-    poly(g,null,[[133,141],[165,110],[235,109],[262,145],[220,180]]);
+    poly(g,null,[[133,141],[165,110],[235,109],[262,145],[229,169],[200,169]]);
     for(let j=106;j<180;j+=6)for(let i=125+r(9);i<268;i+=11){
-      rect(g,'#6e624f',i,j,11,6);rect(g,['#aa9673','#958769','#b3a682'][r(3)],i+.5,j,10,5.5);
-      rect(g,'#cec29b',i+1,j,9,.5);rect(g,'#726d42',i+1+r(6),j+1,2,1);
+      rect(g,'#66543e',i,j,11,6);rect(g,['#ac926e','#9e886b','#b3a082'][r(3)],i+.5,j,10.5,5.5);
+      rect(g,'#dac29a',i+1,j,9,.5);
+      for(let n=0;n<5;n++)rect(g,r(2)?'#fff4bb35':'#69482c44',i+1+r(8),j+1+r(4),.5+r(2),.5);
+      if(!r(7))for(let n=0;n<8;n++)rect(g,r(2)?'#546027':'#707631',i+r(4),j+4+r(2),1,.5);
     }
     g.restore();
     function bloco(x,y,w,h){
@@ -270,12 +335,33 @@
     for(const [x,y,h] of [[114,173,41],[144,145,48],[180,123,67],[211,116,64],[239,132,48],[260,145,32]]){
       oval(g,'#28241c69',x,y,12,4);
       for(let j=0;j<h;j+=8)bloco(x-5,y-j-8,11,8);
+      for(const dx of [-3,0,3]){
+        rect(g,'#372a2566',x+dx,y-h,1,h-9);
+        rect(g,'#fff0b680',x+dx+1,y-h,.5,h-9);
+      }
+      for(const v of [y-h+3,y-11]){
+        rect(g,'#372820',x-6,v,13,2.5);
+        rect(g,'#aa7241',x-5.5,v+.5,12,1.5);
+        rect(g,'#f3c779',x-5.5,v+.5,9,.5);
+      }
       bloqueBase(x,y);
       bloco(x-7,y-h-4,15,6);
+      for(let n=0;n<42;n++){
+        const u=x-9+r(7),v=y-4+r(6);
+        rect(g,['#444b18','#73742b','#84973d'][r(3)],u,v,1.5,1);
+      }
       for(let i=0;i<13;i++)rect(g,i%2?'#55661b':'#909534',x-7+r(6),y-h-4+r(15),2,2);
     }
     function bloqueBase(x,y){bloco(x-9,y-4,19,5);bloco(x-7,y-9,15,5);}
-    for(let j=0;j<8;j++)bloco(175+j*5,55-Math.sin(j*.34)*6,7,9);
+    // Aduelas apoiadas nas duas colunas do fundo e pedra-chave ao centro.
+    for(let j=0;j<7;j++){
+      const a=Math.PI*j/7,b=Math.PI*(j+1)/7;
+      const ponto=(t,k)=>[195.5-k*Math.cos(t),54-(k-5)*Math.sin(t)];
+      const raio=j===3?23:21;
+      poly(g,'#392c24',[ponto(a,11),ponto(a,raio),ponto(b,raio),ponto(b,11)]);
+      poly(g,j===3?'#b18b54':'#a29072',[ponto(a+.03,12),ponto(a+.03,raio-1),ponto(b-.03,raio-1),ponto(b-.03,12)]);
+      line(g,'#efdaa5',...ponto(a+.04,raio-1),...ponto(b-.04,raio-1),.5);
+    }
     for(const [x,y] of [[176,56],[184,61],[207,63],[141,104],[112,135],[238,91],[259,110]]){
       const l=6+r(17);
       for(let i=0;i<l;i++){
@@ -287,20 +373,61 @@
         }
       }
     }
+    oval(g,'#28171660',208,150,20,4);
     for(let j=0;j<3;j++)bloco(189+j*2,146-j*5,34-4*j,6);
-    // Vestes de pedra e halo de bronze do guardião.
-    oval(g,'#54432e',206,97,10,11);oval(g,'#b89d55',206,97,9,10);
-    poly(g,'#393636',[[194,135],[200,106],[198,100],[205,89],[214,98],[211,105],[218,135]]);
-    poly(g,'#8f9087',[[196,133],[200,109],[206,103],[212,107],[216,133]]);
-    for(let i=-1;i<=1;i++)line(g,'#b8b6a1',205+i*3,108,205+i*7,132,2);
-    oval(g,'#bcb7a3',206,99,6,7);oval(g,'#535453',206,101,4,4);
-    for(const u of [204,207])rect(g,'#edc674',u,100,1,.5);
-    poly(g,'#735532',[[203,106],[209,106],[206,112]]);
-    poly(g,'#efc669',[[204,106],[208,106],[206,110]]);
-    for(const d of [-1,1]){
-      line(g,'#51504b',204+d*6,110,204+d*11,102,4);
-      line(g,'#a49f90',204+d*6,110,204+d*11,102,2);
+    for(let j=0;j<4;j++)bloco(192+j*7,136,7,5);
+    bloco(191,133,30,4);
+    guardiao(g);
+  }
+  // Escultura em calcário. O eixo central liga o sol do halo ao medalhão do pedestal.
+  function guardiao(g){
+    const sombra='#30282b',fundo='#524343',escuro='#706157',meio='#a08d76',claro='#cebb98',luz='#f3ddb2';
+    g.save();g.translate(206,96);
+    for(const [cor,raio] of [[sombra,11.5],['#ac6b2a',11],['#ffda7a',10.5],['#633614',10],['#bc852f',9.5],['#543727',8]]){
+      oval(g,cor,0,0,raio,raio);
     }
+    for(let n=0;n<24;n++){
+      const a=n*Math.PI/12,b=n%3?10:13;
+      line(g,'#6c411e',8*Math.sin(a),8*Math.cos(a),b*Math.sin(a),b*Math.cos(a),1);
+      line(g,'#ffe499',8*Math.sin(a),8*Math.cos(a),b*Math.sin(a),b*Math.cos(a),.5);
+    }
+    oval(g,'#2d2529aa',0,37,13,1.5);
+    for(const d of [-1,1]){
+      g.save();g.scale(d,1);
+      const face=(cor,...pts)=>poly(g,cor,pts);
+      // Manto, pregas compridas e mãos em torno da chama.
+      face(sombra,[-.5,3],[8,5],[12,10],[11,19],[9,21],[12,36],[9,37],[-.5,37]);
+      face(escuro,[0,6],[8,9],[7,19],[11,35],[0,36]);
+      face(meio,[1,16],[6,18],[9,35],[1,36]);
+      for(const k of [2,5,8]){
+        face(fundo,[k*.6,17],[k,36],[k-2,36]);
+        face(d<0?luz:claro,[k*.6,18],[k+.5,34],[k,35]);
+      }
+      face(sombra,[6,7],[11,10],[11,18],[8,21],[2,17],[2,14],[6,13]);
+      face(meio,[7,9],[10,11],[10,18],[8,18],[4,16],[4,14],[7,13]);
+      face(claro,[4,14],[9,12],[7,15],[5,16]);
+      line(g,'#644425',4,13,3,16,1.5);line(g,'#deb35d',4,13,3,15,.5);
+      face(claro,[0,14],[3,13],[3,15],[1,16]);
+      face(escuro,[0,2],[8,4],[12,10],[9,10],[0,13]);
+      face(d<0?luz:claro,[0,3],[7,4],[10,8],[6,7],[0,11]);
+      line(g,fundo,0,10,8,6,.5);line(g,'#e3ad54',0,11,9,7,.5);
+      // Capuz de pedra com três planos de talha e rosto em baixo-relevo.
+      face(sombra,[-.5,-8],[5,-5],[7,0],[8,6],[4,5],[0,9]);
+      face(d<0?luz:meio,[0,-7],[4,-5],[6,-1],[7,5],[4,3],[0,7]);
+      face(escuro,[0,-6],[4,-3],[6,4],[0,7]);
+      face(claro,[0,-6],[4,-2],[5,3],[3,0],[0,-2]);
+      face(sombra,[0,-4],[4,-1],[3,4],[0,6]);
+      face(d<0?claro:meio,[0,-2],[3,0],[2,3],[0,5]);
+      line(g,fundo,.5,1,2,1,.5);
+      g.restore();
+    }
+    rect(g,luz,-.5,1,.5,2);rect(g,escuro,-1,3,2,.5);
+    for(const [cor,w,h] of [[sombra,3.5,5],['#b97024',3,4.5],['#fecf54',2,3.5],['#fff7d1',1,2]]){
+      poly(g,cor,[[0,11-h],[w,12],[0,11+h],[-w,12]]);
+    }
+    rect(g,sombra,-5,43,10,6);rect(g,'#b67e36',-4.5,43.5,9,5);rect(g,'#563627',-4,44,8,4);
+    for(let i=0;i<8;i++)line(g,'#ffcf6b',0,46,2.5*Math.cos(i*Math.PI/4),46+2*Math.sin(i*Math.PI/4),.5);
+    g.restore();
   }
   function peixaria(g){
     const r=seed(699);
@@ -309,31 +436,27 @@
       line(g,'#81451f',x-1,y-1,u-1,v-1,2.5);
       line(g,'#d99249',x-1,y-1,u-1,v-1,.7);
     }
-    // Parede de alvenaria sobre o canal da roda.
-    function fundacao(x,y,k,w,h){
-      g.save();g.transform(1,k,0,1,x,y);
-      rect(g,ink,0,0,w,h);
-      for(let j=0;j<h;j+=5){
-        for(let i=j%2?-5:0;i<w;i+=10){
-          const inicio=Math.max(0,i),largura=Math.min(w,i+10)-inicio-.6;
-          if(largura<=0)continue;
-          rect(g,['#726051','#644b3c','#886b53'][r(3)],inicio,j,largura,4.4);
-          rect(g,'#af9170',inicio,j,largura,.7);
-          rect(g,'#37272266',inicio,j+3.4,largura,1);
-        }
+    // Baldrame sob a fiada de pedra da fachada, apoiado em estacas.
+    rect(g,'#28170966',208,559,58,5);
+    rect(g,ink,208,558,58,4);
+    g.save();g.transform(.60,-.234,0,1,265,560);
+    poly(g,'#092f3f88',[[0,8],[59,8],[61,23],[4,23]]);
+    for(const x of [3,29,56]){
+      viga(x,0,x,16);
+      viga(x,11,x+(x===56?-9:9),0);
+      for(const y of [5,12]){
+        rect(g,'#302629',x-2.5,y,5,2);rect(g,'#968976',x-2,y,4,.6);
       }
-      for(let i=0;i<3;i++)rect(g,'#13242f44',0,h-4-i*4,w,4+i*4);
-      for(const i of [3,w-2])viga(i,0,i,h);
-      g.restore();
+      rect(g,'#67bdba',x-4,16,8,.6);
     }
-    fundacao(233,551,.48,29,12);
-    fundacao(261,548,-.39,60,39);
-    // O patamar acompanha o batente diagonal por cima das tábuas do cais.
-    if(globalThis.SoloCidade){
-      g.save();g.scale(.5,.5);
-      SoloCidade.assentar(g,SoloCidade.entradaDaCasa(EnderecosCidade.byId.Fishery));
-      g.restore();
-    }
+    rect(g,ink,0,-5,59,10);rect(g,'#70411f',.5,-4,58,7);
+    rect(g,'#b97838',1,1,57,1);
+    for(let j=0;j<26;j++)rect(g,'#331c18',r(55),r(4)-2,1+r(4),.5);
+    g.restore();
+    // Soleira nivelada com o assoalho, sem escada intermediária.
+    rect(g,ink,226,559,21,3);
+    rect(g,'#bd834b',226.5,560,20,1.5);
+    rect(g,'#f6c775',227,560,19,.5);
   }
   const estaticos={
     'predio-peixaria':peixaria,

@@ -491,6 +491,7 @@
       if(night&&(moon==='nyx'||moon==='convergencia'))encounter(g,s,t,cam);
     }
     if(s.scene==='town'&&night){
+      globalThis.PocoLampioes?.iluminar?.(g,cam,t);
       const x=634*1536/1250,y=359*1024/833;
       if(lunarWater[moon]){
         reflection(g,cam,204,812,t,moon,period);

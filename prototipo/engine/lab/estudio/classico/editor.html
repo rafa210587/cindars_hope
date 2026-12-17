@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaalara · Editor clássico</title>
+<link rel="icon" href="referencias/icone.png">
+<link rel="stylesheet" href="editor.css">
+<script defer src="catalogo-classico.js"></script>
+<script defer src="classico.js"></script>
+<script defer src="editor.js"></script>
+</head>
+<body id="editor">
+<header><strong>✥ &nbsp; Vaalara <small>Clássico</small></strong>
+<nav><button id="abrir">Abrir JSON</button><input type="file" id="arquivo" accept=".json" hidden>
+<button id="exportar">Exportar JSON</button><button id="jogar">Jogar campanha &nbsp; →</button></nav></header>
+<main>
+<section class="capa"><label>Título da campanha<input id="titulo" maxlength="55"></label>
+<p>Personalize o RPG original. A cópia usa gravações próprias para cada conjunto de regras.</p></section>
+<nav id="grupos" aria-label="Catálogos"></nav>
+<div class="colunas"><aside><input type="search" placeholder="Buscar nome ou código" aria-label="Buscar registro" id="busca"><div id="lista"></div></aside>
+<article><div class="linha"><small id="codigo"></small><button id="restaurar">Restaurar registro</button></div>
+<h1 id="nome"></h1><div id="campos"></div></article></div>
+<footer><output aria-live="polite" id="estado"></output><button id="desfazer">Desfazer</button></footer>
+</main></body></html>

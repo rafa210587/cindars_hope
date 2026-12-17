@@ -16,6 +16,10 @@
   register('fire','cone','spell_flame_cone skill_magic_chama_breve');
   register('ice','nova','spell_ice_nova');
   register('ice','spike','spell_ice_spike');
+  register('ward','counter','spell_counterspell');
+  register('arcane','mirror','spell_mirror_image');
+  register('storm','haste','spell_haste');
+  register('blood','drain','spell_drain_life');
   register('earth','bomb','skill_crafting_bomba_improvisada');
   register('steel','patch','skill_crafting_field_patch');
   register('steel','repair','skill_crafting_quick_repair');
@@ -71,11 +75,16 @@
     return 'cast';
   }
   const TAU=Math.PI*2,clamp=x=>Math.max(0,Math.min(1,x));
+  // O selo acompanha o preparo real. Abre no instante da soltura e se
+  // desfaz no chão sem cobrir a trajetória nem antecipar o impacto.
   function draw(ctx,ev,age,W,H,tools){
     if(survival?.moves[ev.art])return survival.draw(ctx,ev,age,W,H,tools);
     const profile=profiles[ev.art];if(!profile)return false;
     if(globalThis.OficioVisual?.actions[ev.art])return OficioVisual.draw(ctx,ev,age,W,H,tools);
-    if(magic?.spells[ev.art])return magic.draw(ctx,ev,age,W,H,tools.palette[profile.family],tools);
+    if(magic?.spells[ev.art]){
+      const colors=tools.palette[profile.family];
+      return magic.draw(ctx,ev,age,W,H,colors,tools);
+    }
     const body=globalThis.CorpoGolpes;
     if(body?.moves[ev.art]){body.draw(ctx,ev,age,W,H,tools);return true;}
     const {family,motion}=profile,{palette,stroke,poly,oval,stamp,bolt,lightning,burst}=tools;
@@ -214,6 +223,123 @@
     }
     ctx.restore();return true;
   }
-  const api={profiles,draw,pose};globalThis.PoderesVisuais=api;
+  // O primeiro evento aponta. Somente grimPulse confirma o local da resolução.
+  function windMs(d){
+    return globalThis.Grimorio.windMs(d);
+  }
+  function drawTechnique(ctx,ev,age,W,H){
+    const book=globalThis.Grimorio,d=book?.actions[ev.art];
+    if(!d||ev.kind==='grimPassive'||ev.code&&ev.code!==d.id)return false;
+    const launch=ev.kind==='grim',wind=windMs(d);
+    if(ev.cancelled||age<0||age>1150)return true;
+    const id=d.id,fx=globalThis.GrimorioEfeitos;
+    const x=ev.x*W,y=ev.y*H,u=ev.tx*W,v=ev.ty*H;
+    const theta=Math.atan2(v-y,u-x),dx=Math.cos(theta),dy=Math.sin(theta);
+    const scale=W/(1536*(globalThis.PisoCaverna?.escala||2)),radius=(ev.radius??32)*scale;
+    const t=age/wind,tau=2*Math.PI;
+    const [color,light]=[
+      ['#f18456','#fff2c2'],['#6bcacf','#faffda'],['#bc97ff','#fff2ff'],
+      ['#69c779','#dcff92'],['#eb923b','#fff2a2']
+    ][d.k];
+    const dark=['#652e3b','#1c5661','#48286b','#235344','#774131'][d.k];
+    const point=(a,b,w,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(a-w*.5),Math.round(b-w*.5),w,w);};
+    function stroke(pts,w,c){
+      ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();
+      for(const [a,b] of pts)ctx.lineTo(Math.round(a),Math.round(b));
+      ctx.stroke();
+    }
+    function spark(a,b,r){
+      point(a,b,r+1,color);
+      stroke([[a-r,b],[a+r,b]],2,light);stroke([[a,b-r],[a,b+r]],2,light);
+    }
+    // A preparação acaba no contato. Cada pulso controla a própria dissipação.
+    if(launch&&d.k===2&&ev.scene==='cave'&&id!=='M21'&&id!=='M24'){
+      if(t>=.3&&t<1)fx?.draw(ctx,ev,wind*(t-.3)/.7,W,H);
+    }else if(!launch||d.k===2)fx?.draw(ctx,ev,age,W,H);
+    if(!launch||t>=1)return true;
+    ctx.save();
+    if(launch){
+      const lift=22,phase=Math.max(0,(t-.38)/.62);
+      const sx=x+dx*12,sy=y+dy*12-lift;
+      if(t<.47){
+        const r=14*(1-t/.47);
+        for(let j=0;j<4;j++){
+          const a=j*tau/4+t*2;
+          point(sx+Math.cos(a)*r,sy+Math.sin(a)*r,2+j%2,j%2?color:light);
+        }
+        if(t>.24)spark(sx,sy,3);
+      }
+      if(phase>0&&d.k===0&&[3,8,23,24].includes(d.i)){
+        for(const side of [-1,1]){
+          const u=x+side*(28-13*phase);
+          stroke([[u-side*5,y-33],[u,y-25],[u,y-13]],3,id==='C08'?color:'#99dfff');
+          point(u,y-25,3,light);
+        }
+      }else if(phase>0&&d.k===0&&[10,13,15].includes(d.i)){
+        const head=u-dx*(1-phase)*20,top=v-16-(1-phase)*(d.i===13?57:35);
+        stroke([[head-7,top-18],[head,top]],7,dark);
+        stroke([[head-7,top-18],[head,top]],4,color);
+        stroke([[head-4,top-11],[head,top]],2,light);
+      }else if(phase>0&&d.k===0){
+        const spin=['C05','C21'].includes(id),guard=book.shield.has(id)||id==='C24';
+        const sweep=spin?tau:guard?Math.PI:2.6;
+        const reach=spin?Math.min(radius,48):guard?21:Math.min(50,25+Math.hypot(u-x,v-y)*.4);
+        for(const side of id==='C06'||id==='C21'?[1,-1]:[1]){
+          const arc=[];
+          for(let j=0;j<13;j++){
+            const a=theta+(phase-.5-j*.035)*sweep*side;
+            const cross=id==='C06'?Math.sin(a-theta)*reach*.58*side:0;
+            arc.push([x+Math.cos(a)*reach+dx*cross,y-lift+Math.sin(a)*reach*(guard?1:.67)+dy*cross]);
+          }
+          // Cauda afilada e um fio claro que acompanha a lâmina.
+          for(let j=arc.length-1;j>0;j--){
+            const w=1-j/arc.length,segment=[arc[j],arc[j-1]];
+            stroke(segment,1+7*w,dark);stroke(segment,1+5*w,color);
+            if(j<9)stroke(segment,1+2*w,light);
+            if(j%4===0)point(arc[j][0]-dx*j,arc[j][1]-dy*j,2,light);
+          }
+          spark(...arc[0],3);
+        }
+      }else if(phase>0&&d.k===1){
+        const count=id==='D05'?3:id==='D20'?5:id==='D23'?4:1;
+        for(let j=0;j<count;j++){
+          const fan=(j-(count-1)/2)*.75/count;
+          const a=theta+fan,range=Math.hypot(u-x,v-y);
+          const arrow=q=>{
+            if(id==='D10')return [u-30*(1-q),v-90*(1-q)];
+            if(id==='D23')return [x+Math.cos(j*tau/4+q*4)*radius,y-15+Math.sin(j*tau/4+q*4)*radius*.74];
+            return [sx+(Math.cos(a)*range-dx*12)*q,sy+(Math.sin(a)*range-dy*12+6)*q-5*Math.sin(q*Math.PI)];
+          };
+          const tip=arrow(phase),tail=arrow(Math.max(0,phase-.22));
+          const sun=id==='D21',moon=['D16','D18','D23','D24'].includes(id);
+          const ink=sun?'#ffc837':moon?'#be9fff':id==='D06'?'#de4851':color;
+          const b=Math.atan2(tip[1]-tail[1],tip[0]-tail[0]);
+          stroke([tail,tip],d.i===3?6:4,dark);stroke([tail,tip],2,ink);
+          for(const side of [-1,1]){
+            const angle=b+side*.55;
+            stroke([tip,[tip[0]-Math.cos(angle)*6,tip[1]-Math.sin(angle)*6]],1.5,light);
+          }
+          spark(...tip,id==='D03'?5:3);
+        }
+      }else if(phase>0&&d.k>=3&&id!=='O18'&&id!=='O20'){
+        const self=book.self.has(id);
+        const a=self?x:sx+(u-sx)*phase,b=self?y-8:sy+(v-sy)*phase-36*Math.sin(phase*Math.PI);
+        if(self){
+          for(let j=0;j<6;j++){
+            const angle=j*tau/6+phase*1.4;
+            point(a+Math.cos(angle)*18,b+Math.sin(angle)*8-phase*21,3,j%2?color:light);
+          }
+        }else{
+          point(a,b,10,dark);point(a,b,6,color);spark(a+2,b-5,3);
+        }
+      }
+    }
+    ctx.restore();
+    return true;
+  }
+  function drawEvent(ctx,ev,age,W,H){
+    if(!drawTechnique(ctx,ev,age,W,H))globalThis.GrimorioEfeitos?.draw(ctx,ev,age,W,H);
+  }
+  const api={profiles,draw,pose,drawTechnique,drawEvent,windMs};globalThis.PoderesVisuais=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

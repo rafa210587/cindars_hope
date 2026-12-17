@@ -253,8 +253,8 @@ const Oficina = (() => {
       part(hand,hand,costume&&!costume.equipped?4:3,costume&&!costume.equipped?4:3,costume?.skin||(leather?boot:skin));
     }
     function face(){
-      const tilt=g?.fold||0;
-      if(tilt){ctx.save();ctx.translate(head[0],head[1]);ctx.rotate(dx*tilt*.87);ctx.translate(-head[0],-head[1]);}
+      const tilt=p.headTilt||dx*(g?.fold||0)*.87;
+      if(tilt){ctx.save();ctx.translate(head[0],head[1]);ctx.rotate(tilt);ctx.translate(-head[0],-head[1]);}
       if(opt.portrait){
         opt.portrait(ctx,p);
         if(tilt)ctx.restore();

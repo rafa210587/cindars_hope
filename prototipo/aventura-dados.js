@@ -4,7 +4,39 @@
   const data = {
     baseManaRegen: 2,
     caveStaminaRate:4.5,
+    lowStamina:{threshold:.5,extraPerSecond:4.5},
+    commonPacks:{earlyHp:1.32,hp:1.60,power:1.15,earlyEnd:5},
+    guardianBalance:{
+      boss:{hp:1.20,extra:1.40,closed:.80},mini:{hp:1.15,extra:1.10,closed:.85},
+      recovery:1.40,exposed:1.70,weak:2.05
+    },
+    guardianWindow(e,clock){
+      if(e.weakUntil>clock)return {until:e.weakUntil,multiplier:this.guardianBalance.weak,weak:true};
+      const exposed=Math.max(e.coreExposed||0,e.phaseExposedUntil||0,e.mirrorBrokenUntil||0,e.postureStun||0);
+      if(exposed>clock)return {until:exposed,multiplier:this.guardianBalance.exposed};
+      if(e.recoverUntil>clock)return {until:e.recoverUntil,multiplier:this.guardianBalance.recovery};
+      return null;
+    },
+    massive(e){
+      return !!e.boss||['size_large','size_huge','size_boss'].includes(this.enemies[e.type]?.size);
+    },
     attackSpeed:{dualPerRank:.10},
+    // X = leve, Q = pesado. O efeito modifica o golpe final, sem disparar outra técnica.
+    comboWindow:.65,
+    combos:{
+      sword:{keys:'XXQ',name:'Corte de retorno',effect:'+25% de dano',damage:1.25},
+      great:{keys:'XQ',name:'Arco de pedra',effect:'Arco mais largo e um alvo extra',arc:12,targets:1},
+      dagger:{keys:'XQX',name:'Ponta oculta',effect:'+20 pontos de crítico e recuperação 20% menor',crit:.20,recovery:.8},
+      axe:{keys:'QX',name:'Talho de volta',effect:'+35% de dano contra alvos com até metade dos PV',execute:1.35},
+      hammer:{keys:'XXQ',name:'Abalo profundo',effect:'+60% de impacto na postura',posture:1.6},
+      mace:{keys:'QX',name:'Rebote',effect:'+30% de impacto na postura e recuperação 20% menor',posture:1.3,recovery:.8},
+      flail:{keys:'XQX',name:'Órbita aberta',effect:'Arco mais largo e +35% de dano lateral',arc:18,edge:1.35},
+      spear:{keys:'XXQ',name:'Estocada longa',effect:'+20% de alcance e +10% de dano',reach:1.2,damage:1.1},
+      staff:{keys:'XQ',name:'Pulso harmônico',effect:'Recupera 4 de mana ao causar dano',mana:4},
+      wand:{keys:'XQX',name:'Centelha veloz',effect:'Projétil 40% mais rápido e recuperação 25% menor',flight:1.4,recovery:.75},
+      bow:{keys:'XXQ',name:'Flecha do horizonte',effect:'+30% de dano a partir de 105 px',far:1.3},
+      crossbow:{keys:'QX',name:'Virote de réplica',effect:'+30% de dano contra alvo preparando ataque',interrupt:1.3}
+    },
     build:{
       // Pontos, cadência, segundos entre esquivas, movimento, chance e multiplicador crítico.
       curve:[[0,0,1.2,0,.05,1.5],[10,.05,1.1,.10,.08,1.6],[20,.09,1,.19,.11,1.7],
@@ -427,6 +459,10 @@
       "weapon_wand_simple": {"name": "Simple Wand", "damage": 1, "energy": 10, "cd": 0.5, "durability": 100, "type": 101, "range": 4}
     },
     spells: {
+      "spell_counterspell": {"discipline":1,"name":"Contramágica","description":"Anula o próximo golpe elemental em até 1,5 s.","reaction":"counter","duration":1.5,"hits":1,"damage":0,"mana":12,"cd":5,"castTime":0,"shape":4,"range":0},
+      "spell_mirror_image": {"discipline":1,"name":"Imagem Espelhada","description":"Duas imagens recebem um golpe inimigo cada por até 6 s.","reaction":"mirror","duration":6,"hits":2,"damage":0,"mana":32,"cd":14,"castTime":0.3,"shape":4,"range":0},
+      "spell_haste": {"discipline":1,"name":"Aceleração","description":"Aumenta o deslocamento em 30% por 6 s.","reaction":"haste","duration":6,"speed":1.3,"damage":0,"mana":18,"cd":10,"castTime":0.2,"shape":4,"range":0},
+      "spell_drain_life": {"discipline":2,"name":"Drenar Vida","description":"Recupera metade dos PV retirados do alvo.","offensiveElement":"arcane","drain":0.5,"damage":18,"mana":24,"cd":4,"castTime":0.4,"shape":0,"range":5},
       "anya_echo": {"discipline": 1, "name": "Eco de Anya", "damage": 0, "mana": 44, "cd": 45, "castTime": 0.9, "heal": 60, "energy": 0, "restore": 0, "shield": 0, "shape": 3, "range": 3},
       "arcane_projectile": {"discipline": 2, "offensiveElement": "arcane", "name": "Projétil Arcano", "damage": 12, "mana": 8, "cd": 0.8, "castTime": 0.2, "heal": 0, "energy": 0, "restore": 0, "shield": 0, "shape": 0, "range": 5},
       "senya_rupture": {"discipline": 2, "offensiveElement": "fire", "name": "Ruptura de Senya", "damage": 55, "mana": 46, "cd": 35, "castTime": 1, "status": "status_burn", "statusChance": 0.5, "heal": 0, "energy": 0, "restore": 0, "shield": 0, "shape": 2, "range": 2},

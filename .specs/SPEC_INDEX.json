@@ -55,6 +55,50 @@
     "path": ".specs/a_implementar/fable/fable_85_spec_player_heavy_archetype_art_integration.md"
   },
   {
+    "id": "prototipo_bosque_e_afloramentos",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Vaalara · Bosque, afloramentos e picareta",
+    "path": ".specs/a_implementar/prototipo_bosque_e_afloramentos.md"
+  },
+  {
+    "id": "prototipo_continuidade_combate",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Continuidade dos movimentos de combate no protótipo",
+    "path": ".specs/a_implementar/prototipo_continuidade_combate.md"
+  },
+  {
+    "id": "prototipo_prontidao_espada",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Prontidão com espada no protótipo web",
+    "path": ".specs/a_implementar/prototipo_prontidao_espada.md"
+  },
+  {
+    "id": "prototipo_reacao_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo · mobilidade, reação e magia de Vaalara",
+    "path": ".specs/a_implementar/prototipo_reacao_vaalara.md"
+  },
+  {
     "id": "spec_bau_pilhas_vaalara_v1",
     "bucket": "Fila",
     "status": "",
@@ -97,6 +141,17 @@
     "domain": "Cave",
     "title": "SPEC — Cave Visual Polish: bordas de parede, cascalho, decor de parede e luz fake (CV04)",
     "path": ".specs/a_implementar/spec_cave_visual_polish_runtime.md"
+  },
+  {
+    "id": "spec_cidade_vigias_nyx_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Cindar’s Hope • muralhas e acessos da cidade web",
+    "path": ".specs/a_implementar/spec_cidade_vigias_nyx_web.md"
   },
   {
     "id": "spec_city_artisan_stations",
@@ -143,6 +198,17 @@
     "path": ".specs/a_implementar/spec_codex_12_dead_code_removal_batch2.md"
   },
   {
+    "id": "spec_conversa_proximidade_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Conversa por proximidade no protótipo web",
+    "path": ".specs/a_implementar/spec_conversa_proximidade_web.md"
+  },
+  {
     "id": "spec_diario_missoes_vaalara_v1",
     "bucket": "Fila",
     "status": "",
@@ -163,6 +229,17 @@
     "domain": "Combat / Cave / Enemy AI / Bestiary",
     "title": "SPEC — Kits de Ataque de Inimigo (Universo Completo) + 4 Primitivas P2",
     "path": ".specs/a_implementar/spec_enemy_attack_kits_v1.md"
+  },
+  {
+    "id": "spec_estalagem_panela_funda_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Estalagem Panela-Funda no protótipo web",
+    "path": ".specs/a_implementar/spec_estalagem_panela_funda_web.md"
   },
   {
     "id": "spec_farm_boat_chicken_motion_v18",
@@ -385,6 +462,17 @@
     "path": ".specs/a_implementar/spec_farmer_animation_visual_revision_v1.md"
   },
   {
+    "id": "spec_fazenda_cabana_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Fazenda habitável · protótipo web F01–F04",
+    "path": ".specs/a_implementar/spec_fazenda_cabana_web.md"
+  },
+  {
     "id": "spec_ficha_vaalara_v1",
     "bucket": "Fila",
     "status": "",
@@ -438,6 +526,17 @@
     "domain": "",
     "title": "Mapa de Vaalara",
     "path": ".specs/a_implementar/spec_mapa_vaalara_v1.md"
+  },
+  {
+    "id": "spec_marcas_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Marcas de Vaalara · navegador",
+    "path": ".specs/a_implementar/spec_marcas_vaalara_v1.md"
   },
   {
     "id": "spec_mochila_bilingue_vaalara_v1",
@@ -605,6 +704,237 @@
     "path": ".specs/a_implementar/spec_progressive_harness_visual_workflows_v1.md"
   },
   {
+    "id": "spec_prototipo_audio_vaalara_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Trilha e vozes no protótipo web",
+    "path": ".specs/a_implementar/spec_prototipo_audio_vaalara_v1.md"
+  },
+  {
+    "id": "spec_prototipo_campanha_equipamento_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Campanha do navegador · equipamento, grupo e guardiões",
+    "path": ".specs/a_implementar/spec_prototipo_campanha_equipamento_v1.md"
+  },
+  {
+    "id": "spec_prototipo_controle_toque_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Campanha por controle ou toque · protótipo de navegador",
+    "path": ".specs/a_implementar/spec_prototipo_controle_toque_v1.md"
+  },
+  {
+    "id": "spec_prototipo_estilos_combate_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Estilos de combate e mobilidade em Vaalara · v1",
+    "path": ".specs/a_implementar/spec_prototipo_estilos_combate_v1.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_economia_visual_v2",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Fazenda · economia e visual v2",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_economia_visual_v2.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v10",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V10 · Uma propriedade desenhada pelo jogador",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v10.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v11",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V11 · A casa ao longo dos anos",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v11.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v12",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V12 · Encomendas, feira e legado da fazenda",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v12.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v13",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V13 · Ofícios arcanos e agricultura lunar",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v13.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v14",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V14 · Calendário das três luas",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v14.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v15",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V15 · Estações da fazenda",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v15.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v16",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V16 · Atmosfera lunar",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v16.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v17",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V17 · Mutações de Senya",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v17.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v18",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V18 · Noites de Nyx",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v18.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v19",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V19 · Economia sazonal e sustento do rebanho",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v19.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v20",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V20 · Ano agrícola e defesa de Nyx",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v20.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v5",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V5 · Ferramentas, água e trabalho agrícola",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v5.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v6",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V6 · Rebanho, criação e reserva de inverno",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v6.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v7",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V7 · Obras progressivas e distrito rural ao sul",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v7.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v8",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V8 · O que vale a pena deixar crescendo?",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v8.md"
+  },
+  {
+    "id": "spec_prototipo_fazenda_v9",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "V9 · Vender hoje, transformar ou guardar?",
+    "path": ".specs/a_implementar/spec_prototipo_fazenda_v9.md"
+  },
+  {
     "id": "spec_prototipo_navegador_integral_v1",
     "bucket": "Fila",
     "status": "",
@@ -614,6 +944,50 @@
     "domain": "",
     "title": "Cindar’s Hope jogável no navegador",
     "path": ".specs/a_implementar/spec_prototipo_navegador_integral_v1.md"
+  },
+  {
+    "id": "spec_prototipo_pressao_combate_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Combate em movimento no protótipo web",
+    "path": ".specs/a_implementar/spec_prototipo_pressao_combate_v1.md"
+  },
+  {
+    "id": "spec_prototipo_progressao_fazenda_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Progressão rural do protótipo v1",
+    "path": ".specs/a_implementar/spec_prototipo_progressao_fazenda_v1.md"
+  },
+  {
+    "id": "spec_prototipo_temporada_rebanho_v3",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Fazenda v3 · temporada e rebanho",
+    "path": ".specs/a_implementar/spec_prototipo_temporada_rebanho_v3.md"
+  },
+  {
+    "id": "spec_prototipo_terreno_livre_v4",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Fazenda v4 · solo livre, pasto e árvores",
+    "path": ".specs/a_implementar/spec_prototipo_terreno_livre_v4.md"
   },
   {
     "id": "spec_semantic_navigation_pilot_v1",
@@ -1021,6 +1395,61 @@
     "domain": "City / TownScene",
     "title": "SPEC — Town Spatial Expansion and Access v1",
     "path": ".specs/a_implementar/spec_town_spatial_expansion_and_access_v1.md"
+  },
+  {
+    "id": "spec_vaalara_autoria_v3",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "spec_vaalara_autoria_v3 · estúdio web",
+    "path": ".specs/a_implementar/spec_vaalara_autoria_v3.md"
+  },
+  {
+    "id": "spec_vaalara_capacidades_v4",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "spec_vaalara_capacidades_v4 · Estúdio web",
+    "path": ".specs/a_implementar/spec_vaalara_capacidades_v4.md"
+  },
+  {
+    "id": "spec_vaalara_engine_web_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "spec_vaalara_engine_web_v1 · Vaalara Engine 0.1",
+    "path": ".specs/a_implementar/spec_vaalara_engine_web_v1.md"
+  },
+  {
+    "id": "spec_vaalara_laboratorio_v2",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "spec_vaalara_laboratorio_v2 · web 0.2 a 1.0 candidata",
+    "path": ".specs/a_implementar/spec_vaalara_laboratorio_v2.md"
+  },
+  {
+    "id": "spec_vaalara_nativo_v5_v10",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Vaalara 5–10 · projeto nativo do protótipo",
+    "path": ".specs/a_implementar/spec_vaalara_nativo_v5_v10.md"
   },
   {
     "id": "spec_validation_efficiency_harness_v1",

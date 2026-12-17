@@ -19,7 +19,7 @@
     }
     if(/^av:(magic|cast)$/.test(id))return globalThis.PoderesVisuais?.pose(s.adv?.spell)||'cast';
     if(id==='av:block')return 'guard';if(id==='av:dodge')return 'dodge';
-    if(id.startsWith('v:outcrop:')||id.startsWith('av:mine:')||id.startsWith('av:smash:'))return 'pick';
+    if(id.startsWith('v:outcrop:')||id.startsWith('av:mine:'))return 'pick';
     if(id==='v:plots:till')return 'hoe';if(id==='v:plots:water')return 'water';
     if(id.startsWith('v:plots:seed:')||id==='v:plots:fert')return 'sow';
     if(id==='v:plots:harvest')return 'harvest';

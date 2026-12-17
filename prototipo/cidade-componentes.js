@@ -22,21 +22,26 @@
   const detalhes=globalThis.DetalhesEditaveis;
   const estruturas=new Map(detalhes.estruturas.map(c=>[c.id,c]));
   for(const c of [...detalhes.estruturas,...detalhes.pecas])origens.set(c.id,'detalhe-editavel');
-  const catalogo=[...antigas.filter(c=>!grupos.has(c.id)).map(c=>estruturas.get(c.id)??{...c}),...novas,...detalhes.pecas];
   // Centros no piso. Pares ladeiam a escada ou a boca da rua e deixam livre o eixo de passagem.
   const lampioes={
     1:[111,219],2:[350,252],3:[452,252], // ponte e templo
     4:[585,199],5:[674,199],6:[826,265],7:[912,265], // escadas norte e câmara
     8:[1160,403],9:[736,423],10:[529,423],12:[529,319],13:[736,319], // forja e praça
-    14:[315,347],11:[357,347],pousada:[214,433],15:[292,433], // entrada do mercado e banca vermelha
+    14:[315,347],pousada:[214,433], // mercado e feira
     16:[1150,581],17:[1074,581], // curral
-    18:[685,746],19:[593,746],20:[600,653],21:[660,653] // poste a leste da porta da guarda
+    18:[685,746],19:[593,746],20:[198,518],21:[606,603] // portão sul, cais e rua residencial
   };
+  // Desenho, iluminação e colisões compartilham apenas os postes instalados.
+  const catalogo=[...antigas.filter(c=>!grupos.has(c.id)).map(c=>estruturas.get(c.id)??{...c}),...novas,...detalhes.pecas]
+    .filter(c=>c.tipo!=='poste'||lampioes[c.id.slice(6)]);
   for(const p of catalogo){
+    // A ovelha ocupa o pasto ao sul da cerca. Arte, profundidade e
+    // colisão leem o mesmo ponto de partida antes de aplicar edições locais.
+    if(p.id==='animal-5')Object.assign(p,{x:1051,y:604-p.h+1,pe:604});
     const anchor=p.tipo==='poste'&&lampioes[p.id.slice(6)];
     if(!anchor)continue;
     const [x,y]=anchor;
-    const h=[4,5,6,7,9,10,12,13].includes(Number(p.id.slice(6)))?41:32;
+    const h=[9,10,12,13].includes(Number(p.id.slice(6)))?41:32;
     Object.assign(p,{x:x-Math.floor(p.w/2),y:y-p.h+1,pe:y,alturaLuz:h});
   }
   const ajustes=new Map(),padroes=new Map();
@@ -195,9 +200,41 @@
     }
     telhados.set(sprite,tela);return tela;
   }
+  // Vista quase frontal. O recuo segue as tábuas do cais (0,39)
+  // e ocupa menos largura que a frente. A porta é o ponto fixo.
+  function projetarPeixaria(ctx,tex){
+    ctx.save();ctx.scale(sx,sy);
+    const frente=1.16,lado=.60,recuo=.39*lado;
+    const plano=(pontos,dx,dy,k)=>{
+      // Profundidade medida a partir da quina de cada face.
+      const ajusteX=lado-frente,ajusteY=.10+.46-recuo;
+      ctx.save();ctx.transform(frente+ajusteX*dx,-.1+ajusteY*dx,
+        ajusteX*dy,1+ajusteY*dy,236*(1-frente)+ajusteX*k,23.6+ajusteY*k);
+      ctx.beginPath();for(const p of pontos)ctx.lineTo(...p);
+      ctx.closePath();ctx.clip();ctx.drawImage(tex,200,435,130,130);
+      ctx.restore();
+    };
+    // Junções no espigão (236,476) e no canto frontal (261,516).
+    // Uma pequena sobreposição impede frestas ao mudar o zoom.
+    plano([[200,435],[211,435],[262,517],[262,565],[200,565]],0,0,0);
+    plano([[261,515],[330,483],[330,565],[261,565]],1,0,-261);
+    const d=1/(1.6+.46);
+    // A chaminé é vertical. Sua base entra atrás da cumeeira.
+    ctx.save();ctx.translate(246,470);ctx.scale(.88,.9);
+    ctx.beginPath();ctx.moveTo(-10,-24);ctx.lineTo(10,-24);
+    ctx.lineTo(10,-5);ctx.lineTo(-10,6);ctx.closePath();ctx.clip();
+    ctx.drawImage(tex,-51,-29,130,130);
+    ctx.restore();
+    plano([[209,435],[241,435],[241,470],[262,458],[262,435],
+      [330,435],[330,485],[261,516.7]],1.6*d,-d,d*(476-1.6*236));
+    ctx.restore();
+  }
   function desenhoLocal(c,img,inverno){
     if(edificios[c.id]){
       const [nome,x,y,w,h]=edificios[c.id],sprite=img('arte/'+nome+'.png');
+      if(c.id==='predio-peixaria')return ctx=>{
+        if(sprite)projetarPeixaria(ctx,inverno?neveTelhado(sprite,w,h):sprite);
+      };
       return ctx=>{if(sprite)ctx.drawImage(inverno?neveTelhado(sprite,w,h):sprite,x*sx,y*sy,w*sx,h*sy);};
     }
     if(c.tipo==='mureta'||c.tipo==='solo-canteiro')return ctx=>SoloCidade.canteiro(ctx,c,opaco);

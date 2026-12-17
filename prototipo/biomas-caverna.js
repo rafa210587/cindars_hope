@@ -39,6 +39,19 @@
   const unityKit=load('sprites-1.png'),oreSheet=load('caverna-minerios-unity.png');
   const biomeOres=load('caverna-minerios-biomas.png');
   const ready=img=>!!(img?.naturalWidth??img?.width);
+  const gallery=load('objetos-galerias.png');
+  // Base no centro inferior. O atlas segue o tampo e a frente dos móveis de Vaalara.
+  const frames=[[53,39,272,289],[410,55,259,273],[755,53,288,271],[1115,55,293,265],
+    [55,385,267,318],[388,414,312,261],[753,390,298,295],[1106,426,308,251],
+    [45,748,287,303],[378,738,338,331],[735,782,335,266],[1165,736,196,322]];
+  function prop(ctx,index,x,y,height){
+    const [sx,sy,w,h]=frames[index],width=Math.round(height*w/h);
+    ctx.save();ctx.translate(Math.round(x),Math.round(y));
+    lens(ctx,0,0,width*.49,Math.max(2,width*.09),'#20151866');
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    ctx.drawImage(gallery,sx,sy,w,h,-Math.round(width/2),-height,width,height);
+    ctx.restore();
+  }
   function unitySprite(ctx,id,x,y,width,height){
     const frame=globalThis.QuadrosMundo?.[id]?.[0];
     if(!frame||frame[0]!==1||!ready(unityKit))return;
@@ -919,7 +932,7 @@
     const a=s.adv,{world,run}=a;
     const floor=a.visited[run+'-'+depth];
     if((floor&&!floor.terrain?.mine)||(!floor&&depth===101))return;
-    const job={seed:floor?.layout,band:bandFor(depth),w,h,plan:floor?.terrain,kitReady:3};
+    const job={seed:floor?.layout,band:floor?.biomeBand??bandFor(depth),w,h,plan:floor?.terrain,kitReady:3};
     if(cached(job)||[...jobs.values()].some(b=>b.owner===a&&b.run===run&&b.depth===depth&&b.world===world))return;
     jobs.set(++serial,{owner:a,world,run,depth,job});
     try{worker.postMessage({...job,id:serial,world,run,depth});}catch{stopWorker();}
@@ -1023,7 +1036,8 @@
       else if(mine.theme==='ice')GaleriasGelo.draw(ctx,mine,seed,hash,W,H,mineContours);
       else if(band>=3&&mine.theme)deepGround(ctx,mine,band,seed,W,H,hash);
       else mineGround(ctx,mine,seed,W,H,hash,terrainPlan.formations);
-      frieze(ctx,mine,band);
+      // A gravura antiga pertence ao xisto e às paredes das ruínas.
+      if([4,5,7,8].includes(band))frieze(ctx,mine,band);
       encounterFloor(ctx,mine,band,W,H,seed,hash);
       return canvas;
     }
@@ -1162,7 +1176,17 @@
     if(!ready(props))return;
     const {x,y,band,kind,broken,variant=0}=point,sy=band*118;
     ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.imageSmoothingEnabled=false;
-    if(kind==='trace'){
+    if(ready(gallery)&&band===0&&kind==='vista'){
+      prop(ctx,9,0,0,102);
+    }else if(ready(gallery)&&band===0&&kind==='trace'&&variant%3!==0){
+      prop(ctx,variant%3===1?11:10,0,0,variant%3===1?24:22);
+    }else if(ready(gallery)&&kind==='breakable'&&!broken){
+      prop(ctx,band,0,1,[32,30,34,31,35,27,33,26,32][band]);
+      if(point.hp<point.maxHp){
+        const seam=[[-7,-26],[-2,-19],[-5,-15],[2,-10],[1,-5]];
+        stroke(ctx,seam,'#302020',3);stroke(ctx,seam,'#ffd19e',1);
+      }
+    }else if(kind==='trace'){
       if(ready(clues))ctx.drawImage(clues,(variant%3)*48,band*48,48,48,-34,-57,68,68);
     }else if(kind==='vista'){
       ctx.scale(1.45,1.45);
@@ -1182,6 +1206,22 @@
       }
     }
     ctx.restore();
+  }
+  function fragments(ctx,band,x,y,age,hit){
+    const broken=hit.kind==='shatter',count=broken?12:4;
+    const tone=['#b86a37','#9fbc49','#79cfff','#ed7336','#d68f5c','#968a89','#aa61cf','#8a7473','#cca15b'][band];
+    for(let i=0;i<count;i++){
+      const u=age/(broken?.52+.025*(i%4):.26);
+      if(u>=1)continue;
+      const angle=i*2.4,spread=broken?15+(i*11)%19:9;
+      const dx=Math.cos(angle)*spread*u,dy=Math.sin(angle)*spread*.4*u;
+      const rise=(broken?70+(i%3)*22:24)*u*(1-u);
+      ctx.save();ctx.translate(Math.round(x+dx),Math.round(y-13*(1-u)+dy-rise));
+      ctx.rotate(angle+u*(i%2?6:-6));ctx.globalAlpha*=Math.min(1,4*(1-u));
+      ctx.fillStyle='#482f26';ctx.fillRect(-3,-2,7,4);
+      ctx.fillStyle=tone;ctx.fillRect(-3,-2,6,3);
+      ctx.fillStyle='#ffe5a8';ctx.fillRect(-3,-2,3,1);ctx.restore();
+    }
   }
   function obstacle(ctx,band,x,y){
     if(!ready(props))return;
@@ -1290,5 +1330,5 @@
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(tile,x-22,y-60);ctx.restore();
   }
-  globalThis.BiomasCaverna={catalog,bandFor,prepare,prepareHalo,buildHalo,buildGround,ground,altarLight,landmark,obstacle,ore,trapBurst,treasure};
+  globalThis.BiomasCaverna={catalog,bandFor,prepare,prepareHalo,buildHalo,buildGround,ground,altarLight,landmark,fragments,obstacle,ore,trapBurst,treasure};
 })();

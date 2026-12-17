@@ -308,7 +308,7 @@ test('habilidadeCompartilhaRecargaEReembolsaPatentes',()=>{
   av.act(s,'av:respec');av.act(s,'av:refund');assert.equal(s.adv.points,old+spent);assert.deepEqual(s.adv.slots,[null,null,null,null]);
 });
 test('catalogosReaisETodasAsSituacoesDiretas',()=>{
-  assert.ok(Object.keys(d.enemies).length>150);assert.equal(Object.keys(d.spells).length,10);
+  assert.ok(Object.keys(d.enemies).length>150);assert.equal(Object.keys(d.spells).length,14);
   for(const [id] of av.presets){
     const s=game();assert.equal(av.preset(s,id),true);
     assert.ok(av.actions(s,av.presetArea(id)).length>0,id);

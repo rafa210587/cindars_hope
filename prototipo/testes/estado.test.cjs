@@ -6,7 +6,9 @@ const gearIds=Object.keys(AldeiaDados.items).filter(id=>/^item_(armor|weapon)_/.
 const fullPack=()=>Object.fromEntries(gearIds.map(id=>[id,1]));
 test('vigor por segundo acompanha o contexto e a guarda ocupa o tempo de regeneração',()=>{
   for(const [mode,delta] of [['caverna',4.5],['caminhando',4.5],['guarda',-18],['acampamento',6.5],['superficie',15]]){
-    const s=E.novo(),a=s.adv;s.scene=mode==='superficie'?'farm':'cave';s.energy=40;
+    const s=E.novo(),a=s.adv;s.scene=mode==='superficie'?'farm':'cave';
+    const initial=65; // Isola as taxas de contexto acima da faixa de recuperação extra.
+    s.energy=initial;
     a.visited[a.run+'-'+a.floor]={depth:a.floor,enemies:[],nodes:[],sites:[]};
     if(mode==='guarda')a.guard=a.clock+3;
     if(mode==='acampamento')a.camp={floor:a.floor,x:s.x,y:s.y,end:a.clock+3};
@@ -14,7 +16,7 @@ test('vigor por segundo acompanha o contexto e a guarda ocupa o tempo de regener
       if(mode==='caminhando')s.x+=.00001;
       Aventura.tick(s,1/60);
     }
-    assert.ok(Math.abs(s.energy-40-delta)<1e-6,mode);
+    assert.ok(Math.abs(s.energy-initial-delta)<1e-6,mode);
   }
 });
 test('save web v1 migra uma vez sem modificar o original na leitura',()=>{

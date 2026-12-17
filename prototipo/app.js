@@ -51,6 +51,7 @@
     if(detail||disabled)b.append(node('small',disabled||detail));b.onclick=disabled?()=>toast(disabled):run;return b;}
   function placeToast(){
     const out=$('toast'),touch=matchMedia('(any-pointer: coarse)').matches;
+    out.classList.toggle('battle-notice',!touch&&playing&&!area&&s?.scene==='cave');
     const host=touch&&area?document.querySelector('#shade .dialog'):touch&&playing?$('touchStatus'):document.body;
     if(out.parentElement!==host)host.append(out);
   }
@@ -75,6 +76,24 @@
     if(E.inventarioInvalido(s))return 'O inventário contém dados inválidos. O último save foi preservado.';
     return E.conflito(s)?'Outra aba atualizou esta partida. Abra o menu para carregar o save mais recente.':'Armazenamento indisponível. A partida continua nesta aba.';
   }
+  function atualizarCombo(){
+    const faixa=$('comboHud'),combo=s.scene==='cave'&&!s.adv.dead&&Aventura.comboInfo(s);
+    faixa.hidden=!combo;
+    if(!combo)return;
+    const {name,keys,effect,step}=combo;
+    if(faixa.dataset.combo!==name){
+      faixa.dataset.combo=name;
+      delete faixa.dataset.step;
+      faixa.title=name+' · '+effect;
+      faixa.replaceChildren(node('span',name),...[...keys].map(key=>node('kbd',key)));
+    }
+    if(faixa.dataset.step===String(step))return;
+    faixa.dataset.step=step;
+    [...faixa.querySelectorAll('kbd')].forEach((tecla,i)=>{
+      tecla.classList.toggle('concluido',i<step);
+      tecla.classList.toggle('proximo',i===step);
+    });
+  }
   function updateHud(){
     if(s?.village?.cabana?.aviso&&playing){
       const aviso=s.village.cabana.aviso;delete s.village.cabana.aviso;
@@ -82,9 +101,15 @@
     }
     $('touchDeck').classList.toggle('in-cave',s.scene==='cave');
     $('touchDeck').classList.toggle('free-dash',(s.scene==='farm'||s.scene==='town')&&!AnexosFazenda.dentro(s));
+    const dodgeButton=$('touchDeck').querySelector('[data-touch-action="dodge"]');
+    const dodgeLabel=s.scene==='cave'?Idioma.escolher('Esquiva','Dodge'):'Dash';
+    if(dodgeButton&&dodgeButton.textContent!==dodgeLabel){
+      dodgeButton.textContent=dodgeLabel;
+      dodgeButton.setAttribute('aria-label',dodgeLabel);
+    }
     syncTouchSkills();
     updateQuestTracker();
-    $('place').textContent=s.adv?.festivalMatch?(s.adv.festivalMatch.escort?'Estrada da caravana':'Arena do portão'):s.scene==='cave'?Aventura.biomeName(s.adv.floor)+' · '+s.adv.floor:s.scene==='interior'?Aldeia.homeName(s.house):AnexosFazenda.dentro(s)?.nome||currentScene();
+    $('place').textContent=s.adv?.festivalMatch?(s.adv.festivalMatch.escort?'Estrada da caravana':'Arena do portão'):s.scene==='cave'?Aventura.biomeName(s.adv.floor,s.adv)+' · '+s.adv.floor:s.scene==='interior'?Aldeia.homeName(s.house):AnexosFazenda.dentro(s)?.nome||currentScene();
     $('date').textContent='Dia '+((s.day-1)%28+1)+Idioma.escolher(' de ',' of ')+season[Math.floor((s.day-1)/28)%4];
     const moon=$('moonHud'),lunarText=CicloLunar.hud(s);
     const alert=$('nyxAlert');
@@ -102,6 +127,7 @@
     if(moon){moon.hidden=!lunarText;moon.textContent=lunarText;}
     $('time').textContent=fmtHour(s.hour);$('gold').textContent=s.gold;
     HudHeroi.update(s,Aventura.limits(s),mode==='teste',Idioma.escolher);
+    atualizarCombo();
     $('testBack').hidden=mode!=='teste';$('tutorial').hidden=!s.tutorial||!playing||s.scene!=='farm';
     $('near').textContent=nearLabel||'Interagir';
     const ids=s.quick||[],quick=$('quickHud'),bindings=JSON.stringify([Idioma.atual(),ids]);
@@ -171,6 +197,7 @@
   function play(state,kind){
     controls?.reset();
     if(!state||(kind==='campanha'&&E.inspecionar().status==='invalido')){title();return;}
+    dismissToast();
     s=state; mode=kind;playing=true;nearLabel='';clockCarry=0;storageWarned=false;lastTick=performance.now();close(false);
     $('game').hidden=false;$('title').hidden=true;document.body.classList.toggle('compact',layout==='lateral');
     document.querySelector('.top').hidden=false;
@@ -212,7 +239,12 @@
     if(Aventura.guardActive(s))Aventura.endGuard(s);
     persist();
   }
+  const filaAtaque=ControlesCampanha.filaAtaque();
+  let ctrlSolo=null;
+  function cancelarEntrada(){ctrlSolo=null;filaAtaque.cancelar();}
   function run(id,guardSource=null){
+    if(!area&&(id==='av:light'||id==='av:heavy')&&filaAtaque.pedir(s,id))return;
+    if(/^av:(dodge|dash|block|charge|magic|slot|release)\b/.test(id))filaAtaque.cancelar();
     if(physicalStation?.area==='plots'&&(id==='v:plots:prev'||id==='v:plots:next')){
       const {index,plots}=s.village,step=id==='v:plots:next'?1:-1;
       if(world.walkTo('plots',(index+step+plots.length)%plots.length))close();
@@ -237,7 +269,8 @@
       if(world.walkTo(id.slice(11))){close();return;}
       toast('Sem passagem até este cômodo.');return;
     }
-    if(s.scene==='cave'&&s.adv&&world)s.adv.heading=(id!=='av:dodge'&&globalThis.MiraControle?.heading(s))||world.heading();
+    const olhar=id==='av:dodge'?globalThis.MiraControle?.heading(s):null;
+    if(s.scene==='cave'&&s.adv&&world)s.adv.heading=id==='av:dodge'?world.dodgeHeading(olhar):globalThis.MiraControle?.heading(s)||world.heading();
     const friendId=area==='visitors'?s.village?.visitor:s.village?.chosen;
     const bondBefore=s.village?.friend?.[friendId]||0;
     const wellLevel=()=>id==='v:well:fill'?s.village.water:(s.bag.item_material_water||0);
@@ -259,18 +292,21 @@
     if(tended)globalThis.ArteRebanho?.care(care[2],care[1]);
     if(id==='av:block'&&guardSource!=null&&s.adv?.effect!==oldEffect&&Aventura.holdGuard(s))guardInput=guardSource;
     const travelled=before!==s.scene||(s.scene==='cave'&&floor!==s.adv?.floor);
-    if(travelled){nearLabel='';world?.effect('travel',s.scene==='farm'&&before==='cave'?{facing:'down'}:null);}
+    if(travelled){cancelarEntrada();nearLabel='';world?.effect('travel',s.scene==='farm'&&before==='cave'?{facing:'down'}:null);}
     const filled=wellBefore!==null&&wellLevel()>wellBefore;
     if(id.startsWith('v:outcrop:')||id.startsWith('v:land:')||id.startsWith('v:stroke:')){if(s.energy<energyBefore||stockBefore>(s.bag[ruralItem]||0))world?.effect(id,origin);}
     else if(filled)world?.effect(id,{...origin,level:wellBefore});
-    else if(wellBefore===null&&(!id.startsWith('av:')||s.adv?.effect!==oldEffect))world?.effect(id,origin);
+    else if(wellBefore===null&&(!id.startsWith('av:')||s.adv?.effect!==oldEffect))world?.effect(id,olhar?{...origin,olhar}:origin);
     const browsing=id==='av:unselect'||id.startsWith('av:tree:')||id.startsWith('av:node:')||id.startsWith('pack:select:')||id==='av:equipMode';
     if(!browsing)Som.effect(id);
     const talking=/^v:(residents|visitors):(talk$|say:)/.test(id);
     const spoken=talking&&Aldeia.info(s,area)[1]===msg;
     s.tutorial=false;updateHud();persist();
     if(spoken||msg==='Golpe no ar.'||id.startsWith('av:ending:')&&s.adv.confirm===id.slice(3))$('toast').hidden=true;
-    else if(!browsing)toast(msg,id.startsWith('av:inspect:')?Math.min(15000,Math.max(5500,(msg?.length||0)*65)):3000);
+    else if(!browsing){
+      const combat=s.scene==='cave'&&!area&&/^av:(dodge|dash|block|charge|release|breathe|light|heavy|slot|magic)\b/.test(id);
+      if(!combat||s.adv?.effect===oldEffect&&s.energy===energyBefore&&/mana|vigor|munição|flechas|indisponível|silenciad/i.test(msg))toast(msg,id.startsWith('av:inspect:')?Math.min(15000,Math.max(5500,(msg?.length||0)*65)):3000);
+    }
     if(s.hp<=0 && area!=='corpse')open('corpse');
     else if(dormiu||served||area&&Mochila.pendingUse(s)&&id.startsWith('pack:'))close();
     else if(/^v:home:(visit:|wake:|sleep)/.test(id)||filled||id.startsWith('v:projects:room:')||tended&&id.startsWith('v:care:')||travelled||(area==='character'&&id==='av:cast'&&s.adv.pendingSpell)){close();}
@@ -303,6 +339,7 @@
     }
   },true);
   function open(id,origin=''){
+    cancelarEntrada();
     controls?.cancel();
     releaseGuard();
     resetStick();
@@ -631,6 +668,8 @@
     spells.value=a.spell;spells.onchange=()=>run('av:spell:'+spells.value);
     const cost=Aventura.spellCost(s,a.spell);
     spellField.append(spells,node('small',cost.mana+' mana · '+formatStatNumber.format(cost.cooldown)+' s de recarga'));
+    const spellDetail=data.spells[a.spell]?.description;
+    if(spellDetail)spellField.append(node('small',spellDetail));
     const blast=data.build.blast[a.spell];
     if(blast)spellField.append(node('small',bagText(
       'Explosão no impacto · raio de '+blast.radius+' px. Vizinhos recebem até '+Math.round(blast.edge*100)+'% do dano, menos na borda.',
@@ -698,7 +737,7 @@
     body.append(section);
   }
   function battlePanel(body,acts){
-    const groups=[['Arma',['light','heavy','charge','release']],['Defesa e fôlego',['block','dodge','breathe']],['Magia e habilidades',['magic','slot']]];
+    const groups=[['Arma',['light','heavy','charge','release']],['Defesa e fôlego',['block','dodge','dash','breathe']],['Magia e habilidades',['magic','slot']]];
     for(const [title,commands] of groups){
       const rows=acts.filter(row=>commands.includes(row.id.split(':')[1]));
       const group=node('section',null,'battle-group'),grid=node('div',null,'battle-grid');
@@ -1118,7 +1157,19 @@
       if(g===Aventura&&area==='shrine')acts=shrineChoices(body,acts);
       if(g===Aventura&&area==='character')acts=acts.filter(r=>!r.id.startsWith('av:spell:')&&!r.id.startsWith('av:attribute:'));
       if(physicalStation?.area===area){
-        if(area==='residents'&&physicalStation.id?.startsWith('npc:'))acts=acts.filter(a=>!a.id.startsWith('v:residents:choose:'));
+        if(area==='domestic'&&['table','fridge'].includes(physicalStation.posto)){
+          if(g!==Aldeia)continue;
+          const table=physicalStation.posto==='table';
+          $('panelTitle').textContent=table?'Servir à mesa':'Geladeira';
+          acts=acts.filter(a=>table?a.id.startsWith('v:domestic:eat:'):a.id.startsWith('v:domestic:cook:')||a.id==='v:domestic:take');
+          const row=node('p',null,'info'),icon=node('canvas');
+          icon.width=icon.height=56;icon.setAttribute('aria-hidden','true');
+          const ctx=icon.getContext('2d');ctx.translate(28,table?42:52);
+          if(table)MoveisVale.paint(ctx,null,{kind:'table'},false,3,2);
+          else MoveisVale.unit(ctx,'domestic',s);
+          row.append(icon,document.createTextNode(table?VidaDomestica.tableHint(s,acts.length):info[0]));
+          body.append(row);info=[];
+        }else if(area==='residents'&&physicalStation.id?.startsWith('npc:'))acts=acts.filter(a=>!a.id.startsWith('v:residents:choose:'));
         else if(physicalStation.id?.startsWith('anexo:')){
           if(g!==Aldeia)continue;
           const id=physicalStation.id.slice(6),post=physicalStation.posto;
@@ -2672,6 +2723,7 @@
     body.dataset.legacyOpen=String(area==='skills'&&body.dataset.area==='skills'&&!!body.querySelector('#treinos-anteriores[open]'));
     body.dataset.area=area;body.replaceChildren();$('panelTitle').textContent=area==='well'&&s.village?.inGreenhouse?'Reservatório da estufa':labels[area]||(area.startsWith('door:')?Aldeia.homeName(area.slice(5)):area);
     $('shade').dataset.panel=area;
+    $('shade').classList.toggle('near-talk',!!conversation());
     $('shade').dataset.patron=area==='marks'&&s.scene==='cave'?Marcas.currentCaveMark(s)?.god||'':'';
     $('shade').querySelector('.dialog').toggleAttribute('data-vale',!['character','skills','inventory'].includes(area));
     const pages=[['inventory','Mochila','Backpack'],['character','Personagem','Character'],['skills','Talentos','Talents']];
@@ -2826,15 +2878,30 @@
     }
     else if(area==='controls'){
       controls.settings(body);
+      body.append(node('h3',bagText('Movimentos e treino','Movement and training')));
+      for(const tip of [
+        bagText('G recupera 16 de vigor e 6 de mana na caverna. A recarga dura 5 s. Use à distância ou enquanto o inimigo se recupera para evitar uma reação.',
+          'G restores 16 stamina and 6 mana in the cave. Cooldown is 5 s. Use at a distance or during enemy recovery to avoid a counter.'),
+        bagText('Siga a sequência da arma abaixo do vigor. X é ataque leve e Q é pesado. Após a recuperação, você tem 0,65 s para continuar. Pode antecipar o próximo comando em até 0,15 s.',
+          'Follow the weapon sequence below stamina. X is light and Q is heavy. Continue within 0.65 s after recovery. You can queue the next attack up to 0.15 s early.'),
+        bagText('Esquivar ou defender interrompe a preparação e a sequência. O golpe iniciado mantém o custo e a recarga. Flechas já disparadas continuam em voo.',
+          'Dodge or guard to cancel the windup and combo. Started attacks keep their cost and cooldown. Arrows already fired stay in flight.'),
+        bagText('Impulso, rolamento e recuo já estão disponíveis. Gastam vigor. Só a esquiva dá 0,35 s de proteção.',
+          'Dash, roll and backstep are available from the start. They cost stamina. Only dodging gives 0.35 s of protection.'),
+        bagText('Esquive nos 0,15 s antes do impacto. Use o ataque leve em até 0,8 s para causar 25% de dano extra.',
+          'Dodge within 0.15 s before impact. Use a light attack within 0.8 s for 25% extra damage.'),
+        bagText('Na árvore Corpo a corpo, cada patente custa 1 ponto. Arrancada de Combate golpeia e ergue a guarda. Treino de Esquiva reduz o custo do rolamento em 10% por patente.',
+          'Each melee rank costs 1 point. Battle Dash strikes and raises your guard. Dodge Training reduces dodge cost by 10% per rank.')
+      ])body.append(node('p',tip,'info'));
       if(matchMedia('(any-pointer: coarse)').matches){
         body.append(node('h3',bagText('Controles por toque','Touch controls')));
         for(const tip of ['Arraste o direcional para caminhar. Toque no cenário para escolher um destino.',
           'Aproxime-se e use o botão de interação para conversar, plantar ou entrar.',
-          'Na caverna, segure Guarda de frente para o perigo. Use o direcional e Dash para escapar.',
+          'Na caverna, segure Guarda de frente para o perigo. Use o direcional e Esquiva para rolar ou solte o direcional para recuar.',
           'Abra Golpes para preparar uma magia ou escolher os atalhos de habilidades.'])body.append(node('p',tip,'info'));
         body.append(node('h3',bagText('Teclado e mouse','Keyboard and mouse')));
       }
-      for(const [k,v] of [['WASD / setas','Caminhar'],['E / clique','Interagir ou atacar um inimigo próximo'],['X','Ataque leve'],['Q / espaço / Shift','Golpe pesado / esquiva / guarda'],['1 – 4','Ativar habilidade equipada'],['F / H','Conjurar magia preparada / consumir alimento'],['Roda do mouse','Aproximar ou afastar a câmera'],...dock.map(([k,a])=>[k,labels[a]]),['Esc','Fechar painel ou pausar']]){
+      for(const [k,v] of [['WASD / setas','Caminhar'],['E / clique','Interagir ou atacar um inimigo próximo'],['X','Ataque leve ou resposta após esquiva perfeita'],['Q / Shift','Golpe pesado / guarda'],['Espaço','Na caverna, role na direção do movimento ou recue parado. Na cidade e fazenda, use o impulso.'],['Ctrl','Toque e solte para avançar na caverna sem proteção ou dano.'],['1 – 4','Ativar habilidade equipada'],['F / H','Conjurar magia preparada / consumir alimento'],['Roda do mouse','Aproximar ou afastar a câmera'],...dock.map(([k,a])=>[k,labels[a]]),['Esc','Fechar painel ou pausar']]){
         const p=node('p');p.append(node('kbd',k),document.createTextNode('   '+v));body.append(p);}
     }else if(area==='menu'){
       if(playing){const status=node('aside',null,'pause-status');
@@ -3070,10 +3137,10 @@
       }
       addGroup(body,'Caminhar até',destinos);
       if(s.scene==='cave'){
-        const view=Aventura.view(s),sites=view.sites.filter(p=>!p.broken&&!p.opened);
+        const view=Aventura.view(s),sites=view.sites.filter(p=>!p.broken&&!p.opened&&(p.kind!=='breakable'||p.ashwingNest));
         const interesses=sites.map(p=>{
           const def=BiomasCaverna.catalog[p.band];
-          const name=p.lichOwner?'Quebrar · Filactério menor':p.ashwingNest?'Ninho da Matriarca Ashwing':p.kind==='vista'?def.vista:p.kind==='trace'?def.traces[p.variant][0]:p.kind==='treasure'?'Baú do andar':def.breakable+' '+(1+sites.filter(q=>q.kind==='breakable'&&q.id<p.id).length);
+          const name=p.ashwingNest?'Ninho da Matriarca Ashwing':p.kind==='vista'?def.vista:p.kind==='trace'?def.traces[p.variant][0]:'Baú do andar';
           const detail=p.kind==='treasure'?Aventura.actions(s,'mine').find(row=>row.id==='av:caveChest')?.detail:undefined;
           return button(name,()=>{close();world.walkTo('site:'+p.id);},detail);
         });
@@ -3092,7 +3159,15 @@
   $('start').onclick=()=>play(latestCampaign(),'campanha');$('secondary').onclick=$('jump').onclick=()=>open('jump');
   $('new-title').onclick=()=>open('reset');
   $('brand').onclick=title;$('settings').onclick=()=>open('menu');$('close').onclick=back;$('journal').onclick=showNotes;
-  $('shade').onclick=e=>{if(e.target===$('shade'))back();};$('testBack').onclick=returnCampaign;
+  function conversation(){
+    if(area===physicalStation?.area&&['visitors','residents'].includes(area)&&physicalStation.id?.startsWith('npc:'))
+      return physicalStation.id.slice(4);
+    return null;
+  }
+  $('shade').addEventListener('pointerdown',ev=>{
+    if(ev.target===$('shade')&&ev.button===0&&conversation())world.walkDuringTalk(ev);
+  });
+  $('shade').onclick=e=>{if(e.target===$('shade')&&!conversation())back();};$('testBack').onclick=returnCampaign;
   $('interact').onclick=()=>world.interact();$('dismiss').onclick=()=>{s.tutorial=false;persist();updateHud();};
   document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>open(b.dataset.panel));
   const dockMenus=$('dockMenus'),narrowDock=matchMedia('(max-width: 700px), (any-pointer: coarse) and (orientation: landscape)');
@@ -3112,6 +3187,7 @@
     $('tools').append(b);
   }
   world=globalThis.Mundo.mount($('world'),{state:()=>s,blocked:()=>!playing||!!area||!!controls?.blocked(),
+    conversation,endConversation:()=>close(),
     open:id=>open(id),travel,save:()=>{persist();updateHud();},atStation:enterStation,notice:toast,near:t=>{nearLabel=t||'';$('near').textContent=nearLabel||'Interagir';},action:run});
   const stick=$('moveStick'),touchDevice=matchMedia('(any-pointer: coarse)');
   let stickPointer=null;
@@ -3240,14 +3316,26 @@
     heldShortcut=null;
   }
   window.addEventListener('blur',cancelShortcut);
+  window.addEventListener('blur',cancelarEntrada);
+  window.addEventListener('wheel',()=>{ctrlSolo=null;},{passive:true});
+  window.addEventListener('pointerdown',()=>{ctrlSolo=null;});
+  document.addEventListener('visibilitychange',cancelarEntrada);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelShortcut();});
   window.addEventListener('keyup',ev=>{
+    if(ev.key==='Control'){
+      const dash=ctrlSolo===s&&playing&&!area&&s.scene==='cave'&&!s.adv.dead;
+      ctrlSolo=null;
+      if(dash)run('av:dash');
+    }
     if(!heldShortcut||ev.code!==heldShortcut.code)return;
     const held=heldShortcut;heldShortcut=null;
     if(!playing||area||s.adv.chargingSkill!==held.charge)return;
     if(s.adv.clock-held.charge.start+1e-9>=held.minHold){ev.preventDefault();run(held.action);}
   });
   window.addEventListener('keydown',ev=>{
+    if(ev.key!=='Control')ctrlSolo=null;
+    else if(!ev.repeat&&playing&&!area&&s.scene==='cave'&&!ev.altKey&&!ev.metaKey&&!ev.shiftKey&&
+      !ev.target.matches?.('input,textarea,select,[contenteditable]'))ctrlSolo=s;
     if(ev.altKey||ev.ctrlKey||ev.metaKey)return;
     if(ev.key==='Escape'&&area==='character'){
       const cancel=$('panelBody').querySelector('.prepared-change button');
@@ -3273,6 +3361,7 @@
         return true;
       });
       const idx=focusable.indexOf(document.activeElement), k=ev.key.toLowerCase();
+      if(conversation()&&/^[wasd]$/.test(k))return;
       if(ev.key==='Tab'||['w','s','arrowup','arrowdown'].includes(k)){
         ev.preventDefault();const step=ev.shiftKey||['w','arrowup'].includes(k)?-1:1;
         focusable[(idx+step+focusable.length)%focusable.length]?.focus();
@@ -3295,6 +3384,7 @@
     if(k==='l'){open('character');return;}
     if(k==='h'){run('pack:food');return;}
     if(k==='f' && s.scene==='cave'){run('av:magic');return;}
+    if(k==='g'&&s.scene==='cave'){ev.preventDefault();run('av:breathe');return;}
     if(['1','2','3','4'].includes(k)){
       ev.preventDefault();
       const slot=Number(k)-1,action='av:slot:'+slot,prior=s.adv.chargingSkill;
@@ -3310,7 +3400,7 @@
       if(id){ev.preventDefault();if(id!=='av:block'||guardInput===null)run(id,id==='av:block'?ev.code:null);}
     }
   });
-  controls=globalThis.ControlesCampanha?.mount({state:()=>s,playing:()=>playing,area:()=>area,run,open,back,toast,world,releaseGuard,bagIcon,resetStick,persist,adaptTouch});
+  controls=globalThis.ControlesCampanha?.mount({state:()=>s,playing:()=>playing,area:()=>area,conversation,run,open,back,toast,world,releaseGuard,bagIcon,resetStick,persist,adaptTouch});
   window.addEventListener('pagehide',persist);document.addEventListener('visibilitychange',()=>{lastTick=performance.now();if(document.hidden)persist();});
   let lastInterfaceTick=performance.now();
   setInterval(()=>{
@@ -3329,7 +3419,9 @@
     if(!area||area==='battle'){
       const alive=s.hp>0&&!s.adv.dead;
       const previousMana=s.mana,previousEnergy=Math.floor(s.energy);
-      const msg=Aventura.tick(s,dt);if(msg)toast(msg);
+      const msg=Aventura.tick(s,dt);
+      const ataque=!area&&filaAtaque.liberar(s);
+      if(ataque)run(ataque);
       if(refreshInterface||msg)Mochila.sync(s,true);
       if(s.hp<=0||s.adv.dead){if(alive)persist();open('corpse');}
       if(refreshInterface||msg||previousMana!==s.mana||previousEnergy!==Math.floor(s.energy))updateHud();

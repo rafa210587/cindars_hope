@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaalara · Estúdio de mundos</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+<div class="marca"><span>◈</span> Vaalara <small id="selo">ESTÚDIO 4</small></div>
+<nav id="arquivos"><button id="novo">＋ Novo</button><button id="importar">Abrir</button>
+<input type="file" id="arquivo" hidden accept=".json"><button id="exportar">Salvar JSON</button>
+<button id="publicar" hidden>Exportar jogo ↓</button></nav>
+<button class="forte" id="jogar" disabled>▶　Jogar</button>
+</header>
+<main>
+<section class="cena">
+<div class="topo"><div><small id="status"></small><h1 id="regiao"></h1></div>
+<div id="ferramentas" class="linha">
+<button id="voltar" title="Desfazer">↶</button><button id="refazer" title="Refazer">↷</button>
+<button id="grade">Grade</button>
+<button id="menos" title="Afastar">−</button><button id="centro" title="Enquadrar">100%</button><button id="mais" title="Aproximar">＋</button></div>
+<b id="dia"></b></div>
+<canvas width="900" height="590" aria-label="Mapa do jogo"></canvas>
+<div class="mensagem"><span id="aviso" role="status"></span><small id="coordenada"></small></div>
+<details id="debug" hidden><summary>Diagnóstico</summary><div id="inspecao"></div></details></section>
+<aside>
+<div id="edicao"><div id="abas"></div><div id="painel"></div></div>
+<div id="partida" hidden>
+<small id="meta"></small><h2 id="objetivo"></h2>
+<div id="bolsa"></div>
+<div id="acoes"></div>
+<h3>Ir até</h3><div id="destinos"></div>
+<hr>
+<select id="slot" aria-label="Espaço de gravação"><option value="1">Partida 1</option><option value="2">Partida 2</option><option value="3">Partida 3</option></select>
+<div class="linha"><button id="gravar">Salvar</button><button id="continuar">Continuar</button><button id="reiniciar">Reiniciar</button></div>
+<button id="reserva">Recuperar anterior</button><button id="som">Ativar música</button>
+</div>
+</aside>
+</main>
+<script src="../../../personagem-quadros.js"></script>
+<script src="../../grade.js"></script>
+<script src="../efeitos.js"></script>
+<script src="aventura.js"></script>
+<script src="campo.js"></script>
+<script src="historia.js"></script>
+<script src="midia.js"></script>
+<script src="modelos.js"></script>
+<script src="../../../aldeia-dados.js"></script>
+<script src="../../../mundo-dados.js"></script>
+<script src="../../../piloto-catalogo.js"></script>
+<script src="../../../arcos-visuais.js"></script>
+<script src="../../../arsenal-visual.js"></script>
+<script src="../../../piloto-tecnicas.js"></script>
+<script src="../../../piloto-corpo.js"></script>
+<script src="../../../piloto-elementos.js"></script>
+<script src="../../../piloto-arte.js"></script>
+<script src="producao.js"></script>
+<script src="ambiente.js"></script>
+<script src="acao.js"></script>
+<script src="sociedade.js"></script>
+<script src="painel.js"></script>
+<script src="mundo.js"></script>
+<script src="mapas.js"></script>
+<script src="atlas.js"></script>
+<script src="arquivo.js"></script>
+<script src="adaptador.js"></script>
+<script src="cena.js"></script>
+<script src="app.js"></script>
+</body></html>

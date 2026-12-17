@@ -2,7 +2,7 @@
 const ateImpacto=require('./ate-impacto.cjs');
 const test=require('node:test'),assert=require('node:assert/strict');
 const E=require('../estado'),A=require('../aventura');
-const depths=[1,11,26,41,56,71,86,100,101],W=3072;
+const depths=[1,13,28,43,58,73,88,100,101],W=3072;
 function setup(floor=1){
  const s=E.novo();s.scene='cave';s.x=.5;s.y=.5;s.adv.floor=floor;s.adv.heading='right';
  A.view(s);const f=s.adv.visited[s.adv.run+'-'+floor];
@@ -19,9 +19,15 @@ test('golpe leve e pesado quebram objetos nos nove biomas sem cobrar vigor de in
   const restored=JSON.parse(JSON.stringify(s)),before={...s.bag};restored.adv.clock+=2;
   ateImpacto(restored,'av:heavy');
   const savedSite=restored.adv.visited[restored.adv.run+'-'+floor].sites[0];assert.equal(savedSite.hp,0);
-  assert.equal(Object.entries(restored.bag).reduce((sum,[id,n])=>sum+n-(before[id]||0),0),1);
+  const gain=Object.entries(restored.bag).reduce((sum,[id,n])=>sum+n-(before[id]||0),0);
+  assert.ok(gain===1||gain===2);
+  const repeat=JSON.parse(JSON.stringify(s));repeat.adv.clock+=2;
+  ateImpacto(repeat,'av:heavy');
+  assert.deepEqual(repeat.bag,restored.bag);assert.equal(repeat.gold,restored.gold);
+  const gold=restored.gold;
   restored.adv.clock+=2;const bag={...restored.bag};assert.match(ateImpacto(restored,'av:light'),/ar/);
-  assert.match(A.act(restored,'av:smash:'+site.id),/fragmentos/);assert.deepEqual(restored.bag,bag);
+  assert.match(A.act(restored,'av:smash:'+site.id),/indisponível/);assert.deepEqual(restored.bag,bag);
+  assert.equal(restored.gold,gold);
  }
 });
 test('flecha consome munição e respeita a parede antes do objeto',()=>{

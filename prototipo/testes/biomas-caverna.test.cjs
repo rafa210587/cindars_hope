@@ -3,6 +3,42 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const av=require('../aventura.js'),piso=require('../piso-caverna.js');
 const depths=[1,11,26,41,56,71,86,100,101];
 function player(){return {scene:'cave',day:1,hour:9,gold:0,hp:100,energy:100,mana:100,level:1,xp:0,x:.5,y:.6,bag:{}};}
+test('retrato mantém o último chefe atingido até ele sair do alcance',()=>{
+  const s=require('../estado').novo();av.preview(s,'enemies','boss_cindrathel');
+  const a=s.adv,e=a.visited[a.run+'-'+a.floor].enemies[0];
+  s.x=e.x;s.y=e.y+24/2048;a.heading='up';
+  const near={...e,id:'vizinho',y:s.y},both=[near,e];
+  assert.equal(av.guardianFocus(s,both),near);
+  require('./ate-impacto.cjs')(s,'av:light');
+  assert.equal(av.guardianFocus(s,both),e);
+  e.x+=300/3072;assert.equal(av.guardianFocus(s,both),near);
+  near.hp=0;assert.equal(av.guardianFocus(s,both),null);
+});
+function caixa(){
+  const s=player();av.preset(s,'av-bioma-0');
+  const a=s.adv,f=a.visited['1-1'],p=f.sites[1];
+  for(const e of f.enemies)e.sealed=true;
+  s.x=p.x;s.y=p.y+30/2048;a.heading='up';
+  return {s,p,a};
+}
+test('rolar através da caixa quebra uma vez e custa dois PV apenas no contato',()=>{
+  for(const heading of ['down','up']){
+    const {s,p,a}=caixa();a.heading=heading;av.act(s,'av:dodge');
+    assert.equal(p.hp,heading==='up'?0:2);
+    assert.equal(s.hp,heading==='up'?98:100);
+    a.clock+=3;a.heading='down';const hp=s.hp;av.act(s,'av:dodge');
+    assert.equal(s.hp,hp);
+  }
+});
+test('projétil, cone e nova atingem objetos. Ilusão preserva a caixa',()=>{
+  for(const id of ['arcane_projectile','spell_flame_cone','spell_ice_nova','spell_mirror_image']){
+    const {s,p,a}=caixa();
+    a.grimoire.push(id);av.act(s,'av:spell:'+id);av.act(s,'av:magic');
+    for(let i=0;i<24;i++)av.tick(s,.05);
+    assert.equal(p.hp,id==='spell_mirror_image'?2:1,id);
+    assert.equal(s.hp,100);
+  }
+});
 test('cada destino abre no marco do bioma com vestígios, objetos quebráveis e um baú',()=>{
   assert.equal(av.biomeJourneys.length,depths.length);
   for(const [i,[id,label]] of av.biomeJourneys.entries()){
@@ -23,15 +59,16 @@ test('cada destino abre no marco do bioma com vestígios, objetos quebráveis e 
 });
 test('um objeto rachado sobrevive ao save e à revisita. Quebrá-lo libera o chão e concede um material uma vez',()=>{
   let s=player();av.preset(s,'av-bioma-0');
-  const p=av.view(s).sites[1],strike='av:smash:'+p.id;
-  s.x=0;s.y=0;assert.match(av.act(s,strike),/Aproxime/);assert.equal(s.energy,100);
-  s.x=p.x;s.y=p.y+.025;assert.match(av.act(s,strike),/rachou/);
+  const p=av.view(s).sites[1],strike=require('./ate-impacto.cjs');
+  s.x=p.x;s.y=p.y+30/2048;s.adv.heading='up';
+  assert.match(av.act(s,'av:smash:'+p.id),/indisponível/);assert.equal(s.energy,100);
+  strike(s,'av:light');
   s=JSON.parse(JSON.stringify(s));s.adv.floor=2;av.view(s);s.adv.floor=1;
   const v=av.view(s),f=s.adv.visited['1-1'];
   assert.equal(v.sites[1].hp,1);assert.equal(piso.clear(p.x,p.y,f.nodes),false);
-  av.act(s,strike);assert.equal(av.view(s).sites[1].broken,true);
-  assert.ok(piso.clear(p.x,p.y,f.nodes));assert.equal(s.adv.effect.kind,'shatter');
-  assert.match(av.act(s,strike),/fragmentos/);assert.equal(s.bag.item_material_wood,1);assert.equal(s.energy,96);
+  s.adv.clock+=2;strike(s,'av:light');assert.equal(av.view(s).sites[1].broken,true);
+  assert.ok(piso.clear(p.x,p.y,f.nodes));assert.ok(av.effects(s).some(ev=>ev.kind==='shatter'));
+  assert.equal(s.bag.item_material_wood,1);
 });
 test('adicionar marcos ao snapshot antigo preserva minério, criaturas, baú e layout',()=>{
   const s=player();av.preset(s,'av-bioma-5');const f=s.adv.visited['1-71'];
@@ -66,7 +103,11 @@ test('os nove destinos variam o piso com a semente e preservam a exploração ap
     const rows=new Set();
     for(const seed of [3,45,46,713,9871]){
       const s=floor(seed,depth),key='1-'+depth,f=s.adv.visited[key];
-      assert.equal(f.terrain.mine.theme,themes[i]);
+      assert.ok(f.biomeBand===i||i>=1&&i<=6&&f.biomeBand===i-1);
+      assert.equal(f.terrain.mine.theme,themes[f.biomeBand]);
+      assert.equal(av.view(s).biome,av.biomeName(depth,s.adv));
+      const count=f.sites.filter(p=>p.kind==='breakable').length;
+      assert.ok(count>=6&&count<=9);
       rows.add(f.terrain.mine.rows.join('\n'));
       const same=floor(seed,depth).adv.visited[key];
       assert.deepEqual(f,same);
@@ -119,14 +160,24 @@ test('a mina nasce em torno do trilho, com lampiões na face da parede e veios a
   const old=floor(45,1),snap=old.adv.visited['1-1'];snap.terrain={version:1,formations:[]};
   assert.equal(av.view(old).terrain.mine,undefined);
 });
+test('a floresta começa entre o 11º e o 13º andar conforme a semente',()=>{
+  const starts=new Set();
+  for(const seed of [3,45,46,713]){
+    const sequence=[10,11,12,13].map(depth=>av.view(floor(seed,depth)).band);
+    assert.equal(sequence[0],0);assert.equal(sequence[3],1);
+    assert.deepEqual(sequence,[...sequence].sort());
+    starts.add(sequence.indexOf(1)+10);
+  }
+  assert.deepEqual([...starts].sort(),[11,12,13]);
+});
 test('as câmaras fúngicas e glaciais têm topologias distintas e estáveis na mesma expedição',()=>{
   for(const world of [3,45,46,713]){
-    const fungal=av.view(floor(world,11)).terrain.mine,ice=av.view(floor(world,26)).terrain.mine;
+    const fungal=av.view(floor(world,13)).terrain.mine,ice=av.view(floor(world,28)).terrain.mine;
     assert.equal(fungal.theme,'fungal');assert.equal(ice.theme,'ice');
     assert.ok(fungal.chambers.length>ice.chambers.length);
     assert.notDeepEqual(fungal.rows,ice.rows);
-    assert.deepEqual(ice,av.view(floor(world,26)).terrain.mine);
-    assert.notDeepEqual(fungal.rows,av.view(floor(world,11,2)).terrain.mine.rows);
+    assert.deepEqual(ice,av.view(floor(world,28)).terrain.mine);
+    assert.notDeepEqual(fungal.rows,av.view(floor(world,13,2)).terrain.mine.rows);
     for(const g of [fungal,ice]){
       assert.equal(g.rows[Math.floor(.8*1024/16)][Math.floor(.17*1536/16)],'.');
       assert.equal(g.rows[Math.floor(.23*1024/16)][Math.floor(.84*1536/16)],'.');

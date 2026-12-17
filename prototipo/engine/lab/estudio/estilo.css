@@ -1,0 +1,84 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--fundo:#0d171a;--bloco:#16262a;--linha:#32464a;--verde:#a0dfbd;--ouro:#e6bd78}
+body{margin:0;background:var(--fundo);color:#eef1e9;font:15px/1.45 system-ui,sans-serif}
+header,.topo,.mensagem,nav,.linha,.marca{display:flex;align-items:center;gap:8px}
+header,.topo,.mensagem{justify-content:space-between}
+header{padding:14px 3%;background:#132124;border-bottom:1px solid var(--linha)}
+.marca,h1,h2{font:normal 26px Georgia,serif;margin:0}
+.marca span{color:var(--ouro);font-size:35px}.marca small{border:1px solid #635739;padding:4px 6px;border-radius:6px}
+small,legend,h3{font:bold 11px system-ui;letter-spacing:1.5px;color:var(--ouro);text-transform:uppercase}
+h1{margin-top:5px}h2{font-size:21px;margin:10px 0}h3{margin:18px 0 9px}
+button,input,select,textarea{max-width:100%;border:1px solid var(--linha);border-radius:8px;padding:9px 11px;background:#203439;color:#e7eee9;font:500 14px system-ui}
+button{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--verde);background:#28493f;color:var(--verde)}
+button:disabled{opacity:.5;cursor:default}
+.forte{background:var(--verde);color:#10221e;font-weight:bold;padding:11px 24px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:16px;padding:18px 2.5%;max-width:1680px;margin:auto}
+section,aside{background:var(--bloco);border:1px solid var(--linha);border-radius:15px;overflow:hidden}
+.cena{display:flex;flex-direction:column;position:sticky;top:10px;align-self:start;background:radial-gradient(ellipse at center,#2b4a42,#122226 78%)}
+.topo,.mensagem{padding:16px 22px;min-height:68px;overflow-wrap:anywhere}
+.mensagem{border-top:1px solid var(--linha);color:#d2dbd4;font-size:14px}
+#coordenada{white-space:nowrap}
+canvas{display:block;width:100%;max-width:max(580px,calc((100vh - 268px)*1.525));margin:auto;touch-action:none;cursor:crosshair}
+aside{padding:16px}
+#abas,#pecas,#acoes,#guia,.valores{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#abas{padding-bottom:15px;border-bottom:1px solid var(--linha);margin-bottom:15px}
+#pecas button, #guia button{display:flex;align-items:center;text-align:left;gap:8px;padding:6px 8px;font-size:13px}
+#pecas span{display:inline-grid;place-items:center;width:30px;height:32px;color:var(--ouro);font-size:22px}
+#pecas img{width:30px;height:32px;object-fit:contain;image-rendering:pixelated}
+label{display:block;font-size:13px;margin:7px 0;color:#b4cac4}
+label input,label select,label textarea{display:block;margin-top:5px;width:100%;background:#0e1b1e}
+input[type=color]{padding:2px;height:38px}
+fieldset{margin:12px 0;padding:10px;border:1px solid var(--linha);border-radius:10px;min-width:0}
+fieldset button,#painel>button{display:block;margin:8px 0;width:100%}
+hr{border:none;border-top:1px solid var(--linha);margin:18px 0}
+p,#dia{color:#b5d4c8;font-size:14px}
+#bolsa{background:#0d1c20;padding:13px;border-radius:9px;line-height:1.75}
+#objetivo{overflow-wrap:anywhere}
+#acoes h3{grid-column:1/-1;margin:8px 0}
+@media(max-width:940px){main{grid-template-columns:1fr}.cena{position:static}header,nav,.topo{flex-wrap:wrap}nav{order:3;width:100%}header{padding:10px}canvas{max-width:100%}#pecas{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.topo,.mensagem{padding:10px 14px}#abas{grid-template-columns:repeat(4,1fr)}#abas button{font-size:12px;padding:9px 4px}}
+main{grid-template-columns:minmax(0,1fr) 372px}
+#abas{grid-template-columns:repeat(3,1fr)}
+#abas button,#acoes button,#destinos button{padding:8px 6px;font-size:13px}
+#abas button[aria-pressed=true]{border-color:#e6bd78;color:#ffe4ae;background:#473d2f}
+#slot{width:100%;margin-bottom:10px}
+#painel,#partida{overflow-wrap:anywhere}
+#painel p:empty{display:none}
+#painel>div>button,fieldset>button{margin:6px 4px 4px 0}
+input[type=checkbox]{width:auto;display:inline;vertical-align:middle;margin:0 8px 0 0;accent-color:var(--verde)}
+select{min-width:0}
+details{margin:10px 0;padding:10px;border:1px solid var(--linha);border-radius:9px}
+summary{cursor:pointer;font-size:14px;color:#f3d49e}
+.linha>*{min-width:0}
+.linha label{flex:1}
+#ferramentas{gap:4px}
+#ferramentas button{padding:7px 10px}
+#pecas,#destinos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#pecas button{flex-direction:column;justify-content:center;font-size:12px;gap:4px;padding:8px 4px}
+#pecas img{height:34px;width:40px}
+#acoes{display:block}
+#acoes details{margin:5px 0}
+#acoes button{margin:5px 5px 0 0}
+#acoes details[open]:first-child{border-color:#69927c}
+#bolsa{margin:12px 0}
+#dia{font-size:13px;text-align:right;max-width:48%}
+#som{margin-top:10px}
+#edicao{min-height:50vh}
+#abas{position:sticky;top:0;background:var(--bloco);z-index:1;padding-top:5px}
+aside{max-height:calc(100vh - 115px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#36514e transparent;padding-top:10px}
+.cena{min-height:0}
+@media(max-width:1050px){main{grid-template-columns:1fr}aside{max-height:none}.cena{position:static}.topo{flex-wrap:wrap}#pecas{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}}
+@media(max-width:550px){.marca{font-size:20px}header{flex-wrap:wrap}.marca small{font-size:9px}.mensagem{font-size:13px}#dia{max-width:100%}#destinos{grid-template-columns:1fr 1fr}}
+#inspecao,pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 Consolas,monospace;color:var(--verde)}
+#abas{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#abas button{font-size:12px;padding:6px 2px}
+#painel details button,#reserva{margin:4px 3px 4px 0;padding:7px}
+#painel svg{max-width:100%}
+#painel fieldset{overflow-wrap:anywhere}
+#painel input[type=range]{max-width:100%}
+#painel textarea{width:100%}
+#painel canvas{touch-action:none;height:auto}
+#acoes button{touch-action:none}
+#partida > .linha{flex-wrap:wrap}
+@media(max-width:600px){#painel .linha{flex-wrap:wrap}header{gap:6px}#arquivos{gap:4px}#arquivos button{font-size:12px;padding:8px 6px}.topo{padding:8px 12px}h1{font-size:21px}aside{padding:10px}.cena{min-width:0}#ferramentas{flex-wrap:wrap}main{padding:8px;grid-template-columns:minmax(0,1fr)}}

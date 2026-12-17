@@ -164,45 +164,79 @@
     }
   });
   bairro.piso=ctx=>{jardins(ctx);horta(ctx);margem(ctx);};
-  // Os degraus acompanham a estrada de pedra até a primeira tábua.
-  bairro.passarela=camada(148,438,127,114,g=>{
-    const caminho=EnderecosCidade.fishBridge.access;
-    for(let j=1;j<7;j++){
-      const [x,y]=caminho[j],[u,v]=caminho[j+1];
-      const n=Math.ceil(Math.hypot(u-x,v-y)/5);
-      g.save();g.translate(x,y);g.rotate(Math.atan2(v-y,u-x));
-      for(let k=0;k<n;k++){
-        const a=k*5;
-        const largura=6.5+.7*Math.sin(j*3.7+k*.8);
-        if(j>1||k>1)pedra(g,a,-largura,5.5,largura+.5,j+k);
-        if(j>1||k!==1)pedra(g,a,0,5.5,largura+.5,j+k+1);
-        if((j+k)%2===0){
-          g.fillStyle='#966c39';g.fillRect(a+1,largura+1,2,1);
-          g.fillStyle='#e4c486';g.fillRect(a+1,largura+.5,1.5,.5);
-        }
-        if((j+k)%3===1){
-          g.fillStyle='#795a34';g.fillRect(a,-largura-2,2.5,1.5);
-          g.fillStyle='#c4a970';g.fillRect(a,-largura-2,2.5,1);
-        }
+  // A trilha dobra junto ao barranco. O último trecho entra sob o tabuado.
+  bairro.passarela=camada(145,433,135,124,g=>{
+    const curva=()=>{
+      g.beginPath();g.moveTo(252,452);
+      g.bezierCurveTo(230,456,200,470,181,483);
+      g.bezierCurveTo(168,492,184,506,191,546);
+    };
+    const faixa=(c,w)=>{
+      curva();g.strokeStyle=c;g.lineWidth=w;g.stroke();
+    };
+    g.save();
+    g.beginPath();g.moveTo(145,433);g.lineTo(280,433);g.lineTo(280,507);
+    g.lineTo(145,558);g.clip();
+    g.lineCap='round';
+    faixa('#3a381e55',23);faixa('#887439',20);faixa('#b48c4c',18);
+    faixa('#cba65f',15);faixa('#d5b26e',11);
+    // Desgaste e cascalho seguem a normal da trilha, inclusive no cotovelo.
+    let estado=719;
+    const rand=()=>((estado=Math.imul(1664525,estado)+1013904223>>>0)/4294967296);
+    function trecho(a,b,c,d){
+      for(let i=0;i<480;i++){
+        const t=rand(),s=1-t;
+        const ponto=k=>s*s*s*a[k]+3*s*s*t*b[k]+3*s*t*t*c[k]+t*t*t*d[k];
+        const tangente=k=>s*s*(b[k]-a[k])+2*s*t*(c[k]-b[k])+t*t*(d[k]-c[k]);
+        const ang=Math.atan2(tangente(1),tangente(0)),v=(rand()-.5)*22;
+        const x=ponto(0)-Math.sin(ang)*v,y=ponto(1)+Math.cos(ang)*v;
+        g.fillStyle=Math.abs(v)>8?(rand()<.5?'#67742d':'#a39a44'):rand()<.5?'#fbe29e66':'#89592755';
+        g.fillRect(Math.round(x*2)/2,Math.round(y*2)/2,.5+rand()*1.6,.5+rand()*.7);
       }
-      g.restore();
     }
-    for(let i=0;i<11;i++){
-      const y=486+i*5,x=174+Math.max(0,i-1)*1.65;
-      g.save();g.translate(x,y);g.transform(1,-.17,0,1,0,0);
-      const emenda=i%2?-3:3;
-      for(const [a,b] of [[-9,emenda],[emenda,9]]){
-        g.fillStyle='#48341f';g.fillRect(a,0,b-a,5.4);
-        g.fillStyle=['#b19568','#bfa274','#a99167'][i%3];g.fillRect(a+.3,0,b-a-.55,4);
-        g.fillStyle='#e6c992';g.fillRect(a+.4,0,b-a-.85,.85);
-        g.fillStyle='#725738';g.fillRect(a+.5,4,b-a-.7,.75);
-        g.fillStyle='#957249';g.fillRect(a+1+i%3,2,1.5,.6);
-      }
-      g.restore();
-      if(i%2===0){
-        pedra(g,x-14,y,5,5,i);
-        mato(g,x+11,y+1,i%4?'#fff1bd':null);
-      }
+    trecho([252,452],[230,456],[200,470],[181,483]);
+    trecho([181,483],[168,492],[184,506],[191,546]);
+    // Contenção úmida entre a trilha e o lago.
+    const bord=[[158,484],[165,480],[170,482],[166,493],[170,508],[176,526],[179,548],[167,550],[163,537],[160,514],[155,500]];
+    g.beginPath();for(const p of bord)g.lineTo(...p);g.closePath();g.fillStyle='#343c30';g.fill();
+    for(let i=0;i<13;i++){
+      const y=486+i*5,x=163+Math.max(0,i-2)*1.55;
+      sombra(g,x-5,y+4,7,2);
+      pedra(g,x-6,y,8,6,i);pedra(g,x-3,y-2,7,6,i+1);
+      g.fillStyle='#5b6c33';g.fillRect(x-4,y-1,4,1.5);
+      if(i%3===0)mato(g,x-2,y,null);
+      if(i%2)risco(g,'#68bdad99',.6,x-10,y+5,x-4,y+5);
+    }
+    g.restore();
+    // Degraus maciços. O último cobre a junta entre o talude e a madeira.
+    g.save();g.translate(185,519);g.transform(1,-.34,.23,1,0,0);
+    const faixaMadeira=(cor,x,y,w,h)=>{g.fillStyle=cor;g.fillRect(x,y,w,h);};
+    faixaMadeira('#29181188',-12,1,24,27);
+    for(let j=0;j<5;j++){
+      const y=j*5;
+      faixaMadeira('#452515',-11,y,22,5.5);
+      faixaMadeira('#82502a',-10,y+3,20,1.5);
+      faixaMadeira(j%2?'#b87535':'#c38841',-10,y,20,3);
+      faixaMadeira('#f0bd71',-10,y+2.3,20,.7);
+      faixaMadeira('#814620',-7+j*2,y+1,4,.45);
+      for(const x of [-8,8])faixaMadeira('#41291b',x,y+1,.8,.8);
+    }
+    for(const x of [-12,10]){
+      faixaMadeira('#422410',x,-1,2.5,26);
+      faixaMadeira('#c18138',x+.4,-1,1.4,25);
+      faixaMadeira('#efb95f',x+.4,0,.5,24);
+    }
+    g.restore();
+    // Corrimão do lado da água, livre do centro de passagem.
+    risco(g,'#432717',3,173,514,179,538);
+    risco(g,'#c38243',1.6,173,514,179,538);
+    risco(g,'#f0ba69',.55,172.5,514,178.5,538);
+    for(const [x,y] of [[173,523],[179,547]]){
+      faixaMadeira('#372015',x-2,y-11,4,12);
+      faixaMadeira('#995731',x-1.5,y-10,3,10);
+      faixaMadeira('#df9e50',x-1.5,y-10,.8,10);
+      faixaMadeira('#efc980',x-1.5,y-10.5,3,1.4);
+      faixaMadeira('#423229',x-2,y-7,4,1.5);
     }
   });
   // Limite visível da madeira na água. Os postes do fundo terminam no piso.
@@ -230,6 +264,17 @@
     fiada(g,145,143,197,165,7);
     fiada(g,233,165,263,144,5);
     fiada(g,96,179,136,181,5);
+    // Soleira desgastada. As lajes se espaçam ao alcançar o caminho de terra.
+    for(const [x,y,w,h] of [[199,193,11,4],[210,193,10,4],[220,193,10,4],
+      [201,197,6,3],[208,197,8,4],[217,197,10,4],[206,201,6,3],[214,202,7,3],[221,201,4,2],[211,205,3,2]]){
+      g.fillStyle='#60432b99';g.fillRect(x,y,w,h);
+      g.fillStyle='#bc9866';g.fillRect(x+.5,y,w-1,h-1);
+      g.fillStyle='#e5c893';g.fillRect(x+1,y,w-2,.5);
+    }
+    for(const x of [197,233]){
+      mato(g,x,196,'#fbe1a6');
+      mato(g,x+(x<215?3:-3),199,null);
+    }
     // Quatro degraus rasos continuam no plano do piso, fora dos recortes.
     for(let i=0;i<4;i++){
       const y=168+i*6.5,corte=i%2?212:220;

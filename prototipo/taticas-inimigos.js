@@ -265,7 +265,7 @@
     const gap=Math.max(0,target-rank);
     // Até +10, a recuperação do chefe é a oportunidade para alcançar
     // o mesmo dano mesmo com equipamento de uma região anterior.
-    if(e.coreExposed>clock||e.recoverUntil>clock||e.postureStun>clock)return 1;
+    if(e.weakUntil>clock||e.coreExposed>clock||e.recoverUntil>clock||e.postureStun>clock)return 1;
     return 1-Math.min(.36,gap*.055);
   }
   function summonRoom(enemies){
@@ -273,7 +273,78 @@
     for(const foe of enemies)if(foe.hp>0&&!foe.sealed&&/-add\d+-\d+$/.test(foe.id))free--;
     return Math.max(0,free);
   }
-  const api={leitura,interceptar,observar,parado,vaivem,antecipar,intervalo,formation,flancoLivre,speed,resistance,role,tactics,intent,choose,vitality,power,armor,recovery,addDot,
+  // Cada condição descreve o próximo contato, tanto para o dano quanto para a pista.
+  // Uma sequência só avança com um novo acerto direto do jogador.
+  const step=(hint,accept,ready=()=>true)=>({hint,accept,ready});
+  const light=h=>h.light,heavy=h=>h.heavy,skill=h=>h.skill;
+  const winding=h=>!!h.e.pending,rest=h=>h.e.recoverUntil>h.now;
+  const exposed=h=>h.e.coreExposed>h.now;
+  const near=h=>h.distance<=55;
+  const cold=h=>/(?:^|[ _])ice(?:[ _]|$)|frost|chill|gelo/.test(h.element);
+  const fire=h=>/fire|burn|flame|chama/.test(h.element);
+  const shock=h=>/shock|lightning|raio/.test(h.element);
+  const weakSpots={
+    enemy_meteor_ooze_king:['Núcleo viscoso',step('Pesado para comprimir',heavy),step('Leve para romper',light)],
+    enemy_cave_mite_queen:['Ovos',step('Leve durante o preparo',h=>light(h)&&winding(h),winding)],
+    enemy_fungal_patriarch:['Esporos',step('Fogo ou 2 leves',h=>fire(h)||light(h)),step('Mais um leve',light)],
+    enemy_rimelock_colossus:['Fenda no gelo',step('Pesado após o ataque',h=>heavy(h)&&(rest(h)||exposed(h)),h=>rest(h)||exposed(h))],
+    enemy_glacier_maw:['Mandíbula',step('Fogo ou ataque de perto após o golpe',h=>fire(h)||near(h)&&rest(h),h=>near(h)&&rest(h))],
+    enemy_cindershard_wyrm:['Escamas',step('Gelo ou golpe após pousar',h=>cold(h)||h.e.landedUntil>h.now,h=>h.e.landedUntil>h.now)],
+    enemy_gravedelver_artificer_lord:['Bobina',step('Raio ou leve no núcleo',h=>shock(h)||light(h)&&exposed(h),exposed)],
+    enemy_draconic_guardian:['Peitoral',step('Pesado ou lança no núcleo',h=>exposed(h)&&(heavy(h)||/spear|impale/.test(h.element)),exposed)],
+    enemy_abyssal_gatekeeper:['Selo',step('Luz ou técnica no núcleo',h=>/radiant/.test(h.element)||skill(h)&&exposed(h),exposed)],
+    enemy_void_herald:['Rito',step('Técnica durante o preparo',h=>skill(h)&&winding(h),winding)],
+    enemy_draconic_elder:['Coração',step('Finalize um combo na guarda aberta',h=>h.finisher&&rest(h)||h.e.elderPhase===2&&cold(h)||h.e.elderPhase===3&&exposed(h),rest)],
+    boss_archivist_of_silence:['Página selada',step('Após a litania, acerte um leve',h=>rest(h)&&light(h),rest),step('Use uma técnica',skill)],
+    boss_vel_karaum:['Dobradiça',step('Raio ou 2 pesados',h=>shock(h)||heavy(h)),step('Mais um pesado',heavy)],
+    boss_cindrathel:['Reflexo',step('Ataque com uma técnica',skill),step('Responda com um leve',light)],
+    boss_ithryndor:['Aurora',step('Golpeie pela esquerda',h=>h.side<0,h=>h.side<0),step('Cruze e ataque pela direita',h=>h.side>0,h=>h.side>0)],
+    enemy_ashwing_matriarch:['Asa',step('Flecha no voo ou pesado no pouso',h=>h.ranged&&h.e.pending?.id==='action_ashwing_matriarch_special'||heavy(h)&&h.e.landedUntil>h.now,h=>h.e.pending?.id==='action_ashwing_matriarch_special'||h.e.landedUntil>h.now)],
+    enemy_burrow_matron:['Ventre',step('Ataque de perto no preparo',h=>near(h)&&winding(h),h=>near(h)&&winding(h))],
+    enemy_forge_tyrant_vask:['Forja',step('Gelo ou pesado durante o preparo',h=>cold(h)||heavy(h)&&winding(h),winding)],
+    enemy_fungal_tyrant_sprout:['Raízes',step('Técnica em área ou fogo',h=>h.area||fire(h))],
+    enemy_gnome_wargolem:['Caldeira',step('Raio no preparo ou golpe ao superaquecer',h=>shock(h)&&winding(h)||h.e.overheatedUntil>h.now,h=>h.e.overheatedUntil>h.now)],
+    enemy_goblin_warchief:['Estandarte',step('Finalize um combo',h=>h.finisher)],
+    enemy_gravelborn_twins:['Elo',step('Alterne os gêmeos',h=>h.twin||h.e.enraged&&heavy(h),h=>h.twin||h.e.enraged)],
+    enemy_heralds_hand:['Palma',step('Leve para marcar',light),step('Técnica na marca',skill)],
+    enemy_orc_warlord:['Ombro',step('Desvie da carga e contra-ataque',h=>h.e.chargeMissUntil>h.now,h=>h.e.chargeMissUntil>h.now)],
+    enemy_packlord_ruvash:['Flanco',step('Leve de perto',h=>light(h)&&near(h),near),step('Passe para o outro lado e acerte',h=>h.side*h.e.weakSide<0,h=>h.side*h.e.weakSide<0)],
+    enemy_scrounger_king:['Coroa',step('Leve para desequilibrar',light),step('Pesado na coroa',heavy)],
+    enemy_undead_lich_acolyte:['Alma',step('Destrua o filactério e ataque',h=>!h.e.soulVessel?.hp||h.e.deathWardUsed,h=>!h.e.soulVessel?.hp||h.e.deathWardUsed)],
+    enemy_veilkin_witch:['Véu',step('Acerte a original entre as cópias',h=>h.copies||h.e.pending?.id==='witchMirrorVeil',h=>h.copies||h.e.pending?.id==='witchMirrorVeil')]
+  };
+  function weakness(e,now,player,enemies){
+    const spec=weakSpots[e.type];
+    if(!spec||!e.level||e.illusion||e.sealed||e.hp<=0||focusMask(e))return null;
+    const index=e.weakStepUntil>now?2:1,rule=spec[index];
+    const twin=e.type==='enemy_gravelborn_twins'&&enemies.some(o=>o!==e&&o.type===e.type&&o.weakTwinUntil>now);
+    const copies=e.type==='enemy_veilkin_witch'&&enemies.some(o=>o.hp>0&&o.illusion&&o.mirrorOf===e.id);
+    const side=Math.sign(player.x-e.x),distance=Math.hypot((player.x-e.x)*3072,(player.y-e.y)*2048);
+    const context={e,now,twin,copies,side,distance};
+    let hint=rule.hint;
+    if(e.type==='enemy_draconic_elder'&&e.elderPhase===2)hint='Gelo ou combo na guarda aberta';
+    if(e.type==='enemy_draconic_elder'&&e.elderPhase===3)hint='Ataque o núcleo exposto';
+    if(e.type==='enemy_gravelborn_twins')hint=e.enraged?'Pesado no sobrevivente':twin?'Ataque este gêmeo agora':'Alterne os gêmeos';
+    if(e.type==='enemy_undead_lich_acolyte'&&rule.ready(context))hint='Ataque o acólito agora';
+    return {name:spec[0],hint,index,context,rule,ready:rule.ready(context),pair:!!spec[2]};
+  }
+  function exploit(e,now,player,enemies,attack){
+    if(e.weakReady>now)return false;
+    const w=weakness(e,now,player,enemies);
+    if(!w)return false;
+    const h={...w.context,...attack};
+    if(e.type==='enemy_gravelborn_twins')e.weakTwinUntil=now+3;
+    if(!w.rule.accept(h))return false;
+    const shortcut=e.type==='enemy_fungal_patriarch'&&fire(h)||e.type==='boss_vel_karaum'&&shock(h);
+    if(w.pair&&w.index===1&&!shortcut){
+      e.weakSide=h.side;e.weakStepUntil=now+3;
+      return false;
+    }
+    delete e.weakSide;delete e.weakStepUntil;
+    e.weakUntil=now+2.4;e.weakReady=now+7;
+    return true;
+  }
+  const api={weakSpots,weakness,exploit,leitura,interceptar,observar,parado,vaivem,antecipar,intervalo,formation,flancoLivre,speed,resistance,role,tactics,intent,choose,vitality,power,armor,recovery,addDot,
     focusMask,breakFocus,armorScale,summonRoom};
   globalThis.TaticasInimigos=api;
   if(typeof module!=='undefined')module.exports=api;

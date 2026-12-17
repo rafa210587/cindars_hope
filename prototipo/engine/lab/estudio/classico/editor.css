@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ouro:#f3ce85;--borda:#365052;--menta:#a9e5c5}
+body{margin:0;background:#0c1719;color:#eff7ef;font:15px/1.5 system-ui,sans-serif}
+header,nav,.linha,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.linha{justify-content:space-between}
+header,footer{padding:14px 4%;background:#122428;border-bottom:1px solid var(--borda)}
+strong,h1{font:normal 28px Georgia,serif}
+h1{margin:12px 0 24px}
+strong,small{color:var(--ouro)}
+small{font:600 12px system-ui;letter-spacing:1.5px;text-transform:uppercase;overflow-wrap:anywhere}
+button,input,select,textarea{background:#1d3336;color:inherit;border:1px solid var(--borda);border-radius:7px;padding:10px 13px;font:inherit;max-width:100%}
+button{cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--ouro)}
+button:disabled{opacity:.5;cursor:default}
+#jogar,button[aria-pressed=true]{color:#132c27;background:var(--menta);border-color:transparent;font-weight:600}
+main{width:min(1120px,94%);margin:24px auto}
+.capa{padding:22px 26px;border-radius:16px;background:linear-gradient(95deg,#162a2efc 20%,#11262be6 50%,#10212440),url('referencias/vale.webp') center 44%/cover}
+.capa input{font:25px Georgia,serif;width:min(520px,100%);background:#101f21bd}
+p{color:#cadad7;margin:12px 0}
+#grupos{margin:20px 0}
+.colunas{display:grid;grid-template-columns:minmax(250px,31%) 1fr;gap:16px}
+aside,article{min-width:0;background:#13272a;border:1px solid var(--borda);padding:20px;border-radius:12px}
+#lista{margin-top:12px;max-height:49vh;overflow:auto}
+#lista button{width:100%;text-align:left;margin-bottom:3px;overflow-wrap:anywhere}
+label{display:grid;gap:6px;margin-bottom:13px;color:#e3d6b8;font-weight:500;min-width:0}
+input,select,textarea{color:#fff;width:100%;min-width:0}
+textarea{resize:vertical;min-height:88px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+fieldset{margin:12px 0;border:1px solid var(--borda);border-radius:9px;min-width:0}
+legend{padding:0 7px;color:var(--menta)}
+footer{position:sticky;bottom:0;margin-top:12px;padding:10px 16px;border-radius:10px;color:var(--menta)}
+@media(max-width:700px){.colunas{grid-template-columns:1fr}#lista{max-height:170px}article,aside{padding:14px}header nav button{font-size:13px}#grupos{gap:6px}#grupos button{font-size:13px;padding:8px}header{padding:12px}}

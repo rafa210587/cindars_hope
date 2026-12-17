@@ -71,5 +71,23 @@ const Tecnica=(()=>{
     const [,push,sink,twist,f,r,h,yaw,pitch,step]=a.map((x,j)=>x+(b[j]-x)*u);
     return {push,sink,twist,f,r,h,yaw,pitch,step};
   }
-  return {family,moves,notes,label,sample};
+  // Recuo na preparação, avanço, flexão no contato, giro, elevação e abertura.
+  const finish={
+    sword:[5,5,4,-.62,8,-1.2],great:[4,4,3,.65,2,-.67],
+    dagger:[2,6,5,-.42,-7,-.4],axe:[4,4,4,-.68,-10,-1.4],
+    hammer:[4,3,5,.28,7,.15],mace:[3,4,-3,.51,-7,.85],
+    flail:[4,3,4,.72,4,.98],spear:[5,4,3,.24,-5,0],
+    staff:[2,3,-3,.39,7,.44],wand:[3,4,3,-.51,-6,-1.2],
+    bow:[4,3,8,-.3,0,0],crossbow:[3,-4,6,.28,0,0]
+  };
+  function combo(family,final,load,hit){
+    const [pull,drive,bend,turn,rise,open]=finish[family]||finish.sword;
+    const prep=final?load:-load*.74;
+    return {push:drive*hit*(final?1:-.55)-pull*prep,
+      sink:final?bend*hit-2*load:4*load-bend*hit*.5,
+      twist:turn*(prep-hit*(final?.71:-.48)),lift:rise*prep,
+      yaw:open*prep,pitch:family==='spear'?0:rise*prep*.074,
+      step:final?hit*5:-hit*3};
+  }
+  return {family,moves,notes,label,sample,combo};
 })();

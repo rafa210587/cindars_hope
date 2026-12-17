@@ -18,7 +18,7 @@
     AnimalYard:{tom:1,n:6,meia:true,diagonal:true},
     Pip:{tom:2,n:4,vidro:'mel',dobradica:9},
     Tovin:{tom:1,n:5,dobradica:12,trincos:true},
-    Fishery:{tom:3,n:6,diagonal:true,inclinacao:.11,travas:true,rebites:true}
+    Fishery:{tom:3,n:6,diagonal:true,travas:true,rebites:true}
   };
   const tons=[
     ['#432314','#77431f','#b7793b'],['#532914','#935126','#c58b4c'],

@@ -2,7 +2,8 @@
 #shade[data-panel=nyx]{--vinheta:url(arte/selo-nyx.svg) center/50px}
 #shade[data-panel=lunar]{--vinheta:url(arte/selo-luas.svg) center/54px}
 #shade[data-panel=ruralOrders]{--vinheta:url(arte/fazenda/remessas.png) center/contain}
-#shade[data-panel=domestic]{--vinheta:url(arte/sprites-1.png) -897px -129px}
+#shade[data-panel=domestic] #panelBody > p.info:first-of-type::before{display:none}
+#shade[data-panel=domestic] #panelBody .info canvas{flex:none;width:56px;height:56px;image-rendering:pixelated;pointer-events:none}
 #shade:is([data-panel=home],[data-panel=farmhouse]){--vinheta:url(arte/fazenda/moradia-fachada.png) center/contain}
 #shade[data-panel=decor]{--vinheta:url(arte/sprites-1.png) -65px -193px}
 #shade[data-panel=move]{--vinheta:url(arte/fazenda/fachada-wine.png) center/contain}

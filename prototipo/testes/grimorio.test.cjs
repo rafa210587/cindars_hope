@@ -3,6 +3,39 @@ const test=require('node:test'), assert=require('node:assert/strict');
 const av=require('../aventura.js'),g=require('../grimorio.js'),D=require('../aventura-dados.js');
 const setup=require('./grimorio-arena.cjs')(av,g);
 function simulate(s,seconds=2){for(let i=0;i<seconds*10;i++)av.tick(s,.1)}
+test('Vontade investida amplia só sete magias, em degraus, sem aumentar dano ou raio de cada meteoro',()=>{
+ for(const [n,expected] of [[0,0],[4,0],[5,3],[9,3],[10,6],[20,12],[30,18],[40,24],[99,24]]){
+  for(const d of Object.values(g.actions)){
+   const boosted=['M05','M08','M11','M18','M20','M23','M24'].includes(d.id);
+   const base=g.reference(d,2,45),p=g.reference(d,2,45,n);
+   assert.equal(p.areaBonus,boosted?expected:0,d.id);
+   assert.equal(p.power,base.power);
+   assert.equal(p.count,base.count);
+   assert.ok(Math.abs(p.radius-base.radius*(1+(d.id==='M08'?0:p.areaBonus)/100))<1e-6,d.id);
+   if(d.id==='M24')for(let j=0;j<p.count;j++){
+    const hit=profile=>g.pulsePoint(d.id,profile,j,{x:0,y:0},3072,2048);
+    assert.equal(hit(p).radius,hit(base).radius);
+   }
+  }
+ }
+});
+test('Vontade atinge a borda nova, sem estender a profundidade do cone e da muralha',()=>{
+ for(const id of ['M05','M08','M11','M18','M20','M23'])for(const points of [0,40]){
+  const {s,p,e,d}=setup(id,1);
+  p.attributes={willpower:points};e.postureStun=100;
+  const r=g.reference(d,1).radius;
+  const edge=id==='M08'?g.halfWidth(id,106):r;
+  const target={...e,id:'edge',y:e.y+(edge+4)/2048};
+  const far={...e,id:'far',x:s.x+(id==='M08'?240:106+r+4)/3072};
+  p.visited['1-1'].enemies.push(target,far);
+  av.act(s,'av:target:'+e.id);
+  assert.equal(av.act(s,'av:slot:0'),d.name);
+  simulate(s,.4);
+  assert.equal(target.hp<10000,points===40,id);
+  if(id==='M08'||id==='M23')assert.equal(far.hp,10000,id);
+ }
+});
+
 test('120 talentos, distribuição, rotas mínimas e transações sem compra duplicada',()=>{
  assert.equal(Object.keys(g.catalog).length,120);
  for(const code of 'CDMSO'){
@@ -151,12 +184,18 @@ test('dano por uso cresce em todas as técnicas ofensivas e patentes contra alvo
   }
  }
 });
-test('raio acompanha a patente e o nível, inclusive no limite da área e sem ampliar tiros simples',()=>{
+test('raio acompanha a patente e independe do nível do herói, inclusive no limite da área e sem ampliar tiros simples',()=>{
  for(const id of g.areas){
    const {s}=setup(id);
    const radius=(level,r)=>{s.level=level;return av.grimProfile(s,id,r).radius};
    assert.ok(radius(1,2)>radius(1,1),id);
-   assert.equal(radius(80,1)-radius(1,1),16,id);
+   for(let r=1;r<=g.catalog[id].maxRank;r++){
+     assert.equal(radius(80,r),radius(1,r),id);
+     const base=radius(1,r);
+     s.adv.ranks[g.catalog.M12.storage]=2;
+     assert.equal(radius(80,r),base+(['M11','M13','M20'].includes(id)?6:0),id);
+     delete s.adv.ranks[g.catalog.M12.storage];
+   }
    assert.equal(radius(100,1),radius(80,1));
  }
  for(const id of ['M05','M24','C05','S20','O03'])for(const level of [1,10,80])for(let r=1;r<=g.catalog[id].maxRank;r++){
@@ -164,7 +203,7 @@ test('raio acompanha a patente e o nível, inclusive no limite da área e sem am
    if(g.self.has(id))e.x=s.x+30/3072;
    e.postureStun=100;av.act(s,'av:target:'+e.id);
    assert.equal(av.act(s,'av:slot:0'),d.name);
-   const q=p.grimCasts[0],rad=id==='M24'?37+g.growth(level):q.p.radius;
+   const q=p.grimCasts[0],rad=id==='M24'?37:q.p.radius;
    const targets=[-1,1].map(offset=>({...e,id:'b'+offset,x:q.x,y:q.y+(rad+offset)/2048}));
    p.visited['1-1'].enemies.push(...targets);simulate(s,.4);
    assert.ok(targets[0].hp<10000,id+' dentro');assert.equal(targets[1].hp,10000,id+' fora');

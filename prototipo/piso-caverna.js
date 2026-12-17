@@ -124,6 +124,7 @@
       if(reserved.some(p=>Math.hypot(x-p.x*W,y-p.y*H)<55))continue;
       candidates.push({x,y,space:Infinity,edge:!mineFloor(mine,x,y-22),track:railDistance(x,y)});
     }
+    const fixedSpaces=[];
     function place(object,salt,score,radius,bodyRadius=radius,optional=false){
       let best,bestScore=-Infinity,spare;
 
@@ -143,6 +144,7 @@
         throw Error('Mina sem espaço para '+object.id);
       }
       object.x=best.x/W;object.y=best.y/H;
+      if(!optional)fixedSpaces.push({x:best.x,y:best.y,radius});
       for(const p of candidates)p.space=Math.min(p.space,Math.hypot(best.x-p.x,best.y-p.y)-radius);
       return true;
     }
@@ -155,12 +157,19 @@
       gap(p,[cache,lair,far][i%3])*.13+noise(i,Math.round(p.x/80))*16,26));
     oreCache.delete(f.nodes);
     const refuges=[rail[0],mine.theme?[.5*W,.6*H]:rail[3],rail.at(-1)];
+    const bays=[hazard,lair,far,...composition.patrolRooms.slice(3)];
+    let boxIndex=0;
     f.sites.forEach((site,i)=>{
-      const anchor=site.kind==='treasure'?cache:site.kind==='breakable'?hazard:(i%2?lair:far);
+      const anchor=site.kind==='treasure'?cache:site.kind==='breakable'?bays[boxIndex++%bays.length]:(i%2?lair:far);
       const bay=site.kind==='vista'?mine.overlook:[anchor.x*W,anchor.y*H];
       place(site,100+i,p=>{
         let score=Math.min(30,p.track)-Math.hypot(p.x-bay[0],p.y-bay[1])*.36+
           (mineFloor(mine,p.x,p.y+48)?22:0);
+        if(site.kind==='breakable'){
+          score+=Math.min(115,p.space)*.62;
+          if(p.track<40)score-=80;
+          if(refuges.some(([x,y])=>Math.hypot(p.x-x,p.y-y)<150))score-=180;
+        }
         if(site.kind==='treasure'){
           if(refuges.some(([x,y])=>Math.hypot(p.x-x,p.y-y)<228))score-=500;
           if(p.track<84)score-=180;
@@ -178,6 +187,17 @@
     const bossRoom={x:mine.overlook[0]/W,y:mine.overlook[1]/H};
     for(const [i,e] of bosses.entries()){
       place(e,141+i,p=>-gap(p,bossRoom),27,14);
+    }
+    // Patrulhas não precisam do espaço de mineração à frente de cada veio.
+    // Acrescentar pisos só após posicionar os marcos, sem alterar o sorteio da sala.
+    const taken=new Set(candidates.map(p=>p.y*W+p.x));
+    for(let j=10;j<57;j++)for(let i=8;i<89;i++){
+      const x=(i+.5)*cell,y=(j+.5)*cell;
+      if(taken.has(y*W+x)||!mineClear(mine,x,y)||!mineFloor(mine,x,y))continue;
+      if(reserved.some(p=>Math.hypot(x-p.x*W,y-p.y*H)<55)||
+         refuges.some(([a,b])=>Math.hypot(x-a,y-b)<180)||gap({x,y},quiet)<68)continue;
+      const space=Math.min(...fixedSpaces.map(p=>Math.hypot(x-p.x,y-p.y)-p.radius));
+      if(space>=7)candidates.push({x,y,space,edge:!mineFloor(mine,x,y-22),track:railDistance(x,y)});
     }
     if(mine.theme==='gate'||mine.theme==='archive'){
       for(const p of candidates)if(bosses.some(e=>gap(p,e)<158))p.space=0;
@@ -288,7 +308,7 @@
       const sites=[];
       const kinds=['vista','breakable','breakable','treasure'];
       if(fresh){
-        const extra=Math.floor(layoutNoise(97,225,f.layout)*3),traces=1+Math.floor(layoutNoise(98,225,f.layout)*3);
+        const extra=4+Math.floor(layoutNoise(97,225,f.layout)*4),traces=1+Math.floor(layoutNoise(98,225,f.layout)*3);
         kinds.push(...Array(extra).fill('breakable'),...Array(traces).fill('trace'));
       }
       const firstTrace=Math.floor(layoutNoise(99,225,f.layout)*3);
@@ -309,11 +329,12 @@
     }
     if(fresh&&!f.terrain){
       let mine;
-      if(f.depth<=10)mine=buildStoneMine(f);
-      else if(f.depth<=25){
+      const band=f.biomeBand??(f.depth<=10?0:f.depth<=25?1:f.depth<=40?2:3);
+      if(band===0)mine=buildStoneMine(f);
+      else if(band===1){
         mine=(globalThis.GaleriasFungicas||require('./galerias-fungicas.js')).build(f,layoutNoise);
         mine.theme='fungal';
-      }else if(f.depth<=40){
+      }else if(band===2){
         mine=(globalThis.GaleriasGelo||require('./galerias-gelo.js')).build(f,layoutNoise);
         mine.theme='ice';
       }else mine=(globalThis.GaleriasProfundas||require('./galerias-profundas.js')).build(f,layoutNoise);

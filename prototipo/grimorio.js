@@ -21,7 +21,18 @@ const attack=[
 ];
 const areas=new Set('C05 C06 C08 C10 C13 C15 C20 C21 D10 D15 D23 M05 M11 M13 M18 M20 M23 M24 S03 S20 S23 O03 O05 O06 O11 O13 O18 O20 O21'.split(' '));
 const showers=new Set(['M24','D10','O20','O21']);
-const growth=level=>Math.min(8,Math.floor(level/10))*2;
+const firstImpactRadius=37;
+const willSpells=new Set(['M05','M08','M11','M18','M20','M23','M24']);
+const willBonus=points=>Math.min(8,Math.floor(Math.max(0,points)/5))*3;
+function areaProfile(d,r,a){
+ const id=d.id,up=r>=2;
+ const baseRadius=id==='M01'&&up?40:id==='M24'?[0,40,60,72][r]:(up?50:36)+2*d.tier;
+ const sculpture=['M11','M13','M20'].includes(id)?rank(a,'M12')*3:0;
+ const willPoints=willSpells.has(id)?a.attributes?.willpower||0:0;
+ const areaBonus=willBonus(willPoints),normalRadius=baseRadius+sculpture;
+ const radius=normalRadius+(id==='M08'?0:baseRadius*areaBonus/100);
+ return {normalRadius,radius,areaBonus,willPoints};
+}
 const self=new Set('C03 C05 C08 C13 C20 C21 C23 C24 D23 M06 M15 S01 S05 S06 S10 S11 S13 S15 S16 S18 S21 S23 S24 O01 O06 O10 O15 O16 O24'.split(' '));
 const elements={M01:'fire',M05:'fire',M03:'ice',M08:'ice',M10:'lightning',M11:'poison',M18:'lightning',M23:'ice',M24:'fire',O23:'lightning'};
 for(const [k,tree] of data.trees.entries())for(const node of tree.nodes){
@@ -110,7 +121,7 @@ const coefficients={M11:.24,M18:.58,M21:.44,D10:.68,D24:.72,O18:.58,O20:.8,O21:.
 const perHit=(d,p)=>p.power*(coefficients[d.id]||1);
 const restore=new Set(['S05','S13','M15','S16','S18']);
 const shield=new Set(['C03','C23','C24','M06','S10','O01','O10','O16','S24','O24']);
-const reference=(d,r,level=1)=>profile({level,adv:{ranks:{}}},d,r,{
+const reference=(d,r,level=1,willpower=0)=>profile({level,adv:{ranks:{},attributes:{willpower}}},d,r,{
  usable:()=>false,reinforced:()=>1,strike:()=>({damage:0}),modifier:()=>0,powerMana:()=>d.mana
 });
 function profile(s,d,r,api,ally=null){
@@ -145,8 +156,7 @@ function profile(s,d,r,api,ally=null){
  const ward=id==='M06'&&r===1 ? .80 : 1;
  const healingStat=agile?(a.attributes?.strength||0):stat;
  const heal=Math.round(([0,22,30,41][r]+level*.18+healingStat*.27)*(1+.075*d.tier)*ward);
- const extraRadius=areas.has(id)?growth(level):0;
- const radius=id==='M01'&&up?40:extraRadius+(id==='M24'?[0,40,60,72][r]:(up?50:36)+2*d.tier)+(k===2&&['M13','M11','M20'].includes(id)?rank(a,'M12')*3:0);
+ const area=areaProfile(d,r,a);
  const count=({C20:up?3:2,D10:up?20:14,M18:up?5:3,M21:up?5:3,M24:[0,8,14,20][r],S21:up?4:3,O20:up?5:3,M11:6,D24:3,O21:3,O18:3,C18:2,C21:2})[id]||1;
  const duration=id==='M24'?[0,4,6,8][r]:id==='M11'?5:count>1?Math.min(2.4,.38*(count-1)):0;
  const magic=k===2;
@@ -158,7 +168,7 @@ function profile(s,d,r,api,ally=null){
  const repair=Math.round(heal*(1+.1*rank(a,'O09')));
  const cost=d.energy-(k===4?rank(a,'O07'):0)-(k===3&&s.village?.party?.length?rank(a,'S22'):0);
  const energy=Math.max(0,Math.round(cost*(k<2?(api.staminaCost?.(a)??1):1)));
- return {power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,extraRadius,radius,count,duration,attribute,weapon,bonus,energy,mana,cd:d.cd};
+ return {power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,...area,count,duration,attribute,weapon,bonus,energy,mana,cd:d.cd};
 }
 function block(s,d,api){
  const a=s.adv,id=d.id;
@@ -185,7 +195,19 @@ const aimRange=d=>d.k===0?85:218;
 const steps={C01:38,C11:54,C13:62,C16:47,D11:-36,S11:56,M16:91};
 const forward={D05:'fan',D08:'line',D20:'fan',D21:'line',M08:'fan'};
 const forwardRange=238;
-const halfWidth=(id,distance)=>forward[id]==='line'?18:distance*.53+12;
+const halfWidth=(id,distance,p)=>forward[id]==='line'?18:
+ (distance*.53+12)*(id==='M08'?1+(p?.areaBonus||0)/100:1);
+function insideForward(q,e,api){
+ const dx=(q.x-q.from.x)*api.w,dy=(q.y-q.from.y)*api.h,len=Math.hypot(dx,dy)||1;
+ const x=(e.x-q.from.x)*api.w,y=(e.y-q.from.y)*api.h,u=(x*dx+y*dy)/len;
+ return u>0&&u<forwardRange&&Math.abs(x*dy-y*dx)/len<halfWidth(q.id,u,q.p);
+}
+function insideWall(q,e,api){
+ const dx=(q.x-q.from.x)*api.w,dy=(q.y-q.from.y)*api.h,len=Math.hypot(dx,dy);
+ const x=(e.x-q.x)*api.w,y=(e.y-q.y)*api.h;
+ const c=len?dx/len:1,s=len?dy/len:0;
+ return Math.hypot((x*c+y*s)/q.p.normalRadius,(y*c-x*s)/q.p.radius)<=1.00001;
+}
 function withAim(s,d,point,dispatch){
  aiming.set(s,{d,point});
  try{return dispatch();}finally{aiming.delete(s);}
@@ -199,6 +221,7 @@ function cast(s,d,api,ally=null,foe=null){
  const pick=cursor?.d===d?cursor.point:null;
  if(pick&&(!(pick.x>=0&&pick.x<=1&&pick.y>=0&&pick.y<=1)||api.distance(s,pick)>aimRange(d)+1e-6||!api.sight(s,s,pick)))return 'Mira fora do alcance ou obstruída.';
  const p=profile(s,d,r,api,ally),axis=api.direction(s);
+ const departure=id==='M16'?{x:origin.x,y:origin.y}:null;
  const ammo=!ally&&d.k===1&&d.damage?api.arrow(s):null;
  const item=!ally&&supplies[id]&&api.chargeItem(s,supplies[id]);
  if(!ally){
@@ -213,10 +236,10 @@ function cast(s,d,api,ally=null,foe=null){
  }
  const here=s.scene==='cave',target=here&&!self.has(id)?(foe||pick||api.aim(s,aimRange(d))):null;
  const aim=target||origin;
- const q={id,from:{x:origin.x,y:origin.y},x:aim.x,y:aim.y,start:a.clock,run:a.run,floor:a.floor,
+ const q={id,...(departure?{departure}:{}),from:{x:origin.x,y:origin.y},x:aim.x,y:aim.y,start:a.clock,run:a.run,floor:a.floor,
    ally:ally?.key||'',rank:r,ammo,step:0,p,target:target?.id||null,impacts:{}};
- if(!ally)api.effect(s,'grim',s,aim,{art:d.action,rank:r,radius:p.radius});
- else api.visual(s,'grim',origin,aim,{art:d.action,ally:ally.key,rank:r,radius:p.radius});
+ if(!ally)api.effect(s,'grim',s,aim,{art:d.action,rank:r,areaBonus:p.areaBonus,radius:p.radius,...(departure?{departure}:{})});
+ else api.visual(s,'grim',origin,aim,{art:d.action,ally:ally.key,rank:r,areaBonus:p.areaBonus,radius:p.radius});
  if(restore.has(id))api.healPlayer(s,p.heal*(a.linkUntil>a.clock?1.35:1));
  if(shield.has(id))api.grantBlessing(a,p.heal);
  switch(id){
@@ -258,6 +281,16 @@ function assist(s,m,e,api){
 }
 // Primeiro pulso no centro, os demais cobrem o círculo sem depender do FPS.
 function scatter(i){return i===0?0:i%4===0?.24:Math.sqrt((i*7%13+.7)/14)}
+function windMs(d){return ['M24','O20','D10'].includes(d.id)?250:d.k===1?420:320}
+function pulseDelay(p,step){return step*p.duration/Math.max(1,p.count-1)}
+// Mesma dispersão e raio para a resolução da ação e a simulação do grimório.
+function pulsePoint(id,p,index,origin,w,h){
+ const {x,y}=origin;
+ if(!showers.has(id))return {x,y,radius:p.radius};
+ const angle=index*2.4+.26,r=p.radius*scatter(index);
+ const radius=index===0?firstImpactRadius:id==='M24'?34:27;
+ return {x:x+Math.cos(angle)*r/w,y:y+Math.sin(angle)*r/h,radius};
+}
 function impact(s,q,api,index){
  const d=catalog[q.id],id=q.id,p=q.p,a=s.adv,up=q.rank>=2;
  function refund(code,stat,value){
@@ -266,18 +299,14 @@ function impact(s,q,api,index){
    if(s[stat]>before)api.passive(s,code);
  }
  const units=api.foes(s).filter(e=>api.sight(s,q.from,e));
- const point={x:q.x,y:q.y};
- const dist=api.distance;
- const spread=showers.has(id);
- if(spread){
-   const b=index*2.4+.26,r=p.radius*scatter(index);
-   point.x+=Math.cos(b)*r/api.w;point.y+=Math.sin(b)*r/api.h;
-   if(!api.sight(s,q,point))return;
- }
+ const {x,y,radius}=pulsePoint(id,p,index,q,api.w,api.h);
+ const point={x,y},dist=api.distance,spread=showers.has(id);
+ if(spread&&!api.sight(s,q,point))return;
  const focus=units.find(e=>e.id===q.target);
  if(focus&&['D24','M21','D18'].includes(id)&&dist(q.from,focus)<256)Object.assign(point,{x:focus.x,y:focus.y});
- const radius=spread?(index===0?37:id==='M24'?34:27)+(p.extraRadius||0):p.radius;
- let victims=units.filter(e=>dist(point,e)<=radius+.0001&&api.sight(s,point,e)).sort((l,r)=>dist(l,point)-dist(r,point));
+ const shape=id==='M08'?insideForward:id==='M23'&&p.areaBonus?insideWall:null;
+ if(!q.ally&&d.damage&&index===0)api.breakByPower(s,q.from,point,d.radius||spread?radius:0,false,shape?e=>shape(q,e,api):null);
+ let victims=units.filter(e=>dist(point,e)<=radius+.0001&&(id!=='M23'||!p.areaBonus||insideWall(q,e,api))&&api.sight(s,point,e)).sort((l,r)=>dist(l,point)-dist(r,point));
  if(['C01','C11','C16','C18','D01','D03','D06','D11','D13','D16','D18','D24','M01','M03','M21','S08','O08'].includes(id))victims=victims.slice(0,1);
  const spark=id==='M01'&&up&&victims[0];
  if(spark){
@@ -286,11 +315,7 @@ function impact(s,q,api,index){
    victims.push(...nearby.sort((a,b)=>dist(spark,a)-dist(spark,b)).slice(0,2));
  }
  if(forward[id]){
-   const dx=(q.x-q.from.x)*api.w,dy=(q.y-q.from.y)*api.h,len=Math.hypot(dx,dy)||1;
-   victims=units.filter(e=>{
-     const x=(e.x-q.from.x)*api.w,y=(e.y-q.from.y)*api.h,u=(x*dx+y*dy)/len;
-     return u>0&&u<forwardRange&&Math.abs(x*dy-y*dx)/len<halfWidth(id,u);
-   }).sort((l,r)=>dist(q.from,l)-dist(q.from,r)).slice(0,id==='D20'?5:3);
+   victims=units.filter(e=>insideForward(q,e,api)).sort((l,r)=>dist(q.from,l)-dist(q.from,r)).slice(0,id==='D20'?5:3);
  }
  if(id==='M10'||id==='O23'||id==='D16'){
    let prev=point;victims=[];
@@ -300,7 +325,8 @@ function impact(s,q,api,index){
    }
  }
  if(id==='S21')api.healPlayer(s,Math.ceil(p.heal/p.count));
- api.visual(s,'grimPulse',q.from,point,{art:d.action,code:id,radius,chained:id==='M10'&&victims.length>0,ally:q.ally,rank:q.rank,step:index});
+ const bound=['S08','O08'].includes(id)?victims[0]:null;
+ api.visual(s,'grimPulse',q.from,bound||point,{...(q.departure?{departure:q.departure}:{}),art:d.action,code:id,areaBonus:p.areaBonus,radius,chained:id==='M10'&&victims.length>0,ally:q.ally,rank:q.rank,step:index});
  let last=q.from;
  for(const e of victims){
    if(e.hp<=0)continue;
@@ -323,7 +349,7 @@ function impact(s,q,api,index){
        if(!e.boss&&['S03','D15','S08','O08'].includes(id))e.distracted=a.clock+(up?2:1);
      }
    }
-   if(['C05','C13','S23','C21','M20'].includes(id)&&!e.boss){
+   if(['C05','C13','S23','C21','M20'].includes(id)&&!D.massive(e)){
      const factor=(['M20','C21'].includes(id)?-1:1)*Math.min(.65,22/Math.max(1,dist(e,q.from)));
      const ref=id==='M20'?q:q.from;
      api.moveOnFloor(s,e,e.x+(e.x-ref.x)*factor,e.y+(e.y-ref.y)*factor);
@@ -339,6 +365,7 @@ function impact(s,q,api,index){
    }
    if(['C10','C15','C16','M24','O18'].includes(id))api.hitPosture(a,e,Math.round(raw*.65));
    if(id==='M10'||id==='O23')api.visual(s,'grimPulse',last,e,{art:d.action,code:'chain',radius:10,...(id==='M10'?{rank:q.rank,step:victims.indexOf(e)}:{})});
+   if(id==='D16'&&last!==q.from)api.visual(s,'grimPulse',last,e,{art:d.action,code:'ricochet',step:victims.indexOf(e),rank:q.rank});
    last=e;
    const status=id==='D06'?'bleed':id==='M11'?'poison':elements[id]==='fire'?'burn':null;
    api.hit(s,e,raw,status,d.k===2,d.action,q.from,0,q.ammo,!q.ally,0,q.ally?false:null);
@@ -354,12 +381,12 @@ function advance(s,api){
  a.grimCasts=a.grimCasts.filter(q=>{
    if(!q?.p||!Number.isInteger(q.p.count)||q.p.count<1||q.p.count>20||!Number.isInteger(q.step)||q.step<0)return false;
    if(a.dead||s.scene!=='cave'||q.run!==a.run||q.floor!==a.floor||!actions[catalog[q.id]?.action]||q.ally&&q.ally!==s.village?.party?.[0])return false;
-   const p=q.p,wind=['M24','O20','D10'].includes(q.id)?.25:catalog[q.id].k===1?.42:.32;
-   while(q.step<p.count&&a.clock+1e-8>=q.start+wind+q.step*p.duration/Math.max(1,p.count-1))impact(s,q,api,q.step++);
+   const p=q.p,wind=windMs(catalog[q.id])/1000;
+   while(q.step<p.count&&a.clock+1e-8>=q.start+wind+pulseDelay(p,q.step))impact(s,q,api,q.step++);
    return q.step<p.count;
  });
  if(!a.grimCasts.length)delete a.grimCasts;
 }
-const grim={withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,growth,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
+const grim={willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
 globalThis.Grimorio=grim;if(typeof module!=='undefined')module.exports=grim;
 })();

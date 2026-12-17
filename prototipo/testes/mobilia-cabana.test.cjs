@@ -141,10 +141,13 @@ test('mesa requer assento adjacente e usa o consumo da mochila antes da cozinha'
  h.items=[{room:'ground',kind:'table',c:3,r:0,turn:true}];s.bag[food]=1;s.hunger=10;B.sync(s);
  const key='v:domestic:eat:'+food;
  assert.ok(!A.actions(s,'domestic').some(a=>a.id===key));
+ assert.match(VidaDomestica.tableHint(s,0),/cadeira/);
  h.items.push({room:'ground',kind:'chair',c:4,r:3});
  assert.ok(C.valid(s.village));assert.ok(M.hasTable(s));
  assert.ok(A.actions(s,'domestic').some(a=>a.id===key));
+ assert.match(VidaDomestica.tableHint(s,1),/Escolha um alimento/);
  E.dispatch(s,key);E.dispatch(s,key);assert.equal(s.bag[food]||0,0);
+ assert.match(VidaDomestica.tableHint(s,0),/Leve comida/);
 });
 test('armário recusa conjunto ausente sem alterar equipamento, cama restaurada continua utilizável',()=>{
  const s=start(),armor='item_armor_light_leather',weapon=s.adv.right;

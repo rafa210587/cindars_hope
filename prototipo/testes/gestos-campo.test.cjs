@@ -7,7 +7,7 @@ test('barra rural, carga e mineração escolhem uma pose do corpo',()=>{
     for(const item of items)assert.equal(player.activity('v:land:'+item+':640:336:'),action);
   }
   for(const tool of ['hoe','water'])assert.equal(player.activity('v:stroke:'+tool+':640:336:down:1:'),tool);
-  for(const id of ['v:outcrop:west','av:mine:rock','av:smash:stone'])assert.equal(player.activity(id),'pick');
+  for(const id of ['v:outcrop:west','av:mine:rock'])assert.equal(player.activity(id),'pick');
 });
 test('a profundidade da mão não altera a escala ou a rotação da ferramenta nas oito direções',()=>{
   const pixels=[];

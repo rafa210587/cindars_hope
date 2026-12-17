@@ -126,12 +126,13 @@
   }
   // O contato tem um canal independente das falas. Agrupar golpes simultâneos de área.
   const contatos=new Map(),amostras=new Map();
-  function impacto(tipo,atraso=0){
+  function impacto(tipo,atraso=0,peso=0){
     if(!efeitos||!volume()||!p.sfx||ctx.state!=='running')return;
     const t=ctx.currentTime+atraso/1000;
     if(Math.abs(t-(contatos.get(tipo)??-1))<.032)return;
     contatos.set(tipo,t);
-    if(!amostras.has(tipo)){
+    const chave=tipo+peso;
+    if(!amostras.has(chave)){
       const taxa=ctx.sampleRate,b=ctx.createBuffer(1,Math.ceil(taxa*.16),taxa),x=b.getChannelData(0);
       const hz={recebido:103,critico:205,magia:325,normal:153}[tipo];
       let ruido=0;
@@ -141,11 +142,12 @@
         const corpo=Math.sin(2*Math.PI*hz*(s+.012*(1-Math.exp(-s*100))));
         x[i]=(tipo==='critico'?.18:.13)*Math.min(1,s*1800)*
           (corpo*Math.exp(-s*38)+ruido*1.8*Math.exp(-s*99));
+        if(peso)x[i]+=(.10+.035*peso)*Math.sin(2*Math.PI*(92-8*peso)*s)*Math.exp(-s*24);
       }
-      amostras.set(tipo,b);
+      amostras.set(chave,b);
     }
     const som=ctx.createBufferSource();
-    som.buffer=amostras.get(tipo);som.connect(efeitos);
+    som.buffer=amostras.get(chave);som.connect(efeitos);
     som.onended=()=>som.disconnect();som.start(t);
   }
   function effect(id){

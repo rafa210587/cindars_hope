@@ -47,26 +47,67 @@
     }
     return {zones,patrolRooms,trap:noise(85,440)>.22?{}:null,details:[]};
   }
+  // Roster de Vaalara. As formações só entram se todos os membros forem
+  // nativos da galeria e do nível sorteados. Não importam espécies ausentes.
+  const formations=[
+    {goblin_grashnaar_scavenger:[4,6],kobold_scout:[2,4]},
+    {mossling:[3,5],blackroot_sprout:[3,5],cave_mite:[2,4]},
+    {grimfang_packleader:[1,1],stone_rat:[3,5]},
+    {orc_grunt:[3,4],orc_drummer:[1,1]},
+    {goblin_urudakh_trapper:[2,4],thorn_archer:[3,5]},
+    {goblin_shredder:[2,4],goblin_shaman:[1,1]},
+    {orc_nyx_stalker:[2,4],nyx_moth:[4,8]},
+    {duergar_frostdelver:[4,6],duergar_shieldbreaker:[1,2],frost_gnawer:[2,3]},
+    {icebound_sentinel:[1,3],cold_cult_acolyte:[2,4],glassbone:[2,4]},
+    {ember_tick:[8,12],ash_crawler:[3,5]},
+    {orc_kaand_berserker:[2,3],orc_kaand_ashcaller:[1,2],ash_crawler:[3,5]},
+    {gnome_gem_madcap:[2,4],gnomorin_rune_tinker:[3,5],rune_shard:[3,5]},
+    {puzzle_golem:[1,1],mirror_adept:[1,2],clockwork_guard:[3,5]},
+    {drow_shadowblade:[2,4],drow_arcane_adept:[1,2],drow_shadow_warden:[1,1]},
+    {drow_shadowblade:[2,3],draconic_wyrmling:[1,2]},
+    {corrupted_bone_knight:[2,3],corrupted_lich_shard:[4,7]},
+    {ninrorin_void_knight:[2,3],ninrorin_void_acolyte:[1,2]}
+  ];
+  function habit(type,catalog){
+    const d=catalog[type];
+    if(/deep_angler|stone_burrower|lake_lurker|hoardmaw|reality_render|void_wyrm|blackstone_wyvern|cave_stalker_cat|gloomspine_lurker/.test(type)||
+       /stationary|ambush|burrow|protect_anchor/.test(d.move))return 'solo';
+    if(/swarm/.test(d.move)||/moth|tick|_mite$|brood_larva|shoal/.test(type))return 'swarm';
+    if(/rime_stalker|voidassassin|_scrounger|abyssal_hound|crystal_hound/.test(type))return 'pair';
+    if(/drummer|goblin_shaman|grimfang_packleader/.test(type))return 'support';
+    return 'pack';
+  }
   function broods(count,species,catalog,random){
-    const solitary=type=>/stationary|ambush|burrow|protect_anchor/.test(catalog[type].move);
-    const social=species.filter(type=>!solitary(type));
-    const loners=species.filter(solitary);
+    const roll=(min,max)=>min+Math.floor(random()*(max-min+1));
+    const pick=list=>list[roll(0,list.length-1)];
+    const groups=[],native=new Set(species);
+    const loners=species.filter(t=>habit(t,catalog)==='solo');
+    const social=species.filter(t=>!['solo','support'].includes(habit(t,catalog)));
+    const mixes=formations.filter(row=>Object.keys(row).every(k=>native.has('enemy_'+k)));
+    const reserve=Math.round(count*(.13+.04*random()));
+    let left=count;
+    const add=members=>{groups.push({members,size:members.length});left-=members.length;};
+    // Uma formação de cada vez, com espaço para patrulhas menores e solitários.
+    for(let n=0;n<2&&mixes.length;n++){
+      const [row]=mixes.splice(roll(0,mixes.length-1),1);
+      const members=Object.entries(row).flatMap(([k,range])=>Array(roll(...range)).fill('enemy_'+k));
+      if(left>=reserve+members.length)add(members);
+    }
     let choices=[];
-    const packs=[],soloCount=Math.max(1,Math.round(count*(.13+.05*random())));
-    let remaining=count-soloCount;
-    while(remaining>0){
-      if(!choices.length)choices=(social.length?social:species).slice();
-      const [type]=choices.splice(Math.floor(random()*choices.length),1);
-      let size=remaining<=6?remaining:4+Math.floor(random()*3);
-      if(remaining>6&&remaining-size<3)size=remaining-3;
-      packs.push({species:type,size});
-      remaining-=size;
+    while(left-reserve>=2&&social.length){
+      if(!choices.length)choices=social.slice();
+      const [type]=choices.splice(roll(0,choices.length-1),1);
+      const h=habit(type,catalog),free=left-reserve;
+      const range=h==='pair'?[2,2]:h==='swarm'?
+        (type==='enemy_verdant_mite'?[4,8]:type==='enemy_ember_tick'?[8,12]:[5,9]):[3,5];
+      if(range[0]>free){
+        const small=social.find(t=>habit(t,catalog)==='pack');
+        if(small&&free>=3)add(Array(Math.min(5,free)).fill(small));
+        else break;
+      }else add(Array(roll(range[0],Math.min(range[1],free))).fill(type));
     }
-    for(let i=0;i<soloCount;i++){
-      const pool=loners.length&&i%2===0?loners:species;
-      packs.push({species:pool[Math.floor(random()*pool.length)],size:1});
-    }
-    return packs;
+    while(left>0)add([pick(loners.length?loners:social.length?social:species)]);
+    return groups;
   }
   function dress(mine,f,noise){
     const plan=mine.encounter,theme=mine.theme||'stone';
@@ -88,7 +129,7 @@
       }
     }
   }
-  const api={plan,broods,visible,dress};
+  const api={plan,broods,visible,dress,habit,formations};
   globalThis.EncontrosCaverna=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

@@ -8,11 +8,31 @@ const imagem=src=>({src});
 test('as fachadas preservam a proporção dos PNGs na grade da cidade',()=>{
   const casas=pecas.atores(tela,imagem,{modular:true}).filter(a=>a.fachadaPropria);
   assert.equal(casas.length,16);
-  for(const a of casas)a.draw({drawImage(img,x,y,w,h){
+  for(const a of casas)a.draw({
+    save(){},restore(){},scale(){},translate(){},transform(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},clip(){},
+    drawImage(img,x,y,w,h){
     const b=fs.readFileSync(path.resolve(__dirname,'..',img.src));
     const altura=w*1250/1536*b.readUInt32BE(20)/b.readUInt32BE(16);
     assert.ok(Math.abs(altura-h*833/1024)<=.5,img.src);
   }});
+});
+test('peixaria tem base nivelada no cais e planos unidos no beiral',()=>{
+  const casa=pecas.atores(tela,imagem,{modular:true}).find(a=>a.componentId==='predio-peixaria');
+  const planos=[];
+  casa.draw({
+    save(){},restore(){},scale(){},translate(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},clip(){},drawImage(){},
+    transform(a,b,c,d,e,f){planos.push((x,y)=>[a*x+c*y+e,b*x+d*y+f]);}
+  });
+  assert.equal(planos.length,3);
+  const [frente,lado,teto]=planos;
+  const perto=(a,b)=>assert.ok(Math.hypot(a[0]-b[0],a[1]-b[1])<.01);
+  perto(frente(216,558),[212.8,560]);
+  perto(frente(256,562),[259.2,560]);
+  perto(frente(261,516),lado(261,516));
+  perto(teto(261,516),lado(261,516));
+  perto(teto(236,476),frente(236,476));
+  perto(lado(311,539.5),[295,560-30*.39]);
+  perto(teto(311,493),lado(311,493));
 });
 test('vento desenha as faixas contíguas sem repetir a textura completa',()=>{
   const vento=require('../vento-cidade');
@@ -130,7 +150,7 @@ test('os 24 endereços mantêm o registro ao trocar a arte provisória pela fach
 test('árvores, objetos e flores usam sprites próprios e o clique acompanha a copa da praça',()=>{
   const tipos=new Set(globalThis.NaturezaCidade.tipos);
   const todos=pecas.atores(tela,imagem),naturais=todos.filter(a=>!a.componente.grupo&&tipos.has(a.componente.tipo));
-  assert.equal(naturais.length,121);
+  assert.equal(naturais.length,119);
   for(const a of naturais){
     const c=a.componente;
     a.draw({drawImage:(atlas,u,v,w,h)=>{

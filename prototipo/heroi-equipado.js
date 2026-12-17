@@ -47,6 +47,8 @@ globalThis.HeroiEquipado=(()=>{
       if(age<span){
         if(opt.empty){opt.action='idle';return 0;}
         mode=attack;
+        opt.comboStep=input.comboStep;
+        opt.finisher=input.finisher;
         const start=action==='released'?(bow?Piloto.profile(opt.id).wind:.44):0;
         phase=start+age/span*(1-start);
         opt.dir=input.aim||opt.dir;
@@ -122,7 +124,7 @@ globalThis.HeroiEquipado=(()=>{
     if(!model)return;
     const ranged=Piloto.profile(id).family==='bow';
     const action=ranged?'shot':ev.kind==='heavy'?'heavy':'light',n=Piloto.frames(action,id);
-    const opt={id,dir,action,shield:ev.shield},frame=Math.min(n-1,Math.max(0,Math.floor(n*phase)));
+    const opt={id,dir,action,shield:ev.shield,comboStep:ev.comboStep,finisher:ev.finisher},frame=Math.min(n-1,Math.max(0,Math.floor(n*phase)));
     const p=Piloto.pose(opt,frame),[stepX,stepY]=Piloto.rootStep(opt,frame);
     const scale=(ev.actorHeight||42)/66;
     const hand=p.limbs[1].hand;

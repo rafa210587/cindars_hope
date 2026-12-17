@@ -35,8 +35,8 @@ function monitor(){
  };
  const tick=Som.tick;
  const impacto=Som.impacto;
- Som.impacto=(tipo,delay=0)=>{
-   events.push([Date.now()-epoch,'impacto',tipo,ac.currentTime,delay]);return impacto(tipo,delay);
+ Som.impacto=(tipo,delay=0,peso=0)=>{
+   events.push([Date.now()-epoch,'impacto',tipo,ac.currentTime,delay,peso]);return impacto(tipo,delay,peso);
  };
  Som.tick=s=>{window.live=s;return tick(s)};
  const sound=VozesCriaturas.tocar;
@@ -48,7 +48,7 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
  const dir=path.resolve(base,'../Library/FilmeVaalara',process.env.PROTO_FILME_SOM.replace(/[^a-z0-9-]/gi,''));
  fs.mkdirSync(dir,{recursive:true});
  const {server,load}=await require('./origem-fazenda.cjs')(c,until);
- if(process.env.PROTO_CINEMA)await c('Page.addScriptToEvaluateOnNewDocument',{source:`
+ if(process.env.PROTO_CINEMA||process.env.PROTO_FLUIDEZ==='avanco')await c('Page.addScriptToEvaluateOnNewDocument',{source:`
   let mundoFilme;
   Object.defineProperty(window,'Mundo',{get:()=>mundoFilme,set(obj){
     mundoFilme=obj;const mount=obj.mount;
@@ -114,7 +114,7 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
   frames.push([file,metadata.timestamp*1000]);
   fs.writeFileSync(path.join(dir,file),Buffer.from(data,'base64'));
  };
- await c('Page.startScreencast',{format:'jpeg',quality:89,maxWidth:1280,maxHeight:720,everyNthFrame:1});
+ await c('Page.startScreencast',{format:'jpeg',quality:89,maxWidth:1280,maxHeight:720,everyNthFrame:process.env.PROTO_FLUIDEZ?2:1});
  await press('Tab','Tab');
  await until('!!window.epoch');
  const epoch=await evaluate('epoch');
@@ -150,6 +150,106 @@ module.exports=async({evaluate,press,click,until,errors,c,base,walk,sleep,viewpo
     }
     return;
   }
+  if(process.env.PROTO_FLUIDEZ==='avanco')return await require('./avanco-fraquezas.cjs').film({evaluate,scene,sleep,dir});
+  if(['poderes','escolas','restantes','impactos'].includes(process.env.PROTO_FLUIDEZ)){
+    await evaluate(`(()=>{
+      const s=Estado.novo();Aventura.preset(s,'av-bioma-0');
+      const a=s.adv,f=a.visited[a.run+'-'+a.floor];
+      s.level=36;f.trap=false;
+      const spots=[[114,0],[164,-38],[205,15],[150,49]];
+      const libre=(x,y)=>PisoCaverna.clear(x/3072,y/2048,f.nodes);
+      outer:for(let y=880;y<1450;y+=16)for(let x=1260;x<2100;x+=16){
+        if(![...spots,[0,0],[40,0]].every(([u,v])=>libre(x+u,y+v)))continue;
+        if(!Array.from({length:22},(_,i)=>x+i*10).every(u=>libre(u,y)))continue;
+        s.x=x/3072;s.y=y/2048;break outer;
+      }
+      f.enemies=f.enemies.slice(0,4);
+      f.enemies.forEach((e,i)=>Object.assign(e,{type:'enemy_goblin_scrounger',x:s.x+spots[i][0]/3072,y:s.y+spots[i][1]/2048,stun:9999,next:9999,hp:3000,maxHp:3000,sealed:false}));
+      a.right='weapon_staff_apprentice';a.durability[a.right]=60;
+      window.recomendados={poderes:{s,key:'d'}};return true;
+    })()`);
+    await scene('poderes');await sleep(950);
+    const frames=[],results=[];
+    const escolas='M10 M08 M06 M20 M15 M21 C06 C10 C21 C24 D16 D21 D23 D10 S08 S20 S24 O05 O08 O23 O21 O24'.split(' ');
+    const restantes=process.env.PROTO_FLUIDEZ==='restantes';
+    const playlist=process.env.PROTO_FLUIDEZ==='impactos'?
+      'M24 M23 M11 C10 C13 C20 O03 O18 O20 O21'.split(' ').map(id=>[id,({M24:7200,M11:6100,C20:1950,O18:1900,O20:2600,O21:2050})[id]||1550]):
+      restantes?
+      (await evaluate('Object.values(Grimorio.actions).map(d=>d.id)')).filter(id=>!escolas.includes(id))
+        .map(id=>[id,({M24:7100,M11:6100,M18:2600,C20:1950,S21:2250,D24:1900,O18:1900,O20:2600})[id]||1450]):
+      process.env.PROTO_FLUIDEZ==='escolas'?escolas.map(id=>[id,({M21:2400,D10:3300,O21:2050})[id]||1500]):
+      [['M10',1500],['M18',3200],['M05',1500],['M03',1550],['M23',1700],['M24',5700],['D10',3000],['C05',1500]];
+    for(const [id,wait] of playlist){
+      const row=await evaluate(`(()=>{
+        const s=live,a=s.adv,d=Grimorio.catalog['${id}'],f=a.visited[a.run+'-'+a.floor];
+        if(${restantes||process.env.PROTO_FLUIDEZ==='impactos'}){
+          window.posTeste??={x:s.x,y:s.y};
+          Object.assign(s,window.posTeste);
+          s.hp=d.id==='S18'?1:65;
+          a.cooldowns={};a.grimReady=0;
+        }
+        const gear=['weapon_sword_iron','weapon_bow_basic','weapon_staff_apprentice','weapon_sword_iron','weapon_hammer_iron'][d.k];
+        if(Grimorio.supplies[d.id])s.bag[Grimorio.supplies[d.id]]=2;
+        a.right=gear;a.durability[gear]=55;s.bag.item_ammo_arrow_wood=80;
+        for(const [j,e] of f.enemies.entries()){
+          const [dx,dy]=(${restantes}&&Grimorio.self.has(d.id)?
+            [[39,0],[-32,-23],[0,44],[150,49]]:[[d.k?114:34,0],[164,-38],[205,15],[150,49]])[j];
+          Object.assign(e,{x:s.x+dx/3072,y:s.y+dy/2048,stun:a.clock+30,distracted:a.clock+30,next:a.clock+30});
+        }
+        s.mana=100;s.energy=100;a.heading='right';a.ranks[d.storage]=2;
+        a.slots[0]=d.action;a.target=f.enemies[0].id;
+        const t=Date.now()-epoch,msg=Aventura.act(s,'av:slot:0');
+        return [t,d.name,msg];
+      })()`);
+      if(row[1]!==row[2])throw Error(id+' '+row[2]);
+      console.log(id,row);frames.push(row);
+      await sleep(wait);
+    }
+    frames.push([await evaluate('Date.now()-epoch')]);
+    fs.writeFileSync(path.join(dir,'fluidez.json'),JSON.stringify({frames,results}));
+    return;
+  }
+  if(process.env.PROTO_FLUIDEZ==='pistas'){
+    // Bancada do bestiário. Mantém o monstro em espera para ler a pista inicial.
+    const types=await evaluate("Object.keys(AventuraDados.enemies).filter(k=>AventuraDados.enemies[k].boss||AventuraDados.enemies[k].mini)");
+    for(const type of types){
+      await evaluate(`(()=>{
+        const s=Estado.novo(),id=${JSON.stringify(type)};
+        Aventura.preview(s,'enemies',id);
+        const a=s.adv,e=a.visited[a.run+'-'+a.floor].enemies[0];
+        e.next=a.clock+30;
+        window.recomendados={[id]:{s,key:'w'}};
+        return true;
+      })()`);
+      await scene(type);await sleep(530);
+      const shot=await c('Page.captureScreenshot',{format:'jpeg',quality:94});
+      fs.writeFileSync(path.join(dir,type+'.jpg'),Buffer.from(shot.data,'base64'));
+      if(type==='boss_cindrathel'){
+        await viewport(412,780);await sleep(450);
+        const mobile=await c('Page.captureScreenshot',{format:'jpeg',quality:94});
+        fs.writeFileSync(path.join(dir,'mobile.jpg'),Buffer.from(mobile.data,'base64'));
+        await viewport(1280,720);
+      }
+    }
+    const capture=async name=>{
+      const frame=await c('Page.captureScreenshot',{format:'jpeg',quality:95});
+      fs.writeFileSync(path.join(dir,name+'.jpg'),Buffer.from(frame.data,'base64'));
+    };
+    await evaluate(`(()=>{
+      const s=Estado.novo();Aventura.preset(s,'av-bioma-0');
+      const a=s.adv,f=a.visited[a.run+'-'+a.floor],box=f.sites[1];
+      for(const e of f.enemies)e.sealed=true;
+      s.x=box.x;s.y=box.y+30/2048;
+      window.boxId=box.id;window.recomendados={caixa:{s,key:'w'}};
+      return true;
+    })()`);
+    await scene('caixa');await sleep(500);await capture('caixa');
+    await evaluate("live.adv.heading='up';Aventura.act(live,'av:light')");await sleep(590);await capture('rachadura');
+    await evaluate("live.adv.heading='up';Aventura.act(live,'av:light')");await sleep(265);await capture('quebra');
+    await sleep(930);await capture('restos');
+    return;
+  }
+  if(process.env.PROTO_FLUIDEZ)return await require('./combate-fluidez.cjs').run({evaluate,press,sleep,c,scene,dir});
   if(process.env.PROTO_RECOMENDADOS)return await require('./duelos-recomendados.cjs').gravar({evaluate,press,sleep,c,scene,dir});
   if(process.env.PROTO_PRESSAO){
    const origem=path.join(dir,'../pressao-antes/partidas.json');

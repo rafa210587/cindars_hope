@@ -121,6 +121,11 @@
   ];
   const labels = {item_seed_wheat:'Semente de trigo',item_seed_carrot:'Semente de cenoura',item_crop_wheat:'Trigo',item_crop_carrot:'Cenoura',item_material_wood:'Madeira',item_material_stone:'Pedra',item_material_water:'Água',fertilizer_simple:'Adubo simples',item_animal_feed:'Ração',item_material_processed_wood:'Madeira beneficiada',item_consumable_food_bread:'Pão',item_consumable_repair_kit_basic:'Kit de reparo',item_consumable_potion_hp_small:'Poção de vida',item_animal_goat_milk:'Leite de cabra',item_animal_chicken_egg:'Ovo',item_animal_cow_milk:'Leite de vaca',item_fish_common:'Peixe comum'};
   const homeNames = {AlchemyLab:'Laboratório de alquimia',AnimalYard:'Curral da cidade',Archive:'Arquivo de Thalindra',Bakery:'Padaria',Blacksmith:'Ferraria',CarvalhoTorto:'Carvalho Torto',Chamber:'Câmara do conselho',Dagna:'Casa de Dagna',Fishery:'Peixaria',GateKeeper:'Posto do Guardião',Inn:'Estalagem Panela-Funda',Manor:'Solar',MarketHall:'Mercado coberto',Pip:'Casa de Pip',Prison:'Prisão',Registry:'Cartório',Residential_1:'Casa de Sylveth',Residential_2:'Armazém de Renko',Residential_3:'Casa de Mirela',Residential_4:'Casa de Savra',Tannery:'Curtume',Temple:'Templo de Kanthor',Tovin:'Casa de Tovin',Workshop:'Oficina'};
+  Object.assign(labels,{
+    item_consumable_food_carrot_stew:'Ensopado de cenoura',
+    item_consumable_food_crystal_jam:'Geleia de cristal',
+    item_consumable_food_festival_cake:'Bolo do festival'
+  });
   const districts = {
     central_plaza:['Praça central','Archive','Inn','Manor'],market_west:['Mercado oeste','MarketHall','Residential_2','Bakery','Tovin','Blacksmith'],
     residential_east:['Residências do leste','CarvalhoTorto','Dagna','Pip','Residential_1','Residential_3','Residential_4'],

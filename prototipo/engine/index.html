@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaalara Engine · Estúdio</title>
+<link rel="stylesheet" href="estilo.css">
+<header><b><i>◈</i> Vaalara <small>ENGINE</small></b>
+<nav><button id="novo">＋ Novo</button><button id="abrir">Importar</button><input type="file" hidden id="arquivo" accept=".json">
+<button hidden id="publicar">Exportar jogo ↓</button><button id="baixar">Exportar JSON ↓</button></nav><button class="principal" id="jogar">▶ &nbsp; Jogar</button></header>
+<main>
+<section>
+<div class="barra"><span id="modo">EDITOR DE MAPA</span><span id="coord">9 × 9</span></div>
+<canvas width="900" height="590" aria-label="Mapa isométrico interativo"></canvas>
+<div class="rodape"><span id="dica" role="status"></span><button id="desfazer">↶ Desfazer</button></div>
+</section>
+<aside>
+<div id="painel">
+<h2>Projeto</h2>
+<label>Nome do jogo<input id="nome" maxlength="48"></label>
+<div class="linha"><label>Ambiente<select id="tema"><option value="bosque">Bosque</option><option value="areia">Deserto</option></select></label>
+<label>Meta<input id="meta" type="number" min="1" max="80"></label></div>
+<h2>Paleta do mapa</h2>
+<div id="paleta"></div>
+<h2>Começar de um modelo</h2>
+<div id="modelos"></div>
+</div>
+<div hidden id="partida"><h2 id="titulo"></h2><p id="missao"></p><strong id="placar"></strong><p><button id="reiniciar">↻ Reiniciar</button></p></div>
+<p id="salvo"></p>
+</aside>
+</main>
+<script src="../personagem-quadros.js"></script>
+<script src="grade.js"></script><script src="jogo.js"></script><script src="modelos.js"></script><script src="editor.js"></script>
+</html>

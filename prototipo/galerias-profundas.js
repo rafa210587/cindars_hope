@@ -5,8 +5,9 @@
   const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   const rounded=point=>point.map(Math.round);
   function build(f,noise){
-    const theme=f.depth<=55?'fire':f.depth<=70?'ruins':f.depth<=85?'abyss':
-      f.depth<=99?'core':f.depth===100?'gate':'archive';
+    const theme=['fire','ruins','abyss','core','gate','archive'][f.biomeBand-3]||
+      (f.depth<=55?'fire':f.depth<=70?'ruins':f.depth<=85?'abyss':
+      f.depth<=99?'core':f.depth===100?'gate':'archive');
     let salt=0;
     const random=(min,max)=>min+(max-min)*noise(4801+salt++,f.depth+915,f.layout);
     const mask=Array.from({length:height/cell},()=>Array(width/cell).fill('#'));

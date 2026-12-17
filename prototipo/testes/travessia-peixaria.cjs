@@ -61,8 +61,8 @@ async function testarCais({c,viewport,load,evaluate,click,label,until,record,ass
   const apertar=async k=>{await tecla('keyDown',k);await tecla('keyUp',k);};
   await record('fachadas/peixaria-percurso-completo',async()=>{
     await evaluate('('+caminhar.toString()+')(false)');
-    await until('document.querySelector("#near").textContent.startsWith("Abrir")');
-    await apertar('e');await until('document.querySelector("#near").textContent.startsWith("Entrar")');
+    await until('Math.hypot(estadoCais().x*1250-236.5,estadoCais().y*833-568)<5 && !estadoCais().village.door');
+    await apertar('e');await until('estadoCais().village.door==="House_Fishery" && estadoCais().scene==="town"');
     await apertar('e');await until('estadoCais().scene==="interior" && estadoCais().house==="House_Fishery"');
     await new Promise(resolve=>setTimeout(resolve,650));
     await tecla('keyDown','s');await new Promise(resolve=>setTimeout(resolve,500));await tecla('keyUp','s');

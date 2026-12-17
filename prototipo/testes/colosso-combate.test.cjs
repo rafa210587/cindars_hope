@@ -8,7 +8,7 @@ function pancada(armor,wear=0,hp=120){
   const id='item_armor_'+armor;
   a.worn=armor?{armor:id}:{};
   a.protectionWear={[id]:wear};
-  s.hp=hp;s.x=e.x+18/3072;
+  s.hp=hp;s.x=e.x-18/3072;
   e.next=0;e.pressureReady=100;
   A.tick(s,.03);
   assert.equal(e.pending.id,'action_rimelock_colossus_melee');

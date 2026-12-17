@@ -70,7 +70,7 @@ test('prévia da chuva usa o raio de dispersão e o primeiro impacto da patente 
   };
   T.begin(s,0);T.move(s,0,.5);T.draw(ctx,s,1536,1024);
   const profile=A.grimProfile(s,'M24',rank);
-  assert.deepEqual(arcs,[profile.radius,37+profile.extraRadius,8]);
+  assert.deepEqual(arcs,[profile.radius,37,8]);
   close(moves[1][1],109);
   assert.equal(s.mana,100);release(s);
   close((p.grimCasts[0].y-s.y)*H,109);

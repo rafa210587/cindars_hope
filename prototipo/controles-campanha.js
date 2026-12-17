@@ -356,14 +356,18 @@
     }
     if(!activePad)return;
     focus.atualizar();
-    if(focus.ativo()&&Math.max(Math.abs(x),Math.abs(y))>.52)
+    const talking=api.conversation?.();
+    if(!talking&&focus.ativo()&&Math.max(Math.abs(x),Math.abs(y))>.52)
       curr.add(Math.abs(x)>Math.abs(y)?x<0?'left':'right':y<0?'up':'down');
     combo=curr.has('rt');
     if(!menu&&playing()&&!pick&&curr.has('lt')){
       for(const dir of ['up','down'])if(curr.has(dir)&&!last.has(dir))world.zoomBy(dir==='up'?1:-1);
     }
     if(pick?.open&&curr.has(pick.source))wheelVector(rx||x,ry||y,.35);
-    if(focus.ativo()||pick?.open)stopMotion();
+    if(talking){
+      if(x||y||steering){world.steer(x,y);steering=!!(x||y)}
+    }
+    else if(focus.ativo()||pick?.open)stopMotion();
     else if(playing()){
       const s=state();
       if(x||y||steering){world.steer(x,y);steering=!!(x||y)}
@@ -507,5 +511,30 @@
   ctx.fillStyle=p.id.includes('_mp_')?'#2389db':'#d85544';ctx.fillRect(-3,0,6,5);
   ctx.restore();
  }
- globalThis.ControlesCampanha={mount,drawUse};
+ function rumoEsquiva(movimento,olhar){
+   if(movimento)return movimento;
+   const rosa=['right','downright','down','downleft','left','upleft','up','upright'];
+   return rosa[(rosa.indexOf(olhar)+4)%8];
+ }
+ function filaAtaque(){
+   let pedido=null;
+   function cancelar(){pedido=null;}
+   function pedir(s,acao){
+     const a=s.adv,ate=a.cooldowns.weapon,restante=ate-a.clock;
+     cancelar();
+     if(!(restante>0&&restante<=.15+1e-9)||a.dead||s.hp<=0||s.scene!=='cave')return false;
+     pedido={a,ate,run:a.run,floor:a.floor,arma:a.right,acao};
+     return true;
+   }
+   function liberar(s){
+     const p=pedido,a=s.adv;
+     if(!p)return false;
+     if(a!==p.a||s.scene!=='cave'||a.dead||s.hp<=0||a.floor!==p.floor||a.run!==p.run||
+        a.right!==p.arma||a.cooldowns.weapon!==p.ate||a.clock>p.ate+.15){cancelar();return false;}
+     if(a.clock<p.ate)return false;
+     cancelar();return p.acao;
+   }
+   return {pedir,liberar,cancelar};
+ }
+ globalThis.ControlesCampanha={mount,drawUse,rumoEsquiva,filaAtaque};
 })();

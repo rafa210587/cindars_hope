@@ -23,7 +23,7 @@ proc.stdio[4].on('data',d=>{
     if(msg.method==='Tracing.dataCollected')require('./ritmo-cenas.cjs').events?.(msg.params.value);
     if(msg.method==='Tracing.tracingComplete')require('./ritmo-cenas.cjs').finish?.();
     if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails.exception?.description||msg.params.exceptionDetails.text);
-    if(msg.method==='Log.entryAdded'&&msg.params.entry.level==='error')errors.push(msg.params.entry.text+((process.env.PROTO_ATLAS_LUNAR||process.env.PROTO_PINHA)&&msg.params.entry.url?' · '+msg.params.entry.url:''));
+    if(msg.method==='Log.entryAdded'&&msg.params.entry.level==='error')errors.push(msg.params.entry.text+((process.env.PROTO_ATLAS_LUNAR||process.env.PROTO_PINHA||process.env.PROTO_COMBOS_VAALARA||process.env.PROTO_FLUIDEZ)&&msg.params.entry.url?' · '+msg.params.entry.url:''));
   }
 });
 function c(method,params={},sid=session){const id=++counter;return new Promise((resolve,reject)=>{
@@ -475,7 +475,7 @@ async function verifyCombatViewer(){
         }})()`);
     }
   }
-  assert.deepEqual(counts,{spells:10,skills:31,light:31,heavy:31,enemyActions:362});
+  assert.deepEqual(counts,{spells:14,skills:31,light:31,heavy:31,enemyActions:362});
   const sample=await evaluate(`(async()=>{
     const [group,choice]=document.querySelectorAll('.power-controls select'),bar=document.querySelector('.power-controls input');
     const original=CombateAnimado.studyFrame;let events=[];
@@ -509,6 +509,9 @@ async function main(){
   }
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);await load();
+  if(process.env.PROTO_ENGINE==='1')return require('./engine-navegador.cjs')({c,evaluate,until,assert,errors,viewport,capture,base});
+  if(process.env.PROTO_COMBOS_VAALARA)return require('./combos-navegador.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,fs,path,out,viewport,record});
+  if(process.env.PROTO_MOBILIDADE==='1')return require('./mobilidade-navegador.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,fs,path,out});
   if(process.env.PROTO_PULO==='1')return require('./pulo-livre.cjs')({evaluate,until,assert,errors,press,walk,click,sleep});
   if(process.env.PROTO_ACOES_GPU)return require('./acoes-gpu.cjs')({c,evaluate,until,viewport,click,label,press,sleep,assert,errors,fs,path,out,graphics});
   if(process.env.PROTO_PRIMEIRO_ANDAR){
@@ -538,6 +541,7 @@ async function main(){
   if(process.env.PROTO_FILME_SOM)return require('./filme-som.cjs')({evaluate,press,click,until,assert,errors,c,base,walk,sleep,viewport});
   if(process.env.PROTO_SOM_VAALARA)return require('./som-navegador.cjs')({evaluate,press,click,until,assert,errors,c,base});
   if(process.env.PROTO_VIGIAS)return require('./vigias-cidade.cjs')({c,load,evaluate,viewport,click,label,until,capture,press,sleep,assert,errors});
+  if(process.env.PROTO_CONVERSA)return require('./conversa-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
   if(process.env.PROTO_MOVEIS)return require('./moveis-tres.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors});
   if(process.env.PROTO_COZINHA_CABANA)return require('./cozinha-cabana.cjs')({c,load,viewport,evaluate,sleep,until,assert,errors,out,fs,path});
   if(process.env.PROTO_CABANA)return require('./cabana-navegador.cjs')({c,load,viewport,evaluate,press,click,label,until,capture,errors,sleep,walk});

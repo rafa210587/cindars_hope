@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaalara · Estúdio de RPG</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+<div class="marca"><span>◈</span> Vaalara <small id="selo">LAB</small></div>
+<nav id="arquivos"><button id="novo">＋ Novo</button><button id="importar">Abrir</button>
+<input type="file" id="arquivo" hidden accept=".json"><button id="exportar">Salvar JSON</button>
+<button id="publicar" hidden>Exportar jogo ↓</button></nav>
+<button class="forte" id="jogar">▶　Jogar</button>
+</header>
+<main>
+<section class="cena">
+<div class="topo"><div><small id="status"></small><h1 id="regiao"></h1></div>
+<div id="ferramentas"><button id="voltar">↶ Desfazer</button> <button id="grade">Grade</button></div>
+<b id="dia"></b></div>
+<canvas width="900" height="590" aria-label="Mapa do jogo"></canvas>
+<div class="mensagem"><span id="aviso" role="status"></span><small id="coordenada"></small></div>
+</section>
+<aside>
+<div id="edicao">
+<div id="abas"></div>
+<div id="painel"></div>
+</div>
+<div id="partida" hidden>
+<small id="meta"></small><h2 id="objetivo"></h2><div id="guia"></div>
+<p id="bolsa"></p>
+<div id="acoes"></div>
+<hr>
+<div class="linha"><button id="gravar">Salvar</button><button id="continuar">Continuar</button><button id="reiniciar">Reiniciar</button></div>
+</div>
+</aside>
+</main>
+<script src="../../personagem-quadros.js"></script>
+<script src="../grade.js"></script>
+<script src="sistemas.js"></script>
+<script src="narrativa.js"></script>
+<script src="efeitos.js"></script>
+<script src="modelos.js"></script>
+<script src="mundo.js"></script>
+<script src="cena.js"></script>
+<script src="app.js"></script>
+</body></html>

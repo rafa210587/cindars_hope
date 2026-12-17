@@ -11,6 +11,7 @@
   const caveMerchant=globalThis.MercadorCaverna||require('./mercador-caverna.js');
   const encontros=globalThis.EncontrosCaverna||require('./encontros-caverna.js');
   const magicMotion=globalThis.MagiasVisuais||require('./magias-visuais.js');
+  const reactions=globalThis.MagiaReacao||require('./magia-reacao.js');
   const craftMotion=globalThis.OficioVisual||require('./oficio-visual.js');
   const heldGuards=new WeakSet();
   const guardActive=s=>!!s.adv&&!s.adv.dead&&(heldGuards.has(s)||s.adv.guard>s.adv.clock);
@@ -68,7 +69,7 @@
     return Math.round(weight*nextXp(Math.min(target,s.level+4))*Math.min(1,(gap+1)/3)/13);
   }
   const magicFocus=a=>/^weapon_(staff|wand)_/.test(a.right)&&usable(a,a.right);
-  const guardOpen=(a,e)=>e.coreExposed>a.clock||e.recoverUntil>a.clock||e.postureStun>a.clock;
+  const guardOpen=(a,e)=>e.weakUntil>a.clock||e.coreExposed>a.clock||e.recoverUntil>a.clock||e.postureStun>a.clock;
   const longMark=(a,e,from)=>e.markedUntil>a.clock&&dist(from,e)*1280>build.archery.distance;
   const swordLeech=id=>id?.startsWith('weapon_sword_')&&!D.weapons[id]?.two;
   function depthDefense(s,e,directMagic=false,aimed=false){
@@ -334,6 +335,18 @@
   const weightFactor=(s,key)=>1-((armorProfile(s)[key]||0)+(shieldProfile(s)[key]||0));
   const vigorRegenFactor=s=>(s.adv.draughtUntil>s.adv.clock?1.5:1)*(s.village?.restedUntilSleep?1.10:1)*weightFactor(s,'regen')*(1+training(s.adv,'breath')*build.staminaRegen)*(1+.15*cloak(s.adv,5)+.05*defensivePieces(s.adv,'swift'));
   const vigorRegen=s=>D.caveStaminaRate*vigorRegenFactor(s);
+  // Bônus linear até metade da reserva. Integrar a curva para não depender do FPS.
+  function recoverVigor(s,seconds){
+    const cap=maxEnergy(s.adv),base=vigorRegen(s);
+    const {threshold,extraPerSecond}=D.lowStamina,limit=cap*threshold;
+    if(seconds>0&&s.energy<limit&&!s.adv.festivalMatch){
+      const k=extraPerSecond/limit,rate=base+k*(limit-s.energy);
+      const accelerated=Math.min(seconds,Math.log(rate/base)/k);
+      s.energy+=rate*(-Math.expm1(-k*accelerated))/k;
+      seconds-=accelerated;
+    }
+    s.energy=Math.min(cap,s.energy+seconds*base);
+  }
   function surfaceVigorRegen(s){
     const rules=D.surfaceStamina,hunger=Math.floor(s.hunger??100);
     if(hunger<=0)return rules.emptyRate;
@@ -374,6 +387,7 @@
     if(retreating(s))scale*=1.12;
     if(a.confusedUntil>a.clock)scale*=.65;
     if(a.chillUntil>a.clock)scale*=.70+.045*(a.ranks.survival_safe_step||0);
+    if(s.scene==='cave'&&reactions.active(a,'haste'))scale*=D.spells.spell_haste.speed;
     return scale;
   }
   function gearResistance(a,element){
@@ -431,6 +445,17 @@
     }
   }
   const bandFor = floor=>Math.max(0,bands.findIndex(([max])=>floor<=max));
+  // Uma fronteira por expedição. A galeria anterior pode avançar até dois níveis.
+  // O Portão, o Arquivo e os marcos continuam no andar de roteiro.
+  function rolledBand(a,depth){
+    const canonical=bandFor(depth);
+    if(!canonical||canonical>=7)return canonical;
+    const end=bands[canonical-1][0];
+    if(depth>end+2)return canonical;
+    const extension=Math.floor(rng(a.world+'|'+a.run+'|fronteira|'+end)()*3);
+    return depth<=end+extension?canonical-1:canonical;
+  }
+  const currentBand=a=>a.visited[a.run+'-'+a.floor]?.biomeBand??bandFor(a.floor);
   const retiredNodes=new Set(['survival_emergency_roll','crafting.mecanismo_campo']);
   const checkedLoadouts=new WeakSet();
   function init(s) {
@@ -621,12 +646,16 @@
       const cap=miniBudget(previousGate)/(type==='enemy_gravelborn_twins'?2:1);
       hp=Math.round(Math.min((d.hp||commonBase)+tactics.vitality(level),cap));
     }
+    if(boss||d.mini){
+      const balance=boss?D.guardianBalance.boss:D.guardianBalance.mini;
+      hp=Math.round(Math.round(hp*balance.hp)*balance.extra);
+    }
     return {id,type,level,x,y,hp,maxHp:hp,boss,phase:1,next:0,burn:0,slow:0,dead:false,...(elder?{elderPhase:1}:{})};
   }
   function enemyDamage(e,base,bonus=tactics.power(e)){
     // Snapshots anteriores conservam seu perfil de combate original.
     if(!e.level)return base;
-    const scaled=(e.boss?base:num(base,2,20))+bonus;
+    const scaled=((e.boss?base:num(base,2,20))+bonus)*(e.packPower??1);
     return e.eliteAffix?Math.round(scaled*1.25):scaled;
   }
   const checkedSoulVessels=new WeakSet();
@@ -696,10 +725,10 @@
     pendingFloors.delete(a);
     return a.visited[key]=bindSoulVessels(fresh);
   }
-  function buildFloor(s,depth,key){
+  function buildFloor(s,depth,key,biomeBand=rolledBand(s.adv,depth)){
     const a=s.adv;
     const random=rng(a.world+'|'+a.run+'|'+depth);
-    const band=Math.min(7,bandFor(depth)+1);
+    const band=Math.min(7,biomeBand+1);
     const all=entries(D.enemies);
     let pool=all.filter(([,d])=>!d.boss&&!d.mini&&d.band===band&&depth>=(d.min||1)&&depth<=(d.max||101));
     if(!pool.length) pool=all.filter(([,d])=>!d.boss&&!d.mini&&d.band===band);
@@ -740,7 +769,6 @@
     function definirElenco(quantidade){
       const sorteio=rng(a.world+'|'+key+'|bandos');
       const especies=pool.map(([tipo])=>tipo);
-      const grupos=encontros.broods(quantidade,especies,D.enemies,sorteio);
       const comuns=[];
       // Cada minichefe tem um andar sorteado na faixa por expedição. O gate
       // glacial já ocupa o 40; reservar o restante da faixa para o encontro errante.
@@ -764,18 +792,24 @@
         }
       }
       const especiais=comuns.length;
-      for(const {species,size} of grupos){
+      const grupos=encontros.broods(quantidade-especiais,especies,D.enemies,sorteio);
+      for(const {members,size} of grupos){
         const pack=key+'-b'+comuns.length;
         for(let i=0;i<size;i++){
-          const e=makeEnemy(species,key+'-e'+comuns.length,.5,.6,depth);
+          const e=makeEnemy(members[i],key+'-e'+comuns.length,.5,.6,depth);
+          const balance=D.commonPacks;
+          e.hp=e.maxHp=Math.round(e.maxHp*(depth<=balance.earlyEnd?balance.earlyHp:balance.hp));
           rollElite(e,a.world,a.run,comuns.length);
-          if(size>1)e.pack=pack;
+          if(size>1){
+            e.pack=pack;
+            if(depth>balance.earlyEnd)e.packPower=balance.power;
+          }
           comuns.push(e);
         }
       }
       return [...ativos,...comuns.slice(0,Math.max(especiais,quantidade)),...selados];
     }
-    const fresh=caveFloor.attachSites({depth,enemies,nodes,chest:false,trap:true,layout},key,null,true,definirElenco);
+    const fresh=caveFloor.attachSites({depth,biomeBand,enemies,nodes,chest:false,trap:true,layout},key,null,true,definirElenco);
     fresh.merchant=caveMerchant.firstVisit(a,fresh,caveFloor);
     return fresh;
   }
@@ -793,13 +827,24 @@
     }):null;
     caveFloor.move(body,x,y,floor.nodes,others,space);
   }
-  function dodgeOnFloor(s,axis,distance){
+  function dodgeOnFloor(s,axis,distance,canBreak=false){
     const f=floorState(s),enemies=f.enemies.filter(e=>e.hp>0&&!e.sealed);
     const blockers=enemies.filter(e=>e.boss||D.enemies[e.type]?.mini);
     const probe={x:s.x,y:s.y},steps=Math.max(1,Math.ceil(distance/2));
     const dx=axis.x*distance/(steps*caveWidth),dy=axis.y*distance/(steps*caveHeight);
     // A esquiva pode passar por uma sola comum, mas só termina em piso livre.
     for(let i=0;i<steps;i++){
+      if(canBreak){
+        const x=probe.x+dx,y=probe.y+dy;
+        const box=canBreak.find(p=>p.hp&&(((p.x-x)*caveWidth)/25)**2+(((p.y-y)*caveHeight-4)/13)**2<=1&&sight(s,probe,p));
+        if(box){
+          damageBreakable(s,box,box.hp);
+          canBreak=false;
+          s.hp=Math.max(0,s.hp-2);
+          visual(s,'impact',box,s,{amount:2,art:'debris',element:'physical'});
+          if(!s.hp){death(s);return;}
+        }
+      }
       caveFloor.move(probe,probe.x+dx,probe.y+dy,f.nodes,blockers);
       if(enemies.every(e=>caveFloor.separado(probe,e))){s.x=probe.x;s.y=probe.y;}
     }
@@ -870,6 +915,23 @@
     const f=a.visited[a.run+'-101'];
     return f?.enemies.find(e=>e.type==='boss_archivist_of_silence'&&e.hp>0&&!e.sealed)?.phase||0;
   }
+  const lastGuardian=new WeakMap();
+  function guardianFocus(s,enemies){
+    const a=s.adv;
+    if(s.scene!=='cave'||a.dead||a.festivalMatch)return null;
+    let nearest=null,range=265;
+    const marked=lastGuardian.get(a);
+    let locked=null;
+    for(const e of enemies){
+      if(!e.hp||e.neutral||e.illusion||e.sealed||!(e.boss||D.enemies[e.type]?.mini))continue;
+      const gap=dist(s,e)*1280;
+      if(gap>264)continue;
+      if(e.id===marked)locked=e;
+      if(gap<range){nearest=e;range=gap;}
+    }
+    if(!locked)lastGuardian.delete(a);
+    return locked||nearest;
+  }
   function view(s) {
     init(s); const a=s.adv,f=s.scene==='cave'?floorState(s):null;
     const enemies=(f?.enemies||[]).filter(e=>e.hp>0&&!e.sealed).map(e=>({...e,
@@ -882,13 +944,13 @@
     const sensed=p=>a.revealUntil>a.clock&&dist(s,p)<.45&&sight(s,s,p);
     const nodes=f?caveFloor.orePositions(f.nodes).map(({node,x,y})=>({...node,x,y,sensed:sensed({x,y}),
       remaining:hitsLeft(s,node,D.ores[node.type]),pedraRetirada:!!f.pedrasRetiradas?.includes(node.id),name:D.ores[node.type].name})):[];
-    const band=bandFor(a.floor);
+    const band=currentBand(a);
     const nest=globalThis.Aldeia?.ashwingNest?.(s);
     const sites=(f?.sites||[]).map(p=>({...p,band,ashwingNest:p===nest,sensed:sensed(p),broken:p.kind==='breakable'&&!p.hp,opened:p.kind==='treasure'&&!!f.chest}));
     for(const e of f?.enemies||[])if(e.hp&&e.soulVessel?.hp&&!e.deathWardUsed)sites.push({...e.soulVessel,band});
     const mechanism=f?.terrain?.mine?.encounter?.trap;
     const trap=mechanism?{...mechanism,armed:!!f.trap,revealed:!!f.trap&&(a.revealUntil>a.clock||modifier(s,'TrapDetectionRadiusFlat')>0)}:null;
-    return {floor:a.floor,band,sites,trap,blasts:f?.blasts||[],hazards:f?.hazards||[],blastRadius:eliteBlastRadius,shots:f?.shots||[],terrain:f?.terrain,biome:bands[bandFor(a.floor)][1],enemies,nodes,target:a.target,effect:a.effect,dead:a.dead,layout:f?.layout||0,hiddenHUD};
+    return {floor:a.floor,band,sites,trap,blasts:f?.blasts||[],hazards:f?.hazards||[],blastRadius:eliteBlastRadius,shots:f?.shots||[],terrain:f?.terrain,biome:bands[currentBand(a)][1],enemies,nodes,target:a.target,effect:a.effect,dead:a.dead,layout:f?.layout||0,hiddenHUD};
   }
   // Somente apresentação. As filas pertencem ao objeto da expedição e não entram no save.
   const visuals=new WeakMap();
@@ -1009,6 +1071,7 @@
     if(a.dead)return;
     if(guardActive(s))endGuard(s);
     delete a.rootUntil;delete a.rootRearmAt;delete a.weaknessUntil;
+    delete a.reactions;
     if(ritualHere(s)?.outcome==='active')s.village.duel.outcome='abandoned';
     cancelSwings(a);a.dead=true;s.hp=0;a.confirm=null;delete a.battleRhythm;
     provenance.reconcile(s);
@@ -1062,9 +1125,26 @@
     const dx=(source.x-s.x)*caveWidth,dy=(source.y-s.y)*caveHeight;
     return (!dx&&!dy)||axis.x*dx+axis.y*dy>0;
   }
+  // Uma oportunidade por esquiva. Nunca serializar a janela nem herdá-la ao trocar de arena.
+  const dodgeWindows=new WeakMap();
+  function rewardDodge(s,at){
+    const a=s.adv,r=dodgeWindows.get(a);
+    if(!r||r.until||at<r.start||at>r.start+.15+1e-8||r.key!==lunarEncounterKey(s))return;
+    r.until=a.clock+.8;
+    visual(s,'block',s,s,{perfectDodge:true});
+  }
+  function reactionReady(s){
+    const a=s.adv;
+    const r=dodgeWindows.get(a);
+    return !!r&&r.until>a.clock&&r.key===lunarEncounterKey(s);
+  }
   function suffer(s,damage,element,enemyAttack=false,outcome=null,source=enemyAttack) {
     const a=s.adv;
-    if(a.grace>a.clock)return 0;
+    if(a.grace>a.clock){
+      if(damage>0&&(enemyAttack?.type||enemyAttack?.creature))rewardDodge(s,outcome?.contactAt??a.clock);
+      return 0;
+    }
+    if((enemyAttack?.type||enemyAttack?.creature)&&damage>0&&s.scene==='cave'&&reactions.intercept(a,element))return 0;
     // Golpes de criaturas profundas pressionam também a barreira. Não multiplica
     // fome, armadilhas, efeitos periódicos ou dano de duelos da aldeia.
     if(enemyAttack?.level&&s.scene==='cave'&&!a.festivalMatch){
@@ -1224,7 +1304,7 @@
     visual(s,'windup',e,s,{art:move,element:element||'physical',creature:e.type});
     return true;
   }
-  function hit(s,e,raw,status,magical=false,art='',origin=s,delay=0,ammo=null,primary=true,extraCrit=0,spellCrit=null,attackStyle='',sourcePoint=null) {
+  function hit(s,e,raw,status,magical=false,art='',origin=s,delay=0,ammo=null,primary=true,extraCrit=0,spellCrit=null,attackStyle='',sourcePoint=null,finisher=false) {
     if(!e||e.hp<=0)return '';
     const a=s.adv,d=D.enemies[e.type];
     const oil=a.coating;
@@ -1336,7 +1416,7 @@
     if(duoResistance)raw*=.84;
     if(e.boss&&e.level>=60&&e.level<=100&&e.coreExposed>a.clock)raw*=1.12;
     if(e.type==='enemy_abyssal_gatekeeper'&&e.pending?.gatePhase&&!(e.coreExposed>a.clock))raw*=.68;
-    if(e.level&&pressureMoves[e.type]&&(e.boss||d.mini)&&!(e.coreExposed>a.clock||e.recoverUntil>a.clock)){
+    if(e.level&&pressureMoves[e.type]&&(e.boss||d.mini)&&!(e.weakUntil>a.clock||e.coreExposed>a.clock||e.recoverUntil>a.clock)){
       const early=a.floor<=25;
       if(e.type!=='enemy_glacier_maw'||a.floor>=40)
         raw*=e.pending?.pressure?(early?.20:.39):early?.39:.74;
@@ -1384,7 +1464,17 @@
         if(didCrit)critical=curve(0,5);
       }
     }
-    const vulnerability=Math.max(e.coreExposed>a.clock?1.30:1,e.phaseExposedUntil>a.clock?1.5:1,
+    const guardian=e.level&&!e.illusion&&!a.festivalMatch&&s.scene==='cave'&&
+      (e.boss?D.guardianBalance.boss:d.mini?D.guardianBalance.mini:null);
+    if(guardian&&primary&&raw>0&&art!=='periodic'&&art!=='companion'&&(attackStyle||power||magical||weaponSkill)){
+      tactics.exploit(e,a.clock,sourcePoint||s,floorState(s).enemies,{
+        light:attackStyle===':light',heavy:attackStyle===':heavy',finisher,ranged,element,
+        skill:!attackStyle,area:!!areaHit||art==='skill_melee_whirl_cut'
+      });
+    }
+    // A melhor brecha substitui a guarda. Janelas simultâneas não multiplicam o bônus.
+    const vulnerability=guardian?(D.guardianWindow(e,a.clock)?.multiplier??guardian.closed):
+      Math.max(e.coreExposed>a.clock?1.30:1,e.phaseExposedUntil>a.clock?1.5:1,
       e.recoverUntil>a.clock?1.20:1,e.mirrorBrokenUntil>a.clock?1.5:1);
     const prey=D.skills.skill_ranged_marked_prey;
     const marked=(ranged&&e.markedUntil>a.clock?1+prey.rangedBonus+prey.rangedBonusPerRank*(num(e.markedRank||1,1,3)-1):1)*vulnerability*(a.fearUntil>a.clock?.8:1);
@@ -1394,7 +1484,9 @@
     const replica=gear.runes.includes('echo')?Math.round(dealt*.25):0;
     if(consumeDeathWard(s,e,dealt+replica))return 'O filactério negou o golpe fatal e perdeu a proteção.';
     e.hp=Math.max(0,e.hp-dealt);
-    if(e.hp<before&&art!=='periodic')globalThis.Som?.impacto?.(didCrit?'critico':magical?'magia':'normal',delay);
+    if(guardian&&primary&&art!=='periodic'&&art!=='companion'&&e.hp<before)lastGuardian.set(a,e.id);
+    const weight=e.hp<before?(finisher?2:attackStyle===':heavy'?1:0):0;
+    if(e.hp<before&&art!=='periodic')globalThis.Som?.impacto?.(didCrit?'critico':magical?'magia':'normal',delay,weight);
     if(gear.runes.includes('leech')&&s.hp<maxHP(a)){
       // Guarda apenas a fração da cura para que golpes rápidos também alimentem o sifão.
       const reduced=swordLeech(directWeapon)&&!didCrit&&attackStyle!==':heavy'&&!guardOpen(a,e);
@@ -1425,7 +1517,7 @@
       else healPlayer(s,Math.ceil(maxHP(a)*[0,.02,.03,.03][judgment]));
     }
     const impulse=attackStyle?(attackStyle===':heavy'?1.35:1)*(/hammer|axe|sword_blackstone/.test(art)?1.3:art.includes('dagger')?.55:1):1;
-    visual(s,'impact',origin,e,{...sourcePoint,delay,resolved:!!attackStyle,force:impulse,
+    visual(s,'impact',origin,e,{...sourcePoint,delay,resolved:!!attackStyle,weight,force:D.massive(e)?0:impulse,
       art:art||status||'physical',amount:before-e.hp,critical:didCrit,down:e.hp===0,
       creature:e.type,boss:e.boss,aimed,exposed:marked>1||e.wounded>a.clock});
     if(replica&&e.hp>0){
@@ -2484,7 +2576,14 @@
         const x=(s.x-e.x)*caveWidth,y=(s.y-e.y)*caveHeight,forward=(dx*x+dy*y)/len;
         if(destination.id==='action_cindershard_wyrm_special'&&e.phase===2)e.airborneUntil=a.clock+3;
         if(forward<0||forward>destination.conePx||Math.abs(x*dy-y*dx)/len>8+.32*forward)return '';
-      }else if(dist(impact,s)>(meleeReach(action)*1.2||(action.kind===9?.11:.075)))return '';
+      }else{
+        const reach=meleeReach(action)*1.2||(action.kind===9?.11:.075);
+        // A rolagem pode ter saído completamente da mordida antes do contato.
+        const roll=dodgeWindows.get(a);
+        if(roll&&raw>0&&a.grace>a.clock&&dist(impact,roll.from)<=reach&&sight(s,e,roll.from))
+          rewardDodge(s,destination.at);
+        if(dist(impact,s)>reach)return '';
+      }
       if(!sight(s,e,s))return '';
       const hpBefore=s.hp;
       const damage=suffer(s,Math.ceil(raw*(destination.follow?.55:1)),action.element,e,art,guardSource);
@@ -2742,7 +2841,7 @@
     const t=num(-(x*dx+y*dy)/(dx*dx+dy*dy||1),0,1);
     if((x+t*dx)**2+(y+t*dy)**2>1)return '';
     f.trap=false;
-    effect(s,'trap',p,s,{band:bandFor(a.floor)});
+    effect(s,'trap',p,s,{band:currentBand(a)});
     const damage=suffer(s,8);
     return a.dead?'Você caiu na armadilha.':damage?'Armadilha acionada · −'+damage+' PV':'O mecanismo disparou.';
   }
@@ -2855,7 +2954,7 @@
       a.surfaceVigorReady=a.clock+D.surfaceStamina.delay;
       if(!s.energy)endGuard(s);
     }
-    s.energy=Math.min(maxEnergy(a),s.energy+(dt-guardSeconds)*vigorRegen(s));
+    recoverVigor(s,dt-guardSeconds);
     a.step=dt;const triggered=stepTrap(s);
     if(a.dead)return triggered;
     volatileBlasts(s,f,dt);
@@ -3022,6 +3121,7 @@
   }
   function leaveFestival(s,won=false){
     const a=s.adv,m=a.festivalMatch;if(!m)return '';
+    delete a.reactions;
     cancelSwings(a);
     cancelSpell(s);
     const record=s.village?.events[m.key];
@@ -3031,6 +3131,7 @@
     delete a.festivalMatch;return won?'Vitória registrada na festa.':m.lost?'Os árbitros encerraram o encontro. Você pode tentar novamente.':'Você deixou o encontro.';
   }
   function go(s,floor,entrance) {
+    delete s.adv.reactions;
     delete s.adv.grimCasts;delete s.adv.grimPair;
     cancelSwings(s.adv);
     cancelSpell(s);
@@ -3048,7 +3149,7 @@
     }
     const lockedCheckpoint=bossCheckpointFloors.has(floor)&&f.enemies.some(e=>e.boss&&e.hp>0);
     if(!lockedCheckpoint&&(floor%5===0||floor===101)&&!a.checkpoints.includes(floor))a.checkpoints.push(floor);
-    return 'Andar '+floor+' · '+bands[bandFor(floor)][1]+(discoveryXp?' · +'+discoveryXp+' XP':'')+(newOre?' · +1 minério de têmpera':'');
+    return 'Andar '+floor+' · '+bands[currentBand(a)][1]+(discoveryXp?' · +'+discoveryXp+' XP':'')+(newOre?' · +1 minério de têmpera':'');
   }
   function treeSpent(a,tree){return entries(a.ranks).reduce((n,[id,r])=>n+(D.nodes[id]?.tree===tree?r:0),0);}
   const tierSpend=[0,5,11,18,26];
@@ -3252,6 +3353,7 @@
   }
   function equipHand(s,hand,w){
     const a=s.adv;
+    if(a[hand]!==w)chains.delete(a);
     if((hand==='left'||D.weapons[w].two)&&a.worn?.shield){
       stowWorn(s,'shield');
     }
@@ -3289,7 +3391,8 @@
   };
   const usable=(a,id)=>!!D.weapons[id]&&a.durability[id]>0;
   const paired=a=>usable(a,a.right)&&a.right.startsWith('weapon_dagger_');
-  const profileFor=id=>weaponProfiles[id==='weapon_sword_blackstone'?'great':id.split('_')[1]];
+  const weaponFamily=id=>id==='weapon_sword_blackstone'?'great':id.split('_')[1];
+  const profileFor=id=>weaponProfiles[weaponFamily(id)];
   function weaponDamage(id){
     const material=id.split('_')[2],profile=profileFor(id),mult=materials[material]?.[0]||1;
     return profile?Math.round(15*profile[0]*mult/(12*.88)):D.weapons[id].damage;
@@ -3479,13 +3582,16 @@
     }
     return end;
   }
-  function breakableInSwing(s,range,ranged){
-    if(s.scene!=='cave'||s.adv.festivalMatch)return null;
-    const f=floorState(s),axis=direction(s),reach=range*1280;
+  function destructibles(s){
+    if(s.scene!=='cave'||s.adv.festivalMatch)return [];
+    const f=floorState(s);
     const vessels=f.enemies.filter(e=>e.hp>0&&!e.deathWardUsed&&e.soulVessel?.hp).map(e=>e.soulVessel);
+    return [...f.sites,...vessels].filter(p=>p.kind==='breakable'&&p.hp>0);
+  }
+  function breakableInSwing(s,range,ranged){
+    const axis=direction(s),reach=range*1280;
     let nearest=null,best=Infinity;
-    for(const site of [...f.sites,...vessels]){
-      if(site.kind!=='breakable'||!site.hp)continue;
+    for(const site of destructibles(s)){
       const dx=(site.x-s.x)*caveWidth,dy=(site.y-s.y)*caveHeight,along=dx*axis.x+dy*axis.y;
       const side=Math.abs(dx*axis.y-dy*axis.x);
       if(along<0||along>reach+12||side>(ranged?11:12+Math.min(16,along*.35))||along>=best||!sight(s,s,site))continue;
@@ -3493,29 +3599,90 @@
     }
     return nearest;
   }
-  function damageBreakable(s,site){
-    const band=bandFor(s.adv.floor),def=globalThis.BiomasCaverna?.catalog?.[band];
-    site.hp--;
-    effect(s,site.hp?'crack':'shatter',s,site,{band});
+  function breakByPower(s,from,point,radius,cone=false,contains=null){
+    const dx=(point.x-from.x)*caveWidth,dy=(point.y-from.y)*caveHeight;
+    const length=Math.hypot(dx,dy)||1;
+    for(const p of destructibles(s)){
+      if(!sight(s,from,p))continue;
+      if(contains){
+        if(!contains(p))continue;
+      }else if(cone){
+        const x=(p.x-from.x)*caveWidth,y=(p.y-from.y)*caveHeight,along=(x*dx+y*dy)/length;
+        if(along<0||Math.hypot(x,y)>radius+8||Math.abs(x*dy-y*dx)/length>8+.32*along)continue;
+      }else if(dist(p,point)*1280>Math.max(10,radius)||!sight(s,point,p))continue;
+      damageBreakable(s,p);
+    }
+  }
+  function damageBreakable(s,site,amount=1){
+    if(site.hp<=0)return 'Restam apenas fragmentos.';
+    const band=currentBand(s.adv),def=globalThis.BiomasCaverna?.catalog?.[band];
+    site.hp=Math.max(0,site.hp-amount);
+    visual(s,site.hp?'crack':'shatter',s,site,{band});
     if(site.lichOwner)return 'Filactério destruído. O acólito perdeu a proteção.';
     if(site.hp)return (def?.breakable||'Objeto')+' rachou. Mais um golpe.';
     const drop=['wood','spores','arcane_crystal','stone','stone','stone','arcane_crystal','iron_ore','stone'][band];
     const item='item_material_'+drop;add(s,item,1);
-    return (def?.brokenText||'O objeto se desfez.')+' +1 '+itemName(item)+'.';
+    const roll=rng([s.adv.world,s.adv.run,s.adv.floor,site.id,'destrocos'].join('|'))();
+    let bonus='';
+    if(roll<.25){
+      const gold=2+band+Math.floor(roll*16);
+      s.gold+=gold;bonus='+'+gold+' ouro';
+    }else if(roll<.5){
+      const extra=roll<.40?['copper_ore','copper_ore','iron_ore','iron_ore','silver_ore','mithril_ore','arcane_crystal','mithril_ore','arcane_crystal'].map(k=>'item_material_'+k)[band]:'item_consumable_potion_hp_small';
+      add(s,extra);bonus='+1 '+itemName(extra);
+    }
+    return (def?.brokenText||'O objeto se desfez.')+' +1 '+itemName(item)+'.'+(bonus?' '+bonus+'.':'');
   }
   // Estado transitório do combate. O save não leva imagens, callbacks ou referências de alvos.
-  const swings=new WeakMap();
+  const swings=new WeakMap(),chains=new WeakMap();
+  function comboInfo(s){
+    const a=s?.adv;
+    if(!a||a.dead||!usable(a,a.right))return null;
+    const combo=D.combos[weaponFamily(a.right)];
+    if(!combo)return null;
+    const chain=chains.get(a);
+    const valid=chain&&chain.weapon===a.right&&chain.left===a.left&&s.scene==='cave'&&
+      chain.arena===a.festivalMatch?.arena&&chain.run===a.run&&chain.floor===a.floor&&a.clock<=chain.until+1e-8;
+    if(chain&&!valid)chains.delete(a);
+    return {keys:combo.keys,name:combo.name,effect:combo.effect,step:valid?chain.step:0};
+  }
+  function advanceCombo(s,cmd,recovery){
+    const a=s.adv,info=comboInfo(s);
+    chains.delete(a);
+    if(!info||cmd==='release')return {comboStep:0,finisher:false};
+    const {keys,name,step}=info;
+    // Conservar o sufixo válido. Em XXQ, um terceiro X mantém XX preparado.
+    const sequence=keys.slice(0,step)+(cmd==='light'?'X':'Q');
+    let next=sequence.length;
+    while(next&&!sequence.endsWith(keys.slice(0,next)))next--;
+    const finisher=next===keys.length;
+    if(next&&!finisher)chains.set(a,{weapon:a.right,left:a.left,run:a.run,floor:a.floor,
+      arena:a.festivalMatch?.arena,step:next,until:a.clock+recovery+D.comboWindow});
+    return {comboStep:next,comboName:name,finisher};
+  }
+  function interruptAttack(a){
+    a.charge=null;a.chargingSkill=null;
+    chains.delete(a);
+    const list=swings.get(a);
+    if(!list)return;
+    // A origem é fixada na soltura. Uma flecha em voo já pertence ao mundo.
+    for(const q of list)if(!q.origin)q.ev.cancelled=q.ev.done=true;
+    const flying=list.filter(q=>q.origin);
+    if(flying.length)swings.set(a,flying);else swings.delete(a);
+  }
   const timings={
     sword:[.43,.64],great:[.44,.63],dagger:[.40,.64],axe:[.48,.65],
     hammer:[.51,.61],mace:[.45,.49],flail:[.53,.70],spear:[.46,.64],
     staff:[.53,.69,380],wand:[.45,.67,460],bow:[.49,.49,680],crossbow:[.32,.32,900]
   };
   function cancelSwings(a){
+    chains.delete(a);
+    dodgeWindows.delete(a);
     for(const shot of swings.get(a)||[])shot.ev.done=true;
     swings.delete(a);
   }
   function prepareSwing(s,ev,attack){
-    const a=s.adv,model=ev.art==='weapon_sword_blackstone'?'great':ev.art.split('_')[1];
+    const a=s.adv,model=weaponFamily(ev.art);
     const [light,heavy,speed]=timings[model]||[.48,.60];
     const phase=attack.heavy?heavy:light,start=ev.fromDraw?(attack.ranged?phase:.44):0;
     const dx=(ev.tx-s.x)*caveWidth,dy=(ev.ty-s.y)*caveHeight,d=Math.hypot(dx,dy);
@@ -3524,7 +3691,7 @@
     Object.assign(ev,{phase,delaySeconds:delay,projectile:!!speed,elapsed:0});
     const list=swings.get(a)||[];
     list.push({...attack,model,axis,ev,delay,speed:speed*ev.flightSpeed||0,travel:0,reach:attack.range*1280,
-      arena:a.festivalMatch?.arena,elapsed:0});
+      origin:speed&&delay===0?{x:s.x,y:s.y}:null,arena:a.festivalMatch?.arena,elapsed:0});
     swings.set(a,list);
   }
   // Atualiza apenas a mira durante a preparação. Depois da soltura o eixo é imutável.
@@ -3549,24 +3716,31 @@
   function resolveContact(s,q,e){
     const a=s.adv,{held,heavy,heldSeconds,ammo,ranged,status,intact,damage}=q;
     if(e.kind==='breakable')return damageBreakable(s,e);
+    const bonus=q.bonus;
     let scale=q.scale;
+    if(bonus?.execute&&e.hp<=e.maxHp*.5)scale*=bonus.execute;
+    if(bonus?.far&&dist(q.origin,e)*1280>=build.archery.distance)scale*=bonus.far;
+    if(bonus?.interrupt&&e.pending)scale*=bonus.interrupt;
     if(!ranged&&heldSeconds>=.25&&e.type==='enemy_ashwing_matriarch'&&e.pending?.id==='action_ashwing_matriarch_special')scale*=1.35;
     if(ammo?.endsWith('_silver')&&/undead|shadow/.test(D.enemies[e.type].faction))scale*=1+silverArrowBonus;
     if(q.wound>0&&!resistStatus(s,e))e.wounded=a.clock+q.wound;
     const before=e.hp;
-    const result=hit(s,e,damage*scale,status,false,held,s,0,ammo,true,0,null,heavy?':heavy':':light',q.origin);
-    if(intact&&!ranged&&(e.type!=='enemy_veilkin_blademaster'||e.hp<before)){
+    const massive=D.massive(e);
+    const result=hit(s,e,damage*scale,massive&&heavy&&status==='stun'?'':status,false,held,s,0,ammo,true,bonus?.crit||0,null,heavy?':heavy':':light',q.origin,!!bonus);
+    if(!q.speed&&e.hp<before&&(heavy||bonus))q.ev.contactHold=bonus?.055:.04;
+    if(bonus?.mana&&e.hp<before)s.mana=Math.min(maxMana(a),s.mana+bonus.mana);
+    if(intact&&!ranged&&e.hp<before&&(!massive||heavy||bonus)){
       const force=q.model==='hammer'?1.35:q.model==='axe'?1.14:q.model==='mace'?.85:1;
       const weight=heldSeconds>=1.5?2.35:heldSeconds>=.9?2:heavy?1.8:1;
       const leverage=heavy&&e.boss&&e.level>15?1+.04*(upgrade(a,held).rank||0):1;
-      hitPosture(a,e,D.weapons[held].damage*weight*force*leverage*(1+training(a,'strength')*build.posture));
+      hitPosture(a,e,D.weapons[held].damage*weight*force*leverage*(bonus?.posture||1)*(massive?.25:1)*(1+training(a,'strength')*build.posture));
     }
     return result;
   }
   function swingTarget(s,q,limit,edges){
     const f=floorState(s),{axis,origin,reach,speed}=q;
     const sweep=!speed&&q.intact&&build.sweep[q.model];
-    const half=sweep&&(sweep[1]+(q.heavy?10:0))*Math.PI/180;
+    const half=sweep&&(sweep[1]+(q.heavy?10:0)+(q.bonus?.arc||0))*Math.PI/180;
     let best=null,first=Infinity;
     function consider(e,object){
       if(!e.hp||object&&e.kind!=='breakable'||!object&&(e.sealed||neutral(s,e)))return;
@@ -3584,7 +3758,7 @@
       }else if(sweep&&!object){
         const angle=Math.atan2(side,along);
         if(angle>half||!sight(s,origin,e))return;
-        const edge=sweep[2]*(1-.25*distance/reach-.3*angle/half);
+        const edge=sweep[2]*(q.bonus?.edge||1)*(1-.25*distance/reach-.3*angle/half);
         edges.push({e,edge,score:distance+angle*reach*.35});
         if(e.id===q.ev.target)contact=-1;
       }else{
@@ -3631,7 +3805,7 @@
       if(target){
         const message=resolveContact(s,q,target);
         if(edges.length>1&&target.kind!=='breakable'){
-          const cap=build.sweep[q.model][0]+Number(q.heavy);
+          const cap=build.sweep[q.model][0]+Number(q.heavy)+(q.bonus?.targets||0);
           let count=1;
           for(const {e,edge} of edges.sort((x,y)=>x.score-y.score||x.e.id.localeCompare(y.e.id))){
             if(e===target||e.hp<=0)continue;
@@ -3653,10 +3827,11 @@
   }
   function combatActions(s){
     const a=s.adv,atk=strike(s),light=atk.energy,empty=atk.ranged&&!arrow(s)?'Aljava vazia · equipe ou compre flechas':'';
-    const rows=[A('light','Ataque leve','X · '+light+' vigor',empty||cooldown(s,'weapon')||(s.energy<light?'Vigor insuficiente':'')),
+    const rows=[A('light',reactionReady(s)?'Contra-ataque':'Ataque leve','X · '+light+' vigor',empty||cooldown(s,'weapon')||(s.energy<light?'Vigor insuficiente':'')),
       A('heavy','Ataque pesado','Q · '+(light+3)+' vigor',empty||cooldown(s,'weapon')||(s.energy<light+3?'Vigor insuficiente':'')),
       a.charge?A('release','Liberar ataque carregado','Carga '+Math.min(100,Math.floor((a.clock-a.charge.start)*100))+'%',empty||(s.energy<light+5?'Vigor insuficiente':'')):A('charge','Preparar ataque carregado','Acumular força e liberar sobre o alvo',empty||cooldown(s,'weapon')),
       A('block','Bloquear','Guarda frontal · apare nos últimos 0,15 s · 18 de vigor por segundo',s.energy<1?'Requer 1 de vigor':''),
+      A('dash','Impulso frontal','Ctrl · 4 vigor · sem proteção',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dash')||(s.energy<4?'Vigor insuficiente':'')),
       A('dodge','Esquivar','Proteção por 0,35 s · '+dodgeCost(s).toFixed(1)+' vigor',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dodge')||(s.energy<dodgeCost(s)?'Vigor insuficiente':'')),
       A('magic',D.spells[a.spell].name,'Magia preparada · '+powerMana(s,a.spell,D.spells[a.spell])+' mana',castBlock(s,a.spell,D.spells[a.spell])),
       A('breathe','Recuperar o fôlego','+16 vigor e +6 mana · recarga de 5 s · expõe à reação do alvo',cooldown(s,'breathe'))];
@@ -3758,7 +3933,7 @@
     if(id==='skill_survival_isca_improvisada'&&(s.scene!=='cave'||!target(s)))return 'Requer uma criatura na caverna';
     if(id==='skill_magic_slowing_sigils'&&s.scene!=='cave')return 'Disponível na caverna';
     if(id==='skill_melee_offhand_cut'&&!paired(s.adv)&&!usable(s.adv,s.adv.left))return 'Equipe uma arma na mão secundária ou um par de adagas';
-    if(d.damage>0&&s.scene!=='cave')return 'Disponível na caverna';
+    if((d.damage>0||d.reaction)&&s.scene!=='cave')return 'Disponível na caverna';
     if(d.pulses>1&&!sight(s,s,cloudAim(s,id,d)))return 'O ponto de mira está bloqueado.';
     if(id==='skill_ranged_marked_prey'){
       if(s.scene!=='cave'||!castTarget(s,id,d))return 'Requer uma criatura visível em até 8 tiles';
@@ -3888,6 +4063,7 @@
           if(id==='breath')preview+=progress('Dano crítico físico','Physical critical damage',n=>+(curve(n,5)*100).toFixed(2));
           if(id==='willpower')preview+=progress('Dano crítico mágico','Magic critical damage',n=>+(curve(n,5)*100).toFixed(2));
           if(id==='breath')preview+=progress('Economia de vigor','Stamina savings',bonus(build.staminaSaving));
+          if(id==='willpower')preview+=progress('Amplitude de magias','Spell reach',grim.willBonus);
           if(id==='willpower')preview+=progress('Regeneração de mana','Mana regeneration',bonus(build.manaRegen));
           if(id==='intelligence')preview+=progress('Economia de mana','Mana savings',bonus(build.manaSaving));
           const row=A('attribute:'+id,trainText('Investir em ','Invest in ')+name,preview+' · '+balance,
@@ -3895,7 +4071,10 @@
           row.preview=preview;rows.push(row);
         }
         a.slots.forEach((id,i)=>{if(id)rows.push(A('slot:'+i,'Usar '+D.skills[id].name,'Encaixe '+(i+1),castBlock(s,id,D.skills[id])));});
-        for(const id of new Set([...a.grimoire,...equippedSpells(a)].filter(k=>D.spells[k])))rows.push(A('spell:'+id,D.spells[id].name,powerMana(s,id,D.spells[id])+' mana · '+D.spells[id].cd+' s de recarga',a.spell===id?'Preparada':''));
+        for(const id of new Set([...a.grimoire,...equippedSpells(a)].filter(k=>D.spells[k]))){
+          const d=D.spells[id],description=d.description?' · '+d.description:'';
+          rows.push(A('spell:'+id,d.name,powerMana(s,id,d)+' mana · '+d.cd+' s de recarga'+description,a.spell===id?'Preparada':''));
+        }
         rows.push(A('cast','Conjurar '+D.spells[a.spell].name,'Usa a magia preparada',castBlock(s,a.spell,D.spells[a.spell])));
         return rows;
       }
@@ -3957,13 +4136,14 @@
         if(merchant==='npc_thalindra'){
           const divineSpells=['anya_echo','senya_rupture'];
           const commonSpells=['arcane_projectile','spell_minor_heal','spell_fireball','spell_ice_spike',
-            'spell_arcane_barrier','spell_flame_cone','spell_heal','spell_ice_nova'];
+            'spell_arcane_barrier','spell_flame_cone','spell_heal','spell_ice_nova',
+            'spell_counterspell','spell_mirror_image','spell_haste','spell_drain_life'];
           const magicTier=treeTier(a,'magic');
           for(const id of [...commonSpells,...divineSpells]){
             if(a.grimoire.includes(id))continue;
             const divine=divineSpells.includes(id);
             const blocked=divine&&magicTier<5?'Exige grau 5 na árvore de Magia.':s.gold<25?'Ouro insuficiente':'';
-            rows.push(A('learn:'+id,'Aprender '+D.spells[id].name,(divine?'Magia de grau 5':'Grimório')+' · 25 moedas',blocked));
+            rows.push(A('learn:'+id,'Aprender '+D.spells[id].name,(divine?'Magia de grau 5':D.spells[id].description||'Grimório')+' · 25 moedas',blocked));
           }
         }
         return rows;
@@ -3978,8 +4158,9 @@
       case 'battle':{
         if(s.scene!=='cave')return [];if(a.dead)return ['Você caiu. Uma lágrima permite reviver no local.'];
         const e=target(s);
-        const vitals=e?.type==='boss_archivist_of_silence'&&e.phase>=2?'Vitalidade oculta':e?.hp+'/'+e?.maxHp+' PV';
-        const rows=['Andar '+a.floor+' · '+bands[bandFor(a.floor)][1],e?creatureName(e)+(e.level?' · Nv. '+e.level:'')+' · '+vitals+(e.boss?' · fase '+e.phase:''):'Área pacificada',weaponName(a.right)+(a.right&&!usable(a,a.right)?' quebrada · lutando com os punhos':'')+' · '+D.spells[a.spell].name];
+        const vitals=e?.type==='boss_archivist_of_silence'&&e.phase>=2?'Vitalidade oculta':
+          e&&(e.boss||D.enemies[e.type]?.mini)?Math.ceil(100*e.hp/e.maxHp)+'%':e?.hp+'/'+e?.maxHp+' PV';
+        const rows=['Andar '+a.floor+' · '+bands[currentBand(a)][1],e?creatureName(e)+(e.level?' · Nv. '+e.level:'')+' · '+vitals+(e.boss?' · fase '+e.phase:''):'Área pacificada',weaponName(a.right)+(a.right&&!usable(a,a.right)?' quebrada · lutando com os punhos':'')+' · '+D.spells[a.spell].name];
         if(a.battleRhythm?.until>a.clock)rows.push((a.battleRhythm.variant==='kanthor'?'Julgamento de Aço':'Fúria de Aço')+' · '+Math.ceil(a.battleRhythm.until-a.clock)+' s'+(a.battleRhythm.charge?' · contra-ataque disponível':''));
         if(a.confluence?.until>a.clock)rows.push((a.variants.magic==='anya'?'Semente de Anya · cura ou barreira':'Semente de Senya · magia ofensiva')+' · '+Math.ceil(a.confluence.until-a.clock)+' s');
         return rows;
@@ -3987,8 +4168,6 @@
       case 'mine':return ['Picareta grau '+a.pick+' · '+(a.pick>=6?'Um golpe a menos em veios intactos de três golpes ou mais.':'Um grau abaixo permite retirar uma pedra por veio a cada incursão, sem gastar o minério.')];
       case 'ascent':case 'descent':{
         const rows=['Andar '+a.floor+' · '+a.checkpoints.length+' marcos descobertos.'];
-        if(a.floor===74&&area==='descent'||a.floor===75)
-          rows.push('Dois focos protegem o rei. Quebre-os com golpes pesados, dispare dos dois lados ou apare a investida. Focar permite que o aliado rompa um foco. Ataque durante a abertura de 3 s.');
         return rows;
       }
       case 'shrine':return ['Ato '+a.chapter+' · '+(a.fragments.map(id=>names[id]).join(' / ')||'Fonte adormecida'),a.ending?endings[a.ending][1]:'Fragmentos guardados: '+(a.carried.map(id=>names[id]).join(', ')||'nenhum')];
@@ -4122,10 +4301,20 @@
     const atTarget=d.damage>0||id==='skill_ranged_marked_prey'||id==='skill_survival_isca_improvisada';
     const payloadFamily=used?.includes('fire')?'fire':used?.includes('frost')?'ice':used?.includes('shock')?'storm':used?.includes('toxic')?'venom':'earth';
     const previous=release&&effects(s).findLast(event=>event.kind==='magic'&&event.art===id);
-    const aimPoint=d.pulses>1?cloudAim(s,id,d):atTarget?(singleArrow&&e?e:paths?.ends[0]||e||freeAim(s,reach)):s;
+    const offensiveSpell=d.damage>0&&(D.spells[id]||id.startsWith('skill_magic_'));
+    const object=offensiveSpell&&!e&&!(d.pulses>1)&&d.shape===0?breakableInSwing(caster,reach,true):null;
+    const aimPoint=d.pulses>1?cloudAim(s,id,d):atTarget?(singleArrow&&e?e:paths?.ends[0]||e||object||freeAim(s,reach)):s;
     const castEvent=previous||effect(s,'magic',s,aimPoint,{art:id,element:d.status||'',form:d.shape,projectiles:d.projectiles||1,charge,fromDraw:!!d.maxCharge,flightSpeed,payloadFamily,radiusPx:radius*1280,reachPx:reach*1280,contacts:paths?.fan?paths.ends.slice():atTarget&&e?[{x:e.x,y:e.y}]:[]});
     if(plan===a.pendingSpell)return d.name+(atTarget&&!e?' · sem contato':' · conjurando');
     commitConfluence(s,d,plan);
+    if(offensiveSpell&&s.scene==='cave'){
+      const center=d.shape===2&&!(d.pulses>1)?caster:aimPoint;
+      breakByPower(s,caster,center,(cone?reach:radius)*1280,cone);
+    }
+    if(d.reaction){
+      reactions.activate(a,d);
+      return d.name+' · '+d.description;
+    }
     if(d.offensiveElement)a.lastOffensiveElement=d.offensiveElement;
     if(release)castEvent.contacts=e?[{x:e.x,y:e.y}]:[];
     const support=supportSpellOutput(id,d,plan.seedRank);
@@ -4209,7 +4398,9 @@
       const center=blast&&{x:e.x,y:e.y};
       const neighbors=blast&&living(s).filter(o=>o!==e&&!neutral(s,o)&&
         dist(center,o)*1280<=blast.radius+1e-7&&sight(s,center,o)&&sight(s,caster,o));
+      const hpBefore=e.hp;
       let result=hit(s,e,directPower,element,!!magical,id,s,impactDelay,ammo,true,seedCrit[offensive],spellCrit);
+      if(d.drain&&e.hp<hpBefore&&s.hp>0)healPlayer(s,(hpBefore-Math.max(0,e.hp))*d.drain);
       if(blast){
         castEvent.blastPx=blast.radius;
         for(const foe of neighbors){
@@ -4289,7 +4480,7 @@
   }
 
   const groups = {
-    light:'battle',heavy:'battle',charge:'battle',release:'battle',block:'battle',dodge:'battle',magic:'battle',breathe:'battle',slot:'battle',
+    light:'battle',heavy:'battle',charge:'battle',release:'battle',block:'battle',dash:'battle',dodge:'battle',magic:'battle',breathe:'battle',slot:'battle',
     mine:'mine',trap:'mine',caveChest:'mine',up:'ascent',down:'descent',surface:'ascent',check:'ascent',
     recover:'corpse',tear:'corpse',respawn:'corpse',integrate:'shrine',respec:'shrine',refund:'shrine',water:'shrine',bottle:'shrine',aftermath:'shrine',
     purify:'shrine',purifyPlus:'shrine',recoverPaid:'shrine',ending:'shrine',confirmEnding:'shrine',cancel:'shrine',ithryndor:'shrine',
@@ -4345,7 +4536,7 @@
   function act(s,id) {
     if(typeof id!=='string'||!id.startsWith('av:'))return null;
     init(s);const a=s.adv,[,cmd,arg]=id.split(':');
-    if(['charge','light','heavy','slot','cast','magic','block','breathe'].includes(cmd)&&globalThis.Mochila?.pendingUse?.(s))return 'Consumindo item. Esquive para cancelar.';
+    if(['charge','light','heavy','slot','cast','magic','block','breathe','dash'].includes(cmd)&&globalThis.Mochila?.pendingUse?.(s))return 'Consumindo item. Esquive para cancelar.';
     if(cmd==='grim'){
       const parts=id.split(':');
       if(parts.length!==4||!/^([012])$/.test(parts[3]))return 'Treino indisponível.';
@@ -4373,23 +4564,16 @@
       if(!D.skills[key]||!entries(D.nodes).some(([node,d])=>d.action===key&&a.ranks[node]>0))return 'Treine esta habilidade primeiro.';
       return bindSlot(a,index,key);
     }
-    if(cmd==='smash'||cmd==='inspect'){
+    if(cmd==='smash')return 'Ponto indisponível.';
+    if(cmd==='inspect'){
       if(s.scene!=='cave'||a.dead)return 'Ação indisponível.';
-      const f=floorState(s),lich=f.enemies.find(e=>e.hp&&e.soulVessel?.id===arg&&!e.deathWardUsed);
-      const site=lich?.soulVessel||f.sites.find(p=>p.id===arg);
-      if(!site||(cmd==='smash'?site.kind!=='breakable':!['vista','trace'].includes(site.kind)))return 'Ponto indisponível.';
+      const site=floorState(s).sites.find(p=>p.id===arg);
+      if(!site||!['vista','trace'].includes(site.kind))return 'Ponto indisponível.';
       if(Math.hypot((site.x-s.x)*caveWidth,(site.y-s.y)*caveHeight)>68)return 'Aproxime-se para interagir.';
-      if(lich&&!sight(s,s,site))return 'Aproxime-se pelo lado livre do filactério.';
-      const band=bandFor(a.floor),def=globalThis.BiomasCaverna?.catalog?.[band];
-      if(cmd==='inspect'){
-        site.seen=true;
-        if(site.kind==='trace')return (def?.traces?.[site.variant]||['Vestígio',bands[band][1]]).join(' · ');
-        return (def?.vista||'Marco da caverna')+' · '+(def?.description||bands[band][1]);
-      }
-      if(!site.hp)return 'Restam apenas fragmentos.';
-      if(s.energy<2)return 'Descanse para recuperar o vigor.';
-      s.energy-=2;
-      return damageBreakable(s,site);
+      const band=currentBand(a),def=globalThis.BiomasCaverna?.catalog?.[band];
+      site.seen=true;
+      if(site.kind==='trace')return (def?.traces?.[site.variant]||['Vestígio',bands[band][1]]).join(' · ');
+      return (def?.vista||'Marco da caverna')+' · '+(def?.description||bands[band][1]);
     }
     if(cmd==='target'){
       const e=s.scene==='cave'&&living(s).find(e=>e.id===arg);if(!e||a.dead||neutral(s,e))return 'Alvo indisponível.';
@@ -4405,9 +4589,13 @@
       return row?.disabled||'Ação indisponível neste momento.';
     }
     switch(cmd){
-      case 'charge':a.charge={start:a.clock};return 'Ataque em preparação.';
+      case 'charge':chains.delete(a);a.charge={start:a.clock};return 'Ataque em preparação.';
       case 'release':case 'light':case 'heavy':{
-        const atk=strike(s),{range,intact,ranged,damage}=atk,target=contact(s,range),heavy=cmd!=='light';
+        const atk=strike(s),{intact,ranged,damage}=atk,heavy=cmd!=='light';
+        const baseRecovery=heavy?atk.heavyRecovery:atk.lightRecovery;
+        const combo=advanceCombo(s,cmd,baseRecovery);
+        const bonus=combo.finisher?D.combos[weaponFamily(atk.id)]:null;
+        const range=atk.range*(bonus?.reach||1),target=contact(s,range);
         const object=breakableInSwing(s,range,ranged);
         const hitObject=object&&(!target||dist(s,object)<dist(s,target));
         const e=hitObject?null:target;
@@ -4415,31 +4603,46 @@
         const fraction=num(heldSeconds,0,1);a.charge=null;
         const stamina=atk.energy+(cmd==='release'?5:heavy?3:0);
         s.energy-=stamina;
-        const recovery=heavy?atk.heavyRecovery:atk.lightRecovery;
+        const recovery=baseRecovery*(bonus?.recovery||1);
         a.cooldowns.weapon=a.clock+recovery;
         a.attackStepUntil=Math.max(a.attackStepUntil||0,a.clock+(heavy?.40:ranged&&e?.markedUntil>a.clock?build.archery.lightStep:.22));
         wearStrike(s);
-        const scale=heavy?atk.heavyScale+fraction*1.25:1;
+        const reply=!heavy&&reactionReady(s);
+        if(reply)dodgeWindows.delete(a);
+        const scale=(heavy?atk.heavyScale+fraction*1.25:reply?1.25:1)*(bonus?.damage||1);
         const ammo=ranged?arrow(s):null;
         if(ranged){spendArrows(s,ammo,1);a.kiteUntil=a.clock+2;}
         const status=(ranged&&arrowStatus(s,ammo))||(heavy?'stun':'');
         const held=intact?a.right:'unarmed',gear=upgrade(a,held);
-        const ev=effect(s,heavy?'heavy':'light',s,hitObject?object:e||freeAim(s,range),{art:held,recovery,charge:fraction,fromDraw:cmd==='release',flightSpeed:ranged?arrowFlight(s):1,element:gear.element,echo:gear.runes.includes('echo')});
-        prepareSwing(s,ev,{held,heavy,heldSeconds,ammo,ranged,status,intact,damage,scale,range,
+        const ev=effect(s,heavy?'heavy':'light',s,hitObject?object:e||freeAim(s,range),{...combo,art:held,recovery,charge:fraction,fromDraw:cmd==='release',flightSpeed:(ranged?arrowFlight(s):1)*(bonus?.flight||1),element:gear.element,echo:gear.runes.includes('echo')});
+        prepareSwing(s,ev,{held,heavy,heldSeconds,ammo,ranged,status,intact,damage,scale,range,bonus,
           wound:heavy?modifier(s,'RelicCritWindowExtendSeconds'):0});
         return !e&&!hitObject?'Golpe no ar.':'';
       }
       case 'block':{
+        interruptAttack(a);
         if(!guardActive(s)&&(a.guardRearmAt||0)<=a.clock+1e-8&&(!a.guard||a.clock-a.guard>=.4-1e-8))a.perfectGuardUntil=a.clock+.15;
         a.guard=a.clock+2;s.energy-=1;effect(s,'block',s);return 'Guarda erguida.';
       }
+      case 'dash':{
+        const from={x:s.x,y:s.y};
+        dodgeOnFloor(s,direction(s),Math.min(36,dodgeDistance(s)*.65));
+        if(s.x===from.x&&s.y===from.y)return 'Caminho bloqueado.';
+        s.energy-=4;a.cooldowns.dash=a.clock+1;
+        const trap=stepTrap(s,from);
+        effect(s,'dodge',from,s,{actor:'player',freeDash:true});
+        return trap||'Impulso frontal.';
+      }
       case 'dodge':{
+        interruptAttack(a);
         globalThis.Mochila?.cancelUse?.(s);
         const from={x:s.x,y:s.y},axis=direction(s);
         const distance=dodgeDistance(s),cost=dodgeCost(s);
-        dodgeOnFloor(s,axis,distance);
+        dodgeOnFloor(s,axis,distance,destructibles(s));
+        if(a.dead)return 'Você caiu nos destroços.';
         if(s.scene==='cave'&&!a.festivalMatch)
           a.fadigaEsquiva={ate:a.clock+2,andar:a.floor,run:a.run,acumulos:Math.min(2,sequenciaEsquiva(a)+1)};
+        dodgeWindows.set(a,{start:a.clock,key:lunarEncounterKey(s),from});
         s.energy-=cost;a.grace=Math.max(a.grace||0,a.clock+.35);a.cooldowns.dodge=a.clock+dodgeRecovery(s);
         const triggered=stepTrap(s,from);
         effect(s,'dodge',from,s,{actor:'player'});return triggered?'Esquiva. '+triggered:'Esquiva.';
@@ -4643,7 +4846,9 @@
     if(!presetArea(id)&&!biomePreviews.has(id))return false;delete s.adv;init(s);const a=s.adv;
     s.hp=s.energy=s.mana=100;
     if(biomePreviews.has(id)){
-      go(s,biomePreviews.get(id));
+      const depth=biomePreviews.get(id),key=a.run+'-'+depth;
+      a.visited[key]=buildFloor(s,depth,key,bandFor(depth));
+      go(s,depth);
       const f=floorState(s),spot=f.sites.find(p=>p.kind==='vista');
       s.x=spot.x;s.y=spot.y+.037/caveFloor.escala;a.grace=a.clock+6;return true;
     }
@@ -4721,7 +4926,7 @@
   const spellCost=(s,id)=>D.spells[id]?{mana:powerMana(s,id,D.spells[id]),cooldown:D.spells[id].cd||1}:null;
   const grimApi={passive,direction,usable,reinforced,weaponDamage,strike,powerMana,buffDuration,staminaCost,modifier,arrow,arrowCount,spendArrows,
     chargeItem,itemName,durabilityMax,limits,dodgeOnFloor,effect,visual,healPlayer,grantBlessing,
-    sight,hit,hitPosture,resistStatus,reveal,moveOnFloor,w:caveWidth,h:caveHeight,
+    sight,hit,hitPosture,resistStatus,reveal,moveOnFloor,breakByPower,w:caveWidth,h:caveHeight,
     distance:(p,q)=>dist(p,q)*1280,
     foes:s=>living(s).filter(e=>!neutral(s,e)&&!e.hidden&&!e.reassembleAt),
     aim(s,range){
@@ -4730,7 +4935,7 @@
       const chosen=candidates.find(e=>e.id===s.adv.target);
       if(chosen)return chosen;
       const forward=candidates.filter(e=>((e.x-s.x)*caveWidth*dir.x+(e.y-s.y)*caveHeight*dir.y)>=dist(s,e)*1280*.52);
-      return forward.sort((a,b)=>dist(s,a)-dist(s,b))[0]||freeAim(s,range/1280);
+      return forward.sort((a,b)=>dist(s,a)-dist(s,b))[0]||breakableInSwing(s,range/1280,true)||freeAim(s,range/1280);
     }
   };
   // Pés no lado transitável da soleira. A praça de Kanthor não é a fonte rural de Anya.
@@ -4742,6 +4947,7 @@
     anya:['farm',255/1500,460/1000,'down']
   };
   function land(s,destination){
+    if(s.adv)delete s.adv.reactions;
     const [scene,x,y,facing]=arrivals[destination];
     Object.assign(s,{scene,x,y,house:null});
     const v=s.village;
@@ -4752,9 +4958,9 @@
     }
     return {x,y,facing};
   }
-  const api={land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
-    companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:floor=>bands[bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
-  Object.assign(api,{integrity,equipmentWarning,durabilityMax});
+  const api={guardianFocus,land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
+    companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:(floor,a)=>bands[a?.visited?.[a.run+'-'+floor]?.biomeBand??bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
+  Object.assign(api,{integrity,equipmentWarning,durabilityMax,reactionReady,comboInfo});
   api.aimable=grimApi.foes;
   api.aimLanding=(s,axis,range)=>{
     const probe={...s};dodgeOnFloor(probe,axis,range);

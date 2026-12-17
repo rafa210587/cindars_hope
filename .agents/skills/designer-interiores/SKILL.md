@@ -22,3 +22,9 @@ description: Organize ou audite a posição de móveis e objetos, circulação, 
 - Centralize geometria, desenho, suporte e alvo na mesma definição. Confira que o caminho vai da entrada a cada serviço, cadeira e móvel utilizável e volta. Preserve fechaduras e limites privados. Teste sentar, levantar, dormir, abrir, guardar e recarregar onde se aplicam.
 - No protótipo confira Mundo.interiorGeo, InterioresUrbanos, MoveisCidade e OficinaInteriores. Compare a prévia com o jogo. Inspecione capturas por cômodo, de dia e à noite quando houver ocupantes. Corte de câmera exige outra captura. Registre endereço, sala, problema, ajuste, evidência e pendências. Conte IDs únicos. Separe validação de rota, inspeção visual e playtest.
 - Reprove forno diante de porta, cadeira de costas para a mesa, livros no tapete, cuba isolada e qualquer ponto de uso inacessível. Repita a conferência após corrigir.
+
+## Encaixe das camadas na câmera
+- Para cada parede, marque quadros, janelas, estandartes, nichos, luminárias e prateleiras. Projete a silhueta final do mobiliário sobre essa parede com a escala da câmera. Reserve também o espaço das portas abertas.
+- Reprove qualquer móvel que encubra a imagem de um quadro, uma segunda garrafeira, um nicho, uma janela ou um letreiro. Desloque a decoração para um trecho livre ou retire a duplicata. Confira as camadas combinadas depois de carregar as folhas definitivas.
+- Em espaços coletivos determine o foco da sala e dimensione as fileiras pelo corpo dos moradores. No templo os assentos devem olhar para o altar, com o verso dos encostos visível da entrada. Preserve os corredores laterais e central e teste o acesso com o personagem.
+- Mostre o resultado da câmera de jogo e confira oclusão em movimento. Nos dormitórios confira rosto no travesseiro, pés sob a colcha, tapetes sem recorte e ausência de raios de sol à noite.

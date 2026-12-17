@@ -7,7 +7,8 @@ const {revisit,source}=require('./artifice-r22.cjs'),{prepare}=require('./duelos
 const id='enemy_gravedelver_artificer_lord';
 function setup(hp,distance){
   const clean=revisit(source,E,A),state=prepare(JSON.stringify(clean),60,id,0,'parado',E,A,P,distance);
-  state.e.hp=hp;state.e.next=state.s.adv.clock;state.e.phase=hp<=159?3:hp<=318?2:1;
+  // Preserva a fração de vida do encontro original de 483 PV em cada fase.
+  state.e.hp=Math.round(state.e.maxHp*hp/483);state.e.next=state.s.adv.clock;state.e.phase=hp<=159?3:hp<=318?2:1;
   return state;
 }
 function advance(s,seconds){for(let i=0;i<Math.ceil(seconds/.025);i++)A.tick(s,.025);}
@@ -20,7 +21,8 @@ test('a exo-armadura da fase dois absorve o dobro de dano de postura na mesma pa
   const costs=[483,290].map(hp=>{
     const {s,e}=setup(hp,22);const a=s.adv;
     a.right='weapon_sword_iron';a.durability[a.right]=100;a.cooldowns.weapon=0;e.posture=180;e.postureHit=a.clock;
-    ateImpacto(s,'av:light');assert.ok(e.hp<hp);return 180-e.posture;
+    const before=e.hp;
+    ateImpacto(s,'av:heavy');assert.ok(e.hp<before);return 180-e.posture;
   });
   assert.ok(costs[1]>0);assert.equal(costs[0],2*costs[1]);
 });

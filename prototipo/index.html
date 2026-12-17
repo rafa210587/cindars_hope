@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#151d19">
   <title>Cindar’s Hope · Vaalara</title>
   <script defer src="redesenho-criaturas.js"></script>
+  <script defer src="magia-reacao.js"></script>
 <script defer src="bestia-frente.js"></script>
 <script defer src="bestia-norte.js"></script>
 <script defer src="movimento-arcanos.js"></script>
@@ -23,7 +24,7 @@
   <script defer src="idioma-catalogo.js"></script><script defer src="idioma.js"></script>
   <script defer src="itens-vaalara.js?v20=1"></script>
   <script defer src="procedencia.js"></script><script defer src="bau-pilhas.js"></script>
-  <script defer src="oficio-visual.js"></script><script defer src="magias-visuais.js?v=magias2"></script><script defer src="golpes-corporais.js?dash=1"></script><script defer src="aldeia-dados.js"></script><script defer src="rotinas-cidade.js?v=presenca1"></script><script defer src="piloto-catalogo.js"></script><script defer src="equipamento-jogo.js"></script><script defer src="aventura-dados.js?v=safra2&folego=1"></script>
+  <script defer src="oficio-visual.js"></script><script defer src="magias-visuais.js?v=magias2"></script><script defer src="golpes-corporais.js?dash=1"></script><script defer src="aldeia-dados.js"></script><script defer src="rotinas-cidade.js?v=presenca4"></script><script defer src="piloto-catalogo.js"></script><script defer src="equipamento-jogo.js"></script><script defer src="aventura-dados.js?v=safra2&folego=1"></script>
   <script defer src="grimorio-dados.js"></script><script defer src="grimorio.js?v=magias2"></script><script defer src="grimorio-efeitos.js?v=magias2"></script>
   <script defer src="mercador-caverna.js?andar=2"></script><script defer src="interiores-programa.js"></script><script defer src="grupo-campanha.js?porte=2"></script><script defer src="demanda-rural.js?v=ano1&v20=1"></script><script defer src="ciclo-lunar.js?v=ano1&v20=1"></script><script defer src="aldeia.js?v=ano1&v20=1&trato=2&cabana=2&fogao=1&nyx=1"></script><script defer src="galerias-fungicas.js"></script><script defer src="galerias-gelo.js?mina=2"></script><script defer src="galerias-profundas.js"></script><script defer src="biomas-caverna.js?mina=3&revisao=1"></script><script defer src="encontros-caverna.js"></script><script defer src="populacao-caverna.js"></script><script defer src="piso-caverna.js"></script><script defer src="escala-criaturas.js"></script><script defer src="criaturas-fichas.js"></script><script defer src="criaturas-lotes-iso.js"></script><script defer src="criaturas-isometricas.js"></script><script defer src="criaturas-animadas.js?v=fauna3"></script><script defer src="matrizes-inimigos.js"></script><script defer src="taticas-inimigos.js?pressao=4&revisao=1"></script><script defer src="aventura.js?v=vaalara6&mina=2&revisao=1"></script>
   <script defer src="mochila.js"></script><script defer src="marcas.js"></script><script defer src="estado.js?v=ano1&trato=2&cabana=2&fogao=1"></script><script defer src="mundo-dados.js"></script><script defer src="moveis-vale.js?v=3&salas=10&vistas=1"></script>
@@ -39,7 +40,7 @@
   <script defer src="oficina-bairros.js?giro=1&salas=10"></script><script defer src="projecao-interiores.js?vila=panela3&vistas=1"></script><script defer src="moveis-cidade.js?vila=panela3&casa=3&moveis=3"></script><script defer src="exclusivos-oficios.js?salas=10&vistas=1"></script><script defer src="exclusivos-servicos.js?salas=10&vistas=1"></script><script defer src="exclusivos-moradias.js?salas=10&vistas=1"></script><script defer src="acervo-cidade.js?salas=10"></script><script defer src="giro-atlas.js"></script><script defer src="giro-pecas.js"></script><script defer src="pecas-interiores.js?salas=10&vistas=1"></script><script defer src="oficina-interiores.js?casa=3&moveis=3&salas=10"></script>
   <script defer src="poco-lampioes.js?revisao=1"></script><script defer src="fonte-kanthor.js?v=balanca&vila=panela3"></script><script defer src="salao-estalagem.js?vila=panela3&salas=10"></script><script defer src="interiores-jogo.js?vila=panela3&casa=3&moveis=3&salas=10&vistas=1"></script>
   <script defer src="caminho-quartos.js"></script><script defer src="caminho-ruas.js?vila=panela3"></script>
-  <script defer src="percurso-noturno.js?portas=1"></script><script defer src="atmosfera-rural.js?v=estacoes2"></script><script defer src="vigias-cidade.js"></script><script defer src="mundo.js?vale=leve3&pressao=4&interiores=2&v=moradores4&mina=3&v20=1&revisao=1&vila=panela3&cabana=2&acabamento=1&fogao=1&nyx=1&sono=1&casa=3&moveis=3&salas=10&vistas=1"></script><script defer src="retratos.js"></script><script defer src="retratos-feicoes.js"></script>
+  <script defer src="percurso-noturno.js?portas=1"></script><script defer src="atmosfera-rural.js?v=estacoes2"></script><script defer src="vigias-cidade.js"></script><script defer src="engine/grade.js"></script><script defer src="mundo.js?vale=leve3&pressao=4&interiores=2&v=moradores4&mina=3&v20=1&revisao=1&vila=panela3&cabana=2&acabamento=1&fogao=1&nyx=1&sono=1&casa=3&moveis=3&salas=10&vistas=1"></script><script defer src="retratos.js"></script><script defer src="retratos-feicoes.js"></script>
   <link rel="stylesheet" href="controles-campanha.css?mina=3">
   <script defer src="grimorio-icones.js"></script>
   <script defer src="foco-controle.js"></script>
@@ -86,6 +87,7 @@
       <div class="world-foot"><div class="vitals glass">
         <div class="hero-title"><strong id="rank"></strong><span id="hero-class"></span><span id="hero-points"></span></div>
         <div id="meters"></div>
+        <div id="comboHud" hidden></div>
         <div class="hero-growth"><progress id="hero-xp" max="100" aria-label="XP"></progress><span id="xp-now"></span><span id="xp-left"></span></div>
         <small id="hero-test" hidden>Cópia de teste</small><small id="saveWarning" role="alert" hidden></small></div><div id="quickHud" class="glass" hidden></div>
       <button id="interact" class="glass"><kbd>E</kbd><span id="near">Interagir</span></button></div>

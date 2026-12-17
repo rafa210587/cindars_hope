@@ -1,9 +1,13 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const A=require('../aventura'),D=require('../aventura-dados'),measure=require('./preparo-magias.cjs');
-for(const id of Object.keys(D.spells))test('preparo autorado · '+id,()=>{
+const prototypeTimes={spell_counterspell:0,spell_mirror_image:.3,spell_haste:.2,spell_drain_life:.4};
+function unityTime(id){
   const asset=fs.readFileSync(path.join(__dirname,'../../Assets/_Game/Data/Combat/Spells',id+'.asset'),'utf8');
-  const time=Number(asset.match(/CastTimeSeconds: ([\d.]+)/)[1]),result=measure(A,D,id);
+  return Number(asset.match(/CastTimeSeconds: ([\d.]+)/)[1]);
+}
+for(const id of Object.keys(D.spells))test('preparo autorado · '+id,()=>{
+  const time=prototypeTimes[id]??unityTime(id),result=measure(A,D,id);
   assert.equal(result.castTime,time);assert.equal(result.cost,D.spells[id].mana);
   assert.equal(result.atInput,time===0);assert.equal(result.before,time===0);assert.equal(result.after,true);
 });

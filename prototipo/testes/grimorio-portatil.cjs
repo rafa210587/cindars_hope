@@ -66,11 +66,16 @@ function advancePreview(){
 `;
 let html=read('grimorio.html').replace('</style>',css+'</style>').replace('<small id="kind">',controls+'<small id="kind">')
  .replace('↑ Voltar à árvore','Ver árvore').replace('Os números à esquerda','Ative “Ver todas” e “8 direções” juntos para assistir a cada técnica de todos os ângulos. Os números à esquerda');
+html=html.replace(/url\((arte\/[\w-]+\.(webp|svg))\)/g,(_,file,ext)=>{
+ const mime=ext==='svg'?'image/svg+xml':'image/webp';
+ return 'url(data:'+mime+';base64,'+fs.readFileSync(path.join(root,file),'base64')+')';
+});
 html=html.replace(/<script src="([^"]+)"><\/script>/g,(_,file)=>{
+ file=file.split('?')[0];
  let js=read(file);
  if(file==='grimorio-painel.js')js=js
    .replace("window.addEventListener('resize',graph)",()=>events+"\nwindow.addEventListener('resize',graph)")
-   .replace('compare(Math.max(1,r[n]));',`compare(rank);turns=0;$('pick').value=position();$('readout').textContent='Animação '+(position()+1)+' de 120 · Prévia livre';`)
+   .replace('compare(live?r[n]+1:Math.max(1,r[n]));',`compare(rank);turns=0;$('pick').value=position();$('readout').textContent='Animação '+(position()+1)+' de 120 · Prévia livre';`)
    .replace("age=(age+Math.min(65,now-(last||now))*speed)%duration();","age+=Math.min(65,now-(last||now))*speed;if(age>=duration()){age%=duration();advancePreview()}")
    .replace("if(innerWidth<=800)$('preview').scrollIntoView({block:'nearest'})","if(innerWidth<=800)$('preview').scrollIntoView()")
    .replace("let rank=1;", "let rank=2;");

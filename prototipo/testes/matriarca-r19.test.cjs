@@ -72,7 +72,8 @@ test('novos minichefes escalam pelo andar e os dois gêmeos repartem o teto do m
   for(const [id,d] of Object.entries(D.enemies).filter(([,d])=>d.mini)){
     const {a,e}=arena(id),depth=a.floor,previous=Math.max(10,Math.floor((depth-1)/10)*10);
     const cap=(49+(previous-10)*(830-49)/90)/(id==='enemy_gravelborn_twins'?2:1);
-    assert.equal(e.maxHp,Math.round(Math.min(d.hp+(depth-1)*(.9+.006*(depth-1)),cap)),id);
+    const base=Math.round(Math.min(d.hp+(depth-1)*(.9+.006*(depth-1)),cap));
+    assert.equal(e.maxHp,Math.round(Math.round(base*1.15)*1.10),id);
   }
   const {s,e}=arena();e.hp=11;e.maxHp=95;const old=reload(s);assert.equal(old.e.hp,11);assert.equal(old.e.maxHp,95);
 });

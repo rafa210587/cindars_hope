@@ -24,6 +24,44 @@ function recorder(){
   return {ctx,strokes,balanced(){assert.equal(depth,0)}};
 }
 
+test('a descarga não muda entre quadros da mesma fase e termina sem anéis',()=>{
+  function frame(age){
+    const r=recorder();
+    fx.discharge(r.ctx,11,66,158,24,age,3,true);
+    r.balanced();
+    assert.ok(!r.strokes.some(([op])=>op==='ellipse'));
+    return r.strokes;
+  }
+  assert.deepEqual(frame(-1),[]);
+  assert.ok(frame(25).length>frame(100).length);
+  assert.deepEqual(frame(25),frame(25));
+  assert.notDeepEqual(frame(25),frame(133));
+  assert.deepEqual(frame(385),[]);
+});
+test('o segundo elo só aparece após o primeiro e não repete a descarga no conjurador',()=>{
+  const ev={kind:'grimPulse',code:'chain',art:G.catalog.M10.action,step:1,x:.5,y:.5,tx:.55,ty:.5,rank:2};
+  const r=recorder();
+  fx.draw(r.ctx,ev,0,3072,2048);assert.equal(r.strokes.length,0);
+  fx.draw(r.ctx,ev,60,3072,2048);
+  assert.ok(r.strokes.some(([op,,x,y])=>op==='fillRect'&&Math.abs(x-1536)<4&&Math.abs(y-1006)<4));
+  r.balanced();
+});
+test('Bola de Fogo espalha chamas para os dois lados e dissipa as brasas',()=>{
+  const frame=(age,radius=54)=>{
+    const r=recorder();
+    fx.draw(r.ctx,{kind:'grimPulse',art:G.catalog.M05.action,scene:'cave',
+      x:.4,y:.5,tx:.5,ty:.5,rank:2,radius},age,3072,2048);
+    r.balanced();
+    return r.strokes.map(([,ink,x])=>x-1536);
+  };
+  const spread=frame(270);
+  assert.ok(Math.min(...spread)<-38&&Math.max(...spread)>38);
+  assert.ok(Math.max(...spread)>Math.max(...frame(270,38))+8);
+  assert.ok(Math.max(...spread)>Math.max(...frame(0)));
+  assert.ok(frame(650).length>0);
+  assert.deepEqual(frame(900),[]);
+});
+
 test('Fagulha Ígnea usa o mesmo rastro e explosão da prévia',()=>{
   const ev={art:G.catalog.M01.action,x:.5,y:.5,tx:.5625,ty:.5,rank:1,scene:'cave'};
   for(const [kind,age,time] of [['grim',160,.89],['grimPulse',120,1.27]]){
@@ -33,6 +71,24 @@ test('Fagulha Ígnea usa o mesmo rastro e explosão da prévia',()=>{
     assert.ok(preview.strokes.length>10);
     assert.deepEqual(world.strokes,preview.strokes);
     preview.balanced();world.balanced();
+  }
+});
+
+test('Passagem de Cinza mantém brasas entre a partida e a chegada após o pulso',()=>{
+  for(let dir=0;dir<8;dir++){
+    const {s,d}=setup('M16',2,dir);
+    const from={x:s.x,y:s.y};
+    assert.equal(A.act(s,'av:slot:0'),d.name);
+    for(let i=0;i<5;i++)A.tick(s,.1);
+    const ev=A.effects(s).find(e=>e.kind==='grimPulse'&&e.art===d.action);
+    assert.deepEqual(ev.departure,from);
+    const r=recorder();
+    fx.draw(r.ctx,ev,180,3072,2048);
+    const dx=(ev.x-from.x)*3072,dy=(ev.y-from.y)*2048;
+    assert.ok(Math.hypot(dx,dy)>50);
+    assert.ok(r.strokes.some(([op,,x,y])=>op==='fillRect'&&
+      Math.hypot(x-from.x*3072-dx*.43,y-from.y*2048-dy*.43+15)<16));
+    r.balanced();
   }
 });
 

@@ -2,6 +2,9 @@
 body.usando-pad :focus{outline:3px solid #ffcf77!important;outline-offset:-3px}
 .cinto,.roda-itens,.pad-hint{position:absolute;z-index:6;user-select:none;touch-action:none}
 .cinto{display:flex;gap:6px;bottom:16px;left:50%;transform:translateX(-50%);opacity:var(--control-opacity)}
+@media(max-width:620px) and (pointer:fine){
+ #game .cinto{left:auto;right:12px;bottom:76px;transform:none}
+}
 .troca-maos{display:none}
 @media(any-pointer:coarse){
  .troca-maos{display:block;order:1;min-width:46px;min-height:46px;padding:3px;border:2px solid #bdab7e;border-radius:12px;background:#213936;color:#ffedc7;font:bold 13px Georgia,serif;touch-action:manipulation}

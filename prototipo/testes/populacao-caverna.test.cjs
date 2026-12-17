@@ -7,7 +7,7 @@ function gerar(andar,seed){
   return {s,f:s.adv.visited['1-'+andar]};
 }
 test('a população segue uma única curva de profundidade, inclusive nos andares finais',()=>{
-  assert.equal(regras.orcamento(1),32);assert.equal(regras.orcamento(101),68);
+  assert.equal(regras.orcamento(1),54);assert.equal(regras.orcamento(101),116);
   for(let d=2;d<=101;d++)assert.ok([0,1].includes(regras.orcamento(d)-regras.orcamento(d-1)));
 });
 test('orçamento inicial inclui todos os guardiões e preserva layouts históricos',()=>{
@@ -24,6 +24,18 @@ test('orçamento inicial inclui todos os guardiões e preserva layouts históric
     assert.ok(f.enemies.every(e=>e.level===andar));
     if(andar===101)assert.equal(f.enemies.filter(e=>e.sealed).length,2);
   }
+});
+test('força dos bandos respeita a introdução e o minichefe mantém os PV da revisita',()=>{
+  const early=gerar(5,713).f.enemies.filter(e=>e.pack);
+  assert.ok(early.length>0&&early.every(e=>e.packPower===undefined));
+  const {s,f}=gerar(81,713);
+  const orc=f.enemies.find(e=>e.type==='enemy_orc_warlord');
+  assert.equal(orc.maxHp,829);
+  assert.equal(orc.packPower,undefined);
+  orc.hp=301;
+  const saved=JSON.parse(JSON.stringify(s));av.view(saved);
+  const same=saved.adv.visited['1-81'].enemies.find(e=>e.id===orc.id);
+  assert.deepEqual([same.hp,same.maxHp],[301,829]);
 });
 test('uma revisita respeita os inimigos e o progresso de snapshot antigo',()=>{
   const {s,f}=gerar(99,12);
@@ -49,7 +61,9 @@ test('a mesma espécie cresce com o andar e conserva seus PV quando o jogador so
   const mesmo=av.view(retomada).enemies.find(e=>e.id===baixo.id);
   assert.deepEqual([mesmo.level,mesmo.maxHp,mesmo.hp],[1,hp,hp-1]);
 });
-test('ninhadas homogêneas nascem juntas e deixam uma minoria de solitários',()=>{
+test('enxames, patrulhas mistas e solitários respeitam o perfil e nascem próximos',()=>{
+  const rule=require('../encontros-caverna'),catalog=require('../aventura-dados').enemies;
+  let mixed=0,swarm=0;
   const distance=(a,b)=>Math.hypot((a.x-b.x)*3072,(a.y-b.y)*2048);
   let nearby=0,tagged=0;
   for(const d of [1,11,26,41,56,71,86,100,101])for(const seed of [45,713]){
@@ -58,13 +72,26 @@ test('ninhadas homogêneas nascem juntas e deixam uma minoria de solitários',()
     assert.ok(fraction>=.10&&fraction<=.22);
     for(const route of f.terrain.mine.encounter.packs){
       const members=common.filter(e=>e.pack===route.id);
-      assert.ok(members.length>=3&&members.length<=6);
-      assert.equal(new Set(members.map(e=>e.type)).size,1);
+      assert.ok(members.length>=2&&members.length<=17);
+      const types=new Set(members.map(e=>e.type));
+      if(types.size>1){
+        mixed++;
+        assert.ok(rule.formations.some(row=>Object.keys(row).length===types.size&&Object.entries(row).every(([id,[min,max]])=>{
+          const n=members.filter(e=>e.type==='enemy_'+id).length;
+          return n>=min&&n<=max;
+        })));
+      }else{
+        const habit=rule.habit(members[0].type,catalog);
+        assert.notEqual(habit,'solo');
+        if(habit==='pair')assert.equal(members.length,2);
+        if(habit==='swarm'&&members.length>6)swarm++;
+      }
       tagged+=members.length;
       for(const e of members)if(members.some(g=>g!==e&&distance(g,e)<190&&av.sight(s,e,g)))nearby++;
     }
   }
   assert.ok(nearby/tagged>.93,'os irmãos devem nascer próximos e no mesmo lado do paredão');
+  assert.ok(mixed>0&&swarm>0);
 });
 test('patrulha percorre a toca em grupo antes do combate e continua igual após recarregar',()=>{
   const {s,f}=gerar(1,713),piso=require('../piso-caverna.js');
@@ -99,7 +126,7 @@ test('vigias defendem o baú com visão e os encontros respeitam a geometria do 
       assert.ok(guard&&guard.hp>0&&!guard.sealed&&distance(guard,chest)<=256&&av.sight(s,guard,chest));
       vigias++;
     }
-    if(d===41||d===71)assert.equal(av.sight(s,enc.zones[2],enc.zones[3]),false);
+    if(['fire','abyss'].includes(f.terrain.mine.theme))assert.equal(av.sight(s,enc.zones[2],enc.zones[3]),false);
     if(d>=100)for(const boss of f.enemies.filter(e=>e.boss))
       assert.ok(f.enemies.filter(e=>!e.boss).every(e=>distance(e,boss)>=300));
   }

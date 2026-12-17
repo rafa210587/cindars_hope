@@ -221,12 +221,48 @@
     const layer={canvas,x,y};
     cache.set(key,layer);return layer;
   }
+  const pequenos=new Set(['poste-14','poste-pousada']);
+  const luzes=new Map();
+  function luz(nome,cores){
+    if(luzes.has(nome))return luzes.get(nome);
+    const cv=document.createElement('canvas');cv.width=cv.height=192;
+    const g=cv.getContext('2d'),grad=g.createRadialGradient(96,96,0,96,96,96);
+    for(const [pos,cor] of cores)grad.addColorStop(pos,cor);
+    g.fillStyle=grad;g.fillRect(0,0,192,192);
+    luzes.set(nome,cv);return cv;
+  }
+  let cidade,postes;
+  // O véu noturno escurece o cenário primeiro. A luz difusa incide no piso
+  // e a parte mais quente acompanha o vidro de cada braço do lampião.
+  function iluminar(g,cam,t){
+    const mapa=globalThis.CidadeComponentes;
+    if(!mapa||typeof document==='undefined')return;
+    if(cidade!==mapa){cidade=mapa;postes=mapa.catalogo.filter(p=>p.tipo==='poste');}
+    const piso=luz('piso',[[0,'#ffce739e'],[.34,'#ffb84669'],[.69,'#ff9a282b'],[1,'#ff982000']]);
+    const vidro=luz('vidro',[[0,'#fff7bde6'],[.12,'#ffe68aab'],[.4,'#ffad394d'],[1,'#ff9c2300']]);
+    const sx=1536/1250,sy=1024/833;
+    g.save();g.scale(sx,sy);g.imageSmoothingEnabled=true;
+    for(const p of postes){
+      const x=p.x+p.w/2,y=p.pe;
+      if((x+50)*sx<cam.left||(x-50)*sx>cam.right||(y+36)*sy<cam.top||
+        (y-60)*sy>cam.bottom||mapa.removida(p.id))continue;
+      const k=pequenos.has(p.id) ? .83 : 1,h=p.alturaLuz||Math.min(43,p.pe-p.y+1);
+      const par=h>=40,r=(par?49:41)*k;
+      g.globalAlpha=.51+.018*Math.sin(t*3+p.x);
+      g.drawImage(piso,x-r,y-4-r*.75,r*2,r*1.5);
+      g.globalAlpha*=.68;
+      const vidroEm=(u,v)=>g.drawImage(vidro,x+(u-19)*k,y-(h*v+19)*k,38*k,38*k);
+      if(par){vidroEm(-6.8,.59);vidroEm(6.8,.68);}
+      else vidroEm(0,.68);
+    }
+    g.restore();
+  }
   function draw(ctx,p,hour,time){
 
     ctx.save();ctx.scale(1536/1250,1024/833);
     ctx.translate(p.x+p.w/2,p.pe);
     // A luz e a luminária ficam juntas, sem mover o apoio físico do mastro.
-    if(['poste-14','poste-15','poste-11','poste-pousada'].includes(p.id))ctx.scale(.83,.83);
+    if(pequenos.has(p.id))ctx.scale(.83,.83);
     if(p.tipo==='poste'&&globalThis.MoveisCidade){
       const h=p.alturaLuz||Math.min(43,p.pe-p.y+1);
       const par=h>=40;
@@ -249,7 +285,7 @@
     }else lampLight(ctx,p,hour,time);
     ctx.restore();
   }
-  const api={handles,draw};
+  const api={handles,draw,iluminar};
   globalThis.PocoLampioes=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

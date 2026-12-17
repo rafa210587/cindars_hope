@@ -211,14 +211,16 @@ function draw(ctx,s,w,h,view){
  ctx.strokeStyle=valid?'#93f5df':'#ff7b66';ctx.fillStyle=valid?'#33ddbc32':'#eb44332e';
  if(G.forward[d.id]){
   ctx.rotate(Math.atan2(dir.y,dir.x));
-  const end=G.forwardRange,r0=G.halfWidth(d.id,0),r1=G.halfWidth(d.id,end);
+  const end=G.forwardRange,r0=G.halfWidth(d.id,0,profile),r1=G.halfWidth(d.id,end,profile);
   ctx.beginPath();ctx.moveTo(0,-r0);ctx.lineTo(end,-r1);ctx.lineTo(end,r1);ctx.lineTo(0,r0);
   ctx.closePath();ctx.fill();ctx.stroke();
  }else{
   ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(dir.x,dir.y);ctx.stroke();ctx.setLineDash([]);
   ctx.translate(dir.x,dir.y);
-  if(G.areas.has(d.id))ring(ctx,profile.radius);
-  if(G.showers.has(d.id)){ctx.setLineDash([4,5]);ring(ctx,37+profile.extraRadius);ctx.setLineDash([]);}
+  if(d.id==='M23'&&profile.areaBonus){
+   ctx.beginPath();ctx.ellipse(0,0,profile.normalRadius,profile.radius,Math.atan2(dir.y,dir.x),0,Math.PI*2);ctx.fill();ctx.stroke();
+  }else if(G.areas.has(d.id))ring(ctx,profile.radius);
+  if(G.showers.has(d.id)){ctx.setLineDash([4,5]);ring(ctx,G.firstImpactRadius);ctx.setLineDash([]);}
   ring(ctx,8);
   ctx.beginPath();
   for(let i=0;i<4;i++){ctx.moveTo(8,0);ctx.lineTo(14,0);ctx.rotate(Math.PI/2);}

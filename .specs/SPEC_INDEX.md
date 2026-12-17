@@ -3,9 +3,9 @@
 > Gerado por `tools/generate_spec_index.ps1`. NAO editar a mao -- rode o script.
 > Indice compacto para descoberta barata de specs (status por pasta + cabecalho).
 
-Total: **520** specs
+Total: **559** specs
 - Fila-FABLE: 5
-- Fila: 93
+- Fila: 132
 - Closeout-MVP: 12
 - Build-Validated: 12
 - Implementado: 309
@@ -20,16 +20,23 @@ Total: **520** specs
 | fable_00C_master_execution_plan | Fila-FABLE | - | - | - | .specs/a_implementar/fable/fable_00C_master_execution_plan.md |
 | fable_78_spec_cave_ecosystem_population_runtime | Fila-FABLE | A implementar | FABLE Batch 13 (Cave Population) | Cave / Enemy / Combat | .specs/a_implementar/fable/fable_78_spec_cave_ecosystem_population_runtime.md |
 | fable_85_spec_player_heavy_archetype_art_integration | Fila-FABLE | A implementar | WAVE FABLE — Animação & Combat Feel | Player / Combat | .specs/a_implementar/fable/fable_85_spec_player_heavy_archetype_art_integration.md |
+| prototipo_bosque_e_afloramentos | Fila | - | - | - | .specs/a_implementar/prototipo_bosque_e_afloramentos.md |
+| prototipo_continuidade_combate | Fila | - | - | - | .specs/a_implementar/prototipo_continuidade_combate.md |
+| prototipo_prontidao_espada | Fila | - | - | - | .specs/a_implementar/prototipo_prontidao_espada.md |
+| prototipo_reacao_vaalara | Fila | - | - | - | .specs/a_implementar/prototipo_reacao_vaalara.md |
 | spec_bau_pilhas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_bau_pilhas_vaalara_v1.md |
 | spec_cave_biome_art_profiles_runtime | Fila | A implementar | CAVE_VISUALS — camada de apresentação por bioma | Cave | .specs/a_implementar/spec_cave_biome_art_profiles_runtime.md |
 | spec_cave_decor_placement_runtime | Fila | A implementar | CAVE_VISUALS — art pass do decor | Cave | .specs/a_implementar/spec_cave_decor_placement_runtime.md |
 | spec_cave_visual_polish_runtime | Fila | A implementar | CAVE_VISUALS — polimento p/ aproximar da keyart | Cave | .specs/a_implementar/spec_cave_visual_polish_runtime.md |
+| spec_cidade_vigias_nyx_web | Fila | - | - | - | .specs/a_implementar/spec_cidade_vigias_nyx_web.md |
 | spec_city_artisan_stations | Fila | A implementar | WAVE VILLAGE ECONOMY — slice 1 (estações) | City | .specs/a_implementar/spec_city_artisan_stations.md |
 | spec_city_preservation_first_coherent_relayout | Fila | BUILD_VALIDATED_PENDING_HUMAN_PLAYMODE | WAVE CITY — Preservation-First TownScene | City / TownScene / NPC movement / World art | .specs/a_implementar/spec_city_preservation_first_coherent_relayout.md |
 | spec_cleanup_uac_serialization_6000_5_v1 | Fila | A implementar | WAVE CLEANUP — Higiene pós-upgrade 6000.5 | Core / NPC / Save / World | .specs/a_implementar/spec_cleanup_uac_serialization_6000_5_v1.md |
 | spec_codex_12_dead_code_removal_batch2 | Fila | A implementar | WAVE CODEX CONVERGENCE — Honestidade de Validação (Lote 2) | Cross-cutting (Farm, Quests, UI, World, City, Loot, Core, Save, Cave) | .specs/a_implementar/spec_codex_12_dead_code_removal_batch2.md |
+| spec_conversa_proximidade_web | Fila | - | - | - | .specs/a_implementar/spec_conversa_proximidade_web.md |
 | spec_diario_missoes_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_diario_missoes_vaalara_v1.md |
 | spec_enemy_attack_kits_v1 | Fila | A implementar | Lote ENEMY_ATTACK_KITS (design-first, gerado 2026-07-03) | Combat / Cave / Enemy AI / Bestiary | .specs/a_implementar/spec_enemy_attack_kits_v1.md |
+| spec_estalagem_panela_funda_web | Fila | - | - | - | .specs/a_implementar/spec_estalagem_panela_funda_web.md |
 | spec_farm_boat_chicken_motion_v18 | Fila | - | - | - | .specs/a_implementar/spec_farm_boat_chicken_motion_v18.md |
 | spec_farm_clipped_props_v17 | Fila | - | - | - | .specs/a_implementar/spec_farm_clipped_props_v17.md |
 | spec_farm_contact_pixel_consistency_v16 | Fila | - | - | - | .specs/a_implementar/spec_farm_contact_pixel_consistency_v16.md |
@@ -50,11 +57,13 @@ Total: **520** specs
 | spec_farm_scene_relayout_v4 | Fila | A implementar | WAVE FARM — Coerência da FarmScene (pós WAVE 05/07 + fable_15/17) | Farm | .specs/a_implementar/spec_farm_scene_relayout_v4.md |
 | spec_farm_scene_spatial_contract_v1 | Fila | A implementar | WAVE FARM KEYART — Fundação espacial | Farm | .specs/a_implementar/spec_farm_scene_spatial_contract_v1.md |
 | spec_farmer_animation_visual_revision_v1 | Fila | CODE_COMPLETE — laboratório SCOPED_PASS; aprovação artística humana PENDING | FARMER_REVIEW — estudos anteriores à integração | Player / Combat / Art | .specs/a_implementar/spec_farmer_animation_visual_revision_v1.md |
+| spec_fazenda_cabana_web | Fila | - | - | - | .specs/a_implementar/spec_fazenda_cabana_web.md |
 | spec_ficha_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_ficha_vaalara_v1.md |
 | spec_habilidades_previa_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_habilidades_previa_vaalara_v1.md |
 | spec_inventory_operations_and_action_readiness_v1 | Fila | CODE_COMPLETE | QUALITY_IMPROVEMENTS | - | .specs/a_implementar/spec_inventory_operations_and_action_readiness_v1.md |
 | spec_manifesto_remessas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_manifesto_remessas_vaalara_v1.md |
 | spec_mapa_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_mapa_vaalara_v1.md |
+| spec_marcas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_marcas_vaalara_v1.md |
 | spec_mochila_bilingue_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_mochila_bilingue_vaalara_v1.md |
 | spec_oficina_receitas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_oficina_receitas_vaalara_v1.md |
 | spec_paridade_telas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_paridade_telas_vaalara_v1.md |
@@ -70,7 +79,32 @@ Total: **520** specs
 | spec_playtest_wiring_validation_v1 | Fila | UNITY_VALIDATED em 2026-09-27 (EditMode 166/166, reparo Editor 2→0); equipamento/portais jogados pendentes. Sem promoção. | - | - | .specs/a_implementar/spec_playtest_wiring_validation_v1.md |
 | spec_playtest_world_readability_v1 | Fila | PARTIAL em 2026-09-27; reveal testado, Cave/circulação/escala/combate visual pendentes. Sem promoção. | - | - | .specs/a_implementar/spec_playtest_world_readability_v1.md |
 | spec_progressive_harness_visual_workflows_v1 | Fila | CODE_COMPLETE; harness validado, docs global FAIL; sem promoção. | - | Harness / Art workflows | .specs/a_implementar/spec_progressive_harness_visual_workflows_v1.md |
+| spec_prototipo_audio_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_audio_vaalara_v1.md |
+| spec_prototipo_campanha_equipamento_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_campanha_equipamento_v1.md |
+| spec_prototipo_controle_toque_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_controle_toque_v1.md |
+| spec_prototipo_estilos_combate_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_estilos_combate_v1.md |
+| spec_prototipo_fazenda_economia_visual_v2 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_economia_visual_v2.md |
+| spec_prototipo_fazenda_v10 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v10.md |
+| spec_prototipo_fazenda_v11 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v11.md |
+| spec_prototipo_fazenda_v12 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v12.md |
+| spec_prototipo_fazenda_v13 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v13.md |
+| spec_prototipo_fazenda_v14 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v14.md |
+| spec_prototipo_fazenda_v15 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v15.md |
+| spec_prototipo_fazenda_v16 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v16.md |
+| spec_prototipo_fazenda_v17 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v17.md |
+| spec_prototipo_fazenda_v18 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v18.md |
+| spec_prototipo_fazenda_v19 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v19.md |
+| spec_prototipo_fazenda_v20 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v20.md |
+| spec_prototipo_fazenda_v5 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v5.md |
+| spec_prototipo_fazenda_v6 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v6.md |
+| spec_prototipo_fazenda_v7 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v7.md |
+| spec_prototipo_fazenda_v8 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v8.md |
+| spec_prototipo_fazenda_v9 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v9.md |
 | spec_prototipo_navegador_integral_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_navegador_integral_v1.md |
+| spec_prototipo_pressao_combate_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_pressao_combate_v1.md |
+| spec_prototipo_progressao_fazenda_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_progressao_fazenda_v1.md |
+| spec_prototipo_temporada_rebanho_v3 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_temporada_rebanho_v3.md |
+| spec_prototipo_terreno_livre_v4 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_terreno_livre_v4.md |
 | spec_semantic_navigation_pilot_v1 | Fila | - | - | - | .specs/a_implementar/spec_semantic_navigation_pilot_v1.md |
 | spec_serena_unity_readonly_integration_v1 | Fila | CODE_COMPLETE — project-local MCP enabled; scoped integration checks PASS; no global acceptance. | - | - | .specs/a_implementar/spec_serena_unity_readonly_integration_v1.md |
 | spec_skills_01_avatar_execucao_v1 | Fila | PLAYMODE_VALIDATED — fundação técnica; aceitação final da wave pendente | SKILLS_SDD_V1 | Prioridade: P0 | Domínio: Skills | - | .specs/a_implementar/spec_skills_01_avatar_execucao_v1.md |
@@ -108,6 +142,11 @@ Total: **520** specs
 | spec_town_native_architecture_v1 | Fila | - | - | - | .specs/a_implementar/spec_town_native_architecture_v1.md |
 | spec_town_npc_visuals_navigation_v1 | Fila | - | - | - | .specs/a_implementar/spec_town_npc_visuals_navigation_v1.md |
 | spec_town_spatial_expansion_and_access_v1 | Fila | DEFERRED_TO_FINAL_HUMAN_VALIDATION — Unity/PlayMode/AC12 independente PASS; cenário humano final pendente | TOWN EXPANSION V1 | City / TownScene | .specs/a_implementar/spec_town_spatial_expansion_and_access_v1.md |
+| spec_vaalara_autoria_v3 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_autoria_v3.md |
+| spec_vaalara_capacidades_v4 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_capacidades_v4.md |
+| spec_vaalara_engine_web_v1 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_engine_web_v1.md |
+| spec_vaalara_laboratorio_v2 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_laboratorio_v2.md |
+| spec_vaalara_nativo_v5_v10 | Fila | - | - | - | .specs/a_implementar/spec_vaalara_nativo_v5_v10.md |
 | spec_validation_efficiency_harness_v1 | Fila | CODE_COMPLETE — contratos de tooling PASS; integração real coordenada separadamente | SOLID_AI — continuidade de qualidade e organização | Core | .specs/a_implementar/spec_validation_efficiency_harness_v1.md |
 | spec_validation_human_playmode_smoke_v1 | Fila | A implementar | WAVE VALIDATION — Rede de Validação Humana Final | Core / Validation | .specs/a_implementar/spec_validation_human_playmode_smoke_v1.md |
 | spec_validation_outcomes_and_test_cleanup_v1 | Fila | CODE_COMPLETE | QUALITY_IMPROVEMENTS | - | .specs/a_implementar/spec_validation_outcomes_and_test_cleanup_v1.md |

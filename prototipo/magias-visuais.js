@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const spells={
+    spell_counterspell:['counter','brace',75,75,490],spell_mirror_image:['mirror','invoke',300,300,970],
+    spell_haste:['haste','kneel',200,200,730],spell_drain_life:['drain','invoke',165,400,920],
     anya_echo:['echo','invoke',280,280,960],arcane_projectile:['missile','invoke',170,350,690],
     senya_rupture:['rupture','kneel',250,410,900],spell_arcane_barrier:['barrier','brace',190,190,800],
     spell_fireball:['fireball','invoke',220,440,800],spell_flame_cone:['cone','invoke',185,345,730],
@@ -101,7 +103,27 @@
         pts.push([u+Math.cos(theta)*ahead-Math.sin(theta)*w,v+Math.sin(theta)*ahead*.68+Math.cos(theta)*w]);}
       line(pts,color,2);return pts[pts.length-1];
     }
-    if(['missile','fireball','spark','spike','bind','volley','cloud'].includes(motion)){
+    if(motion==='drain'){
+      if(age<impact)missile(tx,ty,flight,'missile');
+      else if(ev.contacts?.length){
+        for(let i=0;i<5;i++){
+          const t=sat(fade*1.5-i*.12);
+          glyph(ctx,'mote',tx+(ox-tx)*t,ty+(oy-ty)*t-Math.sin(t*Math.PI)*(6+i*3),1,c);
+        }
+      }
+    }else if(motion==='counter'){
+      for(let i=0;i<4;i++)ring(x,y-height*.48,18+fade*10,21+fade*9,c[2],i*tau/4+fade*2,1.18);
+      chips(x,y-height*.48,fade,8);
+    }else if(motion==='mirror'){
+      for(const side of [-1,1]){
+        const u=x+side*(8+18*Math.sin(fade*Math.PI));
+        ring(u,y-height*.72,5,6,c[2]);
+        ring(u,y-height*.32,9,height*.26,c[1]);
+        chips(u,y-height*.5,fade,4);
+      }
+    }else if(motion==='haste'){
+      for(let i=0;i<3;i++)ring(x,y-height*((fade+i/3)%1),13,5,c[i],fade*6+i,4.8);
+    }else if(['missile','fireball','spark','spike','bind','volley','cloud'].includes(motion)){
       const count=motion==='volley'?3:1;
       for(let i=0;i<count;i++){
         const offset=i===1?-10:i===2?10:0,contact=ev.contacts?.[i];
@@ -113,7 +135,6 @@
         if(ev.blastPx&&contact){
           const reach=ev.blastPx*W/(1536*PisoCaverna.escala),wave=1-(1-after)**3;
           ctx.save();ctx.globalAlpha*=1-after*after;
-          ring(ex,ey+18,reach*wave,reach*wave,c[1]);
           for(let k=0;k<12;k++){
             const theta=k*tau/12,r=reach*(.66+.09*(k%4))*wave;
             const px=ex+r*Math.cos(theta),py=ey+18+r*Math.sin(theta)-12*Math.sin(after*Math.PI);
@@ -130,6 +151,10 @@
           for(let k=0;k<7;k++){const angle=k*2.4,rad=6+18*after;
             ctx.globalAlpha=.78*(1-after*.8);glyph(ctx,'smoke',ex+Math.cos(angle)*rad,ey+8-Math.sin(after*Math.PI)*8+Math.sin(angle)*rad*.38,k%3?2:3,c,k%2);}
         }else{
+          if(motion==='fireball'&&globalThis.GrimorioEfeitos){
+            GrimorioEfeitos.ignition(ctx,ex,ey,after*.65,36);
+            continue;
+          }
           if(motion==='fireball'&&after<.72)for(let k=0;k<4;k++){
             glyph(ctx,'flame',ex+(k-1.5)*(3+9*after),ey-7*Math.sin(after*Math.PI)-k%2*4,after<.4?2:1,c,k%2);}
           chips(ex,ey,after,motion==='fireball'?12:6);
@@ -138,7 +163,8 @@
     }else if(motion==='chain'){
       let u=ox,v=oy;const contacts=ev.contacts?.length?ev.contacts:[{x:ev.tx,y:ev.ty}];
       contacts.forEach((hit,i)=>{const ex=hit.x*W,ey=hit.y*H-18,t=age-release-75*i;
-        if(t>=0&&t<185){const dx=ex-u,dy=ey-v,len=Math.hypot(dx,dy)||1,pts=[[u,v]];
+        if(globalThis.GrimorioEfeitos)GrimorioEfeitos.discharge(ctx,u,v,ex,ey,t,i,true);
+        else if(t>=0&&t<185){const dx=ex-u,dy=ey-v,len=Math.hypot(dx,dy)||1,pts=[[u,v]];
           for(let k=1;k<=8;k++){const step=k/8,w=k===8?0:Math.sin(k*7.44+Math.floor(t/45)*2)*7;
             pts.push([u+step*dx-dy/len*w,v+step*dy+dx/len*w]);}
           line(pts,c[0],4);line(pts,c[2],1.5);chips(ex,ey,sat(t/180),4);}
@@ -157,7 +183,9 @@
       for(let i=0;i<12;i++){
         const theta=i*tau/12,r=radius*(.88+.12*Math.cos(i*7)),[u,v]=crack(x,y-2,theta,r,grow,c[0]);
         if(motion==='nova'){
-          if(grow>.15){glyph(ctx,'shard',u,v-5,1+(i%3===0?1:0),c,Math.cos(theta)<0);
+          if(grow>.15){
+            if(globalThis.GrimorioEfeitos)GrimorioEfeitos.crystal(ctx,u,v,(14+9*(i%3))*grow*(1-fade*fade),Math.cos(theta)*12);
+            else glyph(ctx,'shard',u,v-5,1+(i%3===0?1:0),c,Math.cos(theta)<0);
             if(t===1&&fade<.55)chips(u,v-6,fade*1.7,3);}
         }else{
           crack(x,y-2,theta,r,grow*.95,c[1]);
@@ -169,18 +197,16 @@
       if(motion==='barrier'){
         for(let i=0;i<3;i++){const angle=-Math.PI+i*1.05;
           ring(x,y-19,r,r*1.12,c[i===1?2:1],angle,Math.PI*.92*q);}
-        ring(x,y-2,r*.9,4,c[0]);
       }else for(let i=0;i<3;i++){const angle=i*tau/3+fade*1.6;
         const u=x+r*Math.cos(angle),v=y-18+r*.56*Math.sin(angle);
         glyph(ctx,'shard',u,v,2,c,i%2);point(u-2,v-3,1,c[2]);}
     }else if(motion==='sigils'){
       const r=10+16*sat((age-release)/190);
-      ring(x,y-2,r,r*.48,c[0]);for(let k=0;k<5;k++){const theta=k*tau/5,u=x+r*Math.cos(theta),v=y-2+r*.48*Math.sin(theta);
+      for(let k=0;k<5;k++){const theta=k*tau/5,u=x+r*Math.cos(theta),v=y-2+r*.48*Math.sin(theta);
         line([[u-3,v],[u,v-5],[u+3,v],[u,v+3],[u-3,v]],c[k%2+1]);}
     }else{
       const q=sat((age-release)/(end-release)),large=motion!=='mend',count=motion==='echo'?8:large?6:3;
       const r=large?17:9;
-      if(q<.55)ring(x,y-2,4+r*q*2,2+r*q*.7,c[0]);
       for(let k=0;k<count;k++){const angle=k*tau/count+q*2.8,rad=r*(1-q*.62);
         const u=x+Math.cos(angle)*rad,v=y-4-q*(large?38:26)+Math.sin(angle)*rad*.45;
         glyph(ctx,motion==='echo'?'mote':'leaf',u,v,motion==='echo'&&k%3===0?2:1,c,Math.cos(angle)<0);}

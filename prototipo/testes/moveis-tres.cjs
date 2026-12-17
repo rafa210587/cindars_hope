@@ -105,7 +105,7 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
  };
  const near=async kind=>{
  await close();
- const label=await state('const p=PlantaCabana.alvos(s).find(p=>'+(['bed','cabEdit'].includes(kind)?'p.area==="'+kind+'"':'h.items[p.itemIndex]?.kind==="'+kind+'"')+');if(!p||!PlantaCabana.livre(s,p.x*1500,p.y*1000,true))throw Error("alvo inválido '+kind+'");s.x=p.x;s.y=p.y;return p.label');
+ const label=await state('const p=PlantaCabana.alvos(s).find(p=>'+(['bed','cabEdit','domestic'].includes(kind)?'p.itemIndex==null&&p.area==="'+kind+'"':'h.items[p.itemIndex]?.kind==="'+kind+'"')+');if(!p||!PlantaCabana.livre(s,p.x*1500,p.y*1000,true))throw Error("alvo inválido '+kind+'");s.x=p.x;s.y=p.y;return p.label');
  await sleep(350);await until('document.querySelector("#near").textContent==='+JSON.stringify(label),18);await interact()
  };
  const move=async(title,dir,solid=true)=>{
@@ -119,6 +119,12 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
  await select('Mover · '+title);console.log(mode,'move',title)
  };
  const use=async(stage)=>{
+ if(stage){
+   await near('domestic');
+   await until('document.querySelector("#panelTitle").textContent==="Geladeira"&&!!document.querySelector("#panelBody .info canvas")',18);
+   const fridge=await e('document.querySelector("#panelBody").textContent');
+   assert.match(fridge,/Preparar ·/);assert.doesNotMatch(fridge,/Servir /);await close();
+ }
  for(const k of ['lamp','chair','wardrobe','table','chest','bed']){
  const before=await state('return {on:!!h.items.find(o=>o.kind==="lamp")?.on,day:s.day,bread:s.bag.item_consumable_food_bread}');
  if(k==='table')await state('s.hunger=55');
@@ -126,7 +132,11 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
  if(k==='lamp')assert.notEqual(await state('return !!h.items.find(o=>o.kind==="lamp").on'),before.on);
  if(k==='chair'){await until('document.querySelector("#near").textContent==="Levantar"',15);await interact();await until('document.querySelector("#near").textContent==="Sentar"',15)}
  if(k==='wardrobe'){await select('Guardar conjunto atual');assert.ok(await state('return !!v.cabana.outfit'));await select('Vestir conjunto')}
- if(k==='table'){await select('Servir ');await until('partida().bag.item_consumable_food_bread==='+ (before.bread-1),24)}
+ if(k==='table'){
+   await until('document.querySelector("#panelTitle").textContent==="Servir à mesa"&&!!document.querySelector("#panelBody .info canvas")',18);
+   assert.doesNotMatch(await e('document.querySelector("#panelBody").textContent'),/Preparar ·|Geladeira/);
+   await select('Servir ');await until('partida().bag.item_consumable_food_bread==='+ (before.bread-1),24)
+ }
  if(k==='chest'){const side=stage===0?'bag':'chest';const sel='[data-chest-side="'+side+'"]';const item=await e('document.querySelector('+JSON.stringify(sel)+').dataset.item');await select(sel+' button');await select('#chest-transfer-confirm');await until('!!partida().village.chest['+JSON.stringify(item)+']==='+(!stage),20)}
  if(k==='bed'){await select('Dormir até amanhã');await until('partida().day==='+ (before.day+1),30)}
  console.log(mode,'use',stage,k);await close();
