@@ -159,6 +159,10 @@
     if(x>=336&&x<=589&&y>=333&&y<=540){
       if(inside(x,y,pomar))return true;
     }
+    // A máscara antiga incluía o telhado. A base de pedra termina em y=281.
+    if(x>=590&&x<=651&&y>=214&&y<=288){
+      return ((x-619)/(22+footX))**2+((y-271)/(11+footY))**2>=1;
+    }
     if((x>=587&&x<=721&&y>=280&&y<=312)||(x>=651&&x<=711&&y>=246&&y<=280)||
       (x>=782&&x<=838&&y>=245&&y<=312)||(x>=470&&x<=907&&y>=771&&y<=803))return true;
     if(inside(x,y,pasture)||(x>=387&&x<=452&&y>=643&&y<=659))return true;
@@ -530,7 +534,7 @@
       {...entries.greenhouse,label:stageOf(s,'greenhouse')?'Estufa · em obras':'Estufa · projeto'};
     const expansion=stageOf(s,'expansion')===3?[]:[farmPoint('buildings','Ampliar o terreno',618,519)];
     return base.filter(p=>!['bed','chest'].includes(p.area)).map(p=>p.area==='plots'?(room(current(s))?location(0):current(s)):p)
-      .concat(farmPoint('well','Poço · abastecer',620,282),entries.farmhouse,estufa,expansion,outbuildings.filter(p=>!s.village?.layout?.[p.building]||['coop','barn'].includes(p.building)).map(p=>portaAnexo(p.building,s.village)).map(p=>!s.village?.homesBuilt?.includes(p.building)?{...p,area:'buildings',label:p.label+' · '+(s.village?.construction?.id===p.building?'em obras':'projeto')}:{...p,area:'anexo:'+p.building,label:'Entrar · '+p.label}));
+      .concat(farmPoint('well','Poço · abastecer',620,288),entries.farmhouse,estufa,expansion,outbuildings.filter(p=>!s.village?.layout?.[p.building]||['coop','barn'].includes(p.building)).map(p=>portaAnexo(p.building,s.village)).map(p=>!s.village?.homesBuilt?.includes(p.building)?{...p,area:'buildings',label:p.label+' · '+(s.village?.construction?.id===p.building?'em obras':'projeto')}:{...p,area:'anexo:'+p.building,label:'Entrar · '+p.label}));
   }
   function homeTargets(s){
     if(cabana?.ativa(s))return cabana.alvos(s);

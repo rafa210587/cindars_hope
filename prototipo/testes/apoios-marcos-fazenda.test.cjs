@@ -4,6 +4,24 @@ require('../mundo-dados.js');
 const {collision,path,places}=require('../mundo.js');
 const livre=(x,y)=>collision('farm',x/1500,y/1000);
 
+test('a alvenaria do poço barra os pés e permite contornar a base e abastecer',()=>{
+  for(const [x,y] of [[619,283],[599,275],[639,275],[619,261],[619,271]])
+    assert.equal(livre(x,y),false,'pedra '+[x,y]);
+  for(let x=590;x<=648;x++){
+    assert.ok(livre(x,254),'atrás '+x);
+    assert.ok(livre(x,288),'frente '+x);
+  }
+  for(let y=254;y<=288;y++){
+    assert.ok(livre(590,y),'esquerda '+y);
+    assert.ok(livre(648,y),'direita '+y);
+  }
+  const s={scene:'farm',x:619/1500,y:.254,day:1,village:{}};
+  const {x,y}=FazendaVisual.spots(s,[]).find(p=>p.area==='well');
+  const destino={x,y};
+  assert.ok(livre(x*1500,y*1000));
+  assert.deepEqual(path('farm',{x:619/1500,y:.254},destino).at(-1),destino);
+});
+
 test('quatro pedestais da fonte e a cerca nordeste do poço detêm os pés',()=>{
   for(const [x,y] of [[199,380],[304,380],[199,440],[302,440],[710,233],[720,242],[732,255]]){
     assert.equal(livre(x,y),false,'apoio '+[x,y]);
