@@ -351,6 +351,24 @@
     ctx.drawImage(cv,0,0,32,32,-16,-51-pose,32,32+pose);
     ctx.drawImage(cv,0,32,32,19,-16,-19,32,19);ctx.restore();
   }
-  const api={porte,town,farm,interior,figurante,draw,body,build,travel,occupancy,workPose,gait,extra,period:verb=>gestures[verb]?.[1]||1};
+  const quieto=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
+  function sono(ctx,x,y,t,key){
+    const fase=quieto?.matches?0:(t*.72+key.length*.23)%1;
+    ctx.save();
+    for(let i=0;i<3;i++){
+      const u=(fase+i/3)%1,k=u<.42?1:2;
+      const a=Math.round(x+6+u*18),b=Math.round(y+7-u*21);
+      ctx.globalAlpha=(quieto?.matches?1:Math.min(1,u*6,(1-u)*6));
+      for(const borda of [1,0]){
+        ctx.fillStyle=borda?'#221937':'#fff3c7';
+        for(let j=0;j<5;j++){
+          const ponta=j===0||j===4;
+          ctx.fillRect(a+(ponta?0:4-j)*k-borda,b+j*k-borda,(ponta?5:1)*k+2*borda,k+2*borda);
+        }
+      }
+    }
+    ctx.restore();
+  }
+  const api={sono,porte,town,farm,interior,figurante,draw,body,build,travel,occupancy,workPose,gait,extra,period:verb=>gestures[verb]?.[1]||1};
   globalThis.HabitantesAnimados=api;if(typeof module!=='undefined')module.exports=api;
 })();

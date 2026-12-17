@@ -200,6 +200,9 @@
     x:(p.id==='figura-6'?619:p.id==='figura-11'?1099:p.x+p.w/2)*W/1250,
     y:(p.id==='figura-11'?637:p.pe)*H/833
   }));
+  // A guarda do portão tem plantão. Os demais figurantes seguem a noite dos moradores.
+  const plantao=extraPoses.filter(p=>p.key==='figura-6');
+  const figurantes=s=>s.hour>=22||s.hour<6?plantao:extraPoses;
   function figuranteNoPiso(x,y,actor){
     // Os figurantes nas bordas do passeio podem ocupar a âncora desenhada,
     // sem liberar o jardim ou a parede para quem circula pela rua.
@@ -1173,7 +1176,7 @@
       }
       if(aguas)continue;
       if(record.tipo==='figurante'&&globalThis.ModulosCenario&&globalThis.HabitantesAnimados?.figurante){
-        const person=(options?.pessoas||extraPoses).find(p=>p.key===record.id);
+        const person=(options?.pessoas||figurantes(s)).find(p=>p.key===record.id);
         if(!person){actor.draw=()=>{};continue;}
         actor.x=person.x;actor.y=actor.depthY=person.y;
         actor.draw=ctx=>HabitantesAnimados.figurante(ctx,record,actor.x,actor.y,t,1/avenues.scale);
@@ -1271,7 +1274,7 @@
       }
       const terrain=nav(s);
       let proposed=[];
-      if(s.scene==='town')proposed=HabitantesAnimados.town(s,t).concat(extraPoses);
+      if(s.scene==='town')proposed=HabitantesAnimados.town(s,t).concat(figurantes(s));
       if(s.scene==='interior')proposed=HabitantesAnimados.interior(s,t,interiorGeo(s),(x,y)=>collision(terrain,x,y));
       if(s.scene==='farm'){
         proposed=farmVisual.residents(s,HabitantesAnimados.farm(s,t),abrigo);
@@ -2245,7 +2248,8 @@
       if((p.node||p.site||p.area==='trap')&&!selected)return;
       ctx.save();ctx.translate(x,y-8/mapScale(state()));
       const k=(selected?1.22:1)/mapScale(state());ctx.scale(k,k);
-      if(!p.npc){
+      const conversa=p.npc||p.counter||p.pe||p.area==='residents'||p.area==='visitors'||p.area==='nyx';
+      if(!conversa&&state().scene!=='town'&&state().scene!=='interior'){
         ctx.fillStyle=selected?'#fff1bc':p.area==='locked'?'#cd9990':p.counter?'#ffcf71':p.area==='residents'?'#a9d9ae':'#fde7a7';ctx.strokeStyle='#3a3527';ctx.lineWidth=1.6;
         ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(4,-3);ctx.lineTo(0,1);ctx.lineTo(-4,-3);ctx.closePath();ctx.fill();ctx.stroke();
       }
@@ -2502,6 +2506,7 @@
           if(fade<1)ctx.restore();
           if(actor.bed&&rest>.35){
             const bed=actor.bed;
+            if(rest>.85)HabitantesAnimados.sono(ctx,x,poseY-actor.height,t,actor.key);
             if(globalThis.InterioresJogo){InterioresJogo.quilt(ctx,s.house,interiorGeo(s),bed);continue;}
             ctx.save();ctx.beginPath();ctx.rect(bed.x-bed.height,bed.y-bed.height*.48,bed.height*2,bed.height*.48);
             ctx.clip();drawSprite(ctx,bed.sprite,bed.x,bed.y,bed.height);ctx.restore();

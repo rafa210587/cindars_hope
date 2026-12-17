@@ -347,7 +347,7 @@
     const source=mode==='campanha' && playing?s:latestCampaign();
     const copy=E.copiaTeste(source||E.novo(),preset);play(copy,'teste');
     if(scene)travel(scene);
-    if(target){world.focus(target);open(target);}
+    if(target){world.focus(preset==='v-noite'?'nyx':target);open(target);}
     updateHud();persist();
   }
   function returnCampaign(){const campaign=latestCampaign();play(campaign,'campanha');if(campaign)toast('Campanha retomada');}

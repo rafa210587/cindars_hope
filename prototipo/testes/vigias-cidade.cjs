@@ -31,5 +31,18 @@ module.exports=async({c,load,evaluate,viewport,click,label,until,capture,press,s
       assert.equal(await evaluate('partida().gold'),before-25);
     }
   }
+  await load();await click('#secondary');await label('Mercado noturno');
+  await until('document.querySelector("#shade").dataset.panel==="market"');
+  await click('#close');await sleep(450);
+  const spot=await evaluate('[partida().x*1250,partida().y*833,partida().day,partida().hour]');
+  console.log('Jornada noturna',spot);
+  assert.ok(Math.hypot(spot[0]-1153,spot[1]-262)<6&&spot[2]===21&&spot[3]===23);
+  await capture('cidade-nyx-inicio','png');
+  await evaluate(`(()=>{const s=partida();s.scene='interior';s.house='House_Residential_2';s.village.room='bedroom';
+    const bed=Mundo.interiorGeo(s).furniture.find(p=>p.name.startsWith('bed_'));
+    s.x=bed.x/1536;s.y=(bed.y+36)/1024;window.zzz=0;
+    const draw=HabitantesAnimados.sono;HabitantesAnimados.sono=(...args)=>{zzz++;draw(...args)};
+  })()`);
+  await until('window.zzz>0');await capture('cidade-sono','png');
   assert.deepEqual(errors,[]);
 };
