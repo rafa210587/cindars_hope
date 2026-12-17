@@ -129,3 +129,21 @@ test('o casco acompanha a água com pivô próprio e a luz do lampião responde 
   assert.deepEqual(pintar(21,0).map(c=>c[0]),[0,.36,1]);
   assert.notDeepEqual(pintar(21,0),pintar(21,1));
 });
+
+test('a folha continua aberta enquanto um morador atravessa a mesma porta',t=>{
+  const original=globalThis.PercursoNoturno;
+  t.after(()=>{if(original)globalThis.PercursoNoturno=original;else delete globalThis.PercursoNoturno;});
+  const s={scene:'town',village:{door:'House_Manor'}};
+  const part=require('../cidade-componentes.js').porId.get('porta-Manor');
+  let passage=0;
+  globalThis.PercursoNoturno={opening:(owner,id)=>owner===s&&id==='House_Manor'?passage:0};
+  function leaf(time){
+    const ctx=context();env.townPiece(ctx,s,part,img,time,()=>{});
+    return ctx.events.find(([op])=>op==='transform')?.[1];
+  }
+  leaf(0);const open=leaf(.5);
+  s.village.door=null;passage=1;leaf(.55);
+  assert.equal(leaf(.89),open);
+  assert.equal(leaf(1.1),open);
+  passage=0;assert.equal(leaf(1.2),undefined);
+});

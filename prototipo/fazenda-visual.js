@@ -307,7 +307,10 @@
         const pose=doorPose(s);
         if(pose){g.translate(l,top);g.scale(size,size);
           g.fillStyle='#2d2018';g.fillRect(93,116,23,36);
-          g.drawImage(fachada,93,116,23,36,93,116,Math.max(2,23*(1-pose)),36);
+          g.beginPath();g.rect(93,116,23,36);g.clip();
+          g.fillStyle='#94633c';g.fillRect(93,149,23,2);
+          g.translate(93,116);g.transform(Math.cos(pose*1.45),-.19*Math.sin(pose*1.45),0,1,0,0);
+          g.drawImage(fachada,93,116,23,36,0,0,23,36);
         }
         g.restore();
       }});
@@ -491,10 +494,14 @@
     }
     return undefined;
   }
-  const opening=new WeakMap(),closing=new WeakMap(),entered=new WeakSet();
+  const opening=new WeakMap(),closing=new WeakMap(),entered=new WeakSet(),retomada=new WeakMap();
   function openHouse(s,instant=false){
-    if(!s.village)return;closing.delete(s);
-    if(!s.village.farmHouseDoor){s.village.farmHouseDoor=true;opening.set(s,instant?-Infinity:performance.now());}
+    if(!s.village)return;
+    if(!s.village.farmHouseDoor){
+      const now=performance.now(),fraction=Math.max(0,1-(now-(closing.get(s)??-Infinity))/350);
+      s.village.farmHouseDoor=true;opening.set(s,instant?-Infinity:now);retomada.set(s,fraction);
+      closing.delete(s);
+    }
     else if(instant)opening.delete(s);
   }
   function isOpen(s){return !!s.village?.farmHouseDoor&&performance.now()-(opening.get(s)??-Infinity)>=420;}
@@ -507,8 +514,10 @@
     }
   }
   function doorPose(s){
-    return s.village?.farmHouseDoor?Math.min(1,(performance.now()-(opening.get(s)??-Infinity))/420):
+    const start=retomada.get(s)||0;
+    const t=s.village?.farmHouseDoor?start+(1-start)*Math.min(1,(performance.now()-(opening.get(s)??-Infinity))/420):
       Math.max(0,1-(performance.now()-(closing.get(s)??-Infinity))/350);
+    return t*t*(3-2*t);
   }
   function spots(s,base){
     const inside=room(s);
@@ -553,7 +562,12 @@
       x*=W/SW;y*=H/SH;
       return {x,y,height,draw(g){
         if(fridge){fridge.fridge(g,x,y,s);return;}
-        if(globalThis.InterioresJogo)InterioresJogo.houseItem(g,key,x,y,height,t);
+        if(globalThis.MoveisVale?.sheet.naturalWidth&&(key==='chair'||key==='chest_closed')){
+          // A cadeira à direita da mesa olha para o tampo. Pés na mesma base da colisão.
+          g.save();g.translate(x,y);
+          MoveisVale.paint(g,s,key==='chair'?{kind:'chair',facing:1}:{kind:'chest'},true,key==='chair'?1:2,1);
+          g.restore();
+        }else if(globalThis.InterioresJogo)InterioresJogo.houseItem(g,key,x,y,height,t);
         else drawSprite(g,key,x,y,height);
         if(key==='table'){
           g.fillStyle='#70502f';g.fillRect(x+1,y-25,12,7);

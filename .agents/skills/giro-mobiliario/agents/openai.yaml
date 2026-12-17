@@ -1,0 +1,4 @@
+interface:
+  display_name: "Giro de mobiliário"
+  short_description: "Preserve o desenho de cada peça nas quatro vistas"
+  default_prompt: "Use $giro-mobiliario para revisar as quatro vistas da peça e suas animações."

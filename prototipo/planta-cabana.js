@@ -30,23 +30,39 @@
     const p=s.village.cabana.bedPlace;
     if(!p||typeof p!=='object')return g;
     const q=plantas.get(p);
-    if(q?.fase===g.fase&&q.leito.c===p.c&&q.leito.r===p.r&&q.leito.use===p.use)return q;
+    if(q?.fase===g.fase&&q.leito.c===p.c&&q.leito.r===p.r&&q.leito.use===p.use&&q.leito.facing===p.facing&&q.leito.turn===p.turn)return q;
     const nova=comCama(g,p);
     if(nova)plantas.set(p,nova);
     return nova||g;
   }
+  // A ordem dos lados faz parte dos saves. Acesso é independente da orientação.
+  function perimetro({c,r},w,h){
+    const out=[];
+    for(let x=c;x<c+w;x++)out.push([x,r+h],[x,r-1]);
+    for(let y=r;y<r+h;y++)out.push([c-1,y],[c+w,y]);
+    return out;
+  }
+  function giroValido(o){
+    if(o.facing===undefined)return o.turn===undefined||o.turn===false||
+      (o.turn===true&&['chair','table','rug'].includes(o.kind));
+    return Number.isInteger(o.facing)&&o.facing>=0&&o.facing<4&&o.turn===!!(o.facing%2);
+  }
+  function posicaoCama({c,r,use,facing,turn}){
+    return facing===undefined?{c,r,use}:{c,r,use,facing,turn};
+  }
   function comCama(g,p){
     const {c,r,use}=p;
-    if(![c,r,use].every(Number.isInteger)||c<0||r<0||c+2>g.w||r+3>g.h)return null;
-    const bed=[[c,r+3],[c,r-1],[c+1,r+3],[c+1,r-1],[c-1,r],[c+2,r],[c-1,r+1],[c+2,r+1],[c-1,r+2],[c+2,r+2]][use];
+    const [w,h]=p.turn?[3,2]:[2,3];
+    if(!giroValido(p)||![c,r,use].every(Number.isInteger)||c<0||r<0||c+w>g.w||r+h>g.h)return null;
+    const bed=perimetro(p,w,h)[use];
     if(!bed||bed[0]<0||bed[1]<0||bed[0]>=g.w||bed[1]>=g.h)return null;
     const blocked=g.blocked.slice(6),targets=g.targets.filter(a=>a!==g.bed);
     if(targets.some(([x,y])=>x===bed[0]&&y===bed[1]))return null;
-    for(let y=r;y<r+3;y++)for(let x=c;x<c+2;x++){
+    for(let y=r;y<r+h;y++)for(let x=c;x<c+w;x++){
       if(blocked.some(([a,b])=>x===a&&y===b))return null;
       blocked.unshift([x,y]);
     }
-    return {...g,bed,leito:{c,r,use},blocked,targets:[...targets,bed]};
+    return {...g,bed,leito:posicaoCama(p),blocked,targets:[...targets,bed]};
   }
   function alvo(q,area,label,[c,r]){
     return {area,label,x:(q.x+16*c+8)/1500,y:(q.y+16*r+8)/1000,cabana:true};
@@ -142,17 +158,7 @@
   // A mesma moldura do atlas exibida no cartão de descanso. Pés centrados no leito de 2 × 3.
   function cama(g,x,y,restaurada){
     g.save();
-    g.translate(x+16,y-3);
-    g.imageSmoothingEnabled=false;
-    MoveisVale.sprite(g,'bed',0,0,36);
-    if(!restaurada){
-      // Pequenos remendos de linho identificam a cama inicial.
-      for(const [u,v] of [[-6,-17],[5,-13]]){
-        g.fillStyle='#584225';g.fillRect(u-1,v-1,5,4);
-        g.fillStyle='#ae8754';g.fillRect(u,v,3,3);
-        g.fillStyle='#e2bc86';g.fillRect(u,v,1,1);g.fillRect(u+2,v+2,1,1);
-      }
-    }
+    g.translate(x+16,y);g.imageSmoothingEnabled=false;MoveisVale.bedView(g,0,restaurada);
     g.restore();
   }
   function fogaoVelho(g,t,livre){
@@ -204,7 +210,11 @@
         (o.kind==='art'&&o.c===q.w-2||o.kind==='wardrobe'&&o.c===q.w-3));
       por(q.stove[0]*16+8,16,56,g=>fogaoVelho(g,t,livre));
     }
-    por((q.leito.c+1)*16,(q.leito.r+3)*16,48,g=>cama(g,-16,0,s.village.cabana.restaurada));
+    const [w,h]=q.leito.turn?[3,2]:[2,3],restaurada=s.village.cabana.restaurada;
+    por((q.leito.c+w/2)*16,(q.leito.r+h)*16,48,g=>{
+      if(q.leito.facing)MoveisVale.paint(g,s,{...q.leito,kind:'bed',restaurada},true,w,h);
+      else cama(g,-16,0,restaurada);
+    });
     if(q.fase>=2){
       por(149,32,58,g=>{
         const {r}=pincel(g);
@@ -340,13 +350,24 @@
     }
     g.save();g.translate(1006,302);g.imageSmoothingEnabled=false;g.drawImage(cache.get(key),-120,-172);
     const {r,caixa}=pincel(g);
-    g.save();g.translate(-10,0);g.scale(Math.max(.03,1-pose),1);
+    // Batente e soleira imóveis. A ponta livre recua para o interior da casa.
+    g.save();
+    g.beginPath();g.moveTo(-10,0);g.lineTo(-10,-30);
+    g.quadraticCurveTo(0,-42,11,-30);g.lineTo(11,0);g.closePath();g.clip();
+    if(pose){
+      r('#241619',-10,-36,21,36);
+      for(let j=0;j<4;j++)r(['#714529','#543320','#432820','#331d19'][j],-10,-2-j*3,21,2);
+    }
+    const angle=pose*1.45;
+    g.translate(-10,0);g.transform(Math.cos(angle),-.22*Math.sin(angle),0,1,0,0);
     for(let i=0;i<21;i++){
       const top=-30-Math.round(Math.sqrt(100-(i-10)**2)*.6);
       r(i%5===0?sombra:i%5===1?mel:'#97522b',i,top,1,-top);
     }
     for(const y of [-26,-9]){caixa(0,y,10,4,ferro,'#a98c65');r(ouro,2,y+1,1,1);}
-    caixa(14,-18,5,6,ouro,luz);g.restore();
+    caixa(14,-18,5,6,ouro,luz);
+    if(pose){r('rgba(30,13,12,'+pose*.36+')',0,-36,21,36);r('#522b17',20,-30,1,30);}
+    g.restore();
     if(['expansion','kitchen','pantry'].includes(s.village.construction?.id)){
       const x=q.x-1018;
       for(const u of [x,x+19])caixa(u,-65,5,66,marrom);
@@ -354,7 +375,55 @@
     }
     g.restore();
   }
-  const api={comCama,cama,ativa,grade,alvos,livre,piso,atores,fachada};
+  // Apenas apresentação. O amanhecer já resolveu a obra e escolheu a cama.
+  const noites=new WeakMap();
+  function iniciarSono(s,agora=performance.now()){
+    noites.delete(s);
+    if(s.scene!=='farm'||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+    const quarto=s.village.anexo;
+    let x,y,f=0;
+    if(quarto==='houseSuite'){
+      const suite=globalThis.CasaAmpliada.plan(s),cama=suite.objetos.find(o=>o.sprite==='bed');
+      if(!cama)return;
+      x=(1536-suite.largura)/2+cama.x-5;y=(1024-suite.profundidade)/2+cama.y-44;
+    }else{
+      const q=grade(s);
+      if(!q||quarto||!s.village.farmHouseDoor)return;
+      const p=q.leito;
+      f=p.facing||0;
+      // Centro de cada travesseiro na folha direcional, relativo ao pé.
+      const [u,v]=[[0,-32],[12,-22],[0,-24],[-12,-22]][f];
+      x=(q.x+p.c*16+(p.turn?24:16)+u)*1.024;
+      y=(q.y+p.r*16+(p.turn?32:48)+v)*1.024;
+    }
+    noites.set(s,{x,y,f,quarto,px:s.x,py:s.y,inicio:agora});
+  }
+  function sono(s,agora){
+    const n=noites.get(s);if(!n)return;
+    const dt=Math.max(0,agora-n.inicio);
+    if(dt>=1700||s.scene!=='farm'||s.village.anexo!==n.quarto||s.x!==n.px||s.y!==n.py){
+      noites.delete(s);return;
+    }
+    const u=Math.min(1,dt/340,(1700-dt)/380),k=u*u*(3-2*u);
+    return {...n,k,dt};
+  }
+  function repousar(ctx,n,x,y,h,pintar){
+    const {k,dt,f}=n,respirar=.48*Math.sin(dt*.009);
+    const tx=x+(n.x-x)*k,ty=y+(n.y+h*.79+respirar-y)*k;
+    ctx.save();
+    // A colcha oculta o corpo progressivamente. Os pés e a sombra somem juntos.
+    ctx.beginPath();ctx.rect(tx-h,ty-h*1.4,h*2,h*(1.6-.79*k));ctx.clip();
+    ctx.translate(tx,ty-h*.79);
+    ctx.rotate(k*[0,.68,0,-.68][f]);
+    ctx.translate(-x,-y+h*.79);
+    pintar(ctx);ctx.restore();
+    if(k>.96){
+      ctx.save();ctx.translate(n.x+4,n.y-10);ctx.scale(.5,.5);
+      globalThis.HabitantesAnimados?.sono(ctx,0,0,dt/1000,'colono');
+      ctx.restore();
+    }
+  }
+  const api={iniciarSono,sono,repousar,perimetro,giroValido,posicaoCama,comCama,cama,ativa,grade,alvos,livre,piso,atores,fachada};
   globalThis.PlantaCabana=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

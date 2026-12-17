@@ -49,3 +49,12 @@ test('A cabana não herda obstáculos invisíveis da mansão e a porta fechada v
   for(const y of [299,300,301])assert.equal(world.collision(nav,home.x,y/1000),false);
   assert.ok(world.collision(nav,home.x,.306));
 });
+
+test('reabrir a casa durante o fechamento mantém a espera da passagem',t=>{
+  const s=start(0);let now=0;
+  t.mock.method(performance,'now',()=>now);
+  farm.openHouse(s,true);s.y=.285;farm.watchDoor(s);
+  s.y=.324;farm.watchDoor(s);assert.ok(!farm.isOpen(s));
+  now=170;farm.openHouse(s);now+=419;assert.ok(!farm.isOpen(s));
+  now++;assert.ok(farm.isOpen(s));
+});

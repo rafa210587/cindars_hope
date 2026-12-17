@@ -126,9 +126,6 @@
       for(const v of [y-h/2+10,y+h/2-12]){
         for(let u=x-w/2+13;u<x+w/2-13;u+=8)box(b,u,v,4,2);
       }
-      if(['Dagna','GateKeeper','CarvalhoTorto','MarketHall','Temple'].includes(key))return;
-      box(a,x-17,y-13,34,26);
-      icon(motif,x,y+9);
     }
     function banner(x,y){
       if(key==='Chamber'){

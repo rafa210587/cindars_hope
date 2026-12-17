@@ -184,10 +184,12 @@
     }
     const elapsed=Math.max(0,t-track.start)/.48;
     const f=Math.max(0,Math.min(1,track.startAngle+(track.opening?elapsed:-elapsed)));
-    if(!f&&!requested){doorTimes.delete(s);return;}
+    const resident=globalThis.PercursoNoturno?.opening(s,track.id)||0;
+    if(!f&&!requested){doorTimes.delete(s);if(!resident)return;}
     const entry=entrances.byId[track.id.replace('House_','')];if(!entry)return;
     const [x,y,w,h]=part?[part.x,part.y,part.w,part.h]:entry.leaf;
-    renderLeaf(ctx,img,part,drawLeaf,entry,track.id,x,y,w,h,f*f*(3-2*f));
+    // Se alguém atravessa enquanto o jogador fecha, a folha espera a última pessoa.
+    renderLeaf(ctx,img,part,drawLeaf,entry,track.id,x,y,w,h,Math.max(resident,f*f*(3-2*f)));
   }
   // A cortina corre a partir da costura central. A portinhola gira pelo lado direito.
   function passage(ctx,id,x,y,w,h,f){

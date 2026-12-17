@@ -249,7 +249,10 @@
     const portions=dish&&s.bag[dish];
     const ruralItem=id.startsWith('v:land:')?id.split(':')[5]:null;
     const stockBefore=s.bag[ruralItem]||0;
+    const diaAntes=s.day;
     const before=s.scene,energyBefore=s.energy,floor=s.adv?.floor,origin={x:s.x,y:s.y},oldEffect=s.adv?.effect,msg=E.dispatch(s,id);lastAction=id;
+    const dormiu=(id==='v:bed:sleep'||id==='v:home:sleep')&&s.day>diaAntes;
+    if(dormiu)PlantaCabana.iniciarSono(s);
     const served=dish&&s.village.daily.meal===dish&&(s.bag[dish]||0)<portions;
     if(served)globalThis.CasaAmpliada?.serve(s);
     const tended=care&&s.village.herd[care[2]]?.[careField]!==careBefore;
@@ -269,7 +272,7 @@
     if(spoken||msg==='Golpe no ar.'||id.startsWith('av:ending:')&&s.adv.confirm===id.slice(3))$('toast').hidden=true;
     else if(!browsing)toast(msg,id.startsWith('av:inspect:')?Math.min(15000,Math.max(5500,(msg?.length||0)*65)):3000);
     if(s.hp<=0 && area!=='corpse')open('corpse');
-    else if(served||area&&Mochila.pendingUse(s)&&id.startsWith('pack:'))close();
+    else if(dormiu||served||area&&Mochila.pendingUse(s)&&id.startsWith('pack:'))close();
     else if(/^v:home:(visit:|wake:|sleep)/.test(id)||filled||id.startsWith('v:projects:room:')||tended&&id.startsWith('v:care:')||travelled||(area==='character'&&id==='av:cast'&&s.adv.pendingSpell)){close();}
     else if(id==='v:residents:selectshop'&&s.village.activeCounter===s.village.chosen)open('market','residents');
     else if(area){

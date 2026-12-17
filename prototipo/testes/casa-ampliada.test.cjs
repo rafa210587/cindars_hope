@@ -62,3 +62,29 @@ test('armário e baú no térreo não impedem a navegação e decoração das am
  assert.equal(C.fits(h.items,'hall','chair',1,5),false);
  assert.deepEqual(reload(s).village.home.items,h.items);
 });
+
+test('anexos · quatro orientações, apoio, recarga, conflito e alcance',()=>{
+ for(const kind of ['table','chair','lamp','art','rug']){
+   let s=built();C.enter(s,'houseLibrary');
+   s.village.home.items.push({kind,room:'houseLibrary',c:2,r:kind==='art'?0:7});
+   for(const facing of [1,2,3,0]){
+     const action=C.actions(s).find(a=>a.id==='v:home:rotate:0');
+     assert.equal(action.disabled,'',kind);
+     E.dispatch(s,action.id);s=reload(s);
+     assert.equal(s.village.home.items[0].facing,facing,kind);
+     const room=B.dentro(s);
+     if(kind==='table')assert.deepEqual(room.objetos.at(-1).base,facing%2?[28,44]:[44,28]);
+     for(const pt of B.pontos(room)){
+       const end=W.path('anexo:houseLibrary',s,pt).at(-1);
+       assert.ok(end&&end.x===pt.x&&end.y===pt.y,pt.label);
+     }
+   }
+   s.village.home.items[0].facing=4;assert.equal(C.valid(s.village),false);
+ }
+ const s=built();C.enter(s,'houseSuite');
+ const h=s.village.home;
+ h.items.push({room:'houseSuite',kind:'table',c:2,r:7},{room:'houseSuite',kind:'chair',c:3,r:9});
+ assert.ok(C.valid(s.village));
+ assert.ok(C.actions(s).find(a=>a.id==='v:home:rotate:0').disabled);
+ E.dispatch(s,'v:home:rotate:0');assert.equal(h.items[0].facing,undefined);
+});

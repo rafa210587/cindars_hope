@@ -21,6 +21,17 @@ test('a trilha entre as oficinas e o curtume passa abaixo do canteiro nos dois s
     assert.ok(collision('town',x/1250,y/833),[x,y].join(','));
   assert.equal(collision('town',1034/1250,436/833),false);
 });
+test('o gramado à direita do portão sul liga diretamente a guarita à casa com estufa',()=>{
+  const gate=point(645,677),house=places.town.find(p=>p.area==='door:House_Residential_1');
+  for(const [from,to] of [[gate,house],[house,gate]]){
+    walk(from,to);
+    for(const step of path('town',from,to))assert.ok(step.y*833>=665&&step.y*833<=699);
+  }
+  for(let x=645;x<=684;x++)for(let y=674;y<=680;y++)
+    assert.ok(collision('town',x/1250,y/833),[x,y].join(','));
+  for(const [x,y] of [[661,703],[684,698],[685,670],[709,678],[731,705],[718,652]])
+    assert.equal(collision('town',x/1250,y/833),false,[x,y].join(','));
+});
 test('a curva da viela sul aceita a diagonal nos dois sentidos sem liberar cercas e muralha',()=>{
   const curva=[[780,677],[805,665],[825,665],[844,670],[851,675],[874,681],[890,685]];
   for(const pontos of [curva,[...curva].reverse()]){

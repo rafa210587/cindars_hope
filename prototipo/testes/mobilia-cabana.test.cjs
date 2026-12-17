@@ -12,6 +12,70 @@ function row(s,mode,key){
 function run(s,mode,key){
  const r=row(s,mode,key);assert.ok(!r.disabled,r.disabled);return r.run();
 }
+test('sono nas quatro orientações e na suíte é visual, interrompível e fora do save',()=>{
+ for(const facing of [0,1,2,3,'suite']){
+   const s=start(),v=s.village;
+   if(facing==='suite'){
+     v.homesBuilt.push('kitchen','pantry','houseSuite');
+     for(const key of v.homesBuilt)v.buildingLevels[key]=1;
+     v.home.bedId='houseSuite';C.enter(s,'houseSuite');
+   }else{
+     v.cabana.bedPlace={c:1,r:0,use:2,facing,turn:!!(facing%2)};
+     C.enter(s,'ground');
+   }
+   E.dispatch(s,facing==='suite'?'v:home:sleep':'v:bed:sleep');
+   assert.equal(s.day,2);
+   const saved=JSON.stringify(s);
+   P.iniciarSono(s,100);
+   assert.equal(P.sono(s,100).k,0);
+   const pose=P.sono(s,800);
+   assert.equal(pose.k,1);assert.equal(pose.f,facing==='suite'?0:facing);
+   assert.ok(Number.isFinite(pose.x)&&Number.isFinite(pose.y));
+   assert.equal(P.sono(s,1800),undefined);
+   assert.equal(JSON.stringify(s),saved);
+   P.iniciarSono(s,2000);s.x+=.001;
+   assert.equal(P.sono(s,2010),undefined);
+ }
+});
+test('giro em quatro direções dos oito móveis mantém passagem, acesso, recarga e obra',()=>{
+ for(const kind of ['bed','wardrobe','chest','chair','table','art','lamp','rug']){
+   let s=start();
+   s.village.construction={id:'expansion',ready:s.day+1};A.rest(s);C.enter(s,'ground');
+   const bed=kind==='bed',key=bed?'move:bed':'move:0';
+   const piece=v=>bed?v.cabana.bedPlace:v.home.items[0];
+   if(!bed)s.village.home.items=[{kind,room:'ground',c:5,r:0}];
+   let data;const storage={getItem:()=>data,setItem:(_,v)=>{data=v;}};
+   for(const facing of [1,2,3,0]){
+     run(s,'edit',key);run(s,'edit','turn');run(s,'edit','place');
+     const p=piece(s.village),g=P.grade(s);
+     assert.equal(p.facing,facing,kind);assert.equal(p.turn,!!(facing%2));
+     assert.ok(C.valid(s.village),kind);
+     if(bed){
+       const horizontal=p.turn;
+       assert.equal(g.blocked.some(([c,r])=>c===p.c+2&&r===p.r),horizontal);
+       assert.equal(g.blocked.some(([c,r])=>c===p.c&&r===p.r+2),!horizontal);
+       assert.equal(M.alvo(s,g.x+(p.c+(horizontal?2.5:.5))*16,g.y+(p.r+.5)*16).area,'bed');
+     }else if(!['rug','art'].includes(kind)){
+       const a=M.alvos(s)[0];
+       assert.ok(a&&!M.bloqueado(s,a.x*1500,a.y*1000),kind);
+       if(kind==='chair')assert.equal(a.seat.facing,facing);
+     }
+     const preview=M.project(s,'kitchen').after;
+     assert.equal(piece(preview.village).facing,facing);
+     assert.ok(E.salvar(s,'teste',storage),kind+' '+facing);s=E.carregar('teste',storage);
+     assert.deepEqual(piece(s.village),p,kind);
+   }
+ }
+});
+test('giro inválido ou incompatível com a área é rejeitado, inclusive na cama',()=>{
+ const v=start().village;
+ for(const [facing,turn] of [[1,false],[4,false],[-1,true],['2',false]]){
+   v.home.items=[{kind:'lamp',room:'ground',c:0,r:0,facing,turn}];
+   assert.ok(!M.valid(v));v.home.items=[];
+   v.cabana.bedPlace={c:1,r:0,use:2,facing,turn};
+   assert.ok(!M.valid(v));delete v.cabana.bedPlace;
+ }
+});
 test('bancada e compra descontam uma única vez, prévia e cancelamento não gastam peças',()=>{
  const s=start(),wood='item_material_wood',copper='item_material_copper_ore',h=s.village.home;
  s.bag[wood]=4;B.sync(s);

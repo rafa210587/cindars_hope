@@ -80,16 +80,17 @@
     'House_Tannery/tannery':[[.28,.38],[.13,.61],[.7,.42],[.83,.42]],
     'House_Residential_3/atelier':[[.26,.59],[.13,.32],[.84,.32],[.69,.56]],
     'House_MarketHall/display':[[.24,.47],[.77,.47],[.12,.73],[.88,.73]],
-    'House_AnimalYard/domestic':[[.11,.34],[.27,.34],[.7,.34],[.49,.65],[.88,.34]],
+    'House_AnimalYard/domestic':[[.11,.34],[.27,.34],[.7,.34],[.27,.71],[.88,.34]],
     'House_Blacksmith/forge':[[.2,.42],[.88,.37],[.23,.79],[.74,.78],[.50,.38]],
     'House_Fishery/workfront':[[.11,.36],[.89,.36],[.50,.36]],
     'House_Fishery/millwork':[[.14,.63],[.86,.63]],
     'House_Inn/salon':[[.24,.41],[.73,.39],[.62,.78],[.21,.44],[.27,.44],[.70,.42],[.76,.42],[.59,.81],[.65,.81],[.36,.78],[.86,.54]],
-    'House_CarvalhoTorto/visiting':[[.27,.53],[.225,.53],[.315,.53],[.27,.34],[.27,.73]],
+    'House_CarvalhoTorto/visiting':[[.14,.53],[.095,.53],[.185,.53],[.14,.34],[.14,.73]],
     'House_Chamber/council':[[.49,.57],[.36,.57],[.62,.57],[.49,.35],[.49,.76]],
-    'House_Manor/visiting':[[.25,.40],[.17,.67],[.33,.67],[.25,.65]],
+    'House_Manor/visiting':[[.13,.40],[.08,.65],[.18,.65],[.13,.65]],
+    'House_Residential_1/visiting':[[.14,.54]],
     'House_Inn/bath':[[.35,.52],[.79,.41],[.69,.72]],
-    'House_Manor/domestic':[[.52,.67],[.40,.69],[.65,.69],[.13,.27],[.29,.29],[.42,.25],[.16,.77],[.90,.27]],
+    'House_Manor/domestic':[[.80,.67],[.69,.67],[.91,.67],[.13,.27],[.29,.29],[.42,.25],[.26,.72],[.90,.27]],
     'House_Residential_2/shop':[[.65,.32],[.83,.32],[.74,.69],[.25,.45]],
     'House_Temple/nave':[[.32,.52],[.68,.52],[.32,.78],[.68,.78],[.5,.26],[.15,.24],[.85,.24]],
     'House_Bakery/bakery':[[.29,.68],[.62,.48],[.15,.32],[.91,.66]],
@@ -98,6 +99,12 @@
   const slots=[[.20,.33],[.79,.38],[.23,.76],[.76,.77],[.50,.29],[.50,.69],[.12,.54],[.88,.55]];
   function place(house,room,names,index){
     const name=names[index],plan=plans[house+'/'+room];
+    if(house==='House_Manor'&&room==='study'){
+      // Mesa e mapa no rodapé oeste da parede de fundo, estante a leste do acesso ao quarto.
+      if(name==='study_desk')return [.30,0];
+      if(name==='decor_map')return [.11,0];
+      if(name==='library_shelf')return [.80,0];
+    }
     if(plan?.[index])return plan[index];
     if(name==='book_shelf_w')return [.15,0];
     if(name==='book_shelf_e')return [.85,0];
@@ -111,13 +118,27 @@
     if(room==='domestic'||room==='pantry'){
       if(name==='domestic_pantry')return [.15,.32];
       if(name==='washstand')return [.83,.31];
-      if(name==='meal_table')return [.52,.63];
-      return [[.24,.77],[.73,.79]][index%2];
+      if(name==='meal_table')return [house==='House_Inn'?.81:house==='House_Temple'?.30:.245,.64];
+      return [[.09,.77],[.73,.79]][index%2];
     }
     if(names.length===1)return [.27,.54];
     if(name.startsWith('counter_'))return [.75,.42];
     if(names.some(n=>n.startsWith('counter_')))return [[.17,.34],[.29,.44],[.20,.75],[.77,.76],[.90,.65]][index%5];
     return slots[index%slots.length];
+  }
+  // Mesa e assentos partilham o mesmo eixo. As laterais livres acomodam as
+  // cadeiras sem ocupar o vão central entre a entrada e o quarto.
+  function agruparMesa(room,contents,furniture){
+    if(contents.some(p=>p.sprite==='chair'||p.sprite==='armchair'))return;
+    const table=contents.find(p=>/^(meal_table|visiting_table)$/.test(p.name));
+    if(!table)return;
+    const offset=Math.round(table.support.width/2+21);
+    table.x=Math.max(room.l+offset+18,Math.min(room.r-offset-18,table.x));
+    for(const side of [-1,1]){
+      furniture.push({room:room.id,name:'assento_'+table.name+'_'+side,sprite:'chair',
+        x:table.x+side*offset,y:table.y,facing:side<0?3:1,height:32,
+        support:{width:18,depth:10},supplemental:true});
+    }
   }
   const floorPatterns=new Map();
   function surface(ctx,stone,theme){
@@ -604,6 +625,6 @@
     }
     ctx.restore();
   }
-  const api={measure,palette,threshold,place,wall,architecture,fixture,drawFixture,shopFront};
+  const api={measure,palette,threshold,place,agruparMesa,wall,architecture,fixture,drawFixture,shopFront};
   globalThis.InterioresUrbanos=api;if(typeof module!=='undefined')module.exports=api;
 })();

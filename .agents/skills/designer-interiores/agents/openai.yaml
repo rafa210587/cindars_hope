@@ -1,0 +1,4 @@
+interface:
+  display_name: "Designer de interiores"
+  short_description: "Organize casas, circulação e móveis em Vaalara"
+  default_prompt: "Use $designer-interiores para revisar a planta, as rotas e a posição dos móveis."

@@ -76,7 +76,15 @@
   // A soleira de Sylveth se abre em leque entre o poste da horta e o canteiro.
   // A viela retoma sua largura normal ao contornar a copa do lado da muralha.
   const onSylvethLanding=faixas([[15,6,[[729,671],[732,675],[735,678]]]]);
+  // O gramado passa atrás da torre leste e contorna o primeiro mourão
+  // da estufa por baixo. A torre termina em x=684 e começa em y=680.
+  // Os apoios da cerca, da fachada e da muralha têm precedência em mundo.js.
+  const onGateLawn=faixas([
+    [12,13,[[644,660],[644,671],[675,672],[684,678]]],
+    [10,9,[[684,678],[696,685],[713,690],[727,685]]]
+  ]);
   function southStreet(x,y){
+    if((y<=680||x>684)&&onGateLawn(x,y))return true;
     if(y>653&&x>=558&&x<=684){
       // As duas torres enquadram a passagem do portão. Ele separa o acesso
       // da fazenda do caminho dentro da muralha.

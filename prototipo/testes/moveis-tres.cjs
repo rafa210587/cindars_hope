@@ -4,7 +4,7 @@
 module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors})=>{
  const mode=process.env.PROTO_MOVEIS,pad=mode==='pad';
  const mouse=mode==='mouse';
- await c('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ await c('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:mouse?'no-preference':'reduce'}]});
  await viewport(...(pad||mouse?[1280,800]:[390,844]));
  if(!pad&&!mouse)await c('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
  await c('Page.addScriptToEvaluateOnNewDocument',{source:`
@@ -40,7 +40,7 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
  const close=async()=>{if(await e('!document.querySelector("#shade").hidden')){if(pad)await btn(1);else if(mouse)await press('Escape','Escape');else await select('#close');await sleep(180)}};
  const play=async()=>{await load();await sleep(320);await select('#start');await until('!!partida() && document.querySelector("#shade").hidden',35);await sleep(450)};
  const state=expr=>e('(()=>{const s=partida(),v=s.village,h=v.home,g=PlantaCabana.grade(s);'+expr+'})()');
- const layout=()=>state('return [g.leito,...h.items].map(o=>[o.kind||"bed",o.c-g.door[0],o.r===0?"wall":o.r-g.door[1],o.use,o.on,o.turn])');
+ const layout=()=>state('return [g.leito,...h.items].map(o=>[o.kind||"bed",o.c-g.door[0],o.r===0?"wall":o.r-g.door[1],o.use,o.on,o.turn,o.facing])');
  const save=async()=>{const prev=await layout();assert.ok(await state('return Estado.salvar(s,"campanha")'));await play();assert.deepEqual(await layout(),prev);console.log(mode,'reload OK',prev.length)};
  const expand=async(id,n,conflict=false)=>{
    const extra=id.startsWith('house'),prev=await layout();
@@ -53,6 +53,7 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
      if(!window.pecasDesenhadas){
        const draw=CanvasRenderingContext2D.prototype.drawImage;
        CanvasRenderingContext2D.prototype.drawImage=function(image,x,y){
+         if(image===MoveisVale.bedding&&this.canvas.hasAttribute('aria-label')&&this.canvas.id!=='world')pecasDesenhadas.push('bed');
          if(image===MoveisVale.sheet&&this.canvas.hasAttribute('aria-label')&&this.canvas.id!=='world'){
            const entry=Object.entries(QuadrosMundo).find(([,frames])=>frames[0]?.[0]===1&&frames[0][1]===x&&frames[0][2]===y);
            if(entry)pecasDesenhadas.push(entry[0]);

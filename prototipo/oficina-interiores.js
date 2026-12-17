@@ -321,7 +321,7 @@
       }
     }
     function furnishing(p){
-      if(globalThis.MoveisVale?.interior(g,p,on('Luzes')))return;
+      if(globalThis.MoveisVale?.interior(g,moveis?MoveisCidade.sentido(geo,p):p,on('Luzes')))return;
       if(moveis&&MoveisCidade.item(g,moveis,p,t,on('Luzes')))return;
       let {x,y,sprite:key,name}=p;
       // O fogão do Solar fica sob o acesso ao quarto. Seguir o gabarito do

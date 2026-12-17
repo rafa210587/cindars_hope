@@ -107,6 +107,23 @@
     d.colcha=colcha[id];
   }
   const fontes=new Map(),texturas=new Map();
+  // A cadeira olha para o tampo da própria sala. Na espera e na recepção
+  // voltamos para o centro do espaço livre, sem mirar balcões distantes.
+  function sentido(geo,p){
+    if(p.sprite!=='chair'||p.facing!=null)return p;
+    let dx=0,dy=0,perto=120;
+    for(const mesa of geo.furniture){
+      if(mesa.room!==p.room||mesa.sprite!=='table'||!/table/.test(mesa.name))continue;
+      const x=mesa.x-p.x,y=mesa.y-p.y,d=Math.hypot(x,y);
+      if(d<perto){perto=d;dx=x;dy=y;}
+    }
+    if(!dx&&!dy){
+      const sala=geo.rectangles.find(s=>s.id===p.room);
+      if(!sala)return p;
+      dx=(sala.l+sala.r)/2-p.x;dy=(sala.t+sala.b)/2-p.y;
+    }
+    return {...p,facing:Math.abs(dx)>Math.abs(dy)?(dx>0?3:1):(dy>0?0:2)};
+  }
   let versao=0;
   function carregar(nome){
     if(fontes.has(nome))return fontes.get(nome);
@@ -141,6 +158,9 @@
       nativa=document.createElement('canvas');nativa.width=w;nativa.height=h;
       const ctx=nativa.getContext('2d');
       ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+      // Aproximar os tons alaranjados da madeira antiga antes de guardar a
+      // miniatura. A folhagem, a arquitetura e os objetos de rua ficam intactos.
+      if(nome!=='paredes'&&nome!=='rua')ctx.filter='saturate(78%) brightness(94%) contrast(108%)';
       ctx.drawImage(img,a,b,c,d,0,0,w,h);
       texturas.set(chave,nativa);
     }
@@ -224,6 +244,21 @@
     for(let x=-14;x<=14;x+=4)rect('#ffffff40',x,-37,2,1);
     g.restore();
   }
+  // Conservar a largura do apoio e os adornos em escala. Nas bancadas
+  // compridas a marcenaria ocupa as pontas, com o expositor no centro.
+  function bancada(g,nome,i,x,y,w,h){
+    const [,,sw,sh]=caixas[nome][i],natural=h*sw/sh;
+    if(w<=natural*1.25||!globalThis.MoveisVale?.sheet.naturalWidth)return desenhar(g,nome,i,x,y,w,h);
+    const frente=Math.round(natural*1.08),altura=Math.round(h*.73);
+    const lateral=Math.round(altura*1.45);
+    for(const side of [-1,1]){
+      const centro=x+side*(w-lateral)/2;
+      g.save();g.beginPath();g.rect(side<0?x-w/2:x,y-altura-1,w/2,altura);g.clip();
+      MoveisVale.sprite(g,'table',centro,y-1,altura,lateral);
+      g.restore();
+    }
+    return desenhar(g,nome,i,x,y,frente,h);
+  }
   function item(g,dados,p,t,acesa){
     let [nome,pecas]=dados;
     let spec=pecas[p.room+'/'+p.name]||pecas[p.name];
@@ -246,7 +281,8 @@
     g.save();
     const virar=!p.seat&&/^(chair_02|council_chair_02|seat_02)$/.test(p.name);
     if(virar){g.translate(2*x,0);g.scale(-1,1);}
-    desenhar(g,nome,i,x,y,w,h);
+    if(/^counter_npc_|^cleaning_table$/.test(p.name))bancada(g,nome,i,x,y,w,h);
+    else desenhar(g,nome,i,x,y,w,h);
     g.restore();
     if(acesa&&(['oven','Station_Forge','Station_Alchemy'].includes(p.name)||p.sprite==='room_lamp')){
       const r=p.sprite!=='room_lamp'?51+Math.sin(t*5)*3:28;
@@ -260,8 +296,8 @@
     const dados=estilo(s);
     return !!(dados?.[1][p.name]&&fontes.get(dados[1][p.name][3]||dados[0])?.naturalWidth);
   }
-  if(typeof module!=='undefined')module.exports={caixas,casas};
-  globalThis.MoveisCidade={pecas:house=>casas[house.slice(6)]?.[1],rua(g,i,w,h){
+  if(typeof module!=='undefined')module.exports={caixas,casas,sentido};
+  globalThis.MoveisCidade={sentido,pecas:house=>casas[house.slice(6)]?.[1],rua(g,i,w,h){
     carregar('rua');g.save();g.imageSmoothingEnabled=false;g.scale(1/3,1/3);
     const ok=desenhar(g,'rua',i,0,0,3*w,3*h);g.restore();return ok;
   },pronto,estilo,item,desenhar,get versao(){return versao;}};
