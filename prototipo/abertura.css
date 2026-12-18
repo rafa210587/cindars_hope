@@ -99,6 +99,14 @@
 }
 #title #start span{margin-left:auto;font:var(--peso-destaque) 1.45rem/1 var(--sans)}
 #title #start:disabled{filter:grayscale(.8);opacity:.7;cursor:default}
+#boot-error:not([hidden]){position:fixed;inset:15% auto auto 50%;transform:translateX(-50%);z-index:9999;width:min(90vw,460px);padding:20px;color:#ffe4aa;background:#201a25;border:2px solid #c79557}
+#boot-error button{display:block;background:#f4d18e;color:#201a25;padding:10px;margin-top:12px}
+#title #save-slots{display:flex;gap:5px;align-items:center;color:#efd7a6;font-size:.95rem}
+#title #save-slots span{margin-right:auto}
+#title #save-slots button{flex:1;min-width:0;max-width:48px;min-height:38px;justify-content:center;padding:0;gap:0}
+#title #save-slots button:before{display:none}
+#title #save-slots button.filled:after{content:"";position:absolute;bottom:3px;width:5px;height:5px;transform:rotate(45deg);background:#86dfc9}
+#title #save-slots button[aria-pressed=true]{background:#385953;border-color:#efce88;color:#fff0c7;box-shadow:inset 0 0 0 2px #202b2d}
 #title #save-summary{
  text-align:center;color:#efd7a6;font-size:.91rem;padding:1px 3px 2px;overflow-wrap:anywhere;
 }
@@ -130,6 +138,18 @@
  padding:8px 3px 0 10px;min-height:46px;border-top:1px solid #a888595e;
  color:#dfcda8;font-size:.94rem;gap:8px;
 }
+#title .title-actions button.language-choice{
+ display:flex;align-items:center;justify-content:space-between;width:100%;
+ background:none;box-shadow:none;border-width:1px 0 0;border-radius:0;cursor:pointer;
+}
+#title .title-actions button.language-choice::before{content:none}
+#title .language-choice strong,.language-choice strong{
+ min-width:9rem;padding:6px 10px;text-align:center;font-weight:inherit;
+ background:#171b22;color:#ffebbf;border:1px solid #93734f;border-radius:3px;
+}
+.language-choice strong::before{content:'‹ ';color:#93734f}
+.language-choice strong::after{content:' ›';color:#93734f}
+button.language-choice{width:100%;cursor:pointer;text-align:left}
 #title .language-choice select{
  min-height:38px;min-width:9rem;padding:6px 10px;
  background:#171b22;color:#ffebbf;border-color:#93734f;cursor:pointer;font-size:1rem;
@@ -137,6 +157,9 @@
 #title .title-actions button:hover:enabled{border-color:#ffe299;filter:brightness(1.08)}
 #title .title-actions :is(button,select):focus-visible{outline:2px solid #8ce9dc;outline-offset:2px}
 #title .title-actions button:active:enabled{transform:translateY(1px);box-shadow:inset 0 2px 4px #20111966}
+@media(max-width:700px){
+ #title .title-content{padding-top:clamp(58px,calc(100svh - 650px),270px)}
+}
 @media(max-width:450px){
  #title .title-actions{width:calc(100% + 5vw);margin-inline:-2.5vw;padding:11px;gap:7px}
  #title #start{font-size:1.15rem;padding-inline:10px;gap:8px}

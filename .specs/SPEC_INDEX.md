@@ -3,9 +3,9 @@
 > Gerado por `tools/generate_spec_index.ps1`. NAO editar a mao -- rode o script.
 > Indice compacto para descoberta barata de specs (status por pasta + cabecalho).
 
-Total: **568** specs
+Total: **573** specs
 - Fila-FABLE: 5
-- Fila: 141
+- Fila: 146
 - Closeout-MVP: 12
 - Build-Validated: 12
 - Implementado: 309
@@ -30,6 +30,7 @@ Total: **568** specs
 | spec_cave_decor_placement_runtime | Fila | A implementar | CAVE_VISUALS — art pass do decor | Cave | .specs/a_implementar/spec_cave_decor_placement_runtime.md |
 | spec_cave_visual_polish_runtime | Fila | A implementar | CAVE_VISUALS — polimento p/ aproximar da keyart | Cave | .specs/a_implementar/spec_cave_visual_polish_runtime.md |
 | spec_cidade_vigias_nyx_web | Fila | - | - | - | .specs/a_implementar/spec_cidade_vigias_nyx_web.md |
+| spec_cinco_saves | Fila | - | - | - | .specs/a_implementar/spec_cinco_saves.md |
 | spec_city_artisan_stations | Fila | A implementar | WAVE VILLAGE ECONOMY — slice 1 (estações) | City | .specs/a_implementar/spec_city_artisan_stations.md |
 | spec_city_preservation_first_coherent_relayout | Fila | BUILD_VALIDATED_PENDING_HUMAN_PLAYMODE | WAVE CITY — Preservation-First TownScene | City / TownScene / NPC movement / World art | .specs/a_implementar/spec_city_preservation_first_coherent_relayout.md |
 | spec_cleanup_uac_serialization_6000_5_v1 | Fila | A implementar | WAVE CLEANUP — Higiene pós-upgrade 6000.5 | Core / NPC / Save / World | .specs/a_implementar/spec_cleanup_uac_serialization_6000_5_v1.md |
@@ -37,6 +38,7 @@ Total: **568** specs
 | spec_conversa_proximidade_web | Fila | - | - | - | .specs/a_implementar/spec_conversa_proximidade_web.md |
 | spec_descobertas_caverna | Fila | - | - | - | .specs/a_implementar/spec_descobertas_caverna.md |
 | spec_diario_missoes_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_diario_missoes_vaalara_v1.md |
+| spec_empunhadura_e_marcha | Fila | - | - | - | .specs/a_implementar/spec_empunhadura_e_marcha.md |
 | spec_enemy_attack_kits_v1 | Fila | A implementar | Lote ENEMY_ATTACK_KITS (design-first, gerado 2026-07-03) | Combat / Cave / Enemy AI / Bestiary | .specs/a_implementar/spec_enemy_attack_kits_v1.md |
 | spec_estalagem_panela_funda_web | Fila | - | - | - | .specs/a_implementar/spec_estalagem_panela_funda_web.md |
 | spec_farm_boat_chicken_motion_v18 | Fila | - | - | - | .specs/a_implementar/spec_farm_boat_chicken_motion_v18.md |
@@ -63,10 +65,12 @@ Total: **568** specs
 | spec_ficha_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_ficha_vaalara_v1.md |
 | spec_habilidades_previa_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_habilidades_previa_vaalara_v1.md |
 | spec_inventory_operations_and_action_readiness_v1 | Fila | CODE_COMPLETE | QUALITY_IMPROVEMENTS | - | .specs/a_implementar/spec_inventory_operations_and_action_readiness_v1.md |
+| spec_magias_fundamentais | Fila | - | - | - | .specs/a_implementar/spec_magias_fundamentais.md |
 | spec_manequim_articulado_web | Fila | - | - | - | .specs/a_implementar/spec_manequim_articulado_web.md |
 | spec_manifesto_remessas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_manifesto_remessas_vaalara_v1.md |
 | spec_mapa_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_mapa_vaalara_v1.md |
 | spec_marcas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_marcas_vaalara_v1.md |
+| spec_mina_mira_e_rodas | Fila | - | - | - | .specs/a_implementar/spec_mina_mira_e_rodas.md |
 | spec_mochila_bilingue_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_mochila_bilingue_vaalara_v1.md |
 | spec_oficina_receitas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_oficina_receitas_vaalara_v1.md |
 | spec_paridade_telas_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_paridade_telas_vaalara_v1.md |
@@ -112,6 +116,7 @@ Total: **568** specs
 | spec_prototipo_sono_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_sono_v1.md |
 | spec_prototipo_temporada_rebanho_v3 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_temporada_rebanho_v3.md |
 | spec_prototipo_terreno_livre_v4 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_terreno_livre_v4.md |
+| spec_rodas_combate | Fila | - | - | - | .specs/a_implementar/spec_rodas_combate.md |
 | spec_semantic_navigation_pilot_v1 | Fila | - | - | - | .specs/a_implementar/spec_semantic_navigation_pilot_v1.md |
 | spec_serena_unity_readonly_integration_v1 | Fila | CODE_COMPLETE — project-local MCP enabled; scoped integration checks PASS; no global acceptance. | - | - | .specs/a_implementar/spec_serena_unity_readonly_integration_v1.md |
 | spec_skills_01_avatar_execucao_v1 | Fila | PLAYMODE_VALIDATED — fundação técnica; aceitação final da wave pendente | SKILLS_SDD_V1 | Prioridade: P0 | Domínio: Skills | - | .specs/a_implementar/spec_skills_01_avatar_execucao_v1.md |

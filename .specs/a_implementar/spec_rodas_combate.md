@@ -1,0 +1,3 @@
+# Rodas de combate no protótipo
+
+Proposta aprovada pelo jogador, incluindo suporte a controle Xbox. Quatro habilidades equipadas com atalhos 1 a 4 e quatro reservas preparadas. Só as equipadas formam sinergias. Mostrar disponibilidade, recarga, ícones pixel art e sinergia na barra. Tab para técnicas e Alt para itens disponíveis com quantidades. Segurar, apontar, soltar para executar ou voltar ao centro para cancelar. Suportar ponteiro, toque e analógico direito sem pausar o combate nem interromper movimento. Manter custos, defesa, preparo e limites de uso. Preservar saves antigos. Validar no navegador e simular controle, verificar resposta e progressão do combate com roda aberta.

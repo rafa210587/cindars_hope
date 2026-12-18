@@ -2,13 +2,13 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const av=require('../aventura'),g=require('../grimorio'),setup=require('./grimorio-arena.cjs')(av,g);
 const cast=(s,n=0)=>av.act(s,'av:slot:'+n);
-test('as quatro técnicas leves aceitam adagas duplas e espada de uma mão',()=>{
+test('técnicas leves aceitam adagas e espada, riposta exige uma única arma',()=>{
  for(const id of ['L1','L2','L3','L4'])for(const name of ['dagger_copper','dagger_steel','dagger_mithril','sword_iron','sword_blackstone','hammer_iron']){
    const {s,p,d}=setup(id,3);
    p.right='weapon_'+name;p.durability[p.right]=100;
    const before=s.energy,result=cast(s);
-   if(name.startsWith('dagger')||name==='sword_iron')assert.equal(result,d.name,id+' '+name);
-   else {assert.match(result,/Equipe adaga/);assert.equal(s.energy,before)}
+   if(name.startsWith('dagger')&&id!=='L1'||name==='sword_iron')assert.equal(result,d.name,id+' '+name);
+   else {assert.match(result,/Requer arma leve/);assert.equal(s.energy,before)}
  }
 });
 function tick(s,n=6){for(let i=0;i<n;i++)av.tick(s,.1)}

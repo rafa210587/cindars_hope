@@ -70,11 +70,18 @@
   let pick=null,gesture=null,padIndex=null,last=new Set(),repeatAt=0,lastHud=0,activePad=false;
   let slotButton=null,charge=null,steering=false,holding=false,rightActive=false,combo=false;
   let keyboardAim=null,cursor=null;
+  let padWheel=null,usedTrigger=false;
   const key=cmd=>{
     const physical=buttons[prefs.bind.indexOf(cmd)];
     return ({up:'↑',down:'↓',left:'←',right:'→',ls:'L3',rs:'R3'})[physical]||physical.toUpperCase();
   };
   const blocked=()=>!!pick?.open||focus.ativo();
+  function wheelKeys(){
+    const rt=key('rt')+'+';
+    globalThis.RodasCombate?.teclas(activePad?
+      [...['a','b','x','y'].map(cmd=>rt+key(cmd)),rt+'RS',rt+key('rb')]:
+      ['1','2','3','4','Tab','Alt'],activePad?key('rb'):'F');
+  }
   const save=()=>{
     Estado.salvarExtra('controles-v1',prefs);
     game.style.setProperty('--control-scale',prefs.scale/100);
@@ -214,6 +221,7 @@
     holding=false;releaseGuard('pad');
   }
   function cancel(){
+    if(padWheel){padWheel=null;globalThis.RodasCombate.cancelar()}
     clearDose();stopMotion();
     gesture?.b.classList.remove('cancelando');gesture=null;
     if(state()?.adv){
@@ -324,6 +332,7 @@
   function activate(on){
     if(activePad===on)return;
     activePad=on;document.body.classList.toggle('usando-pad',on);
+    wheelKeys();
     if(!on){focus.limpar();hint.hidden=shortcuts.hidden=true}
     if(on)padTutorial();
     else api.adaptTouch();
@@ -335,6 +344,36 @@
     if(padIndex!==null){reset();padIndex=null;last.clear();activate(false)}
   }
   let blurred=false,waitNeutral=false,bindings=null;
+  function routeWheel(curr,rx,ry){
+    if(!combo&&!padWheel)return false;
+    const wheels=globalThis.RodasCombate;
+    if(!wheels)return false;
+    const fresh=cmd=>curr.has(cmd)&&!last.has(cmd);
+    const direct=combo&&['a','b','x','y'].some(fresh);
+    const allowed=playing()&&!focus.ativo()&&!area()&&state().scene==='cave'&&!state().adv.dead;
+    if(fresh('rt'))usedTrigger=false;
+    if(direct)usedTrigger=true;
+    const items=combo&&fresh('rb');
+    if(padWheel){
+      const kind=padWheel;
+      if(!wheels.ativa())padWheel=null;
+      else if(!allowed||direct||fresh('rs')||items&&kind==='skills'){
+        padWheel=null;wheels.cancelar();
+        if(fresh('rs'))return true;
+      }else if(!combo||kind==='items'&&!curr.has('rb')){
+        padWheel=null;wheels.vetor(rx,ry);wheels.soltar('pad');return true;
+      }
+    }
+    if(!allowed||direct||slotButton||keyboardAim||gesture||pick)return false;
+    if(!padWheel&&combo&&(items||!usedTrigger&&(rx||ry))){
+      const kind=items?'items':'skills';
+      usedTrigger=true;
+      if(wheels.iniciar(kind,'pad'))padWheel=kind;
+      else return items;
+    }
+    if(padWheel)wheels.vetor(rx,ry);
+    return !!padWheel;
+  }
   function frame(now){
     if(playing()&&!document.hidden){
       if(keyboardAim&&cursor&&now-keyboardAim.start>=150){
@@ -346,7 +385,13 @@
     if(blurred||document.hidden)return;
     let pads;
     try{pads=navigator.getGamepads?.()}catch{return}
-    const pad=pads&&Array.from(pads).find(p=>p?.connected!==false&&p?.buttons?.length>=16);
+    // Um dispositivo virtual ocioso pode ocupar a primeira posição no Chrome.
+    const available=Array.from(pads||[]).filter(p=>p?.connected!==false&&p?.buttons?.length>=16);
+    const current=available.find(p=>p.index===padIndex);
+    const pressed=p=>p.buttons.some(b=>b.pressed||b.value>.55);
+    const moved=p=>p.axes.slice(0,4).some(v=>Math.abs(v)>.52);
+    const pad=current&&pressed(current)?current:available.find(pressed)||
+      (current&&moved(current)?current:available.find(moved))||current||available[0];
     if(bindings){
       if(area()!=='controls'||!bindings.root.isConnected)bindings=null;
       else if(bindings.poll(pad,now)){
@@ -373,6 +418,7 @@
     if(!talking&&focus.ativo()&&Math.max(Math.abs(x),Math.abs(y))>.52)
       curr.add(Math.abs(x)>Math.abs(y)?x<0?'left':'right':y<0?'up':'down');
     combo=curr.has('rt');
+    const wheelInput=routeWheel(curr,rx,ry);
     if(!menu&&playing()&&!pick&&curr.has('lt')){
       for(const dir of ['up','down'])if(curr.has(dir)&&!last.has(dir))world.zoomBy(dir==='up'?1:-1);
     }
@@ -384,7 +430,7 @@
     else if(playing()){
       const s=state();
       if(x||y||steering){world.steer(x,y);steering=!!(x||y)}
-      if(s.scene==='cave'&&(rx||ry||rightActive||curr.has('lt'))){
+      if(!wheelInput&&s.scene==='cave'&&(rx||ry||rightActive||curr.has('lt'))){
         const precision=curr.has('lt');
         aim.stick(s,rx,ry,prefs.assist&&!precision);
         rightActive=!!(rx||ry);
@@ -394,6 +440,7 @@
     if(slotButton&&curr.has('rs')&&!last.has('rs')){cancel();last=curr;return}
     for(const cmd of last)if(!curr.has(cmd))press(cmd,false);
     for(const cmd of curr){
+      if(wheelInput&&!['lb','start','view'].includes(cmd))continue;
       if(!menu&&curr.has('lt')&&(cmd==='up'||cmd==='down'))continue;
       const fresh=!last.has(cmd);
       if(fresh||focus.ativo()&&['up','down','left','right','lb','rb'].includes(cmd)&&now>=repeatAt){
@@ -472,14 +519,17 @@
     const box=element(body,'div','','preferencias-pad');
     bindings=MapaControle.create(box,buttons,commands,prefs,()=>{save();syncHints()});
     element(box,'h3','Preferências e atalhos');
-    element(box,'p','Use o direcional ou o analógico para navegar. A confirma, B volta, LB/RB percorrem opções e X/Y rolam a página.');
+    element(box,'p','Use o direcional ou o analógico para navegar. A confirma, B volta, LT/RT trocam abas, LB/RB percorrem opções e X/Y rolam a página.');
     const tips=element(box,'p');
     function syncHints(){
+      wheelKeys();
       const doses=key('up')+'/'+key('down');
       tips.textContent='Na fazenda, '+key('x')+' abre ferramentas, '+key('lb')+'/'+key('rb')+' trocam a ferramenta e '+doses+' mudam o insumo. Na caverna, segure '+key('rt')+' com '+['a','b','x','y'].map(key).join('/')+', mire com o analógico direito e solte a técnica. '+key('rs')+' cancela a mira da técnica. Use '+key('lt')+' + '+doses+' para zoom e '+key('left')+'/'+key('right')+' para trocar armas.';
       if(activePad)padTutorial();
+      tips.textContent+=' Segure '+key('rt')+' para técnicas ou '+key('rt')+'+'+key('rb')+' para itens, aponte com o analógico direito e solte. Volte ao centro ou aperte '+key('rs')+' para cancelar.';
     }
     syncHints();
+    element(box,'p','Segure Tab para habilidades ou Alt para itens. Aponte e solte para usar. Volte ao centro para cancelar. F lança a magia do grimório.');
     element(box,'p','Segure 1–4 para mirar com o mouse e solte para usar. Esc ou botão direito cancela. No toque, arraste a técnica até ficar vermelha para cancelar. Ajuste o zoom com a roda ou pinça. Use 5/6 ou Trocar ao lado dos frascos para alternar armas. A ficha permite equipar um conjunto salvo.');
     element(box,'p','Z e V usam as doses e R trava a mira. Segure uma dose e mova o mouse, o dedo ou o analógico para selecionar um atalho. A dose automática prioriza a poção média abaixo de 51% de vida.');
     function choose(label,opts,current,update){

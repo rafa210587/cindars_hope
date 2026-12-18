@@ -657,6 +657,9 @@
   function index(id,pose,dir,action,phase={}){
     return fixIndex(id,pose,dir,action,phase)??legacyIndex(id,pose,dir,action,phase);
   }
+  // Nessas folhas o primeiro perfil olha à esquerda, inclusive nas vistas de costas.
+  // Os gestos de correção têm arte própria, voltada à direita.
+  const leftSheets=new Set([140,141,143,144,145,146,147,148,149,150,152,156,157,160,161,163,164,165,166,167]);
   function tile(id,pose,dir,action,phase){
     const fixed=fixIndex(id,pose,dir,action,phase),fixImage=fixed==null?null:loadFix(id);
     const hasFix=Boolean(fixImage?.complete&&fixImage.naturalWidth===fixColumns*cellSize&&
@@ -668,8 +671,11 @@
     const key=id+'/'+(hasFix?'fix/':'legacy/')+n;
     if(!tiles.has(key)){
       const cv=document.createElement('canvas');cv.width=cv.height=160;cv.bodyHeight=34;
-      cv.authoredSides=hasFix?false:[81,82,84,85,86,88,91,92,93,94,100,105,106,109,113,116,117,120,121,122,123,133,137,138,139,142,151,153,154,155,158,159,162].includes(catalog[id][0])||(catalog[id][0]>=77&&catalog[id][0]<=79)||(catalog[id][0]>=73&&catalog[id][0]<=75)||id==='enemy_frostbound_revenant'||id==='enemy_forge_tyrant_vask'||(catalog[id][0]>=48&&catalog[id][0]<=51)||id==='enemy_dread_chorister'||id==='enemy_draconic_guardian'||id==='enemy_cultist_zealot'||id==='enemy_cracked_bone'||id==='enemy_corrupted_lich_shard';
-      cv.getContext('2d').drawImage(image,localIndex%fixColumns*cellSize,Math.floor(localIndex/fixColumns)*cellSize,cellSize,cellSize,16,28,cellSize,cellSize);
+      cv.authoredSides=hasFix?false:[30,81,82,84,85,86,88,91,92,93,94,100,105,106,109,113,116,117,120,121,122,123,133,137,138,139,142,151,153,154,155,158,159,162].includes(catalog[id][0])||(catalog[id][0]>=77&&catalog[id][0]<=79)||(catalog[id][0]>=73&&catalog[id][0]<=75)||id==='enemy_frostbound_revenant'||id==='enemy_forge_tyrant_vask'||(catalog[id][0]>=48&&catalog[id][0]<=51)||id==='enemy_dread_chorister'||id==='enemy_draconic_guardian'||id==='enemy_cultist_zealot'||id==='enemy_cracked_bone'||id==='enemy_corrupted_lich_shard';
+      const ctx=cv.getContext('2d');
+      // Normalizar uma vez, em torno do pivô. A câmera e a prévia usam o mesmo quadro.
+      if(!hasFix&&leftSheets.has(catalog[id][0]))ctx.setTransform(-1,0,0,1,cv.width,0);
+      ctx.drawImage(image,localIndex%fixColumns*cellSize,Math.floor(localIndex/fixColumns)*cellSize,cellSize,cellSize,16,28,cellSize,cellSize);
       if(tiles.size>=320)tiles.delete(tiles.keys().next().value);
       tiles.set(key,cv);
     }

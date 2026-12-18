@@ -8,10 +8,11 @@ test('a campanha alinha a reação e a chegada ao contato de cada habilidade cor
   for(const id of skills){
     const s={scene:'cave',day:1,hour:10,gold:100,hp:80,energy:100,mana:100,level:100,xp:0,x:.45,y:.6,bag:{}};
     av.init(s);av.preview(s,'enemies','enemy_goblin_scrounger');
-    const a=s.adv,e=a.visited[a.run+'-'+a.floor].enemies[0];s.x=e.x-.035;s.y=e.y;
+    const a=s.adv,e=a.visited[a.run+'-'+a.floor].enemies[0];s.x=e.x-32/require('../piso-caverna').width;s.y=e.y;
     e.hp=e.maxHp=200;a.slots[0]=id;a.heading='right';
-    s.bag.item_weapon_dagger_copper=1;av.act(s,'av:equipRight:item_weapon_dagger_copper');
-    assert.equal(a.right,'weapon_dagger_copper');assert.equal(a.left,null);
+    const w=/grito_desafio|leap_attack|investida_quebra_guarda/.test(id)?'weapon_hammer_iron':'weapon_dagger_copper';
+    s.bag['item_'+w]=1;av.act(s,'av:equipRight:item_'+w);
+    assert.equal(a.right,w);assert.equal(a.left,null);
     av.act(s,'av:slot:0');
     const events=av.effects(s),cast=events.find(ev=>ev.kind==='magic'),impact=events.find(ev=>ev.kind==='impact');
     if(id==='skill_melee_grito_desafio'){

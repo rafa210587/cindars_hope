@@ -84,11 +84,11 @@
     return (1+opening)/(1+armor*(open?.48:1)+scales);
   }
   const attributes=[
-    ['strength','Força','Strength','Ataque físico e postura','Physical attack and posture'],
+    ['strength','Força','Strength','Dano conforme a arma e pressão de postura','Weapon-dependent damage and posture pressure'],
     ['dexterity','Destreza','Dexterity','Dano de armas de destreza, crítico e agilidade','Dexterity weapon damage, critical hits and agility'],
     ['intelligence','Inteligência','Intelligence','Dano mágico e de cajados','Spell and staff damage'],
-    ['willpower','Vontade','Willpower','+4 mana, resistência elemental e duração de bônus','+4 mana, elemental resistance and buff duration'],
-    ['constitution','Constituição','Constitution','+5 vida máxima','+5 maximum health'],
+    ['willpower','Vontade','Willpower','Mana por ponto investido, resistência elemental e duração de bônus','Mana per point spent, elemental resistance and buff duration'],
+    ['constitution','Constituição','Constitution','Vida por ponto investido','Health per point spent'],
     ['breath','Fôlego','Breath','+2 vigor e regeneração','+2 stamina and regeneration']
   ];
   // Só os investimentos precisam ser salvos. O valor inicial é 1 para os seis atributos.
@@ -125,7 +125,8 @@
     }
     return count;
   }
-  const maxHP = a=>100+Math.round(10*pendant(a,'senya'))+5*invested(a,'constitution')+(a.meals?.hpMax?.value||0)+Math.round(100*(a.meals?.feast?.value||0))+5*(a.ranks.survival_hard_skin||0);
+  const vitalBonus=n=>4*Math.min(n,10)+8*Math.min(Math.max(n-10,0),10)+12*Math.max(n-20,0);
+  const maxHP = a=>100+Math.round(10*pendant(a,'senya'))+vitalBonus(invested(a,'constitution'))+(a.meals?.hpMax?.value||0)+Math.round(100*(a.meals?.feast?.value||0))+5*(a.ranks.survival_hard_skin||0);
   const restedEnergy = a=>100+Math.round(10*pendant(a,'maré'))+2*invested(a,'breath')+(a.meals?.energyMax?.value||0)+Math.round(100*(a.meals?.feast?.value||0))+10*(a.ranks.survival_cave_lungs||0);
   const wakingDay=14;
   const overtime=a=>Math.max(0,Math.floor((a?.awakeHours||0)+1e-8)-wakingDay);
@@ -136,8 +137,16 @@
     return {awake,remaining:Math.max(0,wakingDay-awake),limit:wakingDay,extra:overtime(a),
       lost:restedEnergy(a)-maxEnergy(a),reduction:Math.round(100*(1-recoveryFactor(a)))};
   }
-  const maxMana=a=>100+Math.round(10*pendant(a,'nyx'))+4*invested(a,'willpower')+(a.meals?.manaMax?.value||0)+Math.round(100*(a.meals?.feast?.value||0))+10*(a.ranks.magic_mana_well||0);
+  const maxMana=a=>100+Math.round(10*pendant(a,'nyx'))+vitalBonus(invested(a,'willpower'))+(a.meals?.manaMax?.value||0)+Math.round(100*(a.meals?.feast?.value||0))+10*(a.ranks.magic_mana_well||0);
   const limits=s=>({hp:maxHP(s.adv),energy:maxEnergy(s.adv),mana:maxMana(s.adv)});
+  function livingWaterGains(s){
+    const caps=limits(s),factor=recoveryFactor(s.adv),gains={};
+    const hp=Math.round((caps.hp-s.hp)*factor),mana=(caps.mana-s.mana)*factor;
+    if(hp>0)gains.hp=hp;
+    if(mana>0)gains.mana=mana;
+    if(s.energy<caps.energy)gains.energy=caps.energy-s.energy;
+    return gains;
+  }
   function clampVitals(s){
     for(const [key,max] of Object.entries(limits(s)))if(s[key]>max)s[key]=max;
   }
@@ -507,6 +516,10 @@
       const a=s.adv;
       if(!checkedLoadouts.has(a)){
         checkedLoadouts.add(a);
+        a.reserveSlots=Array.from({length:4},(_,i)=>{
+          const key=a.reserveSlots?.[i];
+          return key&&D.skills[key]&&!a.slots.includes(key)&&a.reserveSlots.indexOf(key)===i?key:null;
+        });
         if(!Number.isFinite(a.awakeHours)||a.awakeHours<0)a.awakeHours=0;
         a.pick??=1;
         if(!Number.isInteger(a.deepestXpFloor)){
@@ -539,7 +552,7 @@
     s.adv = {world:Math.floor(Math.random()*2147483647),run:1,floor:1,visited:{},checkpoints:[1],clock:0,awakeHours:0,
       target:null,dead:false,corpse:null,barrier:0,grace:0,guard:0,effect:null,seen:{},kills:{},deepestXpFloor:0,
       right:'weapon_sword_iron',left:null,durability:{weapon_sword_iron:100,weapon_staff_apprentice:100},
-      pick:1,points:0,awarded:Math.floor(s.level/2),ranks:{},slots:[null,null,null,null],tree:'melee',selected:null,
+      pick:1,points:0,awarded:Math.floor(s.level/2),ranks:{},slots:[null,null,null,null],reserveSlots:[null,null,null,null],tree:'melee',selected:null,
       spell:'arcane_projectile',grimoire:['arcane_projectile','spell_minor_heal'],cooldowns:{},fragments:[],carried:[],
       gate:false,ending:null,confirm:null,chapter:1,respecs:0,waterDay:0,chosenBestiary:null,treeMode:'tree',filter:'known'};
     checkedLoadouts.add(s.adv);
@@ -613,6 +626,9 @@
       if(blast.kind==='meteor'){
         const art={art:'starfallShard',element:'arcane',form:9,radiusPx:blast.radiusPx,creature:blast.creature};
         visual(s,'release',blast,blast,art);
+        for(const m of exposedFamiliars(s)){
+          if(dist(blast,m)*1280<=blast.radiusPx&&sight(s,blast,m))grim.rites.harmFamiliar(s,grimApi,m,blast.damage,blast,art);
+        }
         if(dist(blast,s)*1280<=blast.radiusPx&&sight(s,blast,s)){
           const damage=suffer(s,blast.damage,blast.element,blast,art);
           visual(s,damage?'impact':'deflect',blast,s,{...art,amount:damage});
@@ -1192,6 +1208,16 @@
   function suppliesText(coins,items){
     return [coins+' moedas',...entries(items).map(([id,n])=>id==='item_material_stone'?n+' pedras':n+' × '+(oreNames[id]||itemName(id)))].join(' · ');
   }
+  // O ouro não consome o sorteio de materiais e essências da criatura.
+  function showLoot(s,source,before,gold){
+    const lines=gold?['+'+gold+' ouro']:[];
+    for(const [id,n] of entries(s.bag)){
+      const gain=n-(before[id]||0);
+      if(gain>0)lines.push('+'+gain+' '+itemName(id));
+    }
+    if(lines.length)visual(s,'loot',source,source,{lines});
+    return lines.join(' · ');
+  }
   function deliverLoot(s,e,extra,allowRare){
     const a=s.adv,d=D.enemies[e.type],table=D.loot[d.loot],random=rng(a.world+'|'+e.id+'|loot');
     const drops=blessed(s,'Finan')?1.3:1;
@@ -1200,10 +1226,19 @@
     const startingCount=essence?s.bag[essence]||0:0;
     if(e.type==='enemy_glacier_maw')add(s,'item_quest_glacier_hide',1);
     if(table){
-      function award(row){if(row&&random()<row.chance*drops)add(s,row.id,row.min+Math.floor(random()*(row.max-row.min+1)));}
+      const common=!major&&!d.elite&&!e.eliteAffix;
+      // Sorteio independente para preservar as sequências de raros e essências dos saves.
+      function award(row,secondary=false){
+        if(!row||random()>=row.chance*drops)return;
+        const quantity=row.min+Math.floor(random()*(row.max-row.min+1));
+        if(common&&!row.rare){
+          if(secondary&&rng(a.world+'|'+e.id+'|material')()>=.25*drops)return;
+          add(s,row.id,1);
+        }else add(s,row.id,quantity);
+      }
       function pick(rows){
         let roll=random()*rows.reduce((sum,row)=>sum+row.weight,0);
-        award(rows.find(row=>(roll-=row.weight)<0));
+        award(rows.find(row=>(roll-=row.weight)<0),true);
       }
       for(const row of table.fixed)award(row);
       pick(allowRare?table.entries:table.entries.filter(row=>!row.rare));
@@ -1225,12 +1260,30 @@
     const a=s.adv,earned=Math.floor(s.level/2);
     if(earned>a.awarded){a.points+=earned-a.awarded;a.awarded=earned;}
   }
+  const promotions=new WeakMap(),fundamentalSeen=new WeakMap();
+  // A patente nova das magias de iniciação usa o mesmo anúncio do nível.
+  // A primeira leitura só registra, então carregar uma campanha não repete o aviso.
+  function promotion(s){
+    const a=s?.adv;
+    if(a?.ranks){
+      const seen=fundamentalSeen.get(s),now={};
+      for(const id of ['arcane_projectile','spell_minor_heal']){
+        now[id]=grim.fundamental(a,id)?.rank||1;
+        if(seen&&now[id]>seen[id])promotions.set(s,{level:s.level,rank:now[id],spell:id,
+          label:D.spells[id].name+' '+['','I','II','III'][now[id]],at:performance.now()});
+      }
+      fundamentalSeen.set(s,now);
+    }
+    return promotions.get(s);
+  }
   function rewardXp(s,amount,frontier=0) {
+    const previousLevel=s.level;
     const factor=1+(s.adv?.meals?.xp?.value||0);
     const earned=Math.round((amount+frontier)*factor);
     grim.reward(s,Math.round(amount*factor));
     s.xp+=earned;
     while(s.level<100&&s.xp>=nextXp(s.level)){s.xp-=nextXp(s.level++);}
+    if(s.level>previousLevel)promotions.set(s,{level:s.level,at:performance.now()});
     syncPoints(s);
     return earned;
   }
@@ -1249,7 +1302,7 @@
     delete a.rootUntil;delete a.rootRearmAt;delete a.weaknessUntil;
     delete a.reactions;
     if(ritualHere(s)?.outcome==='active')s.village.duel.outcome='abandoned';
-    cancelSwings(a);a.dead=true;s.hp=0;a.confirm=null;delete a.battleRhythm;
+    cancelSwings(a);a.dead=true;delete a.minorRegen;s.hp=0;a.confirm=null;delete a.battleRhythm;
     provenance.reconcile(s);
     const origins=s.origin.stores;
     origins.corpse=origins.bag;origins.deadGear=origins.gear;origins.bag={};origins.gear={};s.origin.slots=[];
@@ -1852,7 +1905,10 @@
     const frontier=frontierXp(s,e);
     const xp=rewardXp(s,(d.xp||10)*num(1+.08*levelGap,.25,2)*(magical?1+mark(s,'MagicXpPercent'):1),frontier);
     const lootRoll=rng(a.world+'|'+e.id+'|reward')();
+    const beforeLoot={...s.bag};
     deliverLoot(s,e,lootRoll<modifier(s,'ExtraLootRollChance')+(d.faction?.includes('beast')?mark(s,'BeastDropPercent'):0),levelGap>-15);
+    const coins=rng(a.world+'|'+e.id+'|coins');
+    const gold=levelGap>-15&&!e.boss&&!d.boss&&!d.mini&&coins()<.15?foundGold(s,1+Math.floor(coins()*3)):0;
     if(e.boss){
       const rewards=Object.keys(accessory).filter(id=>id.startsWith('item_acc_'));
       add(s,rewards[Math.floor(lootRoll*rewards.length)]);
@@ -1882,8 +1938,10 @@
     }
     if(e.boss&&e.type==='boss_ithryndor')a.branchDone=true;
     // O golpe já derrotou a criatura. Reserve o saque excedente para retirada na mochila.
+    const lootText=showLoot(s,e,beforeLoot,gold);
     const excess=reserveOverflow(s);
     return creatureName(e)+' derrotado · +'+xp+' XP'+(e.boss&&release?' · Fragmento da '+names[frag]:'')+
+      (lootText?' · '+lootText:'')+
       (excess?' · Saque aguardando retirada no inventário.':'');
   }
   const attackLabels={
@@ -2275,6 +2333,26 @@
       }
     }
   }
+  function magicalMove(move){
+    if(move.code)return /^[MN]/.test(move.code);
+    return [2,3,9].includes(move.kind)&&!!move.element&&move.element!=='physical';
+  }
+  function exposedFamiliars(s){
+    const a=s.adv,r=a.rites;
+    if(!r||r.floor!==a.floor||r.run!==a.run)return [];
+    return Object.values(r.summons).filter(m=>m.until>a.clock);
+  }
+  function familiarInPath(s,shot,step){
+    let nearest=null;
+    for(const m of exposedFamiliars(s)){
+      const dx=(m.x-shot.x)*caveWidth,dy=(m.y-shot.y)*caveHeight;
+      const along=num(dx*shot.dx+dy*shot.dy,0,step);
+      if(Math.hypot(dx-shot.dx*along,dy-shot.dy*along)<12&&sight(s,shot,m)){
+        nearest=m;step=along;
+      }
+    }
+    return nearest;
+  }
   function advanceShots(s,f,dt){
     if(!f.shots?.length)return;
     const remaining=[];
@@ -2283,8 +2361,16 @@
       const sx=(s.x-shot.x)*caveWidth,sy=(s.y-shot.y)*caveHeight;
       const along=num(sx*shot.dx+sy*shot.dy,0,step);
       const closest={x:shot.x+shot.dx*along/caveWidth,y:shot.y+shot.dy*along/caveHeight};
-      if(s.adv.rites&&grim.rites.shot(s,grimApi,shot,Math.hypot(sx-along*shot.dx,sy-along*shot.dy)<13&&sight(s,shot,closest)))continue;
-      if(!s.adv.dead&&Math.hypot(sx-along*shot.dx,sy-along*shot.dy)<13&&sight(s,shot,closest)){
+      const heroContact=!s.adv.dead&&Math.hypot(sx-along*shot.dx,sy-along*shot.dy)<13&&sight(s,shot,closest);
+      if(s.adv.rites&&(shot.magic??(shot.element&&shot.element!=='physical'))){
+        const m=familiarInPath(s,shot,heroContact?along:step);
+        if(m){
+          grim.rites.harmFamiliar(s,grimApi,m,shot.damage,shot,{art:shot.art,element:shot.element});
+          continue;
+        }
+      }
+      if(s.adv.rites&&grim.rites.shot(s,grimApi,shot,heroContact))continue;
+      if(heroContact){
         const before=s.hp;
         const outcome={};
         // Os três projéteis da bruxa cobrem um leque. A sobreposição a curta distância
@@ -2854,10 +2940,25 @@
             ...(e.elderPhase?{elderPhase:e.elderPhase,level:e.level}:{}),
             dx:Math.cos(angle+offset),dy:Math.sin(angle+offset),left:Math.max(140,Math.hypot(dx,dy)+48),
             ...(destination.id==='action_veilkin_witch_ranged'&&e.level<=50?{volleyAt:a.clock}:{}),
-            speed:destination.id==='beam'?700:380,damage:Math.ceil(destination.reflectedPower??raw*(destination.follow?.55:1)),element:art.element,
+            magic:magicalMove(action),speed:destination.id==='beam'?700:380,damage:Math.ceil(destination.reflectedPower??raw*(destination.follow?.55:1)),element:art.element,
             statuses:[...new Set([action.debuff,...Array.isArray(action.statuses)?action.statuses:[]].filter(Boolean))]});
         }
         return '';
+      }
+      if(a.rites&&magicalMove(action)){
+        for(const m of exposedFamiliars(s)){
+          if(!sight(s,e,m))continue;
+          const inside=line=>{
+            const dx=(line.tx-line.x)*caveWidth,dy=(line.ty-line.y)*caveHeight,len=Math.hypot(dx,dy);
+            if(len<1)return false;
+            const x=(m.x-line.x)*caveWidth,y=(m.y-line.y)*caveHeight,along=(dx*x+dy*y)/len;
+            return along>=0&&along<=(destination.conePx||len)&&Math.abs(x*dy-y*dx)/len<=(destination.conePx?8+.32*along:destination.beamWidth);
+          };
+          const hit=destination.lanes?destination.lanes.some(inside):
+            destination.beamWidth||destination.conePx?inside({x:guardSource.x,y:guardSource.y,tx:destination.x,ty:destination.y}):
+            destination.radiusPx&&dist(destination,m)*1280<=destination.radiusPx;
+          if(hit)grim.rites.harmFamiliar(s,grimApi,m,raw*(destination.follow?.55:1),e,art);
+        }
       }
       if(destination.flank&&dist(e,s)*1280>(destination.radiusPx||1.5*caveTilePixels))return '';
       if(destination.lanes){
@@ -2983,7 +3084,10 @@
       delete e.packTurn;
       e.pending={id:actId||'',depthBonus:tactics.power(e),form:attack.kind,element:attack.element,at:a.clock+duration,duration,x:s.x,y:s.y};
       if((!duel||tactics.vaivem?.(a))&&!attack.beamWidth&&(attack.kind===1||attack.kind===2)){
-        const ponto=tactics.antecipar?.(a,duration,caveWidth,caveHeight);
+        // Um conjurador comum pode mirar o familiar mais próximo no início do aviso.
+        const familiar=!duel&&!e.boss&&magicalMove(attack)&&(e.uses||0)%3===0&&
+          exposedFamiliars(s).filter(m=>dist(e,m)<distance&&sight(s,e,m)).sort((l,r)=>dist(e,l)-dist(e,r))[0];
+        const ponto=familiar?{x:familiar.x,y:familiar.y}:tactics.antecipar?.(a,duration,caveWidth,caveHeight);
         if(ponto&&caveFloor.clear(ponto.x,ponto.y,f.nodes)&&sight(s,e,ponto))Object.assign(e.pending,ponto);
       }
       if(actId==='doomVerse'){
@@ -3232,6 +3336,11 @@
     if(a.dead)return 'Você caiu.';
     const weaponReport=advanceWeapons(s,dt);
     if(a.spellBarrier&&a.clock+1e-9>=a.spellBarrier.until)clearSpellBarrier(a);
+    const regen=a.minorRegen;
+    if(regen&&a.clock+1e-9>=regen.next){
+      healPlayer(s,2);regen.next++;
+      if(--regen.ticks<=0)delete a.minorRegen;
+    }
     const echo=a.confluence?.echo;
     if(echo){
       const due=Math.floor(echo.total*Math.min(1,(a.clock-echo.start)/echo.duration));
@@ -3807,8 +3916,14 @@
     if(!d.damage)return 0;
     const magical=D.spells[id]||id.includes('_magic_'),a=s.adv;
     let power=(wandProfiles[channel(s,id,d)]?.damage??d.damage)+(rank-1)*(d.perRank||0);
-    if(id==='arcane_projectile')power+=a.ranks.magic_arcane_bolt_mastery||0;
-    if(magical)power=(power+invested(a,'intelligence')+(a.ranks.magic_arcane_edge||0))*(1+modifier(s,'MagicDamagePercent'));
+    if(id==='arcane_projectile')power+=(a.ranks.magic_arcane_bolt_mastery||0)+grim.fundamental(a,id).bonus;
+    if(magical){
+      const intellect=invested(a,'intelligence');
+      // Magia de iniciação. Os três primeiros pontos ajudam, mas a potência não acompanha as árvores.
+      const gain=id==='arcane_projectile'?Math.min(3,intellect):intellect;
+      power=(power+gain+(a.ranks.magic_arcane_edge||0))*(1+modifier(s,'MagicDamagePercent'));
+      if(id!=='arcane_projectile'&&usable(a,a.right))power*=1+grim.resonance(a,a.right,{k:2,damage:d.damage,offensiveElement:d.offensiveElement},grimApi);
+    }
     return power;
   }
   function supportSpellOutput(id,spell,rank){
@@ -3850,7 +3965,7 @@
     add('Ataque','durabilityMax','Integridade máxima da arma',a.right?durabilityMax(a,a.right):0);
     const spellFactor=spell.discipline===2?1+seedOutput[seedRank(a,spell)]:1;
     if(spell.damage) add('Magia','spellDamage','Dano bruto da magia preparada',Math.round(spellPower(s,a.spell,spell)*spellFactor*(raw+(a.meals?.magic?.value||0)*(1+mark(s,'DamageDealtAndTakenPercent')))));
-    const support=supportSpellOutput(a.spell,spell,seedRank(a,spell));
+    const support=supportSpellOutput(a.spell,{...spell,...grim.fundamental(a,a.spell)},seedRank(a,spell));
     if(support.healing) add('Magia','spellHealing','Cura da magia preparada',healingReceived(s,support.healing));
     if(support.barrier) add('Magia','spellBarrier','Barreira da magia preparada',support.barrier);
     add('Magia','spellMana','Mana por conjuração',powerMana(s,a.spell,spell),'',true);
@@ -3991,16 +4106,19 @@
     if(site.lichOwner)return 'Filactério destruído. O acólito perdeu a proteção.';
     if(site.hp)return (def?.breakable||'Objeto')+' rachou. Mais um golpe.';
     const drop=['wood','spores','arcane_crystal','stone','stone','stone','arcane_crystal','iron_ore','stone'][band];
-    const item='item_material_'+drop;add(s,item,1);
+    const beforeLoot={...s.bag};
+    add(s,'item_material_'+drop,1);
     const roll=rng([s.adv.world,s.adv.run,s.adv.floor,site.id,'destrocos'].join('|'))();
-    let bonus='';
-    if(roll<.25){
-      const gold=foundGold(s,2+band+Math.floor(roll*16));bonus='+'+gold+' ouro';
-    }else if(roll<.5){
-      const extra=roll<.40?['copper_ore','copper_ore','iron_ore','iron_ore','silver_ore','mithril_ore','arcane_crystal','mithril_ore','arcane_crystal'].map(k=>'item_material_'+k)[band]:'item_consumable_potion_hp_small';
-      add(s,extra);bonus='+1 '+itemName(extra);
+    let gold=0;
+    if(roll<.30){
+      gold=foundGold(s,2+band+Math.floor(roll*4/.30));
+    }else if(roll<.55){
+      const extra=roll<.45?'item_material_'+['copper_ore','copper_ore','iron_ore','iron_ore','silver_ore','mithril_ore','arcane_crystal','mithril_ore','arcane_crystal'][band]:'item_consumable_potion_hp_small';
+      add(s,extra);
     }
-    return (def?.brokenText||'O objeto se desfez.')+' +1 '+itemName(item)+'.'+(bonus?' '+bonus+'.':'');
+    const text=showLoot(s,site,beforeLoot,gold);
+    const excess=reserveOverflow(s);
+    return (def?.brokenText||'O objeto se desfez.')+' '+text+'.'+(excess?' Saque aguardando retirada no inventário.':'');
   }
   // Estado transitório do combate. O save não leva imagens, callbacks ou referências de alvos.
   const swings=new WeakMap(),chains=new WeakMap();
@@ -4226,7 +4344,7 @@
       A('dodge','Esquivar','Proteção por 0,40 s · '+dodgeCost(s).toFixed(1)+' vigor',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dodge')||(s.energy<dodgeCost(s)?'Vigor insuficiente':'')),
       A('magic',D.spells[a.spell].name,'Magia preparada · '+powerMana(s,a.spell,D.spells[a.spell])+' mana',castBlock(s,a.spell,D.spells[a.spell])),
       A('breathe','Recuperar o fôlego','+16 vigor e +6 mana · recarga de 5 s · expõe à reação do alvo',cooldown(s,'breathe'))];
-    a.slots.forEach((id,i)=>{if(id)rows.push(A('slot:'+i,(i+1)+' · '+D.skills[id].name,'Habilidade equipada',castBlock(s,id,D.skills[id])));});
+    prepared(a).forEach((id,i)=>{if(id)rows.push(A('slot:'+i,(i+1)+' · '+D.skills[id].name,'Habilidade equipada',castBlock(s,id,D.skills[id])));});
     return rows;
   }
   const fixedBowShots=new Set(['skill_ranged_line_piercer','skill_ranged_multishot_fan','skill_ranged_bleeding_arrow']);
@@ -4300,6 +4418,8 @@
     const technique=grim.actions[id]?.id;
     if(healingSealed(s)&&(d?.heal||id==='spell_heal'||id==='skill_survival_last_breath'||grim.restore.has(technique)||['S21','A5'].includes(technique)))return healingBlock(s);
     if(grim.actions[id])return grim.block(s,d,grimApi);
+    const mismatch=grim.gripBlock(s.adv,grim.actions[grim.aliases[id]],usable);
+    if(mismatch)return mismatch;
     if(grim.aliases[id]&&ready(s,grim.aliases[id]))return 'Em recarga.';
     if(s.adv.rootUntil>s.adv.clock&&travelsOnCast(id,d))return rootedMessage;
     if(s.adv.silenceUntil>s.adv.clock)return 'Silêncio impede a conjuração';
@@ -4384,8 +4504,9 @@
           const sector=['leste','sudeste','sul','sudoeste','oeste','noroeste','norte','nordeste'][(Math.round(Math.atan2(dy,dx)*4/Math.PI)+8)%8];
           const steps=Math.round(Math.hypot(dx,dy)/caveTilePixels);
           const position=steps?sector+' · '+steps+(steps===1?' bloco':' blocos'):'aqui';
+          const hidden=hits>0&&f.pedrasRetiradas?.includes(n.id);
           const cost=auxiliary&&!reason?'Retirar 1 pedra · minério preservado':hits+(hits===1?' golpe restante':' golpes restantes');
-          rows.push(A('mine:'+n.id,ore.name,position+' · '+cost+' · ferramenta grau '+ore.tier+' · '+ore.energy+' de vigor',reason));
+          rows.push(A('mine:'+n.id,ore.name,(hidden?'Veio oculto sob a pedra · ':'')+position+' · '+cost+' · ferramenta grau '+ore.tier+' · '+ore.energy+' de vigor',reason));
         }
         const cache=f.sites.find(p=>p.kind==='treasure'),reward=chestSupplies(s,f);
         const risk=['','Risco baixo','Risco médio','Risco alto'][reward.tier];
@@ -4448,6 +4569,11 @@
             return ' · '+trainText(pt,en)+' '+format(before)+(points&&current<100&&after!==before?' → '+format(after):'');
           };
           const bonus=cap=>n=>+(100*curve(n)*cap/build.curve[build.curve.length-1][1]).toFixed(2);
+          if(id==='constitution'||id==='willpower'){
+            const hp=id==='constitution',base=(hp?maxHP(a):maxMana(a))-vitalBonus(current-1);
+            preview+=' · 1–10 +4 / 11–20 +8 / 21+ +12';
+            preview+=progress(hp?'Vida máxima':'Mana máxima',hp?'Maximum health':'Maximum mana',n=>base+vitalBonus(n),'');
+          }
           if(id==='dexterity'){
             preview+=progress('Crítico físico e mágico','Physical and magic critical chance',n=>+(curve(n,4)*100).toFixed(2));
             preview+=progress('Movimento','Movement',n=>+(curve(n,3)*100).toFixed(2));
@@ -4626,7 +4752,7 @@
     const a=s.adv,pending=a.pendingSpell;if(!pending)return;
     delete a.pendingSpell;
     const queue=effects(s),cast=queue.findLastIndex(event=>event.kind==='magic'&&event.art===pending.id);
-    if(cast>=0)queue.splice(cast,1);
+    if(cast>=0){queue[cast].cancelled=true;queue.splice(cast,1);}
     s.mana=Math.min(maxMana(a),s.mana+pending.mana);
     if(pending.wand)a.wandCharges[pending.wand]=Math.min(wandProfiles[pending.wand].charges,charges(a,pending.wand)+1);
   }
@@ -4654,8 +4780,10 @@
     const used=chargeItem(s,supplies[id]),potency=payload(used);
     if(used&&--s.bag[used]===0)delete s.bag[used];
     const plan={rank,castPower,wand,charge,ammo,used,potency,mana,seedRank:seedRank(a,d)};
+    const base=grim.fundamental(a,id);
+    if(base)Object.assign(plan,{baseRank:base.rank,evolution:base.evolution,castTime:base.castTime,range:base.range,heal:base.heal});
     if(d===D.spells[id]&&d.castTime>0){
-      Object.assign(plan,{id,mana,origin:{x:s.x,y:s.y},scene:s.scene,house:s.house,run:a.run,floor:a.floor,ready:a.clock+d.castTime});
+      Object.assign(plan,{id,mana,origin:{x:s.x,y:s.y},scene:s.scene,house:s.house,run:a.run,floor:a.floor,ready:a.clock+(plan.castTime??d.castTime)});
       a.pendingSpell=plan;
     }
     const result=resolveCast(s,id,d,plan,false);
@@ -4675,28 +4803,45 @@
   // A conjuração paga o custo uma vez. O voo mantém IDs e coordenadas simples
   // para que salvar e voltar no meio do trajeto não antecipe nem duplique o dano.
   const aimedSpells=new Set(['arcane_projectile','spell_fireball','spell_ice_spike','skill_magic_fire_spark']);
+  function arcaneTargets(s,origin,first,reach,evolution){
+    const dx=(first.x-origin.x)*caveWidth,dy=(first.y-origin.y)*caveHeight,len=Math.hypot(dx,dy)||1;
+    const side=living(s).filter(o=>{
+      if(o===first||neutral(s,o)||dist(origin,o)>reach||!sight(s,origin,o))return false;
+      const x=(o.x-origin.x)*caveWidth,y=(o.y-origin.y)*caveHeight;
+      const along=(x*dx+y*dy)/len,cross=Math.abs(x*dy-y*dx)/len;
+      return evolution==='pierce'?along>len&&cross<=14:along>0&&cross<=along*.65&&dist(first,o)*1280<=90;
+    }).sort((l,r)=>dist(origin,l)-dist(origin,r)).slice(0,2);
+    if(evolution==='pierce')return [first,...side].map((foe,i)=>({foe,factor:[1,.6,.4][i]}));
+    return [first,side[0]||first,side[1]||first].map(foe=>({foe,factor:foe===first?.4:.6}));
+  }
   function advanceSpells(s){
     const a=s.adv,shots=a.flyingSpells;
     delete a.flyingSpells;
     for(const shot of shots){
       if(a.dead||s.scene!=='cave'||a.run!==shot.run||a.floor!==shot.floor||!aimedSpells.has(shot.id))continue;
       const {id,origin,point}=shot,d=D.spells[id]||D.skills[id];
-      const target=shot.target&&living(s).find(e=>e.id===shot.target&&!neutral(s,e));
-      const contact=target&&sight(s,origin,target);
-      if(contact){
-        point.x=target.x;point.y=target.y;
-        const ev=effects(s).findLast(v=>v.kind==='magic'&&v.art===id&&v.started===shot.start);
-        if(ev){ev.tx=point.x;ev.ty=point.y;ev.contacts=[{...point}];}
-      }
       if(a.clock+1e-9<shot.at){(a.flyingSpells??=[]).push(shot);continue;}
       if(!sight(s,origin,point))continue;
       breakByPower(s,origin,point,shot.radius,false,null,d.offensiveElement==='fire');
-      if(!contact||!target.hp||a.dead)continue;
+      if(a.dead)continue;
+      // Aproximar-se pelo eixo do disparo ainda acerta. Sair de lado evita o contato.
+      const dx=(point.x-origin.x)*caveWidth,dy=(point.y-origin.y)*caveHeight;
+      const length=Math.hypot(dx,dy)||1;
+      const target=shot.target&&living(s).find(o=>{
+        if(o.id!==shot.target||neutral(s,o)||o.hidden||o.reassembleAt||!sight(s,origin,o))return false;
+        const x=(o.x-origin.x)*caveWidth,y=(o.y-origin.y)*caveHeight;
+        const along=(dx*x+dy*y)/length;
+        return along>=0&&along<=length+12&&Math.abs(dx*y-dy*x)<=(shot.evolution==='pierce'?26:12)*length;
+      });
       const blast=build.blast[id];
       const others=blast&&living(s).filter(o=>o!==target&&!neutral(s,o)&&
         dist(point,o)*1280<=blast.radius+1e-7&&sight(s,point,o)&&sight(s,origin,o));
       const strike=(foe,power,status)=>hit(s,foe,power,status,true,id,s,0,null,true,shot.extraCrit,shot.critical);
-      const message=strike(target,shot.power,shot.status);
+      const before=target?.hp,message=target&&strike(target,shot.power,shot.status);
+      if(target&&id==='arcane_projectile'&&target.hp<before&&!shot.credited){
+        grim.credit(a,shot);
+        for(const q of shots)if(q.id===id&&q.start===shot.start)q.credited=true;
+      }
       if(message)globalThis.Estado?.nota(s,message);
       if(blast)for(const foe of others){
         const falloff=1-.5*dist(point,foe)*1280/blast.radius;
@@ -4706,12 +4851,12 @@
   }
   function resolveCast(s,id,d,plan,release){
     const a=s.adv,{rank,castPower,wand,charge,ammo,used,potency}=plan;
-    const castData=d.maxCharge?{...d,range:d.range+(d.maxRange-d.range)*charge}:d;
+    const castData=plan.baseRank?{...d,range:plan.range}:d.maxCharge?{...d,range:d.range+(d.maxRange-d.range)*charge}:d;
     const caster=release&&plan.origin?{...s,...plan.origin}:s;
     const {radius,reach,cone}=geometry(id,castData,s);
     const paths=s.scene==='cave'&&(d.maxCharge||fixedBowShots.has(id))?bowPaths(s,id,reach*1280):null;
     const singleArrow=d.maxCharge||id==='skill_ranged_bleeding_arrow';
-    let e=paths?paths.contacts[0]?.foe:s.scene==='cave'?(id==='skill_survival_isca_improvisada'?target(s):castTarget(caster,id,castData)):null;
+    let e=plan.shotPath?plan.shotPath[0].foe:paths?paths.contacts[0]?.foe:s.scene==='cave'?(id==='skill_survival_isca_improvisada'?target(s):castTarget(caster,id,castData)):null;
     if(d.shape===1&&plan===a.pendingSpell){
       plan.aim=e?{x:(e.x-s.x)*caveWidth,y:(e.y-s.y)*caveHeight}:direction(s);
     }
@@ -4732,9 +4877,16 @@
     const payloadFamily=used?.includes('fire')?'fire':used?.includes('frost')?'ice':used?.includes('shock')?'storm':used?.includes('toxic')?'venom':'earth';
     const previous=release&&effects(s).findLast(event=>event.kind==='magic'&&event.art===id);
     const offensiveSpell=d.damage>0&&(D.spells[id]||id.startsWith('skill_magic_'));
-    const object=offensiveSpell&&!e&&!(d.pulses>1)&&d.shape===0?breakableInSwing(caster,reach,true):null;
-    const aimPoint=d.pulses>1?cloudAim(s,id,d):atTarget?(singleArrow&&e?e:paths?.ends[0]||e||object||freeAim(s,reach)):s;
-    const castEvent=previous||effect(s,'magic',s,aimPoint,{art:id,rank:grim.divineRank(a,id),element:d.status||'',form:d.shape,projectiles:d.projectiles||1,charge,fromDraw:!!d.maxCharge,flightSpeed,payloadFamily,radiusPx:radius*1280,reachPx:reach*1280,contacts:paths?.fan?paths.ends.slice():atTarget&&e?[{x:e.x,y:e.y}]:[]});
+    const object=plan.shotPath?plan.aimedObject:offensiveSpell&&!e&&!(d.pulses>1)&&d.shape===0?breakableInSwing(caster,reach,true):null;
+    const aimPoint=plan.destination||(d.pulses>1?cloudAim(s,id,d):atTarget?(singleArrow&&e?e:paths?.ends[0]||e||object||freeAim(s,reach)):s);
+    const castEvent=previous||effect(s,'magic',s,aimPoint,{art:id,rank:plan.baseRank||grim.divineRank(a,id),evolution:plan.evolution,delaySeconds:plan.castTime,element:d.status||'',form:d.shape,projectiles:d.projectiles||1,charge,fromDraw:!!d.maxCharge,flightSpeed,payloadFamily,radiusPx:radius*1280,reachPx:reach*1280,contacts:paths?.fan?paths.ends.slice():atTarget&&e?[{x:e.x,y:e.y}]:[]});
+    if(aimedSpells.has(id)&&!plan.shotPath){
+      const hits=e&&plan.evolution?arcaneTargets(s,caster,e,reach,plan.evolution):[{foe:e,factor:1}];
+      plan.shotPath=hits.map(({foe,factor})=>({foe:foe?{id:foe.id,x:foe.x,y:foe.y}:null,factor}));
+      plan.destination={x:aimPoint.x,y:aimPoint.y};
+      plan.aimedObject=!!object;
+      if(e)castEvent.contacts=plan.shotPath.map(({foe})=>({x:foe.x,y:foe.y}));
+    }
     if(plan===a.pendingSpell)return d.name+(atTarget&&!e?' · sem contato':' · conjurando');
     commitConfluence(s,d,plan);
     if(aimedSpells.has(id)&&s.scene==='cave'){
@@ -4744,9 +4896,23 @@
       const critical=e&&D.spells[id]?rollCritical(a,critChance(a,focusCrit(a)+seedCrit[rank])):null;
       if(d.offensiveElement)a.lastOffensiveElement=d.offensiveElement;
       if(build.blast[id])castEvent.blastPx=build.blast[id].radius;
-      if(e||object)(a.flyingSpells??=[]).push({id,start,at:start+powerImpactDelay(id,d)/1000,
-        run:a.run,floor:a.floor,origin:{x:caster.x,y:caster.y},point:{x:aimPoint.x,y:aimPoint.y},
-        target:e?.id,radius:radius*1280,power:castPower*(1+seedOutput[rank]),status:element,critical,extraCrit:seedCrit[rank]});
+      if(e||object){
+        const hits=plan.shotPath;
+        // Concentração da tríade em um alvo não repete críticos, efeitos ou crédito.
+        const grouped=new Map();
+        for(const {foe,factor} of hits){
+          const key=foe?.id;
+          const group=grouped.get(key);
+          if(group)group.factor+=factor;
+          else grouped.set(key,{foe,factor});
+        }
+        for(const {foe,factor} of grouped.values()){
+          const i=hits.findIndex(h=>h.foe===foe),p=foe||aimPoint;
+          (a.flyingSpells??=[]).push({id,start,at:start+powerImpactDelay(id,d)/1000+(plan.evolution==='pierce'?i*.09:0),
+            run:a.run,floor:a.floor,origin:{x:caster.x,y:caster.y},point:{x:p.x,y:p.y},index:i,evolution:plan.evolution,
+            target:foe?.id,radius:radius*1280,power:castPower*factor*(1+seedOutput[rank]),status:element,critical,extraCrit:seedCrit[rank]});
+        }
+      }
       return d.name+(e||object?'':' · sem contato');
     }
     if(offensiveSpell&&s.scene==='cave'){
@@ -4759,7 +4925,12 @@
     }
     if(d.offensiveElement)a.lastOffensiveElement=d.offensiveElement;
     if(release)castEvent.contacts=e?[{x:e.x,y:e.y}]:[];
-    const support=supportSpellOutput(id,d,plan.seedRank);
+    const support=supportSpellOutput(id,plan.baseRank?{...d,heal:plan.heal}:d,plan.seedRank);
+    if(plan.evolution==='regen')a.minorRegen={ticks:4,next:a.clock+1};
+    if(plan.evolution==='shield'&&!(a.spellBarrier?.points>=10)){
+      clearSpellBarrier(a);
+      a.spellBarrier={points:10,until:a.clock+4};a.barrier+=10;
+    }
     if(support.healing){const hp=s.hp;healPlayer(s,support.healing);if(s.hp>hp)grim.credit(a,plan);}
     if(d.energy&&D.spells[id])s.energy=Math.min(maxEnergy(a),s.energy+d.energy);
     if(d.restore)s.mana=Math.min(maxMana(a),s.mana+d.restore*recoveryFactor(a));
@@ -4925,10 +5096,25 @@
     if(!item||(!item.weapon&&!wearSlot(id)))return null;
     return Object.values(globalThis.AldeiaDados?.recipes||{}).find(r=>r.output===base&&r.qty===1&&entries(r.ingredients).reduce((total,[material,n])=>total+(D.commonMaterials[material]?n:0),0)>=2);
   }
+  const prepared=a=>a.slots.concat(a.reserveSlots||[null,null,null,null]);
+  function slotSupply(s,key){
+    const base=supplies[key]||grim.supplies[grim.actions[key]?.id];
+    return base&&chargeItem(s,base);
+  }
+  function slotInfo(s,key){
+    const a=s.adv,d=grim.actions[key];
+    const blocked=castBlock(s,key,D.skills[key]||D.spells[key])||'';
+    const remaining=blocked?Math.max(0,(a.cooldowns[key]||0)-a.clock,(a.cooldowns[grim.aliases[key]]||0)-a.clock):0;
+    return {blocked,remaining,combo:!!d&&grim.ready(a,d.id)};
+  }
   function bindSlot(a,index,key){
-    if(a.chargingSkill&&[key,a.slots[index]].includes(a.chargingSkill.id))a.chargingSkill=null;
-    a.slots=a.slots.map(id=>id===key||id===grim.aliases[key]?null:id);
-    a.slots[index]=key;grim.pruneDuos(a);
+    const list=prepared(a);
+    if(a.chargingSkill&&[key,list[index]].includes(a.chargingSkill.id))a.chargingSkill=null;
+    const updated=list.map(id=>id===key||id===grim.aliases[key]||grim.aliases[id]===key?null:id);
+    updated[index]=key;
+    a.slots=updated.slice(0,4);a.reserveSlots=updated.slice(4);
+    grim.pruneDuos(a);
+    if(!key)return 'Encaixe liberado.';
     return D.skills[key].name+' equipada no encaixe '+(index+1)+'.';
   }
   function reserveOverflow(s) {
@@ -4996,9 +5182,9 @@
     }
     if(cmd==='equipSkill'){
       const key=id.split(':')[3],index=Number(arg);
-      if(a.dead||!/^([0-3])$/.test(arg)||!key)return 'Encaixe indisponível.';
-      if(key==='empty'){if(a.chargingSkill?.id===a.slots[index])a.chargingSkill=null;a.slots[index]=null;grim.pruneDuos(a);return 'Encaixe liberado.';}
-      if(grim.actions[key])return grim.slotBlock(a,key)||bindSlot(a,index,key);
+      if(a.dead||!/^([0-7])$/.test(arg)||!key)return 'Encaixe indisponível.';
+      if(key==='empty')return bindSlot(a,index,null);
+      if(grim.actions[key])return grim.slotBlock({...a,slots:prepared(a)},key)||bindSlot(a,index,key);
       if(!D.skills[key]||!entries(D.nodes).some(([node,d])=>d.action===key&&a.ranks[node]>0))return 'Treine esta habilidade primeiro.';
       return bindSlot(a,index,key);
     }
@@ -5023,7 +5209,7 @@
     const source=cmdArea==='inventory'&&cmd!=='equipMode'?'characterEquipment':cmdArea;
     const row=(fromBag?itemActions(s,arg):actions(s,source)).find(r=>r.id===id);
     if(!row||row.disabled){
-      if(cmd==='slot'&&a.chargingSkill?.id===a.slots[Number(arg)])a.chargingSkill=null;
+      if(cmd==='slot'&&a.chargingSkill?.id===prepared(a)[Number(arg)])a.chargingSkill=null;
       return row?.disabled||'Ação indisponível neste momento.';
     }
     switch(cmd){
@@ -5095,7 +5281,7 @@
       }
       case 'magic':case 'cast':return cast(s,a.spell,D.spells[a.spell]);
       case 'slot':{
-        const key=a.slots[Number(arg)],node=entries(D.nodes).find(([,d])=>d.action===key)?.[0];
+        const key=prepared(a)[Number(arg)],node=entries(D.nodes).find(([,d])=>d.action===key)?.[0];
         if(grim.actions[key]){
           const technique=grim.actions[key],before=a.cooldowns[key];
           const result=grim.cast(s,technique,grimApi);
@@ -5162,8 +5348,8 @@
       case 'water':case 'bottle':{
         a.waterUses=a.waterDay===s.day?(a.waterUses||1)+1:1;a.waterDay=s.day;
         if(cmd==='bottle'){const n=s.day%28===0?2:1;add(s,'item_consumable_agua_viva',n);return n+' frasco(s) de água viva.';}
-        s.hp+=Math.round((maxHP(a)-s.hp)*recoveryFactor(a));s.energy=maxEnergy(a);
-        s.mana+=(maxMana(a)-s.mana)*recoveryFactor(a);return 'A água viva restaurou seus vitais.';
+        for(const [stat,gain] of Object.entries(livingWaterGains(s)))s[stat]+=gain;
+        return 'A água viva restaurou seus vitais.';
       }
       case 'purify':case 'purifyPlus':grantBlessing(a,cmd==='purify'?8:30);if(cmd==='purifyPlus')s.hp+=Math.round((maxHP(a)-s.hp)*recoveryFactor(a));return 'Purificação concluída · barreira '+a.barrier+'.';
       case 'respec':a.confirm='respec';return 'Confirme a redistribuição na Fonte.';
@@ -5171,7 +5357,7 @@
         if(a.respecs&&s.gold<250)return 'Ouro insuficiente.';
         if(a.respecs)s.gold-=250;a.respecs++;a.points+=Object.values(a.ranks).reduce((sum,n)=>sum+n,0);
         if(a.confluence){if(a.pendingSpell?.seedRank)cancelSpell(s);a.confluence.ledger=[];a.confluence.until=0;a.confluence.rank=0;}
-        delete s.packReservations;delete s.quickPreset;delete a.battleRhythm;if(a.lunarEncounter)a.lunarEncounter.until=0;delete a.grimPack;delete a.grimFinish;delete a.grimCasts;delete a.grimDuos;delete a.rites;delete a.specializations;delete a.evolutions;a.ranks={};a.variants={};a.tradeFocus=null;a.forge=null;a.slots=[null,null,null,null];a.chargingSkill=null;a.confirm=null;a.selected=null;
+        delete s.packReservations;delete s.quickPreset;delete a.battleRhythm;if(a.lunarEncounter)a.lunarEncounter.until=0;delete a.grimPack;delete a.grimFinish;delete a.grimCasts;delete a.grimDuos;delete a.rites;delete a.specializations;delete a.evolutions;a.ranks={};a.variants={};a.tradeFocus=null;a.forge=null;a.slots=[null,null,null,null];a.reserveSlots=[null,null,null,null];a.chargingSkill=null;a.confirm=null;a.selected=null;
         s.hp=Math.min(s.hp,maxHP(a));s.energy=Math.min(s.energy,maxEnergy(a));s.mana=Math.min(s.mana,maxMana(a));
         return 'Pontos reembolsados.';
       }
@@ -5373,12 +5559,13 @@
     a.tree=tree;a.selected=id;go(s,1);return 'skills';
   }
   const spellCost=(s,id)=>D.spells[id]?{mana:powerMana(s,id,D.spells[id]),cooldown:powerCooldown(s,D.spells[id].cd??1)}:null;
-  const grimApi={powerCooldown,skillEnergy,caveFloor,healingReceived,passive,direction,usable,reinforced,weaponDamage,strike,powerMana,buffDuration,staminaCost,modifier,arrow,arrowCount,spendArrows,
+  const grimApi={upgrade,powerCooldown,skillEnergy,caveFloor,healingReceived,passive,direction,usable,reinforced,weaponDamage,strike,powerMana,buffDuration,staminaCost,modifier,arrow,arrowCount,spendArrows,
     chargeItem,itemName,durabilityMax,limits,dodgeOnFloor,effect,visual,healPlayer,grantBlessing,recoveryFactor,
     sight,hit,hitPosture,resistStatus,reveal,moveOnFloor,breakByPower,w:caveWidth,h:caveHeight,
     distance:(p,q)=>dist(p,q)*1280,
     foes:s=>living(s).filter(e=>!neutral(s,e)&&!e.hidden&&!e.reassembleAt),
     aim(s,range){
+      if(globalThis.MiraControle?.vetor?.(s))return contact(s,range/1280)||freeAim(s,range/1280);
       const dir=direction(s);
       const candidates=this.foes(s).filter(e=>dist(s,e)*1280<=range&&sight(s,s,e));
       const chosen=candidates.find(e=>e.id===s.adv.target);
@@ -5413,9 +5600,9 @@
     }
     return {x,y,facing};
   }
-  const api={guardianFocus,land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally,choices)=>grim.profile(s,grim.catalog[id],r,grimApi,ally,choices),
-    companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:(floor,a)=>bands[a?.visited?.[a.run+'-'+floor]?.biomeBand??bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
-  Object.assign(api,{integrity,equipmentWarning,durabilityMax,reactionReady,comboInfo,healingBlock,sleepStatus,recoveryFactor});
+  const api={prepared,slotInfo,slotSupply,guardianFocus,land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally,choices)=>grim.profile(s,grim.catalog[id],r,grimApi,ally,choices),
+    companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:(floor,a)=>bands[a?.visited?.[a.run+'-'+floor]?.biomeBand??bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,promotion,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
+  Object.assign(api,{integrity,equipmentWarning,durabilityMax,reactionReady,comboInfo,healingBlock,sleepStatus,recoveryFactor,livingWaterGains});
   api.aimable=grimApi.foes;
   api.aimLanding=(s,axis,range)=>{
     const probe={...s};dodgeOnFloor(probe,axis,range);

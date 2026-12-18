@@ -10,7 +10,7 @@ test('um nível libera exatamente um ponto, inclusive depois de recuperar um sav
   assert.equal(s.adv.attributes,undefined);choose(s,'intelligence');choose(s,'constitution');choose(s,'willpower');
   const before={...s.adv.attributes};assert.deepEqual(before,{intelligence:1,constitution:1,willpower:1});
   assert.ok(points(s).disabled);choose(s,'breath');assert.deepEqual(s.adv.attributes,before);
-  assert.deepEqual(A.limits(s),{hp:105,energy:100,mana:104});
+  assert.deepEqual(A.limits(s),{hp:104,energy:100,mana:104});
   let raw=null;const storage={getItem:()=>raw,setItem:(_,x)=>{raw=x;}};
   assert.ok(E.salvar(s,'teste',storage));
   for(let n=0;n<2;n++){
@@ -20,6 +20,18 @@ test('um nível libera exatamente um ponto, inclusive depois de recuperar um sav
   }
   A.rewardXp(s,A.nextXp(s.level));assert.match(points(s).detail,/1 ponto disponível/);
   choose(s,'breath');assert.equal(A.limits(s).energy,102);
+});
+test('vida e mana somam faixas de pontos investidos e preservam os bônus de talentos',()=>{
+  const s=E.novo(),a=s.adv;s.level=70;
+  a.ranks.survival_hard_skin=1;a.ranks.magic_mana_well=1;
+  for(const [n,gain,next] of [[0,0,4],[9,36,4],[10,40,8],[11,48,8],[19,112,8],[20,120,12],[21,132,12],[30,240,12]]){
+    a.attributes={constitution:n,willpower:n};
+    assert.deepEqual(A.limits(s),{hp:105+gain,energy:100,mana:110+gain});
+    const rows=A.actions(s,'character');
+    for(const [id,base] of [['constitution',105],['willpower',110]]){
+      assert.ok(rows.find(row=>row.id==='av:attribute:'+id).preview.includes((base+gain)+' → '+(base+gain+next)));
+    }
+  }
 });
 test('a ficha aplica o peso específico da arma, força e o intervalo autorado de cada arco',()=>{
   const s=E.novo(),a=s.adv;s.level=64;a.right='weapon_bow_meteoric';a.durability[a.right]=80;

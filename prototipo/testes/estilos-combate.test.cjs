@@ -108,7 +108,7 @@ test('Força economiza vigor com martelo e Constituição sustenta a guarda pesa
  a.attributes={constitution:75,dexterity:24};
  a.worn={armor:'item_shop_armor_leather'};
  const light=sheet(s);
- assert.equal(light.hp,475);
+ assert.equal(light.hp,880);
  a.worn={armor:'item_armor_heavy_steel',shield:'item_shield_tower_steel'};
  const tank=sheet(s);
  assert.ok(tank.defense>light.defense&&tank.blockReduction>light.blockReduction);

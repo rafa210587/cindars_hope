@@ -16,7 +16,17 @@
     globalThis.Mochila?.sync(s);
     return s;
   }
-  function key(mode) { return prefix + (mode === 'teste' ? 'teste' : 'campanha'); }
+  const campanhas=Object.freeze(['campanha','campanha2','campanha3','campanha4','campanha5']);
+  function key(mode) {
+    // Os modos auxiliares antigos compartilham a chave da primeira campanha.
+    if(/^campanha\d+$/.test(mode)&&!campanhas.includes(mode))return null;
+    return prefix+(mode==='teste'||campanhas.includes(mode)?mode:'campanha');
+  }
+  function reiniciar(mode,anterior){
+    const k=key(mode),fresh=novo();
+    revisions.set(fresh,new Map([[k,revisions.get(anterior)?.get(k)??null]]));
+    return fresh;
+  }
   // Compact only the repeated JSON string tokens of large cave histories.
   // Structural punctuation and numeric coordinates retain their exact JSON representation.
   function serialize(s) {
@@ -46,6 +56,7 @@
   }
   function salvar(s,mode='campanha',storage) {
     const k=key(mode);
+    if(!k)return false;
     invalidInventory.delete(s);
     let slots=revisions.get(s);
     if(!slots){slots=new Map();revisions.set(s,slots);}
@@ -194,7 +205,9 @@
   }
   function inspecionar(mode='campanha',storage){
     try{
-      const k=key(mode),raw=(storage||localStorage).getItem(k);
+      const k=key(mode);
+      if(!k)return {status:'indisponivel',state:null};
+      const raw=(storage||localStorage).getItem(k);
       if(raw==null)return {status:'vazio',state:null};
       const state=decode(raw);
       if(state)revisions.set(state,new Map([[k,raw]]));
@@ -282,7 +295,7 @@
   function lerExtra(key,fallback) {
     try { return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback; } catch { return fallback; }
   }
-  const api={novo,salvar,carregar,inspecionar,dispatch,copiaTeste,nota,tempo,relogio,locais,grupos,salvarExtra,lerExtra,conflito:s=>stale.has(s),inventarioInvalido:s=>invalidInventory.has(s)};
+  const api={campanhas,reiniciar,novo,salvar,carregar,inspecionar,dispatch,copiaTeste,nota,tempo,relogio,locais,grupos,salvarExtra,lerExtra,conflito:s=>stale.has(s),inventarioInvalido:s=>invalidInventory.has(s)};
   globalThis.Estado=api;
   if (typeof module!=='undefined') module.exports=api;
 })();

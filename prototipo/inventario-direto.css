@@ -1,0 +1,48 @@
+#panelBody .tile-model,#panelBody .skill-tiles[hidden]{display:none!important}
+#panelBody .choice-tiles,.bag-commands,.split-step,.bag-bindings,.split-piles{
+  display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));margin-block:10px;min-width:0
+}
+#panelBody .choice-tiles{max-height:19rem;overflow:auto;padding:4px}
+#panelBody .choice-tiles button,.bag-bindings button,#panelBody .bag-commands button,#panelBody .split-step button{
+  display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:44px;
+  background:linear-gradient(#644037,#442731);border:1px solid #ac7754;border-radius:5px;
+  box-shadow:inset 0 2px #fac88125,0 3px #170e1b;color:#ffedca;padding:8px;line-height:1.25
+}
+#panelBody .choice-tiles button{justify-content:start;text-align:left;overflow-wrap:anywhere}
+#panelBody .choice-tiles button small,.spell-tiles>small,.bag-transfer>small{display:block;font-weight:400;font-size:.86rem;color:#e3d5bb;margin-top:4px}
+#panelBody .choice-tiles :disabled{opacity:.65}
+#panelBody .choice-tiles button[aria-pressed=true],#panelBody .bag-bindings button[aria-pressed=true],#panelBody #split-confirm{
+  background:linear-gradient(#297270,#183f43);border-color:#edbd68;color:#ffdf92
+}
+#panelBody :is(.choice-tiles,.bag-bindings,.bag-commands,.split-step) button:is(:focus-visible,:enabled:hover){
+  outline:2px solid #ffdb78;outline-offset:1px;filter:brightness(1.16)
+}
+#panelBody .choice-tiles :is(canvas,.bag-icon),#panelBody .bag-bindings .bag-icon,.split-piles .bag-icon{
+  flex:none;width:38px;height:38px;image-rendering:pixelated;filter:drop-shadow(0 2px #1f1225)
+}
+#panelBody .equipment-compare,.spell-tiles,.skill-tiles,.bag-transfer{
+  border:1px solid #876043;border-radius:5px;padding:12px;background:#261a29;color:#ffda8a;font-weight:bold
+}
+#panelBody .equipment-compare .comparison-result{color:#f4e5d1;font-weight:400}
+#panelBody .bag-commands{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}
+#panelBody .bag-commands button{text-align:center;flex-direction:column;font-weight:bold}
+#panelBody .bag-commands button.blocked{opacity:.7}
+.binding-title{display:block;color:#f1ce86;margin-top:16px;font-size:.93rem}
+.bag-bindings{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#panelBody .bag-bindings button{position:relative;padding:10px 0 3px;background:#211724;border-color:#876043;font-size:1.4rem}
+.bag-bindings kbd{position:absolute;top:0;left:0;color:#fee0a4;background:#291a26;font-size:.75rem;z-index:1;padding:1px 3px}
+#panelBody .bag-bindings button .bag-icon{width:min(78%,40px);height:auto;aspect-ratio:1}
+#panelBody .pack.targeting button:not(.selected){border:2px dashed #90cabe;opacity:1}
+#panelBody .pack.targeting button.selected{box-shadow:inset 0 0 0 3px #ffd379}
+.split-piles,.split-step{grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;font-size:1.25rem}
+.split-piles>div{background:#392632;border:1px solid #73503c;border-radius:6px;padding:6px;display:grid;justify-items:center}
+.split-piles>div:last-child{background:#203f40;border-color:#5d978b}
+.split-piles small{font-size:.86rem;color:#e9d6bf}
+.split-step output{min-width:4ch}
+#panelBody .split-step button{font-size:1.3rem}
+@media(max-width:600px){
+  #panelBody .choice-tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));font-size:.9rem}
+  #panelBody .choice-tiles button{gap:5px;padding:6px}
+  #panelBody .choice-tiles :is(canvas,.bag-icon){width:28px;height:28px}
+  #panelBody .bag-commands{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

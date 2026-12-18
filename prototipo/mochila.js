@@ -90,6 +90,7 @@
     else if(id.includes('_oil_'))a.coating={weapon:a.right,element:id.split('_').pop(),until:a.clock+180};
   }
   function recovery(s,pick){
+    if(pick==='item_consumable_agua_viva')return Aventura.livingWaterGains(s);
     const caps=s.adv?Aventura.limits(s):{hp:100,energy:100,mana:100};
     const potion=potions[pick],d=item(pick),m=meal(pick),effects=potion||(m?{hunger:m[0],energy:m[1],mana:m[2]}:{hunger:d.food,energy:d.energy});
     const gains={};
@@ -101,11 +102,6 @@
       const recoveryRate=stat==='hp'||stat==='mana'?Aventura.recoveryFactor(s.adv):1;
       const gain=Math.min(cap-s[stat],Math.max(0,Math.round(base*(potion?cap:1)*(1+bonus)*recoveryRate)));
       if(gain)gains[stat]=gain;
-    }
-    if(pick==='item_consumable_agua_viva'){
-      const hp=Math.round((caps.hp-s.hp)*Aventura.recoveryFactor(s.adv));
-      if(hp>0)gains.hp=hp;
-      if(s.fatigue>0)gains.fatigue=-Math.min(40,s.fatigue);
     }
     return gains;
   }
@@ -307,9 +303,11 @@
     }
     if(!slot)return local('Selecione uma pilha ocupada.','Select an occupied slot.');
     if(op==='bind'&&Number.isInteger(n)&&n>=0&&n<6){s.quick[n]=slot.id;return local('Item atribuído ao atalho ','Item assigned to shortcut ')+(n+1)+'.';}
-    if(op==='split'){const i=availableSlot(s,s.pack,slot.id);if(i<0||slot.n<2)return local('Divisão indisponível.','Cannot split this stack.');
-      const half=Math.floor(slot.n/2);const src=s.origin.slots[s.selectedItemSlot];
-      s.origin.slots[i]={id:slot.id,rows:provenance.slice(src.rows,half,false)};slot.n-=half;s.pack[i]={id:slot.id,n:half};return local('Pilha dividida.','Stack split.');}
+    if(op==='split'){
+      const i=availableSlot(s,s.pack,slot.id),qty=param===undefined?Math.floor(slot.n/2):n;
+      if(i<0||!Number.isInteger(qty)||qty<1||qty>=slot.n)return local('Divisão indisponível.','Cannot split this stack.');
+      const src=s.origin.slots[s.selectedItemSlot];
+      s.origin.slots[i]={id:slot.id,rows:provenance.slice(src.rows,qty,false)};slot.n-=qty;s.pack[i]={id:slot.id,n:qty};return local('Pilha dividida.','Stack split.');}
     if(op==='move'&&Number.isInteger(n)&&n>=0&&n<s.pack.length&&n!==s.selectedItemSlot){
       const dest=s.pack[n],targetReserve=reserved(s,n),sourceReserve=reserved(s,s.selectedItemSlot);
       if(targetReserve&&slot.id!==targetReserve||dest&&sourceReserve&&dest.id!==sourceReserve)return local('Remova a reserva antes de trocar os tipos de item.','Remove the reservation before swapping item types.');

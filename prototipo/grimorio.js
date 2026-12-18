@@ -71,6 +71,41 @@ for(const d of Object.values(actions)){
  const other=D.nodes[d.storage]?.action;
  if(other){aliases[d.action]=other;aliases[other]=d.action;}
 }
+// A empunhadura é verificada no uso. Trocar de arma não altera a árvore nem os atalhos.
+const gripLabels={heavy:'Arma pesada de duas mãos',light:'Arma leve de uma mão ou dupla',single:'Arma leve de uma mão, sem segunda arma',dual:'Duas armas leves ou par de adagas',ranged:'Arco ou besta'};
+function weaponGrip(id){
+ const w=D.weapons[id];
+ if(!w||id==='weapon_tool_shovel')return '';
+ if(/^weapon_(bow|crossbow)_/.test(id))return 'ranged';
+ if(/^weapon_(staff|wand)_/.test(id))return 'magic';
+ if(id.startsWith('weapon_dagger_'))return 'dual';
+ return w.two?'heavy':'single';
+}
+function grip(d){
+ if(!d?.action)return '';
+ if(d.id==='C06'||d.id==='C21')return 'dual';
+ if(d.id==='L1')return 'single';
+ return d.k===0||d.k===1?d.school:'';
+}
+function gripBlock(a,d,usable){
+ const need=grip(d);
+ if(!need)return '';
+ let held=usable(a,a.right)?weaponGrip(a.right):'';
+ if(held==='single'&&a.left){
+   held=usable(a,a.left)&&weaponGrip(a.left)==='single'?'dual':'';
+ }
+ if(held===need||need==='light'&&(held==='single'||held==='dual'))return '';
+ return 'Requer '+gripLabels[need].toLowerCase()+'.';
+}
+const affinityElements={fire:'fire',frost:'ice',storm:'lightning',venom:'poison'};
+function resonance(a,weapon,d,api){
+ if(!weapon||d.k!==2||!d.damage)return 0;
+ const element=affinityElements[api.upgrade?.(a,weapon)?.element];
+ if(!element)return 0;
+ if(element===d.offensiveElement)return .08;
+ if(d.offensiveElement==='water'&&(element==='ice'||element==='lightning'))return .04;
+ return 0;
+}
 function linkBonus(s,q){
  const a=s.adv,pair=a.grimPair,kit=kits.get(pair?.key);
  if(q.link)return !q.ally&&q.link.until>a.clock&&q.link.key===s.village?.party?.[0]&&q.link.run===a.run&&q.link.floor===a.floor?q.link.factor:1;
@@ -88,10 +123,28 @@ const points=a=>schools.map(tree=>[0,...tree.rows.flat().map(id=>rank(a,id))]);
 const spent=(a,t)=>t.rows.flat().reduce((sum,id)=>sum+rank(a,id),0);
 const familySpent=(a,k)=>Object.values(catalog).reduce((sum,d)=>sum+(d.k===k?rank(a,d.id):0),0);
 const prepared=new Set(['anya_echo','senya_rupture']);
+const fundamentals={
+ arcane_projectile:[
+  {id:'triple',name:'Tríade Astral',en:'Astral Triad'},
+  {id:'pierce',name:'Lança do Éter',en:'Aether Lance'}],
+ spell_minor_heal:[
+  {id:'regen',name:'Seiva Vital',en:'Lifebloom'},
+  {id:'shield',name:'Cristal da Guarda',en:'Ward Crystal'}]
+};
+function fundamental(a,id){
+ if(!Object.hasOwn(fundamentals,id))return null;
+ const uses=practice(a,id),rank=1+Number(uses>=40)+Number(uses>=100);
+ const options=fundamentals[id],evolution=rank===3?options.find(o=>o.id===a.evolutions?.[id])?.id:null;
+ const d=D.spells[id],advanced=rank>=2;
+ return {uses,rank,options,evolution,castTime:id==='spell_minor_heal'&&advanced?.9:d.castTime,
+   range:d.range+(id==='arcane_projectile'&&advanced?1:0),heal:d.heal+(id==='spell_minor_heal'&&advanced?6:0),
+   bonus:id==='arcane_projectile'&&advanced?2:0};
+}
 const rare=new Set(['O24','S18','S24']);
 function threshold(id,current){
  if(current!==1&&current!==2)return 0;
  if(prepared.has(id))return current===1?10:25;
+ if(Object.hasOwn(fundamentals,id))return current===1?40:100;
  if(!catalog[id]?.fx)return 0;
  return rare.has(id)?(current===1?3:8):(current===1?40:100);
 }
@@ -126,7 +179,7 @@ function credit(a,q){
  if(total<threshold(q.id,2))(a.grimPractice??={})[q.id]=total+1;
 }
 const combo=(globalThis.GrimorioDuplas||require('./grimorio-duplas.js')).create(catalog,credit,perHit);
-const rites=(globalThis.EscolasRitos||require('./escolas-ritos.js')).create({catalog,rank,credit,combo,summons:book.summons,D});
+const rites=(globalThis.EscolasRitos||require('./escolas-ritos.js')).create({catalog,rank,credit,combo,summons:book.summons,familiars:book.familiars,D});
 function absorb(a,shield){
  if(!a.grimWard||!shield)return;
  if(a.grimWard.id==='C23'&&a.grimWard.duo){combo.ward(a);delete a.grimWard.duo;}
@@ -160,10 +213,11 @@ function specialty(a,key,preview=false){
  return id&&specialties[key]?.some(o=>o.id===id)&&(preview||spent(a,bySchool[key])>=15)?id:null;
 }
 function choiceBlock(s,kind,key,id){
- const a=s.adv,options=kind==='spec'?specialties:kind==='evo'?evolutions:null;
+ const a=s.adv,options=kind==='spec'?specialties:kind==='evo'?evolutions:kind==='base'?fundamentals:null;
  if(!options||!Object.hasOwn(options,key)||id!=='none'&&!options[key].some(o=>o.id===id))return 'Escolha inválida.';
  if(a.dead||a.festivalMatch)return 'Escolha indisponível agora.';
  if(kind==='spec'&&spent(a,bySchool[key])<15)return 'Invista 15 pontos nesta árvore.';
+ if(kind==='base'&&(fundamental(a,key).rank!==3||!a.grimoire.includes(key)))return 'Requer patente III.';
  if(kind==='evo'&&rank(a,key)!==3)return 'Requer patente III.';
  if(s.scene==='cave'){
    const f=a.visited?.[a.run+'-'+a.floor];
@@ -179,7 +233,7 @@ function choose(s,kind,key,id){
  const field=kind==='spec'?'specializations':'evolutions',map=s.adv[field]??={};
  if(id==='none'){delete map[key];return 'Escolha removida.'}
  map[key]=id;
- return (kind==='spec'?specialties:evolutions)[key].find(o=>o.id===id).name+' · ativada';
+ return (kind==='spec'?specialties:kind==='base'?fundamentals:evolutions)[key].find(o=>o.id===id).name+' · ativada';
 }
 function slotBlock(a,action){
  const d=actions[action];
@@ -258,13 +312,14 @@ function profile(s,d,r,api,ally=null,choices=null,baseOnly=false){
  const tool=(w?api.weaponDamage(weapon):0)*api.reinforced(a,weapon)*(affinity?1.25:1);
  const imbued=d.school==='conjuration'&&specialty(a,'conjuration',!!choices)==='blade'&&['sword','dagger','axe','spear','hammer','mace','flail'].includes(family);
  const bonus=imbued?tool*.55:k<2?api.strike(s).damage*.46:k===2&&staff?tool*.58:k===4&&weapon.includes('hammer')?tool*.52:0;
- const base=(8+level*.23+stat*.48+bonus+(id==='M10'?rank(a,'M09'):0))*[1,1.14,1.29,1.46,1.66,1.9,2.22][d.tier]*[0,1,1.25,1.52][r];
+ const base=(8+level*.23+stat*.48+bonus)*[1,1.14,1.29,1.46,1.66,1.9,2.22][d.tier]*[0,1,1.25,1.52][r];
  const raw=id==='M24'?[0,26,34,43][r]+(level*.18+stat*.34+bonus*.67)*[0,1,1.1,1.22][r]:base;
  // Armas de entrada convertem menos do poder de níveis altos. Reforços recuperam a diferença.
  const starter=!weapon||k===2&&!staff||/_(basic|apprentice|wood|copper|iron|simple)$/.test(weapon);
  const reforco=weapon?Math.round(100*(api.reinforced(a,weapon)-1)):0;
  const mastery=starter?1-Math.min(1,Math.max(0,(level-12)/40))*Math.max(0,30-2*reforco)/100:1;
- const power=Math.max(1,Math.round(raw*(k===1&&d.damage?1.22:1)*(k<=2?mastery:1)*(k===2?1+api.modifier(s,'MagicDamagePercent'):1)));
+ const resonanceBonus=resonance(a,weapon,d,api);
+ const power=Math.max(1,Math.round(raw*(1+resonanceBonus)*(['M10','M18'].includes(id)?1+.05*rank(a,'M09'):1)*(k===1&&d.damage?1.22:1)*(k<=2?mastery:1)*(k===2?1+api.modifier(s,'MagicDamagePercent'):1)));
  const ward=id==='M06'&&r===1 ? .80 : 1;
  const support=shield.has(id)||restore.has(id)||id==='S21'||id==='A5';
  const maxLife=api.limits&&support?api.limits(s).hp:100+5*(a.attributes?.constitution||0);
@@ -283,7 +338,7 @@ function profile(s,d,r,api,ally=null,choices=null,baseOnly=false){
  const repair=Math.round((heal-Math.round(vitality*(1+.075*d.tier)*ward))*(id==='O01'?1.5:1)*(1+.1*rank(a,'O09')));
  const cost=d.energy-(k===4?rank(a,'O07'):0)-(k===3&&s.village?.party?.length?rank(a,'S22'):0);
  const energy=Math.max(0,Math.round(cost*(k<2?(api.staminaCost?.(a)??1):1)));
- const p={weights,secondaryAttribute,rank:r,power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,...area,count,duration,attribute,weapon,bonus,energy,mana,cd:id==='M16'?[0,7,5,4][r]:d.cd};
+ const p={weights,secondaryAttribute,gripReason:gripBlock(a,d,api.usable),resonanceBonus,rank:r,power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,...area,count,duration,attribute,weapon,bonus,energy,mana,cd:id==='M16'?[0,7,5,4][r]:d.cd};
  if(!baseOnly){
    paths.adjust(s,d,p,specialty(a,d.school,!!choices),api);
    evo.apply(s,d,p);
@@ -296,6 +351,7 @@ function block(s,d,api){
  const a=s.adv,id=d.id;
  if(!rank(a,id)||a.dead)return 'Talento não aprendido.';
  if(s.scene==='cave'&&rites.canRepeat(a,id)&&a.grimReady<=a.clock&&!a.pendingSpell&&!(a.rootUntil>a.clock)&&!(a.silenceUntil>a.clock))return '';
+ const mismatch=gripBlock(a,d,api.usable);if(mismatch)return mismatch;
  const reason=rites.block(a,d);if(reason)return reason;
  if(a.clock<a.cooldowns[aliases[d.action]]||a.clock<a.cooldowns[d.action]||a.grimReady>a.clock)return 'Em recarga.';
  if(a.pendingSpell||a.chargingSkill||a.silenceUntil>a.clock)return 'Ação interrompida.';
@@ -449,6 +505,8 @@ function assist(s,m,e,api){
 }
 // Primeiro pulso no centro, os demais cobrem o círculo sem depender do FPS.
 function scatter(i){return i===0?0:i%4===0?.24:Math.sqrt((i*7%13+.7)/14)}
+// Fração da preparação em que a corda solta. O resto é tempo de voo.
+const bowRelease=.55;
 function windMs(d){return ['M24','O20','D10'].includes(d.id)?250:d.k===1?420:320}
 function pulseDelay(p,step){return step*p.duration/Math.max(1,p.count-1)}
 // Mesma dispersão e raio para a resolução da ação e a simulação do grimório.
@@ -574,7 +632,7 @@ function impact(s,q,api,index){
    }
    if(['C10','C15','C16','M24','O18'].includes(id))api.hitPosture(a,e,Math.round(raw*.65*(a.clock-(a.rites?.still??a.clock)>=1?1+.08*rank(a,'PP1'):1)));
 
-   if(id==='M10'||id==='O23')api.visual(s,'grimPulse',last,e,{art:d.action,code:'chain',radius:10,...(id==='M10'?{rank:q.rank,step:victims.indexOf(e)}:{})});
+   if(id==='M10'||id==='O23')api.visual(s,'grimPulse',last,e,{art:d.action,code:'chain',wet:!!wet,radius:10,...(id==='M10'?{rank:q.rank,step:victims.indexOf(e)}:{})});
    if(id==='D16'&&last!==q.from)api.visual(s,'grimPulse',last,e,{art:d.action,code:'ricochet',step:victims.indexOf(e),rank:q.rank});
    last=e;
    const status=id==='D06'||id==='C06'&&q.rank===3&&dist(e,point)<20?'bleed':id==='M11'||id==='N3'?'poison':elements[id]==='fire'?'burn':null;
@@ -605,6 +663,6 @@ function advance(s,api){
  });
  if(!a.grimCasts.length)delete a.grimCasts;
 }
-const grim={specialties,evolutions,specialty,choiceBlock,choose,affinity:paths.affinity,weighted:paths.weighted,describe:book.describe,rites,schools,familySpent,duos:combo.duos,ready:combo.ready,pruneDuos:combo.prune,practice,threshold,divineRank,credit,absorb,willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
+const grim={bowRelease,resonance,weaponGrip,grip,gripLabels,gripBlock,fundamental,specialties,evolutions,specialty,choiceBlock,choose,affinity:paths.affinity,weighted:paths.weighted,describe:book.describe,rites,schools,familySpent,duos:combo.duos,ready:combo.ready,pruneDuos:combo.prune,practice,threshold,divineRank,credit,absorb,willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
 globalThis.Grimorio=grim;if(typeof module!=='undefined')module.exports=grim;
 })();

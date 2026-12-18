@@ -345,7 +345,7 @@
       const chave=JSON.stringify(['nativo',identidade(base),base?.naturalWidth,frame,
         op.identidade??identidade(opt),op.revisao,opt.dir,opt.action,opt.id,opt.suit,opt.carry,opt.level,opt.element,
         opt.armorVariant,opt.dye,opt.shield,opt.shieldType,opt.inHand,opt.empty,opt.stance,opt.gesture,opt.runes,opt.comboStep,
-        opt.finisher,opt.air,opt.crouch,opt.readiness,opt.charge,opt.livery,opt.metalPalette,opt.cloak,opt.pendant,opt.sparkTime]);
+        opt.finisher,opt.walkPhase,opt.walkDir,opt.air,opt.crouch,opt.readiness,opt.charge,opt.livery,opt.metalPalette,opt.cloak,opt.pendant,opt.sparkTime]);
       return render(ctx,op,chave,c=>{
         let m;
         c.translate(-80,-104);

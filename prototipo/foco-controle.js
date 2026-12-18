@@ -6,7 +6,7 @@
   const tr=(pt,en)=>globalThis.Idioma?.escolher(pt,en)||pt;
   const fields='button,summary,select,input:not([type=hidden]),textarea,video[controls],a[href],iframe';
   const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
-  const controls=new Set([...Object.keys(directions),'a','b','x','y','lb','rb','view','start']);
+  const controls=new Set([...Object.keys(directions),'a','b','x','y','lb','rb','lt','rt','view','start']);
   const embedded=parent!==window&&/\/(grimorio|companheiros)\.html$/.test(location.pathname);
   const style=document.createElement('style');
   style.textContent=`
@@ -48,6 +48,22 @@
     }
     const step=['left','up','lb'].includes(cmd)?-1:1;
     return items[(index+step+items.length)%items.length];
+  }
+  function proximoTitulo(items,el,cmd){
+    const slots=items.filter(b=>b.closest('#save-slots'));
+    const selected=slots.find(b=>b.getAttribute('aria-pressed')==='true')||slots[0];
+    const entry=items.includes($('start'))?$('start'):selected;
+    if(!items.includes(el))return entry;
+    if(cmd==='up'||cmd==='down'){
+      const rows=[selected,...items.filter(b=>!slots.includes(b))].filter(Boolean);
+      const index=rows.indexOf(slots.includes(el)?selected:el);
+      return rows[(index+(cmd==='up'?-1:1)+rows.length)%rows.length];
+    }
+    if(slots.includes(el)&&(cmd==='left'||cmd==='right')){
+      const offset=cmd==='left'?-1:1;
+      return slots[(slots.indexOf(el)+offset+slots.length)%slots.length];
+    }
+    return next(items,el,cmd);
   }
   function change(field){
     field.dispatchEvent(new Event('input',{bubbles:true}));
@@ -123,7 +139,8 @@
         const entry=items.find(el=>el.matches('.sale-stack input'))||items[0];
         if(entry){mark(entry,items);return;}
       }
-      const first=field?items[Math.min(position,items.length-1)]:items.find(el=>!el.hasAttribute('data-folio'))||items[0];
+      const first=scope==='title'&&items.includes($('start'))?$('start'):
+        field?items[Math.min(position,items.length-1)]:items.find(el=>!el.hasAttribute('data-folio'))||items[0];
       mark(items.includes(active)?active:items.includes(same)?same:first,items);
     }
     function abrir(){
@@ -199,6 +216,7 @@
       atualizar();
     }
     function activate(el){
+      if(el.matches('[data-folio="skills"][aria-current=page]')&&$('grimorio')&&visible($('grimorio')))el=$('grimorio');
       if(el.matches('iframe')){
         frame=el;frameReady=false;frame.contentWindow?.postMessage({focoComando:'entrar'},'*');return;
       }
@@ -211,9 +229,33 @@
       el.click();
       atualizar();
     }
+    function changeTab(step){
+      if(dialog||dock||scope==='title')return;
+      if(embedded){
+        const schools=globalThis.Grimorio?.schools;
+        const index=schools?.findIndex(tree=>tree.id===$('nav')?.querySelector('[aria-pressed=true]')?.dataset.school);
+        if(index>=0){
+          selectSkill(schools[(index+step+schools.length)%schools.length].rows[0][0]);
+          mark($('nav').querySelector('[aria-pressed=true]'),list());
+        }
+        return;
+      }
+      const host=$('panelBody');
+      const rail=host.querySelector('.folio-tabs')||host.querySelector('[role=tablist],.quest-tabs,.forge-tabs');
+      if(!rail)return;
+      const tabs=[...rail.querySelectorAll('button')].filter(visible);
+      const active='[aria-current=page],[aria-pressed=true],[aria-selected=true]';
+      const index=tabs.findIndex(b=>b.matches(active));
+      if(index<0||tabs.length<2)return;
+      const next=tabs[(index+step+tabs.length)%tabs.length];
+      next.click();atualizar();
+      const selected=next.isConnected?next:host.querySelector('.folio-tabs [aria-current=page],.quest-tabs [aria-pressed=true],[role=tablist] [aria-selected=true]');
+      if(selected&&visible(selected))mark(selected,list());
+    }
     function acao(cmd){
       if(!controls.has(cmd)||!ativo())return false;
       atualizar();
+      if(!frame&&(cmd==='lt'||cmd==='rt')){changeTab(cmd==='lt'?-1:1);return true;}
       if(!embedded&&!dialog&&!frame&&(scope==='travel'||scope==='decor')){
         const target=$('panelBody').querySelector('[data-pad-cursor]');
         if(target){
@@ -243,6 +285,7 @@
       if(!items.includes(field))mark(items[0],items);
       if(!field)return true;
       if(cmd==='a')activate(field);
+      else if(scope==='title'&&!dialog)mark(proximoTitulo(items,field,cmd),items);
       else if((cmd==='left'||cmd==='right')&&field.matches('input[type=range],input[type=number]'))adjust(field,cmd==='left'?-1:1);
       else mark(next(items,field,cmd),items);
       return true;
@@ -283,5 +326,5 @@
       if(!document.querySelector('[data-foco-pad]'))observer.disconnect();
     });
     parent.postMessage({focoPainel:'pronto'},'*');
-  }else globalThis.FocoControle={criar};
+  }else globalThis.FocoControle={criar,proximoTitulo};
 })();

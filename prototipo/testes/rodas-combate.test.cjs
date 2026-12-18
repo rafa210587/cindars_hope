@@ -1,0 +1,42 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+require('../aldeia.js');
+const av=require('../aventura.js'),g=require('../grimorio.js');
+require('../mochila.js');
+const E=require('../estado.js');
+const setup=require('./grimorio-arena.cjs')(av,g);
+test('reserva usa mana e recarga sem ocupar o conjunto de sinergias',()=>{
+  const {s,p}=setup('M06'),key=g.catalog.M06.action;
+  av.act(s,'av:equipSkill:4:'+key);
+  assert.equal(p.slots.includes(key),false);
+  assert.equal(av.prepared(p)[4],key);
+  const before=s.mana;
+  av.act(s,'av:slot:4');assert.ok(s.mana<before);
+  const after=s.mana;
+  assert.ok(av.slotInfo(s,key).remaining>0);
+  av.act(s,'av:slot:4');assert.equal(s.mana,after);
+  av.act(s,'av:equipSkill:2:'+key);
+  assert.equal(p.slots[2],key);assert.equal(av.prepared(p)[4],null);
+  assert.ok(av.slotInfo(s,key).remaining>0);
+});
+test('reserva preserva a limitação de supremas e rejeita ações não aprendidas',()=>{
+  const {s,p}=setup('M24');
+  p.ranks[g.catalog.C24.storage]=1;
+  for(const code of ['C24','S03'])av.act(s,'av:equipSkill:7:'+g.catalog[code].action);
+  assert.equal(av.prepared(p)[7],null);
+  av.act(s,'av:equipSkill:8:'+g.catalog.M24.action);
+  assert.equal(av.prepared(p).length,8);
+});
+test('save anterior recebe reservas vazias e o quinto save mantém a oitava técnica',()=>{
+  const s=E.novo(),data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  delete s.adv.reserveSlots;
+  assert.ok(E.salvar(s,'campanha5',storage));
+  const old=E.carregar('campanha5',storage);
+  av.init(old);
+  assert.deepEqual(av.prepared(old.adv).slice(4),[null,null,null,null]);
+  const d=g.catalog.M06;
+  old.adv.ranks[d.storage]=1;
+  av.act(old,'av:equipSkill:7:'+d.action);
+  assert.ok(E.salvar(old,'campanha5',storage));
+  assert.equal(av.prepared(E.carregar('campanha5',storage).adv)[7],d.action);
+});

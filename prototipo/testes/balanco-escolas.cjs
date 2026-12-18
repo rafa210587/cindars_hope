@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const av=require('../aventura'),g=require('../grimorio'),setup=require('./grimorio-arena.cjs')(av,g);
 const plans=[
  ['heavy','C20 P1 C10 C03','hammer_iron','strength'],
- ['light','C21 L2 C06 L3','sword_iron','dexterity'],
+ ['light','C21 L2 C06 L3','dagger_copper','dexterity'],
  ['ranged','D10 D05 D06 D08','bow_basic','dexterity'],
  ['evocation','E1 M18 M10 M05','staff_apprentice','intelligence'],
  ['conjuration','J1 M20 M21 M23','staff_apprentice','intelligence'],

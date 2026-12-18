@@ -165,6 +165,17 @@
     "path": ".specs/a_implementar/spec_cidade_vigias_nyx_web.md"
   },
   {
+    "id": "spec_cinco_saves",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Cinco campanhas no protótipo",
+    "path": ".specs/a_implementar/spec_cinco_saves.md"
+  },
+  {
     "id": "spec_city_artisan_stations",
     "bucket": "Fila",
     "status": "A implementar",
@@ -240,6 +251,17 @@
     "domain": "",
     "title": "Diário de missões de Vaalara",
     "path": ".specs/a_implementar/spec_diario_missoes_vaalara_v1.md"
+  },
+  {
+    "id": "spec_empunhadura_e_marcha",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo — empunhadura e marcha",
+    "path": ".specs/a_implementar/spec_empunhadura_e_marcha.md"
   },
   {
     "id": "spec_enemy_attack_kits_v1",
@@ -528,6 +550,17 @@
     "path": ".specs/a_implementar/spec_inventory_operations_and_action_readiness_v1.md"
   },
   {
+    "id": "spec_magias_fundamentais",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Magias fundamentais no protótipo",
+    "path": ".specs/a_implementar/spec_magias_fundamentais.md"
+  },
+  {
     "id": "spec_manequim_articulado_web",
     "bucket": "Fila",
     "status": "",
@@ -570,6 +603,17 @@
     "domain": "",
     "title": "Marcas de Vaalara · navegador",
     "path": ".specs/a_implementar/spec_marcas_vaalara_v1.md"
+  },
+  {
+    "id": "spec_mina_mira_e_rodas",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo — mina, mira e rodas",
+    "path": ".specs/a_implementar/spec_mina_mira_e_rodas.md"
   },
   {
     "id": "spec_mochila_bilingue_vaalara_v1",
@@ -1065,6 +1109,17 @@
     "domain": "",
     "title": "Fazenda v4 · solo livre, pasto e árvores",
     "path": ".specs/a_implementar/spec_prototipo_terreno_livre_v4.md"
+  },
+  {
+    "id": "spec_rodas_combate",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Rodas de combate no protótipo",
+    "path": ".specs/a_implementar/spec_rodas_combate.md"
   },
   {
     "id": "spec_semantic_navigation_pilot_v1",

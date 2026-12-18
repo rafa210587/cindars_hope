@@ -34,13 +34,13 @@ function enemies(s,view){
 function visible(s,e,range){
  return e&&e.hp>0&&!e.neutral&&!e.sealed&&!e.hidden&&!e.reassembleAt&&length(s,e)<=range&&A.sight(s,s,e);
 }
-function nearest(s,range,dir,view){
+function nearest(s,range,dir,view,minCos=.55){
  let best=null,score=Infinity;
  for(const e of enemies(s,view)){
   if(!visible(s,e,range))continue;
   const dist=length(s,e),v=axis(s,e);
   const cos=dir?(v.x*dir.x+v.y*dir.y)/((dist||1)*Math.hypot(dir.x,dir.y)):1;
-  if(cos<.55)continue;
+  if(cos<minCos)continue;
   const cost=dist/range+2*(1-cos);
   if(cost<score){best=e;score=cost;}
  }
@@ -134,6 +134,9 @@ function aim(s,m,view){
  const {d,dir,assist}=m.held,range=G.aimRange(d);
  const self=G.self.has(d.id)||d.id==='M16';
  let e=null;
+ if(dir&&assist&&Math.hypot(dir.x,dir.y)>=.95&&['M01','M03','M05','M10','M21','N1','N3','N5'].includes(d.id)){
+  e=nearest(s,range,dir,view,.96);
+ }
  if(!dir&&!self){
   const target=locked(s,m,view);
   if(target&&length(s,target)<=range)e=target;
@@ -154,6 +157,13 @@ function aim(s,m,view){
  }else point={x:s.x+v.x*range/W,y:s.y+v.y*range/H};
  const valid=point.x>=0&&point.x<=1&&point.y>=0&&point.y<=1&&length(s,point)>0&&A.sight(s,s,point);
  return {point,direction,valid};
+}
+function lockHeading(s,view){
+ if(!playing(s)||!memory.get(s)?.locked)return null;
+ const e=locked(s,session(s),view);
+ if(!e)return null;
+ const v=axis(s,e);
+ return compass[sector(v.x,v.y)];
 }
 function heading(s){
  if(!playing(s))return null;
@@ -228,7 +238,7 @@ function draw(ctx,s,w,h,view){
  }
  ctx.restore();
 }
-const api={begin,move,pointAt,drag,release,cancel,reset,active,stick,mouse,vetor,usaMouse:s=>playing(s)&&session(s).cursor,lock,heading,draw};
+const api={begin,move,pointAt,drag,release,cancel,reset,active,stick,mouse,vetor,usaMouse:s=>playing(s)&&session(s).cursor,lock,lockHeading,heading,draw};
 globalThis.MiraControle=api;
 if(typeof module!=='undefined')module.exports=api;
 })();

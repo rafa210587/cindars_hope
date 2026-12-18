@@ -79,7 +79,7 @@ const Piloto = (() => {
     staff:{bend:1,advance:1,pitch:.84},
     wand:{bend:1,advance:2,pitch:.94}
   };
-  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,posture,stepWidth=0,neckHeight=0,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase},frame){
+  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,posture,stepWidth=0,neckHeight=0,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase,walkPhase,walkDir,form},frame){
     const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
     const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
     const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
@@ -87,9 +87,13 @@ const Piloto = (() => {
     const [forward,lateral]=evasions[action]||[0,0];
     const w=profile(id),bow=w.family==='bow',aim=action==='aim',shot=action==='shot';
     const family=Tecnica.family(id),two=Mostruario.slots.weapons[id]?.two;
-    const dual=family==='dagger',great=family==='great';
+    const dual=family==='dagger'||!!form?.cross,great=family==='great';
     if(two)shield=false;
-    const overhead=family==='sword'&&(dy<-.5||dy>.5&&abs(dx)>.5)&&cut;
+    const quickCut=family==='sword'&&action==='light',reverse=quickCut&&comboStep===2;
+    // Alinhar o centro do arco ao quadro de dano em qualquer velocidade.
+    const contact=form?.43:Math.floor((contactPhase||.43)*n)/(n-1);
+    const u=quickCut?(t<=contact ? .43*t/contact : .43+.57*(t-contact)/(1-contact)):t;
+    const overhead=!quickCut&&family==='sword'&&(dy<-.5||dy>.5&&abs(dx)>.5)&&cut;
     const highGuard=family==='sword'&&dy<-.5&&inHand&&(walk||idle||dodge)&&!g;
     const move=cut?Tecnica.sample(family,heavy,t):null;
     const cross=family==='crossbow',bolt=cross&&(shot||aim);
@@ -151,12 +155,21 @@ const Piloto = (() => {
         move.step+=combo.step;
       }
     }
+    if(quickCut){
+      push=track([[0,3],[.21,reverse?0:-3],[.43,reverse?11:9],[.55,reverse?12:10],[.72,7],[1,3]],u);
+      sink=track([[0,3],[.2,reverse?6:1],[.48,reverse?2:5],[.64,4],[1,3]],u);
+      twist=track([[0,.28],[.21,.83],[.44,-.37],[.61,-.82],[1,.28]],u)*(reverse?-1:1);
+    }
     const landing=dodge?track([[0,0],[.55,0],[.8,1],[1,0]],t):0;
     sink+=style.bend*combat+landing*weight*2+5*crouch+brace*3;
     push+=style.advance*combat+air*2+brace*2;
     twist+=(bow?.48:.28)*combat+.52*turn-.23*brace;
     if(stance){push+=stance.forward;sink+=stance.bend;twist+=stance.turn;}
     if(g){push=g.push;sink=g.sink;twist=g.twist;}
+    if(form){
+      sink+=form.sink;push+=form.push;twist+=form.twist;
+      if(move){move.pitch+=form.pitch;move.yaw+=form.yaw;}
+    }
     push+=drive;
     if(sentado){sink+=7;push+=2;}
     const lean=g?g.lean:push*.48+ev*(forward>0?4:1);
@@ -189,6 +202,9 @@ const Piloto = (() => {
     const axis=[cos(pitch)*cos(yaw),cos(pitch)*sin(yaw),sin(pitch)];
     const anchor=readyCarry?[push+4-ev*3+weight*2,6,24-sink+combat*5-weight*2]:move?[push+move.f,move.r,move.h-sink]:guard?[6+block*4,6,25+5*block-sink]:
       [mix(-4,4,ready),mix(9,5,ready),mix(41,27,ready)];
+    if(form&&joined){
+      anchor[0]+=form.reach;anchor[1]+=form.side;anchor[2]+=form.height;
+    }
     const trigger=track([[0,9],[.21,13],[.42,13],[.56,1],[.74,14],[.85,6],[1,9]],t);
     // Translade o apoio antes de resolver os cotovelos para manter a distância das mãos.
     if(joined){
@@ -210,33 +226,39 @@ const Piloto = (() => {
     const stockGap=stockCarry?10:aim?13:trigger;
     const stockPitch=stockCarry?.24-.18*combat+.24*ev:(1-shoulderAim)*.36;
     const pair=joined?sharedGrip(sockets,anchor,axis.map(v=>v*gripDistance)):
-      bolt||stockCarry?sharedGrip(sockets,[2+6*shoulderAim-kick*4+push*(stockCarry?1:0),-3*abs(dy),28+6*shoulderAim-sink+4*combat],[stockGap,0,-stockGap*stockPitch]):null;
+      bolt||stockCarry?sharedGrip(sockets,[2+6*shoulderAim-kick*4+push*(stockCarry?1:0),-3*abs(dy),28+6*shoulderAim-sink+4*combat+(form?.height||0)],[stockGap,0,-stockGap*stockPitch]):null;
     // No leve a esquerda responde à direita. No pesado ela abre a guarda
     // enquanto a direita arma o corte final, sem estender as duas ao mesmo tempo.
     const alternate=offhand&&dual?hit:dual&&cut?track(heavy?[[0,0],[.12,0],[.3,1],[.37,.95],[.56,0],[.78,0],[.9,.18],[1,0]]:
       [[0,0],[.42,0],[.68,1],[.74,.97],[1,0]],t):0;
+    const strafe=walk&&walkDir&&walkDir!==dir;
+    const movingAttack=walkPhase!=null&&(strafe||cut||shot||aim||guard||g)&&!dodge&&!air&&!sentado;
+    const travelAngle=movingAttack?(dirs.indexOf(walkDir||dir)-i)*tau/8:0;
     const limbs=[-1,1].map(s=>{
       // Meio ciclo em apoio a velocidade constante. O calcanhar sobe antes dos dedos.
-      const gait=(t+(s<0?.5:0))%1,swing=clamp((gait-.5)*2);
-      const stride=walk?(gait<=.5?8-32*gait:mix(-8,8,ease(swing))):0;
-      const lift=walk?track([[0,0],[.22,3],[.44,4.5],[.76,2],[1,0]],swing):0;
-      const roll=walk?track([[0,-1],[.12,0],[.43,0],[.58,2],[.74,1],[.94,-1],[1,-1]],gait):0;
+      const gait=((movingAttack?walkPhase:t)+(s<0?.5:0))%1,swing=clamp((gait-.5)*2);
+      const stride=walk||movingAttack?(gait<=.5?8-32*gait:mix(-8,8,ease(swing))):0;
+      const lift=walk||movingAttack?track([[0,0],[.22,3],[.44,4.5],[.76,2],[1,0]],swing):0;
+      const roll=walk||movingAttack?track([[0,-1],[.12,0],[.43,0],[.58,2],[.74,1],[.94,-1],[1,-1]],gait):0;
       const lead=lateral?s===lateral:s===-forward;
       const stretch=dodge?track([[0,0],[.15,lead?.06:.38],[lead?.55:.37,1],[.73,lead?.92:.44],[1,0]],t):0;
       // A largura da base muda a projeção lateral, preservando a fase de apoio.
       const open=walk&&!g&&!air&&!sentado&&!crouch&&!sprint?stepWidth:0;
-      const spread=(walk?4.3:5)+(stance?.spread??0)+ready*(raised?1:2)+stretch*(lateral?9:2);
-      const footF=stride*((!stance?.equipped&&stance?.strideScale)||(stance?.compact?.78:1))-s*(ready*(cut?6:3)+2*combat+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(move?.step??hit*8));
-      const up=lift+(dodge?track(lead?[[0,0],[.32,8],[.68,0],[1,0]]:[[0,0],[.21,0],[.55,9],[.88,0]],t):0)+extension*(1-extension)*(s<0?14:5);
-      const foot=point(footF*(1-.6*air)-s*air*6,spread*s,2+up+air*(s<0?8:4));
+      const spread=(walk?4.3:5)+(stance?.spread??0)+(movingAttack?0:form?.spread||0)+ready*(raised?1:2)+stretch*(lateral?9:2);
+      // Projetar a marcha no referencial do tronco para avançar, recuar e andar de lado.
+      const lateralStep=movingAttack?stride*sin(travelAngle)*.8:0;
+      const footF=movingAttack?stride*cos(travelAngle)-s*3:(s<0?(form?.step||0):0)+stride*((!stance?.equipped&&stance?.strideScale)||(stance?.compact?.78:1))-s*(ready*(cut?6:3)+2*combat+stretch*(lateral?3:10)+raised*5+block*4)+(s===1?-10*extension:(quickCut?track([[0,0],[.16,0],[.39,9],[.68,9],[1,0]],u):move?.step??hit*8));
+      const plant=!movingAttack&&quickCut&&s<0?track([[0,0],[.25,3],[.39,0],[.68,0],[.81,2],[1,0]],u):0;
+      const up=lift+plant+(dodge?track(lead?[[0,0],[.32,8],[.68,0],[1,0]]:[[0,0],[.21,0],[.55,9],[.88,0]],t):0)+extension*(1-extension)*(s<0?14:5);
+      const foot=point(footF*(1-.6*air)-s*air*6,spread*s+lateralStep,2+up+air*(s<0?8:4));
       if(stance?.equipped)foot[1]+=stance.hip-25;
       if(stance?.compact&&walk)foot[1]-=round(foot[2]*.16);
-      const knee=point((g?.knees||0)*(s<0?7:2)+(footF+push*.42)*.48+3+up*.78+ev*3+(walk?1.6*sin(Math.PI*swing):0)+air*(s<0?6:2),spread*s+sway*.42,13-sink*.43+up*.65+air*(s<0?6:3)-(s>0?3:0)*(g?.knees||0));
+      const knee=point((g?.knees||0)*(s<0?7:2)+(footF+push*.42)*.48+3+up*.78+ev*3+(walk?1.6*sin(Math.PI*swing):0)+air*(s<0?6:2),spread*s+sway*.42+lateralStep*.52,13-sink*.43+up*.65+air*(s<0?6:3)-(s>0?3:0)*(g?.knees||0));
       if(stance?.equipped)knee[1]+=round((stance.hip-25)*.5);
       const thigh=point(push*.42,4*s+step*.45+sway*.8,24-sink);
       // Na diagonal a passada em profundidade pode esconder uma canela inteira.
       // Separe as pistas em tela sem alterar apoio vertical, profundidade ou mãos.
-      if(walk&&Math.abs(dx)>.5&&Math.abs(dy)>.5&&!g&&!air){
+      if(walk&&!strafe&&Math.abs(dx)>.5&&Math.abs(dy)>.5&&!g&&!air){
         const lane=-s*Math.sign(dy),width=6.6+(stance?.spread??0)*.65;
         foot[0]=round(lane*width+footF*dx*.43);
         knee[0]=round(lane*(width-1)+footF*dx*.24+dx*(2+up*.5));
@@ -335,7 +357,31 @@ const Piloto = (() => {
           h-=rise*drop*26;
         }
       }
-      if(combo&&!move&&cut&&s===1){h+=combo.lift;r+=combo.yaw*5;}
+      if(quickCut&&s===1){
+        const readyF=dy>.5?14:dy<-.5?4:7,readyR=dy<-.5?14:dy>.5&&dx>.5?6:10;
+        const readyH=dy<-.5?26:31;
+        f=push+track([[0,readyF],[.22,reverse?6:abs(dx)>.99?11:-2],[.43,17],[.61,10],[.78,7],[1,readyF]],u);
+        // Na vista de costas o punho passa por fora da cabeça, inclusive no contato.
+        const clearance=dy<-.5?14:5;
+        r=track([[0,readyR],[.22,reverse?2:18],[.43,clearance],[.62,reverse?16:2],[1,readyR]],u);
+        h=track([[0,readyH],[.22,reverse?23:abs(dx)>.99?39:46],[.43,dy<-.5?43:34],[.61,reverse?45:22],[.79,reverse?37:24],[1,readyH]],u)-sink;
+      }
+      if(combo&&!move&&!quickCut&&cut&&s===1){h+=combo.lift;r+=combo.yaw*5;}
+      // Ajustar os alvos antes de resolver o cotovelo. Cabos compartilhados
+      // já foram posicionados pelo ponto de apoio das duas mãos.
+      if(form&&!joined&&!bolt){
+        if(bow){
+          h+=form.height*(s<0?1:.28)-form.redirect*(s>0?14:4);
+          f+=s<0?form.reach:-form.reach;
+          r+=form.side*(s<0?1:-.5);
+        }else if(s>0){
+          f+=form.reach;r+=form.side;h+=form.height+form.redirect*9;
+        }else if(form.cross){
+          f+=form.counter*10;h-=form.height*.82+form.redirect*6;r+=form.counter*7;
+        }else if(guard){
+          h+=form.height;f+=form.reach;
+        }
+      }
       if(offhand&&dual&&s<0){f=4+16*hit;r=-10+6*hit;h=24+10*hit;}
       if(g){
         if(s>0)[f,r,h]=g.hand;
@@ -435,8 +481,14 @@ const Piloto = (() => {
       blade[0]=-dx*.62-dy*.48;
       blade[1]=-.52-dy*.31;
     }
-    const secondAngle=a-.52+alternate*(heavy?.67:.55);
-    const secondPitch=.34-alternate*(heavy?.47:.22);
+    if(form&&!move&&!joined&&!bow&&!quickCut){
+      const yaw=a+form.yaw+(guard?-.78:arc),pitch=form.pitch+(guard?.92:elevation);
+      blade[0]=cos(yaw)*cos(pitch);
+      blade[1]=sin(yaw)*cos(pitch)*.55-sin(pitch);
+      blade[2]=sin(yaw)*cos(pitch);
+    }
+    const secondAngle=a-.52+(form?.counter||0)+alternate*(heavy?.67:.55);
+    const secondPitch=.34-(form?.pitch||0)-alternate*(heavy?.47:.22);
     const secondBlade=[cos(secondAngle)*cos(secondPitch),sin(secondAngle)*cos(secondPitch)*.55-sin(secondPitch),sin(secondAngle)*cos(secondPitch)];
     // A esquiva roda no plano vertical do deslocamento. Os joelhos recolhem
     // antes de o quadril passar pelo ombro, depois o pé da frente planta.
@@ -480,7 +532,22 @@ const Piloto = (() => {
       }
     }
     // A câmera encurta o braço em profundidade. Alinhe o fio ao rumo no quadro de contato.
-    if(cut&&family==='sword'&&contactPhase&&!joined){
+    if(quickCut){
+      // Ângulos da guarda projetada nas oito vistas. O segundo corte sobe pelo lado oposto.
+      const rest=[-.64,-.67,-2.48,-2.46,-2.28,-.82,-.59,-.52][i];
+      const guardAngle=Math.atan2(sin(rest-a),cos(rest-a));
+      const side=Math.sign(guardAngle)*(reverse?-1:1);
+      const wind=side*((reverse?1.1:abs(dx)>.99?1.18:1.62)+(form?.windup||0)*.82);
+      const end=-side*((reverse?1.46:1.1)+(form?.finish||0)*.58);
+      const offset=u<.23?mix(guardAngle,wind,ease(u/.23)):
+        u<.43?wind*cos((u-.23)/.20*Math.PI/2):
+        u<.62?end*sin((u-.43)/.19*Math.PI/2):
+        mix(end,guardAngle,ease((u-.62)/.38));
+      const length=track([[0,.89],[.22,.91],[.43,1],[.64,.89],[.81,.69],[1,.89]],u);
+      const swingAngle=a+offset+side*(form?.redirect||0)*1.4;
+      blade[0]=cos(swingAngle)*length;blade[1]=sin(swingAngle)*length;
+      blade[2]=sin(swingAngle);
+    }else if(cut&&family==='sword'&&contactPhase&&!joined){
       const delta=Math.abs(frame-Math.floor(contactPhase*n));
       const blend=Math.max(0,1-delta/Math.max(2,n*.16));
       const angle=Math.atan2(blade[1],blade[0]),turnTo=a-angle;

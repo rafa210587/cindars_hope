@@ -71,6 +71,15 @@
   function syncControls() {
     document.documentElement.lang = language;
     document.querySelectorAll('[data-language-choice]').forEach(el => { el.value = language; });
+    // O botão de idioma alterna a cada clique. O nome aparece sempre na própria língua.
+    const name = language === 'en' ? 'English' : 'Português';
+    document.querySelectorAll('[data-language-cycle]').forEach(el => {
+      el.value = language;
+      const label = el.querySelector('span'), current = el.querySelector('strong');
+      if (label) label.textContent = language === 'en' ? 'Language' : 'Idioma';
+      if (current) current.textContent = name;
+      el.setAttribute('aria-label', language === 'en' ? 'Language: English. Click to switch to Portuguese.' : 'Idioma: Português. Clique para trocar para inglês.');
+    });
   }
   function selecionar(next) {
     if (!['pt-BR','en'].includes(next)) return;
@@ -82,10 +91,13 @@
     syncControls();
     apply(document.body);
   }
-  globalThis.Idioma = {atual: () => language, escolher: (pt,en) => language === 'en' ? en : pt, selecionar, texto};
+  globalThis.Idioma = {atual: () => language, escolher: (pt,en) => language === 'en' ? en : pt, selecionar, texto, sincronizar: () => syncControls()};
   if (typeof document === 'undefined') return;
   document.addEventListener('change', event => {
     if (event.target.matches('[data-language-choice]')) selecionar(event.target.value);
+  });
+  document.addEventListener('click', event => {
+    if (event.target.closest?.('[data-language-cycle]')) selecionar(language === 'en' ? 'pt-BR' : 'en');
   });
   syncControls(); apply(document.body);
   new MutationObserver(records => {

@@ -193,13 +193,21 @@ test('dormir recupera os limites aprendidos de vida, mana e vigor',()=>{
   s.hp=3;s.mana=4;s.energy=5;E.dispatch(s,'v:bed:sleep');
   assert.deepEqual([s.hp,s.mana,s.energy],[110,120,120]);
 });
-test('Água Viva restaura a vida máxima aprendida e reduz até 40 de fadiga mesmo com fome satisfeita',()=>{
+test('Água Viva restaura apenas vida, mana e vigor pelo atalho e pela mochila',()=>{
   const s=E.novo(),id='item_consumable_agua_viva';s.adv.ranks.survival_hard_skin=2;
-  s.bag[id]=3;s.quick[0]=id;s.hunger=100;s.hp=32;s.fatigue=65;s.mana=18;
-  assert.deepEqual(pack.recovery(s,id),{hp:78,fatigue:-40});
+  s.bag[id]=3;s.quick[0]=id;s.hunger=71;s.hp=32;s.fatigue=65;s.mana=18;s.energy=20;
+  assert.deepEqual(pack.recovery(s,id),{hp:78,mana:82,energy:80});
   E.dispatch(s,'pack:use:0');
-  assert.deepEqual([s.hp,s.fatigue,s.mana,s.bag[id]],[110,25,18,2]);
-  s.hunger=90;E.dispatch(s,'pack:food:'+id);
-  assert.deepEqual([s.hunger,s.hp,s.fatigue,s.bag[id]],[100,110,0,1]);
+  assert.deepEqual([s.hp,s.mana,s.energy,s.hunger,s.fatigue,s.bag[id]],[110,100,100,71,65,2]);
+  s.mana=15;E.dispatch(s,'pack:food:'+id);
+  assert.deepEqual([s.hunger,s.mana,s.fatigue,s.bag[id]],[71,100,65,1]);
   E.dispatch(s,'pack:use:0');assert.equal(s.bag[id],1);
+});
+test('Fonte de Anya e frasco respeitam o limite de vigor e a recuperação reduzida pela vigília',()=>{
+  for(const action of ['av:water','pack:food:item_consumable_agua_viva']){
+    const s=E.novo();s.adv.fragments=['water'];s.adv.awakeHours=16;s.bag.item_consumable_agua_viva=1;
+    Object.assign(s,{hp:50,mana:25,energy:5,fatigue:45,hunger:52});
+    E.dispatch(s,action);
+    assert.deepEqual([s.hp,s.mana,s.energy,s.fatigue,s.hunger,s.adv.awakeHours],[80,70,60,45,52,16],action);
+  }
 });

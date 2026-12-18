@@ -267,7 +267,8 @@
     if(!launch||t>=1)return true;
     ctx.save();
     if(launch){
-      const lift=22,phase=Math.max(0,(t-.38)/.62);
+      const release=d.k===1?book.bowRelease:.38;
+      const lift=22,phase=Math.max(0,(t-release)/(1-release));
       const sx=x+dx*12,sy=y+dy*12-lift;
       if(t<.47){
         const r=14*(1-t/.47);
@@ -359,9 +360,12 @@
     return true;
   }
   function drawEvent(ctx,ev,age,W,H){
+    // Os cristais e as explosões opacas ocultariam a segunda fase do impacto.
+    const foreground=ev.kind==='grimPulse'&&ev.rank>=2&&globalThis.Grimorio?.actions[ev.art]?.k===2&&!globalThis.EscolasCatalogo?.summons?.has(ev.code);
     if(ev.kind==='grimPassive')globalThis.Assinaturas?.passive(ctx,ev.code,ev.x*W,ev.y*H,age,ev.rank||1);
-    else globalThis.Assinaturas?.draw(ctx,ev,age,W,H);
+    else if(!foreground)globalThis.Assinaturas?.draw(ctx,ev,age,W,H);
     if(!drawTechnique(ctx,ev,age,W,H))globalThis.GrimorioEfeitos?.draw(ctx,ev,age,W,H);
+    if(foreground)globalThis.Assinaturas?.draw(ctx,ev,age,W,H);
   }
   const api={profiles,draw,pose,drawTechnique,drawEvent,windMs};globalThis.PoderesVisuais=api;
   if(typeof module!=='undefined')module.exports=api;

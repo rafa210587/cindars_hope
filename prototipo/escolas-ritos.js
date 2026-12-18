@@ -1,7 +1,7 @@
 // Estado transitório de combate. Só IDs, coordenadas, números e marcadores no save.
 (function(){
 'use strict';
-function create({catalog,rank,credit,combo,summons,D}){
+function create({catalog,rank,credit,combo,summons,familiars,D}){
  const state=a=>a.rites??={floor:a.floor,run:a.run,buffs:{},echoes:{},summons:{},zones:[]};
  const pos=p=>({x:p.x,y:p.y});
  const owner=q=>q.ally||'hero';
@@ -43,13 +43,6 @@ function create({catalog,rank,credit,combo,summons,D}){
  function block(a,d,who='hero'){
    if(echoCosts.has(d.id)&&!(a.rites?.echoes[who]>0))return 'Gere um eco com Toque do Véu.';
    if(who!=='hero')return '';
-   if(d.id==='P1'&&!(/hammer|axe/.test(a.right)||D.weapons[a.right]?.two&&!/bow|staff/.test(a.right)))return 'Equipe martelo, machado ou arma pesada.';
-   if(d.newSkill&&d.school==='light'){
-     // A dupla de adagas ocupa as duas mãos, mas continua sendo uma arma leve.
-     const weapon=D.weapons[a.right];
-     if(!weapon||!(/^weapon_dagger_/.test(a.right)||/^weapon_sword_/.test(a.right)&&!weapon.two))
-       return 'Equipe adaga ou espada de uma mão.';
-   }
    return '';
  }
  function repeat(s,d,api,point){
@@ -79,7 +72,7 @@ function create({catalog,rank,credit,combo,summons,D}){
    q.ecos=n;t.echoes[who]=available-n;
    if(!q.ally){
      s.energy=Math.min(api.limits(s).energy,s.energy+n*rank(a,'NP1'));
-     if(n===3&&rank(a,'NP4'))api.grantBlessing(a,Math.round(api.limits(s).hp*.02*rank(a,'NP4')));
+     if(rank(a,'NP4'))api.grantBlessing(a,Math.round(api.limits(s).hp*n*.01*rank(a,'NP4')));
    }
  }
  function cast(s,q,api){
@@ -87,9 +80,9 @@ function create({catalog,rank,credit,combo,summons,D}){
    const skill=code=>q.ally?0:rank(a,code);
    spend(s,q,api);
    if(summons.has(id)){
-     const life=({J1:r>1?7:5,J2:5,J3:r>1?8:6,J4:6,N4:r>1?8:6})[id]+skill('JP1');
+     const life=familiars[id].seconds[r-1]+skill('JP1');
      const m=t.summons[who]={...token(q),...pos(q.from),goal:pos(q),target:q.target,until:a.clock+life,next:a.clock+.32,
-       hits:r>1?2:1,ordered:false};
+       hp:familiars[id].hp[r-1],hits:r>1?2:1,ordered:false,updated:a.clock};
      if(id==='J3')api.moveOnFloor(s,m,q.x,q.y);
      return;
    }
@@ -101,12 +94,12 @@ function create({catalog,rank,credit,combo,summons,D}){
    case 'D11':if(r===3)zone(a,q,q.departure,5,28);break;
    case 'D15':case 'O23':if(r===3)zone(a,q,q,1.8,Math.max(60,p.radius),{next:a.clock+1});break;
    case 'L1':grant(a,q,(r===1?.25:.35)+.04*skill('LP2'));break;
-   case 'A1':grant(a,q,(r===1?1:1.5)+.25*skill('AP1'));break;
+   case 'A1':grant(a,q,(r===1?1:1.5)+.4*skill('AP1'));break;
    case 'A2':
      grant(a,q,5);
      if(r>1&&/fire|burn/.test(a.dot?.status||'')){a.dot=null;credit(a,t.buffs.A2)}
      break;
-   case 'A3':grant(a,q,(r===1?3:4)+.25*skill('AP1'));break;
+   case 'A3':grant(a,q,(r===1?3:4)+.4*skill('AP1'));break;
    case 'A4':zone(a,q,q,r===1?4:5,p.radius);break;
    case 'N6':zone(a,q,q,r===1?3:4,p.radius,{toxic:q.ecos>0});break;
    case 'N7':zone(a,q,q,q.ecos>1?4:3,q.ecos>1?80:54,{silence:q.ecos===3});break;
@@ -193,6 +186,52 @@ function create({catalog,rank,credit,combo,summons,D}){
      }
    }
  }
+ // A locomoção continua durante a recuperação do golpe. Familiares respeitam
+ // o terreno, mas não usam o empurrão dos monstros contra o próprio herói.
+ function escort(s,api,m,units,profile){
+   const a=s.adv,dt=Math.max(0,Math.min(.25,a.clock-(m.updated??a.clock)));
+   m.updated=a.clock;
+   const guard=m.id==='J2';
+   if(guard)Object.assign(m,pos(s));
+   const gap=api.distance(m,s);
+   if(gap>220)m.returning=true;
+   if(gap<52)m.returning=false;
+   const canHunt=e=>e.hp>0&&api.distance(s,e)<=(guard?profile.reach:190)&&api.sight(s,m,e)&&api.sight(s,s,e);
+   let prey=m.target&&!m.returning&&units.find(e=>e.id===m.target&&e.hp>0);
+   if(prey&&(api.distance(s,prey)>(guard?profile.reach:m.ordered?258:210)||!api.sight(s,m,prey)||!api.sight(s,s,prey)))prey=null;
+   if(!prey&&!m.returning&&(!m.scan||a.clock>=m.scan||m.target)){
+     m.scan=a.clock+.12;
+     let best=Infinity;
+     for(const e of units){
+       if(!canHunt(e))continue;
+       const score=api.distance(m,e)+api.distance(s,e)*.35;
+       if(score<best){prey=e;best=score}
+     }
+   }
+   m.target=prey?.id;
+   const goal=prey||s,dist=api.distance(m,goal);
+   const stop=prey?profile.reach:38;
+   if(!guard&&dist>stop&&dt>0){
+     const speed=prey?(m.id==='J3'?145:210):280;
+     const f=Math.min(dist-stop+1,speed*dt)/dist;
+     const floor=a.festivalMatch?.arena||a.visited[a.run+'-'+a.floor];
+     const x=m.x+(goal.x-m.x)*f,y=m.y+(goal.y-m.y)*f;
+     api.caveFloor.move(m,x,y,floor.nodes,units);
+     m.facingRight=goal.x>=m.x;
+     if(api.distance(m,goal)>dist-(dist*f)*.1)m.stuck=(m.stuck||0)+dt;
+     else m.stuck=0;
+     // Reunir a dupla se o herói passou por uma curva ou esquivou por um bloqueio.
+     if(m.stuck>.55||gap>350){
+       Object.assign(m,pos(s));m.stuck=0;m.target=null;m.returning=false;
+       return null;
+     }
+   }else m.stuck=0;
+   if(!prey||a.clock+1e-8<m.next||api.distance(m,prey)>profile.reach||!api.sight(s,m,prey))return null;
+   m.lastStrike=a.clock;
+   m.facingRight=prey.x>=m.x;
+   m.next=a.clock+profile.interval;
+   return prey;
+ }
  function tick(s,api){
    const a=s.adv,t=a.rites;if(!t)return;
    if(a.dead||s.scene!=='cave'||t.floor!==a.floor||t.run!==a.run){delete a.rites;return}
@@ -223,29 +262,19 @@ function create({catalog,rank,credit,combo,summons,D}){
        if(m.id==='J2'&&m.rank===3&&!m.ally)zone(a,{...m,p:m},m,3,55);
        delete t.summons[key];continue;
      }
-     if(m.id==='J2'){Object.assign(m,pos(s));continue}
-     if(a.clock<m.next)continue;
-     m.next=a.clock+.2;
-     const targets=units.filter(e=>e.hp>0&&api.distance(m,e)<260&&api.sight(s,m,e));
-     const e=targets.find(e=>e.id===m.target)||targets.sort((x,y)=>api.distance(x,m.goal)-api.distance(y,m.goal))[0];
+     const profile=familiars[m.id];
+     m.hp??=profile.hp[m.rank-1];
+     const e=escort(s,api,m,units,profile);
      if(!e)continue;
-     if(m.target&&m.target!==e.id&&m.rank===1&&['J1','J4'].includes(m.id))continue;
-     m.target=e.id;
-     const dist=api.distance(m,e);
-     if(m.id!=='J3'&&dist>26){
-       const f=Math.min(.9,34/dist);
-       api.moveOnFloor(s,m,m.x+(e.x-m.x)*f,m.y+(e.y-m.y)*f);continue;
-     }
-     if(m.id==='J3'&&dist>85)continue;
-     m.next=a.clock+1;
-     damage(s,api,m,e,m.power*(m.id==='J4'?.49:.31)*(m.spec==='pack'&&m.ordered?1.20:1)*(m.hunt>a.clock?1.15:1),null,m);
+     damage(s,api,m,e,m.power*profile.ratio*(m.spec==='pack'&&m.ordered?1.20:1)*(m.hunt>a.clock?1.15:1),null,m);
      if(m.id==='J3'&&m.rank>1&&!m.slam){api.hitPosture(a,e,m.power*.65);m.slam=true}
      if(m.id==='J1'&&m.ordered&&m.rank===3)move(s,api,e,s,16);
      if(m.id==='J4'&&m.rank>1){
-       const other=targets.find(o=>o!==e);if(other)m.target=other.id;
+       const other=units.find(o=>o!==e&&o.hp>0&&api.distance(m,o)<100&&api.distance(s,o)<190&&api.sight(s,m,o));
+       if(other)m.target=other.id;
        if(m.rank===3&&!m.trapped&&!stable(e)&&!api.resistStatus(s,e)){e.distracted=a.clock+1;m.trapped=true}
      }
-     pulse(s,api,m,e,m);
+     api.visual(s,'grimPulse',m,e,{art:catalog[m.id].action,code:m.id,rank:m.rank,ally:m.ally,familiarStrike:true});
    }
  }
 
@@ -283,6 +312,15 @@ function create({catalog,rank,credit,combo,summons,D}){
    }
    return Math.ceil(amount);
  }
+ function harmFamiliar(s,api,m,amount,from,art){
+   const a=s.adv,key=owner(m);
+   if(!alive(a,m)||a.rites?.summons[key]!==m||!(amount>0))return;
+   m.hp??=familiars[m.id].hp[m.rank-1];
+   const loss=Math.min(m.hp,Math.ceil(amount));
+   m.hp-=loss;m.hurtAt=a.clock;
+   api.visual(s,'impact',from,m,{...art,amount:loss});
+   if(!m.hp)delete a.rites.summons[key];
+ }
  function shot(s,api,p,contact){
    const a=s.adv,t=a.rites;if(!t)return false;
    const foe=api.foes(s).find(e=>e.id===p.id);if(foe?.boss||p.boss||p.art?.includes('special'))return false;
@@ -304,7 +342,7 @@ function create({catalog,rank,credit,combo,summons,D}){
    if(b.id==='A3'){
      if(foe&&b.rank===3)damage(s,api,b,foe,b.power);
      delete t.buffs.A3;
-   }else if(!--b.hits)b.until=a.clock;
+   }else b.hits--;
    if(!b.ally&&b.id==='J2')combo.prime(a,'J2',4,{});
    credit(a,b);api.visual(s,'deflect',p,s,{art:p.art});return true;
  }
@@ -426,7 +464,7 @@ function create({catalog,rank,credit,combo,summons,D}){
      if(o){q.spread=true;damage(s,api,q,o,q.p.power*.18,'poison',e)}
    }
  }
- return {state,finish,block,canRepeat,repeat,cast,tick,contact,onDamage,incoming,shot,afterHit,areaHeal,buff,grant,damage,zone,move};
+ return {state,finish,block,canRepeat,repeat,cast,tick,contact,onDamage,incoming,harmFamiliar,shot,afterHit,areaHeal,buff,grant,damage,zone,move};
 }
 globalThis.EscolasRitos={create};
 if(typeof module!=='undefined')module.exports=globalThis.EscolasRitos;

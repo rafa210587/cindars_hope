@@ -1,0 +1,4 @@
+# Magias fundamentais no protótipo
+
+Direção final do jogador. São magias de iniciação com utilidade decrescente. Limitar o ganho do Projétil aos três primeiros pontos de Inteligência, manter cura base fixa por patente e comparar com as árvores em alvos avançados. Usos efetivos contam uma vez por lançamento. Escolhas podem ser trocadas fora de combate.
+Proposta aprovada pelo jogador. Projétil Arcano e Cura Menor começam em I, passam para II com 40 usos e oferecem escolha em III aos 100. Projétil ganha dano e alcance, depois três disparos ou perfuração. Cura ganha potência e preparo mais curto, depois regeneração ou escudo adicional. Integrar com a preparação, preservar saves e custos e diferenciar visualmente as patentes e escolhas. Validar efeitos, persistência e equilíbrio com as árvores.

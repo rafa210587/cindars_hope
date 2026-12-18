@@ -17,7 +17,7 @@ test('27 duplas atuam com equipamento do catálogo e aberturas compatíveis com 
    const members=group.members(s);
    assert.equal(members.length,1);assert.equal(members[0].gear.id,kit.weapon);
    const combo=[kit,kit.previous].find(k=>k&&skills.includes(k.finish)&&G.allyRank(s,key,k.start)>0);
-   if(school!=='abjuration'){
+   if(school!=='abjuration'&&id!=='duelist'){
      assert(combo,id);linked++;
    }
    e.postureStun=100;e.hp=e.maxHp=100000;
@@ -28,5 +28,5 @@ test('27 duplas atuam com equipamento do catálogo e aberturas compatíveis com 
    assert(used.every(code=>kit.ids.includes(code)));
    count++;
  }
- assert.equal(count,27);assert.equal(Object.keys(pairs).length,count);assert.equal(linked,24);
+ assert.equal(count,27);assert.equal(Object.keys(pairs).length,count);assert.equal(linked,23);
 });

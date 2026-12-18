@@ -304,6 +304,16 @@ function ribbon(box,point,width,colors,steps=32){
    if(size>0)box(colors[k],u-dy*offset-size/2,v+dx*offset-size/2,size);
  }
 }
+// Fragmentos de água ionizada. O mesmo desenho acompanha o gelo que prepara a descarga.
+function spray(ctx,x,y,t){
+ if(t<0||t>=.36)return;
+ const p=t/.36;
+ for(let j=0;j<7;j++){
+   const u=x+(j-3)*9*p,v=y-4*p*(1-p)*(9+7*(j%3));
+   ctx.fillStyle='#168bc5';ctx.fillRect(round(u)-1,round(v),4,5);
+   ctx.fillStyle='#a3faff';ctx.fillRect(round(u),round(v),2,3);
+ }
+}
 function magic(ctx,{n,rank,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facing,step,areaBonus=0,fade=1}){
  const t=2,up=rank>=2,c=cos(a),s=sin(a),ty=y-30,z=time-1.15,w=ease((time-.63)/.52);
  const blue='#82e6ff',green='#75efae',gold='#ffcb6e',fire='#ff7026',violet='#c4a1ff',acid='#baff49';
@@ -331,6 +341,14 @@ function magic(ctx,{n,rank,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,mo
  }
  if(n===5){
    fireballSplash(ctx,x,y,z,R||42,evolution==='a'?'solar':'fireball');
+   if(rank===3&&z>=0&&z<.36){
+     ctx.save();ctx.globalAlpha*=.72;
+     for(let j=0;j<3;j++){
+       const b=2.1*j-.7,r=Math.max(32,R)*.86;
+       discharge(ctx,x+cos(b)*12,y-12,x+r*cos(b),y-12+r*sin(b)*.68,z*1000-j*29,j+5);
+     }
+     ctx.restore();
+   }
    if(evolution==='b'&&z>.18&&z<1.12){
      const spread=(R||42)*.78*ease((z-.18)/.32);
      for(let j=0;j<13;j++){
@@ -372,6 +390,7 @@ function magic(ctx,{n,rank,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,mo
    splinters(box,x,y-8,z-.45,25,7,2);
  }
  if(n===8){
+   if(up)spray(ctx,x,y,z);
    for(let j=0;j<17;j++){
      const p=(z+.42)*1.55-j%5*.052;
      if(p<0||p>1)continue;
@@ -459,13 +478,26 @@ function magic(ctx,{n,rank,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,mo
  }
  if(n===18){for(let j=step??0;j<(step==null?(up?5:3):step+1);j++){
    const [u,v]=targets[j%targets.length],d=step==null?z+.14-j*(up?.33:.48):z;
+   if(up&&d>=0&&d<.51){
+     const p=d/.51;
+     ctx.save();ctx.globalAlpha*=clamp((1-p)*3);
+     for(let k=1-rank;k<rank;k++){
+       const f=p-.05*Math.abs(k);
+       if(f>0)flame(ctx,u+k*(5+10*f),v+3*cos(k*4),Math.max(1,round((rank===3?2.5:1.6)*sin(f*PI))),Math.floor(f*9)+j+k,k<0);
+     }
+     ctx.restore();
+   }
    if(d>-.32&&d<.33){
      const top=v-133;
      if(d>=0){
        for(let i=-2;i<=2;i++){
          const b=i*1.3+j*2,r=R*clamp(6*d);
          const px=u+cos(b)*r,py=v+sin(b)*r*.7;
-         line('#665fbe',u,v-4,px,py,2);line('#c1edff',px,py,px-3,py-5,1);
+         const height=sin(PI*d/.33)*(6+3*Math.abs(i));
+         box('#534685',px-2,py-1,6,3);
+         box('#7487f0',px,py-height,4,5);
+         box('#d5fcff',px+1,py-height,2,3);
+         if(up)box('#ffbb4b',px-4,py-height*.6,2,3);
        }
      }
      if(d<0)for(let i=0;i<5;i++){
@@ -573,9 +605,9 @@ function oath(ctx,x,y,p,rank){
    }
  }
 }
-function lunarFlight(ctx,q,j,left,W,H,focus){
+function lunarFlight(ctx,q,j,left,W,H,focus,flight){
  const {box,line}=brushes(ctx),rank=q.rank||1;
- const p=clamp(1-left/.32),x=q.from.x*W,y=q.from.y*H-23;
+ const p=clamp(1-left/flight),x=q.from.x*W,y=q.from.y*H-23;
  const dx=focus.x*W-x,dy=focus.y*H-18-y;
  const len=Math.hypot(dx,dy)||1,curve=(j-1)*(22+6*rank);
  const at=t=>[x+t*dx-sin(t*PI)*dy/len*curve,y+t*dy+sin(t*PI)*(dx/len*curve-9)];
@@ -1053,6 +1085,7 @@ function draw(ctx,ev,age,W,H){
    const ms=age-(ev.step||0)*29;
    const angle=Math.atan2((ev.ty-ev.y)*H,(ev.tx-ev.x)*W);
    const sx=ev.x*W+(ev.step?0:cos(angle)*12),sy=ev.y*H+(ev.step?-18:sin(angle)*8-25);
+   if(ev.wet)spray(ctx,ev.tx*W,ev.ty*H,ms/1000);
    discharge(ctx,sx,sy,ev.tx*W,ev.ty*H-18,ms,ev.step||0,ev.rank>=2);
    return;
  }
@@ -1160,17 +1193,19 @@ function fields(ctx,s,W,H){
      const focus=enemies?.find(e=>e.id===q.target&&e.hp>0)||q;
      for(let j=q.step;j<3;j++){
        const left=Grimorio.windMs(Grimorio.catalog.D24)/1000+Grimorio.pulseDelay(p,j)-age;
-       if(left>.32)break;
-       if(left>0)lunarFlight(ctx,q,j,left,W,H,focus);
+       const flight=j===0?Grimorio.windMs(Grimorio.catalog.D24)/1000*(1-Grimorio.bowRelease):.32;
+       if(left>flight)break;
+       if(left>0)lunarFlight(ctx,q,j,left,W,H,focus,flight);
      }
    }
    if(q.id==='D10'){
      const {line}=brushes(ctx);
      for(let j=q.step;j<p.count;j++){
        const left=.25+j*p.duration/(p.count-1)-age;
-       if(left>.24)break;
+       const flight=j===0?.25*(1-Grimorio.bowRelease):.24;
+       if(left>flight)break;
        const angle=2.4*j+.26,r=scale*p.radius*Grimorio.scatter(j);
-       const u=x+cos(angle)*r-36*left/.24,v=y+sin(angle)*r-110*left/.24;
+       const u=x+cos(angle)*r-36*left/flight,v=y+sin(angle)*r-110*left/flight;
        line('#29304e',u-8,v-26,u,v,4);
        line('#6edbde',u-8,v-26,u,v,2);
        line('#ffffcd',u-3,v-10,u,v,1);

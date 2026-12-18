@@ -1,7 +1,8 @@
 'use strict';
 module.exports=async function({load,evaluate,click,label,until,assert,errors}){
   async function change(id,lang){
-    await evaluate('(()=>{const select=document.getElementById('+JSON.stringify(id)+');select.value='+JSON.stringify(lang)+';select.dispatchEvent(new Event("change",{bubbles:true}));})()');
+    // O idioma alterna a cada clique no botão.
+    await evaluate('(()=>{const b=document.getElementById('+JSON.stringify(id)+');if(document.documentElement.lang!=='+JSON.stringify(lang)+')b.click();})()');
     await until('document.documentElement.lang==='+JSON.stringify(lang));
   }
   await load();
@@ -10,13 +11,13 @@ module.exports=async function({load,evaluate,click,label,until,assert,errors}){
   assert.equal(await evaluate('document.getElementById("title-language").value'),'en');
   await until("document.getElementById('start').textContent.includes('Start campaign')");
   await click('#start');
-  await until("document.querySelector('.intro-text')?.textContent.startsWith('The road ends here.')");
-  await label('Skip introduction');
+  await until("document.querySelector('#shade[data-panel=intro]')?.textContent.includes('It all began with a letter')");
+  await label('Skip intro','#panelBody button.arrival-skip');
   await until("document.getElementById('date').textContent==='Day 1 of Sowing'");
   await click('#settings');
   await label('Sound and display');
   await change('settings-language','pt-BR');
-  assert.equal(await evaluate("document.getElementById('settings-language').selectedOptions[0].textContent"),'Português');
+  assert.equal(await evaluate("document.getElementById('settings-language').querySelector('strong').textContent"),'Português');
   await until("document.getElementById('panelTitle').textContent==='Som e tela'");
   await until("document.getElementById('date').textContent==='Dia 1 de Semeio'");
   await load();

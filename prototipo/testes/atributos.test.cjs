@@ -54,6 +54,16 @@ function enemy(s){
   const e={id:'bat',type:'enemy_cave_bat',hp:200,maxHp:200,x:s.x+20/caveWidth,y:s.y,phase:1,next:0};
   s.adv.visited['1-1'].enemies=[e];s.adv.target=e.id;return e;
 }
+test('a Força investida altera o dano do golpe conforme a afinidade da arma',()=>{
+  for(const [weapon,start,end] of [['hammer_iron',28,38],['sword_iron',16,20],['bow_meteoric',26,27],['wand_simple',18,18]]){
+    for(const [strength,expected] of [[0,start],[10,end]]){
+      const s=game(),e=enemy(s),a=s.adv;s.level=11;a.attributes={strength};
+      a.right='weapon_'+weapon;a.durability[a.right]=80;s.bag.item_ammo_arrow_wood=1;
+      assert.equal(sheet(s).lightDamage,expected,weapon);
+      ateImpacto(s,'av:light');assert.equal(200-e.hp,expected,weapon);
+    }
+  }
+});
 test('cada arma cobra o vigor e o intervalo projetados e aplica o dano no último golpe íntegro',()=>{
   for(const id of Object.keys(data.weapons)){
     const s=game(),e=enemy(s);s.adv.right=id;s.adv.durability[id]=1;if(data.weapons[id].type===4)s.bag.item_ammo_arrow_wood=1;
@@ -95,6 +105,7 @@ test('magia preparada cobra custo exibido e aplica dano com amuleto e treinament
   assert.equal(cost.mana,stat.spellMana);av.act(s,'av:magic');
   assert.equal(100-s.mana,cost.mana);assert.equal(s.adv.cooldowns[s.adv.spell]-s.adv.clock,cost.cooldown);
   assert.equal(e.hp,200);av.tick(s,.2);
+  assert.equal(e.hp,200);av.tick(s,.15);
   assert.equal(200-e.hp,stat.spellDamage);
 });
 test('projétil arcano aceita espada na abertura, mas dano na preparação interrompe e devolve mana uma vez',()=>{

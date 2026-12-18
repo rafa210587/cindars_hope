@@ -5,9 +5,13 @@ module.exports=async function({load,evaluate,click,label,until,sleep,assert,erro
   const mined=await evaluate(`(()=>{
     const s=Estado.novo();Object.assign(s,{scene:'cave',intro:-1,tutorial:false});
     Object.assign(s.adv,{world:713,pick:7,grace:10000});
-    const n=Aventura.view(s).nodes[0],f=s.adv.visited['1-1'];
+    const nodes=Aventura.view(s).nodes,n=nodes[0],f=s.adv.visited['1-1'];
+    const iron=nodes.find(p=>p.id!==n.id&&AventuraDados.ores[p.type].tier===2);
     f.enemies=[];s.x=n.x;s.y=n.y+36/PisoCaverna.height;
     for(let i=0;i<n.remaining;i++)Aventura.act(s,'av:mine:'+n.id);
+    s.adv.pick=1;s.x=iron.x;s.y=iron.y+36/PisoCaverna.height;
+    Aventura.act(s,'av:mine:'+iron.id);
+    if(!f.pedrasRetiradas?.includes(iron.id))throw Error('Falhou a retirada auxiliar');
     Aventura.arrive(s,PisoCaverna.patamar('ascent'));
     Estado.salvar(s,'teste');
     const resume=Estado.carregar,ore=BiomasCaverna.ore;
@@ -17,7 +21,8 @@ module.exports=async function({load,evaluate,click,label,until,sleep,assert,erro
     };
     BiomasCaverna.ore=(g,p,...args)=>{
       const drawn=ore(g,p,...args);
-      if(p.id===n.id&&p.remaining===0&&drawn)window.rochaLavrada=true;
+      if(!window.painelPassagens&&(p.id===n.id||p.id===iron.id))throw Error('Veio retirado enviado ao desenho');
+      if(drawn)window.veioAtivo=true;
       return drawn;
     };
     return [n.remaining,Aventura.view(s).nodes[0].remaining];
@@ -45,10 +50,10 @@ module.exports=async function({load,evaluate,click,label,until,sleep,assert,erro
   console.log('Primeiro quadro de dano',hit);
   await evaluate(`(()=>{
     const s=partidaPassagens,n=Aventura.view(s).nodes[0];
-    window.rochaLavrada=false;
+    window.veioAtivo=false;
     s.x=n.x+40/PisoCaverna.width;s.y=n.y+44/PisoCaverna.height;
   })()`);
-  await until('window.rochaLavrada');
+  await until('window.veioAtivo');
   await sleep(900);await capture('passagens-minerio');
   await viewport(1140,1026);
   await evaluate(`(()=>{
@@ -73,7 +78,10 @@ module.exports=async function({load,evaluate,click,label,until,sleep,assert,erro
       const n=v.nodes[0];
       for(let i=0;i<2;i++){
         slice({...n,y:n.y-20/PisoCaverna.height},i*190,240,190,102);
-        BiomasCaverna.ore(g,i?{...n,remaining:0}:n,x+95+i*190,y+311,b);
+        const draw=p=>BiomasCaverna.ore(g,p,x+95+i*190,y+311,b);
+        if(i===0&&!draw(n))throw Error('Veio intacto invisível');
+        if(i===1&&(draw({...n,remaining:0})||draw({...n,pedraRetirada:true})))throw Error('Resíduo de minério');
+        if(i===1)BiomasCaverna.stoneBase(g,x+95+i*190,y+311,b);
       }
       return v.band;
     })()`);

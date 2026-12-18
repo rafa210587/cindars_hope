@@ -14,7 +14,7 @@ module.exports=async function({c,load,viewport,evaluate,until,sleep,capture,stor
  const frames=()=>evaluate('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))');
  const modal=id=>until('!document.querySelector("#shade").hidden && document.querySelector("#shade").dataset.panel==='+JSON.stringify(id),25);
  await viewport(1280,800);await inject();await button(0);await modal('intro');
- for(let i=0;i<4;i++)await button(0);
+ for(let i=0;i<6&&await evaluate('!document.querySelector("#shade").hidden');i++)await button(0);
  await until('document.querySelector("#shade").hidden',20);
  await button(9);await modal('inventory');
  await button(1);await button(8);await button(0);await modal('inventory');await button(1);
@@ -91,10 +91,12 @@ module.exports=async function({c,load,viewport,evaluate,until,sleep,capture,stor
    const p=await rect(sel);await tap('Start',[p]);await tap('End',[]);await frames();
  }
  await touch('#start');await until('document.querySelector("#shade").hidden && !document.querySelector("#game").hidden',25);
- await touch('#interact');await modal('shrine');await touch('.source-choice summary');
+ await touch('#interact');await modal('shrine');
+ await evaluate('document.querySelector(".source-choice summary").scrollIntoView({block:"center"})');await frames();
+ await touch('.source-choice summary');await until('document.querySelector(".source-choice").open',20);
  for(const name of ['Proteger a Fonte','Confirmar · Proteger']){
    await evaluate('(()=>{const b=[...document.querySelectorAll("#panelBody button")].find(b=>b.innerText.includes('+JSON.stringify(name)+'));b.id="endingChoice";b.scrollIntoView({block:"center"})})()');
-   await touch('#endingChoice');
+   await frames();await touch('#endingChoice');
  }
  await until('Estado.carregar("campanha").adv.ending==="protect"',25);
  assert.deepEqual(errors,[]);

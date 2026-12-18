@@ -1,0 +1,33 @@
+'use strict';
+module.exports=async({load,viewport,evaluate:e,until,press,c,assert,errors})=>{
+  await viewport(1366,768);await load();
+  await e("(()=>{const s=Estado.novo();s.intro=-1;Estado.salvar(s)})()");
+  await load();
+  const active=()=>e('document.activeElement.id||document.activeElement.dataset.panel||document.activeElement.textContent.trim().slice(0,10)');
+  const frames=()=>e('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))');
+  const tap=async i=>{await e('pad.buttons['+i+'].pressed=true');await frames();await e('pad.buttons['+i+'].pressed=false');await frames()};
+  const check=async(expected)=>assert.equal(await active(),expected);
+  await check('start');
+  await e(`(()=>{
+    window.idlePad={index:0,connected:true,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false}))};
+    window.pad=structuredClone(idlePad);pad.index=1;
+    Object.defineProperty(navigator,'getGamepads',{value:()=>[idlePad,pad]});
+  })()`);
+  await tap(13);const xbox=await active();
+  await e('document.getElementById("start").focus()');
+  await press('s','KeyS');const keyboard=await active();
+  console.log('A partir de Continuar, resultado do direcional para baixo e S',xbox,keyboard);
+  assert.equal(xbox,'new-title');assert.equal(keyboard,'new-title');
+  await press('w','KeyW');await check('start');
+  await press('ArrowUp','ArrowUp');await check('1');
+  await press('ArrowRight','ArrowRight');await check('2');
+  await press('Enter','Enter');
+  assert.equal(await e('document.querySelector("#save-slots [aria-pressed=true]").textContent'),'2');
+  await tap(14);await check('1');await tap(0);await tap(13);await check('start');
+  await e('document.getElementById("title-language").focus()');
+  await press('ArrowDown','ArrowDown');await check('1');
+  await press('ArrowDown','ArrowDown');await check('start');
+  await e('document.activeElement.blur()');
+  await tap(0);await until('!document.querySelector("#game").hidden');
+  assert.deepEqual(errors,[]);console.log('PASS menu → saves → campanha, teclado e segundo controle ativo');
+};

@@ -517,7 +517,8 @@
     oreCache.set(nodes,points);return points;
   }
   function oreAt(x,y,nodes){
-    return nodes&&orePositions(nodes).find(p=>p.node.remaining>0&&(((x-p.x)*W/(21/escala+footX))**2+(((y-p.y)*H+6/escala)/(11/escala+footY))**2)<1);
+    const removed=floorByNodes.get(nodes)?.pedrasRetiradas;
+    return nodes&&orePositions(nodes).find(p=>p.node.remaining>0&&!removed?.includes(p.node.id)&&(((x-p.x)*W/(21/escala+footX))**2+(((y-p.y)*H+6/escala)/(11/escala+footY))**2)<1);
   }
   const footX=8/escala,footY=4/escala;
   function touchesRect(x,y,l,t,r,b){

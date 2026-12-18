@@ -549,6 +549,9 @@ async function main(){
   if(process.env.PROTO_FILME_SOM)return require('./filme-som.cjs')({evaluate,press,click,until,assert,errors,c,base,walk,sleep,viewport});
   if(process.env.PROTO_SOM_VAALARA)return require('./som-navegador.cjs')({evaluate,press,click,until,assert,errors,c,base});
   if(process.env.PROTO_VIGIAS)return require('./vigias-cidade.cjs')({c,load,evaluate,viewport,click,label,until,capture,press,sleep,assert,errors});
+  if(process.argv.includes('--menu-cache'))return require('./menu-cache.cjs')({load,viewport,evaluate,until,c,assert,errors});
+  if(process.argv.includes('--menu-entrada'))return require('./menu-entrada.cjs')({load,viewport,evaluate,until,press,c,assert,errors});
+  if(process.env.PROTO_CINCO_SAVES)return require('./cinco-saves-web.cjs')({load,viewport,evaluate,until,assert,errors,click,label});
   if(process.env.PROTO_ABERTURA)return require('./abertura-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
   if(process.env.PROTO_ENCOSTA)return require('./encosta-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
   if(process.env.PROTO_CONVERSA)return require('./conversa-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
@@ -714,6 +717,17 @@ async function main(){
   if(process.env.PROTO_OSSOS_R29){await require('./ossos-r29.cjs').browser({load,evaluate,click,until,record,sleep,assert,errors});return;}
   if(process.env.PROTO_MAPA_POSES){await require('./mapa-poses-criaturas.cjs')({load,evaluate,c,viewport,until,sleep,assert,errors});return;}
   if(process.env.PROTO_VIGOR_R39){await require('./vigor-cerco-r39.cjs')({load,evaluate,c,click,press,walk,until,sleep,assert,errors});return;}
+  if(process.argv.includes('--fundamentais'))return require('./fundamentais-web.cjs')({load,evaluate,click,label,press,until,sleep,assert,errors,capture,c,viewport});
+  if(process.argv.includes('--familiares'))return require('./familiares-chromium.cjs')({load,evaluate,assert,errors,viewport,capture,click,label,until,press,sleep,c});
+  if(process.argv.includes('--mochila-direta'))return require('./mochila-direta-chromium.cjs')({load,evaluate,assert,errors,viewport,capture,click,label,until,press,sleep,c});
+  if(process.argv.includes('--marciais'))return require('./marciais-chromium.cjs')({load,evaluate,assert,errors,viewport,capture,click,label,until,press,sleep});
+  if(process.argv.includes('--patentes'))return require('./patentes-chromium.cjs')({load,evaluate,assert,errors,viewport,capture,click,label,until});
+  if(process.argv.includes('--senya'))return require('./senya-chromium.cjs')({load,evaluate,assert,errors,viewport,click,label,until,capture,sleep,c});
+  if(process.argv.includes('--empunhadura'))return require('./empunhadura-chromium.cjs')({load,evaluate,assert,errors,viewport,click,label,until,capture,press,sleep,c});
+  if(process.argv.includes('--coleta-corte'))return require('./coleta-corte.cjs')({load,evaluate,assert,errors,out,viewport,click,label,until,capture,press,sleep});
+  if(process.argv.includes('--rumos'))return require('./rumos-criaturas.cjs')({load,evaluate,assert,errors,out,viewport,click,label,until,capture});
+  if(process.argv.includes('--nivel'))return require('./nivel-chromium.cjs')({load,evaluate,click,label,until,sleep,assert,errors,capture,c,viewport});
+  if(process.argv.includes('--rodas'))return require('./rodas-chromium.cjs')({load,evaluate,click,label,until,sleep,assert,errors,capture,c,viewport});
   if(process.argv.includes('--passagens')){await require('./passagens-chromium.cjs')({load,evaluate,click,label,press,until,sleep,assert,errors,capture,c,viewport});return;}
   if(process.argv.includes('--descobertas')){await require('./descobertas-chromium.cjs')({load,evaluate,click,label,press,until,sleep,assert,errors,capture,c,viewport});return;}
   if(process.env.PROTO_MECANISMOS_CAVERNA){await require('./mecanismos-caverna-chromium.cjs')({load,evaluate,click,label,press,until,sleep,assert,errors});return;}
@@ -757,6 +771,7 @@ async function main(){
   if(process.env.PROTO_TOQUE_RURAL_CONTROLE==='1')return require('./toque-rural-controle.cjs')({c,load,viewport,evaluate,until,sleep,assert,errors});
   if(process.env.PROTO_PARIDADE_CONTROLE)return require('./paridade-controle.cjs')({c,load,viewport,evaluate,press,until,sleep,stored,assert,errors});
   if(process.env.PROTO_FOCO_CONTROLE)return require('./foco-controle.cjs')({c,load,viewport,evaluate,click,press,until,sleep,assert,errors});
+  if(process.env.PROTO_RODAS_PAD)return require('./rodas-pad.cjs')({c,load,viewport,evaluate,until,assert,errors});
   if(process.env.PROTO_CONTROLES)return require('./controles-campanha.cjs')({c,load,viewport,evaluate,click,press,stored,capture,until,sleep,assert,errors});
   if(process.env.PROTO_VASOS)return require('./vasos-vale.cjs')({c,evaluate,viewport,load,click,press,until,sleep,capture,assert,errors,fs,path,out});
   if(process.env.PROTO_CAMINHADA_VALE)return require('./caminhada-vale.cjs')({graphics,fs,path,base,out,c,evaluate,until,viewport,click,press,sleep,capture,assert,errors});

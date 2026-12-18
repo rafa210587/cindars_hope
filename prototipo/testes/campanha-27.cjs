@@ -74,8 +74,8 @@ function run({school,spec},depth,state){
  prepare(s,school,skills,spec,depth%2?'a':'b');
  const level=s.level=Math.min(100,Math.max(50,depth)),extra=level-50;
  a.attributes[attr]+=Math.ceil(extra*.6);a.attributes.constitution+=Math.floor(extra*.4);
- let w=spec.id==='blade'?'sword_iron':weapon;
- w=w.split('_')[0]+'_'+({sword:['steel','meteoric'],hammer:['steel','bromecian'],bow:['steel','meteoric'],staff:['oak','meteoric']})[w.split('_')[0]][depth>=75?1:0];
+ let w=['blade','duelist'].includes(spec.id)?'sword_iron':weapon;
+ w=w.split('_')[0]+'_'+({dagger:['steel','mithril'],sword:['steel','meteoric'],hammer:['steel','bromecian'],bow:['steel','meteoric'],staff:['oak','meteoric']})[w.split('_')[0]][depth>=75?1:0];
  a.right='weapon_'+w;assert(D.weapons[a.right]);a.durability[a.right]=continuous?A.durabilityMax(a,a.right):100;
  a.worn={armor:'item_armor_medium_'+(depth>=75?'bromecian':'steel')};
  assert(D.items[a.worn.armor]?.equippable);

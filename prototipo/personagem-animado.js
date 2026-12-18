@@ -13,7 +13,8 @@
     if(id==='av:release')return 'released';
     if(/^av:(light|heavy)$/.test(id))return id==='av:heavy'?'heavy':globalThis.AventuraDados?.weapons?.[s.adv?.right]?.type===4?'bow':'sword';
     if(/^av:slot:/.test(id)){
-      const skill=s.adv?.slots?.[Number(id.split(':')[2])]||'';
+      const index=Number(id.split(':')[2]);
+      const skill=(index<4?s.adv?.slots?.[index]:s.adv?.reserveSlots?.[index-4])||'';
       if(globalThis.PoderesVisuais)return PoderesVisuais.pose(skill);
       if(skill.includes('ranged'))return 'bow';if(skill.includes('melee'))return 'sword';return 'cast';
     }

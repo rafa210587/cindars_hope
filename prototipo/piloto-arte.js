@@ -709,7 +709,8 @@ const Oficina = (() => {
         if(!p.cross&&(p.aim||(p.shot&&p.raised>.34&&p.t<Piloto.profile(opt.id).wind))){
           const travel=p.shot?Math.min(25,Math.max(0,p.t-Piloto.profile(opt.id).wind)*135):0;
           const tail=dot(nock,dx*travel,dy*travel*.55);
-          const tip=dot(tail,dx*33,dy*18);
+          const elevation=opt.form?Math.max(-14,Math.min(14,(h[1]-tail[1])-dy*13)):0;
+          const tip=dot(tail,dx*33,dy*18+elevation);
           line(ink,tail,tip,3);line(shine,tail,tip);
           const back=dot(tip,-dx*4,-dy*2);
           line(silver[3],dot(back,-dy*2,dx*2),tip,2);

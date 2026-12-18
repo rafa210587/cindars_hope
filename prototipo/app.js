@@ -2,6 +2,8 @@
   'use strict';
   const $=id=>document.getElementById(id);
   const E=globalThis.Estado;
+  if(!E?.campanhas?.length||!E.reiniciar||!globalThis.Grimorio?.fundamental||
+     !globalThis.Aventura?.prepared||!globalThis.RodasCombate?.montar)return;
   const labels={...Object.fromEntries(Object.entries(GestaoFazenda.modules).map(([id,row])=>[id,row[2]])),well:'Poço da fazenda',plots:'Canteiros',animals:'Criação de animais',water:'Pesca',chest:'Baú',workshop:'Oficina',
     cabEdit:'Mobiliar a casa',cabBuy:'Marcenaria de Nimble',cabCraft:'Fabricar móveis',cabWardrobe:'Armário',cabForno:'Forno da fazenda',
     farmhouse:'Porta da casa',greenhouse:'Entrada da estufa',farmLetter:'Carta da fazenda',pocket:'Produção de bolso',bed:'Descanso',shipping:'Caixa de remessas',forest:'Bosque',buildings:'Construções',
@@ -18,14 +20,17 @@
   const season=['Semeio','Brasa','Véu','Gelo'];
   const trail=[],modalFields='button:not([disabled],[tabindex="-1"]),textarea,input,select,summary,video[controls]';
   let releaseMovie;
-  let bagPage=0,bagShowEmpty=true,bagSelection=-1;
+  let bagMode='',bagPage=0,bagShowEmpty=true,bagSelection=-1;
   let bagDiscard=null;
   let characterDestination='overview',preparedAction='',inspectedAttribute='strength',editingSlot=0;
   const bagText=(pt,en)=>globalThis.Idioma?.escolher(pt,en)??pt;
   let shippingItem='';
   let journalSelection='',journalArchive=false;
   let atlasPage='';
-  let saved=E.carregar(), s=saved||E.novo(), playing=false, mode='campanha', area='',
+  const lastSlot=E.lerExtra('ultimaCampanha','campanha');
+  let campaign=E.campanhas.includes(lastSlot)?lastSlot:'campanha';
+  const storageMode=()=>mode==='teste'?'teste':campaign;
+  let saved=E.carregar(campaign), s=saved||E.novo(), playing=false, mode='campanha', area='',
       physicalStation=null,lastFocus=null, world=null, toastTimer=0, noteContext='', layout=E.lerExtra('layout','campo'), lastAction='',
       nearLabel='', storageWarned=false, lastTick=performance.now(), saveTimer=0,
       relaxedClock=E.lerExtra('relaxedClock',false)===true;
@@ -58,7 +63,7 @@
   let pendingCampaign=null;
   function persist(){
     if(!playing)return false;
-    if(!E.salvar(s,mode)){
+    if(!E.salvar(s,storageMode())){
       if(mode==='campanha')pendingCampaign=E.conflito(s)?null:s;
       $('saveWarning').textContent=storageError();$('saveWarning').hidden=false;
       if(!storageWarned)toast(storageError());
@@ -81,8 +86,8 @@
     if(faixa.dataset.combo!==name){
       faixa.dataset.combo=name;
       delete faixa.dataset.step;
-      faixa.title=name+' · '+effect;
-      faixa.replaceChildren(node('span',name),...[...keys].map(key=>node('kbd',key)));
+      faixa.title=Idioma.escolher('Combo da arma · ','Weapon combo · ')+name+' · '+effect;
+      faixa.replaceChildren(node('span','Combo · '+name),...[...keys].map(key=>node('kbd',key)));
     }
     if(faixa.dataset.step===String(step))return;
     faixa.dataset.step=step;
@@ -105,6 +110,7 @@
       dodgeButton.setAttribute('aria-label',dodgeLabel);
     }
     syncTouchSkills();
+    globalThis.RodasCombate?.atualizar();
     updateQuestTracker();
     $('place').textContent=s.adv?.festivalMatch?(s.adv.festivalMatch.escort?'Estrada da caravana':'Arena do portão'):s.scene==='cave'?Aventura.biomeName(s.adv.floor,s.adv)+' · '+s.adv.floor:s.scene==='interior'?Aldeia.homeName(s.house):AnexosFazenda.dentro(s)?.nome||currentScene();
     $('date').textContent='Dia '+((s.day-1)%28+1)+Idioma.escolher(' de ',' of ')+season[Math.floor((s.day-1)/28)%4];
@@ -151,13 +157,13 @@
   }
   function latestCampaign(){
     if(pendingCampaign){
-      if(E.salvar(pendingCampaign,'campanha')){saved=pendingCampaign;pendingCampaign=null;return saved;}
+      if(E.salvar(pendingCampaign,campaign)){saved=pendingCampaign;pendingCampaign=null;return saved;}
       if(!E.conflito(pendingCampaign))return pendingCampaign;
       pendingCampaign=null;
     }
-    const slot=E.inspecionar();
+    const slot=E.inspecionar(campaign);
     if(slot.status==='invalido')return null;
-    return slot.state||saved||E.novo();
+    return slot.state||saved||E.reiniciar(campaign,null);
   }
   let controls;
   function title(){
@@ -169,9 +175,33 @@
     updateTitleSave();
     $('start').focus({preventScroll:true});
   }
+  const unsaved=new Map();
+  const slotButtons=E.campanhas.map((id,index)=>{
+    const b=node('button',String(index+1));
+    b.onclick=()=>{
+      if(playing||id===campaign)return;
+      unsaved.set(campaign,pendingCampaign);
+      campaign=id;
+      pendingCampaign=unsaved.get(id)||null;
+      saved=null;
+      updateTitleSave();
+    };
+    $('save-slots').append(b);
+    return b;
+  });
   function updateTitleSave(){
-    const slot=E.inspecionar(),invalid=slot.status==='invalido';
-    saved=invalid?null:pendingCampaign||slot.state||saved;
+    const slot=E.inspecionar(campaign),invalid=slot.status==='invalido';
+    saved=invalid?null:pendingCampaign||slot.state||(slot.status==='indisponivel'?saved:null);
+    slotButtons.forEach((b,index)=>{
+      const id=E.campanhas[index],active=id===campaign;
+      const info=active?slot:E.inspecionar(id);
+      const data=active?saved:unsaved.get(id)||info.state;
+      b.setAttribute('aria-pressed',String(active));
+      b.classList.toggle('filled',!!data);
+      b.title=bagText('Campanha ','Campaign ')+(index+1)+' · '+(data?bagText('Dia ','Day ')+data.day:
+        info.status==='vazio'?bagText('Livre','Empty'):bagText('Indisponível','Unavailable'));
+      b.setAttribute('aria-label',b.title);
+    });
     $('new-title').hidden=!saved;
     $('save-summary').hidden=!saved&&!invalid;
     $('start').disabled=invalid;
@@ -186,14 +216,14 @@
     $('start').replaceChildren(document.createTextNode(saved?'Continuar campanha ':'Iniciar campanha '),node('span','→'));
   }
   window.addEventListener('storage',event=>{
-    if(!playing && (event.key===null||event.key==='cindars-hope.web.v1.campanha')){
-      if(event.newValue===null)saved=null;
+    if(!playing && (event.key===null||E.campanhas.some(id=>event.key==='cindars-hope.web.v1.'+id))){
       updateTitleSave();
     }
   });
   function play(state,kind){
     controls?.reset();
-    if(!state||(kind==='campanha'&&E.inspecionar().status==='invalido')){title();return;}
+    if(!state||(kind==='campanha'&&E.inspecionar(campaign).status==='invalido')){title();return;}
+    if(kind==='campanha')E.salvarExtra('ultimaCampanha',campaign);
     dismissToast();
     s=state; mode=kind;playing=true;nearLabel='';storageWarned=false;lastTick=performance.now();close(false);
     $('game').hidden=false;$('title').hidden=true;document.body.classList.toggle('compact',layout==='lateral');
@@ -337,6 +367,7 @@
     }
   },true);
   function open(id,origin=''){
+    globalThis.RodasCombate?.cancelar();
     cancelarEntrada();
     controls?.cancel();
     releaseGuard();
@@ -345,6 +376,7 @@
     if(id===area)return;
     if(id==='corpse'&&s.adv.dead)recoveryReady=performance.now()+350;
     if(id!=='battle'&&(s?.adv?.pendingSpell||s?.adv?.chargingSkill)){Aventura.cancelSpell(s);s.adv.chargingSkill=null;persist();}
+    bagMode='';
     if(id==='inventory'){bagPage=0;bagSelection=-1;bagShowEmpty=true;}
     if(id==='character'){
       characterDestination=['skills','battle'].includes(origin)?'preparation':'overview';
@@ -361,13 +393,14 @@
     for(const el of document.querySelectorAll('.top,main'))el.inert=true;
     area=id;$('shade').hidden=false;placeToast();refresh();$('panelBody').scrollTop=0;
     if(id==='character'&&characterDestination==='preparation'){
-      const slot=preparedAction?(s.adv.slots.indexOf(preparedAction)>=0?s.adv.slots.indexOf(preparedAction):Math.max(0,s.adv.slots.findIndex(value=>!value))):0;
+      const slot=editingSlot;
       const target=preparedAction?document.querySelector('#prepared-slot-'+slot):document.querySelector('#prepared-spell');
-      target?.focus({preventScroll:true});preparedAction='';
+      focusChoice(target);preparedAction='';
     }else if(id==='intro')$('panelBody').querySelector('.arrival-next').focus({preventScroll:true});
     else $('close').focus({preventScroll:true});
   }
   function back(){
+    if(area==='inventory'&&bagMode){cancelBagMode();return;}
     if(area==='decor'||area==='move')GestaoFazenda.get(area).cancel?.(s);
     if(area==='bagDiscard'){Mochila.cancelDiscard(s);bagDiscard=null;}
     if(area==='intro'){
@@ -590,7 +623,7 @@
     const legacy=node('details'),summary=node('summary',bagText('Treinos anteriores e especializações','Previous training and specializations'));
     legacy.append(summary);
     bookFrame=node('iframe');bookFrame.title='Grimório de Vaalara';
-    bookFrame.id='grimorio';bookFrame.src='grimorio.html';
+    bookFrame.id='grimorio';bookFrame.src='grimorio.html?empunhadura=1';
     bookFrame.style.cssText='display:block;width:100%;height:clamp(560px,75vh,920px);border:0';
     legacy.id='treinos-anteriores';
     if(touchDevice.matches)body.append(legacy,bookFrame);
@@ -671,9 +704,9 @@
       for(const action of acts.filter(r=>/^av:(trade|variant):/.test(r.id)))detail.append(button(action.label,()=>run(action.id),action.detail,action.disabled));
       const binds=acts.filter(r=>r.id.startsWith('av:bind:')).sort((x,y)=>x.id.localeCompare(y.id));
       if(binds.length){
-        const field=node('label',tr('Equipar no atalho','Equip in shortcut')),select=node('select');select.append(new Option(tr('Escolher atalho…','Choose shortcut…'),''));
+        const field=node('div',tr('Equipar no atalho','Equip in shortcut')),select=node('select');select.append(new Option(tr('Escolher atalho…','Choose shortcut…'),''));
         binds.forEach((r,i)=>select.append(new Option((i+1)+' · '+Idioma.texto(r.detail),r.id)));const i=a.slots.indexOf(spec.action);select.value=i<0?'':'av:bind:'+i;
-        select.onchange=()=>{if(select.value)run(select.value);};field.append(select);detail.append(field);
+        select.onchange=()=>{if(select.value)run(select.value);};field.append(select);choiceTiles(select);detail.append(field);
       }
       if(spec.action&&a.ranks[id]>0)detail.append(button(tr('Preparar esta habilidade','Prepare this skill'),()=>{
         preparedAction=spec.action;characterDestination='preparation';open('character','skills');
@@ -681,9 +714,38 @@
     }else detail.append(node('p',tr('Escolha uma habilidade para conferir a próxima patente.','Choose a skill to inspect its next rank.')));
     section.append(head,tabs,treePanel);body.append(section);
   }
+  // Keep the command model and its validation in one place for pointer, keyboard and pad.
+  function choiceTiles(select,icon,detail){
+    if(select.hidden)return;
+    select.hidden=true;select.classList.add('tile-model');
+    const grid=node('div',null,'choice-tiles');
+    grid.setAttribute('role','group');
+    grid.setAttribute('aria-label',select.getAttribute('aria-label')||select.parentElement.firstChild.textContent);
+    select.after(grid);
+    for(const option of select.options){
+      if(!option.value)continue;
+      const b=node('button'),words=node('span'),img=icon?.(option.value),hint=detail?.(option.value);
+      b.type='button';b.dataset.choice=option.value;b.disabled=option.disabled||select.disabled;
+      if(img)b.append(img);
+      words.append(node('strong',option.text));if(hint)words.append(node('small',hint));
+      b.append(words);grid.append(b);
+      b.onclick=()=>{
+        select.value=option.value;
+        select.dispatchEvent(new Event('change',{bubbles:true}));
+      };
+    }
+    select.syncTiles=()=>{
+      for(const b of grid.children)b.setAttribute('aria-pressed',String(select.value===b.dataset.choice));
+    };
+    select.addEventListener('change',select.syncTiles);select.syncTiles();
+  }
+  function focusChoice(model){
+    const grid=model?.nextElementSibling;
+    (grid?.querySelector('[aria-pressed=true]:enabled')||grid?.querySelector('button:enabled'))?.focus();
+  }
   function preparationPanel(body,acts){
     const a=s.adv,data=AventuraDados,section=node('section',null,'preparation');
-    const spellField=node('label',bagText('Magia preparada','Prepared spell')),spells=node('select');
+    const spellField=node('div',bagText('Magia do grimório · F / RB','Grimoire spell · F / RB')),spells=node('select');
     spells.id='prepared-spell';
     for(const row of acts.filter(r=>r.id.startsWith('av:spell:'))){
       const id=row.id.slice(9);spells.append(new Option(row.label,id));
@@ -703,33 +765,75 @@
     if(blast)spellField.append(node('small',bagText(
       'Explosão no impacto · raio de '+blast.radius+' px. Vizinhos recebem até '+Math.round(blast.edge*100)+'% do dano, menos na borda.',
       'Explodes on impact · '+blast.radius+' px radius. Nearby foes take up to '+Math.round(blast.edge*100)+'% damage, less at the edge.')));
-    section.append(spellField,node('h3',bagText('Habilidades equipadas','Equipped skills')));
+    spellField.className='spell-tiles';
+    choiceTiles(spells,id=>IconesRoda.criar(id),id=>{
+      const info=Aventura.spellCost(s,id);
+      return info.mana+' mana · '+formatStatNumber.format(info.cooldown)+' s';
+    });
+    section.append(spellField);
+    const base=Grimorio.fundamental(a,a.spell);
+    if(base){
+      const id=a.spell,arcane=id==='arcane_projectile',box=node('div',null,'base-spell');
+      const title=node('strong',data.spells[id].name+' · '+bagText('Patente ','Rank ')+'I'.repeat(base.rank));
+      title.prepend(IconesRoda.criar(id));box.append(title);
+      const summary=arcane?bagText('Dano base ','Base damage ')+(data.spells[id].damage+base.bonus)+' · '+base.range+bagText(' casas',' tiles'):
+        bagText('Cura base ','Base healing ')+base.heal;
+      box.append(node('small',summary+' · '+formatStatNumber.format(base.castTime)+bagText(' s de preparo',' s cast')));
+      box.append(node('small',arcane?bagText('Iniciação · só os 3 primeiros pontos de Inteligência aumentam o dano.','Starter · only the first 3 Intelligence points add damage.'):
+        bagText('Iniciação · a cura base não cresce com os atributos.','Starter · base healing does not scale with attributes.')));
+      if(base.rank<3){
+        const goal=Grimorio.threshold(id,base.rank);
+        const progress=node('progress');progress.max=goal;progress.value=base.uses;
+        const label=base.uses+'/'+goal+(arcane?bagText(' lançamentos com dano',' damaging casts'):bagText(' curas efetivas',' effective heals'));
+        progress.setAttribute('aria-label',label);
+        box.append(progress,node('small',label+' · '+(base.rank===2?bagText('Escolha uma evolução na III','Choose a path at III'):
+          arcane?bagText('II ganha dano e alcance','II gains damage and range'):bagText('II cura mais e mais rápido','II heals more and faster'))));
+      }else{
+        const desc={
+          triple:bagText('Três disparos em leque. Concentram-se se faltarem alvos.','Three shots fan out and converge if fewer targets are present.'),
+          pierce:bagText('Atravessa até três alvos alinhados.','Pierces up to three enemies in a line.'),
+          regen:bagText('Recupera mais 2 de vida por segundo por 4 s.','Restores 2 extra HP per second for 4 s.'),
+          shield:bagText('Barreira de 10 por 4 s. Não acumula.','10-point barrier for 4 s. Does not stack.')
+        };
+        const reason=Grimorio.choiceBlock(s,'base',id,base.options[0].id);
+        box.append(node('small',reason||bagText('Escolha uma evolução. Pode trocar fora de combate.','Choose a path. Switch outside combat.')));
+        for(const opt of base.options){
+          const selected=base.evolution===opt.id;
+          const b=button(bagText(opt.name,opt.en),()=>run('av:choose:base:'+id+':'+opt.id),desc[opt.id],reason);
+          b.setAttribute('aria-pressed',String(selected));box.append(b);
+        }
+      }
+      section.append(box);
+    }
+    section.append(node('h3',bagText('Habilidades equipadas','Equipped skills')));
     const choices=Object.entries(data.nodes).filter(([id,n])=>a.ranks[id]>0&&data.skills[n.action])
       .concat(Object.entries(Grimorio.catalog).filter(([id,d])=>d.action&&Grimorio.rank(a,id)))
       .sort(([,left],[,right])=>left.name.localeCompare(right.name,'pt-BR'));
     const slots=node('div',null,'preparation-slots');
     const belt=node('div',null,'prepared-belt');
-    if(preparedAction)editingSlot=a.slots.includes(preparedAction)?a.slots.indexOf(preparedAction):Math.max(0,a.slots.findIndex(k=>!k));
+    const preparedList=Aventura.prepared(a);
+    if(preparedAction)editingSlot=preparedList.includes(preparedAction)?preparedList.indexOf(preparedAction):Math.max(0,preparedList.findIndex(k=>!k));
     const prompt=node('div',null,'prepared-change');
     prompt.setAttribute('role','group');
     prompt.setAttribute('aria-label',bagText('Alteração de atalho','Shortcut change'));
     const cancelChange=()=>prompt.replaceChildren();
-    a.slots.forEach((skill,i)=>{
-      const field=node('label',bagText('Atalho ','Shortcut ')+(i+1)),select=node('select');select.id='prepared-slot-'+i;
+    section.append(node('small',bagText('1–4 · Atalhos e sinergias    /    5–8 · Reserva da roda','1–4 · Shortcuts and synergies    /    5–8 · Wheel reserve')));
+    preparedList.forEach((skill,i)=>{
+      const field=node('div',bagText('Atalho ','Shortcut ')+(i+1),'skill-tiles'),select=node('select');select.id='prepared-slot-'+i;
       select.append(new Option(bagText('Vazio','Empty'),'empty'));
       for(const [,n] of choices)select.append(new Option(data.skills[n.action].name,n.action));
       select.value=skill||'empty';select.disabled=!choices.length;
       select.onchange=()=>{
         cancelChange();
         editingSlot=i;
-        const next=select.value,clear=next==='empty',from=a.slots.findIndex(k=>k&&(k===next||k===Grimorio.aliases[next]));
+        const next=select.value,clear=next==='empty',from=preparedList.findIndex(k=>k&&(k===next||k===Grimorio.aliases[next]));
         const name=select.selectedOptions[0].textContent;
         select.value=skill||'empty';
         if(next===select.value)return;
         const commit=()=>{
           if(!select.isConnected)return;
           run('av:equipSkill:'+i+':'+next);
-          document.getElementById(select.id)?.focus({preventScroll:true});
+          focusChoice($(select.id));
         };
         if(!skill&&from<0){commit();return;}
         const cancel=node('button',bagText('Cancelar','Cancel'));
@@ -737,28 +841,28 @@
         const desc=bagText('Atalho ','Shortcut ')+(i+1)+' · '+(data.skills[skill]?.name||bagText('Livre','Free'))+' → '+name;
         prompt.append(node('strong',desc));
         if(from>=0&&from!==i)prompt.append(node('span',bagText('O atalho ','Shortcut ')+(from+1)+bagText(' ficará livre.',' will be free.')));
-        cancel.onclick=()=>{cancelChange();select.focus()};
+        cancel.onclick=()=>{cancelChange();focusChoice(select)};
         confirm.onclick=commit;prompt.append(cancel,confirm);
         field.after(prompt);cancel.focus({preventScroll:true});prompt.scrollIntoView({block:'nearest'});
       };
-      const badge=node('span',null,'prepared-icon'),art=Grimorio.actions[skill];
-      if(art){
-        const glyph=node('canvas');glyph.width=glyph.height=22;
-        IconeGrimorio(glyph,art.k,art.i);badge.append(glyph);
-      }else badge.textContent=skill?'◆':'+';
+      const badge=node('span',null,'prepared-icon');
+      if(skill)badge.append(IconesRoda.criar(skill));
+      else badge.textContent='+';
       badge.setAttribute('aria-hidden','true');
       const key=node('button');
       key.type='button';key.append(node('kbd',i+1),badge);
       key.title=bagText('Atalho ','Shortcut ')+(i+1)+' · '+(data.skills[skill]?.name||bagText('Livre','Free'));
       key.setAttribute('aria-label',key.title);key.setAttribute('aria-controls',select.id);
       key.setAttribute('aria-pressed',String(i===editingSlot));
+      const showChoices=()=>choiceTiles(select,id=>id==='empty'?node('span','−'):IconesRoda.criar(id));
       field.hidden=i!==editingSlot;
       key.onclick=()=>{
         cancelChange();editingSlot=i;key.focus({preventScroll:true});
         for(const el of belt.children)el.setAttribute('aria-pressed',String(el===key));
-        for(const el of slots.querySelectorAll('label'))el.hidden=el!==field;
+        for(const el of slots.querySelectorAll('.skill-tiles'))el.hidden=el!==field;
+        showChoices();
       };
-      belt.append(key);field.append(select);slots.append(field);
+      belt.append(key);field.append(select);slots.append(field);if(!field.hidden)showChoices();
     });
     section.append(belt,slots);
     if(!choices.length)section.append(node('small',bagText('Treine uma habilidade ativa para equipá-la.','Train an active skill to equip it.')));
@@ -1147,7 +1251,7 @@
       for(const [label,equip] of [[bagText('Itens','Items'),false],[bagText('Equipamento e reparo','Equipment and repair'),true]]){
         const tab=node('button',label),active=!!s.adv.equipMode===equip;
         tab.setAttribute('aria-pressed',String(active));
-        tab.onclick=()=>{if(!active)run('av:equipMode');};switcher.append(tab);
+        tab.onclick=()=>{if(!active){bagMode='';run('av:equipMode');}};switcher.append(tab);
       }
       body.append(switcher);if(!s.adv.equipMode)bagPanel(body);
       if(s.adv.equipMode)equipmentComparison(body,Aventura.actions(s,'inventory'),false);
@@ -1174,7 +1278,7 @@
       if(g===Aldeia&&area==='buildings'){farmProjects(body,acts);continue;}
       if(g===Aventura&&area==='inventory'&&!s.adv.dead){
         if(!s.adv.equipMode)continue;
-        acts=acts.filter(r=>r.id!=='av:equipMode');
+        acts=acts.filter(r=>r.id!=='av:equipMode'&&!equipmentAction(r));
       }
       if(g===Aventura&&area==='skills'&&!s.adv.dead){bookPanel(body,acts);continue;}
       if(g===Aldeia&&['residents','visitors'].includes(area)){
@@ -1801,7 +1905,14 @@
     const v=ForjaJogo.read(s.adv,id);
     const labels={fire:'Fogo',frost:'Gelo',storm:'Eletricidade',venom:'Veneno',focus:'Precisão',swift:'Agilidade',leech:'Sifão',echo:'Eco'};
     const en={fire:'Fire',frost:'Frost',storm:'Lightning',venom:'Venom',focus:'Precision',swift:'Agility',leech:'Siphon',echo:'Echo'};
-    const tags=[model.effect,model.dual?bagText('Par de adagas','Twin daggers'):model.two?bagText('Duas mãos','Two hands'):''];
+    const tags=[model.effect];
+    if(model.group==='weapons'){
+      const grip=Grimorio.weaponGrip(model.id);
+      tags.push(model.two&&!model.dual?bagText('Pesada','Heavy'):bagText('Leve','Light'));
+      if(grip==='ranged')tags.push(bagText('À distância','Ranged'));
+      if(grip==='magic')tags.push(bagText('Mágica','Magic'));
+      tags.push(model.dual?bagText('Par de adagas','Twin daggers'):model.two?bagText('Duas mãos','Two hands'):bagText('Uma mão','One hand'));
+    }
     if(v.rank)tags.push(bagText('Reforço','Reinforcement')+' +'+3*v.rank+'%');
     for(const key of [v.element,...(v.runes||[])])if(labels[key])tags.push(bagText(labels[key],en[key]));
     return tags.filter(Boolean).join(' · ');
@@ -1903,11 +2014,12 @@
           move.setAttribute('aria-label',step<0?bagText('Peça anterior','Previous piece'):bagText('Próxima peça','Next piece'));
           move.onclick=()=>{
             picker.selectedIndex=(picker.selectedIndex+step+pool.length)%pool.length;
-            render();
+            picker.syncTiles();render();
           };
           bar.append(move);
           if(step<0)bar.append(picker);
         }
+        choiceTiles(picker,id=>bagIcon(gearItem(id)));
         panel.insertBefore(bar,body);
       }
       render(current.forgeGroup);
@@ -2126,7 +2238,7 @@
       const which=node('select');
       which.setAttribute('aria-label',bagText('Local da venda','Sale counter'));
       which.append(new Option(bagText('Comerciante','Merchant'),'sell'),new Option(bagText('Minha barraca','My stall'),'stall'));
-      which.onchange=()=>{channel=which.value;build();};bar.append(which);
+      which.onchange=()=>{channel=which.value;build();};bar.append(which);choiceTiles(which);
     }
     function build(){
       list.replaceChildren();controls=[];
@@ -2257,9 +2369,9 @@
         if(selected){
           const {slot,after}=selected;
           if(slots.length>1){
-            const field=node('label',bagText('Comparar no espaço','Compare in slot')),pick=node('select');pick.id='market-slot';
+            const field=node('div',bagText('Comparar no espaço','Compare in slot')),pick=node('select');pick.id='market-slot';
             for(const x of slots)pick.append(new Option(names[x.slot]+' · '+gearName(now[x.slot]),x.slot));
-            pick.value=slot;pick.onchange=()=>{select(entry,pick.value);detail.querySelector('#market-slot')?.focus({preventScroll:true});};field.append(pick);projection.append(field);
+            pick.value=slot;pick.onchange=()=>{select(entry,pick.value);focusChoice(detail.querySelector('#market-slot'));};field.append(pick);choiceTiles(pick,id=>now[id]&&bagIcon(gearItem(now[id])));projection.append(field);
           }else projection.append(node('small',names[slot]));
           const baseline=node('p',null,'market-baseline');
           if(now[slot])baseline.append(bagIcon(gearItem(now[slot])),node('span',bagText('Em uso · ','Equipped · ')+gearName(now[slot])));
@@ -2452,7 +2564,7 @@
     const choices=actions.filter(equipmentAction);
     if(!choices.length)return;
     const section=node('section',null,'equipment-compare'),picker=node('select');
-    const label=node('label',fromCharacter?bagText('Trocar equipamento','Change equipment'):bagText('Comparar equipamento','Compare equipment'));label.append(picker);
+    const label=node('div',fromCharacter?bagText('Trocar equipamento','Change equipment'):bagText('Comparar equipamento','Compare equipment'));label.append(picker);
     const result=node('div',null,'comparison-result');result.setAttribute('aria-live','polite');
     picker.append(new Option(bagText('Escolher uma troca…','Choose a swap…'),''));
     const titles=gearSlots();
@@ -2503,7 +2615,7 @@
       const apply=button(fromCharacter?bagText('Confirmar troca','Confirm swap'):selection.label,()=>run(picker.value));
       const commands=node('div',null,'compare-controls');
       if(fromCharacter){
-        const cancel=button(bagText('Cancelar','Cancel'),()=>{picker.value='';preview();picker.focus();});
+        const cancel=button(bagText('Cancelar','Cancel'),()=>{picker.value='';preview();picker.syncTiles();focusChoice(picker);});
         cancel.id='char-cancel';apply.id='char-apply';commands.append(cancel);
         if(!result.childElementCount&&!differences.length)apply.disabled=true;
       }
@@ -2533,7 +2645,7 @@
       result.append(commands);
     }
     picker.onchange=()=>{
-      preview();
+      preview();picker.syncTiles?.();
       if(fromBag&&matchMedia('(max-width: 700px) and (orientation: portrait)').matches)result.scrollIntoView({block:'start',behavior:'smooth'});
     };
     if(fromBag){
@@ -2541,6 +2653,14 @@
       if(first){picker.value=first.id;preview();}
       else result.append(node('p',choices[0].disabled));
     }
+    choiceTiles(picker,value=>{
+      const [,cmd,id]=value.split(':');
+      const piece=cmd==='takeOff'?wornGear(s.adv)[id]:cmd==='unhand'?s.adv.left:id;
+      return piece&&bagIcon(gearItem(piece));
+    },value=>{
+      const row=choices.find(x=>x.id===value);
+      return row.detail!==row.label?row.detail:'';
+    });
     section.append(label,result);container.append(section);return picker;
   }
   function bagIcon(id){
@@ -2598,6 +2718,46 @@
     };
     actions.append(cancel,confirm);body.append(actions);
   }
+  function focusBagCell(){
+    const grid=$('panelBody').querySelector('.pack');
+    (grid?.querySelector('.selected')||grid?.querySelector('button'))?.focus();
+  }
+  function cancelBagMode(){
+    bagMode='';bagSelection=-1;refresh();focusBagCell();
+  }
+  function beginBagMode(mode){
+    bagMode=mode;bagSelection=-1;refresh();
+    if(mode==='move')focusBagCell();
+    else $('split-confirm')?.focus();
+  }
+  function bagTransfer(slot){
+    const box=node('div',null,'bag-transfer'),cancel=button(bagText('Cancelar','Cancel'),cancelBagMode);
+    if(bagMode==='move'){
+      box.append(node('strong',bagText('Escolha o destino na mochila','Choose a destination in the backpack')),
+        node('small',bagText('Espaço livre para mover, item igual para unir ou outro item para trocar.','Move to an empty slot, merge matching items or swap different items.')),cancel);
+      return box;
+    }
+    const dest=Mochila.availableSlot(s,s.pack,slot.id);
+    let amount=Math.floor(slot.n/2);
+    const piles=node('div',null,'split-piles'),left=node('strong'),right=node('strong');
+    for(const [label,count] of [[bagText('Ficam','Keep'),left],[bagText('Espaço ','Slot ')+(dest+1),right]]){
+      const pile=node('div');pile.append(node('small',label),bagIcon(slot.id),count);
+      if(count===right)piles.append(node('span','→'));
+      piles.append(pile);
+    }
+    const step=node('div',null,'split-step'),value=node('output'),commands=node('div',null,'bag-commands');
+    const confirm=button('',()=>{bagMode='';run('pack:split:'+amount);focusBagCell();});confirm.id='split-confirm';
+    function set(n){
+      amount=Math.max(1,Math.min(slot.n-1,n));
+      left.textContent='×'+(slot.n-amount);right.textContent='×'+amount;value.value=amount;
+      confirm.textContent=bagText('Separar ','Split ')+amount;
+    }
+    step.append(button('−',()=>set(amount-1)),value,button('+',()=>set(amount+1)));
+    const presets=node('div',null,'bag-commands');
+    presets.append(button(bagText('Uma unidade','One item'),()=>set(1)),button(bagText('Metade','Half'),()=>set(Math.floor(slot.n/2))));
+    commands.append(cancel,confirm);set(amount);
+    box.append(piles,step,presets,commands);return box;
+  }
   function bagPanel(body){
     if(s.village?.lunar?.tea){
       const tea=Aldeia.actions(s,'lunar').find(a=>a.id==='v:lunar:drink');
@@ -2613,7 +2773,7 @@
     });
     addGroup(body,bagText('Entregas aguardando espaço','Deliveries awaiting space'),deliveries);
     const occupied=s.pack.filter(Boolean).length,pageSize=matchMedia('(min-width: 940px)').matches?15:12;
-    const indices=s.pack.map((slot,i)=>slot||bagShowEmpty||Mochila.reserved(s,i)?i:-1).filter(i=>i>=0);
+    const indices=s.pack.map((slot,i)=>slot||bagMode==='move'||bagShowEmpty||Mochila.reserved(s,i)?i:-1).filter(i=>i>=0);
     const pages=Math.max(1,Math.ceil(indices.length/pageSize));
     const selectionChanged=bagSelection>=0&&s.selectedItemSlot!==bagSelection;
     if(bagSelection<0||selectionChanged){
@@ -2622,7 +2782,7 @@
     }
     bagPage=Math.min(bagPage,pages-1);
     const tools=node('div',null,'bag-tools'),toggle=node('button',bagShowEmpty?bagText('Ocultar vazios','Hide empty slots'):bagText('Mostrar vazios','Show empty slots'));
-    toggle.id='bag-empty';toggle.setAttribute('aria-pressed',String(bagShowEmpty));
+    toggle.hidden=bagMode==='move';toggle.id='bag-empty';toggle.setAttribute('aria-pressed',String(bagShowEmpty));
     toggle.onclick=()=>{bagShowEmpty=!bagShowEmpty;bagSelection=-1;bagPage=0;refresh();$('bag-empty').focus({preventScroll:true});};
     const capacity=node('meter');capacity.min=0;capacity.max=s.pack.length;capacity.value=occupied;
     capacity.setAttribute('aria-hidden','true');tools.classList.add('bag-capacity');
@@ -2648,17 +2808,30 @@
       b.title=location+' · '+name+(slot?' × '+slot.n:'')+(reserved?bagText(' · reservado para ',' · reserved for ')+Mochila.nome(reserved):'');
       b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(i===s.selectedItemSlot));
       if(i===s.selectedItemSlot)b.classList.add('selected');
+      if(bagMode==='move'){
+        const verb=i===s.selectedItemSlot?bagText('Cancelar','Cancel'):!slot?bagText('Mover','Move'):slot.id===selected.id?bagText('Unir','Merge'):bagText('Trocar','Swap');
+        b.dataset.verb=verb;b.setAttribute('aria-label',verb+' · '+b.title);
+      }
+      if(slot?.n>1&&!bagMode)b.oncontextmenu=e=>{
+        e.preventDefault();run('pack:select:'+i);beginBagMode('split');
+      };
       b.onclick=()=>{
+        if(bagMode==='move'){
+          if(i===s.selectedItemSlot)return cancelBagMode();
+          bagMode='';run('pack:move:'+i);focusBagCell();return;
+        }
+        bagMode='';
         run('pack:select:'+i);
         const current=body.querySelector('.pack [data-slot="'+i+'"]');
         current?.focus({preventScroll:true});
         if(!matchMedia('(min-width: 940px)').matches)body.querySelector('.bag-detail-heading')?.scrollIntoView({block:'nearest'});
       };grid.append(b);
     }
-    grid.classList.toggle('small-pack',!bagShowEmpty&&visible.length<=6);
+    grid.classList.toggle('targeting',bagMode==='move');
+    grid.classList.toggle('small-pack',!bagMode&&!bagShowEmpty&&visible.length<=6);
     const bench=node('div',null,'bag-workbench'),slots=node('section',null,'bag-slots');
     const caption=node('p',null,'bag-caption');
-    const describe=el=>{caption.textContent=el?.querySelector('.bag-item-name')?.textContent||bagText('Escolha um item','Select an item')};
+    const describe=el=>{caption.textContent=(el?.dataset.verb?el.dataset.verb+' · ':'')+(el?.querySelector('.bag-item-name')?.textContent||bagText('Escolha um item','Select an item'))};
     const restore=()=>describe(grid.querySelector('.selected'));
     grid.onpointerover=e=>{const b=e.target.closest('button');if(b)describe(b);else restore()};
     grid.onpointerleave=restore;grid.onfocusin=e=>describe(e.target);grid.onfocusout=restore;restore();
@@ -2673,11 +2846,15 @@
       };
       nav.append(pageButton('bag-prev',bagText('Anterior','Previous'),-1),node('span',(bagPage+1)+bagText(' de ',' of ')+pages),pageButton('bag-next',bagText('Próxima','Next'),1));slots.append(nav);
     }
-    if(selected&&visible.includes(s.selectedItemSlot)){
+    if(selected&&(bagMode||visible.includes(s.selectedItemSlot))){
       const item=node('section',null,'bag-detail');
       const identity=node('div',null,'bag-detail-heading');
       identity.append(bagIcon(selected.id),node('h3',gearName(selected.id)+' × '+selected.n));
       item.append(identity);
+      if(bagMode){
+        item.append(bagTransfer(selected));bench.append(item);return;
+      }
+      if(ForjaJogo.model(selected.id)?.group==='weapons')item.append(node('small',gearNotes(selected.id)));
       const itemActions=Aventura.itemActions(s,selected.id);
       const primary=node('div',null,'bag-primary-actions');
       if(selected.id.startsWith('item_seed_')){
@@ -2700,13 +2877,20 @@
       if(primary.childElementCount)item.append(primary);
       forgePanel(item,[selected.id]);
       equipmentComparison(item,itemActions,true);
-      const controls=node('div',null,'bag-item-actions');
-      controls.append(button(bagText('Dividir pilha','Split stack'),()=>run('pack:split'),null,selected.n<2?bagText('Só uma unidade','Only one unit'):''));
-      const move=node('select');move.setAttribute('aria-label',bagText('Mover, trocar ou fundir com espaço','Move, swap or merge with slot'));move.append(new Option(bagText('Mover / trocar / unir…','Move / swap / merge…'),''));
-      s.pack.forEach((v,i)=>{if(i!==s.selectedItemSlot)move.append(new Option((i+1)+' · '+(v?Mochila.nome(v.id)+' × '+v.n:bagText('Espaço livre','Empty slot')),i));});
-      move.onchange=()=>{if(move.value!=='')run('pack:move:'+move.value);};controls.append(move);
-      const bind=node('select');bind.setAttribute('aria-label',bagText('Atribuir à barra rápida','Assign to quickbar'));bind.append(new Option(bagText('Atribuir à barra rápida…','Assign to quickbar…'),''));
-      s.quick.forEach((v,i)=>bind.append(new Option((i+1)+' · '+(v?Mochila.nome(v):bagText('Livre','Empty')),i)));bind.onchange=()=>{if(bind.value!=='')run('pack:bind:'+bind.value);};controls.append(bind);
+      const controls=node('div',null,'bag-commands');
+      controls.append(button(bagText('Mover ou trocar','Move or swap'),()=>beginBagMode('move')));
+      if(selected.n>1)controls.append(button(bagText('Dividir pilha','Split stack'),()=>beginBagMode('split'),null,
+        Mochila.availableSlot(s,s.pack,selected.id)<0?bagText('Sem espaço livre','No free slot'):''));
+      const quickbar=node('div',null,'bag-bindings');
+      s.quick.forEach((id,i)=>{
+        const b=node('button');b.type='button';b.dataset.bind=i;
+        b.append(node('kbd',i+1),id?bagIcon(id):node('span','＋'));
+        b.title=bagText('Atalho ','Shortcut ')+(i+1)+' · '+(id?Mochila.nome(id):bagText('Livre','Empty'))+' → '+gearName(selected.id);
+        b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(id===selected.id));
+        b.onclick=()=>{run('pack:bind:'+i);body.querySelector('[data-bind="'+i+'"]')?.focus({preventScroll:true});};
+        quickbar.append(b);
+      });
+      item.append(controls,node('strong',bagText('Atribuir à barra rápida','Assign to quickbar'),'binding-title'),quickbar);
       const discard=node('button',bagText('Descartar pilha…','Discard stack…'),'bag-discard-link');discard.type='button';
       discard.id='bag-discard';discard.disabled=Mochila.discardProtected(selected.id);
       if(discard.disabled)discard.textContent=bagText('Item protegido','Protected item');
@@ -2714,7 +2898,7 @@
         bagDiscard=Mochila.beginDiscard(s,s.selectedItemSlot);
         if(bagDiscard){open('bagDiscard','inventory');$('bag-keep')?.focus({preventScroll:true});}
       };
-      item.append(controls,discard);bench.append(item);
+      item.append(discard);bench.append(item);
       if(selectionChanged&&matchMedia('(max-width: 700px) and (orientation: portrait)').matches)
         requestAnimationFrame(()=>item.isConnected&&item.scrollIntoView({block:'nearest'}));
     }
@@ -2920,13 +3104,11 @@
       for(const h of s.history||[])body.append(node('p','Dia '+h.day+' · '+fmtHour(h.hour)+' — '+h.msg,'note'));
       if(!s.history?.length)body.append(node('p','Suas ações vão aparecer aqui.','info'));
     }else if(area==='system'){
-      const control=$('title-language').parentElement.cloneNode(true),select=control.querySelector('select');
-      control.querySelector('span').textContent=Idioma.escolher('Idioma','Language');
-      select.id='settings-language';select.value=Idioma.atual();body.append(control);Som.panel(body,button,toast);
-      const pace=control.cloneNode(true),speed=pace.querySelector('select');
-      pace.querySelector('span').textContent=bagText('Ritmo do relógio','Clock speed');
+      const control=$('title-language').cloneNode(true);
+      control.id='settings-language';body.append(control);Idioma.sincronizar?.();Som.panel(body,button,toast);
+      const pace=node('label',null,'language-choice'),speed=document.createElement('select');
+      pace.append(node('span',bagText('Ritmo do relógio','Clock speed')),speed);
       speed.id='settings-clock';
-      speed.removeAttribute('data-language-choice');
       speed.replaceChildren(new Option(bagText('Normal','Normal'),'normal'),new Option(bagText('Relaxado','Relaxed'),'relaxed'));
       speed.value=relaxedClock?'relaxed':'normal';
       speed.onchange=()=>{
@@ -2960,7 +3142,7 @@
           'Abra Golpes para preparar uma magia ou escolher os atalhos de habilidades.'])body.append(node('p',tip,'info'));
         body.append(node('h3',bagText('Teclado e mouse','Keyboard and mouse')));
       }
-      for(const [k,v] of [['WASD / setas','Caminhar'],['E / clique','Interagir ou atacar um inimigo próximo'],['X','Ataque leve ou resposta após esquiva perfeita'],['Q / Shift','Golpe pesado / guarda'],['Espaço','Na caverna, role na direção do movimento ou recue parado. Na cidade e fazenda, use o impulso.'],['Ctrl','Toque e solte para avançar na caverna sem proteção ou dano.'],['1 – 4','Ativar habilidade equipada'],['F / H','Conjurar magia preparada / consumir alimento'],['Roda do mouse','Aproximar ou afastar a câmera'],...dock.map(([k,a])=>[k,labels[a]]),['Esc','Fechar painel ou pausar']]){
+      for(const [k,v] of [['WASD / setas','Caminhar'],['E / clique','Interagir ou atacar um inimigo próximo'],['X','Ataque leve ou resposta após esquiva perfeita'],['Q / Shift','Golpe pesado / guarda'],['Espaço','Na caverna, role na direção do movimento ou recue parado. Na cidade e fazenda, use o impulso.'],['Ctrl','Toque e solte para avançar na caverna sem proteção ou dano.'],['1 – 4','Ativar habilidade equipada'],['Tab / Alt','Segure e aponte para escolher habilidade ou item. Solte no centro para cancelar.'],['F / H','Conjurar magia preparada / consumir alimento'],['Roda do mouse','Aproximar ou afastar a câmera'],...dock.map(([k,a])=>[k,labels[a]]),['Esc','Fechar painel ou pausar']]){
         const p=node('p');p.append(node('kbd',k),document.createTextNode('   '+v));body.append(p);}
     }else if(area==='menu'){
       if(playing){const status=node('aside',null,'pause-status');
@@ -2974,7 +3156,7 @@
         status.append(photo,node('small',mode==='teste'?'Cópia de teste':'Campanha'),node('strong',s.scene==='interior'?Aldeia.homeName(s.house):currentScene()),node('span','Dia '+s.day+' · '+fmtHour(s.hour)+' · Nível '+s.level),button('Retomar jogo',()=>close()));
         body.append(status);addGroup(body,'Campanha',[
         button('Salvar agora',()=>{const ok=persist();toast(ok?'Partida salva':storageError());if(!ok)refresh();}),
-        ...(E.conflito(s)?[button('Carregar o save mais recente',()=>{const recent=E.carregar(mode);if(recent)play(recent,mode);},'Retoma o progresso salvo pela outra aba.')]:[]),
+        ...(E.conflito(s)?[button('Carregar o save mais recente',()=>{const recent=E.carregar(storageMode());if(recent)play(recent,mode);},'Retoma o progresso salvo pela outra aba.')]:[]),
         button('Diário de ações',()=>open('history','menu')),button('Bestiário',()=>open('bestiary','menu')),button('Calendário',()=>open('calendar','menu'))]);}
       addGroup(body,'Preferências',[button('Controles',()=>open('controls','menu')),button('Som e tela',()=>open('system','menu')),button('Layout · '+(layout==='campo'?'Barra inferior':'Painel lateral'),()=>{
         layout=layout==='campo'?'lateral':'campo';E.salvarExtra('layout',layout);document.body.classList.toggle('compact',layout==='lateral');close();toast('Layout alterado');}),
@@ -2982,10 +3164,14 @@
       const review=node('details',null,'review-tools');
       review.open=mode==='teste';
       review.append(node('summary','Ferramentas de revisão'));
-      addGroup(review,'Playtest',[button('Ir direto para…',()=>open('jump','menu')),button('Comparar com o jogo',()=>open('reference','menu')),button(labels.animation,()=>open('animation','menu')),button(labels.powers,()=>open('powers','menu')),button('Anotações',showNotes)]);
+      addGroup(review,'Playtest',[button('Comparar com o jogo',()=>open('reference','menu')),button(labels.powers,()=>open('powers','menu')),button('Anotações',showNotes)]);
       body.append(review);
-      addGroup(body,'Partida',[button('Nova campanha',()=>saved?open('reset','menu'):play(E.novo(),'campanha')),button('Voltar ao título',()=>title())]);
-    }else if(area==='reset'){body.append(node('p','Uma nova campanha substitui a partida principal salva neste navegador. As anotações ficam guardadas.','info'),button('Começar do primeiro dia',()=>play(E.novo(),'campanha')),button('Cancelar',back));}
+      addGroup(body,'Partida',[button('Nova campanha',()=>saved?open('reset','menu'):play(latestCampaign(),'campanha')),button('Voltar ao título',()=>title())]);
+    }else if(area==='reset'){
+      const previous=saved,id=campaign,n=E.campanhas.indexOf(id)+1;
+      body.append(node('p',bagText('Substituir a campanha '+n+'? As outras campanhas e as anotações ficam guardadas.','Replace campaign '+n+'? Other campaigns and notes will be kept.'),'info'),
+        button('Começar do primeiro dia',()=>{if(id===campaign)play(E.reiniciar(id,previous),'campanha');}),button('Cancelar',back));
+    }
     else if(area==='travel'){
       if(s.scene==='cave')partyCommands(body);
       if(s.scene==='farm'){
@@ -3328,11 +3514,7 @@
       const name=AventuraDados.skills[id]?.name||'Vazio';
       button.firstChild.textContent=id?name:'—';
       button.querySelector('canvas')?.remove();
-      const technique=globalThis.Grimorio?.actions[id];
-      if(technique&&globalThis.IconeGrimorio){
-        const glyph=node('canvas');glyph.width=glyph.height=22;
-        IconeGrimorio(glyph,technique.k,technique.i);button.append(glyph);
-      }
+      if(id)button.append(IconesRoda.criar(id));
       button.setAttribute('aria-label','Habilidade '+(i+1)+' · '+name);
       button.title=id&&AventuraDados.skills[id].maxCharge?name+' · segure e solte':name;
     }
@@ -3421,6 +3603,13 @@
       });
       const idx=focusable.indexOf(document.activeElement), k=ev.key.toLowerCase();
       if(conversation()&&/^[wasd]$/.test(k))return;
+      const group=ev.target.closest?.('.pack,.bag-bindings,.choice-tiles,.prepared-belt,.bag-commands,.split-step');
+      if(group&&['arrowleft','arrowright','arrowup','arrowdown','a','d','w','s'].includes(k)){
+        const cells=focusable.filter(el=>group.contains(el)),at=cells.indexOf(ev.target);
+        const columns=getComputedStyle(group).gridTemplateColumns.split(' ').length;
+        const delta={a:-1,arrowleft:-1,d:1,arrowright:1,w:-columns,arrowup:-columns,s:columns,arrowdown:columns}[k];
+        if(cells[at+delta]){ev.preventDefault();cells[at+delta].focus();return;}
+      }
       if(ev.key==='Tab'||['w','s','arrowup','arrowdown'].includes(k)){
         ev.preventDefault();const step=ev.shiftKey||['w','arrowup'].includes(k)?-1:1;
         focusable[(idx+step+focusable.length)%focusable.length]?.focus();
@@ -3428,11 +3617,17 @@
       return;
     }
     if(!playing){
-      if(ev.target.tagName==='SELECT')return;
-      if(['ArrowDown','ArrowUp'].includes(ev.key)){
-        ev.preventDefault();const choices=[...$('title').querySelectorAll('button:not([hidden]),select')];
-        const idx=choices.indexOf(document.activeElement);
-        choices[(idx+(ev.key==='ArrowUp'?-1:1)+choices.length)%choices.length]?.focus();
+      if(document.querySelector('dialog[open]')||!$('boot-error').hidden)return;
+      const key=ev.key.toLowerCase(),active=document.activeElement;
+      const direction={arrowdown:'down',arrowup:'up',arrowleft:'left',arrowright:'right',s:'down',w:'up',a:'left',d:'right'}[key];
+      if(direction){
+        if(active.tagName==='SELECT'&&['left','right'].includes(direction))return;
+        ev.preventDefault();
+        const choices=[...$('title').querySelectorAll('button:not([hidden]):enabled,select:enabled')];
+        FocoControle.proximoTitulo(choices,active,direction)?.focus();
+      }else if(['enter',' ','e'].includes(key)&&active.tagName!=='SELECT'){
+        ev.preventDefault();
+        if(!ev.repeat)($('title').contains(active)?active:$('start')).click();
       }
       return;
     }
@@ -3459,6 +3654,7 @@
       if(id){ev.preventDefault();if(id!=='av:block'||guardInput===null)run(id,id==='av:block'?ev.code:null);}
     }
   });
+  RodasCombate.montar({prepare:i=>{editingSlot=i;preparedAction='';open('character','battle')},state:()=>s,enabled:()=>playing&&!area&&s?.scene==='cave'&&!s.adv.dead,run,open,toast,bagIcon});
   controls=globalThis.ControlesCampanha?.mount({state:()=>s,playing:()=>playing,area:()=>area,conversation,run,open,back,toast,world,releaseGuard,bagIcon,resetStick,persist,adaptTouch});
   window.addEventListener('pagehide',persist);document.addEventListener('visibilitychange',()=>{lastTick=performance.now();if(document.hidden)persist();});
   let lastInterfaceTick=performance.now();
@@ -3512,4 +3708,5 @@
     if(area==='system')$('settings-language')?.focus();
   });
   title();
+  document.documentElement.dataset.jogoPronto='1';
 })();

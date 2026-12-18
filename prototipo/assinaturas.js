@@ -18,6 +18,24 @@ const palettes={
 for(const [name,p] of Object.entries(palettes))palettes[name]=['',...p.split(' ').map(c=>'#'+c)];
 // Cada número é uma face iluminada do material. As lacunas são transparentes.
 const maps={
+ // Peças da segunda e terceira patentes. A orientação padrão aponta para a direita.
+ phoenix:'5..........5/45........54/445..55..544/3454.45.4543/.3454454453/.2345555432/..33455433/....4554/...345543/..34244243/..3..33..3/.....22',
+ fangIce:'......5/.....54/.....543/....5543/....5443/....5432/...55432/...54432/..454432/..454332/.4454332/.3454331/23443321/.223221',
+ snow:'.....5/....454/.5...5...5/..54.5.45/..4555554/55555455555/..4555554/..54.5.45/.5...5...5/....454/.....5',
+ tower:'5...5...5/54.454.45/454545454/345555543/.3324233/.3455543/.3425243/.3425243/.3425243/234252432/344555443',
+ hourglass:'455555554/.3222223/.3444443/..34443/...353/....5/...353/..34243/.3445443/.3555553/455555554',
+ cobra:'...44444/..4555444/.454444433/45411411433/44351151332/34341114332/.334141432/..3253523/...24242/..342.243/..23...32',
+ chalice:'5.........5/454.....454/.455555554/.345444543/..3455543/...23432/....353/....353/...34543/.445555544',
+ cloud:'.....4444/....4555544/..4454444444/.4544333444454/454433332344443/443332222233343/332221111122232/.2211.11..1221',
+ gate:'....454/...45454/..4532354/.453...354/453.....354/43.......34/53.......35/43.......34/33.......33/43.......34/53.......35/43.......34/33.......33/443.....344',
+ comet:'..........5/........45/.....4.454/....44554/..4455543/.4555543/45444543/5433343/443223/34323/.233',
+ lotus:'.....5/5...454...5/45..454..54/454.454.454/.454454454/.345555543/..3445443/44.23332.44/.334444433',
+ claw:'..5..5..5/.54.54.54/.43.43.43/.43.43.43/.34334334/..34444443/5.34454443/454345443/.34444443/..233333/...2333/...2323',
+ skullKing:'5....5....5/45..454..54/45445454454/.345555543/.454444443/45444444443/44111411143/43111411132/.433121333/..3411143/..3434343/..2323232',
+ mantle:'5/45/45454/3454545/.34545445/..34545554/...34345544/....33234543/......323432/.........332',
+ vault:'....44444/...4555554/..454333454/.45432523454/4543255523454/4432255522344/3433255523343/.34332523343/..343353343/...3435343/....34343/.....343/......3',
+ eclipse:'....44444/..445555544/.45411111454/.54111111145/4511111111145/4511111111145/4511111111145/4511111111145/4511111111145/.54111111145/.45411111454/..445555544/....44444',
+
  blade:'........45/.......453/......4532/.....4532/....4532/.3.4532/..3432/..2323/.32..3/42',
  shield:'....5/...454/.4454444/432454232/423454232/423454232/.3245423/.3224223/..32223/...323/....3',
  fang:'54......45/453....354/.43....34/.453..354/..43..34/..43..34/...4334/...4334/...343/...33',
@@ -137,8 +155,207 @@ function passive(g,id,x,y,age,rank){
  }
  g.restore();
 }
+// Resposta ao contato. Os fragmentos acompanham a direção real e não
+// representam projéteis adicionais. Os tiros em série usam só o primeiro pulso.
+function martial(g,d,x,y,rank,t,pal,dx,dy){
+ const id=d.id,final=rank===3;
+ const q=1-(1-t)**3,lift=sin(PI*t);
+ const put=(key,color,u,v,k,flip)=>stamp(g,key,color,x+u,y+v,k,flip);
+ if(d.school==='heavy'){
+   const guard=['C03','C08','C23','C24'].includes(id);
+   for(const s of [-1,1]){
+     const u=s*(guard?23:32)*q;
+     if(guard){
+       put(id==='C08'?'fang':'plate',pal,u,-21-10*lift,1.35,s<0);
+       if(final)put(id==='C24'?'mantle':'vault',id==='C08'?'blood':'brass',u,-32-9*lift,1.6,s>0);
+     }else{
+       for(let j=0;j<(final?4:2);j++){
+         const f=(j+1)/4,h=(1-f*.72)*lift;
+         put(j%2?'stone':'ore',pal,u*f,-(12+f*16)*h,1.45-.45*f,s<0);
+         if(final)put('flame',id==='C20'||id==='P1'?'fire':'brass',u*f,-6*h,1.25*h+.4,s<0);
+       }
+     }
+   }
+ }else if(d.school==='light'){
+   const turn=['C05','C21','L4'].includes(id),cross=id==='C06'||id==='C21';
+   for(const s of [-1,1]){
+     const a=turn?t*PI*1.65:Math.atan2(dy,dx);
+     const width=turn?28:cross?23:13;
+     for(let i=0;i<(final?4:2);i++){
+       const f=max(0,q-.07*i),u=turn?cos(a-i*.26)*s*width:f*18*dx-s*width*f*dy;
+       const v=turn?sin(a-i*.26)*s*17:f*14*dy+s*width*f*dx;
+       put(cross?'blade':id==='L3'?'talon':'feather',i%2?'steel':pal,u,-19+v-7*lift,1.22-i*.19,s<0);
+     }
+   }
+ }else if(d.school==='ranged'){
+   const lunar=['D10','D16','D18','D23','D24'].includes(id);
+   const high=id==='D10'||id==='D24';
+   for(const s of [-1,1]){
+     const u=high?s*16*q:dx*18*q-s*dy*15*lift;
+     const v=high?-35+22*q:dy*18*q+s*dx*15*lift-20;
+     put(lunar?'moon':id==='D06'?'drop':'barb',pal,u,v,1.3,s<0);
+     if(final){
+       put(id==='D21'?'mantle':'feathered',pal,s*21*q,-28-13*lift,1.45,s>0);
+       put('star',lunar?'moon':'brass',s*29*q,-25*lift,1,s>0);
+     }
+   }
+   if(final)put(lunar?'moon':id==='D21'?'sun':id==='D15'?'bell':'talon',pal,0,-31-18*lift,1.7);
+ }
+}
+// A primeira patente conserva o impacto básico. As demais usam o mesmo relógio
+// do pulso, inclusive ao pausar e retroceder a demonstração no grimório.
+function transformed(g,id,x,y,rank,t,r,dx,dy){
+ const final=rank===3,open=1-(1-t)**3,lift=sin(PI*t),beat=sin(t*PI*3);
+ const size=final?1.1:1;
+ const put=(key,pal,u,v,k=1,flip=false)=>stamp(g,key,pal,x+u,y+v,k*size,flip);
+ const pair=fn=>{for(const s of [-1,1])fn(s)};
+ const wings=(pal,h,span,rows=1)=>{
+   pair(s=>{
+     for(let j=rows-1;j>=0;j--){
+       const spread=span*open-j*4;
+       put('mantle',pal,s*spread,h+7*j-6*beat,1.65-j*.24,s>0);
+     }
+   });
+ };
+ const crown=(key,pal,h,n=3)=>{
+   for(let j=-n;j<=n;j++){
+     const d=abs(j)/n;
+     put(key,pal,j*r*.84*open/n,-(h*(1-d*.55))*lift+5*d,1.2+(1-d)*lift,j<0);
+   }
+ };
+ const float=(key,pal,h,k)=>put(key,pal,0,-h-12*lift,k*(.68+.32*open));
+ switch(id){
+ case 'M01':
+   pair(s=>put('flame','fire',s*20*open,-22-16*lift,1.45,s<0));
+   if(final)float('phoenix','sun',36,1.65);
+   break;
+ case 'M03':
+   pair(s=>put('fangIce','frost',s*(32-10*open),-15-6*beat,1.72,s>0));
+   if(final){wings('water',-38,23);float('snow','moon',56,2.2)}
+   break;
+ case 'M05':
+   crown('flame','fire',27,final?3:2);
+   if(final){wings('sun',-45,32,2);float('phoenix','sun',42,2.65)}
+   break;
+ case 'M06':
+   pair(s=>put(final?'vault':'shield',s<0?'frost':'fire',s*(29-8*open),-24+4*s*beat,1.62));
+   if(final)float('tower','moon',40,1.7);
+   break;
+ case 'M08':
+   for(let j=0;j<(final?6:3);j++){
+     const u=(j%2?1:-1)*(9+3*j)*open,v=-30*(1-t)+4*j;
+     put('snow','frost',u,-16+v,1.15-j*.07);
+   }
+   if(final)crown('fangIce','water',36,2);
+   break;
+ case 'M10':
+   pair(s=>put('bolt','storm',s*24*open,-32+s*beat*10,2.16,s<0));
+   if(final){wings('storm',-40,21,2);float('bolt','sun',38,2)}
+   break;
+ case 'M11':
+   pair(s=>put('drop','acid',s*r*.64*open,-25*lift,1.45));
+   if(final){float('cobra','acid',20,2.15);pair(s=>put('fang','moss',s*13,-13*lift,1.3,s<0))}
+   break;
+ case 'M13':
+   pair(s=>put('pin','veil',s*r*.57,-10-8*beat,1.8));
+   float('hourglass',final?'brass':'moon',22,final?2.1:1.3);
+   if(final)wings('veil',-30,20);
+   break;
+ case 'M15':
+   wings('mint',-27,20,final?3:1);
+   if(final){float('chalice','sun',41,1.85);put('drop','water',0,-64+12*t,1.1)}
+   break;
+ case 'M16':
+   pair(s=>put('plume','ash',-dx*30*t+s*dy*16,-22-dy*30*t+s*dx*16,1.8,s<0));
+   if(final){
+     put('gate','fire',0,-24,3.1*open);
+     pair(s=>put('flame','sun',s*16,-8-lift*6,1.55));
+   }
+   break;
+ case 'M18':
+   pair(s=>put('cloud','storm',s*(10+19*open),-108+4*s*beat,2.35,s<0));
+   if(final){
+     put('cloud','veil',0,-115-7*lift,2.65);
+     put('eye','sun',0,-115-7*lift,1.7);
+     pair(s=>put('bolt','storm',s*26,-95+32*open,2,s<0));
+   }
+   break;
+ case 'M20':
+   for(let j=0;j<(final?6:4);j++){
+     const a=j*2.4+t*5,d=r*(1-.86*t);
+     put(j%2?'ore':'shard',j%2?'moon':'arcane',d*cos(a),d*.58*sin(a)-19,1.2*(1-.6*t),j%2);
+   }
+   if(final)float('eye','veil',13,2.6);
+   break;
+ case 'M21':
+   pair(s=>put('shard','arcane',s*24*open,-18-16*lift,2.1,s<0));
+   if(final){float('book','brass',42,1.95);pair(s=>put('comet','moon',s*23*open,-48+29*t,1.4,s<0))}
+   break;
+ case 'M23':
+   pair(s=>put('tower','frost',s*r*.71,-17*open,1.8));
+   if(final){put('gate','water',0,-24*open,3.3);float('snow','moon',42,1.4)}
+   break;
+ case 'M24':
+   pair(s=>put('comet','fire',s*r*.6*open,-68+60*t,1.8,s<0));
+   if(final){float('sun','sun',56,2.65);crown('stone','ash',32)}
+   break;
+ case 'E1':
+   pair(s=>{
+     for(let j=0;j<(final?4:2);j++)
+       put('splash',j%2?'frost':'water',s*(r*.82*open-4*j),-8-lift*(j*6+9),1.6,s>0);
+   });
+   if(final){float('lotus','mint',36,2.2);pair(s=>put('drop','frost',s*18,-54*lift,1.25))}
+   break;
+ case 'N1':
+   pair(s=>put('claw','veil',s*(25-12*open),-10-16*lift,1.42,s<0));
+   if(final)float('skullKing','moon',31,1.85);
+   break;
+ case 'N2':
+   pair(s=>put('bone','bone',s*(16-8*open),-30*open,1.8,s>0));
+   if(final){put('gate','bone',0,-20*open,3.1);float('skull','bone',36,1.6)}
+   break;
+ case 'N3':
+   pair(s=>put('moth','acid',s*23*open,-19-17*lift+6*beat*s,1.65,s<0));
+   if(final){wings('moss',-32,19,2);float('skull','acid',29,1.8)}
+   break;
+ case 'N5':
+   pair(s=>put('fang','blood',s*(17-7*open),-22-8*lift,1.5,s>0));
+   if(final){wings('blood',-37,22);float('heart','rose',31,1.8+.25*beat)}
+   break;
+ case 'N6':
+   pair(s=>put('cloud','veil',s*r*.58*open,-11-6*s*beat,2.1,s<0));
+   if(final)for(let j=-1;j<=1;j++)put('mask','moon',j*21*open,-19-lift*(23-12*abs(j)),1.55-.25*abs(j));
+   break;
+ case 'N7':
+   pair(s=>put('claw','veil',s*32*open,-18+6*beat,1.85,s<0));
+   if(final){float('eclipse','rose',63,2.45);float('skullKing','veil',62,1.65)}
+   break;
+ case 'A1':
+   pair(s=>put('plate','brass',s*28*open,-24+4*s*beat,1.9,s>0));
+   if(final){wings('sun',-40,22,2);float('vault','brass',33,2)}
+   break;
+ case 'A2':
+   pair(s=>put('splash','water',s*20*open,-14-21*lift,1.85,s>0));
+   if(final){wings('frost',-32,24,2);float('drop','water',39,2)}
+   break;
+ case 'A3':
+   pair(s=>put('shard',s<0?'rose':'mint',s*21*open,-40+s*beat*8,2.25,s>0));
+   if(final){float('vault','moon',42,2);float('eye','arcane',43,1.3)}
+   break;
+ case 'A4':
+   pair(s=>put('tower','brass',s*r*.78,-19*open,1.95));
+   if(final){put('gate','sun',0,-29*open,3.8);float('bell','brass',34,1.5)}
+   break;
+ case 'A5':
+   pair(s=>put('lotus','mint',s*r*.6*open,-11-9*lift,1.68));
+   if(final){wings('mint',-52,31,3);float('sun','sun',51,2.4);float('drop','water',52,1.5)}
+   break;
+ default:return false;
+ }
+ return true;
+}
 function draw(g,ev,age,W,H){
- if(ev.kind!=='grimPulse'||ev.cancelled||ev.step>0||age<=0||age>=600||ev.ally)return;
+ if(ev.kind!=='grimPulse'||ev.cancelled||ev.familiarStrike||ev.step>0||age<=0||age>=600||ev.ally)return;
  const id=ev.code,d=globalThis.Grimorio?.actions[ev.art],motif=motifs[id]||schools[id];
  if(!d||d.id!==id||!motif)return;
  const [shape,motion,pal]=motif,rank=ev.rank||1;
@@ -149,6 +366,10 @@ function draw(g,ev,age,W,H){
  const put=(x,y,size=1,flip=false,key=shape)=>stamp(g,key,pal,originX+x,originY+y,size*strength,flip);
  const count=rank+2;
  g.save();g.globalAlpha*=min(1,phase*12,(1-phase)*3)*(reduced?.matches ? .45 : .95);
+ if(rank>=2&&d.k<2)martial(g,d,originX,originY,rank,t,pal,dx,dy);
+ if(rank>=2&&d.k===2&&transformed(g,id,originX+(id==='A1'?18*dx:0),originY,rank,t,reach,dx,dy)){
+   g.restore();return;
+ }
  switch(motion){
  case 'pierce':case 'dart':case 'recoil':{
    const sign=motion==='recoil'?-1:1,dist=motion==='dart'?23:reach;

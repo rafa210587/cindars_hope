@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
-const av=require('../aventura.js'),data=require('../aventura-dados.js'),art=require('../poderes-visuais.js');
+const av=require('../aventura.js'),data=require('../aventura-dados.js'),art=require('../poderes-visuais.js'),grim=require('../grimorio.js');
 function setup(id){
   const s={scene:'cave',day:1,hour:10,gold:100,hp:20,energy:100,mana:100,level:100,xp:0,x:.45,y:.6,bag:{}};
   av.init(s);av.preview(s,'enemies','enemy_goblin_scrounger');
@@ -8,6 +8,10 @@ function setup(id){
   const e=foes[0];s.x=e.x-.035;s.y=e.y;e.hp=e.maxHp=200;
   s.hp=20;const a=s.adv;a.clock=5;a.left=a.right;a.durability[a.right]=1;
   for(const item of ['repair_kit_basic','repair_kit_standard','irrigator_charge','bomb_fire','improvised_lure','field_dressing','camp_supply'])s.bag['item_consumable_'+item]=2;
+  // Cada técnica exige a empunhadura da sua árvore.
+  const need=grim.grip(grim.actions[grim.aliases[id]]);
+  if(need==='heavy'){a.right='weapon_axe_iron';a.left=null;a.durability[a.right]=80;}
+  if(need==='single')a.left=null;
   if(id.startsWith('skill_ranged_')){a.right='weapon_bow_basic';a.durability[a.right]=80;a.left=null;s.bag.item_ammo_arrow_wood=6;}
   if(id.includes('kit_emergencia')||id.includes('campo_seguro')){foes.length=0;s.fatigue=25;}
   if(id.includes('irrigador')){s.scene='farm';s.x=625/1500;s.y=.36;s.village={plots:[{tilled:true}]};}

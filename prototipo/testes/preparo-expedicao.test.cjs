@@ -108,7 +108,7 @@ test('resistência a fogo e gelo reduz projétil real pela metade e expira no re
 });
 test('rajada exige três flechas e arco, sem cobrar ao recusar',()=>{
   const s=state.novo();floor(s);s.adv.slots[0]='skill_ranged_multishot_fan';s.bag[wood]=3;
-  assert.match(av.act(s,'av:slot:0'),/arco equipado/);assert.equal(s.bag[wood],3);
+  assert.match(av.act(s,'av:slot:0'),/arco ou besta/);assert.equal(s.bag[wood],3);
   s.adv.right=bow;s.adv.durability[bow]=80;s.bag[wood]=2;
   assert.match(av.act(s,'av:slot:0'),/3 flecha/);assert.equal(s.energy,100);
   s.bag[wood]=3;av.act(s,'av:slot:0');assert.equal(s.bag[wood],undefined);assert.ok(s.energy<100);
@@ -147,6 +147,7 @@ test('Ritmo de Batalha aceita três patentes e só ativa Kaand ao quebrar uma gu
   floor(s);av.act(s,'av:variant:kaand');
   const e={id:'alvo',type:'enemy_undead_shambler',hp:600,maxHp:600,x:s.x+.001,y:s.y,next:100,phase:1};
   a.visited['1-1'].enemies=[e];a.slots[0]='skill_melee_investida_quebra_guarda';
+  a.right='weapon_axe_iron';a.left=null;a.durability[a.right]=80;
   const damage=()=>av.stats(s).find(row=>row.id==='lightDamage').value;
   const base=damage();av.act(s,'av:slot:0');assert.equal(damage(),base);
   e.pending={form:4,id:'action_icebound_sentinel_glacial_guard'};a.clock+=10;av.act(s,'av:slot:0');

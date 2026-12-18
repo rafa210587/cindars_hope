@@ -75,6 +75,7 @@ test('chamado do guardião persiste uma ninhada de dois filhotes ao reabrir',()=
 test('Investida Quebra-Guarda interrompe a estocada que o escudo protegia',()=>{
   const {s,e}=duelo();step(s,()=>!!e.pending);s.x=e.x-32/caveWidth;
   s.adv.slots[0]='skill_melee_investida_quebra_guarda';
+  s.adv.right='weapon_axe_iron';s.adv.durability[s.adv.right]=80;
   A.act(s,'av:slot:0');
   assert.ok(!e.pending);assert.ok(e.coreExposed>s.adv.clock+2);
   assert.ok(e.next>=s.adv.clock+2);assert.ok(e.hp<570);

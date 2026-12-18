@@ -16,7 +16,8 @@ const pairs={
  paladin:pair('alaric','Protege a aproximação do martelo.','A1'),
  blood:pair('gruta','Cura ajuda a sustentar o custo de vida.','A4'),
  rage:pair('alaric','O escudo cobre o berserker ferido.','A1'),
- duelist:pair('yael','Alterna pressão à distância e golpes curtos.','L3'),
+ // O Duelista usa espada de uma mão sem C06. Nenhum kit fecha L1, C18, L2 ou L3.
+ duelist:pair('yael','Alterna pressão à distância e golpes curtos.'),
  assassin:pair('yael','Abertura de sombra para o golpe de perto.','L3'),
  dancer:pair('yael','Prepara a sequência de cortes leves.','L3'),
  hunter:pair('zrix','A marca favorece o disparo contra a presa.','D01'),

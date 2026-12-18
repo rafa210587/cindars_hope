@@ -6,6 +6,21 @@ const scene=vm.createContext({ArsenalVisual:A,CorpoGolpes:require('../golpes-cor
 for(const file of ['piloto-catalogo','piloto-tecnicas','piloto-corpo','gestos-equipados','heroi-equipado'])
   vm.runInContext(fs.readFileSync(require.resolve('../'+file),'utf8'),scene);
 const [P,T,H]=vm.runInContext('[Piloto,Tecnica,HeroiEquipado]',scene);
+test('corte leve e retorno cruzam a mira no mesmo quadro por lados opostos',()=>{
+  for(const dir of P.dirs){
+    const opt={id:'weapon_sword_iron',dir,action:'light',contactPhase:.43};
+    const frame=Math.floor(P.frames('light',opt.id)*opt.contactPhase);
+    const turns=[1,2].map(comboStep=>{
+      const sample=k=>P.pose({...opt,comboStep},k);
+      const {dx,dy,blade}=sample(frame);
+      assert.ok(dx*blade[0]+dy*blade[1]>.999);
+      const side=k=>dx*sample(k).blade[1]-dy*sample(k).blade[0];
+      assert.ok(side(frame-2)*side(frame+2)<0);
+      return side(frame-2);
+    });
+    assert.ok(turns[0]*turns[1]<0);
+  }
+});
 test('as doze famílias mudam de pose sem perder apoio, direção ou fase de contato',()=>{
   const seen=new Set();
   for(const id of Object.keys(D.weapons)){

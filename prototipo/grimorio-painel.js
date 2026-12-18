@@ -196,6 +196,10 @@ function graph(){
  });
  for(let i=1;i<=trees[t].nodes.length;i++)for(const j of [...needs[i],extra(i)].filter(Boolean)){
  const [x,y]=pos[j],[u,v]=pos[i],z=(y+v)/2;
+ if(node(i).row-node(j).row>1){
+   const edge=x<w/2?(innerWidth<=800?6:34)+node(j).row*5:w-8;
+   paths+='<path class="'+(r[j]&&r[i]?'learned ':'')+(r[j]?'open ':'')+(i===n?'focus':'')+'" d="M'+x+' '+y+' L'+edge+' '+(y+h/15)+' V'+(v-h/15)+' L'+u+' '+v+'"/>';continue
+ }
  if(extra(i)===j&&node(i).i===20){const mid=x+36;paths+='<path class="must '+(r[j]?'open ':'')+(i===n?'focus':'')+'" d="M'+x+' '+y+' L'+mid+' '+(y+h/14)+' V'+(v+-h/14)+' L'+u+' '+v+'"/>';continue}
  paths+='<path class="'+(r[j]&&r[i]?'learned ':'')+(r[j]?'open ':'')+(i===n?'focus ':'')+(extra(i)===j?'must':'')+'" d="M'+x+' '+y+' C'+x+' '+z+' '+u+' '+z+' '+u+' '+v+'"/>';
  }
@@ -368,10 +372,12 @@ function actor(x,y,a,f){
  const {k:t,i:n,id:code}=currentSkill();
  const idx=n>19?({20:18,21:5,22:17,23:6,24:20})[n]:n;
  let id=['sword_steel','bow_steel','wand_simple','sword_iron','hammer_iron'][t];
- if(code.startsWith("L")||!t&&[4,6].includes(n))id='dagger_steel';if(code==='P1'||!t&&[9,10].includes(n))id='hammer_steel';
+ const grip=Grimorio.grip(currentSkill());
+ if(grip==='dual'||!t&&n===4)id='dagger_steel';
+ if(grip==='heavy'||!t&&n===9)id='hammer_steel';
  const opt={id:'weapon_'+id,dir:dirs8[facing],action:a,suit:['mail','leather','robe','leather','leather'][t],carry:'hand',inHand:true,level:0,sparkTime:age/1000};
  const phase=clamp(f)*.999;
- if(t===0&&[3,7,8,14,19,23,24].includes(n))opt.shield=true;
+ if(!grip&&t===0&&[7,14,19].includes(n))opt.shield=true;
  if(t>=2){
  let p,spell;
  if(t===2){
@@ -384,9 +390,12 @@ function actor(x,y,a,f){
  }
  if(p){opt.gesture=GestosEquipados.gesture(p,spell||p.action);opt.action='idle';opt.empty=true;opt.inHand=false;opt.carry='back'}
  }
- const count=Piloto.frames(opt.action,opt.id),frame=opt.action==='idle'?Math.floor(age/130)%12:Math.round(phase*(count-1));
- ctx.save();ctx.translate(round(x)-80,round(y)-107);Oficina.paint(ctx,base,opt,frame);ctx.restore();
- const hand=Piloto.pose(opt,t===1&&a==='shot'?Math.round(.51*(count-1)):frame).limbs[t===1?0:1].hand;return [x+hand[0],y-3+hand[1]]
+ const martial=t<2&&currentSkill().fx;
+ const sample=martial?GestosEquipados.technique(opt,currentSkill(),rank,(age-1150+Grimorio.windMs(currentSkill()))/1000):null;
+ if(martial&&sample==null)opt.action='idle';
+ const count=Piloto.frames(opt.action,opt.id),frame=sample??(opt.action==='idle'?Math.floor(age/130)%12:Math.round(phase*(count-1)));
+ ctx.save();ctx.translate(round(x)-80,round(y)-107-(opt.lift||0));Oficina.paint(ctx,base,opt,frame);ctx.restore();
+ const hand=Piloto.pose(opt,frame).limbs[t===1?0:1].hand;return [x+hand[0],y-3+hand[1]]
 }
 let previewProfile;
 let withoutWill=false;
@@ -447,15 +456,30 @@ function sheet(d,q){
    row('Ativação',['C17','D17','O19'].includes(id)?'Após escolher o foco':triggered?'Ao cumprir a condição':'Automática');
    note(triggered?'O nome aparece na luta quando a passiva entra em ação. Não é preciso apertar um botão.':'A cena ilustra o benefício. Ele vale automaticamente nas condições descritas, sem ocupar atalho.');return;
  }
+ const grip=Grimorio.grip(d);
+ if(grip){
+   const tip=document.createElement('strong');
+   tip.textContent=(liveProfile?.gripReason?'Bloqueada · ':'')+Grimorio.gripLabels[grip];
+   tip.style.display='block';
+   $('effect').prepend(tip);
+ }
+ if(liveProfile?.gripReason)note('Bloqueada com o equipamento atual. '+liveProfile.gripReason);
+ if(p.resonanceBonus)row('Afinidade elemental','+'+Math.round(p.resonanceBonus*100)+'% de potência');
  const cost=[p.mana?p.mana+' mana':p.energy+' vigor'];
  if(p.bloodCost>0)cost.push(p.bloodCost+' PV');
  if(materials[id])cost.push('1 '+materials[id]);
  if(d.k===1&&d.damage)cost.push('1 flecha');
  row('Custo por uso',cost.join(' + '));row('Recarga',p.cd+' s');
  if(live&&d.school==='necromancy')row('Ecos disponíveis',(live.echoes||0)+' / 3');
- if(EscolasCatalogo.summons.has(id))note('Uma invocação por vez. Use o mesmo atalho de novo para dar uma ordem sem gastar mana.');
- if(d.damage){
-   const damage=profile=>Math.round(EscolasCatalogo.summons.has(id)?profile.power*(id==='J4'?.49:.31):Grimorio.perHit(d,profile)*(id==='M05'&&q===3?.82:1));
+ const familiar=EscolasCatalogo.familiars[id];
+ if(familiar){
+   row('Duração base',familiar.seconds[q-1]+' s');
+   row('Vida',familiar.hp[q-1]+' PV · só sofre dano de magias inimigas');
+   row('Intervalo entre golpes',String(familiar.interval).replace('.',',')+' s');
+   note('Segue você e busca outra presa após o abate. Uma invocação por vez. Repita o atalho para dar uma ordem sem gastar mana.');
+ }
+ if(d.damage||familiar){
+   const damage=profile=>Math.round(familiar?profile.power*familiar.ratio:Grimorio.perHit(d,profile)*(id==='M05'&&q===3?.82:1));
    const first=['M24','D10','O20','O21'].includes(id);
    row(first?'Dano base inicial':'Dano base por acerto',damage(base));
    if(liveProfile||level>1||simulation.specializations[d.school]||simulation.evolutions[id])row(liveProfile?'Com seu herói':'Simulação · nível '+level,damage(p)+(first?' no primeiro acerto':' por acerto'));
@@ -491,9 +515,7 @@ function sheet(d,q){
  }
  if(q===3&&globalThis.AparicoesVaalara?.gods[id])row('Manifestação',AparicoesVaalara.gods[id]);
  if(Grimorio.willSpells.has(id))note('Cada 5 pontos investidos em Vontade aumentam a medida base em 3%, até 24% com 40 pontos.');
- if(id==='P1')note('Requer martelo, machado ou arma corpo a corpo de duas mãos.');
- else if(/^L[1-4]$/.test(id))note('Requer adaga ou espada de uma mão.');
- else if(d.damage&&d.k===0)note('Requer arma de corpo a corpo em boas condições.');
+ if(d.k===2&&d.damage)note('Encantamento do mesmo elemento na arma principal dá +8% de potência. Gelo ou eletricidade com água dão +4%.');
  if(['N2','N4','N7'].includes(id))note('Requer eco de Toque do Véu ou Poça de Veneno com Toque do Véu aprendido.');
  if(q===3&&['N5','N6'].includes(id))note('Com um eco, ativa o efeito adicional da patente III.');
  if(d.damage&&d.k===1)note('Requer arco em boas condições. Uma flecha cobre toda a sequência.');
@@ -585,8 +607,9 @@ function paint(){
  const a=facing*PI/4,c=cos(a),s=sin(a),self=passive||Grimorio.self.has(d.id);
  const chain=d.id==='M10'||d.id==='O23'||d.id==='D16';
  const dist=self?0:chain?94:t===0?74:t===4?134:123,loc=(u,v=0,h=0)=>[160+c*(u-dist/2)-s*v,(d.id==='C24'?151:134)+.61*(s*(u-dist/2)+c*v)-h];
- const move=t===3&&n===6?27-55*ease(f):t===0&&[1,11,13,16].includes(n)?(n===11?48*ease(f*1.6):n===16?34*sin(PI*f):29*pulse):t===2&&n===16?dist*ease((f-.34)*3):t===1&&n===11?-22*pulse:t===3&&[7,11,19].includes(n)?64*ease(f)-32:0;
- const [hx,hy]=loc(move,0,t===0&&n===13?24*pulse:0),[x,y]=loc(dist);
+ const move=!passive&&t<2&&Grimorio.steps[d.id]?
+   Grimorio.steps[d.id]*.75*GestosEquipados.travel(d,z+Grimorio.windMs(d)/1000):t===3&&n===6?27-55*ease(f):t===2&&n===16?dist*ease((f-.34)*3):t===3&&[7,11,19].includes(n)?64*ease(f)-32:0;
+ const [hx,hy]=loc(move,0,0),[x,y]=loc(dist);
  const multi=t===2&&[10,18,24].includes(n)||t===1&&[5,8,20,21].includes(n)||t===4&&[20,23].includes(n);
  const targets=chain?[[dist-24,0],[dist+23,-62],[dist+70,0],[dist+23,62]]
    .slice(0,d.id==='M10'?4:3).map(([u,v])=>loc(u,v)):self&&d.damage?[loc(52,-30),loc(-52,30)]:t===0&&n===11?[loc(87,(c*s>0?-1:1)*60)]:t===1&&n===20?[-2,-1,0,1,2].map(j=>loc(dist-23*Math.abs(j),j*40)):multi?(t===1&&[8,21].includes(n)?[loc(66,-18),loc(109),loc(153,18)]:[loc(dist-26,-47),[x,y],loc(dist-24,47)]):[[x,y]];

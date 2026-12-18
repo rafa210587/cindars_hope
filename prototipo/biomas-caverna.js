@@ -88,24 +88,26 @@
     }
     ctx.restore();
   }
+  function stoneBase(ctx,x,y,band=0){
+    if(!ready(oreSheet))return;
+    ctx.save();ctx.translate(Math.round(x),Math.round(y));
+    lens(ctx,0,-2,18,5,shadow[band]+'66');
+    ctx.drawImage(oreSheet,0,0,66,64,-16,-15,33,16);
+    ctx.restore();
+  }
   function ore(ctx,node,x,y,band=0){
-    if(!ready(oreSheet))return false;
+    if(node.remaining<=0||node.pedraRetirada||!ready(oreSheet))return false;
     const variants={iron:1,copper:3,silver:4,mithril:5,arcane_crystal:6};
     const material=/^resnode_ore_(.+)_b\d+$/.exec(node.type)?.[1];
     let frame=variants[material];
     if(frame==null)return false;
     if(material==='copper'&&Number(node.id?.split('-n').pop())%2===1)frame=2;
-    const local=band>0&&ready(biomeOres),spent=node.remaining<=0;
-    // A rocha lavrada é mais baixa que o veio e já não impede os passos.
+    const local=band>0&&ready(biomeOres);
     const hash=globalThis.PisoCaverna.layoutNoise,seed=Math.round(x)*31+Math.round(y);
     ctx.save();ctx.translate(Math.round(x),Math.round(y));
     lens(ctx,0,-3,24,7,shadow[band]+'73');
-    ctx.drawImage(local?biomeOres:oreSheet,spent?0:frame*66,local?band*64:0,66,64,-22,spent?-20:-42,45,spent?21:43);
-    if(spent){
-      stroke(ctx,[[-10,-15],[-3,-14],[1,-11],[6,-12],[11,-10]],shadow[band]+'ad',1.4);
-      stroke(ctx,[[1,-11],[-2,-7],[-1,-4]],shadow[band]+'ac');
-    }
-    for(let i=0;i<(spent?18:11);i++){
+    ctx.drawImage(local?biomeOres:oreSheet,frame*66,local?band*64:0,66,64,-22,-42,45,43);
+    for(let i=0;i<11;i++){
       const a=hash(i,1,seed)*Math.PI*1.35-.54;
       const r=20+hash(i,2,seed)*10,dx=Math.round(Math.cos(a)*r),dy=Math.round(Math.sin(a)*r*.36)-4;
       const size=1+Math.floor(hash(i,3,seed)*3);
@@ -1126,35 +1128,45 @@
       ctx.save();ctx.translate(x,y);
       lens(ctx,0,-1,17,4,shadow[band]+'50');
       if(!band){
-        // Soleira horizontal sob todo o vão, inclusive no lado oposto ao ramal.
-        for(let i=0;i<3;i++){
-          const w=11-i*.6;
-          ctx.fillStyle='#423127';ctx.fillRect(-w,i*3,w*2,3.6);
-          ctx.fillStyle=i%2?'#896949':'#795a40';ctx.fillRect(-w,i*3,w*2,2.75);
-          ctx.fillStyle='#b39268';ctx.fillRect(-w,i*3,w*2,.5);
-          ctx.fillStyle='#44352a';ctx.fillRect(-w+1,i*3+1,1,1);ctx.fillRect(w-2,i*3+1,1,1);
+        // A pedra gasta se desfaz em terra batida antes do lastro da via.
+        for(const [a,b,w] of [[-7,2,4],[1,2,4],[8,2,3],[-4,5,4],[4,5,3]]){
+          const edge=[[a-w,b],[a-w+1,b-2],[a+w-1,b-2],[a+w,b],[a+w-2,b+1],[a-w+1,b+1]];
+          poly(ctx,edge,b===2?'#88785f':'#7c6c55','#534536');
+          stroke(ctx,edge.slice(1,3),'#aa9877',.55);
         }
-      }else{
-        for(let i=-2;i<=2;i++){
-          stoneChip(ctx,i*4,1.5+hash(i,21,seed),2.7,dark,face);
+        ctx.rotate(angle);
+        for(let j=0;j<46;j++){
+          const t=hash(j,93,seed),a=3+t*30,b=(hash(j,94,seed)-.5)*13+(reverse?-1:1)*4*(1-t);
+          lens(ctx,a,b,2+hash(j,95,seed)*3,1.5,j%3?'#b28c5620':'#44342633');
+          if(j%2)stoneChip(ctx,a,b,.7+hash(j,96,seed), '#493c30',j%3?'#82705a':'#a18e72');
         }
+        for(const sign of [-1,1]){
+          for(let j=0;j<11;j++){
+            const a=6+hash(j,sign,seed)*26,b=sign*(6+hash(j,sign*2,seed)*4);
+            stoneChip(ctx,a,b,1+hash(j,sign*3,seed)*1.6,'#473e35',j%3?'#726555':'#90806a');
+          }
+        }
+        // Batente com duas cintas de ferro sobre o primeiro dormente.
+        ctx.translate(35,0);
+        ctx.fillStyle='#392f28';ctx.fillRect(-2,-7,5,14);
+        ctx.fillStyle='#806044';ctx.fillRect(-1.5,-6.5,3,13);
+        ctx.fillStyle='#ae8d64';ctx.fillRect(-1.5,-6.5,.7,13);
+        for(const sign of [-1,1]){
+          ctx.fillStyle='#453e35';ctx.fillRect(-2,sign*4-1.3,5,2.6);
+          ctx.fillStyle='#b4a88c';ctx.fillRect(-1,sign*4-.65,1.3,1.3);
+        }
+        ctx.restore();
+        continue;
+      }
+      for(let i=-2;i<=2;i++){
+        stoneChip(ctx,i*4,1.5+hash(i,21,seed),2.7,dark,face);
       }
       ctx.rotate(angle);
       for(let j=0;j<11;j++){
-        const t=j/10,dx=band?4+j*4:11+j*3.4,dy=(reverse?-1:1)*3*(1-t)**2;
+        const t=j/10,dx=4+j*4,dy=(reverse?-1:1)*3*(1-t)**2;
         ctx.save();ctx.translate(dx,dy);ctx.globalAlpha=(1-t*t)*.9;
         lens(ctx,0,0,6,10,base[band]+'75');
-        if(!band){
-          // O tablado de madeira alcança o primeiro dormente.
-          const half=7+hash(j,100,seed);
-          ctx.fillStyle='#392d23';ctx.fillRect(-2,-half,3.8,half*2);
-          ctx.fillStyle=j%3?'#85674c':'#947859';ctx.fillRect(-2,-half,3.1,half*2-.4);
-          ctx.fillStyle='#bc9668';ctx.fillRect(-2,-half,.45,half*2-.4);
-          ctx.fillStyle='#5a432ea8';ctx.fillRect(-.5,-j%4,.45,4);
-          for(const sign of [-1,1]){
-            ctx.fillStyle='#403127';ctx.fillRect(-1,sign*5,1.3,1.3);
-          }
-        }else if(band===1||band===6){
+        if(band===1||band===6){
           for(const sign of [-1,1]){
             const h=sign*(5+Math.sin(j)*2);
             stroke(ctx,[[-4,h-sign],[1,h],[5,h+sign]],dark,2);
@@ -1569,5 +1581,5 @@
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(tile,x-22,y-60);ctx.restore();
   }
-  globalThis.BiomasCaverna={catalog,bandFor,prepare,prepareHalo,buildHalo,buildGround,ground,altarLight,landmark,fragments,obstacle,ore,passage,trapMechanism,trapBurst,treasure};
+  globalThis.BiomasCaverna={catalog,bandFor,prepare,prepareHalo,buildHalo,buildGround,ground,altarLight,landmark,fragments,obstacle,stoneBase,ore,passage,trapMechanism,trapBurst,treasure};
 })();

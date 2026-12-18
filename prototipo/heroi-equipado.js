@@ -20,10 +20,17 @@ globalThis.HeroiEquipado=(()=>{
       level:upgrade.level,element:upgrade.element,runes:upgrade.runes};
   }
   function motion(opt,input){
-    const {time=0,age=Infinity,charge,action,walking,distance=0}=input;
+    const {time=0,age=Infinity,charge,walking,distance=0}=input;
+    const action=input.technique&&!charge?null:input.action;
     const bow=Piloto.profile(opt.id).family==='bow';
+    // A passada acompanha o chão, independentemente do relógio e da mira do golpe.
+    if(walking){
+      opt.walkPhase=(distance/70)%1;
+      opt.walkDir=input.moveDir||input.dir||opt.dir;
+    }
     const gesture=GestosEquipados.sample(opt,input);
     if(gesture!=null)return gesture;
+    // A técnica já terminou. Não emende a sobra da animação do ataque comum.
     const left=input.remaining??-Infinity;
     opt.carry=left>0?'hand':'back';
     let mode=walking?'walk':'idle',phase=walking?(distance/70)%1:(time/2.4)%1;
@@ -107,7 +114,7 @@ globalThis.HeroiEquipado=(()=>{
       Object.assign(opt,{sparkTime:input.time??0,trails:trails.get(ctx),worldX:x/scale,worldY:y/scale});
       const c=buffer.getContext('2d');c.clearRect(0,0,160,144);
       const side=a.left&&Mostruario.slots.weapons[a.left];
-      if(side&&!side.two&&!Mostruario.slots.weapons[opt.id]?.two&&!opt.shield){
+      if(side&&!opt.form?.cross&&!side.two&&!Mostruario.slots.weapons[opt.id]?.two&&!opt.shield){
         const second=look(a,{...input,id:a.left});
         Oficina.paint(c,base,{...opt,...second,action:'idle'},0,'secundaria');
       }

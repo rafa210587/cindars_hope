@@ -61,7 +61,7 @@ module.exports=async function({c,load,viewport,evaluate,click,label,until,sleep,
   await until('partida().x>'+start.x);await touch('touchEnd',[]);await sleep(80);
   const end=await pos();await sleep(180);assert.deepEqual(await pos(),end,'soltar interrompe o movimento');
   await evaluate(`(()=>{
-    const s=partida(),e=PisoCaverna.escadas.find(p=>p.area==='descent');s.x=e.x;s.y=e.y+42/2048;
+    const s=partida(),e=PisoCaverna.escadas.find(p=>p.area==='descent');s.x=e.x;s.y=e.y+42/PisoCaverna.height;
   })()`);
   await until('document.querySelector("#near").textContent.toLowerCase().includes("desc")');
   await tap('#interact');await until('document.querySelector("#shade").dataset.panel==="descent" && !document.querySelector("#shade").hidden');

@@ -1,0 +1,3 @@
+# Protótipo — mina, mira e rodas
+Atualização do jogador — rodas confirmadas funcionando. Manter os atalhos e preservar a mira ao selecionar. Mostrar a subida de nível sobre o personagem sem pausar nem repetir ao carregar.
+Pedido aprovado pelo jogador. Ocultar todos os cristais ao retirar o recurso, inclusive na retirada auxiliar da captura, preservando a progressão e os snapshots. Rever chances de itens e ouro de caixas e criaturas sem duplicar recompensas. Mirar e virar para a direção escolhida com mouse ou analógico, distinguindo trajetórias diretas e teleguiadas. Corrigir abertura das rodas de itens e habilidades no Chrome. Validar cada interação no protótipo e testar os casos determinísticos.

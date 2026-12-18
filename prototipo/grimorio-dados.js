@@ -362,7 +362,7 @@ globalThis.GrimorioDados={
     {
      "id": 9,
      "label": "Domínio do Raio Arcano",
-     "effect": "Some +{1|2} à potência de Corrente Relâmpago antes dos multiplicadores e ao projétil arcano.",
+     "effect": "Corrente Relâmpago e Tempestade de Senya ganham {5|10}% de potência. O projétil arcano ganha +{1|2}.",
      "fx": false
     },
     {

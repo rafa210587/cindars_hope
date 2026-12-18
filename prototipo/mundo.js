@@ -1407,7 +1407,7 @@
       const sites=f.sites||[];
       const solids=sites.reduce((bits,p,i)=>p.hp>0?bits|(1<<i):bits,0);
       const bases=(f.discoveries||[]).reduce((bits,p,i)=>caveFloor.footprint(p)?bits|(1<<i):bits,0);
-      const mask=(solids*1048576+nodes.reduce((bits,n,i)=>n.remaining>0?bits|(1<<i):bits,0))*128+bases;
+      const mask=(solids*1048576+nodes.reduce((bits,n,i)=>n.remaining>0&&!f.pedrasRetiradas?.includes(n.id)?bits|(1<<i):bits,0))*128+bases;
       if(lastNodes!==nodes||mask!==solidMask){lastNodes=nodes;solidMask=mask;caveNav={nodes};}
       return caveNav;
     }
@@ -1453,7 +1453,7 @@
         const merchant=globalThis.MercadorCaverna.current(s);
         if(merchant&&!merchant.legacy)found.push(point('wandering-merchant','Mercador errante',merchant.x,merchant.y));
         if(s.adv?.corpse?.floor===v.floor)found=found.concat(point('corpse','Recuperar pertences',s.adv.corpse.x,s.adv.corpse.y));
-        found=found.concat(v.nodes.filter(n=>n.remaining>0).map(n=>({...point('mine',n.name,n.x,n.y),node:n.id,pedraRetirada:!!n.pedraRetirada,tier:globalThis.AventuraDados.ores[n.type].tier})),
+        found=found.concat(v.nodes.filter(n=>n.remaining>0&&(!n.pedraRetirada||globalThis.AventuraDados.ores[n.type].tier<=s.adv.pick)).map(n=>({...point('mine',n.name,n.x,n.y),node:n.id,pedraRetirada:!!n.pedraRetirada,tier:globalThis.AventuraDados.ores[n.type].tier})),
           v.enemies.map(e=>e.type==='enemy_silence_warden'&&e.neutral&&!s.village?.flags?.warden_peaceful_forever
             ?point('warden-offering','Oferecer Água Viva',e.x,e.y)
             :{...point('battle',e.name,e.x,e.y),enemy:e.id,neutral:e.neutral}));
@@ -1683,7 +1683,16 @@
       }
       if(area==='residents'){api.atStation('residents','agenda');return;}
       if(p.site){
-        if(p.site.kind==='discovery'){api.open('discovery:'+p.site.id);return;}
+        if(p.site.kind==='discovery'){
+          const page='discovery:'+p.site.id,choices=Aventura.actions(s,page);
+          const only=choices.length===1&&choices[0];
+          // Manter a decisão antes de gastar recursos, trocar uma bênção ou provocar perigo.
+          if(only&&/:(pick|mine|loot|drink|rest|pray|cross)$/.test(only.id)){
+            if(only.disabled)api.notice(only.disabled);
+            else api.action(only.id);
+          }else api.open(page);
+          return;
+        }
         if(p.site.ashwingNest){api.open('caveChest');return;}
         if(p.site.kind==='treasure'&&globalThis.Aldeia?.actions(s,'caveChest').some(a=>a.id.includes(':explore:')||a.id.endsWith(':verse'))){
           api.open('caveChest');return;
@@ -1767,11 +1776,23 @@
         if(cast)cast.casterDir=dir;
       }
       const swing=/^av:(light|heavy|release)$/.test(id)?globalThis.Aventura?.effects(s).findLast(ev=>ev.kind==='light'||ev.kind==='heavy'):null;
-      const slot=id.startsWith('av:slot:')?s.adv?.slots?.[Number(id.slice(8))]:null;
+      const slot=id.startsWith('av:slot:')?globalThis.Aventura.prepared(s.adv)[Number(id.slice(8))]:null;
       const rural=/^v:(?:land|stroke):([^:]+)/.exec(id);
       fx={id,action,before,tool:rural?.[1]??(id==='v:plots:harvest'?'harvest':undefined),shot:swing?.projectile?swing:null,recovery:swing?.recovery,skill:slot,aimDir:dir,weapon:swing?.art||(slot==='skill_melee_offhand_cut'?s.adv.left:null),at:performance.now(),x:origin?.x??s.x,y:origin?.y??s.y,replay:api.blocked()&&id.startsWith('v:')};
       if(swing)fx.swing=swing;
+      if(action==='arcana/spell_minor_heal')fx.heal=globalThis.Aventura.effects(s).findLast(ev=>ev.art==='spell_minor_heal'&&ev.kind==='magic');
       const spell=slot||(/^av:(magic|cast)$/.test(id)?s.adv?.spell:null);
+      const cast=spell&&globalThis.Aventura.effects(s).findLast(ev=>ev.actor==='player'&&
+        (ev.kind==='grim'||ev.kind==='magic')&&ev.art===spell&&ev.started===s.adv.clock);
+      const technique=cast?.kind==='grim'&&globalThis.Grimorio?.actions[cast.art];
+      if(technique&&technique.k<2){
+        fx.technique=technique;fx.cast=cast;
+      }
+      if(cast&&(cast.tx!==cast.x||cast.ty!==cast.y)){
+        const entry=globalThis.Grimorio?.actions[spell];
+        fx.aimDir=dir=cast.casterDir=player.heading((cast.tx-cast.x)*W,(cast.ty-cast.y)*H,dir);
+        fx.castDuration=entry?Grimorio.windMs(entry)/1000:Math.max(.32,cast.delaySeconds||0);
+      }
       const offensive=spell&&(globalThis.AventuraDados?.skills?.[spell]||globalThis.AventuraDados?.spells?.[spell])?.damage>0;
       if(swing?.art&&swing.art!=='unarmed'||offensive||slot&&/^skill_(melee|ranged)_/.test(slot))globalThis.GestosEquipados?.attack(s.adv);
       if(swing){
@@ -1991,6 +2012,7 @@
     function clearTouches(){fingers.clear();pinch=null;}
     let cursorMira=null;
     function limparCursor(){
+      if(globalThis.RodasCombate?.ativa())return;
       cursorMira=null;globalThis.MiraControle?.mouse?.(state(),null);
     }
     on(canvas,'pointermove',ev=>{
@@ -2001,7 +2023,7 @@
         return;
       }
       const s=state(),p=pointer(ev);
-      if(s?.scene==='cave'&&!api.blocked()&&ev.pointerType==='mouse'){
+      if(s?.scene==='cave'&&!api.blocked()&&ev.pointerType==='mouse'&&!globalThis.RodasCombate?.ativa()){
         cursorMira={clientX:ev.clientX,clientY:ev.clientY};
         globalThis.MiraControle?.mouse?.(s,p);
       }
@@ -2296,6 +2318,7 @@
     function atrasoVisual(age){
       if(!fx||fx.freeDash&&fx.id!=='av:dash'||age>=1)return 0;
       if(fx.action==='dodge')return 1-CorpoGolpes.impulso(age/.31);
+      if(fx.technique&&Grimorio.steps[fx.technique.id])return 1-GestosEquipados.travel(fx.technique,age);
       if(CorpoGolpes.travel(fx.skill))return 1-(CorpoGolpes.sample(fx.skill,Math.max(0,age))?.travel??1);
       return 0;
     }
@@ -2414,6 +2437,44 @@
       ctx.restore();
     }
     // O retrato e a leitura de guarda compartilham o mesmo alvo, em coordenadas da tela.
+    // A promoção é efêmera. Carregar uma campanha nunca repete o anúncio.
+    function mostrarNivel(s,now){
+      const up=globalThis.Aventura?.promotion?.(s);
+      if(!up)return;
+      const t=(now-up.at)/1000;
+      if(t<0||t>=1.65)return;
+      const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const pos=ctx.getTransform().transformPoint({x:s.x*W,y:s.y*H});
+      const unit=Math.max(.7,canvas.width/canvas.clientWidth);
+      const head=(s.scene==='interior'?52:42)*actorScale(s)*camera.scale/(unit*mapScale(s));
+      const lift=reduced?0:14*(1-Math.pow(1-Math.min(1,t*2.3),3));
+      ctx.save();
+      ctx.setTransform(unit,0,0,unit,Math.round(pos.x),Math.round(pos.y));
+      ctx.globalAlpha=Math.min(1,t*12,(1.65-t)*3);
+      function star(x,y,k,color){
+        ctx.fillStyle=color;
+        ctx.fillRect(x-k,y-3*k,2*k,6*k);
+        ctx.fillRect(x-3*k,y-k,6*k,2*k);
+        ctx.fillStyle='#fff8cc';ctx.fillRect(x-k,y-k,k*2,k*2);
+      }
+      if(!reduced)for(let i=0;i<16;i++){
+        const u=(t-(i%5)*.09)/1.05;
+        if(u<0||u>1)continue;
+        const side=i%2?1:-1;
+        const x=Math.round(side*(12+i%7*4+10*Math.sin(u*Math.PI)));
+        const y=Math.round(-6-u*(head+22)+i%4*4);
+        star(x,y,Math.sin(u*Math.PI)>.78?2:1,i%3?'#ffc45e':'#62e1d6');
+      }
+      const y=Math.round(Math.max(20-pos.y/unit,-head-17-lift));
+      const label=up.label?(globalThis.Idioma?.texto?.(up.label)||up.label):(globalThis.Idioma?.escolher('Nível','Level')||'Nível')+' '+up.level;
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 23px Georgia, serif';
+      const edge=Math.ceil(ctx.measureText(label).width/2)+13;
+      ctx.lineJoin='round';ctx.strokeStyle='#27172b';ctx.lineWidth=5;ctx.strokeText(label,0,y);
+      ctx.fillStyle='#ffc258';ctx.fillText(label,0,y+1);
+      ctx.fillStyle='#fff1b4';ctx.fillText(label,0,y-1);
+      star(-edge,y,2,'#e59c41');star(edge,y,2,'#e59c41');
+      ctx.restore();
+    }
     function guardianHud(s,v){
       const e=globalThis.Aventura.guardianFocus(s,v.enemies);
       if(!e||v.hiddenHUD?.includes('bossHp'))return;
@@ -2579,9 +2640,14 @@
           add(x,y,i%3?'chunk_stalactites':'chunk_mushrooms_giant',54+hash(i,7,floor)*52);
         }
         for(const n of v.nodes){
-          const x=n.x*W,y=n.y*H;if(n.remaining>0&&n.sensed)revealMarker(x,y);
-          actors.push({x,y,flat:n.remaining<=0,depthY:n.remaining<=0?y-21/caveFloor.escala:y,draw:ctx=>{
-            if(!art?.ore?.(ctx,n,x,y,v.band)&&n.remaining>0)drawSprite(ctx,'chunk_ore_mound',x,y,40);
+          const x=n.x*W,y=n.y*H;
+          if(n.remaining<=0||n.pedraRetirada){
+            actors.push({x,y,flat:true,draw:ctx=>art?.stoneBase?.(ctx,x,y,v.band)});
+            continue;
+          }
+          if(n.sensed)revealMarker(x,y);
+          actors.push({x,y,draw:ctx=>{
+            if(!art?.ore?.(ctx,n,x,y,v.band))drawSprite(ctx,'chunk_ore_mound',x,y,40);
           }});
         }
         const altar=hotspots(s,v).find(p=>p.altar);
@@ -2594,9 +2660,13 @@
         for(const e of v.enemies)actors.push({x:e.x*W,y:e.y*H,e,height:EscalaCriaturas.altura(e.type)});
         for(const e of v.covered||[])actors.push({x:e.x*W,y:e.y*H,e,covered:true,height:EscalaCriaturas.altura(e.type)});
       }
-      if(fx?.swing?.cancelled)fx=null;
+      if(fx?.swing?.cancelled||fx?.heal?.cancelled||fx?.cast?.cancelled)fx=null;
       const rawAge=fx?t-fx.at/1000:Infinity;
-      const poseAge=globalThis.CombateAnimado?.attackAge(fx?.swing,s.adv?.clock,rawAge)??rawAge;
+      let poseAge=globalThis.CombateAnimado?.attackAge(fx?.swing||fx?.heal||fx?.cast,s.adv?.clock,rawAge)??rawAge;
+      if(fx?.heal?.delaySeconds){
+        const release=fx.heal.delaySeconds;
+        poseAge=poseAge<release?poseAge*.145/release:poseAge-release+.145;
+      }
       const elapsed=poseAge*(fx?.swingRate||1);
       fallenAt=v?.dead?(fallenAt??t):null;
       const hit=v?.effect?.kind==='hit'?(Date.now()-v.effect.at)/1000:Infinity;
@@ -2611,8 +2681,8 @@
       }
       const assento=sentarVisual(s,t),posto=cadeira||(assento?.sentado&&assento.lugar);
       const sono=globalThis.PlantaCabana?.sono(s,t*1000);
-      const facing=sono?(sono.f===2?'up':'down'):posto?(['down','left','up','right'][posto.facing]??(posto.lado<0?'right':'left')):drawTarget?player.heading((drawTarget.x-s.x)*W,(drawTarget.y-s.y)*H,dir):
-        (arrowAction&&elapsed<.58*(fx.action==='heavy'||fx.action==='released'?1.7:1)?fx.aimDir:dir);
+      const facing=sono?(sono.f===2?'up':'down'):posto?(['down','left','up','right'][posto.facing]??(posto.lado<0?'right':'left')):globalThis.MiraControle?.lockHeading?.(s,v)||(drawTarget?player.heading((drawTarget.x-s.x)*W,(drawTarget.y-s.y)*H,dir):
+        (rawAge<fx?.castDuration||arrowAction&&elapsed<.58*(fx.action==='heavy'||fx.action==='released'?1.7:1)?fx.aimDir:dir));
       const braced=s.scene==='cave'&&globalThis.Aventura?.guardActive(s);
       const showGuard=braced&&(fx?.action==='guard'||elapsed>1||!fx?.action);
       const action=showGuard?'guard':fx?.action==='guard'?null:fx?.action;
@@ -2736,10 +2806,10 @@
             if(saddle){south.horse(ctx,x,y,t,walk,facing);ctx.save();ctx.translate(0,-11);}
             const pintarHeroi=ctx=>composeSprite(ctx,()=>{
               const shown=globalThis.HeroiEquipado?.draw(ctx,base,x,y,h,s.adv,{sentado:!!assento?.sentado,
-                world:true,rural:s.scene==='farm'||s.scene==='town'||s.scene==='interior',tool:fx?.tool,toolTier:s.village?.tools?.[fx?.tool||action]||0,onTip:tools?.tip,outcrop:fx?.id?.startsWith('v:outcrop:'),dir:facing,time:t,age:poseAge,walking:walk,distance:stride,action,
+                world:true,rural:s.scene==='farm'||s.scene==='town'||s.scene==='interior',tool:fx?.tool,toolTier:s.village?.tools?.[fx?.tool||action]||0,onTip:tools?.tip,outcrop:fx?.id?.startsWith('v:outcrop:'),dir:facing,time:t,age:poseAge,walking:walk,moveDir:dir,distance:stride,action,
                 aim:fx?.aimDir,before:fx?.before,freeDash:fx?.freeDash,guard:showGuard,recovery:fx?.recovery,jumpPhase,
                 comboStep:fx?.swing?.comboStep,finisher:fx?.swing?.finisher,contactPhase:fx?.swing?.phase,
-                charge:charging?{age:s.adv.clock-charging.start}:null,dead:fallenAt!=null,deadTime:fallenAt==null?0:t-fallenAt,pose,skill:fx?.skill,unarmed
+                charge:charging?{age:s.adv.clock-charging.start}:null,dead:fallenAt!=null,deadTime:fallenAt==null?0:t-fallenAt,pose,skill:fx?.skill,technique:fx?.technique,rank:fx?.cast?.rank,unarmed
               });
               if(!shown)player.draw(ctx,base,x,y,h,actor.pose);
             });
@@ -2930,7 +3000,7 @@
       const v=cave(s),residents=occupants,points=hotspots(s,v,residents);
       const near=nearest(s,v,points);
       const currentLabel=tools?.status(s,dir,blocked,dx,dy)||
-        (near?.cabana||near?.seat||near?.furniture?near.label:'');
+        (near?.stair||near?.cabana||near?.seat||near?.furniture?near.label:'');
       if(currentLabel!==nearText){nearText=currentLabel;api.near(currentLabel);}
       ctx.setTransform(camera.scale,0,0,camera.scale,-camera.left*camera.scale,-camera.top*camera.scale);
       ctx.imageSmoothingEnabled=false;
@@ -2969,9 +3039,10 @@
         ctx.beginPath();ctx.ellipse(dst.x*W,dst.y*H,8,3,0,0,Math.PI*2);ctx.stroke();
       }
       tools?.draw(ctx,s,now,img);
+      mostrarNivel(s,now);
       if(s.scene==='cave'&&v)guardianHud(s,v);
       if(s.scene==='cave'){
-        if(cursorMira&&globalThis.MiraControle?.usaMouse?.(s))MiraControle.mouse(s,pointer(cursorMira));
+        if(cursorMira&&!globalThis.RodasCombate?.ativa()&&globalThis.MiraControle?.usaMouse?.(s))MiraControle.mouse(s,pointer(cursorMira));
         globalThis.MiraControle?.draw(ctx,s,W,H,v);
         globalThis.ControlesCampanha?.drawUse(ctx,s,W,H);
       }

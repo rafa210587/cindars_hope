@@ -31,7 +31,10 @@ test('semente 713 · vinte tentativas, viagem e recarga dão uma pedra auxiliar 
   let s=game();
   const first=av.view(s),vein=first.nodes.find(n=>D.ores[n.type].item===iron);
   const energy=s.energy,nodes=JSON.stringify(s.adv.visited['1-1'].nodes);
+  const livre=()=>globalThis.PisoCaverna.clear(vein.x,vein.y,s.adv.visited['1-1'].nodes);
+  assert.equal(livre(),false);
   assert.match(strike(s,vein),/Pedra recuperada/);
+  assert.equal(livre(),true);
   for(let i=1;i<20;i++)assert.match(strike(s,vein),/exige picareta grau 2/);
   assert.equal(s.energy,energy-1);assert.equal(s.bag[stone],1);
   assert.equal(JSON.stringify(s.adv.visited['1-1'].nodes),nodes);
@@ -39,6 +42,8 @@ test('semente 713 · vinte tentativas, viagem e recarga dão uma pedra auxiliar 
   s.adv.floor=2;av.view(s);s.adv.floor=1;
   s=reload(s);
   assert.equal(av.view(s).nodes.find(n=>n.id===vein.id).pedraRetirada,true);
+  assert.equal(livre(),true);
+  assert.match(av.actions(s,'mine').find(r=>r.id==='av:mine:'+vein.id).detail,/Veio oculto/);
   assert.match(strike(s,vein),/exige picareta grau 2/);
   assert.equal(s.energy,energy-1);assert.equal(s.bag[stone],1);
   const copperNodes=first.nodes.filter(n=>D.ores[n.type].item===copper);
@@ -61,7 +66,7 @@ test('sem espaço, sem vigor ou dois graus abaixo não cobra nem registra a reti
   assert.equal(s.energy,before);s.pack=original;
   s.energy=0;assert.match(strike(s,node),/Vigor/);
   assert.equal(s.adv.visited['1-1'].pedrasRetiradas,undefined);
-  s.energy=before;s.adv.floor=26;
+  s.energy=before;s.adv.floor=27;
   const silver=av.view(s).nodes.find(n=>D.ores[n.type].tier===3);
   assert.match(strike(s,silver),/Exige pelo menos/);
   assert.equal(s.energy,before);assert.equal(s.bag[stone],undefined);

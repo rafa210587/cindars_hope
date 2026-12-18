@@ -30,6 +30,10 @@
     return globalThis.PersonagemAnimado?.spellPosture?.(pose,gesture,prep,recovery)||pose;
   }
   const sprites={
+    bud:['..1..','.121.','12321','12221','.121.','..1..'],
+    bloom:['...121...','..12321..','121232121','123333321','.2333332.','123333321','121232121','..12321..','...121...'],
+    aegis:['.....3.....','...33233...','.332222233.','32221112223','32111311123','32113331123','32111311123','32111311123','.321111123.','.322111223.','..3221223..','...32223...','....323....','.....3.....'],
+    jewel:['....1....','...121...','..12321..','.1233221.','123332221','.1232221.','..12221..','...121...','....1....'],
     flame:['....1....','..1.11...','..1121.1.','.1122211.','.1223221.','112333221','122333221','.1223221.','..11111..'],
     shard:['......3','.....23','....232','...232.','..232..','.122...','11.....'],
     leaf:['....2','..232','.232.','121..','1....'],
@@ -42,10 +46,95 @@
       ctx.fillStyle=c[Number(row[i])-1];ctx.fillRect(left+(flip?w-1-i:i)*size,top+j*size,size,size);
     }});
   }
+  function healing(ctx,ev,x,y,height,c,prep,fade,charged){
+    const lush=ev.rank>=2,shield=ev.evolution==='shield',regen=ev.evolution==='regen';
+    const gold=['#a96332','#ffc75a','#fffbd2'];
+    const top=y-height*.55-prep*height*.53-fade*12;
+    // O broto sobe durante o preparo e abre no instante em que a vida volta.
+    for(const side of [-1,1]){
+      for(let i=0;i<(lush?4:2);i++){
+        const q=sat(prep*1.4-i*.15);
+        if(!q)continue;
+        const reach=9+Math.sin(q*Math.PI)*11+fade*7;
+        glyph(ctx,'leaf',x+side*reach,y-(height-i*7)*q-15*fade,1,c,side<0);
+      }
+      if(lush)glyph(ctx,'leaf',x+side*8,top+6,2,c,side<0);
+      if(charged&&lush){
+        const shape=ev.rank===2?'leaf':shield?'plate':'lotus';
+        globalThis.Assinaturas?.stamp(ctx,shape,shield?'brass':'mint',x+side*(12+8*fade),top+10+6*fade,ev.rank===3?1.25:1,side<0);
+      }
+      if(regen){
+        const t=charged?fade:prep*.45;
+        glyph(ctx,charged?'bloom':'bud',x+side*19,y-height*(.38+t*.56),1,gold);
+      }
+    }
+    if(shield&&charged)glyph(ctx,'aegis',x,top,2,['#254c65','#61dbc4','#fff2a4']);
+    else glyph(ctx,charged?'bloom':'bud',x,top,lush?2:1,lush?gold:c);
+    if(charged)for(let i=0;i<(regen?12:6);i++){
+      const a=i*2.4,r=(10+i%3*6)*Math.sin(fade*Math.PI);
+      glyph(ctx,regen?'leaf':'mote',x+Math.cos(a)*r,y-5-height*fade+Math.sin(a)*r*.5,1,i%2?gold:c,i%2);
+    }
+  }
+  function arcane(ctx,ev,age,W,H,c,ox,oy,release,impact){
+    const triple=ev.evolution==='triple',pierce=ev.evolution==='pierce';
+    const hits=ev.contacts?.length?ev.contacts:[{x:ev.tx,y:ev.ty}];
+    const ice=['#315899','#68ddff','#f0ffff'];
+    let sx=ox,sy=oy;
+    for(let i=0;i<(triple?3:pierce?hits.length:1);i++){
+      const hit=hits[i]||hits[0],ex=hit.x*W,ey=hit.y*H-18;
+      const arrival=impact+(pierce?90*i:0),start=pierce&&i?arrival-90:release;
+      if(age<start)break;
+      const dx=ex-sx,dy=ey-sy,len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
+      const color=triple&&i!==0?ice:c;
+      if(age<arrival){
+        const t=(age-start)/(arrival-start);
+        const bend=triple?[0,-22,22][i]:0;
+        for(let j=pierce?9:ev.rank>=2?5:3;j>=0;j--){
+          const k=t-j*3/len;
+          if(k<0&&(!pierce||!i))continue;
+          const lateral=bend*Math.sin(Math.PI*Math.max(0,k));
+          const u=sx+dx*k-uy*lateral,v=sy+dy*k+ux*lateral;
+          if(pierce){
+            const half=[0,1,2,3,4,5,3,2,1,0][j];
+            for(let h=-half;h<=half;h++){
+              ctx.fillStyle=h===0?ice[2]:Math.abs(h)===half?c[0]:h<0?ice[1]:c[1];
+              ctx.fillRect(Math.round(u-uy*h*1.5),Math.round(v+ux*h*1.5),3,3);
+            }
+          }else if(!j){
+            glyph(ctx,'jewel',u,v,ev.rank>=2&&(!triple||!i)?2:1,color);
+          }else if(triple){
+            const drift=Math.sin(j*2.3+i)*2;
+            glyph(ctx,'mote',u-uy*drift,v+ux*drift,1,j%2?color:c);
+          }else for(const side of [-1,1]){
+            const offset=side*j*(ev.rank>=2?1.6:.8);
+            glyph(ctx,'mote',u-uy*offset,v+ux*offset,1,ev.rank>=2&&side>0?ice:color);
+          }
+        }
+      }else if(age<arrival+310){
+        const q=(age-arrival)/310;
+        if(ev.rank>=2&&i===0){
+          const shape=ev.rank===2?'shard':pierce?'comet':'star';
+          for(const side of [-1,1])globalThis.Assinaturas?.stamp(ctx,shape,pierce?'frost':'arcane',
+            ex-side*uy*(6+14*q),ey+side*ux*(6+14*q),1.4-q,side<0);
+        }
+        if(q<.32)glyph(ctx,'jewel',ex,ey,2,ice);
+        for(let j=0;j<(triple?4:8);j++){
+          const a=j*2.4+i*2,r=(14+j%3*6)*Math.sqrt(q);
+          glyph(ctx,'shard',ex+Math.cos(a)*r,ey+Math.sin(a)*r*.7+12*q*q,1,j%2?ice:c,Math.cos(a)<0);
+        }
+      }
+      if(pierce){sx=ex;sy=ey;}
+    }
+  }
   function draw(ctx,ev,age,W,H,c,brush){
     const data=spells[ev.art];
     if(!data)return false;
-    const [motion,,release,impact,end]=data;
+    let [motion,,release,impact,end]=data;
+    if(motion==='mend'&&ev.rank){
+      release=impact=ev.delaySeconds*1000||(ev.rank>=2?900:1200);
+      end=impact+475;
+    }
+    if(ev.evolution==='pierce')end+=90*Math.max(0,(ev.contacts?.length||1)-1);
     if(age<0||age>=end)return true;
     const x=ev.x*W,y=ev.y*H,tx=ev.tx*W,ty=ev.ty*H-18;
     const heading=globalThis.PersonagemAnimado?.heading;
@@ -77,10 +166,22 @@
       }
     }
     ctx.save();if(age>end-130)ctx.globalAlpha*=sat((end-age)/130);
+    if(motion==='mend'&&ev.rank){
+      healing(ctx,ev,x,y,height,c,prep,fade,age>=impact);
+      ctx.restore();return true;
+    }
+    if(motion==='missile'&&ev.rank&&age>=release){
+      arcane(ctx,ev,age,W,H,c,ox,oy,release,impact);
+      ctx.restore();return true;
+    }
     if(age<release){
       const [u,v]=hand(age),r=12*(1-prep)+2;
       for(let i=0;i<3;i++){const t=i*tau/3+prep*2;point(u+Math.cos(t)*r,v+Math.sin(t)*r*.65,1,c[1]);}
-      if(prep>.26)glyph(ctx,'mote',u,v,1,c);
+      if(motion==='missile'&&ev.rank>=2){
+        glyph(ctx,'jewel',u,v,1,c);
+        if(ev.evolution==='triple')for(const side of [-1,1])glyph(ctx,'jewel',u+side*r,v-8,1,c);
+        if(ev.evolution==='pierce')glyph(ctx,'shard',u+nx*7,v+ny*7,2,c,nx*ny>0);
+      }else if(prep>.26)glyph(ctx,'mote',u,v,1,c);
       ctx.restore();return true;
     }
     function missile(endX,endY,t,shape,index=0){

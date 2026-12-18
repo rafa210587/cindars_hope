@@ -88,6 +88,9 @@
     ctx.restore();
   }
   const byState=new WeakMap();
+  function longEffect(ev){
+    return ev.projectile||ev.art==='spell_minor_heal'||ev.evolution==='pierce';
+  }
   function frame(s,time){
     let f=byState.get(s.adv);
     if(!f){f={time:-1,events:[],motion:new Map()};byState.set(s.adv,f);}
@@ -95,7 +98,7 @@
     const now=Date.now();f.time=time;f.now=now;
     if(f.sample!==s.adv.clock){f.sample=s.adv.clock;f.sampleAt=now;}
     f.clock=s.adv.clock+Math.min(.15,Math.max(0,(now-f.sampleAt)/1000));
-    f.events=(globalThis.Aventura?.effects(s)||[]).filter(ev=>!ev.cancelled&&ev.scene===s.scene&&ev.floor===s.adv.floor&&ev.run===s.adv.run&&now-ev.at<(ev.projectile?3500:1400));
+    f.events=(globalThis.Aventura?.effects(s)||[]).filter(ev=>!ev.cancelled&&ev.scene===s.scene&&ev.floor===s.adv.floor&&ev.run===s.adv.run&&now-ev.at<(longEffect(ev)?3500:1400));
     if(f.scope!==s.adv.run+'-'+s.adv.floor){f.motion.clear();f.scope=s.adv.run+'-'+s.adv.floor;}
     return f;
   }
@@ -556,7 +559,7 @@
     let m=f.motion.get(e.id);
     if(!m){m={x:e.x,y:e.y,facingX:e.x,lastMove:-100,stride:0,facing:e.x>s.x?-1:1,phase:Math.abs(e.id.length*7+Math.floor(e.x*17))};f.motion.set(e.id,m);}
     if(Math.abs(m.x-e.x)+Math.abs(m.y-e.y)>.00002){
-      m.look=globalThis.CriaturasAnimadas?.direction?.((e.x-m.x)*W,(e.y-m.y)*H,m.look);
+      m.travelLook=globalThis.CriaturasAnimadas?.direction?.((e.x-m.x)*W,(e.y-m.y)*H,m.travelLook);
       const travel=Math.hypot((e.x-m.x)*W,(e.y-m.y)*H);
       if(t>m.lastMove&&t-m.lastMove<.13){
         m.speed=.7*(m.speed||0)+.3*travel/(t-m.lastMove);
@@ -600,7 +603,9 @@
     const framePose=player?.sequence(e.type,{pending:warning,release,impact:massive?null:impact,
       impactAge:impact?now-impact.at-effectDelay(f.events,impact):0,now,clock:f.clock,time:t,motion:m,moving,
       duration:warning?(warning.duration||action?.windup||.5):mirrorMove?200:(iso?.duration(e.type,attackId)||globalThis.ArsenalVisual?.enemyDuration(action)||400)});
-    if(warning||release||!m.look){
+    // Um evento sem pose de ataque não deve virar uma passada contra o deslocamento.
+    if(framePose?.[0]===1&&moving&&m.travelLook)m.look=m.travelLook;
+    else if(warning||release||!m.look){
       m.look=player?.direction?.(((warning?.x??release?.tx??s.x)-e.x)*W,((warning?.y??release?.ty??s.y)-e.y)*H,m.look);
     }
     if(e.type==='enemy_crystal_leaper'&&(moving||warning||release||impact))m.lastActive=t;
@@ -1165,7 +1170,20 @@
       if(age<0&&ev.kind==='impact'&&ev.down&&ev.creature){
         ctx.save();ctx.translate(ev.tx*W,ev.ty*H);drawFallen([0,0]);ctx.restore();
       }
-      if(age<0||age>(ev.projectile?3500:1150))continue;
+      if(age<0||age>(longEffect(ev)?3500:1150))continue;
+      if(ev.kind==='loot'){
+        ctx.save();
+        ctx.font='bold 12px "Segoe UI", system-ui, sans-serif';
+        ctx.textAlign='center';ctx.lineWidth=3;
+        ctx.strokeStyle='#24191e';ctx.fillStyle='#ffe29b';
+        ctx.globalAlpha*=Math.min(1,(1150-age)/300);
+        ev.lines.forEach((line,i)=>{
+          const x=ev.x*W,y=ev.y*H+16+i*14-age*.012;
+          ctx.strokeText(line,x,y);ctx.fillText(line,x,y);
+        });
+        ctx.restore();
+        continue;
+      }
       // Escolas hostis emitem também o release e o projétil de combate.
       if(ev.kind==='grimPulse'&&ev.enemy)continue;
       if(ev.kind==='grim'||ev.kind==='grimPulse'||ev.kind==='grimPassive'){
