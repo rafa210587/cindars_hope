@@ -1,0 +1,66 @@
+crafting.bomba_improvisada	Bomba Improvisada	skill_crafting_bomba_improvisada	3	3
+crafting_capstone_master_artisan	Mestre Artesão		3	0
+crafting_durable_finish	Acabamento Durável		3	0
+crafting_fast_hands	Mãos Ágeis		5	0
+crafting_field_patch	Remendo de Campo	skill_crafting_field_patch	3	0
+crafting.irrigador_portatil	Irrigador Portátil	skill_crafting_irrigador_portatil	3	0
+crafting.marca_eficiencia	Marca de Eficiência	skill_crafting_marca_eficiencia	3	0
+crafting_material_eye	Olho de Material		5	0
+crafting_pack_order	Mochila Ordenada		1	0
+crafting_quick_repair	Reparo Rápido	skill_crafting_quick_repair	3	0
+crafting_repair_care	Cuidado no Reparo		3	0
+crafting_salvage_method	Método de Salvage		3	0
+crafting_shop_sense	Senso de Mercado		3	0
+crafting_station_focus	Foco de Bancada		5	0
+magic_arcane_bolt_mastery	Domínio do Raio Arcano		5	0
+magic_arcane_edge	Fio Arcano		5	0
+magic_capstone_elemental_confluence	Confluência Elemental		3	0
+magic.chama_breve	Chama Breve	skill_magic_chama_breve	3	2
+magic_elemental_ward	Guarda Elemental	skill_magic_elemental_ward	3	0
+magic_fire_spark	Fagulha Ígnea	skill_magic_fire_spark	5	2
+magic_ice_bind	Laço de Gelo	skill_magic_ice_bind	3	2
+magic_lightning_chain	Corrente Relâmpago	skill_magic_lightning_chain	5	2
+magic_mana_well	Poço de Mana		5	0
+magic_quick_channel	Canalização Rápida		3	0
+magic.rajada_gelida	Rajada Gélida	skill_magic_rajada_gelida	3	1
+magic_slowing_sigils	Sigilos Lentificantes	skill_magic_slowing_sigils	5	0
+magic_toxic_cloud	Nuvem Tóxica	skill_magic_toxic_cloud	5	6
+melee.avanco_aco	Avanço de Aço	skill_melee_avanco_aco	3	3
+melee_battle_dash	Arrancada de Combate	skill_melee_battle_dash	3	2
+melee_capstone_battle_rhythm	Ritmo de Batalha		3	0
+melee_dodge_training	Treino de Esquiva		3	0
+melee_dual_wield_flow	Fluxo de Duas Lâminas		3	0
+melee.grito_desafio	Grito de Desafio	skill_melee_grito_desafio	3	1
+melee_guarded_stance	Postura Guardada		3	0
+melee.investida_quebra_guarda	Investida Quebra-Guarda	skill_melee_investida_quebra_guarda	3	4
+melee_iron_grip	Pegada de Ferro		5	0
+melee_leap_attack	Salto Devastador	skill_melee_leap_attack	3	3
+melee_offhand_cut	Corte da Mão Secundária	skill_melee_offhand_cut	3	2
+melee_two_handed_momentum	Ímpeto de Duas Mãos		5	0
+melee_whirl_cut	Corte Giratório	skill_melee_whirl_cut	3	2
+ranged_bleeding_arrow	Flecha Sangrante	skill_ranged_bleeding_arrow	3	3
+ranged_capstone_eagle_focus	Foco da Águia		3	0
+ranged_charged_shot	Disparo Carregado	skill_ranged_charged_shot	5	2
+ranged_kiting_steps	Passos de Kiting		5	0
+ranged_line_piercer	Linha Perfurante	skill_ranged_line_piercer	3	3
+ranged_long_sight	Mira Longa		3	0
+ranged_marked_prey	Presa Marcada	skill_ranged_marked_prey	3	0
+ranged_multishot_fan	Tiro Triplo	skill_ranged_multishot_fan	5	2
+ranged_projectile_tuning	Afinação de Projétil		5	0
+ranged_quick_nock	Encaixe Rápido		3	0
+ranged_steady_hand	Mão Firme		5	0
+survival.campo_seguro	Campo Seguro	skill_survival_campo_seguro	5	0
+survival_capstone_caveborn	Nascido da Caverna		3	0
+survival_cave_lungs	Pulmões da Caverna		5	0
+survival_cold_habit	Hábito do Frio		5	0
+survival_hard_skin	Pele Dura		5	0
+survival_heat_temper	Têmpera do Calor		5	0
+survival.instinto_sobrevivencia	Instinto de Sobrevivência	skill_survival_instinto_sobrevivencia	5	0
+survival.isca_improvisada	Isca Improvisada	skill_survival_isca_improvisada	3	0
+survival.kit_emergencia	Kit de Emergência	skill_survival_kit_emergencia	5	0
+survival_last_breath	Último Fôlego	skill_survival_last_breath	5	0
+survival_low_rations	Rações Curtas		3	0
+survival_safe_step	Passo Seguro		3	0
+survival.sinal_retirada	Sinal de Retirada	skill_survival_sinal_retirada	3	0
+survival_status_recovery	Recuperação Instintiva		3	0
+survival_toxic_sense	Senso Tóxico		5	0

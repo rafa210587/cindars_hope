@@ -148,15 +148,40 @@ async function main() {
   if(process.argv[3]==='galeria50'){
     await pagina(jogo);
     for(const f of await evaluate('Array.from(document.links,a=>a.getAttribute("href"))'))assert.ok(fs.existsSync(path.join(path.dirname(jogo),f)),f);
-    for(const id of ['town','cave','farm']){
+    for(const id of ['town','cave','outra','farm']){
       await click('[data-area='+id+']');
       await until('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)');
     }
+    const comparacao={};
+    for(const id of ['town','cave','outra','farm']){
+      await click('[data-area='+id+']');
+      const urls=await evaluate("['antiga','nova'].map(id=>document.getElementById(id).getAttribute('src'))");
+      const imgs=urls.map(src=>'data:image/png;base64,'+fs.readFileSync(path.join(path.dirname(jogo),src)).toString('base64'));
+      comparacao[id]=await evaluate('('+async function(urls){
+        const pixels=[];
+        let w,h;
+        for(const src of urls){
+          const img=new Image();img.src=src;await img.decode();
+          if(w&&(w!==img.width||h!==img.height))throw Error('Dimensões diferentes');
+          const cv=document.createElement('canvas');w=cv.width=img.width;h=cv.height=img.height;
+          const g=cv.getContext('2d');g.drawImage(img,0,0);pixels.push(g.getImageData(0,0,w,h).data);
+        }
+        const [a,b]=pixels;let soma=0,distintos=0;
+        for(let i=0;i<a.length;i+=4){
+          const delta=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
+          soma+=delta;if(delta)distintos++;
+        }
+        return {w,h,distintos,erroMedioRGB:+(soma/(3*w*h)).toFixed(3)};
+      }.toString()+')('+JSON.stringify(imgs)+')');
+    }
+    fs.writeFileSync(path.join(path.dirname(jogo),'Comparacao.json'),JSON.stringify(comparacao,null,2));
+    console.log(comparacao);
     await foto('50-galeria');return console.log('PASS galeria');
   }
   if(['guiaC','guiaO'].includes(process.argv[3]))return require('./aula51.cjs')({pagina,jogo,click,foto,evaluate,errors,tem,until,sleep,c},process.argv[3]);
   if(['cindar51','orla51'].includes(process.argv[3]))return require('./provas51.cjs')({pagina,jogo,click,foto,evaluate,errors,tem,until,sleep,c},process.argv[3]);
-  if(['migrar51','atlas51','original50','finais50','cindar50','orla50','jogo50','liberdade50','prova50','reabrir50'].includes(process.argv[3]))return require('./provas50.cjs')({pagina,jogo,click,foto,evaluate,errors,tem,until,sleep,c},process.argv[3]);
+  if(process.argv[3]==='extrair53')return require('./extrair53.cjs')({evaluate});
+  if(['referencia53','solo53','pintar52','torneio52','mina52','mina53','migrar51','atlas51','original53','original50','finais50','cindar50','orla50','jogo50','liberdade50','prova50','reabrir50'].includes(process.argv[3]))return require('./provas50.cjs')({pagina,jogo,click,foto,evaluate,errors,tem,until,sleep,c},process.argv[3]);
   if(process.argv[3]==='galeria30')return require('./galeria30.cjs')({pagina,jogo,click,foto,evaluate,errors,tem,until,sleep});
   if(['jogar-campo','jogar-cabana','mobile30'].includes(process.argv[3]))return require('./ensaios30.cjs')({pagina,jogo,click,foto,evaluate,errors,tem,until,sleep,c},process.argv[3]);
   if(['vale','campo','cabana'].includes(process.argv[3]))return require('./provas30.cjs')({pagina,jogo,click,foto,evaluate,errors,tem,until,sleep,c},process.argv[3]);

@@ -1,5 +1,6 @@
 'use strict';
 (()=>{
+ const legado=()=>typeof module==='undefined'?globalThis.LegadoRpg52:require('./legadorpg52');
  const locais={combate:'Arena',escola:'Escola',loja:'Mercado',oficina:'Oficina',fazenda:'Fazenda',tudo:'Todos os serviços'};
  const grupos={itens:'Itens',classes:'Classes',talentos:'Árvore de talentos',inimigos:'Inimigos',receitas:'Receitas',cultivos:'Culturas',animais:'Rebanhos'};
  const tipos={material:'Material',arma:'Arma',armadura:'Armadura',pocao:'Poção'};
@@ -35,7 +36,7 @@
      ok([h.dano,h.mana,h.alcance,h.recarga,h.duracao??0].every(n=>Number.isFinite(n)&&n>=0&&n<=9999)&&
        int(h.potencia??0)&&typeof (h.efeito??'dano')==='string'&&Object.hasOwn(poderes,h.efeito??'dano'),'Confira o grimório · '+h.nome);
    }
-   const d=criar();ok(iguais(r,d),'Configuração incompleta.');
+   const d=criar();if(Object.hasOwn(r,'arsenal52'))d.arsenal52=legado().validar(r.arsenal52);ok(iguais(r,d),'Configuração incompleta.');
    for(const k of fixos)ok(int(r[k],1),rotulos[k]);
    ok(int(r.ritmo,80,1200)&&int(r.limite,1,60),'Pulso de 80 a 1200 ms e 1 a 60 lotes.');
    for(const k in grupos)ok(Array.isArray(r[k])&&int(r[k].length,1,256),grupos[k]);
@@ -68,6 +69,7 @@
    const r=p.rpg50;
    if(!r){btn(raiz,'Criar catálogos',()=>mudar(()=>p.rpg50=criar())).id='ativar-rpg50';return}
    if(p.vida50?.habilidades?.length)el(raiz,'p','Grimório da arena · edite em Vida e campanha. Alcance em unidades de 48 pixels. Recarga e duração em segundos. Efeitos disponíveis · '+Object.keys(poderes).join(', ')+'.');
+   legado()?.editar(r,raiz,el,btn,mudar);
    const objetos=p.mapas.flatMap(m=>m.objetos.filter(o=>o.tipo!=='arvore'));
    const escolher=(id,titulo,itens)=>{
      const s=el(el(raiz,'label',titulo),'select','');s.id=id;
@@ -188,9 +190,14 @@
      }else if(k==='fugir'){z.arena=null;return 'Você recuou.'}
      else if(k==='atacar'){
        ok(b.golpe<=b.t,'Aguarde o próximo golpe.');
-       b.golpe=b.t+Math.ceil(3/veloz);
-       if(dist()<=62){
-         const dano=Math.max(1,cl.ataque+bonus+z.nivel-1+poder('arma')-e.defesa);
+       const direita=legado().arma(r,z),esquerda=legado().arma(r,z,'esquerda');
+       b.golpe=b.t+Math.max(1,Math.ceil((direita?pulsos(r,direita[5]):3)/veloz));
+       if(dist()<=(direita?Math.max(48,direita[4]*62):62)){
+         let extra=0;
+         for(const arma of [direita,esquerda])if(arma&&dist()<=Math.max(48,arma[4]*62)){
+           extra+=arma[2];z.heranca.uso[arma[0]]=Math.max(0,z.heranca.uso[arma[0]]-1);
+         }
+         const dano=Math.max(1,cl.ataque+extra+bonus+z.nivel-1+poder('arma')-e.defesa);
          b.vida-=dano;msg='Acertou · '+dano;
        }else msg='Fora de alcance.';
      }else if(k==='esquivar'){
@@ -212,12 +219,12 @@
        msg=h.nome;
      }else if(k==='conjurar'){
        const h=livro[i-1],chave='livro'+i;
-       ok(h,'Escolha uma habilidade do grimório.');
+       ok(h&&legado().conhece(r,z,h),'Habilidade indisponível no grimório.');
        ok((b.recargas[chave]||0)<=b.t,'Poder em recarga.');
        ok(z.mana>=h.mana,'Mana insuficiente.');
        ok(!ofensiva(h)||dist()<=raio(h),'Fora do alcance.');
        const fim=b.t+pulsos(r,h.duracao||0),pot=h.potencia||0;
-       const dano=h.dano>0?h.dano+bonus:0;
+       const dano=h.dano>0?h.dano+bonus+legado().bonus(r,z,h):0;
        z.mana-=h.mana;b.recargas[chave]=b.t+pulsos(r,h.recarga);
        if(h.efeito==='dreno')z.vida=Math.min(maxVida(r,z),z.vida+Math.min(dano,b.vida,pot));
        if(h.efeito==='cura')z.vida=Math.min(maxVida(r,z),z.vida+pot);
@@ -282,6 +289,10 @@
    }
    function realizar(){
      if(b&&k!=='usar')return combater();
+     if(['direita52','esquerda52','guardar52','restaurar52'].includes(k)){
+       ok(k!=='restaurar52'||['oficina','tudo'].includes(a.servico),'Repare na oficina.');
+       return legado().gerir(r,z,k,i,pagar);
+     }
      const servico=Object.keys(acoes).find(x=>acoes[x].includes(k));
      ok(universais.includes(k)||servico&&(a.servico==='tudo'||a.servico===servico),'Serviço indisponível.');
      switch(k){
@@ -313,7 +324,7 @@
            ok(z.uso[i]<t.duracao,'Sem desgaste.');pagar(r.reparo);z.uso[i]=t.duracao;return 'Reparo concluído.';
          }
          if(k==='retirar'){ok(z[t.tipo]===i,'Item não equipado.');z[t.tipo]=0;return 'Guardado.'}
-         ok(z.uso[i]>0,'Repare antes de equipar.');z[t.tipo]=i;return 'Equipou '+t.nome+'.';
+         ok(z.uso[i]>0,'Repare antes de equipar.');if(t.tipo==='arma'&&z.heranca)z.heranca.direita=null;z[t.tipo]=i;return 'Equipou '+t.nome+'.';
        }
        case 'fabricar':{
          const t=pegar('receitas');moverItem(t.insumo,-t.quantidade);moverItem(t.produto,t.unidades);
@@ -358,7 +369,14 @@
    ok(r&&s.rpg50&&!s.final&&iguais(cmd,{tipo:0,objeto:0,acao:0,id:0})&&cmd.tipo==='rpg50'&&typeof cmd.acao==='string'&&int(cmd.id,0,cmd.acao==='conjurar'?10000:256),'Comando inválido.');
    const a=r.postos.find(x=>x.objeto===cmd.objeto);
    ok(a&&p.mapas.some(m=>m.id===s.mapa&&m.objetos.some(o=>o.id===cmd.objeto)),'Local indisponível.');
-   const z=consultar(r,s);
+   return transacao(p,s,a,cmd);
+ }
+ function bolsa(p,s,cmd){
+   ok(!s.final&&!s.rpg50.arena&&['direita52','esquerda52','guardar52','usar','equipar','retirar'].includes(cmd.acao)&&int(cmd.id,1,256),'Ação indisponível.');
+   return transacao(p,s,{servico:'bolsa'},cmd);
+ }
+ function transacao(p,s,a,cmd){
+   const r=p.rpg50,z=consultar(r,s);
    const res=resolver(r,z,a,cmd,s.dia,s.moedas,p.vida50?.habilidades||[]);
    if(res.dia!==s.dia&&(res.dia-1)%(p.regras20?.renovar||1)===0)s.colhidos=[];
    r.itens.forEach((o,i)=>{
@@ -420,11 +438,11 @@
      }
      const anel=(x,y,n,cor)=>{g.strokeStyle=cor;g.beginPath();g.arc(x,y,n,0,Math.PI*2);g.stroke()};
      anel(b.ex,b.ey,e.alcance,b.t+3>=b.proximo?'#ff8569':'#ad6148');
-     anel(b.x,b.y,62,b.t<b.golpe?'#ffdd77':'#6cabba');
+     anel(b.x,b.y,Math.max(48,(legado().arma(r,z)?.[4]??1)*62),b.t<b.golpe?'#ffdd77':'#6cabba');
      if(livro){
        const h=p.vida50.habilidades[Number(livro.value)-1],falta=Math.max(0,(b.recargas['livro'+livro.value]||0)-b.t)*r.ritmo;
        const distante=ofensiva(h)&&Math.hypot(b.ex-b.x,b.ey-b.y)>raio(h);
-       descricao.textContent=[h.dano+' dano',h.mana+' MP',ofensiva(h)?'alcance '+h.alcance:'pessoal',poderes[h.efeito??'dano']+(h.potencia?' '+h.potencia:'')+(h.duracao?' por '+h.duracao+'s':''),'recarga '+h.recarga+'s',falta?'aguarde '+(falta/1000).toFixed(1)+'s':distante?'longe':z.mana<h.mana?'sem mana':'pronto'].join(' · ');
+       descricao.textContent=[(h.dano+legado().bonus(r,z,h))+' dano',h.mana+' MP',ofensiva(h)?'alcance '+h.alcance:'pessoal',poderes[h.efeito??'dano']+(h.potencia?' '+h.potencia:'')+(h.duracao?' por '+h.duracao+'s':''),'recarga '+h.recarga+'s',falta?'aguarde '+(falta/1000).toFixed(1)+'s':distante?'longe':z.mana<h.mana?'sem mana':'pronto'].join(' · ');
        if(ofensiva(h))anel(b.x,b.y,raio(h),distante?'#db8542':'#c0ec91');
      }
      const corpo=(x,y,cor,vida,max,monstro)=>{
@@ -450,13 +468,19 @@
        arena.style.cssText='width:100%;margin:6px auto;display:block;image-rendering:pixelated;max-height:40dvh;object-fit:contain';
        const move=el(conteudo,'div');
        for(const [k,n] of Object.entries({esquerda:'←',cima:'↑',baixo:'↓',direita:'→',atacar:'Atacar · espaço',defender:'Defender · Q',esquivar:'Esquivar · E'}))bot(move,k,n);
-       if(p.vida50?.habilidades?.length){
+       livro=null;
+       if(p.vida50?.habilidades?.some(h=>legado().conhece(r,z,h))){
          const caixa=el(conteudo,'div');
          livro=el(caixa,'select');livro.id='rpg50-habilidade';livro.setAttribute('aria-label','Grimório da campanha');
          livro.style.cssText='max-width:64%;background:#183a41;color:#fff1c6;padding:8px;border-radius:6px';
-         p.vida50.habilidades.forEach((h,j)=>livro.add(new Option(h.nome,j+1)));
-         livro.value=escolhas.livro||1;livro.onchange=()=>{escolhas.livro=livro.value;mostrar()};
+         p.vida50.habilidades.forEach((h,j)=>{if(legado().conhece(r,z,h))livro.add(new Option(h.nome,j+1))});
+         livro.value=escolhas.livro||p.vida50.habilidades.findIndex(h=>h.id===z.heranca?.magia)+1;
+         if(livro.selectedIndex<0)livro.selectedIndex=0;livro.onchange=()=>{escolhas.livro=livro.value;mostrar()};
          bot(caixa,'conjurar','Conjurar',()=>Number(livro.value));
+         for(const [j,id] of (z.heranca?.atalhos||[]).entries()){
+           const idx=p.vida50.habilidades.findIndex(h=>h.id===id&&legado().conhece(r,z,h));
+           if(idx>=0)botao(caixa,(j+1)+' · '+p.vida50.habilidades[idx].nome,()=>executar('conjurar',idx+1),'atalho52-'+j);
+         }
          descricao=el(caixa,'small');descricao.style.display='block';descricao.id='rpg50-descricao';
        }
        for(const id of z.aprendidos){
@@ -480,6 +504,16 @@
      if(tem('combate')){
        const caixa=secao('Arena · '+r.inimigos[a.inimigo-1].nome+' · '+z.vitorias+' vitórias');
        bot(caixa,'lutar','Iniciar luta');
+     }
+     if(z.heranca){
+       const h=z.heranca,armas=secao('Arsenal · '+(legado().arma(r,z)?.[1]||'mão livre')+' / '+(legado().arma(r,z,'esquerda')?.[1]||'mão livre'));
+       const x=el(armas,'select');x.id='armas-heroi52';
+       r.arsenal52.armas.forEach(([id,n,d,m],i)=>{if(Object.hasOwn(h.uso,id))x.add(new Option(n+' · dano '+d+' · uso '+h.uso[id]+'/'+h.maximo[id],i+1))});
+       if(x.options.length){
+         if(escolhas.arma52)x.value=escolhas.arma52;x.onchange=()=>escolhas.arma52=x.value;
+         for(const [k,n] of Object.entries({direita52:'Mão direita',esquerda52:'Mão esquerda',guardar52:'Guardar',...(tem('oficina')?{restaurar52:'Reparar · '+r.reparo}:{})}))bot(armas,k,n,()=>Number(x.value));
+       }
+       for(const [id,n] of r.arsenal52.talentos)if(h.graus[id])el(armas,'p',n+' · grau '+h.graus[id]);
      }
      const bolsa=secao('Bolsa · '+(r.itens[z.arma-1]?.nome||'sem arma')+' · '+(r.itens[z.armadura-1]?.nome||'sem armadura'));
      const item=selecionar(bolsa,'itens',(t,i)=>z.itens[i]+' un. · '+tipos[t.tipo]+(t.tipo==='arma'||t.tipo==='armadura'?' · qualidade '+z.qualidade[i]+' · uso '+z.uso[i]+'/'+t.duracao:'')+(tem('loja')?' · compra '+t.valor+' / venda '+Math.floor(t.valor/2):''));
@@ -512,7 +546,7 @@
    document.addEventListener('keydown',tecla,true);d.oncancel=e=>{e.preventDefault();sair()};d.onclose=sair;
    montar();d.showModal();
  }
- const api={validar,criar,consultar,vincularNomes,iniciar,editar,opcoes,agir,abrir};
+ const api={bolsa,validar,criar,consultar,vincularNomes,iniciar,editar,opcoes,agir,abrir};
  if(typeof module!=='undefined')module.exports=api;else globalThis.Rpg50=api;
 })();
 

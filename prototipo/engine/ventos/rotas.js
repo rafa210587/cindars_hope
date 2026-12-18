@@ -17,7 +17,7 @@
  function partida(p,storage,notificar,espaco=1){
    if(!Number.isInteger(espaco)||espaco<1||espaco>(p.gravacao50?.espacos??1))throw Error('Espaço inválido.');
    // A biblioteca visual não altera os comandos de uma partida V11.
-   const {elenco,mundo20,poses20,painel20,artes30,telas30,biblioteca30,imagens50,atlas50,efeitos50,gravacao50,...anterior}=p;
+   const {elenco,mundo20,poses20,painel20,artes30,telas30,biblioteca30,imagens50,atlas50,chao53,pecas53,cultivo53,efeitos50,gravacao50,...anterior}=p;
    // A assinatura identifica as regras. O replay usa o projeto completo, inclusive inventário.
    for(const [chave,api] of [['voo20','Voo20'],['regras20','Regras20']]){
      if(anterior[chave]&&JSON.stringify(anterior[chave])===JSON.stringify((node?require('./'+chave):globalThis[api]).criar()))delete anterior[chave];
@@ -61,6 +61,7 @@
    }
    async function converter(v){
      const cmd=M.origem51(p,v);
+     M.retomar(p,[cmd]);
      return grava.pacote(campanha,[cmd]);
    }
    async function importar(v){

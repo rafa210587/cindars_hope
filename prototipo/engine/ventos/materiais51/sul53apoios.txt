@@ -1,0 +1,9 @@
+volta	496	16
+rua	992	216
+trilha	24	216
+gruta	504	552
+lua	336	352
+elmo	248	320
+faisca	912	352
+erva	720	296
+arco	464	488

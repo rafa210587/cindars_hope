@@ -220,6 +220,17 @@
     "path": ".specs/a_implementar/spec_conversa_proximidade_web.md"
   },
   {
+    "id": "spec_descobertas_caverna",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Descobertas e bênçãos nas cavernas de Vaalara",
+    "path": ".specs/a_implementar/spec_descobertas_caverna.md"
+  },
+  {
     "id": "spec_diario_missoes_vaalara_v1",
     "bucket": "Fila",
     "status": "",
@@ -759,6 +770,17 @@
     "path": ".specs/a_implementar/spec_prototipo_controle_toque_v1.md"
   },
   {
+    "id": "spec_prototipo_especializacoes",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Especializações e evoluções de Vaalara",
+    "path": ".specs/a_implementar/spec_prototipo_especializacoes.md"
+  },
+  {
     "id": "spec_prototipo_estilos_combate_v1",
     "bucket": "Fila",
     "status": "",
@@ -957,6 +979,17 @@
     "path": ".specs/a_implementar/spec_prototipo_fazenda_v9.md"
   },
   {
+    "id": "spec_prototipo_maestria_divina",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo · Maestria divina",
+    "path": ".specs/a_implementar/spec_prototipo_maestria_divina.md"
+  },
+  {
     "id": "spec_prototipo_navegador_integral_v1",
     "bucket": "Fila",
     "status": "",
@@ -966,6 +999,17 @@
     "domain": "",
     "title": "Cindar’s Hope jogável no navegador",
     "path": ".specs/a_implementar/spec_prototipo_navegador_integral_v1.md"
+  },
+  {
+    "id": "spec_prototipo_nove_escolas",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Nove árvores de Vaalara • protótipo",
+    "path": ".specs/a_implementar/spec_prototipo_nove_escolas.md"
   },
   {
     "id": "spec_prototipo_pressao_combate_v1",

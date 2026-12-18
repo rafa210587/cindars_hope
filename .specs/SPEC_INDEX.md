@@ -3,9 +3,9 @@
 > Gerado por `tools/generate_spec_index.ps1`. NAO editar a mao -- rode o script.
 > Indice compacto para descoberta barata de specs (status por pasta + cabecalho).
 
-Total: **564** specs
+Total: **568** specs
 - Fila-FABLE: 5
-- Fila: 137
+- Fila: 141
 - Closeout-MVP: 12
 - Build-Validated: 12
 - Implementado: 309
@@ -35,6 +35,7 @@ Total: **564** specs
 | spec_cleanup_uac_serialization_6000_5_v1 | Fila | A implementar | WAVE CLEANUP — Higiene pós-upgrade 6000.5 | Core / NPC / Save / World | .specs/a_implementar/spec_cleanup_uac_serialization_6000_5_v1.md |
 | spec_codex_12_dead_code_removal_batch2 | Fila | A implementar | WAVE CODEX CONVERGENCE — Honestidade de Validação (Lote 2) | Cross-cutting (Farm, Quests, UI, World, City, Loot, Core, Save, Cave) | .specs/a_implementar/spec_codex_12_dead_code_removal_batch2.md |
 | spec_conversa_proximidade_web | Fila | - | - | - | .specs/a_implementar/spec_conversa_proximidade_web.md |
+| spec_descobertas_caverna | Fila | - | - | - | .specs/a_implementar/spec_descobertas_caverna.md |
 | spec_diario_missoes_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_diario_missoes_vaalara_v1.md |
 | spec_enemy_attack_kits_v1 | Fila | A implementar | Lote ENEMY_ATTACK_KITS (design-first, gerado 2026-07-03) | Combat / Cave / Enemy AI / Bestiary | .specs/a_implementar/spec_enemy_attack_kits_v1.md |
 | spec_estalagem_panela_funda_web | Fila | - | - | - | .specs/a_implementar/spec_estalagem_panela_funda_web.md |
@@ -84,6 +85,7 @@ Total: **564** specs
 | spec_prototipo_audio_vaalara_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_audio_vaalara_v1.md |
 | spec_prototipo_campanha_equipamento_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_campanha_equipamento_v1.md |
 | spec_prototipo_controle_toque_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_controle_toque_v1.md |
+| spec_prototipo_especializacoes | Fila | - | - | - | .specs/a_implementar/spec_prototipo_especializacoes.md |
 | spec_prototipo_estilos_combate_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_estilos_combate_v1.md |
 | spec_prototipo_fazenda_economia_visual_v2 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_economia_visual_v2.md |
 | spec_prototipo_fazenda_v10 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v10.md |
@@ -102,7 +104,9 @@ Total: **564** specs
 | spec_prototipo_fazenda_v7 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v7.md |
 | spec_prototipo_fazenda_v8 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v8.md |
 | spec_prototipo_fazenda_v9 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_fazenda_v9.md |
+| spec_prototipo_maestria_divina | Fila | - | - | - | .specs/a_implementar/spec_prototipo_maestria_divina.md |
 | spec_prototipo_navegador_integral_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_navegador_integral_v1.md |
+| spec_prototipo_nove_escolas | Fila | - | - | - | .specs/a_implementar/spec_prototipo_nove_escolas.md |
 | spec_prototipo_pressao_combate_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_pressao_combate_v1.md |
 | spec_prototipo_progressao_fazenda_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_progressao_fazenda_v1.md |
 | spec_prototipo_sono_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_sono_v1.md |

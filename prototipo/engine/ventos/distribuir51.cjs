@@ -18,14 +18,15 @@ for(const [dir,id] of [['Cindar','cindar50'],['Orla','orla50']]){
 }
 copiar(path.join(origem,'vazio.html'),'Estudio.html');
 copiar(path.join(origem,'escolha.json'),'Antes da escolha.json');
+if(fs.existsSync(path.join(origem,'torneio.json')))copiar(path.join(origem,'torneio.json'),'Dia do torneio.json');
 for(const [de,para] of [['galeria51.html','index.html'],['guia51.md','Guia.md'],['RELATORIO51.md','Relatorio.md']])copiar(path.join(__dirname,de),para);
 fs.mkdirSync(path.join(destino,'Cenas'));
-for(const f of fs.readdirSync(path.join(__dirname,'evidencia')).filter(f=>/^5[01]-.*\.png$/.test(f)&&!/^50-(galeria|cidade-editor|caverna-editor|cindar50-|orla50-|diagnostico)/.test(f)))copiar(path.join(__dirname,'evidencia',f),'Cenas/'+f);
+for(const f of fs.readdirSync(path.join(__dirname,'evidencia')).filter(f=>/^5[0123]-.*\.png$/.test(f)&&!/^50-(galeria|cidade-editor|caverna-editor|cindar50-|orla50-|diagnostico)/.test(f)))copiar(path.join(__dirname,'evidencia',f),'Cenas/'+f);
 
 fs.writeFileSync(path.join(destino,'Montagem.html'),P.guiado());
 const mat=path.join(destino,'Materiais');fs.mkdirSync(mat);
 fs.cpSync(path.join(__dirname,'materiais51/Tabelas'),path.join(mat,'Tabelas'),{recursive:true});
 for(const [,v] of require('./materiais51/cindar-passos.json'))if(v?.nomes){
  const dir=path.join(mat,v.grupo);fs.mkdirSync(dir);
- for(const n of v.nomes)fs.copyFileSync(path.join(__dirname,'../../',{retratos:'retratos',folhas:'arte-hd/arte/habitantes',atlas:'arte'}[v.grupo],n),path.join(dir,path.basename(n)));
+ for(const n of v.nomes)fs.copyFileSync(v.grupo==='folhas'&&n==='player.png'?path.join(__dirname,'materiais51',n):['Fundos','Andares'].includes(v.grupo)?path.join(__dirname,'materiais51',v.grupo,n):path.join(__dirname,'../../',{criaturas:'arte/criaturas',retratos:'retratos',folhas:'arte-hd/arte/habitantes',atlas:'arte'}[v.grupo],n),path.join(dir,path.basename(n)));
 }

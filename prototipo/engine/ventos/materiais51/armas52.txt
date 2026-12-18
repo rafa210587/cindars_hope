@@ -1,0 +1,41 @@
+weapon_axe_blackstone	Blackstone Axe	1	100	1.1	0.5	1
+weapon_axe_iron	Iron Axe	1	100	1.1	0.5	1
+weapon_axe_steel	Steel Axe	1	100	1.1	0.5	1
+weapon_bow_basic	Basic Bow	8	80	12	0.8	1
+weapon_bow_meteoric	Meteoric Bow	8	80	12	0.8	1
+weapon_bow_steel	Steel Bow	8	80	12	0.8	1
+weapon_bow_wood	Wooden Bow	8	80	12	0.8	1
+weapon_dagger_copper	Copper Dagger	1	100	0.9	0.5	1
+weapon_dagger_mithril	Mithril Dagger	1	100	0.9	0.5	1
+weapon_dagger_steel	Steel Dagger	1	100	0.9	0.5	1
+weapon_hammer_bromecian	Bromecian Hammer	1	100	1.1	0.5	1
+weapon_hammer_iron	Iron Hammer	1	100	1.1	0.5	1
+weapon_hammer_steel	Steel Hammer	1	100	1.1	0.5	1
+weapon_spear_bromecian	Bromecian Spear	12	100	1	0.5	1
+weapon_spear_iron	Iron Spear	12	100	1	0.5	1
+weapon_spear_steel	Steel Spear	12	100	1	0.5	1
+weapon_spear_wood	Wooden Spear	12	100	1	0.5	0
+weapon_staff_apprentice	Apprentice Staff	8	100	1	0.5	1
+weapon_staff_meteoric	Meteoric Staff	8	100	1	0.5	1
+weapon_staff_oak	Oak Staff	8	100	1	0.5	0
+weapon_sword_blackstone	Blackstone Sword	15	100	1	0.5	1
+weapon_sword_iron	Iron Sword	15	100	1	0.5	0
+weapon_sword_meteoric	Meteoric Sword	15	100	1	0.5	0
+weapon_sword_mithril	Mithril Sword	15	100	1	0.5	0
+weapon_sword_silver	Silver Sword	15	100	1	0.5	0
+weapon_sword_steel	Steel Sword	15	100	1	0.5	0
+weapon_tool_shovel	Shovel	1	100	1	0.5	0
+weapon_wand_fire	Fire Wand	1	100	4	0.5	0
+weapon_wand_frost	Frost Wand	1	100	4	0.5	0
+weapon_wand_simple	Simple Wand	1	100	4	0.5	0
+weapon_crossbow_wood	Besta · Madeira	16	100	12	1.06	1
+weapon_crossbow_steel	Besta · Aço	16	100	12	1.06	1
+weapon_crossbow_mithril	Besta · Mithril	16	100	12	1.06	1
+weapon_crossbow_meteoric	Besta · Meteorito	16	100	12	1.06	1
+weapon_flail_iron	Mangual · Ferro	17	100	1.45	0.65	0
+weapon_flail_steel	Mangual · Aço	17	100	1.45	0.65	0
+weapon_flail_blackstone	Mangual · Pedra negra	17	100	1.45	0.65	0
+weapon_mace_copper	Maça · Cobre	18	100	1.15	0.7	0
+weapon_mace_steel	Maça · Aço	18	100	1.15	0.7	0
+weapon_mace_bromecian	Maça · Bromécia	18	100	1.15	0.7	0
+weapon_mace_meteoric	Maça · Meteorito	18	100	1.15	0.7	0

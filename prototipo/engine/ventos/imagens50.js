@@ -48,13 +48,14 @@
    let total=0;
    function validarUma(k,url){
      ok(id(k),'código inválido.');
-     total+=url?.length||0;ok(total<=14*MB,'imagens incorporadas acima de 14 MiB.');
+     total+=url?.length||0;ok(total<=26*MB,'imagens incorporadas acima de 26 MiB.');
      return dimensoes(url);
    }
    for(const [k,url] of Object.entries(d.retratos))validarUma(k,url);
    for(const [k,a] of Object.entries(d.mundo)){
-     ok(objeto(a)&&['peca','folha'].includes(a.layout)&&Number.isInteger(a.altura)&&a.altura>=4&&a.altura<=600&&[a.perfil,a.costas].every(x=>Object.hasOwn(sentido,x)),'confira altura e orientação da peça.');
+     ok(objeto(a)&&['peca','folha','criatura'].includes(a.layout)&&Number.isInteger(a.altura)&&a.altura>=4&&a.altura<=600&&[a.perfil,a.costas].every(x=>Object.hasOwn(sentido,x)),'confira altura e orientação da peça.');
      const [w,h]=validarUma(k,a.url);
+     if(a.layout==='criatura')ok(w%16===0&&h%(w/16)===0&&h>=w/16,'criatura precisa de 16 colunas de quadros quadrados.');
      if(a.layout==='folha')ok(w===h&&w%5===0,'a folha de '+k+' requer 5 colunas e 5 linhas quadradas.');
    }
  }
@@ -71,7 +72,7 @@
    return {linha,coluna:mov?Math.floor(t*8)%5:0,flip:base!==inverter};
  }
  const cache=new WeakMap();
- function mundo(ctx,p,k,x,y,t=0,dir='down',mov=false){
+ function mundo(ctx,p,k,x,y,t=0,dir='down',mov=false,escala){
    const a=id(k)&&p.imagens50?.mundo?.[k];if(!a||typeof Image==='undefined')return false;
    const salvo=cache.get(a);let img=salvo?.img;
    if(!img||salvo.url!==a.url){
@@ -79,9 +80,13 @@
      img=new Image();img.src=a.url;cache.set(a,{img,url:a.url});
    }
    if(!img.complete||!img.naturalWidth)return false;
-   const h=a.altura,w=h*img.naturalWidth/img.naturalHeight;
+   const h=escala||a.altura,w=h*img.naturalWidth/img.naturalHeight;
    ctx.save();ctx.imageSmoothingEnabled=false;ctx.translate(Math.round(x),Math.round(y));
-   if(a.layout==='folha'){
+   if(a.layout==='criatura'){
+     const c=img.naturalWidth/16,col=Math.floor(t*12)%16;
+     if(dir==='left')ctx.scale(-1,1);
+     ctx.drawImage(img,col*c,0,c,c,-h/2,-h*.78,h,h);
+   }else if(a.layout==='folha'){
      const {linha,coluna,flip}=pose(a,t,dir,mov),c=img.naturalWidth/5;
      if(flip)ctx.scale(-1,1);
      ctx.drawImage(img,coluna*c,linha*c,c,c,-h/2,-h*94/96,h,h);
@@ -113,7 +118,7 @@
    const info=el(F,'output','');info.id='imagens-prontas50';
    const retratos=Object.keys(d.retratos),ids=Object.keys(d.mundo),folhas=ids.filter(k=>d.mundo[k].layout==='folha');
    info.textContent=String(retratos.length+ids.length);
-   Object.assign(info.dataset,{retratos:retratos.length,folhas:folhas.length,pecas:ids.length-folhas.length});
+   Object.assign(info.dataset,{retratos:retratos.length,folhas:folhas.length,pecas:ids.filter(k=>d.mundo[k].layout==='peca').length,criaturas:ids.filter(k=>d.mundo[k].layout==='criatura').length});
    el(F,'span',' imagens no projeto');
    function entrada(t,idInput,layout){
      const f=el(el(F,'label',t),'input','');f.type='file';f.multiple=true;f.accept='.webp,.jpg,.jpeg,.png';f.id=idInput;
@@ -135,14 +140,14 @@
            }
            ok(!vistos.has(k),'código repetido · '+k);vistos.add(k);
            const url=await lerImagem(arq,layout,tipo);
-           bruto+=url.length;ok(bruto<=14*MB,'lote acima de 14 MiB.');
+           bruto+=url.length;ok(bruto<=26*MB,'lote acima de 26 MiB.');
            if(layout==='retrato')novo.retratos[k]=url;
-           else novo.mundo[k]={altura:layout==='folha'?62:90,perfil:'normal',costas:'normal',...novo.mundo[k],layout,url};
+           else novo.mundo[k]={altura:layout==='folha'?62:layout==='criatura'?29:90,perfil:'normal',costas:'normal',...novo.mundo[k],layout,url};
            info.textContent='Importando '+vistos.size+' / '+arquivos.length;
            if(!F.contains(f))return;
          }
          validar({imagens50:novo});
-         ok(new Blob([JSON.stringify({...p,imagens50:novo},null,2)]).size<=16*MB,'o projeto completo supera os 16 MiB permitidos ao abrir.');
+         ok(new Blob([JSON.stringify({...p,imagens50:novo},null,2)]).size<=64*MB,'o projeto completo supera os 64 MiB permitidos ao abrir.');
          if(layout!=='retrato')escolhido=[...vistos][0];
          mudar(()=>p.imagens50=novo);
        }catch(e){
@@ -152,6 +157,7 @@
    }
    entrada('Retratos de diálogo','retratos50','retrato');
    entrada('Folhas de caminhada · 5 × 5','folhas50','folha');
+   entrada('Criaturas · 16 quadros por linha','criaturas52','criatura');
    entrada('Peças estáticas','pecas50','peca');
    el(F,'p','As folhas usam as linhas frente, diagonal frontal, perfil, costas e diagonal traseira. A primeira coluna é o repouso. Folhas PNG ou JPEG podem ser compactadas para WebP. A arte de mundo é independente do retrato.');
    function selecionar(t,k,lista,valor,fn){

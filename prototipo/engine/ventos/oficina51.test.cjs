@@ -12,7 +12,7 @@ test('Caderno reproduz registros, aceita colunas reordenadas e recusa nomes inv�
  for(const n of ['__proto__','constructor','falas'])assert.throws(()=>plan.ler(n+'.tsv','id\tid'));
 });
 test('Projeção reversível e clique no centro de cada célula em todos os mapas',()=>{
- const a={Paisagem:P};require('node:vm').runInNewContext(fs.readFileSync(require.resolve('./vista'),'utf8'),a);
+ const a={Paisagem:P,Planta53:require('./planta53')};require('node:vm').runInNewContext(fs.readFileSync(require.resolve('./vista'),'utf8'),a);
  const p=structuredClone(projeto),v=a.VistaRotas;
  for(const m of p.mapas){
    assert.equal(m.frontal51,true);
@@ -30,6 +30,12 @@ test('Projeção reversível e clique no centro de cada célula em todos os mapa
 test('Estoque, telas e câmera opcionais configurados nos controles',()=>{
  assert.equal(projeto.telas30.moldura51,'classica');
  assert.ok(projeto.rpg50.itens.every(x=>x.vidaId));
+ assert.equal(projeto.rpg50.limite,require('./evidencia/51-partida-farm.json').village.plots.length);
+ const trigo=projeto.vida50.cultivos.find(x=>x.id==='item_seed_wheat');
+ const cultura=projeto.rpg50.cultivos[0];
+ assert.equal(cultura.dias,trigo.dias);
+ assert.equal(projeto.rpg50.itens[cultura.semente-1].vidaId,trigo.id);
+ assert.equal(projeto.rpg50.itens[cultura.produto-1].vidaId,trigo.fruto);
  const orla=require('./provas51/orla50.json');assert.equal(orla.mapas[0].frontal51,undefined);
  for(const k of ['cindar','orla']){
    const a=require('./provas51/'+k+'50-autoria.json');

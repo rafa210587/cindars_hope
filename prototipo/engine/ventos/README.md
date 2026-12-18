@@ -132,3 +132,15 @@ Residual risk: Unity compile not validated locally
 ## Estúdio 50 · 17/12/2026
 
 Veja [guia de autoria e jogo](guia50.md) e [resultado das quatro provas](RELATORIO50.md). Reconstrução parcial, independência e aventura original aprovadas, equivalência reprovada. Os JSON em provas50 são exportações dos controles do editor. Para montar a galeria após gerar os dois projetos no navegador e a gravação escolha.json, execute nesta pasta `node distribuir50.cjs <destino-novo> <pasta-das-exportacoes>`. Não há ativação para outras sessões.
+
+## Estúdio 51 · rodada de equivalência
+
+[Guia](guia51.md) e [resultado das quatro provas](RELATORIO51.md). A opção de projeção frontal foi autorizada para a cópia. Os demais projetos mantêm a projeção isométrica por padrão. O publicador expõe estudio(null) para o editor vazio e guiado() para a montagem orientada. Materiais de autoria em materiais51, projetos e registros em provas51. Para empacotar após a execução do navegador, use `node distribuir51.cjs <destino-novo> <pasta-com-exportacoes-e-escolha.json>` na pasta ventos. A recuperação parcial v2 não substitui o save original. A equivalência integral segue aberta.
+
+## Estúdio 52 · expedição e torneio
+
+O roteiro do editor carrega 101 plantas em materiais51/Andares e as folhas de criaturas. O modo mina52 verifica o retorno após importar a partida web. Para conferir a coleção, execute `node --test expedicao52.test.cjs` a partir desta pasta. O teste de campanha em referencia50.test.cjs usa a variável CINDAR50_JSON com o caminho absoluto de provas51/cindar50.json. Guia e relatório continuam nos mesmos caminhos.
+
+## Estúdio 53 · planta, interiores, relógio e combate
+
+[Guia da edição](guia51.md) · [Critérios, resultados e limites](RELATORIO51.md). O roteiro usa materiais51 e a montagem pelos controles de provas51.cjs. Os projetos exportados e seus registros de autoria estão em provas51. O teste relogio53.test.cjs verifica o relógio, a migração, as estações e os cliques da mina.

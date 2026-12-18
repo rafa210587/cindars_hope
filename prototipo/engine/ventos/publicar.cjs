@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {validar}=require('./rotas');
 const ler=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
-const base=['../grade.js','../formato.js','pose50.js','../manequim.js','personagens.js','motor.js','../lab/estudio/arquivo.js','rotas.js','paisagem.js','mundo20.js','poses20.js','regras20.js','voo20.js','painel20.js','rostos.js','artes30.js','casas30.js','blocos30.js','fisica30.js','telas30.js','biblioteca30.js','regioes50.js','imagens50.js','atlas50.js','rotinas50.js','coleta50.js','ambiente50.js','vida50.js','rpg50.js','profundezas50.js','efeitos50.js','vista.js'];
+const base=['../grade.js','../formato.js','pose50.js','../manequim.js','personagens.js','motor.js','../lab/estudio/arquivo.js','rotas.js','paisagem.js','mundo20.js','poses20.js','regras20.js','voo20.js','painel20.js','rostos.js','artes30.js','interiores53.js','casas30.js','blocos30.js','fisica30.js','telas30.js','biblioteca30.js','regioes50.js','imagens50.js','atlas50.js','rotinas50.js','coleta50.js','ambiente50.js','legadovida52.js','legadorpg52.js','vida50.js','rpg50.js','expedicao52.js','janela53.js','batalha53.js','fundos53.js','mochila53.js','mapamina52.js','galerias52.js','profundezas50.js','efeitos50.js','cultivo53.js','planta53.js','chao53.js','pecas53.js','moldura53.js','vista.js'];
 const tag=s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'</script>';
 const serial=v=>JSON.stringify(v).replaceAll('<','\\u003c');
 const css=f=>'<style>'+ler(f)+'</style>';
@@ -42,7 +42,7 @@ function publicar(destino,p){
  const hashes=Object.fromEntries(Object.entries(files).map(([f,s])=>[f,crypto.createHash('sha256').update(s).digest('hex')]));
  fs.mkdirSync(dir);
  for(const [f,v] of Object.entries(files))fs.writeFileSync(path.join(dir,f),v,{flag:'wx'});
- fs.writeFileSync(path.join(dir,'manifesto.json'),JSON.stringify({versao:11,estudio:51,id:p.id,modulos:[...base,'voo.js','musica.js','jogar.js','editor.js','mapas20.js','planilhas51.js','diagnostico50.js'].map(f=>path.basename(f)),arquivos:hashes},null,2),{flag:'wx'});
+ fs.writeFileSync(path.join(dir,'manifesto.json'),JSON.stringify({versao:11,estudio:53,id:p.id,modulos:[...base,'voo.js','musica.js','jogar.js','editor.js','mapas20.js','planilhas51.js','diagnostico50.js'].map(f=>path.basename(f)),arquivos:hashes},null,2),{flag:'wx'});
  return {dest:dir,projeto:p.titulo,ilhas:p.mapas.length};
 }
 if(require.main===module)console.log(publicar(process.argv[2],JSON.parse(process.argv[3]?fs.readFileSync(process.argv[3],'utf8'):ler('vale20.json'))));

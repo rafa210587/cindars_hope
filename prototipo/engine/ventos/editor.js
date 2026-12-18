@@ -27,7 +27,7 @@
      else{
        Personagens.tabela(p.elenco);
        ManequimEngine.medidas(p.medidas||{},'player');
-       for(const [k,api] of Object.entries({atlas50:Atlas50,imagens50:Imagens50,rotinas50:Rotinas50,vida50:Vida50,rpg50:Rpg50,ambiente50:Ambiente50,regioes50:Regioes50,profundezas50:Profundezas50,efeitos50:Efeitos50,artes30:Artes30,casas30:Casas30,blocos30:Blocos30,telas30:Telas30,fisica30:Fisica30,biblioteca30:Biblioteca30,voo20:Voo20,painel20:Painel20,poses20:Poses20,mundo20:Mundo20}))if(p[k])api.validar(p);
+       for(const [k,api] of Object.entries({mochila53:Mochila53,cultivo53:Cultivo53,chao53:Chao53,pecas53:Pecas53,moldura53:Moldura53,atlas50:Atlas50,imagens50:Imagens50,rotinas50:Rotinas50,vida50:Vida50,rpg50:Rpg50,ambiente50:Ambiente50,regioes50:Regioes50,profundezas50:Profundezas50,efeitos50:Efeitos50,artes30:Artes30,casas30:Casas30,blocos30:Blocos30,telas30:Telas30,fisica30:Fisica30,biblioteca30:Biblioteca30,voo20:Voo20,painel20:Painel20,poses20:Poses20,mundo20:Mundo20}))if(p[k])api.validar(p);
      }
      if(JSON.stringify(p)!==JSON.stringify(velha)){
        antes.push({p:velha,rascunho:modo});if(antes.length>60)antes.shift();depois=[];
@@ -380,8 +380,10 @@
  function form(){
    elenco=null;F.onchange=null;F.replaceChildren();MusicaRotas.ligar(false);
    $('palco').replaceChildren();document.body.classList.toggle('criador',aba==='elenco');
-   const modulo={atlas:Atlas50,imagens:Imagens50,rotinas:Rotinas50,regioes:Regioes50,vida:Vida50,rpg:Rpg50,ambiente:Ambiente50,caverna:Profundezas50,diagnostico:Diagnostico50,efeitos:Efeitos50,arte:Artes30,ossos:Artes30,casas:Casas30,ui:Telas30,blocos:Blocos30,sistemas:Blocos30,fisica:Fisica30,biblioteca:Biblioteca30,mundo:Mundo20,poses:Poses20,itens:Regras20,regras:Regras20,voo:Voo20,painel:Painel20}[aba];
+   const modulo={cultivo53:Cultivo53,planta53:Planta53,chao53:Chao53,pecas53:Pecas53,atlas:Atlas50,imagens:Imagens50,rotinas:Rotinas50,regioes:Regioes50,vida:Vida50,rpg:Rpg50,ambiente:Ambiente50,caverna:Profundezas50,diagnostico:Diagnostico50,efeitos:Efeitos50,arte:Artes30,ossos:Artes30,casas:Casas30,ui:Telas30,blocos:Blocos30,sistemas:Blocos30,fisica:Fisica30,biblioteca:Biblioteca30,mundo:Mundo20,poses:Poses20,itens:Regras20,regras:Regras20,voo:Voo20,painel:Painel20}[aba];
    if(modulo){const tick=modulo.editar(api());if(typeof tick==='function')elenco=tick;}
+   if(aba==='ui'&&p.telas30)Moldura53.editar(api());
+   if(aba==='ui'&&p.telas30)Mochila53.editar(api());
    if(aba==='vida'&&p.vida50)Planilhas51.editar(api());
    if(aba==='elenco')alfaiate();
    if(aba==='historia')historia();
@@ -469,7 +471,7 @@
    abrir(n);
  };
  $('abrir').onclick=()=>$('arquivo').click();
- $('arquivo').onchange=seguro(async()=>{const f=$('arquivo').files[0];$('arquivo').value='';if(!f)return;if(f.size>2**24)throw Error('Limite de 16 MiB.');abrir(JSON.parse(await f.text()));});
+ $('arquivo').onchange=seguro(async()=>{const f=$('arquivo').files[0];$('arquivo').value='';if(!f)return;if(f.size>2**26)throw Error('Limite de 64 MiB.');abrir(JSON.parse(await f.text()));});
  function compilar(){return MoldeRotas.replace('@@PROJETO_V11@@',()=>JSON.stringify(Rotas.validar(p)).replaceAll('<','\\u003c'));}
  function baixar(ext,conteudo,nome=p.id){
    const a=document.createElement('a');a.download=nome+'.'+ext;

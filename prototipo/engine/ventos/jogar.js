@@ -80,7 +80,10 @@
            const pacote=await partida.converter(dados);
            painel('importar','Gravação web v2','Importação parcial',pausa);
            texto('Dia '+dados.day+' · '+dados.gold+' moedas · nível '+dados.level+' · '+Object.keys(dados.bag).length+' tipos de item.');
-           texto('A posição será aproximada. Vida e mana respeitam os limites da classe inicial. XP entra no total de Vida. Missões, terrenos, vínculos, técnicas e andares começam do início. Guarde o arquivo original.');
+           texto('A posição será aproximada. Vida e mana respeitam os limites da classe inicial. XP entra no total de Vida. Confira a retomada antes de continuar. Algumas regras e terrenos diferem do original. Guarde o arquivo original.');
+           const visitas=dados.adv?.visited;
+           if(visitas)texto('Andares a recuperar · '+Object.keys(visitas.floors||visitas).length);
+           for(const aviso of pacote.comandos[0].dados.avisosVida52||[])texto('Sem correspondência · '+aviso);
            botao('Cancelar',pausa);
            botao('Substituir este espaço',async()=>{try{await partida.importar(pacote);s=partida.atual;mostrarJogo();aviso('Dados transferidos.')}catch(e){texto(e.message,'retorno')}});
            return;
@@ -126,9 +129,13 @@
  function mostrarJogo(inicio=true){
    if(inicio&&p.efeitos50)Efeitos50.sinal(p,s,{tipo:'inicio'});
    cerrar=null;fechar();emJogo=true;$('capa').hidden=true;$('hud').hidden=false;$('menu').hidden=false;
-   sobre=null;hover=-1;dir='downright';zoom=ui?.zoom??1;destino=null;trilha=[];at=0;hits=[];hud();
+   sobre=null;hover=-1;dir=mapa().planta53?'down':'downright';zoom=ui?.zoom??1;destino=null;trilha=[];at=0;hits=[];hud();
    if(p.telas30)Telas30.exibir(p,s,atalho,true);
    if(s.final)fim();
+   else if(s.profundezas50?.nivel){
+     const porta=mapa().objetos.find(o=>o.id===p.profundezas50.portal);
+     if(porta)executar(porta,'profundezas50');
+   }
  }
  function nova(){
    s=partida.iniciar();mostrarJogo();gravar();B.efeito('carta');
@@ -181,6 +188,13 @@
  }
  function atalho(acao,id){
    if(modal())return;
+   if(acao==='aguardar53'){avancarTempo(60);return}
+   if(acao==='mochila53'&&p.mochila53){
+     interior=true;
+     try{Mochila53.abrir(p,s,cmd=>{const msg=partida.agir(cmd);gravar();sinais();hud();return msg},()=>{interior=false;hud()})}
+     catch(e){interior=false;aviso(e.message)}
+     return;
+   }
    if(acao==='ir'){
      const o=mapa().objetos.find(o=>o.id===id);
      if(o)andar(o.i);else aviso('Peça em outra região.');
@@ -232,7 +246,7 @@
    if(['vida50','rpg50','profundezas50'].includes(id)){
      fechar();interior=true;
      try{api.abrir(p,s,o,cmd=>{
-       const msg=partida.agir(cmd);gravar();sinais();hud();return msg;
+       const msg=partida.agir(cmd);if(cmd.acao==='ritmo'&&!msg)return msg;gravar();sinais();hud();return msg;
      },()=>{interior=false;gravar();hud();if(s.final)fim()})}
      catch(e){interior=false;aviso(e.message)}
      return;
@@ -277,7 +291,7 @@
  }
  function passo(dt){
    if(modal()||!trilha.length)return;
-   at+=dt*1000/(p.fisica30?.[s.mapa]?.passo||145);
+   at+=dt*1000/(mapa().planta53?Math.max(36,mapa().planta53.passo*4):p.fisica30?.[s.mapa]?.passo||145);
    if(at<1)return;
    const i=trilha.shift();
    const msg=partida.agir({tipo:'passo',i});B.efeito('passo');at=0;
@@ -285,15 +299,30 @@
    if(!trilha.length){gravar();const o=destino;destino=null;if(o){const atual=mapa().objetos.find(x=>x.id===o.id);if(atual.i!==o.i)andar(atual.i);else interagir(atual)}}
  }
  function posicao(m){
-   const a=P.pos(m,s.pos);if(!trilha.length)return a;
+   const a=s.apoio53?[s.apoio53.x,s.apoio53.y]:P.pos(m,s.pos);if(!trilha.length)return a;
    const b=P.pos(m,trilha[0]);dir=V.direcao(a,b,m);
    return a.map((v,i)=>v+(b[i]-v)*at);
  }
  function redimensionar(){
    w=innerWidth;h=innerHeight;canvas.width=w;canvas.height=h;
  }
+ let decorrido=0,relogioAtual;
+ function avancarTempo(minutos){
+   const msg=partida.agir({tipo:'tempo53',minutos});
+   hud();if(msg){aviso(msg);sinais()}
+   if(msg||minutos===60||s.passos50%12===0)gravar();
+   if(s.final)fim();
+ }
+ function relogio(dt){
+   if(!emJogo||!p.moldura53||s.final||document.hidden||modal()&&!document.querySelector('#profundezas50[open]'))return;
+   const limite=Moldura53.intervalo(p,s);if(!limite)return;
+   if(s!==relogioAtual){relogioAtual=s;decorrido=0}
+   decorrido+=dt/limite;
+   if(decorrido>=1){decorrido--;avancarTempo(5)}
+ }
  function quadro(ms){
    if(voo){requestAnimationFrame(quadro);return;}
+   relogio(Math.min(.5,Math.max(0,ms/1000-ultimo)));
    const t=ms/1000,dt=Math.min(.065,Math.max(0,t-ultimo));ultimo=t;
    const m=emJogo?mapa():p.mapas[0];P.ceu(ctx,w,h,t,m);
    if(!emJogo&&!p.modo30&&!p.artes30){
@@ -340,6 +369,7 @@
    if(e.key==='Tab'&&modal()){const botoes=[...$('janela').querySelectorAll('button:not(:disabled),summary')];const i=botoes.indexOf(document.activeElement);e.preventDefault();botoes[(i+(e.shiftKey?-1:1)+botoes.length)%botoes.length].focus();return;}
    if(e.key==='Escape'){if(modal())fechar();else if(emJogo)pausa();return;}
    if(modal()||!emJogo||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(p.moldura53&&Moldura53.tecla(e))return;
    if(p.telas30&&Telas30.tecla(e))return;
    if(!e.repeat&&/^[1-9]$/.test(e.key))Poses20.acionar(e.key);
    const k=e.key.toLowerCase();

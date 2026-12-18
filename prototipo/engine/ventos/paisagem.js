@@ -73,6 +73,7 @@
   const altura = o => {const d=estilo(o);return (alturas[estrutura(o,d)]||62)*(d.escala??100)/100};
   function pos(m, i) {
     const a = i % m.w, b = floor(i / m.w);
+    if(m.frontal51&&m.planta53)return [a*m.planta53.passo,b*m.planta53.passo];
     if(frontal(m))return [a*64,b*52];
     return [(a - b) * 46, (a + b) * 24];
   }

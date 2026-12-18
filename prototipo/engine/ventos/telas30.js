@@ -183,11 +183,13 @@
    for(const k of ['topo','rodape','missao'])document.getElementById(k).style.display=d.ocultar==='sim'?'none':'';
    for(const a of d.telas[pagina].itens){
      const b=componente(palco,a,p,s,item=>{
+       if(p.mochila53&&pagina===0&&item.acao==='tela'&&item.pagina===p.mochila53.pagina){agir('mochila53');return}
        const alvo=({inicio:0,tela:item.pagina,proxima:(pagina+1)%d.telas.length,anterior:(pagina+d.telas.length-1)%d.telas.length})[item.acao];
        if(alvo!==undefined){pagina=alvo;exibir(p,s,agir)}else agir(item.acao,item.alvo);
      });
      if(a.tecla||a.pad>=0){b.title=[teclas[a.tecla],gamepad[a.pad]].filter(Boolean).join(' / ');comandos.push({a,b})}
    }
+   if(p.moldura53)Moldura53.exibir(p,s,agir,palco,pagina);
  }
  let tela=0,indice=0;
  function editar({raiz:F,p,el,btn,campo,mudar,render,aviso}){

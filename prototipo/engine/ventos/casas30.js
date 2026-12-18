@@ -2,6 +2,7 @@
 // O lote exterior usa eixos (46,24),(-46,24) e a peça marca a porta.
 // O interior é frontal elevado, com a soleira na borda inferior.
 (()=>{
+ const interiores=()=>typeof module==='undefined'?globalThis.Interiores53:require('./interiores53');
  const nomes={C:'Cama',F:'Fogão',B:'Baú',M:'Mesa',A:'Armário',V:'Vaso',S:'Cadeira',L:'Lareira'};
  const simbolos={G:'Girar móvel','.':'Piso','#':'Parede',...nomes};
  const telhados={duas:'Duas águas',plano:'Terraço',alto:'Íngreme'};
@@ -39,12 +40,19 @@
    for(let i=0;i<piso.length;i++)if(piso[i]!=='#')checar(acesso.has(i),'Acesso bloqueado na linha '+(1+Math.floor(i/linhas[0].length))+', coluna '+(1+i%linhas[0].length)+'.');
  }
  function validarPlanta(a){
-   checar(obj(a)&&Object.keys(a).every(k=>Object.hasOwn(criar(),k)||k==='anexos'||k==='giros'||k==='acabamento')&&int(a.largura,1,7)&&int(a.profundidade,1,5)&&int(a.porta,1,a.largura)&&int(a.altura,58,110),'Confira a largura, a profundidade, a posição da porta e a altura.');
+   checar(obj(a)&&Object.keys(a).every(k=>Object.hasOwn(criar(),k)||k==='interior53'||k==='anexos'||k==='giros'||k==='acabamento')&&int(a.largura,1,7)&&int(a.profundidade,1,5)&&int(a.porta,1,a.largura)&&int(a.altura,58,110),'Confira a largura, a profundidade, a posição da porta e a altura.');
    checar(a.acabamento===undefined||campoValido(acabamentos,a.acabamento),'Acabamento inválido.');
    checar(campoValido(janelas,a.janelas)&&campoValido(telhados,a.telhado)&&['arco','reta','dupla'].includes(a.portao),'Confira janelas, porta e telhado.');
    for(const k of ['parede','telha','estrutura','piso'])checar(typeof a[k]==='string'&&/^#[0-9a-f]{6}$/i.test(a[k]),'Cor de construção inválida.');
    checar(Array.isArray(a.salas)&&int(a.salas.length,1,4),'Use entre um e quatro andares.');
    for(const linhas of a.salas)validarSala(linhas);
+   if(a.interior53!==undefined){
+     const d=a.interior53;interiores().validar(d);const texto=v=>typeof v==='string'&&v.length<=120&&!/[<>]/.test(v);
+     const registro=(v,n)=>Array.isArray(v)&&v.length===n&&texto(v[0])&&v.slice(1).every(t=>Number.isFinite(t)&&Math.abs(t)<=1024);
+     checar(obj(d)&&texto(d.provider)&&Array.isArray(d.size)&&d.size.length===2&&d.size.every(x=>Number.isFinite(x)&&x>0&&x<=1024),'Dimensões internas inválidas.');
+     checar(Array.isArray(d.rooms)&&d.rooms.length<=100&&d.rooms.every(v=>registro(v,5)&&v[3]>0&&v[4]>0),'Confira a planta dos cômodos.');
+     checar(Array.isArray(d.props)&&d.props.length<=320&&d.props.every(v=>registro(v,3))&&Array.isArray(d.celulas)&&d.celulas.length===d.props.length&&new Set(d.celulas).size===d.celulas.length&&d.celulas.every(i=>int(i,0,a.salas[0].join('').length-1)),'Confira a posição de cada móvel.');
+   }
    if(a.anexos!==undefined){
      checar(Array.isArray(a.anexos)&&a.anexos.length<=20,'Use até 20 anexos.');
      for(const v of a.anexos)checar(obj(v)&&int(v.x,-32,32)&&int(v.y,-32,32)&&int(v.largura,1,7)&&int(v.profundidade,1,5)&&int(v.altura,58,110)&&campoValido(telhados,v.telhado)&&typeof v.telha==='string'&&/^#[0-9a-f]{6}$/i.test(v.telha),'Confira as medidas e a cobertura do anexo.');
@@ -81,7 +89,7 @@
    const bloqueio=new Set(m.objetos.map(o=>o.i)),extras=[],acessos=[];
    for(const o of m.objetos){
      const a=p.casas30?.[o.id];if(!a)continue;
-     for(const i of lote(a,m,o.i)){
+     for(const i of (m.planta53?.camada?[]:lote(a,m,o.i))){
        checar(!bloqueio.has(i),'O lote de '+o.nome+' coincide com outra peça.');
        bloqueio.add(i);extras.push(i);
      }
@@ -290,6 +298,8 @@
    g.save();g.translate(20,80);g.imageSmoothingEnabled=false;
    const r=(x,y,l,h,c)=>{g.fillStyle=c;g.fillRect(x,y,l,h)};
    const s=a.estrutura,esc='#311f26',luz='#f8c585';
+   const interior=!andar&&a.interior53&&interiores().fundo(g,a);
+   if(!interior){
    r(-7,-73,w*tw+14,h*th+80,esc);
    for(let j=-70;j<0;j+=10){
      r(0,j,w*tw,9,a.parede);r(0,j,w*tw,1,tom(a.parede,22));
@@ -306,6 +316,7 @@
      if(a.janelas==='nenhuma'||(a.janelas==='esquerda'&&i!==1)||(a.janelas==='direita'&&i!==w-2))continue;
      const x=i*tw+5;r(x,-62,44,46,esc);r(x+4,-58,36,38,'#b1e4e1');r(x+4,-58,36,14,'#eeffee');
      r(x+20,-58,4,38,s);r(x,-41,44,4,s);r(x-3,-18,50,4,luz);
+   }
    }
    const porta=(entrada(linhas)%w)*tw;
    r(porta,h*th,tw,19,s);r(porta,h*th+2,tw,3,luz);r(porta,h*th+16,tw,3,luz);
@@ -361,7 +372,7 @@
    }
    const px=(pos%w)*tw+tw/2,py=Math.floor(pos/w)*th+th-4;
    for(let j=0;j<h;j++){
-     for(let i=0;i<w;i++){const k=linhas[j][i];if(k!=='.')movel(k,i*tw+tw/2,(j+1)*th-3,a.giros?.[andar]?.[j*w+i]||0)}
+     for(let i=0;i<w;i++){const k=linhas[j][i];if(k!=='.'&&!(interior&&interiores().peca(g,a,j*w+i,pos,t)))movel(k,i*tw+tw/2,(j+1)*th-3,a.giros?.[andar]?.[j*w+i]||0)}
      if(j===Math.floor(pos/w)&&p){
        if(!globalThis.Artes30?.desenhar(g,p,'player',px,py,t,mov?'walk':'idle',dir))
          globalThis.VistaRotas?.pessoa(g,px,py,0,t,mov,dir,56,null,p.medidas?.player,p.elenco?.player,{id:'player'});
@@ -438,6 +449,19 @@
  }
  let id='',andar=0,ferramenta='C';
  function editar({p,raiz,el,btn,campo,mudar,mapa,render,aviso}){
+   if(p.casas30){
+     const lote=el(raiz,'details','');el(lote,'summary','Plantas de interiores por endereço');
+     el(lote,'p','Aplique um conjunto de cômodos às casas existentes. Editar a grade do térreo substitui as coordenadas detalhadas pela grade desenhada.');
+     const dados=el(lote,'textarea','');dados.rows=4;dados.id='salas53';
+     btn(lote,'Aplicar interiores',()=>mudar(()=>{
+       const casas=JSON.parse(dados.value);FormatoVaalara.seguro(casas);
+       checar(obj(casas)&&Object.keys(casas).length,'Coleção vazia.');
+       for(const [id,v] of Object.entries(casas)){
+         checar(Object.hasOwn(p.casas30,id)&&obj(v)&&v.interior53,'Casa ou planta inválida · '+id);
+         const a=p.casas30[id];Object.assign(a,{salas:v.salas,giros:v.giros,interior53:v.interior53});validarPlanta(a);
+       }
+     })).id='aplicar-salas53';
+   }
    const lista=mapa().objetos.filter(o=>o.tipo!=='pessoa'&&o.tipo!=='arvore');
    el(raiz,'h2','Construção e interiores');
    if(!lista.length){el(raiz,'p','Adicione uma peça para marcar a porta.');return}
@@ -458,6 +482,7 @@
      btn(raiz,'Copiar edifício',()=>gravar(structuredClone(p.casas30[fonte.value])));
    }
    if(!a)return;
+   interiores().editar({p,raiz,el,btn,campo,mudar,aviso},a);
    andar=Math.min(andar,a.salas.length-1);
    const linhas=a.salas[andar];
    btn(raiz,'Entrar na prévia',()=>entrar(p,id,()=>aviso('De volta à entrada.'))).id='abrir-casa';
@@ -496,7 +521,7 @@
    escolha.value=ferramenta;escolha.onchange=()=>ferramenta=escolha.value;
    const cv=el(raiz,'canvas','');cv.id='interior-previa30';cv.style.cssText='width:100%;background:#211920;cursor:crosshair';
    const planta=el(el(raiz,'label','Pinte na prévia ou desenhe linhas de 3 a 20 colunas.'),'textarea','');planta.id='planta-casa';planta.wrap='off';planta.style.fontFamily='monospace';planta.value=linhas.join('\n');
-   const salvar=novas=>mudar(()=>{validarSala(novas);if(a.giros&&linhas[0].length!==novas[0].length)a.giros[andar]={};if(a.giros)for(const k of Object.keys(a.giros[andar]))if(linhas.join('')[k]!==novas.join('')[k])delete a.giros[andar][k];a.salas[andar]=novas});
+   const salvar=novas=>mudar(()=>{validarSala(novas);if(!andar&&a.interior53)delete a.interior53;if(a.giros&&linhas[0].length!==novas[0].length)a.giros[andar]={};if(a.giros)for(const k of Object.keys(a.giros[andar]))if(linhas.join('')[k]!==novas.join('')[k])delete a.giros[andar][k];a.salas[andar]=novas});
    btn(raiz,'Aplicar planta',()=>salvar(planta.value.trim().split(/\r?\n/))).id='gravar-planta';
    el(raiz,'p','Use 3 a 16 linhas. O centro da última linha deve permanecer livre para entrar e trocar de piso.');
    cv.onclick=e=>{

@@ -1,0 +1,78 @@
+entrada	17	52
+saida	81	15
+trilho	23	52
+trilho	31	48
+trilho	38	39
+trilho	49	39
+trilho	57	32
+trilho	56	23
+trilho	59	17
+trilho	62	17
+trilho	68	17
+trilho	74	17
+luz	23	49
+luz	38	36
+luz	58	14
+luz	62	13
+luz	82	12
+luz	66	22
+inimigo	16	16	enemy_goblin_grashnaar_scavenger	26
+inimigo	16	18	enemy_goblin_grashnaar_scavenger	26
+inimigo	18	16	enemy_goblin_grashnaar_scavenger	26
+inimigo	14	16	enemy_goblin_grashnaar_scavenger	26
+inimigo	18	18	enemy_goblin_grashnaar_scavenger	26
+inimigo	14	18	enemy_goblin_grashnaar_scavenger	26
+inimigo	18	14	enemy_kobold_scout	26
+inimigo	12	17	enemy_kobold_scout	26
+inimigo	20	18	enemy_kobold_scout	26
+inimigo	81	29	enemy_mossling	26
+inimigo	79	29	enemy_mossling	26
+inimigo	83	30	enemy_mossling	26
+inimigo	83	32	enemy_blackroot_sprout	29
+inimigo	78	31	enemy_blackroot_sprout	29
+inimigo	77	29	enemy_blackroot_sprout	29
+inimigo	81	34	enemy_cave_mite	24
+inimigo	78	33	enemy_cave_mite	24
+inimigo	85	32	enemy_cave_mite	24
+inimigo	40	20	enemy_cracked_bone	26
+inimigo	38	20	enemy_cracked_bone	26
+inimigo	41	22	enemy_cracked_bone	26
+inimigo	43	21	enemy_cracked_bone	26
+inimigo	59	14	enemy_cave_bat	26
+inimigo	57	14	enemy_cave_bat	26
+inimigo	58	16	enemy_cave_bat	26
+inimigo	22	51	enemy_roost_cave_bat	21
+inimigo	22	51	enemy_roost_cave_bat	21
+inimigo	24	50	enemy_roost_cave_bat	21
+inimigo	74	46	enemy_spore_crawler	25
+inimigo	74	48	enemy_spore_crawler	25
+inimigo	76	46	enemy_spore_crawler	25
+inimigo	74	44	enemy_spore_crawler	25
+inimigo	81	41	enemy_glimmer_centipede	22
+inimigo	81	39	enemy_glimmer_centipede	22
+inimigo	81	43	enemy_glimmer_centipede	22
+inimigo	83	43	enemy_glimmer_centipede	22
+inimigo	81	37	enemy_glimmer_centipede	22
+inimigo	83	37	enemy_glimmer_centipede	22
+inimigo	85	43	enemy_glimmer_centipede	22
+inimigo	83	35	enemy_glimmer_centipede	22
+inimigo	64	21	enemy_blackroot_sprout	29
+inimigo	62	21	enemy_blackroot_sprout	29
+inimigo	66	20	enemy_blackroot_sprout	29
+inimigo	89	41	enemy_blackroot_sprout	29
+inimigo	89	43	enemy_blackroot_sprout	29
+inimigo	87	43	enemy_blackroot_sprout	29
+inimigo	79	36	enemy_blackroot_sprout	29
+inimigo	46	17	enemy_roost_cave_bat	21
+inimigo	66	15	enemy_stone_rat	26
+inimigo	18	32	enemy_glimmer_centipede	22
+inimigo	67	45	enemy_mossling	26
+inimigo	72	22	enemy_spore_crawler	25
+inimigo	66	27	enemy_cracked_bone	26
+inimigo	67	43	enemy_roost_cave_bat	21
+recurso	21	15	resnode_ore_iron_b0	3
+recurso	88	38	resnode_ore_copper_b0	2
+recurso	38	17	resnode_ore_copper_b0	2
+recurso	11	14	resnode_ore_copper_b0	2
+recurso	79	45	resnode_ore_copper_b0	2
+recurso	43	16	resnode_ore_copper_b0	2

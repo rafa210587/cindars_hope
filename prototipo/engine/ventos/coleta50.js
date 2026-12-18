@@ -55,6 +55,7 @@
    if(t.tipo==='Defeat'){
      const tipos=new Set(regras.length?regras.flatMap(r=>lista(r.origem)):[t.alvo]);
      let total=0;
+     for(const id of tipos)if(!regras.length||regras.some(r=>!r.minimo&&lista(r.origem).includes(id)))total+=v.vitorias52?.[id]||0;
      for(const [nivel,q] of Object.entries(s.profundezas50?.visitas||{})){
        for(const e of q.inimigos||[])if(e.hp<=0&&tipos.has(e.tipo)&&(!regras.length||regras.some(r=>lista(r.origem).includes(e.tipo)&&(!r.minimo||+nivel>=r.minimo&&+nivel<=r.maximo))))total++;
      }

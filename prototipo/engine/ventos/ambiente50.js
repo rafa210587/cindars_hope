@@ -10,7 +10,7 @@
    if(!obj(p.ambiente50))throw Error('Ambientes inválidos.');
    for(const [id,a] of Object.entries(p.ambiente50)){
      const m=p.mapas.find(m=>m.id===id);
-     if(!m||!obj(a)||!Object.hasOwn(climas,a.clima)||typeof a.clima!=='string'||typeof a.estacao!=='string'||!Object.hasOwn(estacoes,a.estacao)||!int(a.hora,0,23)||!int(a.lua,0,7)||!int(a.diasEstacao,1,90)||!int(a.intensidade,0,100)||!int(a.sombra,0,100)||!int(a.passosHora,0,200)||!obj(a.luzes)||Object.keys(a.luzes).length>128)throw Error('Confira o ambiente de '+id+'.');
+     if(!m||!obj(a)||(a.luz53!==undefined&&typeof a.luz53!=='boolean')||!Object.hasOwn(climas,a.clima)||typeof a.clima!=='string'||typeof a.estacao!=='string'||!Object.hasOwn(estacoes,a.estacao)||!int(a.hora,0,23)||!int(a.lua,0,7)||!int(a.diasEstacao,1,90)||!int(a.intensidade,0,100)||!int(a.sombra,0,100)||!int(a.passosHora,0,200)||!obj(a.luzes)||Object.keys(a.luzes).length>128)throw Error('Confira o ambiente de '+id+'.');
      for(const [k,v] of Object.entries(a.luzes))if(!m.objetos.some(o=>o.id===k)||!obj(v)||!int(v.raio,10,360)||typeof v.cor!=='string'||!/^#[a-f\d]{6}$/i.test(v.cor))throw Error('Confira os pontos de luz e suas peças.');
    }
  }
@@ -31,6 +31,8 @@
    if(!a){btn(raiz,'Configurar região',()=>mudar(()=>{p.ambiente50??={};p.ambiente50[m.id]=padrao()})).id='ativar-ambiente50';return}
    const linha=el(raiz,'div','');linha.className='pares';
    const configurar=(...args)=>{const n=campo(linha,...args);n.onchange=()=>mudar(()=>{a[n.dataset.campo]=n.type==='number'?n.valueAsNumber:n.value});return n};
+   const luz=el(el(raiz,'label','Luz rural por estação'),'input','');luz.type='checkbox';luz.checked=!!a.luz53;luz.id='luz-rural53';
+   luz.onchange=()=>mudar(()=>a.luz53=luz.checked);
    configurar('Tempo',a,'clima',climas);configurar('Estação',a,'estacao',estacoes);
    for(const [k,t,min,max] of [['hora','Hora inicial',0,23],['passosHora','Passos por hora · 0 fixa',0,200],['diasEstacao','Dias por estação',1,90],['lua','Fase inicial · 0 a 7',0,7],['intensidade','Clima %',0,100],['sombra','Sombra %',0,100]]){
      const n=configurar(t,a,k);n.min=min;n.max=max;
@@ -76,7 +78,14 @@
    const {estacao,clima,noite,luar}=tempo(a,s),f=a.intensidade/100;
    g.save();
    const tinta=(cor,alfa)=>{g.globalAlpha=alfa;g.fillStyle=cor;g.fillRect(-8192,-8192,16384,16384)};
-   if(noite>0){
+   if(a.luz53){
+     const {hora}=tempo(a,s),i=Object.keys(estacoes).indexOf(estacao)-1;
+     if(hora>=6&&hora<18){
+       g.globalCompositeOperation='soft-light';tinta(['#94ecab40','#ffd3434a','#ff482254','#448aff54'][i],1);
+       g.globalCompositeOperation=i===1?'screen':'source-over';tinta(['#c8ffdb0e','#ffda551b','#fb542417','#719ff61b'][i],1);
+       g.globalCompositeOperation='source-over';
+     }else tinta(hora>=20||hora<5?'#15263e78':'#a2755640',1);
+   }else if(noite>0){
      tinta('#f78d47',.25*Math.sin(Math.PI*noite));
      tinta('#0a123b',noite*(.69-luar*.22));
    }

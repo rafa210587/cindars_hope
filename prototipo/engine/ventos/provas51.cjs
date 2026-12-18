@@ -32,16 +32,16 @@ module.exports=async(args,nome)=>{
  for(const [k,v,j] of passos){
    if(v?.grupo){
      await enviar();
-     const g=v.grupo,dir=g==='Tabelas'?path.join(materiais,g):path.resolve(__dirname,'../../',{retratos:'retratos',folhas:'arte-hd/arte/habitantes',atlas:'arte'}[g]);
-     const files=(v.nomes||fs.readdirSync(dir)).map(n=>path.join(dir,n));
+     const g=v.grupo,dir=['Fundos','Andares','Tabelas'].includes(g)?path.join(materiais,g):path.resolve(__dirname,'../../',{criaturas:'arte/criaturas',retratos:'retratos',folhas:'arte-hd/arte/habitantes',atlas:'arte'}[g]);
+     const files=(v.nomes||fs.readdirSync(dir)).map(n=>path.join(g==='folhas'&&n==='player.png'?materiais:dir,n));
      const {root}=await c('DOM.getDocument'),{nodeId}=await c('DOM.querySelector',{nodeId:root.nodeId,selector:k});
      await evaluate("document.querySelector('"+k+"').closest('details')?.setAttribute('open','')");
      await c('DOM.setFileInputFiles',{nodeId,files});
      arquivos.push(...files.map(f=>[g,path.basename(f)]));
-     const expr=g==='Tabelas'?"!document.querySelector('#aplicar51')?.disabled":g==='atlas'?"Number(document.querySelector('#paginas-prontas50')?.textContent)==="+files.length:"Number(document.querySelector('#imagens-prontas50')?.dataset."+g+")==="+files.length;
+     const expr=g==='Fundos'?"Number(document.querySelector('#total-fundos53')?.textContent)==="+files.length:g==='Andares'?"Number(document.querySelector('#total52')?.textContent)==="+files.length:g==='Tabelas'?"!document.querySelector('#aplicar51')?.disabled":g==='atlas'?"Number(document.querySelector('#paginas-prontas50')?.textContent)==="+files.length:"Number(document.querySelector('#imagens-prontas50')?.dataset."+g+")==="+files.length;
      await until('('+expr+')||!!document.querySelector("#aviso.erro")');
      const erro=await evaluate("document.querySelector('#aviso.erro')?.textContent");if(erro)throw Error(erro);
-     if(g==='Tabelas')await foto('51-planilhas');
+     if(g==='Andares')await foto('52-andares');if(g==='Tabelas')await foto('51-planilhas');if(g==='criaturas')await foto('52-criaturas');
    }else{
      acao(k,v?.texto?fs.readFileSync(path.join(materiais,v.texto),'utf8'):v,j);
      if(k==='#aplicar-recortes50'){await enviar();await sleep(500);await foto('51-atlas')}

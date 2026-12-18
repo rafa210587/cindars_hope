@@ -1,0 +1,14 @@
+player	750	600
+cabana	1000	300
+carta	1175	400
+bancada	1062.5	487.5
+curral	425	600
+canteiro	625	362.5
+lago	1000	650
+pinheiro	412.5	537.5
+pedreira	350	150
+cidade	1400	450
+sul	700	812.5
+nogueira	475	350
+macieira	300	512.5
+copa	1125	325

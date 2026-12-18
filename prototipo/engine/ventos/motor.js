@@ -91,7 +91,7 @@
     }
     const livre30=p?.modo30==='livre';
     if(p?.modo30!==undefined){exigir(livre30,'Modo de campanha inválido.');extra.push('modo30')}
-    const modulos={atlas50:'Atlas50',imagens50:'Imagens50',rotinas50:'Rotinas50',efeitos50:'Efeitos50',regioes50:'Regioes50',ambiente50:'Ambiente50',rpg50:'Rpg50',vida50:'Vida50',profundezas50:'Profundezas50',artes30:'Artes30',casas30:'Casas30',blocos30:'Blocos30',telas30:'Telas30',fisica30:'Fisica30',biblioteca30:'Biblioteca30',mundo20:'Mundo20',poses20:'Poses20',voo20:'Voo20',painel20:'Painel20',regras20:'Regras20'};
+    const modulos={mochila53:'Mochila53',cultivo53:'Cultivo53',chao53:'Chao53',pecas53:'Pecas53',moldura53:'Moldura53',atlas50:'Atlas50',imagens50:'Imagens50',rotinas50:'Rotinas50',efeitos50:'Efeitos50',regioes50:'Regioes50',ambiente50:'Ambiente50',rpg50:'Rpg50',vida50:'Vida50',profundezas50:'Profundezas50',artes30:'Artes30',casas30:'Casas30',blocos30:'Blocos30',telas30:'Telas30',fisica30:'Fisica30',biblioteca30:'Biblioteca30',mundo20:'Mundo20',poses20:'Poses20',voo20:'Voo20',painel20:'Painel20',regras20:'Regras20'};
     for(const chave of Object.keys(modulos))if(p?.[chave]!==undefined)extra.push(chave);
     exigir(formato(p,[...extra,'versao','id','titulo','protagonista','abertura','inicio','precos','mapas']) &&
       p.versao===11 && chave(p.id) && texto(p.titulo,80) && texto(p.protagonista,40) && texto(p.abertura,1200),
@@ -104,11 +104,12 @@
     const ids=new Set();
     for (const [indice,m] of p.mapas.entries()) {
       const ultima=indice===p.mapas.length-1;
-      exigir(formato(m,['id','nome','tema','w','h','piso','custo','objetos',...(m?.frontal51===true?['frontal51']:[])]) &&
+      exigir(formato(m,['id','nome','tema','w','h','piso','custo','objetos',...(m?.planta53?['planta53']:[]),...(m?.frontal51===true?['frontal51']:[])]) &&
         chave(m.id) && !ids.has(m.id) && texto(m.nome,72) && ['correio','sal','sineta','bruma','aurora'].includes(m.tema) &&
-        inteiro(m.w,5,64) && inteiro(m.h,5,64) && typeof m.piso==='string' && m.piso.length===m.w*m.h &&
+        inteiro(m.w,5,m.planta53?160:64) && inteiro(m.h,5,m.planta53?160:64) && typeof m.piso==='string' && m.piso.length===m.w*m.h &&
         /^[.p~=f#]+$/.test(m.piso) && Array.isArray(m.objetos) && m.objetos.length<=m.piso.length,
         'Confira a geometria, o identificador e o tema da ilha '+(indice+1)+'.');
+      if(m.planta53)api30('Planta53').validar(m);
       ids.add(m.id);
       exigir(formato(m.custo,recursos) && recursos.every(k=>inteiro(m.custo[k],0,ultima&&!rascunho&&!livre30?0:99)),
         'Confira os custos da rota de '+m.nome+'.');
@@ -168,7 +169,7 @@
     validar(p);
     const ventos={};
     for (const m of p.mapas) for (const o of m.objetos) if (o.tipo==='moinho') ventos[o.id]=o.inicial;
-    const s={mapa:p.inicio.mapa,pos:p.inicio.i,mala:false,ventos,dia:1,moedas:2,fibra:0,cristal:0,
+    const s={...(p.moldura53?.ritmo&&p.moldura53.ritmo!=='passos'?{passos50:0}:{}),mapa:p.inicio.mapa,pos:p.inicio.i,mala:false,ventos,dia:1,moedas:2,fibra:0,cristal:0,
       selos:{},cartas:[],respostas:{},rotas:[p.inicio.mapa],colhidos:[],final:null,desfecho:'',mensagem:p.abertura};
     for(const k of ['Rpg50','Vida50','Profundezas50','Rotinas50'])if(p[k.toLowerCase()])api30(k).iniciar(p,s);
     if(p.regras20)regras().iniciar(p,s);
@@ -370,17 +371,41 @@
     try{return processar(p,s,cmd)}catch(e){for(const k of Object.keys(s))delete s[k];Object.assign(s,antes);throw e}
   }
   function processar(p,s,cmd) {
+    const dia=s.dia,real=p.moldura53?.ritmo&&p.moldura53.ritmo!=='passos';
+    if(real&&cmd?.tipo==='tempo53'){
+      exigir(!s.final&&formato(cmd,['tipo','minutos'])&&[5,60].includes(cmd.minutos),'Intervalo de tempo inválido.');
+      const antes=s.passos50;
+      s.passos50=(antes+cmd.minutos/5)%288;
+      if(antes<192&&antes+cmd.minutos/5>=192){
+        s.dia++;s.colhidos=[];
+        if(s.vida50)s.vida50.estoque={};
+        if(p.blocos30){s.sinais30=[];blocos().evento(p,s,'amanhecer')}
+        return s.mensagem='Dia '+s.dia;
+      }
+      return '';
+    }
+    const mapaInicial=s.mapa,posInicial=s.pos;
+    const resultado=executar(p,s,cmd,real);
+    if(s.apoio53&&(mapaInicial!==s.mapa||posInicial!==s.pos))delete s.apoio53;
+    if(real&&dia!==s.dia)s.passos50=0;
+    return resultado;
+  }
+  function executar(p,s,cmd,real) {
     exigir(!s.final,'A viagem já terminou.');
     const m=mapa(p,s);
     if (cmd?.tipo==='passo') {
       exigir(formato(cmd,['tipo','i']) && livre(m,cmd.i)&&!especial(p,m).has(cmd.i) && vizinhos(m,s.pos,cmd.i),'Passo bloqueado.');
       s.pos=cmd.i;
-      if(p.ambiente50||p.vida50||p.rotinas50)s.passos50=(s.passos50||0)+1;
+      if(!real&&(p.ambiente50||p.vida50||p.rotinas50))s.passos50=(s.passos50||0)+1;
       if(p.rotinas50)api30('Rotinas50').passo(p,s,p.mapas.find(x=>x.id===s.mapa));
       if(!p.blocos30)return '';
       s.sinais30=[];
       const zona=p.fisica30?.[m.id]?.areas[s.pos];
       return [blocos().evento(p,s,'passo'),zona&&blocos().evento(p,s,'toque',zona)].filter(Boolean).join('\n');
+    }
+    if(cmd?.tipo==='mochila53'&&p.mochila53){
+      if(p.blocos30)s.sinais30=[];
+      return s.mensagem=api30('Mochila53').agir(p,s,cmd);
     }
     if(['rpg50','vida50','profundezas50'].includes(cmd?.tipo)){
       const o=obter(m,cmd.objeto),k={rpg50:'Rpg50',vida50:'Vida50',profundezas50:'Profundezas50'}[cmd.tipo];
@@ -389,6 +414,7 @@
       if(p.blocos30)s.sinais30=[];
       const resultado=api30(k).agir(p,s,cmd);
       if(dia!==s.dia&&p.blocos30)blocos().evento(p,s,'amanhecer');
+      if(cmd.acao==='ritmo'&&!resultado)return '';
       return s.mensagem=resultado||o.nome;
     }
     if(cmd?.tipo==='fisica'||cmd?.tipo==='interior'){
@@ -444,24 +470,42 @@
     exigir(v.bag&&typeof v.bag==='object'&&!Array.isArray(v.bag),'Mochila inválida.');
     const ids=new Set(p.vida50.itens.map(i=>i.id));
     for(const [id,n] of Object.entries(v.bag))exigir(ids.has(id)&&inteiro(n,0,999999),'Item ausente ou inválido · '+id);
+    (typeof module==='undefined'?FormatoVaalara:require('../formato')).seguro(v);
+    if(v.hour!==undefined)exigir(Number.isFinite(v.hour)&&v.hour>=0&&v.hour<24,'Hora de origem inválida.');
     const {version,scene,x,y,day,gold,level,xp,hp,mana,bag}=v;
-    return {tipo:'origem51',dados:{version,scene,x,y,day,gold,level,xp,hp,mana,bag:{...bag}}};
+    return {tipo:'origem51',dados:{version,scene,x,y,day,...(v.hour!==undefined?{hour:v.hour}:{}),gold,level,xp,hp,mana,bag:{...bag},...(v.adv?{adv:structuredClone(v.adv)}:{}),...(p.mochila53?api30('Mochila53').extrair(p,v):{}),...api30('LegadoVida52').extrair(p,v),...api30('LegadoRpg52').extrair(p,v)}};
   }
   function migrar51(p,s,origem){
     const v=origem51(p,origem).dados,m=p.mapas.find(m=>m.id===v.scene),z=s.rpg50,cl=p.rpg50.classes[0];
+    if(v.hour!==undefined)s.passos50=(Math.floor(v.hour*12+1e-8)+192)%288;
     s.dia=v.day;s.moedas=v.gold;s.mapa=v.scene;if(!s.rotas.includes(v.scene))s.rotas.push(v.scene);
     z.nivel=v.level;z.vida=Math.min(cl.vida+4*(z.nivel-1),v.hp);z.mana=Math.min(cl.mana+2*(z.nivel-1),v.mana);
     s.vida50.xp=v.xp;s.vida50.bolsa=v.bag;
+    api30('LegadoVida52').aplicar(p,s,v);
+    api30('LegadoRpg52').aplicar(p,s,v);
+    if(p.mochila53)api30('Mochila53').aplicar(p,s,v);
+    api30('Expedicao52').aplicar(p,s,v);
     const base=m.id===p.inicio.mapa?p.inicio.i:entrada(p,m);
-    const dist=i=>(i%m.w-(m.w-1)*v.x)**2+(Math.floor(i/m.w)-(m.h-1)*v.y)**2;
+    // A planta mede o mapa inteiro em pixels. A última célula começa antes da borda direita.
+    const x=(m.w-(m.planta53?0:1))*v.x,y=(m.h-(m.planta53?0:1))*v.y;
+    const dist=i=>(i%m.w-x)**2+(Math.floor(i/m.w)-y)**2;
+    if(s.profundezas50?.nivel){
+      const porta=m.objetos.find(o=>o.id===p.profundezas50.portal);
+      const passos=caminho(p,{...s,pos:base},porta.i);
+      exigir(passos,'Caverna sem passagem no mapa.');
+      s.pos=passos.at(-1)??base;return;
+    }
     s.pos=buscar(p,m,base).list.reduce((a,b)=>dist(a)<=dist(b)?a:b,base);
+    if(m.planta53&&Math.round(x)===s.pos%m.w&&Math.round(y)===Math.floor(s.pos/m.w))
+      s.apoio53={x:x*m.planta53.passo,y:y*m.planta53.passo};
   }
   function retomar(p,log) {
     exigir(Array.isArray(log),'Diário de viagem inválido.');
     const s=iniciar(p);
     for (const [i,cmd] of log.entries()){
         if(i===0&&cmd?.tipo==='origem51')migrar51(p,s,cmd.dados);
-        else agir(p,s,cmd);
+        // O estado de replay ainda é privado. Qualquer falha descarta a reconstrução inteira.
+        else processar(p,s,cmd);
       }
     return s;
   }

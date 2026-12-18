@@ -145,6 +145,7 @@ if(process.env.CINDAR50_JSON)test('Entrega · trajetos reais e 69 missões do pr
    for(let j=0;j<160;j++){
      const hora=(8+Math.floor(s.passos50/12))%24;
      if(inicio<=fim?hora>=inicio&&hora<fim:hora>=inicio||hora<fim)return;
+     if(require('./moldura53').intervalo(p,s)){fazer({tipo:'tempo53',minutos:60});continue}
      assert.ok(Number.isInteger(b));
      fazer({tipo:'passo',i:b});fazer({tipo:'passo',i:a});
    }
@@ -159,24 +160,48 @@ if(process.env.CINDAR50_JSON)test('Entrega · trajetos reais e 69 missões do pr
  };
  const passar=()=>acao('carta','Descansar');
  const caverna=(acao,i)=>fazer({tipo:'profundezas50',objeto:'entrada',acao,...(i===undefined?{}:{i})});
+ function vencer(e){
+   const r=s.profundezas50,a=p.profundezas50.batalha53,base=r.nivel;
+   assert.ok(a,'Ative a batalha no projeto exportado.');
+   for(let i=0;e.hp&&i<6000;i++){
+     assert.equal(r.nivel,base,'Derrota no andar '+base);
+     const b=r.luta;
+     if(!b){caverna('atacar',e.i);continue}
+     if(b.alvo&&b.proximo-b.agora<=a.janela){
+       if(b.guarda<b.proximo||!b.guarda)caverna('guarda');
+       caverna('ritmo',b.proximo-b.agora);continue;
+     }
+     if(b.agora>=b.pronto){
+       if(b.vigor>=a.custo+a.extra){caverna('atacar',e.i);continue}
+       if(b.mana>=a.mana){caverna('projetil',e.i);continue}
+     }
+     const proximo=Math.min(900,b.alvo?b.proximo-b.agora-100:900,b.pronto>b.agora?b.pronto-b.agora:900);
+     caverna('ritmo',Math.max(1,proximo));
+   }
+   assert.equal(e.hp,0,'Encontro pendente · '+e.tipo);
+ }
  const alvos=a.tarefas.filter(t=>t.tipo==='Defeat');
  ir('entrada');caverna('entrar');
- for(let n=1;n<=40;n++){
+ for(let n=1;n<=101;n++){
    const r=s.profundezas50,q=r.visitas[n];
    for(const e of q.inimigos){
-     if(!(q.chefe&&e===q.inimigos[0]&&n<40)&&!alvos.some(t=>C.progresso(a,s,v,t)<t.quantidade&&a.desafios.some(d=>d.tarefa===t.id&&d.origem.split(',').includes(e.tipo))))continue;
-     const inimigo=a.inimigos.find(i=>i.id===e.tipo);
-     const dano=(Math.ceil(e.hp/Math.max(1,p.profundezas50.ataque-inimigo.defesa))-1)*inimigo.dano;
-     if(dano>=r.vida){
-       caverna('sair');caverna('entrar');
-       for(let j=1;j<n;j++)caverna('descer');
-     }
-     assert.ok(dano<r.vida,'Andar '+n+' requer '+dano+' de vida, restam '+r.vida);
-     while(e.hp>0)caverna('atacar',e.i);
+     if(!((e.chefe||q.chefe&&e===q.inimigos[0]))&&!alvos.some(t=>C.progresso(a,s,v,t)<t.quantidade&&a.desafios.some(d=>d.tarefa===t.id&&d.origem.split(',').includes(e.tipo))))continue;
+     vencer(e);
    }
-   if(n<40)caverna('descer');
+   if(n<101)caverna('descer');
  }
  caverna('sair');
+ assert.equal(s.profundezas50.chefes,15);
+ const torneio=p.profundezas50.torneio52;
+ if(torneio){
+   const objetivo=a.tarefas.find(t=>t.id==='sq_eiran_2');
+   for(let ano=0;ano<5&&C.progresso(a,s,v,objetivo)<objetivo.quantidade;ano++){
+     do{passar()}while((s.dia-1)%112+1!==torneio.dia);
+     ir(torneio.sede);
+     do{fazer({tipo:'profundezas50',objeto:torneio.sede,acao:'duelar'})}while(v.duelo52.etapa<torneio.ondas.length);
+   }
+   assert.ok(C.progresso(a,s,v,objetivo)>=objetivo.quantidade);
+ }
  const buscar=cumprir({a,s,acao,passar,nome});
  assert.deepEqual(M.retomar(p,JSON.parse(JSON.stringify(log))),s);
  console.log(log.length+' comandos, '+s.dia+' dias, '+s.profundezas50.abates+' abates, '+s.vida50.concluidas.length+' tarefas e replay idêntico.');
@@ -184,14 +209,8 @@ if(process.env.CINDAR50_JSON)test('Entrega · trajetos reais e 69 missões do pr
  const r=s.profundezas50;
  for(let n=1;n<=101;n++){
    const q=r.visitas[n];
-   if(q.chefe&&q.inimigos[0].hp>0){
-     const e=q.inimigos[0],inimigo=a.inimigos.find(i=>i.id===e.tipo);
-     const dano=(Math.ceil(e.hp/Math.max(1,p.profundezas50.ataque-inimigo.defesa))-1)*inimigo.dano;
-     if(dano>=r.vida){
-       caverna('sair');caverna('entrar');for(let j=1;j<n;j++)caverna('descer');
-     }
-     assert.ok(dano<r.vida,'Andar '+n+' requer '+dano+' de vida, restam '+r.vida);
-     while(e.hp>0)caverna('atacar',e.i);
+   for(const e of q.inimigos.filter((e,i)=>e.hp>0&&(e.chefe||!i&&q.chefe))){
+     vencer(e);
    }
    if(n<101)caverna('descer');
  }

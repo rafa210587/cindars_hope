@@ -6,7 +6,10 @@
  function gesto(id){animacao={id,ate:performance.now()/1000+.65}}
  function personalizado(ctx,id,x,y,t,dir,s,mov){
    const nome=s?.visuais30?.[id];
-   if(projeto.imagens50&&Imagens50.mundo(ctx,projeto,id,x,y,t,dir,mov))return true;
+   if(projeto.imagens50){
+     const altura=projeto.mapas?.find(m=>m.id===s?.mapa)?.planta53?.altura;
+     if(Imagens50.mundo(ctx,projeto,id,x,y,t,dir,mov,altura&&Math.round(altura*1.45)))return true;
+   }
    if(!projeto.artes30)return false;
    if(nome&&Artes30.sprite(ctx,projeto,nome,x,y,t,3))return true;
    const acao=animacao?.ate>t&&(id===animacao.id||id==='player');
@@ -38,6 +41,11 @@
    return s?s.h*r.escala:o.tipo==='pessoa'?64:P.altura?.(o)||85;
  };
  function camera(m,w,h,zoom=1,foco,ui){
+   if(m.frontal51&&m.planta53){
+     const margem=projeto.moldura53&&foco&&h>400?116:0;
+     const r=Planta53.camera(m,w,h-margem,foco,zoom/(ui?.zoom||1));
+     if(margem)r.y+=62;return r;
+   }
    const sy=ui?.projecao??1;h/=sy;
    const r=medidas(m),portrait=h>w;
    const livreH=h-(portrait?225:h>540?112:62);
@@ -52,7 +60,7 @@
  }
  function celula(m,cam,x,y){
    if(m.frontal51){
-     const col=Math.round((x-cam.x)/cam.k/64),lin=Math.round((y-cam.y)/cam.k/(cam.sy||1)/52);
+     const col=Math.round((x-cam.x)/cam.k/(m.planta53?.passo||64)),lin=Math.round((y-cam.y)/cam.k/(cam.sy||1)/(m.planta53?.passo||52));
      return col>=0&&col<m.w&&lin>=0&&lin<m.h?lin*m.w+col:-1;
    }
    const a=(x-cam.x)/cam.k/92,b=(y-cam.y)/cam.k/(cam.sy||1)/48;
@@ -60,6 +68,7 @@
    return col>=0&&col<m.w&&lin>=0&&lin<m.h?lin*m.w+col:-1;
  }
  function marcar(ctx,x,y,cor,m){
+   if(m.planta53){const l=m.planta53.passo;ctx.fillStyle=cor+'77';ctx.fillRect(x-l/2,y-l/2,l,l);return}
    if(m.frontal51){ctx.fillStyle=cor+'55';ctx.fillRect(x-32,y-26,64,52);ctx.strokeStyle=cor;ctx.strokeRect(x-31,y-25,62,50);return}
    ctx.beginPath();ctx.moveTo(x,y-23);ctx.lineTo(x+44,y);ctx.lineTo(x,y+23);ctx.lineTo(x-44,y);ctx.closePath();
    ctx.fillStyle=cor+'55';ctx.fill();ctx.strokeStyle=cor;ctx.lineWidth=2;ctx.stroke();
@@ -74,28 +83,46 @@
  function desenhar(ctx,m,cam,t,{s,heroi,alvo,foco,hover=-1,mov=false,dir,trilha=[],perfil=1,cor,medidas,elenco}={}){
    const {x,y,k,sy=1}=cam;
    ctx.save();ctx.translate(x,y);ctx.scale(k,k*sy);ctx.imageSmoothingEnabled=false;
-   P.solo(ctx,projeto?.mapas?.find(q=>q.id===m.id)||m,t,projeto?.fisica30?.[m.id]?.chao==='vale');
-   if(projeto?.ambiente50)Ambiente50.fundo(ctx,projeto,m,s,t);
-   if(projeto.fisica30)Fisica30.pintar(ctx,projeto,m,t,!s);
+   const local=m.frontal51&&m.planta53;
+   const coberto=m.frontal51&&projeto.chao53&&Chao53.desenhar(ctx,projeto,m,t,Math.floor(((s?.dia||1)-1)/28)%4);
+   if(local&&!coberto){
+     const d=local.passo;ctx.fillStyle='#648848';ctx.fillRect(0,0,m.w*d,m.h*d);
+     ctx.fillStyle='#364036';for(let i=0;i<m.piso.length;i++)if('#~'.includes(m.piso[i]))ctx.fillRect(i%m.w*d-d/2,Math.floor(i/m.w)*d-d/2,d,d);
+   }else if(!coberto)P.solo(ctx,projeto?.mapas?.find(q=>q.id===m.id)||m,t,projeto?.fisica30?.[m.id]?.chao==='vale');
+   if(!coberto&&projeto?.ambiente50)Ambiente50.fundo(ctx,projeto,m,s,t);
+   if(!local&&projeto.fisica30)Fisica30.pintar(ctx,projeto,m,t,!s);
    if(hover>=0&&m.piso[hover]!=='~')marcar(ctx,...P.pos(m,hover),'#fff7bd',m);
    for(const i of trilha){const [a,b]=P.pos(m,i);ctx.fillStyle='#fff4b2';ctx.beginPath();ctx.arc(a,b,4,0,Math.PI*2);ctx.fill();}
    const fila=m.objetos.map(o=>({o,xy:P.pos(m,o.i)}));
-   if(projeto.atlas50)for(const extra of Atlas50.extras(projeto,m))fila.push({extra,xy:[extra.x,extra.y]});
+   if(m.frontal51&&projeto.pecas53?.[m.id])for(const item of Pecas53.extras(projeto,m))fila.push({item,xy:[item.x,item.z??item.y]});
+   if(!local?.camada&&projeto.atlas50)for(const extra of Atlas50.extras(projeto,m))fila.push({extra,xy:[extra.x,extra.y]});
+   if(m.frontal51&&projeto.cultivo53?.mapa===m.id)fila.push({cultivo:true,xy:[0,-1]});
    if(heroi)fila.push({xy:heroi});
    fila.sort((a,b)=>a.xy[1]-b.xy[1]);
    const hits=[];
-   for(const {o,extra,xy:[a,b]} of fila){
+   for(const {o,extra,item,cultivo,xy:[a,b]} of fila){
+     if(cultivo){Cultivo53.desenhar(ctx,projeto,m,s,t);continue}
+     if(item){
+       ctx.save();
+       if(heroi&&b>heroi[1]&&b-heroi[1]<70&&Math.abs(a-heroi[0])<26)ctx.globalAlpha=.5;
+       Pecas53.desenhar(ctx,projeto,item,t);ctx.restore();continue;
+     }
+     if(o&&local?.camada&&o.tipo!=='pessoa'){
+       if(!s||o.id===foco)marcar(ctx,a,b,'#fff0aa',m);
+       if(o.tipo!=='arvore')hits.push({o,x:x+a*k,y:y+b*k*sy,h:(projeto.casas30?.[o.id]?40:20)*k*sy,r:Math.max(12,13*k)});
+       continue;
+     }
      if(extra){
        ctx.save();if(heroi&&Math.abs(a-heroi[0])<42&&b>heroi[1]&&b-heroi[1]<108)ctx.globalAlpha=.42;
        extra.desenhar(ctx);ctx.restore();continue;
      }
-     if(!o){if(!personalizado(ctx,'player',a,b,t,dir,s,mov))pessoa(ctx,a,b,0,t,mov,dir,62,cor,medidas?.player,elenco?.player,{id:'player',evento:foco?'foco':undefined});continue;}
+     if(!o){if(!personalizado(ctx,'player',a,b,t,dir,s||(local?{mapa:m.id}:s),mov))pessoa(ctx,a,b,0,t,mov,dir,local?.altura||62,cor,medidas?.player,elenco?.player,{id:'player',evento:foco?'foco':undefined});continue;}
      const secou=s?.colhidos.includes(o.id);
-     const h=alt(o),perto=heroi&&b>heroi[1]&&b-heroi[1]<h+20&&Math.abs(a-heroi[0])<(o.tipo==='pessoa'?24:48);
+     const h=local&&o.tipo==='pessoa'?local.altura:alt(o),perto=heroi&&b>heroi[1]&&b-heroi[1]<h+20&&Math.abs(a-heroi[0])<(o.tipo==='pessoa'?24:48);
      ctx.save();
      if(perto)ctx.globalAlpha=.47;
      if(o.id===foco)marcar(ctx,a,b,'#ffffc0',m);
-     const feito=projeto.atlas50&&Atlas50.desenhar(ctx,projeto,o.id,a,b)|| (projeto.casas30?.[o.id]?Casas30.desenhar(ctx,projeto,o.id,a,b,t):personalizado(ctx,o.id,a,b,t,'downleft',s,false));
+     const feito=projeto.atlas50&&Atlas50.desenhar(ctx,projeto,o.id,a,b)|| (projeto.casas30?.[o.id]?Casas30.desenhar(ctx,projeto,o.id,a,b,t):personalizado(ctx,o.id,a,b,t,'downleft',s||(local?{mapa:m.id}:s),false));
      if(feito){/* A camada própria já foi desenhada. */}
      else if(o.tipo==='peca'&&!projeto.mundo20?.pecas[o.id]){
        ctx.fillStyle='#162f42';ctx.fillRect(a-5,b-30,10,32);ctx.fillRect(a-18,b-42,36,21);
@@ -113,7 +140,7 @@
    }
    if(projeto?.ambiente50)Ambiente50.frente(ctx,projeto,m,s,t);
    ctx.restore();
-   P.atmosfera?.(ctx,m,t);
+   if(!local)P.atmosfera?.(ctx,m,t);
    const hi=hits.find(a=>a.o.id===alvo);
    if(hi)apontar(ctx,hi.x,hi.y-hi.h-17,t,Math.max(.78,Math.min(k,1.2)));
    return hits;

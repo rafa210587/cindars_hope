@@ -11,11 +11,11 @@ module.exports=async({pagina,jogo,evaluate,click,foto,until,c,errors},modo)=>{
    assert.ok(++secoes<100);
    const [i,k]=await evaluate("(()=>{const i=+document.querySelector('#aula51').dataset.passo;return [i,document.querySelector('input[type=file][style*=outline]')?.id]})()");
    if(k){
-     const g=({caderno51:'Tabelas',retratos50:'retratos',folhas50:'folhas',paginas50:'atlas'})[k];
+     const g=({fundos53:'Fundos',andares52:'Andares',criaturas52:'criaturas',caderno51:'Tabelas',retratos50:'retratos',folhas50:'folhas',paginas50:'atlas'})[k];
      const dir=path.join(pasta,'Materiais',g),files=fs.readdirSync(dir).map(n=>path.join(dir,n));
      const {root}=await c('DOM.getDocument'),{nodeId}=await c('DOM.querySelector',{nodeId:root.nodeId,selector:'#'+k});
      await c('DOM.setFileInputFiles',{nodeId,files});
-     await until(g==='Tabelas'?"!document.querySelector('#aplicar51').disabled":g==='atlas'?"Number(document.querySelector('#paginas-prontas50').textContent)==="+files.length:"Number(document.querySelector('#imagens-prontas50').dataset."+g+")==="+files.length);
+     await until(g==='Fundos'?"Number(document.querySelector('#total-fundos53')?.textContent)==="+files.length:g==='Andares'?"Number(document.querySelector('#total52')?.textContent)==="+files.length:g==='Tabelas'?"!document.querySelector('#aplicar51').disabled":g==='atlas'?"Number(document.querySelector('#paginas-prontas50').textContent)==="+files.length:"Number(document.querySelector('#imagens-prontas50').dataset."+g+")==="+files.length);
    }
    if(secoes===4)await foto('51-guia-'+id);
    await click('#trecho51');await until("!document.querySelector('#trecho51').disabled||document.querySelector('#aula51').dataset.fim==='true'");

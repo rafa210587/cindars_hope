@@ -43,7 +43,7 @@
    if(!a||a.disabled)throw Error('Controle indisponível. Confira a etapa anterior.');
    if(v?.grupo){
      const n=v.quantidade;
-     const ok=q==='#caderno51'?document.getElementById('resumo51')?.textContent===n+' tabelas':q==='#paginas50'?+document.getElementById('paginas-prontas50')?.textContent===n:+document.getElementById('imagens-prontas50')?.dataset[v.grupo]===n;
+     const ok=q==='#fundos53'?+document.getElementById('total-fundos53')?.textContent===n:q==='#andares52'?+document.getElementById('total52')?.textContent===n:q==='#caderno51'?document.getElementById('resumo51')?.textContent===n+' tabelas':q==='#paginas50'?+document.getElementById('paginas-prontas50')?.textContent===n:+document.getElementById('imagens-prontas50')?.dataset[v.grupo]===n;
      if(!ok)throw Error('Aguardando '+n+' arquivos de '+v.grupo+'.');
      return;
    }

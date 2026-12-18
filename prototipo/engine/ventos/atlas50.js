@@ -304,6 +304,6 @@
    el(F,'span','Recortes ativos · ');el(F,'output',String(d.recortes.length)).id='recortes-prontos50';
    return tick;
  }
- const api={criar,ler,validar,editar,desenhar,extras,altura,imagem,camadas,posicionar,recortar};
+ const api={pagina:(p,k)=>p.atlas50&&carregar(indice(p.atlas50),k),criar,ler,validar,editar,desenhar,extras,altura,imagem,camadas,posicionar,recortar};
  if(typeof module!=='undefined')module.exports=api;else globalThis.Atlas50=api;
 })();
