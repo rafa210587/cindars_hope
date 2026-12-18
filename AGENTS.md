@@ -146,6 +146,8 @@ As invariantes acima continuam vinculantes. Leia apenas skills/rules/referencias
 Skills e commands: .agents/skills/<id>/SKILL.md; agentes: .codex/agents/<id>.toml;
 rules: .codex/rules/. Fontes canonicas: .claude/. Referencias das skills sao copiadas recursivamente.
 Tarefa pequena e seu teste podem ficar com o implementador. Delegue fatias independentes ou por risco.
+When delegation is authorized, explicitly set fork_turns="none" for independent work unless essential history cannot transfer.
+Share paths, ranges and acceptance criteria. Assign one runner per integrated scenario. Preserve independent review and all gates.
 Revisores sao read-only; unity-validator escreve apenas evidencia e executa runners, sem corrigir runtime.
 Modelos seguem a configuracao do provedor/usuario; reasoning effort nao equivale a modelo barato.
 Hooks .codex/hooks.json reutilizam .claude/hooks/. Consulte tools/codex/README.md quando necessario.

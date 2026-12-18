@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timezone
 from collections import Counter, defaultdict
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -96,6 +97,31 @@ def local_turn(turn, origin, tasks, parents, by_origin):
     return None
 
 
+def review_action(payload):
+    """Read only the final approval envelope. No command or digest leaves collect()."""
+    if payload.get("role") != "user":
+        return None
+    blocks = payload.get("content")
+    if not isinstance(blocks, list):
+        return None
+    for i in reversed(range(len(blocks)-2)):
+        try:
+            if (blocks[i]["text"].strip() != "Planned action JSON:" or
+                    blocks[i+2]["text"].strip() != ">>> APPROVAL REQUEST END"):
+                continue
+            action = json.loads(blocks[i+1]["text"])
+            argv = action.get("command")
+            if not isinstance(argv, list) or not argv or not all(isinstance(a, str) for a in argv):
+                return None
+            cmd = argv[-1].lower().replace("\\", "/")
+            family = ("browser" if re.search(r"\bnavegador\.cjs\b", cmd) else
+                      "node" if re.search(r"\bnode(?:\.exe)?\b", cmd) else "other_shell")
+            return family, hashlib.sha256(json.dumps(action, sort_keys=True).encode()).digest()
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+    return None
+
+
 def collect(folder, thread, project):
     if not re.fullmatch(r"[a-fA-F0-9-]{32,36}", thread):
         raise ValueError("Set CODEX_THREAD_ID or supply --thread UUID")
@@ -108,6 +134,10 @@ def collect(folder, thread, project):
     parents = {}
     pending = defaultdict(Counter)
     initial = {}
+    actions = {}
+    pauses = {}
+    previous = {}
+    compacted = Counter()
     groups = defaultdict(lambda: defaultdict(Counter))
     workers = defaultdict(lambda: defaultdict(Counter))
     seen = set()
@@ -129,7 +159,22 @@ def collect(folder, thread, project):
                 elif meta.get("session_id") != thread:
                     continue
                 owner = meta["id"]
+                guardian = meta.get("source") == {"subagent": {"other": "guardian"}}
+                active = None
                 for line in stream:
+                    if guardian and b'Planned action JSON:' in line and active:
+                        try:
+                            action = review_action(json.loads(line)["payload"])
+                            if action:
+                                actions[owner, active] = action
+                        except (ValueError, KeyError, TypeError, AttributeError):
+                            pass
+                    if path == root and active and b'"compacted"' in line[:120]:
+                        try:
+                            if json.loads(line).get("type") == "compacted":
+                                compacted[active] += 1
+                        except (ValueError, AttributeError):
+                            pass
                     if (b'token_usage_record' not in line and b'task_started' not in line
                             and (path != root or not any(k in line for k in
                                  (b'task_complete', b'turn_aborted')))):
@@ -139,6 +184,7 @@ def collect(folder, thread, project):
                         p = obj["payload"]
                         if obj["type"] == "event_msg" and p.get("type") == "task_started":
                             local = p["turn_id"]
+                            active = local
                             attribution = p.get("turn_attribution") or {}
                             if attribution.get("parent_turn_id"):
                                 parents[local] = attribution["parent_turn_id"]
@@ -171,6 +217,16 @@ def collect(folder, thread, project):
                                  else "main" if owner == thread else "agent")
                         values["responses"] = 1
                         bucket = (owner, p["turn_id"], origin, group)
+                        if group == "agent":
+                            try:
+                                stamp = datetime.fromisoformat(obj["timestamp"].replace("Z", "+00:00"))
+                                if bucket not in initial and owner in previous:
+                                    gap = int((stamp-previous[owner]).total_seconds())
+                                    if gap >= 0:
+                                        pauses[bucket] = gap
+                                previous[owner] = stamp
+                            except (KeyError, ValueError, TypeError, AttributeError, OverflowError):
+                                pass
                         pending[bucket].update(values)
                         initial.setdefault(bucket, values["input_tokens"] - values["cached_input_tokens"])
                     except (ValueError, KeyError, TypeError, AttributeError):
@@ -185,6 +241,8 @@ def collect(folder, thread, project):
     for local, origin in origins.items():
         by_origin[origin].add(local)
     # Resolve only after reading every file. Review logs can precede their parent agent.
+    reviews = defaultdict(Counter)
+    checked = defaultdict(set)
     for (owner, local, origin, group), values in pending.items():
         turn = local_turn(local, origin, tasks, parents, by_origin)
         if turn is None or origins[turn] != origin:
@@ -196,6 +254,17 @@ def collect(folder, thread, project):
             worker.update(values)
             worker["first_uncached"] += initial[owner, local, origin, group]
             worker["turns"] += 1
+            bucket = (owner, local, origin, group)
+            if group == "agent":
+                worker["peak_first_uncached"] = max(worker["peak_first_uncached"], initial[bucket])
+                if bucket in pauses:
+                    worker["max_gap_seconds"] = max(worker["max_gap_seconds"], pauses[bucket])
+            elif (owner, local) in actions:
+                family, digest = actions[owner, local]
+                reviews[turn][family] += 1
+                if digest in checked[turn]:
+                    reviews[turn]["repeated_requests"] += 1
+                checked[turn].add(digest)
     for key in totals:
         if totals[key] != reported[key]:
             warnings["turn_mismatch"] += 1
@@ -205,10 +274,13 @@ def collect(folder, thread, project):
         if not parts["main"]:
             warnings["missing_main_usage"] += 1
         breakdown = [dict(group=kind, thread=owner, turns=values["turns"],
-                          first_uncached=values["first_uncached"], **summarize(values))
+                          first_uncached=values["first_uncached"], **summarize(values),
+                          **({k: values[k] for k in ("peak_first_uncached", "max_gap_seconds")
+                              if k in values}))
                      for (kind, owner), values in workers[turn].items()]
         breakdown.sort(key=lambda d: d["uncached"] + d["output"], reverse=True)
         rows.append(dict(turn=turn, root_turn_id=origins[turn], state=state,
+                         main_compactions=compacted[turn], review_requests=dict(reviews[turn]),
                          workers=breakdown, main=summarize(parts["main"]),
                          agent=summarize(parts["agent"]), review=summarize(parts["review"]),
                          work=summarize(parts["main"] + parts["agent"])))

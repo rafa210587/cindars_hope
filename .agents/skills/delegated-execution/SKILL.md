@@ -24,11 +24,16 @@ Delegated implementation, tooling, docs, asset wiring or bugfix work.
 
 ## Procedure
 
-1. Reuse the same executor for follow-up on its slice when available. For independent work
-   default to `fork_turns="none"` when supported. Pass the objective, applicable user constraints,
-   ownership, acceptance criteria, gates and paths to current inputs, including visual references.
-   Inherit history if essential decisions or evidence cannot be transferred reliably.
-   Keep independent reviews separate from implementation. Do not require a build at every step.
+1. For authorized independent work explicitly set `fork_turns="none"` when supported.
+   Omitting the option can copy the full thread. Send the goal, user constraints, ownership,
+   acceptance criteria, open gates and paths to current inputs including approved visuals.
+   Transfer decisions and relevant ranges instead of pasting logs. Inherit history when
+   essential evidence cannot transfer reliably. Keep the configured model and effort.
+   Continue with the active owner for dependent fixes. After a long pause, start isolated
+   for a self-contained slice and verify the current diff before editing.
+   Assign one owner per integrated browser scenario, build or test suite. Workers run
+   their focused checks and flag integration needs. Independent reviewers inspect the
+   artifacts themselves and rerun when required or when evidence is insufficient.
 2. Require created/edited files, commands, exit codes, log/XML paths and omissions.
 3. Check artifacts and the diff, including small requirements and removals.
 4. Inspect evidence: inputs, tool/configuration, result and executed cases.

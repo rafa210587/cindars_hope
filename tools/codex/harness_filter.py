@@ -139,13 +139,47 @@ def log(text):
             [f"{i+1}: {lines[i]}{groups.get(i, '')}" for i in sorted(selected)], False)
 
 
+def ranges(text, spans):
+    """One snapshot, one-based inclusive ranges in source order, no hidden truncation."""
+    lines = text.split("\n")
+    if lines[-1] == "":
+        lines.pop()
+    selected = []
+    requested = 0
+    for span in spans:
+        if not re.fullmatch(r"[1-9][0-9]*-[1-9][0-9]*", span):
+            raise ValueError("expected START-END")
+        start, end = map(int, span.split("-"))
+        if not start <= end <= len(lines):
+            raise ValueError(f"invalid range {span} for {len(lines)} lines")
+        requested += end-start+1
+        selected.append((start, end))
+    if not selected:
+        raise ValueError("supply at least one range")
+    details = []
+    last = 0
+    for start, end in sorted(selected):
+        for i in range(max(last+1, start), end+1):
+            details.append(f"{i}: {lines[i-1]}")
+        last = max(last, end)
+    return dict(lines=len(lines), omitted=len(lines)-len(details),
+                overlaps=requested-len(details)), details, False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = {"tap": tap, "unity": unity, "diff": diff, "log": log}
-    parser.add_argument("mode", choices=modes)
+    parser.add_argument("mode", choices=[*modes, "ranges"])
     parser.add_argument("file", type=Path)
+    parser.add_argument("spans", nargs="*")
     parser.add_argument("--exit-code", type=int, help="Original process result")
     args = parser.parse_args()
+    if args.mode == "ranges":
+        if args.exit_code is not None:
+            parser.error("ranges is for source inspection only")
+        modes["ranges"] = lambda text: ranges(text, args.spans)
+    elif args.spans:
+        parser.error("line ranges require ranges mode")
     print(f"source={args.file} runner={args.exit_code} view={args.mode}")
     try:
         text = args.file.read_text(encoding="utf-8-sig")

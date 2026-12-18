@@ -80,6 +80,14 @@ e o disparo pelo aplicativo precisam de evidência própria.
 
 ### Filtrar saídas
 
+Para inspecionar trechos sobrepostos de um arquivo UTF-8 em uma única leitura,
+use `python -B tools/codex/harness_filter.py ranges CLAUDE.md 10-20 18-25`.
+Os intervalos incluem as duas pontas e começam em 1. A ferramenta imprime as
+linhas em ordem, com numeração, inclusive as vazias. `overlaps` conta repetições
+evitadas e `omitted` conta linhas fora dos intervalos. Um intervalo inválido
+retorna código 2. Amplie a leitura quando faltar contexto. Esse modo é manual,
+destinado à inspeção de código, sem substituir instruções completas ou validações.
+
 Guarde o código de saída imediatamente após o processo original. Exemplo em PowerShell 7
 com uma saída nova e exclusiva para a execução corrente.
 
@@ -126,6 +134,25 @@ Em cada linha de agente ou revisão, `turns` conta os turnos locais desse execut
 `first_uncached` soma a entrada sem cache da primeira resposta registrada em cada
 um deles. Esse valor já faz parte de `uncached`. Uma retomada com muito histórico
 pode aumentar essa parcela. Ela também inclui as instruções e a tarefa nova.
+
+O hook Stop registra automaticamente, por tarefa, as compactações explícitas da
+conversa principal em `main_compactions`. Para cada subagente, `peak_first_uncached`
+é o maior valor inicial entre seus turnos locais. Quando há horários suficientes,
+`max_gap_seconds` é a maior distância entre a última resposta do turno anterior
+e a primeira do turno seguinte do mesmo agente. Essa distância inclui tempo de
+execução. O pico e a maior pausa podem pertencer a turnos diferentes.
+
+`review_requests` conta pedidos de terminal reconhecíveis nas revisões automáticas
+por categoria aproximada (`browser`, `node`, `other_shell`). `repeated_requests`
+é o subconjunto de ações idênticas após a primeira na mesma tarefa, comparadas
+em memória. O relatório não grava argumentos ou hashes. Formatos desconhecidos
+e outras ferramentas continuam na contagem de tokens de revisão. Um pedido pode
+exigir várias respostas. Repetição não comprova desperdício ou aprovação.
+
+Antes de repetir um cenário, confira a versão dos arquivos e do navegador, as
+opções, o perfil, os artefatos e as verificações visuais. Combine quem executa o
+cenário integrado e quem examina a evidência. Preserve testes independentes,
+novas execuções após mudanças relevantes e as aprovações de cada ação.
 
 `--filters` agrega os arquivos locais em `Logs/harness/filters` de todas as sessões
 desde a ativação da telemetria. Os registros diários usam hora UTC e identificador

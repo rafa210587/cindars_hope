@@ -111,6 +111,17 @@ class FilterTests(unittest.TestCase):
         self.assertIn("error CS1001", "\n".join(lines))
 
 
+class ContextTests(unittest.TestCase):
+    def test_ranges_preserve_order_and_blank_lines(self):
+        counts, lines, failed = view.ranges("a\n\nc\nd\ne\nf\n", ["5-5", "2-3", "1-2", "1-1"])
+        self.assertEqual(lines, ["1: a", "2: ", "3: c", "5: e"])
+        self.assertEqual(counts, dict(lines=6, omitted=2, overlaps=2))
+        self.assertFalse(failed)
+        for spans in ([], ["1-2", "2-6"], ["2-1"], ["0-1"], ["1:2"]):
+            with self.assertRaises(ValueError):
+                view.ranges("a\nb\n", spans)
+
+
 class UsageTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -167,6 +178,56 @@ class UsageTests(unittest.TestCase):
         self.assertEqual(result["warnings"], dict(invalid_records=1, turn_mismatch=1, missing_main_usage=1))
         with self.assertRaises(ValueError):
             collect(self.root, self.thread, self.day)
+
+    def test_review_repeats_are_local_and_never_export_action_text(self):
+        events = []
+        for turn in ("one", "two"):
+            events.extend([self.event(turn), dict(type="compacted", payload={}),
+                           self.record(self.thread, turn)])
+        self.write(self.thread, events)
+        reviews = []
+        for idx, (parent, directory) in enumerate([("one","a"), ("one","a"), ("one","b"),
+                                                   ("two","a"), ("two",None)]):
+            local = str(idx)
+            start = self.event(local)
+            start["payload"]["turn_attribution"] = dict(parent_turn_id=parent)
+            record = self.record("review", local, "codex-auto-review")
+            record["payload"]["root_turn_id"] = parent
+            action = dict(command=["pwsh", "node PRIVATE/navegador.cjs"], cwd=directory)
+            blocks = ["Planned action JSON:", json.dumps(action) if directory else "{",
+                      ">>> APPROVAL REQUEST END\n"]
+            message = dict(type="response_item", payload=dict(type="message", role="user",
+                           content=[dict(text=t) for t in blocks]))
+            reviews.extend([start, message, record, record])
+        path = self.write("review", reviews)
+        lines = path.read_text().splitlines()
+        meta = json.loads(lines[0])
+        meta["payload"]["source"] = dict(subagent=dict(other="guardian"))
+        path.write_text("\n".join([json.dumps(meta), *lines[1:]]))
+        result = collect(self.root, self.thread, self.root)
+        self.assertFalse(result["warnings"])
+        self.assertNotIn("PRIVATE", json.dumps(result))
+        first, last = result["tasks"]
+        self.assertEqual(first["main_compactions"], 1)
+        self.assertEqual(first["review_requests"], dict(browser=3, repeated_requests=1))
+        self.assertEqual(last["review_requests"], dict(browser=1))
+        self.assertEqual(last["review"]["responses"], 2)
+
+    def test_worker_gap_counts_only_own_responses(self):
+        self.write(self.thread, [self.event("one"), self.record(self.thread,"one")])
+        rows = []
+        for local, hour in (("x", 1), ("y", 13)):
+            start = self.event(local)
+            start["payload"]["turn_attribution"] = dict(parent_turn_id="one")
+            record = self.record("worker", local)
+            record["timestamp"] = f"2026-12-17T{hour:02}:00:00Z"
+            record["payload"]["root_turn_id"] = "one"
+            rows.extend([start, record, record])
+        self.write("worker", rows)
+        worker, = collect(self.root, self.thread, self.root)["tasks"][0]["workers"]
+        self.assertEqual(worker["max_gap_seconds"], 43200)
+        self.assertEqual(worker["peak_first_uncached"], 20)
+        self.assertEqual(worker["uncached"], 40)
 
     def test_cross_session_origin_with_reused_worker_and_nested_review(self):
         def activity(owner, turn, parent, model="same"):

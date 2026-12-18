@@ -124,6 +124,7 @@ Use `.claude/skills/<name>/SKILL.md` when task matches:
 | `pixel-art-prompt-authoring` | Write English pixel-art prompts from approved direction and references; correct visual drift using the available pipeline |
 | `sprite-generation-pipeline` | OPERAR o pipeline de geração de sprites por IA (ComfyUI/SDXL local AMD): build de prompts, geração em lote resumível, pós (rembg+downscale), wiring no Unity; gerar/regenerar arte de inimigos/NPCs/props/player |
 | `chatgpt-web-sprite-gen` | Gerar sprites de MUNDO (peças modulares, props, tiles, vegetação, landmarks) pela web do ChatGPT via Chrome MCP, com ferramentas disponíveis; ângulo 3/4 top-down por componente e recuperação limitada em rate limit. Usar quando o local não dá conta de peça modular isolada |
+| `npc-rig-fidelity` | Check articulated NPC layers, silhouette and joint alignment against approved art across poses and equipment changes |
 | `npc-walk-animation` | Gerar, AUDITAR (frames realmente animam a passada) e wire folhas de caminhada 5x5 dos NPCs; prompt de keyframes, montagem de auditoria, e o sistema NpcWalkAnimator + slicer (Inicializar Projeto). Usar ao criar/regerar/auditar walk sheets ou ligar a folha ao NPC |
 | `pixel-art-direction` | Define visual direction, native scale and palette before generating art |
 | `aseprite-authoring` | Edit existing pixel art as layered Aseprite candidates through CLI/Lua while preserving source, animation and import contracts |
