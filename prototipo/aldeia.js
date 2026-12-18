@@ -803,6 +803,10 @@
     {id:'quest_tools_for_the_town',name:'Ferramentas para a Cidade',who:'Pip',requirements:'Venda uma colheita após aceitar',gold:30},
     {id:'quest_echo_from_the_cave',name:'Eco das Cavernas',who:'Maelor',requirements:'Explore o primeiro andar após aceitar',gold:60}
   ];
+  // Eco das Cavernas também se abre pelo vestígio de Maelor achado no primeiro andar.
+  const vestige=v=>!!v.flags?.maelorVestige;
+  const questOpen=(v,i)=>!i||v.quests[quests[i-1].id]?.done===true||quests[i].id==='quest_echo_from_the_cave'&&vestige(v);
+  const questStory=(v,q)=>q.id==='quest_echo_from_the_cave'&&vestige(v)?'Uma picareta gasta com o nome de Maelor estava no primeiro andar. Conte a ele e explore o andar.':q.requirements;
   function farmDate(day){
     const c=calendar({day});
     return c.day+' de '+c.season+' · Ano '+c.year;
@@ -985,8 +989,8 @@
     }
     quests.forEach((q,i)=>{
       if(!matches(q.id))return;
-      const st=v.quests[q.id],locked=i>0&&!v.quests[quests[i-1].id]?.done;
-      addEntry(q,st,'town','npc_'+q.who.toLowerCase(),q.requirements,civicObjectives(s,i,st),{gold:q.gold},locked);
+      const st=v.quests[q.id],locked=!questOpen(v,i);
+      addEntry(q,st,'town','npc_'+q.who.toLowerCase(),questStory(v,q),civicObjectives(s,i,st),{gold:q.gold},locked);
     });
     for(const q of personal){
       const st=v.chainLog[q.id];if(!st||!matches(q.id))continue;
@@ -1709,7 +1713,8 @@
       }
       const requests=requestsFor(chosen),q=requests.find(q=>!v.chainLog[q.id]?.done);
       if(q){
-        const st=v.chainLog[q.id],desc=describeChain(q)+(q.step===2?' · Prova de confiança':'');
+        const lesson=q.step===1&&globalThis.Grimorio?.masterEntry?.(chosen),lessonName=lesson&&s.adv?.ranks&&!Grimorio.rank(s.adv,lesson)?Grimorio.catalog[lesson]?.name:'';
+        const st=v.chainLog[q.id],desc=describeChain(q)+(q.step===2?' · Prova de confiança':'')+(lessonName?' · Ensina '+lessonName:'');
         const minFriend=q.id==='sq_pip_2'?1:q.friend;
         if(!st)opt(area+':request:'+q.id,'Pedido pessoal '+q.step+'/'+requests.length+' · '+p.name,desc,blocked||(friendLevel(v,chosen)<minFriend?'Nível de amizade necessário: '+minFriend:q.act&&(s.adv?.chapter||1)<=q.act?'Conclua o ato '+q.act+'.':''),()=>{
           v.chainLog[q.id]={n:0,kills:{...(s.adv?.kills||{})},done:false};return 'Pedido pessoal aceito · '+desc;
@@ -1722,7 +1727,11 @@
             if(['Collect','Deliver'].includes(q.kind))add(s.bag,deliveryItem(s,q),-q.qty);st.done=true;
             const {gold,xp}=personalRewards(q);
             s.gold+=gold;globalThis.Aventura?.rewardXp?.(s,xp);v.friend[chosen]=count(v.friend,chosen)+8;
-            if(q.service)v.flags[q.service]=true;if(q.id==='sq_maelor_3')v.flags.sq_maelor_secret=true;if(q.item)add(s.bag,q.item,1);return 'Pedido entregue · +'+gold+' ouro e +8 amizade.';
+            if(q.service)v.flags[q.service]=true;if(q.id==='sq_maelor_3')v.flags.sq_maelor_secret=true;if(q.item)add(s.bag,q.item,1);
+            // O primeiro pedido de um mestre ensina a técnica de entrada dele, sem gastar ponto.
+            const G=globalThis.Grimorio,taught=q.step===1&&s.adv?.ranks&&G?G.teach(s.adv,G.masterEntry(chosen),'mestre'):'';
+            if(taught)globalThis.Aventura?.announceTechniques?.(s,[taught]);
+            return 'Pedido entregue · +'+gold+' ouro e +8 amizade.'+(taught?' '+p.name+' ensinou '+taught+'.':'');
           });
         }
       }
@@ -1817,7 +1826,7 @@
       }
       for(const [i,q] of quests.entries()){
         const st=v.quests[q.id];
-        if(!st)opt('quests:accept:'+q.id,'Aceitar · '+q.name,q.who+' · '+q.requirements,i&&v.quests[quests[i-1].id]?.done!==true?'Conclua '+quests[i-1].name+'.':'',()=>{v.quests[q.id]={done:false,sales:v.sales};if(i===2)v.visitedCave=false;return 'Missão aceita · '+q.name;});
+        if(!st)opt('quests:accept:'+q.id,'Aceitar · '+q.name,q.who+' · '+questStory(v,q),!questOpen(v,i)?'Conclua '+quests[i-1].name+'.':'',()=>{v.quests[q.id]={done:false,sales:v.sales};if(i===2)v.visitedCave=false;return 'Missão aceita · '+q.name;});
         else if(!st.done){
           const ready=civicObjectives(s,i,st).every(r=>r.current===r.goal);
           opt('quests:deliver:'+q.id,'Entregar · '+q.name,q.requirements+' · '+q.gold+' ouro',ready?'':'Objetivo pendente.',()=>{if(i===0)spend(s.bag,{[wood]:2,[stone]:2});st.done=true;s.gold+=q.gold;return q.name+' concluída · +'+q.gold+' ouro.';});

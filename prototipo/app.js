@@ -573,7 +573,7 @@
     for(const kit of GrimorioDados.kits)levels[kit.key]=Grimorio.allyLevel(s,'npc_'+kit.key);
     for(const d of Object.values(Grimorio.catalog)){
       const stats=d.fx?Array.from({length:d.maxRank},(_,i)=>Aventura.grimProfile(s,d.id,i+1)):[];
-      skills[d.id]={stats,action:d.action,practice:d.fx?Grimorio.practice(a,d.id):0,reason:Grimorio.check(a,d),block:d.action?Grimorio.slotBlock(a,d.action):''};
+      skills[d.id]={stats,action:d.action,practice:d.fx?Grimorio.practice(a,d.id):0,reason:Grimorio.check(a,d),entry:Grimorio.entryHint(a,d.id),block:d.action?Grimorio.slotBlock(a,d.action):''};
     }
     const slots=a.slots.map(action=>{
       if(!action)return null;

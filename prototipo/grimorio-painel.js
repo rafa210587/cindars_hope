@@ -89,6 +89,8 @@ function liveControls(){
    $('buy').textContent='Requer '+required.map(i=>node(i).label).join(' ou ');
  }
  shortcutBar(id,v);
+ // Técnica de entrada: progresso da prática e mestre que a ensina.
+ if(v.entry){const p=document.createElement('p');p.className='entry-hint';p.textContent=v.entry;slots.prepend(p);}
 }
 const icon=globalThis.IconeGrimorio;
 const {kits,levels}=data,$=id=>document.getElementById(id);

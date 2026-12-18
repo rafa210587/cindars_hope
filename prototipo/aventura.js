@@ -521,6 +521,17 @@
           return key&&D.skills[key]&&!a.slots.includes(key)&&a.reserveSlots.indexOf(key)===i?key:null;
         });
         if(!Number.isFinite(a.awakeHours)||a.awakeHours<0)a.awakeHours=0;
+        // Técnicas de entrada: só IDs conhecidos e contadores inteiros sobrevivem ao carregar.
+        if(a.entryLearned!=null){
+          const known=new Set(grim.entryTechniques.map(e=>e.id)),clean={};
+          if(typeof a.entryLearned==='object')for(const [id,how] of Object.entries(a.entryLearned))if(known.has(id)&&(how==='pratica'||how==='mestre'))clean[id]=how;
+          a.entryLearned=clean;grim.restoreEntries(a);
+        }
+        if(a.weaponPractice!=null){
+          const clean={};
+          if(typeof a.weaponPractice==='object')for(const k of ['light','heavy','ranged']){const n=a.weaponPractice[k];if(Number.isSafeInteger(n)&&n>0)clean[k]=Math.min(120,n);}
+          a.weaponPractice=clean;
+        }
         a.pick??=1;
         if(!Number.isInteger(a.deepestXpFloor)){
           // No save anterior só os marcos e snapshots comprovam a profundidade atingida.
@@ -1276,6 +1287,14 @@
     }
     return promotions.get(s);
   }
+  // Técnica de entrada aprendida pela prática ou por um mestre usa o mesmo anúncio sobre o herói.
+  function announceTechniques(s,names){
+    if(!names?.length)return '';
+    const text='Técnica aprendida · '+names.join(' · ');
+    promotions.set(s,{level:s.level,technique:names,label:text,at:performance.now()});
+    globalThis.Estado?.nota?.(s,text);
+    return text;
+  }
   function rewardXp(s,amount,frontier=0) {
     const previousLevel=s.level;
     const factor=1+(s.adv?.meals?.xp?.value||0);
@@ -1899,6 +1918,11 @@
     ritualDeath(s,e,true);
     if(e.eliteAffix==='Volatile'||deathMoves[e.type])armDeathBlasts(s,floorState(s),e);
     a.kills[e.type]=(a.kills[e.type]||0)+1;
+    // O primeiro abate no andar 1 revela o vestígio de Maelor e abre Eco das Cavernas.
+    if(a.floor===1&&s.village?.flags&&!s.village.flags.maelorVestige){
+      s.village.flags.maelorVestige=true;
+      globalThis.Estado?.nota?.(s,'Junto à criatura, uma picareta gasta com MAELOR gravado no cabo. Eco das Cavernas está no diário.');
+    }
     if(blessed(s,'Nyx'))healPlayer(s,maxHP(a)*.03);
     if(a.target===e.id)a.target=null;
     const levelGap=(e.level||a.floor)-s.level;
@@ -3329,6 +3353,7 @@
     if(s.village?.duel?.outcome==='active'&&!ritualHere(s))s.village.duel.outcome='abandoned';
     const previousSecond=Math.floor(a.clock+1e-8);
     dt=num(Number(dt)||0,0,.25);a.clock+=dt;
+    announceTechniques(s,grim.learnEntries(a));
     // Uma aba com as táticas anteriores deve continuar processando vigor e inimigos.
     tactics.observar?.(s,dt,caveWidth,caveHeight);
     const consumed=globalThis.Mochila?.tickUse?.(s);
@@ -4313,6 +4338,9 @@
       ev.done=true;
       if(target){
         const message=resolveContact(s,q,target);
+        // Só acertos em criaturas contam como prática da arma.
+        if(target.kind!=='breakable'&&target.kind!=='discovery'&&q.held&&q.held!=='unarmed'&&!a.festivalMatch)
+          announceTechniques(s,grim.trainWeapon(a,q.held));
         if(edges.length>1&&target.kind!=='breakable'&&target.kind!=='discovery'){
           const cap=build.sweep[q.model][0]+Number(q.heavy)+(q.bonus?.targets||0);
           let count=1;
@@ -5355,9 +5383,10 @@
       case 'respec':a.confirm='respec';return 'Confirme a redistribuição na Fonte.';
       case 'refund':{
         if(a.respecs&&s.gold<250)return 'Ouro insuficiente.';
-        if(a.respecs)s.gold-=250;a.respecs++;a.points+=Object.values(a.ranks).reduce((sum,n)=>sum+n,0);
+        if(a.respecs)s.gold-=250;a.respecs++;a.points+=Object.values(a.ranks).reduce((sum,n)=>sum+n,0)-grim.freeRanks(a);
         if(a.confluence){if(a.pendingSpell?.seedRank)cancelSpell(s);a.confluence.ledger=[];a.confluence.until=0;a.confluence.rank=0;}
         delete s.packReservations;delete s.quickPreset;delete a.battleRhythm;if(a.lunarEncounter)a.lunarEncounter.until=0;delete a.grimPack;delete a.grimFinish;delete a.grimCasts;delete a.grimDuos;delete a.rites;delete a.specializations;delete a.evolutions;a.ranks={};a.variants={};a.tradeFocus=null;a.forge=null;a.slots=[null,null,null,null];a.reserveSlots=[null,null,null,null];a.chargingSkill=null;a.confirm=null;a.selected=null;
+        grim.restoreEntries(a);
         s.hp=Math.min(s.hp,maxHP(a));s.energy=Math.min(s.energy,maxEnergy(a));s.mana=Math.min(s.mana,maxMana(a));
         return 'Pontos reembolsados.';
       }
@@ -5602,7 +5631,7 @@
   }
   const api={prepared,slotInfo,slotSupply,guardianFocus,land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally,choices)=>grim.profile(s,grim.catalog[id],r,grimApi,ally,choices),
     companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:(floor,a)=>bands[a?.visited?.[a.run+'-'+floor]?.biomeBand??bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,promotion,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
-  Object.assign(api,{integrity,equipmentWarning,durabilityMax,reactionReady,comboInfo,healingBlock,sleepStatus,recoveryFactor,livingWaterGains});
+  Object.assign(api,{announceTechniques,integrity,equipmentWarning,durabilityMax,reactionReady,comboInfo,healingBlock,sleepStatus,recoveryFactor,livingWaterGains});
   api.aimable=grimApi.foes;
   api.aimLanding=(s,axis,range)=>{
     const probe={...s};dodgeOnFloor(probe,axis,range);

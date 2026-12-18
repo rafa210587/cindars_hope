@@ -120,8 +120,11 @@ function linkBonus(s,q){
  return factor;
 }
 const points=a=>schools.map(tree=>[0,...tree.rows.flat().map(id=>rank(a,id))]);
-const spent=(a,t)=>t.rows.flat().reduce((sum,id)=>sum+rank(a,id),0);
-const familySpent=(a,k)=>Object.values(catalog).reduce((sum,d)=>sum+(d.k===k?rank(a,d.id):0),0);
+// A patente gratuita de uma técnica de entrada não conta como investimento na árvore.
+const freeRank=(a,id)=>a.entryLearned?.[id]&&rank(a,id)>0?1:0;
+const invested=(a,id)=>rank(a,id)-freeRank(a,id);
+const spent=(a,t)=>t.rows.flat().reduce((sum,id)=>sum+invested(a,id),0);
+const familySpent=(a,k)=>Object.values(catalog).reduce((sum,d)=>sum+(d.k===k?invested(a,d.id):0),0);
 const prepared=new Set(['anya_echo','senya_rupture']);
 const fundamentals={
  arcane_projectile:[
@@ -151,6 +154,52 @@ function threshold(id,current){
 function practice(a,id){
  const value=a.grimPractice?.[id];
  return Number.isSafeInteger(value)&&value>0?value:0;
+}
+// Técnicas de entrada. Aprendidas pela prática real ou pelo primeiro pedido de um mestre,
+// recebem só a patente I gratuita. O resto continua custando pontos.
+const entryTechniques=[
+ {id:'C01',source:'light',need:60,master:'npc_hund'},
+ {id:'L2',source:'light',need:120},
+ {id:'P1',source:'heavy',need:60,master:'npc_alaric'},
+ {id:'D01',source:'ranged',need:60,master:'npc_yael'},
+ {id:'M01',source:'arcane_projectile',need:60,master:'npc_thalindra'},
+ {id:'E1',source:'spell_minor_heal',need:60,master:'npc_corvus'}];
+const entrySources={light:['arma leve','light weapon'],heavy:['arma pesada','heavy weapon'],ranged:['arco ou besta','bow or crossbow']};
+function entryProgress(a,e){
+ if(Object.hasOwn(fundamentals,e.source))return Math.min(e.need,practice(a,e.source));
+ const value=a.weaponPractice?.[e.source];
+ return Number.isSafeInteger(value)&&value>0?Math.min(e.need,value):0;
+}
+function teach(a,id,how){
+ const d=catalog[id];
+ if(!d||!entryTechniques.some(e=>e.id===id)||rank(a,id)||a.entryLearned?.[id])return '';
+ a.ranks[d.storage]=1;(a.entryLearned??={})[id]=how;
+ return d.name;
+}
+function learnEntries(a){
+ const learned=[];
+ for(const e of entryTechniques)if(entryProgress(a,e)>=e.need){const name=teach(a,e.id,'pratica');if(name)learned.push(name);}
+ return learned;
+}
+function trainWeapon(a,weapon){
+ const held=weaponGrip(weapon),source=held==='single'||held==='dual'?'light':held;
+ if(!entrySources[source])return [];
+ const p=a.weaponPractice??={};
+ p[source]=Math.min(120,(Number.isSafeInteger(p[source])?p[source]:0)+1);
+ return learnEntries(a);
+}
+const masterEntry=npc=>entryTechniques.find(e=>e.master===npc)?.id||null;
+const freeRanks=a=>Object.keys(a.entryLearned||{}).reduce((sum,id)=>sum+freeRank(a,id),0);
+function restoreEntries(a){
+ for(const id of Object.keys(a.entryLearned||{}))if(catalog[id])a.ranks[catalog[id].storage]=Math.max(1,a.ranks[catalog[id].storage]||0);
+}
+function entryHint(a,id){
+ const e=entryTechniques.find(x=>x.id===id);
+ if(!e||rank(a,id))return '';
+ const spell=Object.hasOwn(fundamentals,e.source);
+ const what=spell?'usos efetivos de '+D.spells[e.source].name:'acertos com '+entrySources[e.source][0];
+ const master=e.master?' · ou conclua o primeiro pedido de '+(globalThis.AldeiaDados?.npcs?.[e.master]?.name||e.master.slice(4).replace(/^./,c=>c.toUpperCase())):'';
+ return 'Aprende sem ponto · '+entryProgress(a,e)+'/'+e.need+' '+what+master;
 }
 const divineRank=(a,id)=>prepared.has(id)?1+Number(practice(a,id)>=10)+Number(practice(a,id)>=25):1;
 function allyOpening(a,q){
@@ -663,6 +712,6 @@ function advance(s,api){
  });
  if(!a.grimCasts.length)delete a.grimCasts;
 }
-const grim={bowRelease,resonance,weaponGrip,grip,gripLabels,gripBlock,fundamental,specialties,evolutions,specialty,choiceBlock,choose,affinity:paths.affinity,weighted:paths.weighted,describe:book.describe,rites,schools,familySpent,duos:combo.duos,ready:combo.ready,pruneDuos:combo.prune,practice,threshold,divineRank,credit,absorb,willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
+const grim={entryTechniques,entryProgress,teach,learnEntries,trainWeapon,masterEntry,freeRanks,restoreEntries,entryHint,bowRelease,resonance,weaponGrip,grip,gripLabels,gripBlock,fundamental,specialties,evolutions,specialty,choiceBlock,choose,affinity:paths.affinity,weighted:paths.weighted,describe:book.describe,rites,schools,familySpent,duos:combo.duos,ready:combo.ready,pruneDuos:combo.prune,practice,threshold,divineRank,credit,absorb,willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
 globalThis.Grimorio=grim;if(typeof module!=='undefined')module.exports=grim;
 })();
