@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const ateImpacto=require('./ate-impacto.cjs');
 const test=require('node:test');
 const assert=require('node:assert/strict');
@@ -8,19 +9,21 @@ function game(){const s={scene:'cave',day:1,hour:8,gold:100,hp:100,energy:100,ma
 function enabled(s,area,id){return av.actions(s,area).some(x=>x.id===id&&!x.disabled);}
 function json(s){return JSON.parse(JSON.stringify(s));}
 test('toque usa o alcance da arma íntegra e exige hostil vivo, descoberto e visível',()=>{
-  const s=game(),rows=Array(64).fill('.'.repeat(96)),target={id:'longe',type:'enemy_cave_bat',hp:100,maxHp:100,x:.55,y:s.y};
+  const s=game(),rows=Array(64).fill('.'.repeat(96)),withinBow=s.x+176/caveWidth;
+  const target={id:'longe',type:'enemy_cave_bat',hp:100,maxHp:100,x:withinBow,y:s.y};
   s.adv.visited['1-1']={depth:1,layout:1,enemies:[target],nodes:[],sites:[],terrain:{mine:{rows,cell:16},formations:[]}};
   const reachable=()=>av.weaponTargetInReach(s,target.id);
   assert.equal(reachable(),false);
   s.adv.right='weapon_bow_basic';s.adv.durability[s.adv.right]=80;assert.equal(reachable(),true);
   s.adv.durability[s.adv.right]=0;assert.equal(reachable(),false);
-  s.adv.durability[s.adv.right]=80;rows[38]=rows[38].slice(0,51)+'#'+rows[38].slice(52);assert.equal(reachable(),false);
+  const col=Math.floor((s.x+target.x)*48);
+  s.adv.durability[s.adv.right]=80;rows[38]=rows[38].slice(0,col)+'#'+rows[38].slice(col+1);assert.equal(reachable(),false);
   rows[38]='.'.repeat(96);target.x=.9;assert.equal(reachable(),false);
-  target.x=.55;target.sealed=true;assert.equal(reachable(),false);
+  target.x=withinBow;target.sealed=true;assert.equal(reachable(),false);
   target.sealed=false;target.hp=0;assert.equal(reachable(),false);
   target.hp=100;target.type='enemy_silence_warden';s.village={flags:{warden_peaceful_forever:true}};assert.equal(reachable(),false);
 });
-test('o nível permite investir em força e o treinamento melhora a mesma espada após o save',()=>{
+test('o nível permite investir em destreza e o treinamento melhora a mesma espada após o save',()=>{
   const s=game();av.view(s);
   const foe=s.adv.visited['1-1'].enemies[0];foe.type='enemy_cave_bat';foe.hp=foe.maxHp=100;
   s.x=foe.x;s.y=foe.y;s.adv.target=foe.id;
@@ -30,7 +33,7 @@ test('o nível permite investir em força e o treinamento melhora a mesma espada
   }
   const base=golpe();assert.equal(base,16);
   av.rewardXp(s,60);assert.equal(s.level,2);assert.equal(s.adv.points,1);
-  assert.equal(golpe(),base);av.act(s,'av:attribute:strength');assert.equal(golpe(),base+1);
+  assert.equal(golpe(),base);av.act(s,'av:attribute:dexterity');assert.equal(golpe(),base+1);
   av.act(s,'av:node:melee_iron_grip');av.act(s,'av:buy:melee_iron_grip');
   assert.equal(s.adv.points,0);assert.equal(golpe(),base+2);
   av.actions(s,'skills');assert.equal(s.adv.points,0);
@@ -43,7 +46,7 @@ test('recuperar o fôlego exige intervalo e respeita os limites treinados',()=>{
   s.adv.clock+=5;av.act(s,'av:breathe');assert.equal(s.energy,av.limits(s).energy);assert.equal(s.mana,52);
 });
 test('morcego com mordida se aproxima antes do aviso e permite esquiva no preparo',()=>{
-  const s=game(),x=s.x+140/3072;
+  const s=game(),x=s.x+140/caveWidth;
   const bat={id:'b1',type:'enemy_cave_bat',hp:30,maxHp:30,phase:1,next:0,x,y:s.y};
   s.adv.visited['1-1']={depth:1,layout:1,enemies:[bat],nodes:[],sites:[],trap:false,
     terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16},formations:[]}};
@@ -62,7 +65,7 @@ test('apoio acelera o próximo ataque somente com um companheiro vivo e visível
     if(parede)rows[38]=rows[38].slice(0,50)+'#'+rows[38].slice(51);
     const primeiro={id:'b1',type:'enemy_cave_bat',pack:'ninho',hp:30,maxHp:30,
       phase:1,next:0,x:.50,y:.60,pending:{id:'',at:0,x:s.x,y:s.y}};
-    const segundo={...primeiro,id:'b2',x:.55,hp,pending:null,next:10};
+    const segundo={...primeiro,id:'b2',x:primeiro.x+154/caveWidth,hp,pending:null,next:10};
     s.adv.visited['1-1']={depth:1,layout:1,enemies:[primeiro,segundo],nodes:[],sites:[],trap:false,
       terrain:{mine:{rows,cell:16},formations:[]}};
     av.tick(s,.15);return primeiro.next-s.adv.clock;
@@ -279,7 +282,7 @@ test('campanhaComTodosOsFragmentosEAtoFinal',()=>{
       const geometry=require('../piso-caverna.js'),nodes=s.adv.visited[s.adv.run+'-'+floor].nodes;
       for(let j=0;j<segundos/.75&&av.view(s).enemies.some(x=>x.id===boss.id);j++){
         const target=av.view(s).enemies.find(x=>x.id===boss.id),points=[];
-        for(let k=0;k<16;k++)points.push({x:target.x+Math.cos(k*Math.PI/8)*30/3072,y:target.y+Math.sin(k*Math.PI/8)*30/2048});
+        for(let k=0;k<16;k++)points.push({x:target.x+Math.cos(k*Math.PI/8)*30/caveWidth,y:target.y+Math.sin(k*Math.PI/8)*30/caveHeight});
         const approach=points.find(p=>geometry.clear(p.x,p.y,nodes)&&geometry.separado(p,target)&&av.sight(s,p,target));
         assert.ok(approach,'posição de combate no andar '+floor);Object.assign(s,approach);
         if(s.energy<15)av.act(s,'av:breathe');
@@ -486,7 +489,7 @@ test('dash segue o rumo do jogador em piso livre e respeita a recarga',()=>{
     const x=s.x,y=s.y;s.adv.heading=heading;
     av.act(s,'av:dodge');
     assert.equal(Math.sign(s.x-x),dx);assert.equal(Math.sign(s.y-y),dy);
-    assert.ok(Math.abs(Math.hypot((s.x-x)*3072,(s.y-y)*2048)-54)<0.01);
+    assert.ok(Math.abs(Math.hypot((s.x-x)*caveWidth,(s.y-y)*caveHeight)-54)<0.01);
     const end=[s.x,s.y,s.energy];av.act(s,'av:dodge');assert.deepEqual([s.x,s.y,s.energy],end);
   }
 });

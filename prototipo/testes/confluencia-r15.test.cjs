@@ -52,7 +52,8 @@ test('Senya modifica o dano e a ficha de um lançamento direto e só rola o crí
     s.adv.visited['1-1']={depth:1,enemies:[e],nodes:[],sites:[],trap:false,terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
     const raw=A.stats(s).find(row=>row.id==='spellDamage').value;assert.equal(raw,[0,24,26,27][rank]);
     const price=A.spellCost(s,s.adv.spell).mana,mp=s.mana;
-    A.act(s,'av:cast');assert.equal(mp-s.mana,price);assert.equal(s.adv.critRolls,1);assert.ok(e.hp<1000);
+    A.act(s,'av:cast');assert.equal(mp-s.mana,price);assert.equal(s.adv.critRolls,1);assert.equal(e.hp,1000);
+    A.tick(s,.22);A.tick(s,.22);assert.ok(e.hp<1000);
     assert.equal(A.stats(s).find(row=>row.id==='spellDamage').value,20);
   }
 });

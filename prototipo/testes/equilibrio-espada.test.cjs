@@ -10,13 +10,13 @@ function light(id,strength){
   return A.stats(s).find(row=>row.id==='lightDamage').value;
 }
 
-test('espada de aço mantém o início e ainda melhora com Força, sem a duplicação integral',()=>{
-  assert.equal(light('weapon_sword_steel',5),27);
-  assert.equal(light('weapon_sword_steel',10),32);
-  assert.equal(light('weapon_sword_steel',50),70);
-  assert.equal(light('weapon_sword_blackstone',50),110);
-  assert.equal(light('weapon_axe_iron',50),116);
-  assert.equal(light('weapon_bow_basic',50),67);
+test('a parcela de Força não duplica e respeita a afinidade de cada arma',()=>{
+  assert.equal(light('weapon_sword_steel',5),21);
+  assert.equal(light('weapon_sword_steel',10),23);
+  assert.equal(light('weapon_sword_steel',50),37);
+  assert.equal(light('weapon_sword_blackstone',50),63);
+  assert.equal(light('weapon_axe_iron',50),64);
+  assert.equal(light('weapon_bow_basic',50),22);
 });
 
 function victory(hp,props={},boss=false){

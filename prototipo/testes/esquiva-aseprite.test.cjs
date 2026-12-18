@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -46,6 +47,6 @@ test('a esquiva preserva o deslocamento físico e consome dezesseis de vigor',()
   av.view(s);s.adv.visited['1-1'].nodes=[];
   const x=s.x,y=s.y;
   assert.equal(av.act(s,'av:dodge'),'Esquiva.');
-  assert.ok(Math.abs(Math.hypot((s.x-x)*3072,(s.y-y)*2048)-54)<1e-8);
+  assert.ok(Math.abs(Math.hypot((s.x-x)*caveWidth,(s.y-y)*caveHeight)-54)<1e-8);
   assert.equal(s.energy,84);
 });

@@ -9,7 +9,7 @@
 .rural-box button{padding:3px;position:relative;display:grid;place-items:center;min-width:0;height:46px;background:#344337;border:1px solid #726744;box-shadow:inset 0 -3px #14221788;border-radius:5px}
 .rural-box button:hover{border-color:#fff8bd}
 .rural-box button[aria-pressed=true]{background:#776036;border-color:#ffe2a1;box-shadow:inset 0 0 0 2px #d39850}
-.rural-box kbd{position:absolute;bottom:0;right:0;font:10px monospace;background:#132018;padding:0 2px;border:none;color:#efe6c3}
+.rural-box kbd{position:absolute;bottom:0;right:0;font:10px var(--sans,system-ui);background:#132018;padding:0 2px;border:none;color:#efe6c3}
 .rural-tip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 9px;padding:6px 3px 1px;text-align:center;line-height:1.3;font-size:13px}
 .rural-tip span{color:#d0e6bb}
 .rural-tip .invalid{color:#ffc099}

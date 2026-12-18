@@ -1,18 +1,18 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grimório de Vaalara</title><link rel="icon" href="data:,"><style>
-*{box-sizing:border-box}body{margin:0;color:#ffedc3;background:#171620;font:16px/1.32 Georgia,serif;--a:#b7afff;--gold:#ffd887}body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#100f20a8,#17112087 38%,#100e19cf),url(arte/entrada-entardecer.webp) center 55%/cover;image-rendering:pixelated}
-button,select{cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:5px 9px}button:hover:not(:disabled),button:focus-visible,summary:hover{color:white;text-shadow:0 0 9px #ffc744}button:disabled{cursor:default;opacity:.65}h1,h2,p,h3{margin:0}main{max-width:1440px;padding:12px 3%;margin:auto}header,nav,.bar,.controls,.below{display:flex;align-items:center;justify-content:space-between;gap:6px}header{color:var(--gold);text-shadow:1px 2px #120e14;border-bottom:2px ridge #cca15e80;padding-bottom:7px}h1{font-size:clamp(22px,2.2vw,34px);font-weight:normal}#readout{color:#ffe8b5}#grid{display:grid;grid-template-columns:1fr min(34%,415px);gap:3%;margin:12px auto}nav{justify-content:center;gap:2%}nav button{display:flex;align-items:center;gap:6px;padding:5px 7px;border-bottom:2px solid transparent;font-weight:bold;text-shadow:1px 2px #110c19}nav button.on{border-color:var(--gold);color:var(--gold);background:linear-gradient(transparent,#d18b3a45)}
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grimório de Vaalara</title><link rel="icon" href="data:,"><link rel="stylesheet" href="tipografia.css"><style>
+*{box-sizing:border-box}body{margin:0;color:#ffedc3;background:#171620;font:16px/1.32 var(--serif);--a:#b7afff;--gold:#ffd887}body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#100f20a8,#17112087 38%,#100e19cf),url(arte/entrada-entardecer.webp) center 55%/cover;image-rendering:pixelated}
+button,select{cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:5px 9px}button:hover:not(:disabled),button:focus-visible,summary:hover{color:white;text-shadow:0 0 9px #ffc744}button:disabled{cursor:default;opacity:.65}h1,h2,p,h3{margin:0}main{max-width:1440px;padding:12px 3%;margin:auto}header,nav,.bar,.controls,.below{display:flex;align-items:center;justify-content:space-between;gap:6px}header{color:var(--gold);text-shadow:1px 2px #120e14;border-bottom:2px ridge #cca15e80;padding-bottom:7px}h1{font-size:clamp(22px,2.2vw,34px);font-weight:var(--peso-texto)}#readout{color:#ffe8b5}#grid{display:grid;grid-template-columns:1fr min(34%,415px);gap:3%;margin:12px auto}nav{justify-content:center;gap:2%}nav button{display:flex;align-items:center;gap:6px;padding:5px 7px;border-bottom:2px solid transparent;font-weight:var(--peso-destaque);text-shadow:1px 2px #110c19}nav button.on{border-color:var(--gold);color:var(--gold);background:linear-gradient(transparent,#d18b3a45)}
 canvas{image-rendering:pixelated}nav canvas{width:31px;height:31px}section{text-align:center}#title{font-size:24px;letter-spacing:1px;margin-top:7px;color:var(--a);text-shadow:2px 2px 1px #130e1b}#desc{font-style:italic;font-size:15px;text-shadow:1px 2px #161021}#map{position:relative;height:clamp(505px,69vh,745px);background:radial-gradient(ellipse,#120f20a1 0%,#160f2670 51%,transparent 72%)}.lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#aa987e;stroke-width:2;filter:drop-shadow(1px 2px #18131c)}.open{stroke:var(--a);stroke-width:3}.focus{stroke:var(--gold);stroke-width:3}.must{stroke-dasharray:4 6}.tier{position:absolute;left:0;transform:translateY(-50%);font-size:13px;color:#e8cd9e;text-shadow:1px 2px #160f14}
 .nd{position:absolute;transform:translate(-50%,-50%);padding:0;width:clamp(47px,6.4vh,66px);aspect-ratio:1;border:3px ridge #948475;box-shadow:0 0 0 3px #211a20,0 4px 0 3px #090a14;background:radial-gradient(#414154,#191722 78%);border-radius:50%}.nd.pass{border-radius:9%;transform:translate(-50%,-50%) rotate(45deg);width:clamp(37px,5vh,52px)}.pass canvas{transform:rotate(-45deg)}.nd canvas{width:84%;height:84%;vertical-align:middle;filter:saturate(.58)}.nd.big{width:clamp(55px,7.5vh,78px);border:4px double #ffd882;background:radial-gradient(#68372d,#281a22)}.nd.owned,.nd.can{border-color:var(--a);background:radial-gradient(#534360,#18152a)}.owned canvas,.can canvas,.selected canvas,.nd:hover canvas{filter:none}.nd.selected,.nd:hover{box-shadow:0 0 0 3px #251422,0 0 0 5px #ffdf89,0 0 23px 6px var(--a);border-color:#ffefa8;z-index:3}.nd i{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:12px;color:#ffda75;text-shadow:0 2px #13121b;white-space:nowrap}.pass i{transform:rotate(-45deg);left:70%;bottom:-4px}.nd span{position:absolute;white-space:nowrap;top:50%;left:calc(100% + 13px);transform:translateY(-50%);pointer-events:none;background:#201623f5;padding:5px 9px;border:1px solid #ebc383;font-size:15px;display:none;color:#ffeda9}.pass span{transform:rotate(-45deg);transform-origin:0 0}.nd:hover span,.nd:focus-visible span{display:block}.nd:hover{z-index:6}.nd[data-i="9"] span,.nd[data-i="14"] span,.nd[data-i="16"] span,.nd[data-i="23"] span{right:110%;left:auto}.nd.pass span{transform:translate(-50%,-50%) rotate(-45deg);transform-origin:center}.below{font-size:14px;color:#ffdfa5;text-shadow:1px 1px #12111b}
-aside{align-self:start;position:relative;background:linear-gradient(90deg,#a761292e,transparent 10% 90%,#a7612940),repeating-linear-gradient(2deg,#fae3ad33 0 1px,transparent 1px 4px),#ebcf93;color:#43261f;box-shadow:0 0 0 3px #40221e,0 0 0 5px #bb8044,0 0 0 9px #311d1b,0 12px 28px #120915;border:3px double #996332;margin:11px 7px;padding:15px;text-align:center}aside:before,aside:after{content:'✦';position:absolute;color:#824722;top:2px;left:5px}aside:after{left:auto;right:5px}#kind{font-weight:bold;letter-spacing:1.2px;color:#814823}#name{font-size:clamp(22px,2vw,30px);margin:2px 0 9px}#film{display:block;width:100%;cursor:crosshair;border:4px ridge #805435;background:#231728}.controls{font-size:14px;background:#302029;color:#ffe5a1}.controls input{min-width:20px;width:40%;accent-color:#ce9547}.dir{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:bold;color:#693822}.dir button{font-size:20px;padding:2px 12px}.dir span{min-width:84px}#effect{font-size:17px;text-align:left;margin:7px 0}#req,#why{font-size:14px;text-align:left;margin:7px 0}#why{font-weight:bold;color:#78311f}hr{border:0;border-top:1px solid #a66e38}#buy{width:95%;margin:6px auto;padding:8px;background:#703124;border:3px ridge #d59750;color:#fff2c3;box-shadow:0 2px #4d2b21;font-weight:bold}#buy:disabled{background:#4c3a30}#mobile,#meter,#category,#motion{display:none}details{padding:9px;background:#1a131eeb;border-top:1px solid #98764f}summary{cursor:pointer;color:#ffd58a}select{background:#382932;margin:10px 0}.kit{display:grid;grid-template-columns:repeat(3,1fr)}.kit button{text-align:left}.kit span{margin:0 7px}footer{font-size:13px;color:#dac79f;margin-top:10px}
+aside{align-self:start;position:relative;background:linear-gradient(90deg,#a761292e,transparent 10% 90%,#a7612940),repeating-linear-gradient(2deg,#fae3ad33 0 1px,transparent 1px 4px),#ebcf93;color:#43261f;box-shadow:0 0 0 3px #40221e,0 0 0 5px #bb8044,0 0 0 9px #311d1b,0 12px 28px #120915;border:3px double #996332;margin:11px 7px;padding:15px;text-align:center}aside:before,aside:after{content:'✦';position:absolute;color:#824722;top:2px;left:5px}aside:after{left:auto;right:5px}#kind{font-weight:var(--peso-destaque);letter-spacing:1.2px;color:#814823}#name{font-size:clamp(22px,2vw,30px);margin:2px 0 9px}#film{display:block;width:100%;cursor:crosshair;border:4px ridge #805435;background:#231728}.controls{font-size:14px;background:#302029;color:#ffe5a1}.controls input{min-width:20px;width:40%;accent-color:#ce9547}.dir{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:var(--peso-destaque);color:#693822}.dir button{font-size:20px;padding:2px 12px}.dir span{min-width:84px}#effect{font-size:17px;text-align:left;margin:7px 0}#req,#why{font-size:14px;text-align:left;margin:7px 0}#why{font-weight:var(--peso-destaque);color:#78311f}hr{border:0;border-top:1px solid #a66e38}#buy{width:95%;margin:6px auto;padding:8px;background:#703124;border:3px ridge #d59750;color:#fff2c3;box-shadow:0 2px #4d2b21;font-weight:var(--peso-destaque)}#buy:disabled{background:#4c3a30}#mobile,#meter,#category,#motion{display:none}details{padding:9px;background:#1a131eeb;border-top:1px solid #98764f}summary{cursor:pointer;color:#ffd58a}select{background:#382932;margin:10px 0}.kit{display:grid;grid-template-columns:repeat(3,1fr)}.kit button{text-align:left}.kit span{margin:0 7px}footer{font-size:13px;color:#dac79f;margin-top:10px}
 @media(max-width:1050px){nav button{font-size:14px;flex-direction:column}main{padding:10px 2%}#grid{grid-template-columns:1fr 36%}.below{flex-wrap:wrap}.big.selected span{display:none}}
 @media(max-width:800px){#grid{display:block}header{flex-wrap:wrap;justify-content:center}nav{gap:0}nav button{width:20%;font-size:12px;padding:4px 0}.tier{display:none}#map{height:550px}.nd span{display:none!important}.below{justify-content:center}aside{margin:22px auto;width:94%;max-width:415px}#mobile{display:block;margin:auto;color:#43261f;text-shadow:none}.kit{grid-template-columns:1fr}.bar{font-size:14px}}
-.rank{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px}.rank button{border:1px solid #86522f;min-width:44px;font-weight:bold}.rank [aria-pressed=true]{background:#663525;color:#fff0c0}#stats{font-weight:bold;font-size:14px;color:#763522;margin:6px 0}.nd canvas{width:88%;height:88%}.nd{width:clamp(45px,4vw,60px)}.nd.pass{width:clamp(36px,3.3vw,48px)}.nd.big{width:clamp(51px,4.6vw,68px)}#demo,#undo,#reset{display:none}#slots button{border:1px solid #774e33;margin:3px;color:#4b2719}#slots button:hover{background:#8f582c;color:white}#report{font-size:14px}#map{height:clamp(490px,43vw,650px)}@media(max-width:800px){#map{height:512px}}
+.rank{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px}.rank button{border:1px solid #86522f;min-width:44px;font-weight:var(--peso-destaque)}.rank [aria-pressed=true]{background:#663525;color:#fff0c0}#stats{font-weight:var(--peso-destaque);font-size:14px;color:#763522;margin:6px 0}.nd canvas{width:88%;height:88%}.nd{width:clamp(45px,4vw,60px)}.nd.pass{width:clamp(36px,3.3vw,48px)}.nd.big{width:clamp(51px,4.6vw,68px)}#demo,#undo,#reset{display:none}#slots button{border:1px solid #774e33;margin:3px;color:#4b2719}#slots button:hover{background:#8f582c;color:white}#report{font-size:14px}#map{height:clamp(490px,43vw,650px)}@media(max-width:800px){#map{height:512px}}
 #levelPicker{font-size:14px}#heroLevel{background:#fae5b9;border:1px solid #916133;color:#43261f;margin-top:6px;padding:2px 7px}
-#willPanel{margin:9px 0;padding:9px 11px;background:#fff4d633;border-block:1px solid #9d7047;color:#45271b;text-align:left;font:14px/1.35 Georgia,serif}
+#willPanel{margin:9px 0;padding:9px 11px;background:#fff4d633;border-block:1px solid #9d7047;color:#45271b;text-align:left;font:14px/1.35 var(--serif)}
 #willPanel[hidden],#willSim[hidden]{display:none}
 #willPanel .willHead,#willSim{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-#willPanel strong{font:700 14px Georgia,serif;color:#195649}
-#willPanel button,#willPanel select{font:600 13px Georgia,serif;padding:4px 7px;border:1px solid #795230;border-radius:4px;background:#f9e4b6;color:#43261f;cursor:pointer}
+#willPanel strong{font:var(--peso-destaque) 14px var(--serif);color:#195649}
+#willPanel button,#willPanel select{font:var(--peso-rotulo) 13px var(--serif);padding:4px 7px;border:1px solid #795230;border-radius:4px;background:#f9e4b6;color:#43261f;cursor:pointer}
 #willPanel button[aria-pressed=true]{background:#214b46;color:#fff3cf}
 #willPanel button:disabled{display:none}
 #willPanel .willBar{height:6px;margin:7px 0;background:#98744540;display:flex}
@@ -21,7 +21,7 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
 #willSim{margin-top:6px}
 #stats{margin:9px 0 10px;padding:5px 0;border-block:1px solid #ad793d;line-height:1.25}
 #stats div{display:flex;justify-content:space-between;gap:10px;padding:3px 4px;text-align:right;color:#442516}
-#stats span{font-weight:normal;text-align:left}#stats small{font:italic 13px Georgia;letter-spacing:normal;text-transform:none;display:block;color:#674226;margin:4px auto}
+#stats span{font-weight:var(--peso-texto);text-align:left}#stats small{font:italic 13px var(--serif);letter-spacing:normal;text-transform:none;display:block;color:#674226;margin:4px auto}
 #stats div:nth-child(odd){background:#90521b10}
 #effect{font-size:16px;line-height:1.28;margin:3px 0 7px}#category{display:block;margin-top:9px}#motion{display:none}.rank [hidden]{display:none}
 
@@ -49,20 +49,20 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
  .campaign #preview{padding:12px}
 }
 
-.campaign #slots:not(:empty){margin:0 0 12px;background:#342636;border:2px solid #765038;color:#f4e4bd;padding:8px;font:600 13px/1.35 system-ui;text-align:left}
+.campaign #slots:not(:empty){margin:0 0 12px;background:#342636;border:2px solid #765038;color:#f4e4bd;padding:8px;font:var(--peso-rotulo) 13px/1.35 var(--sans);text-align:left}
 .campaign #slots>strong{display:block;margin-bottom:7px;color:#ffdfa0}
 .shortcut-bar,.shortcut-prompt:not(:empty){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.campaign #slots button{margin:0;border:1px solid #8d755f;border-radius:4px;background:#201d2a;color:#f5e6cc;min-height:46px;font:600 12px/1.25 system-ui;text-shadow:none;padding:5px}
+.campaign #slots button{margin:0;border:1px solid #8d755f;border-radius:4px;background:#201d2a;color:#f5e6cc;min-height:46px;font:var(--peso-rotulo) 12px/1.25 var(--sans);text-shadow:none;padding:5px}
 .campaign #slots .shortcut-bar button{display:grid;grid-template-columns:19px 26px minmax(0,1fr);gap:4px;align-items:center;text-align:left;overflow-wrap:anywhere}
-.shortcut-bar kbd{background:#edce92;color:#37201b;text-align:center;font:bold 13px/21px system-ui;border-radius:3px;box-shadow:0 2px #986435}
-.shortcut-bar i{font:21px/1 system-ui;color:#d8c4a6;text-align:center}
+.shortcut-bar kbd{background:#edce92;color:#37201b;text-align:center;font:var(--peso-destaque) 13px/21px var(--sans);border-radius:3px;box-shadow:0 2px #986435}
+.shortcut-bar i{font:21px/1 var(--sans);color:#d8c4a6;text-align:center}
 .shortcut-bar canvas{width:26px;height:26px;image-rendering:pixelated}
 .campaign #slots button[aria-pressed=true],.campaign #slots .shortcut-prompt button:last-child{background:#23584e;border-color:#85dfbb;color:#fff6da}
 .campaign #slots button:is(:hover,:focus-visible,[data-target=true]){border-color:#ffd88c;box-shadow:inset 0 0 0 1px #ffdc90;background:#513c36}
 .shortcut-prompt:not(:empty){margin-top:8px;color:#f3dba4}
 .shortcut-prompt>*:not(button){grid-column:1/-1}
 .campaign #stats>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:6px 1px;text-align:left}
-.campaign #stats b{text-align:right;max-width:16ch;font:700 14px/1.3 system-ui;font-variant-numeric:tabular-nums;color:#4a2b1e}
+.campaign #stats b{text-align:right;max-width:16ch;font:var(--peso-destaque) 14px/1.3 var(--sans);font-variant-numeric:tabular-nums;color:#4a2b1e}
 .campaign #kind,.campaign #readout,.campaign #buy{font-variant-numeric:tabular-nums}
 .campaign #buy,.campaign .rank button,.campaign .controls button,.campaign .dir button{border-radius:4px;min-height:36px}
 .campaign #buy{min-height:44px}
@@ -72,12 +72,12 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
 @media(max-width:420px){.campaign #slots .shortcut-bar button{grid-template-columns:20px 1fr;justify-items:center;gap:3px}.shortcut-bar span{grid-column:1/-1;text-align:center}.shortcut-bar kbd{width:20px}}
 
 .campaign #slots:not(:empty){padding:6px 8px 10px;background:linear-gradient(#472b35,#261b2a);border:6px solid #653e2c;border-image:url(arte/moldura-caderno.svg) 11 / 10px stretch}
-.campaign #slots>strong{text-align:center;font:700 14px Georgia;color:#f5d998}
+.campaign #slots>strong{text-align:center;font:var(--peso-destaque) 14px var(--serif);color:#f5d998}
 .campaign .shortcut-bar{display:flex;justify-content:center;gap:clamp(7px,1vw,14px)}
 .campaign #slots .shortcut-bar button{position:relative;display:grid;place-content:center;width:min(21%,63px);aspect-ratio:1;min-height:0;grid-template-columns:auto;grid-template-rows:auto;gap:0;padding:0;background:radial-gradient(#543544,#1f1627);border:2px solid #b47b49;box-shadow:inset 0 0 0 2px #190e23,0 3px #150c1c;opacity:1}
 .campaign #slots .shortcut-bar button:is(:focus-visible,:hover,[data-target=true]){border-color:#ffe992;box-shadow:0 0 7px #ffa92d}
 .campaign #slots .shortcut-bar button[aria-pressed=true]{background:#24574d;border-color:#8dfbc8}
-.campaign .shortcut-bar kbd{position:absolute;top:-4px;left:-4px;width:18px;font:700 12px/18px system-ui}
+.campaign .shortcut-bar kbd{position:absolute;top:-4px;left:-4px;width:18px;font:var(--peso-destaque) 12px/18px var(--sans)}
 .campaign .shortcut-bar canvas{width:clamp(28px,4vw,42px);height:auto}
 .campaign .shortcut-bar span{position:absolute;left:50%;bottom:105%;display:none;transform:translateX(-50%);width:max-content;max-width:110px;color:#ffebba;background:#221626;border:1px solid #c89954;padding:5px;z-index:1}
 .campaign .shortcut-bar button:is(:hover,:focus-visible) span{display:block}
@@ -87,25 +87,25 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
 
 .campaign .lines path.learned{stroke:#ffe397;stroke-width:4}
 .campaign .nd.trainable:not(.selected){border-color:#91efd0}
-.campaign .nd.trainable:after{content:"+";position:absolute;right:-6px;top:-6px;color:#073d37;background:#92f5c6;border:2px solid #153933;border-radius:50%;width:15px;height:15px;font:bold 15px/14px system-ui}
-.campaign .nd kbd{position:absolute;top:-7px;left:-7px;background:#ffda89;color:#402233;border:2px solid #452634;font:700 13px/18px system-ui;width:20px;border-radius:4px}
+.campaign .nd.trainable:after{content:"+";position:absolute;right:-6px;top:-6px;color:#073d37;background:#92f5c6;border:2px solid #153933;border-radius:50%;width:15px;height:15px;font:var(--peso-destaque) 15px/14px var(--sans)}
+.campaign .nd kbd{position:absolute;top:-7px;left:-7px;background:#ffda89;color:#402233;border:2px solid #452634;font:var(--peso-destaque) 13px/18px var(--sans);width:20px;border-radius:4px}
 .campaign .nd.pass:after{transform:rotate(-45deg)}
-#practice{margin:8px 0;color:#502b23;font:700 13px/1.35 system-ui;text-align:center;font-variant-numeric:tabular-nums}
+#practice{margin:8px 0;color:#502b23;font:var(--peso-destaque) 13px/1.35 var(--sans);text-align:center;font-variant-numeric:tabular-nums}
 #practiceBar:not([hidden]){display:block;width:100%;height:9px;accent-color:#226257;margin-top:3px}
 #seeDuos{color:#245442;text-decoration:underline;text-underline-offset:3px}
 #seeDuos:is(:hover,:focus-visible){color:#622c19}
-#duos button{display:block;width:100%;text-align:left;margin:8px 0;padding:9px 11px;background:#352334;color:#f6e7cc;font:13px/1.4 system-ui;border-left:4px solid #cc883b;border-radius:3px}
+#duos button{display:block;width:100%;text-align:left;margin:8px 0;padding:9px 11px;background:#352334;color:#f6e7cc;font:13px/1.4 var(--sans);border-left:4px solid #cc883b;border-radius:3px}
 #duos button:hover,#duos button:focus-visible{background:#563342}
 #duos strong,#duos span{display:block;color:#ffd686}
-#duos span{margin:2px 0 4px;color:white;font-weight:600}
+#duos span{margin:2px 0 4px;color:white;font-weight:var(--peso-rotulo)}
 #duos button.paired{border-color:#69cfa4;background:#1e4642}
 #library,#groups,#matches button{display:flex;align-items:center;justify-content:space-between;gap:6px}
 #library{border:1px solid #695545;background:#191728e6;padding:5px;border-radius:5px;margin:3px 0 9px}
 #groups{flex:1}
 #groups button{flex:1;border:1px solid transparent;min-height:36px;color:#f3d298}
-#groups [aria-pressed=true]{color:#2e1720;background:linear-gradient(#ffeab2,#d6a45e);border-color:#f8c975;border-radius:3px;font-weight:bold;text-shadow:0 1px #fff6}
+#groups [aria-pressed=true]{color:#2e1720;background:linear-gradient(#ffeab2,#d6a45e);border-color:#f8c975;border-radius:3px;font-weight:var(--peso-destaque);text-shadow:0 1px #fff6}
 #searchBox{position:relative;width:42%;max-width:300px}
-#find{background:#0c0e1a;color:#fff2d7;border:1px solid #756043;font:14px Georgia;width:100%;padding:8px 10px;border-radius:3px;outline-color:#ffe49c}
+#find{background:#0c0e1a;color:#fff2d7;border:1px solid #756043;font:14px var(--serif);width:100%;padding:8px 10px;border-radius:3px;outline-color:#ffe49c}
 #find::placeholder{color:#c5b79c}
 #matches{position:absolute;top:100%;right:0;z-index:30;width:min(360px,88vw);padding:7px;max-height:310px;overflow:auto;box-shadow:0 8px 24px #000a;background:#20192a;border:1px solid #a28561}
 #matches button{width:100%;min-height:40px;border-bottom:1px solid #ffffff22;font-size:15px;text-align:left}
@@ -126,26 +126,42 @@ body:not(.campaign) :is(#undo,#reset){display:inline-block}
  #grid #nav button:only-child,#grid #nav button:last-child:nth-child(3){flex-basis:100%}
  #mode:not([hidden]){display:block;margin:9px 0}
 }
-</style><main><header><h1>✦ Grimório de Vaalara</h1><div class="bar"><span id="readout"></span><button id="undo">↶ Desfazer</button><button id="reset">Zerar</button></div><div hidden><span id="meter"></span></div></header>
-<div id="grid"><section><div id="library">
+.pathBox{margin:9px auto;background:#191727ef;border:1px solid #a88753;border-radius:5px;color:#f7e9c7;text-align:left;font:14px/1.35 var(--serif);padding:0}
+.pathBox>summary{padding:10px 12px;min-height:42px;cursor:pointer;color:#ffdc9b;font:var(--peso-rotulo) 14px/1.35 var(--serif)}
+.pathBox>summary span{color:var(--a)}
+.pathBox .pathList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:2px 9px}
+#evoBox .pathList{grid-template-columns:1fr}
+.pathBox button.path{display:block;min-height:44px;width:100%;padding:9px;border:1px solid #7f7065;background:#292537;border-radius:4px;text-align:left;font:14px/1.3 var(--serif);color:#f4e2bf;overflow-wrap:anywhere}
+.pathBox .path b{display:block;color:var(--a);margin-bottom:4px}
+.pathBox button.path[aria-pressed=true]{opacity:1;background:#253f3a;border-color:#8dd7af}
+.pathBox button.path[aria-pressed=true] b{color:#aefbcd}
+.pathBox button.path[aria-pressed=true] b:before{content:'✓ '}
+.pathBox button:focus-visible{outline:2px solid #ffe7ac;outline-offset:2px}
+.pathBox .pathFooter{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:space-between;color:#ecdbbc;font:13px/1.4 var(--sans);padding:7px 11px}
+.pathFooter span{flex:1 0 min(160px,100%)}
+.pathBox .pathFooter button{color:#ffdc9b;font:inherit;background:none;border:0;text-decoration:underline;min-height:36px}
+.pathBox[hidden]{display:none}
+@media(max-width:700px){.pathBox .pathList{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="grimorio-painel.css"><main><header><h1>✦ Grimório de Vaalara</h1><div id="searchBox"><input type="search" id="find" aria-label="Procurar nas nove árvores" placeholder="Buscar técnica, evolução ou especialização" autocomplete="off"><div id="matches" hidden></div></div><div class="bar"><span id="readout"></span><button id="undo">↶ Desfazer</button><button id="reset">Zerar</button></div><div hidden><span id="meter"></span></div></header>
+<div id="grid"><section id="schools"><div id="library">
 <div id="groups" role="group" aria-label="Disciplinas"></div>
-<div id="searchBox"><input type="search" id="find" aria-label="Procurar nas nove árvores" placeholder="Buscar técnica, efeito ou deus…" autocomplete="off"><div id="matches" hidden></div></div>
 </div>
-<nav id="nav" aria-label="Árvores de habilidades"></nav><h2 id="title"></h2><p id="desc"></p><div id="map"></div><div class="below"><span>● Ativa　◆ Passiva</span><b id="spent"></b><button id="demo">✧ Traçar rota à suprema</button></div></section>
+<nav id="nav" aria-label="Árvores de habilidades"></nav><details id="specBox" class="pathBox"><summary></summary><div class="pathList"></div><div class="pathFooter"></div></details></section><section id="tree"><h2 id="title"></h2><p id="desc"></p><div id="map"></div><div class="below"><span>Ativa　◆ Passiva</span><b id="spent"></b><button id="demo">✧ Traçar rota à suprema</button></div></section>
 <aside id="preview"><small id="kind"></small><h2 id="name"></h2><canvas id="film" width="320" height="224"></canvas><div class="controls"><button id="play"></button><button id="replay">↻ Repetir</button><input id="time" aria-label="Instante" type="range" min="0" max="3000" step="10"><button id="speed">1×</button></div>
-<div class="dir"><button id="prev" aria-label="Girar à esquerda">◀</button><span id="bearing">Sudeste</span><button id="next" aria-label="Girar à direita">▶</button></div><div class="rank">Simular patente <button id="rank1">I</button><button id="rank2">II</button><button id="rank3" hidden>III</button></div><label id="levelPicker" hidden>Nível do herói <select id="heroLevel" aria-label="Nível do herói na simulação"><option>1</option><option>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option></select></label>
+<div class="dir"><button id="prev" aria-label="Girar à esquerda">◀</button><span id="bearing">Sudeste</span><button id="next" aria-label="Girar à direita">▶</button></div><div class="rank">Simular patente <button id="rank1">I</button><button id="rank2">II</button><button id="rank3" hidden>III</button></div><small id="category"></small><p id="effect"></p>
+<details id="evoBox" class="pathBox"><summary></summary><div class="pathList"></div><div class="pathFooter"></div></details><label id="levelPicker" hidden>Nível do herói <select id="heroLevel" aria-label="Nível do herói na simulação"><option>1</option><option>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option></select></label>
 <section id="willPanel" hidden aria-label="Amplitude da magia">
  <div class="willHead"><strong id="willLabel"></strong><button id="willToggle" type="button" aria-pressed="false">Ver sem bônus</button></div>
  <div id="willReadout" aria-live="polite"></div>
  <div class="willBar" aria-hidden="true"><span id="willBase"></span><span id="willGain"></span></div>
  <label id="willSim">Simular Vontade investida <select id="willPoints"><option>0</option><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>35</option><option>40</option></select></label>
-</section><small id="category"></small><p id="effect"></p>
-<div id="practice" hidden><span id="practiceLabel"></span><button type="button" id="seeDuos" hidden></button><progress id="practiceBar" aria-labelledby="practiceLabel"></progress></div>
+</section><div id="practice" hidden><span id="practiceLabel"></span><button type="button" id="seeDuos" hidden></button><progress id="practiceBar" aria-labelledby="practiceLabel"></progress></div>
 <div id="duos"></div><div id="stats"></div><span id="motion"></span><hr><p id="req"></p><p id="why"></p><button id="buy"></button><div id="slots"></div><div id="report" role="status"></div><button id="mobile">↑ Voltar à árvore</button></aside></div>
 <details><summary>⚜ Companheiros de jornada</summary><select id="npc" aria-label="Companheiro"></select>
 <label id="mode" hidden>Tática do grupo <select id="allyMode"><option value="protect">Proteger</option><option value="pair">Preparar dupla</option><option value="attack">Pressionar</option></select></label><div id="comp"></div></details>
-<details><summary>Como ler o grimório</summary>Comece pela raiz da árvore. Os números à esquerda indicam o investimento mínimo na árvore. Ativas têm três patentes e passivas têm duas. Cada patente custa um ponto. Para evoluir uma ativa, acerte inimigos, cure feridas, absorva dano ou use a técnica em sua finalidade. Conta uma vez por ação. A prática é acumulada e continua após a redistribuição. Equipe as duas técnicas da sinergia e siga a ordem indicada. A estrela no atalho indica que a segunda ação está pronta. A base considera nível 1, sem arma, atributos investidos ou bônus. Os valores por impacto são arredondados antes de defesa, reações e críticos. A área indica o raio de seleção ou dispersão. A linha tracejada indica um requisito adicional. A redistribuição é feita na Fonte. Clique na cena ou use as setas para apontar em oito direções. A prévia usa os efeitos e os intervalos dos golpes de combate. Os bonecos simulam os alvos. O dano exibido é bruto, antes das resistências e de reações. Compare patentes sem gastar pontos.</details>
+<details><summary>Como ler o grimório</summary>Comece pela raiz da árvore. Com 15 pontos na mesma árvore, escolha uma especialização. Na patente III de cada ativa, escolha uma das duas evoluções ou mantenha a técnica original. As trocas são gratuitas fora de combate. Na demonstração, você pode comparar qualquer opção livremente. Os números à esquerda indicam o investimento mínimo na árvore. Ativas têm três patentes e passivas têm duas. Cada patente custa um ponto. Para evoluir uma ativa, acerte inimigos, cure feridas, absorva dano ou use a técnica em sua finalidade. Conta uma vez por ação. A prática é acumulada e continua após a redistribuição. Equipe as duas técnicas da sinergia e siga a ordem indicada. A estrela no atalho indica que a segunda ação está pronta. A base considera nível 1, sem arma, atributos investidos ou bônus. Os valores por impacto são arredondados antes de defesa, reações e críticos. A área indica o raio de seleção ou dispersão. A linha tracejada indica um requisito adicional. A redistribuição é feita na Fonte. Clique na cena ou use as setas para apontar em oito direções. A prévia usa os efeitos e os intervalos dos golpes de combate. Os bonecos simulam os alvos. O dano exibido é bruto, antes das resistências e de reações. Compare patentes sem gastar pontos.</details>
 </main>
+
 <script src="personagem-quadros.js"></script>
 <script src="arcos-visuais.js"></script>
 <script src="arsenal-visual.js"></script>
@@ -162,10 +178,11 @@ body:not(.campaign) :is(#undo,#reset){display:inline-block}
 <script src="poderes-visuais.js?v=magia-unificada"></script>
 <script src="gestos-equipados.js"></script>
 <script src="aventura-dados.js"></script>
+<script src="encontros-caverna.js"></script><script src="piso-caverna.js"></script>
 <script src="grimorio-dados.js"></script>
-<script src="escolas-catalogo.js"></script><script src="escolas-ritos.js"></script><script src="escolas-aliados.js"></script><script src="grimorio-duplas.js"></script><script src="aparicoes-vaalara.js"></script><script src="grimorio.js?v=magia-unificada"></script>
+<script src="escolas-catalogo.js"></script><script src="escolas-ritos.js"></script><script src="escolas-aliados.js"></script><script src="grimorio-duplas.js"></script><script src="aparicoes-vaalara.js"></script><script src="especializacoes.js"></script><script src="evolucoes.js"></script><script src="grimorio.js?v=magia-unificada"></script>
 <script src="fonte-kanthor.js"></script>
-<script src="grimorio-efeitos.js?v=magia-unificada"></script><script src="escolas-efeitos.js"></script><script src="assinaturas.js"></script>
+<script src="efeitos-brasa.js"></script><script src="grimorio-efeitos.js?v=magia-unificada"></script><script src="escolas-efeitos.js"></script><script src="assinaturas.js"></script>
 <script src="grimorio-icones.js"></script><script src="grimorio-painel.js?v=magia-unificada"></script>
 <script src="foco-controle.js"></script>
 </html>

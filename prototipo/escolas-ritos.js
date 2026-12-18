@@ -5,7 +5,7 @@ function create({catalog,rank,credit,combo,summons,D}){
  const state=a=>a.rites??={floor:a.floor,run:a.run,buffs:{},echoes:{},summons:{},zones:[]};
  const pos=p=>({x:p.x,y:p.y});
  const owner=q=>q.ally||'hero';
- const token=q=>({id:q.id,serial:q.serial,run:q.run,floor:q.floor,ally:q.ally||'',rank:q.rank,power:q.p.power,credited:!!q.credited});
+ const token=q=>({id:q.id,spec:q.p.spec,serial:q.serial,run:q.run,floor:q.floor,ally:q.ally||'',rank:q.rank,power:q.p.power,credited:!!q.credited});
  const alive=(a,b)=>b?.until>a.clock;
  const buff=(a,id)=>alive(a,a.rites?.buffs[id])?a.rites.buffs[id]:null;
  function grant(a,q,time,extra={}){
@@ -203,6 +203,17 @@ function create({catalog,rank,credit,combo,summons,D}){
      delete t.buffs[id];
    }
    if(!t.last||api.distance(s,t.last)>2){t.last=pos(s);t.still=a.clock}
+   if(t.shades&&a.clock>=t.shades.at){
+     const wave=t.shades;delete t.shades;
+     const targets=api.foes(s).filter(e=>api.distance(e,wave)<118&&api.sight(s,wave,e)).sort((x,y)=>api.distance(x,wave)-api.distance(y,wave));
+     for(let i=0;i<wave.n&&targets.length;i++){
+       const foe=targets[i%targets.length];
+       const from={x:foe.x+Math.cos(i*2.09)*25/api.w,y:foe.y+Math.sin(i*2.09)*25/api.h};
+       pulse(s,api,{...wave,id:'N1'},foe,from);
+       damage(s,api,wave,foe,wave.power*.35,null,wave);
+       if(foe.hp<=0)targets.splice(i%targets.length,1);
+     }
+   }
    if(!t.zones.length&&!Object.keys(t.summons).length)return;
    const units=api.foes(s);
    t.zones=t.zones.filter(z=>alive(a,z)&&(!z.ally||z.ally===current));
@@ -227,7 +238,7 @@ function create({catalog,rank,credit,combo,summons,D}){
      }
      if(m.id==='J3'&&dist>85)continue;
      m.next=a.clock+1;
-     damage(s,api,m,e,m.power*(m.id==='J4'?.49:.31),null,m);
+     damage(s,api,m,e,m.power*(m.id==='J4'?.49:.31)*(m.spec==='pack'&&m.ordered?1.20:1)*(m.hunt>a.clock?1.15:1),null,m);
      if(m.id==='J3'&&m.rank>1&&!m.slam){api.hitPosture(a,e,m.power*.65);m.slam=true}
      if(m.id==='J1'&&m.ordered&&m.rank===3)move(s,api,e,s,16);
      if(m.id==='J4'&&m.rank>1){
@@ -251,6 +262,7 @@ function create({catalog,rank,credit,combo,summons,D}){
        if(foe&&id!=='N4'){
          damage(s,api,b,foe,b.power*(b.rank===3?1.25:.8));
          pulse(s,api,b,foe,s);
+         if(b.spec==='duelist')t.riposte=a.clock+4;
          if(!b.ally&&id==='L1')combo.prime(a,id,4,{target:foe.id});
          if(id==='A1'){
            if(b.rank===3&&b.until-a.clock>=1)api.hitPosture(a,foe,b.power);
@@ -266,7 +278,7 @@ function create({catalog,rank,credit,combo,summons,D}){
      if(mist.rank===3)for(const e of api.foes(s))if(api.distance(e,s)<65&&api.sight(s,s,e))e.wetUntil=a.clock+4;
    }
    for(const z of t.zones)if(alive(a,z)){
-     if(z.id==='A4'&&api.distance(z,s)<=z.radius){amount*=.75;credit(a,z);break}
+     if(z.id==='A4'&&api.distance(z,s)<=z.radius){amount*=z.spec==='bastion'?.65:.75;credit(a,z);break}
      if(z.id==='N7'&&foe&&api.distance(z,foe)<=z.radius){amount*=.65;credit(a,z);break}
    }
    return Math.ceil(amount);
@@ -314,6 +326,13 @@ function create({catalog,rank,credit,combo,summons,D}){
    const a=s.adv,p=q.p,hp=s.hp,n=Math.ceil(p.heal/p.count),extra=n+hp-api.limits(s).hp;
    api.healPlayer(s,n,q.ally?'ally':'self');
    if(s.hp>hp)credit(a,q);
+   if(p.spec==='priest'&&q.id==='A5'){
+     const excess=Math.max(0,hp+api.healingReceived(s,n,'self')-api.limits(s).hp);
+     q.surplus=(q.surplus||0)+excess;
+     const old=a.barrier;
+     api.grantBlessing(a,Math.floor(Math.min(q.surplus*.5,api.limits(s).hp*.15)));
+     if(a.barrier>old){a.grimWard=token(q);grant(a,q,4)}
+   }
    if(q.rank<3||index!==p.count-1)return;
    if(q.id==='S21'&&a.dot){a.dot=null;credit(a,q)}
    if(q.id==='A5'&&extra>0){
@@ -407,7 +426,7 @@ function create({catalog,rank,credit,combo,summons,D}){
      if(o){q.spread=true;damage(s,api,q,o,q.p.power*.18,'poison',e)}
    }
  }
- return {finish,block,canRepeat,repeat,cast,tick,contact,onDamage,incoming,shot,afterHit,areaHeal,buff,grant,damage,zone,move};
+ return {state,finish,block,canRepeat,repeat,cast,tick,contact,onDamage,incoming,shot,afterHit,areaHeal,buff,grant,damage,zone,move};
 }
 globalThis.EscolasRitos={create};
 if(typeof module!=='undefined')module.exports=globalThis.EscolasRitos;

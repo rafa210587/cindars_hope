@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const E=require('../estado'),A=require('../aventura');
 require('../aldeia');require('../mochila');
@@ -7,7 +8,7 @@ function trial(type,response,options={}){
   const s=E.novo(),a=s.adv,clock=12,depth=options.depth||65;
   Object.assign(s,{scene:'cave',x:.4,y:.42,hp:100,energy:100});
   Object.assign(a,{clock,world:41,run:1,floor:depth,grace:0,heading:'right',right:'weapon_sword_steel',worn:{}});
-  const e={id:'1-'+depth+'-e3',type,level:depth,x:s.x+(options.distance||36)/3072,y:s.y,hp:400,maxHp:400,phase:1,next:clock,uses:options.basic?0:1};
+  const e={id:'1-'+depth+'-e3',type,level:depth,x:s.x+(options.distance||36)/caveWidth,y:s.y,hp:400,maxHp:400,phase:1,next:clock,uses:options.basic?0:1};
   if(options.frenzy)e.eliteAffix='Frenzied';
   a.visited['1-'+depth]={depth,enemies:[e],nodes:[],sites:[],trap:false,terrain:{formations:[],mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}}}};
   a.target=e.id;
@@ -20,7 +21,7 @@ function trial(type,response,options={}){
     const left=pending.at-a.clock;
     if(!acted&&response==='sair'){
       // Deslocamento transversal em passos de 3 px a 120 px/s.
-      if((s.y-.42)*2048<100)s.y+=3/2048;
+      if((s.y-.42)*caveHeight<100)s.y+=3/caveHeight;
     }else if(!acted&&(response==='guarda'||response==='costas')&&left<.5){
       if(response==='costas')a.heading='left';
       A.act(s,'av:block');A.holdGuard(s);acted=true;
@@ -78,7 +79,7 @@ test('Nova de Gelo revela por cinco segundos um pescador que ainda estava fora d
   const s=E.novo(),a=s.adv;s.scene='cave';s.x=.5;s.y=.5;s.mana=100;
   Object.assign(a,{run:1,floor:80,clock:12,world:41,right:'weapon_staff_oak',spell:'spell_ice_nova'});
   a.grimoire.push(a.spell);a.durability[a.right]=80;
-  const e={id:'1-80-e3',type:'enemy_deep_angler',level:80,x:.5+90/3072,y:.5,hp:220,maxHp:220,phase:1,next:12};
+  const e={id:'1-80-e3',type:'enemy_deep_angler',level:80,x:.5+90/caveWidth,y:.5,hp:220,maxHp:220,phase:1,next:12};
   a.visited['1-80']={depth:80,enemies:[e],nodes:[],sites:[],trap:false,terrain:{formations:[],mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}}}};
   A.act(s,'av:magic');
   for(let i=0;i<50&&!e.lureRevealedUntil;i++)A.tick(s,.05);

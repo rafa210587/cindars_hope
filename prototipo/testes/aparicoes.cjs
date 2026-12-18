@@ -1,6 +1,34 @@
 'use strict';
 const animacao=require('./webp-quadros.cjs');
 module.exports=async function({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path}){
+ if(process.env.PROTO_APARICOES==='gestos'){
+   await viewport(1280,1170);
+   await c('Page.navigate',{url:require('node:url').pathToFileURL(path.join(base,'grimorio.html')).href});
+   await until('typeof currentSkill==="function" && base.naturalWidth>0');
+   const total=await evaluate(`(()=>{
+     playing=false;facing=0;
+     document.documentElement.style.overflow='hidden';
+     const sheet=document.createElement('canvas');sheet.width=1280;sheet.height=1170;
+     sheet.style.cssText='position:fixed;inset:0;z-index:10000';document.body.append(sheet);
+     const g=sheet.getContext('2d');g.fillStyle='#141525';g.fillRect(0,0,1280,1170);
+     g.textAlign='center';g.imageSmoothingEnabled=false;
+     const names=['M18','M15','L4','S24','C24','C20','A3','O24','J1','N7'];
+     const found=new Set();
+     for(const [i,id] of names.entries()){
+       selectSkill(id);compare(3);playing=false;
+       const name=AparicoesVaalara.gods[id],x=(i%2)*640,y=Math.floor(i/2)*234;
+       found.add(name);
+       g.font='bold 19px Georgia';g.fillStyle='#ffe5a3';g.fillText(name+'   ·   '+currentSkill().label+' III',x+320,y+26);
+       for(const [j,ms] of [180,480].entries()){
+         age=1150-PoderesVisuais.windMs(currentSkill())+ms;paint();
+         g.drawImage($('film'),0,0,320,184,x+j*320,y+38,320,184);
+       }
+     }
+     return found.size;
+   })()`);
+   assert.equal(total,10);
+   await capture('gestos-divinos','png');assert.deepEqual(errors,[]);console.log(total+' deuses');return;
+ }
  await viewport(1000,1000);
  await c('Page.navigate',{url:'http://127.0.0.1:8785/grimorio.html?tecnica=M18'});
  await until('document.readyState==="complete" && typeof paint==="function" && base.naturalWidth>0');

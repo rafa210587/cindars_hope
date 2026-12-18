@@ -5,7 +5,7 @@
   padding:7px 14px;margin:0 0 12px;
   border:2px solid #9a5c37;border-radius:4px;
   background:var(--paper);color:#4a2820;
-  font:700 1.15rem/1.35 Georgia,serif;box-shadow:0 3px #20101e;
+  font:var(--peso-destaque) 1.15rem/1.35 var(--serif);box-shadow:0 3px #20101e;
 }
 #shade:is([data-panel=doors],[data-panel=services],[data-panel=tavern],[data-panel=festival]) #panelBody>.info:first-of-type::before{
   content:"";display:block;flex:none;image-rendering:pixelated;
@@ -25,14 +25,14 @@
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:9px;
 }
 #shade:is([data-panel=doors],[data-panel=services],[data-panel=tavern],[data-panel=festival],[data-panel=interior],[data-panel=residents]) .action-list>h3{
-  grid-column:1/-1;color:#ffe3a2;font:700 1.18rem Georgia,serif;border-bottom:1px solid #ad744b;margin:6px 0;padding-bottom:6px
+  grid-column:1/-1;color:#ffe3a2;font:var(--peso-destaque) 1.18rem var(--serif);border-bottom:1px solid #ad744b;margin:6px 0;padding-bottom:6px
 }
 #shade[data-panel=interior] #panelBody>canvas{border:3px solid #a47150;box-shadow:0 2px #130c16;margin-bottom:10px}
 #shade[data-panel=services] .document-service{
   padding:clamp(14px,3vw,30px);color:#45261f;background:var(--paper);
   border:3px solid #925538;box-shadow:inset 0 0 0 2px #f8e6ae,inset 0 0 0 4px #be8c54
 }
-#shade[data-panel=services] .document-issuer{display:flex;align-items:center;gap:12px;color:#653628;font:700 1.25rem Georgia}
+#shade[data-panel=services] .document-issuer{display:flex;align-items:center;gap:12px;color:#653628;font:var(--peso-destaque) 1.25rem var(--serif)}
 #shade[data-panel=services] .document-issuer::before{content:"";background:url(arte/selo-merithus.svg) center/contain no-repeat;width:44px;height:44px;flex:none}
 #shade[data-panel=services] .document-service :is(.document-benefit,.document-note,.document-status){color:#542d22}
 #shade[data-panel=services] .document-service dl{
@@ -84,7 +84,7 @@
 #shade[data-panel=quests] :is(.quest-tabs,.quest-controls) button,
 #shade[data-panel=travel] :is(.atlas-tabs,.atlas-key) button{
   background:linear-gradient(#774533,#502b28);border:2px solid #a56c43;border-radius:4px;box-shadow:0 2px #190f1b66;
-  color:#ffebc8;font:700 .95rem Georgia,serif;overflow-wrap:anywhere;min-height:40px
+  color:#ffebc8;font:var(--peso-destaque) .95rem var(--serif);overflow-wrap:anywhere;min-height:40px
 }
 #shade[data-panel=quests] .quest-controls button small{color:#ffe1a8}
 #shade[data-panel=quests] :is(.quest-tabs button[aria-pressed=true],#quest-track),
@@ -112,7 +112,7 @@
 #shade[data-panel=calendar] .lunar-almanac [data-moon=alihana] i{background:url(arte/selo-alihana.svg) center/contain no-repeat}
 #shade[data-panel=calendar] .lunar-almanac [data-moon=senya] i{background:url(arte/selo-senya.svg) center/contain no-repeat}
 #shade[data-panel=calendar] .lunar-almanac [data-moon=nyx] i{background:url(arte/selo-nyx.svg) center/contain no-repeat}
-#shade[data-panel=calendar] #panelBody>.info:first-of-type{background:var(--paper);color:#4b251d;border:2px solid #b37843;border-radius:3px;padding:8px 12px;font:700 1.08rem Georgia,serif}
+#shade[data-panel=calendar] #panelBody>.info:first-of-type{background:var(--paper);color:#4b251d;border:2px solid #b37843;border-radius:3px;padding:8px 12px;font:var(--peso-destaque) 1.08rem var(--serif)}
 @media(max-width:520px){
  #shade[data-panel=market] .market-layout .shop-gear-card{min-width:0;overflow-wrap:anywhere}
  #shade[data-panel=market] .market-product .bag-icon{width:38px;height:38px}

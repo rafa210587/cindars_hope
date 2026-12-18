@@ -1,11 +1,12 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const test=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),D=require('../aventura-dados'),T=require('../taticas-inimigos');
 const matrix=require('../matrizes-inimigos'),pack=require('../mochila');
 function arena(type,pixels=140,level=1){
  const s={scene:'cave',day:1,hour:8,hp:100,energy:100,mana:100,level:1,xp:0,x:.5,y:.5,bag:{}};
  A.init(s);const a=s.adv;
- const e={id:'unit0',type,hp:100,maxHp:100,phase:1,level,next:0,x:s.x+pixels/3072,y:s.y};
+ const e={id:'unit0',type,hp:100,maxHp:100,phase:1,level,next:0,x:s.x+pixels/caveWidth,y:s.y};
  const f={depth:level,enemies:[e],nodes:[],sites:[],trap:false,terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
  a.floor=level;a.visited[a.run+'-'+level]=f;a.grace=0;
  return {s,a,e,f};
@@ -66,14 +67,14 @@ test('cópias e muralha mantêm recarga individual enquanto a conjuradora contin
 test('a marcha comum desacelera, e o terceiro atacante de outro bando abre espaço',()=>{
  const {s,e}=arena('enemy_stone_rat',160);
  const initial=e.x;advance(s,6);
- const step=(initial-e.x)*3072;
+ const step=(initial-e.x)*caveWidth;
  assert.ok(step>18&&step<22,'avanço em 300 ms '+step);
  const row=arena('enemy_stone_rat',25);
- const left={...row.e,id:'outro',x:row.s.x-25/3072};
- const back={...row.e,id:'flanco',x:row.s.x,y:row.s.y+30/2048,pack:'outro-bando'};
+ const left={...row.e,id:'outro',x:row.s.x-25/caveWidth};
+ const back={...row.e,id:'flanco',x:row.s.x,y:row.s.y+30/caveHeight,pack:'outro-bando'};
  row.f.enemies.push(left,back);
  advance(row.s,2);
- assert.ok(back.y>row.s.y+30/2048);assert.ok(!back.pending);
+ assert.ok(back.y>row.s.y+30/caveHeight);assert.ok(!back.pending);
  left.hp=row.e.hp=0;advance(row.s,12);
  assert.ok(back.pending||back.uses,'o flanco volta a atacar quando a frente desocupa');
 });

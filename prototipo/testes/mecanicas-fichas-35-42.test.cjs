@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const ateImpacto=require('./ate-impacto.cjs');
 const test=require('node:test');
 const assert=require('node:assert/strict');
@@ -57,7 +58,7 @@ test('frenesi de Verdant Mite e Void Brood Larva fortalece o enxame e acelera se
   }
   function travelWithFrenzy(active){
     const {s,f,e}=encounter('enemy_verdant_mite');f.enemies=[e];e.next=10;e.frenzyUntil=active?10:0;
-    s.x=e.x+.1;const before=e.x;av.tick(s,.25);return Math.abs(e.x-before)*3072;
+    s.x=e.x+.1;const before=e.x;av.tick(s,.25);return Math.abs(e.x-before)*caveWidth;
   }
   assert.ok(travelWithFrenzy(true)>travelWithFrenzy(false),'Frenesi deve aumentar a velocidade de marcha');
 });
@@ -88,8 +89,8 @@ test('Shadow Sentinel dispara feixe alinhado e perfurante a longa distância',()
   const {s,f,e}=encounter('enemy_shadow_sentinel');
   const target=[{x:e.x+.03,y:e.y},{x:e.x-.03,y:e.y},{x:e.x,y:e.y+.03},{x:e.x,y:e.y-.03}].find(point=>av.sight(s,e,point));
   assert.ok(target,'o teste precisa de uma linha aberta');Object.assign(s,target);const before=s.hp;
-  const dx=s.x-e.x,dy=s.y-e.y,len=Math.hypot(dx*3072,dy*2048)||1;
-  const lane={x:e.x,y:e.y,tx:s.x+dx/len*10/3072,ty:s.y+dy/len*10/2048};
+  const dx=s.x-e.x,dy=s.y-e.y,len=Math.hypot(dx*caveWidth,dy*caveHeight)||1;
+  const lane={x:e.x,y:e.y,tx:s.x+dx/len*10/caveWidth,ty:s.y+dy/len*10/caveHeight};
   release(s,e,'shadowSentinelBeam',{beamWidth:12,lanes:[lane],x:s.x,y:s.y});
   assert.ok(s.hp<before);assert.ok(av.effects(s).some(event=>event.art==='shadowSentinelBeam'&&event.kind==='release'));
   assert.equal(f.enemies[0],e);
@@ -105,18 +106,18 @@ test('Spore Crawler explode ao morrer, causam 10% dos PV máximos e mantêm o bl
 
 test('Starfall Remnant telegrapha três estilhaços e o poço puxa por 1,5s com timer salvo',()=>{
   const {s,f,e}=encounter('enemy_starfall_remnant');
-  const areas=[-24,0,24].map((offset,index)=>({x:s.x+offset/3072,y:s.y,radiusPx:24}));
+  const areas=[-24,0,24].map((offset,index)=>({x:s.x+offset/caveWidth,y:s.y,radiusPx:24}));
   release(s,e,'starfallMeteorRain',{areas});
   assert.equal(f.blasts.filter(blast=>blast.kind==='meteor').length,3);
   const loaded=copy(s);av.init(loaded);assert.equal(loaded.adv.visited['1-1'].blasts.filter(blast=>blast.kind==='meteor').length,3);
-  s.x+=.04;
+  s.x=e.x+120/caveWidth;
   e.pending={id:'starfallGravityWell',at:s.adv.clock+.05,duration:.8,x:s.x,y:s.y};
-  const start=Math.hypot((s.x-e.x)*3072,(s.y-e.y)*2048);av.tick(s,.1);
+  const start=Math.hypot((s.x-e.x)*caveWidth,(s.y-e.y)*caveHeight);av.tick(s,.1);
   assert.equal(e.gravityPullUntil,s.adv.clock+1.5);
   const vortex=av.view(s).enemies.find(enemy=>enemy.id===e.id);
   assert.equal(vortex.gravityPullUntil,e.gravityPullUntil);assert.ok(vortex.gravityRadiusPx>0);
   for(let i=0;i<4;i++)av.tick(s,.1);
-  const end=Math.hypot((s.x-e.x)*3072,(s.y-e.y)*2048);assert.ok(end<start,'o poço deve aproximar o jogador do Remnant');
+  const end=Math.hypot((s.x-e.x)*caveWidth,(s.y-e.y)*caveHeight);assert.ok(end<start,'o poço deve aproximar o jogador do Remnant');
 });
 
 test('Veilkin Witch cria duas cópias de 1 PV, abre janela ao quebrar a última, lança salva de 3 e Hex',()=>{

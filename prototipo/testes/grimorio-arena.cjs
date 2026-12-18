@@ -1,5 +1,6 @@
 'use strict';
 module.exports=function arena(av,g){
+const {width:caveWidth,height:caveHeight}=globalThis.PisoCaverna||require('../piso-caverna');
 const dirs=['right','downright','down','downleft','left','upleft','up','upright'];
 function setup(id='M01',r=1,dir=0,level=36){
  const d=g.catalog[id],a=dir*Math.PI/4;
@@ -10,7 +11,7 @@ function setup(id='M01',r=1,dir=0,level=36){
  if(['N2','N4','N7'].includes(id))p.rites={floor:1,run:1,buffs:{},echoes:{hero:3},summons:{},zones:[]};
  for(const mat of ['bomb_physical','irrigator_charge','camp_supply','field_dressing','repair_kit_basic','repair_kit_standard','improvised_lure'])s.bag['item_consumable_'+mat]=2;
  const range=id==='N1'?34:d.k===0?40:106;
- const e={id:'bat',type:'enemy_cave_bat',hp:10000,maxHp:10000,x:s.x+Math.cos(a)*range/3072,y:s.y+Math.sin(a)*range/2048,stun:100};
+ const e={id:'bat',type:'enemy_cave_bat',hp:10000,maxHp:10000,x:s.x+Math.cos(a)*range/caveWidth,y:s.y+Math.sin(a)*range/caveHeight,stun:100};
  const rows=Array(64).fill('.'.repeat(96));
  p.visited['1-1']={depth:1,layout:1,enemies:[e],nodes:[],sites:[],terrain:{mine:{rows,cell:16},formations:[]}};
  p.ranks[d.storage]=r;

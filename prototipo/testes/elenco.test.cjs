@@ -446,3 +446,24 @@ test('passada do herói separa as botas sem deslocar apoio, arma ou gesto',()=>{
     }
   }
 });
+
+test('a cabeça do herói fica acima da gola sem arrastar o tronco ou a arma',()=>{
+  const P=env.Piloto;
+  for(const armor of [null,'item_armor_heavy_steel'])for(const dir of P.dirs){
+    const look=env.HeroiEquipado.look({worn:{armor}},{dir});
+    for(const action of ['idle','walk','light','heavy','guard','dodge']){
+      for(let n=0;n<P.frames(action,look.id);n++){
+        const opt={...look,action};
+        const p=P.pose(opt,n),base=P.pose({...opt,neckHeight:0},n);
+        const lift=base.head[1]-p.head[1];
+        // Durante a cambalhota o corpo se recolhe até a pose comum.
+        if(action==='dodge'&&p.t>0&&p.t<1){
+          assert.ok(lift>=0&&lift<=3.00001);
+          if(p.t>=.31&&p.t<=.64)assert.equal(lift,0);
+        }else assert.equal(lift,3,action+' '+n);
+        assert.deepEqual(p.chest,base.chest);
+        assert.deepEqual(p.limbs,base.limbs);
+      }
+    }
+  }
+});

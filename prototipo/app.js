@@ -218,12 +218,8 @@
       road=Aventura.land(s,scene==='farm'&&from==='cave'?'mine':scene);
     }else if(scene==='cave'){
       Aventura.land(s,'cave');
-      const mine=Aventura.view(s).terrain?.mine;
-      const mouth=mine?.rail[0],forward=mine?.rail[1];
-      const length=mouth?Math.hypot(forward[0]-mouth[0],forward[1]-mouth[1]):1;
-      const entry=mouth?{x:(mouth[0]+68*(forward[0]-mouth[0])/length)/1536,
-        y:(mouth[1]+68*(forward[1]-mouth[1])/length)/1024}:undefined;
-      discoveryXp=Aventura.arrive(s,entry);
+      road={facing:'down'};
+      discoveryXp=Aventura.arrive(s,PisoCaverna.patamar('ascent'));
     }
     if(scene==='cave' && s.village)s.village.visitedCave=true;
     s.tutorial=false;nearLabel='';close(false);world?.effect('travel',road);
@@ -482,9 +478,9 @@
       ctx.fillStyle=g.locked(id)?'#4b3342':s.village.room===id?'#1e5554':'#674331';ctx.fillRect(l+1,t+1,bw-2,bh-2);
       ctx.strokeStyle='#b57b47';ctx.strokeRect(l+4,t+4,bw-8,bh-8);
       ctx.fillStyle='#f0c37b';for(const a of [l+3,l+bw-7])for(const b of [t+3,t+bh-7])ctx.fillRect(a,b,4,4);
-      ctx.save();ctx.beginPath();ctx.rect(l+3,t,bw-6,bh);ctx.clip();ctx.fillStyle='#fff2d2';ctx.textAlign='center';ctx.font='bold 18px Georgia';
+      ctx.save();ctx.beginPath();ctx.rect(l+3,t,bw-6,bh);ctx.clip();ctx.fillStyle='#fff2d2';ctx.textAlign='center';ctx.font='bold 18px Georgia, "Times New Roman", serif';
       ctx.fillText(Idioma.texto(Aldeia.roomName(id)),l+bw/2,t+bh/2,Math.max(1,bw-16));
-      if(g.locked(id)){ctx.font='11px sans-serif';ctx.fillStyle='#dbc8b8';ctx.fillText(Idioma.escolher('Reservado','Reserved'),l+bw/2,t+bh/2+16);}ctx.restore();
+      if(g.locked(id)){ctx.font='11px "Segoe UI", system-ui, sans-serif';ctx.fillStyle='#dbc8b8';ctx.fillText(Idioma.escolher('Reservado','Reserved'),l+bw/2,t+bh/2+16);}ctx.restore();
     }
     ctx.fillStyle='#f8d57c';ctx.beginPath();ctx.arc(8+(s.x*1536-g.X(-w/2))/(g.X(w/2)-g.X(-w/2))*594,8+(s.y*1024-g.Y(h/2))/(g.Y(-h/2)-g.Y(h/2))*310,5,0,Math.PI*2);ctx.fill();
     body.append(canvas);
@@ -551,7 +547,14 @@
       const d=Grimorio.actions[action];
       return {action,name:AventuraDados.skills[action]?.name||d?.name||action,icon:d?[d.k,d.i]:null};
     });
-    bookFrame.contentWindow.postMessage({bookState:{points:Grimorio.points(a),balance:a.points,level:s.level,party:s.village?.party?.[0],allyMode:a.allyMode,allyReason:a.allyReason,echoes:a.rites?.echoes?.hero,skills,slots,levels,report}},'*');
+    const choices={spec:a.specializations||{},evo:a.evolutions||{}},locks={spec:{},evo:{}};
+    for(const kind of ['spec','evo']){
+      const catalog=kind==='spec'?Grimorio.specialties:Grimorio.evolutions;
+      for(const [key,list] of Object.entries(catalog)){
+        locks[kind][key]=Object.fromEntries([...list,{id:'none'}].map(({id})=>[id,Grimorio.choiceBlock(s,kind,key,id)]));
+      }
+    }
+    bookFrame.contentWindow.postMessage({bookState:{choices,locks,points:Grimorio.points(a),balance:a.points,level:s.level,party:s.village?.party?.[0],allyMode:a.allyMode,allyReason:a.allyReason,echoes:a.rites?.echoes?.hero,skills,slots,levels,report}},'*');
   }
   window.addEventListener('message',ev=>{
     if(area!=='skills'||!bookFrame?.isConnected||ev.source!==bookFrame.contentWindow||!ev.data?.book)return;
@@ -561,6 +564,16 @@
       bookFrame.style.height=Math.min(2800,Math.max(530,Math.ceil(m.height)+2))+'px';return;
     }
     if(m.ready){bookState();return;}
+    if(m.choice){
+      const {kind,key,id,expected}=m.choice;
+      if(kind!=='spec'&&kind!=='evo')return;
+      const catalog=kind==='spec'?Grimorio.specialties:Grimorio.evolutions;
+      if(typeof key!=='string'||!Object.hasOwn(catalog,key)||!(id==='none'||catalog[key].some(o=>o.id===id)))return;
+      const current=(kind==='spec'?s.adv.specializations:s.adv.evolutions)?.[key]||'none';
+      if(current!==expected){bookState('A escolha mudou. Confira antes de trocar.');return;}
+      const report=E.dispatch(s,'av:choose:'+kind+':'+key+':'+id);
+      persist();updateHud();bookState(report);return;
+    }
     if(['protect','pair','attack'].includes(m.allyMode)){
       s.adv.allyMode=m.allyMode;persist();bookState('Tática de companhia atualizada.');return;
     }
@@ -2751,6 +2764,14 @@
     $('shade').classList.toggle('near-talk',!!conversation());
     $('shade').dataset.patron=area==='marks'&&s.scene==='cave'?Marcas.currentCaveMark(s)?.god||'':'';
     $('shade').querySelector('.dialog').toggleAttribute('data-vale',!['intro','character','skills','inventory'].includes(area));
+    if(area.startsWith('discovery:')){
+      const site=Aventura.view(s).sites.find(p=>p.kind==='discovery'&&p.id===Number(area.slice(10)));
+      $('panelTitle').textContent=site?.label||'Descoberta';
+      const choices=Aventura.actions(s,area);
+      if(!choices.length)body.append(node('p','Este local já foi explorado.','info'));
+      for(const choice of choices)body.append(button(choice.label,()=>{close();run(choice.id);},choice.detail,choice.disabled));
+      return;
+    }
     const pages=[['inventory','Mochila','Backpack'],['character','Personagem','Character'],['skills','Talentos','Talents']];
     if(pages.some(([id])=>id===area)){
       const rail=node('nav',null,'folio-tabs');rail.setAttribute('aria-label',bagText('Páginas do personagem','Character pages'));
@@ -3175,7 +3196,7 @@
       }
       addGroup(body,'Caminhar até',destinos);
       if(s.scene==='cave'){
-        const view=Aventura.view(s),sites=view.sites.filter(p=>!p.broken&&!p.opened&&(p.kind!=='breakable'||p.ashwingNest));
+        const view=Aventura.view(s),sites=view.sites.filter(p=>p.kind!=='discovery'&&!p.broken&&!p.opened&&(p.kind!=='breakable'||p.ashwingNest));
         const interesses=sites.map(p=>{
           const def=BiomasCaverna.catalog[p.band];
           const name=p.ashwingNest?'Ninho da Matriarca Ashwing':p.kind==='vista'?def.vista:p.kind==='trace'?def.traces[p.variant][0]:'Baú do andar';

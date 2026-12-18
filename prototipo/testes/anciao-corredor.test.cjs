@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),E=require('../estado'),P=require('../piso-caverna');
 
@@ -21,10 +22,10 @@ for(const [time,x,y,min,bodies] of [
 ])test('rolagem cercada aos '+time+' s atravessa o Ancião sem atravessar a parede',()=>{
   const {s,a,f}=floor('medium_bromecian');
   Object.assign(s,{x,y});a.heading='up';
-  f.enemies=bodies.map(([type,dx,dy],i)=>({id:'e'+i,type,hp:300,boss:type===elder,x:x+dx/3072,y:y+dy/2048}));
+  f.enemies=bodies.map(([type,dx,dy],i)=>({id:'e'+i,type,hp:300,boss:type===elder,x:x+dx/caveWidth,y:y+dy/caveHeight}));
   const range=A.dodgeDistance(s),energy=s.energy,cost=A.dodgeCost(s);
   assert.equal(A.act(s,'av:dodge'),'Esquiva.');
-  const distance=Math.hypot((s.x-x)*3072,(s.y-y)*2048);
+  const distance=Math.hypot((s.x-x)*caveWidth,(s.y-y)*caveHeight);
   assert.ok(distance>=min&&distance<=range+1e-6,String(distance));
   assert.ok(Math.abs(s.energy-energy+cost)<1e-6);
   assert.ok(f.enemies.every(e=>P.separado(s,e)));
@@ -41,7 +42,7 @@ test('garra inicial do Ancião respeita as faixas de proteção com 215 PV',()=>
   for(const [armor,min,max] of [['',3,4],['light_leather',5,6],['medium_bromecian',7,8],['heavy_blackstone',10,12]]){
     const {s,f}=floor(armor),boss=f.enemies.find(e=>e.boss);
     f.enemies=[boss];f.trap=false;boss.next=0;
-    Object.assign(s,{x:boss.x-28/3072,y:boss.y});
+    Object.assign(s,{x:boss.x-28/caveWidth,y:boss.y});
     const hp=s.hp;
     A.tick(s,.03);
     assert.equal(boss.pending.id,'action_draconic_elder_melee');

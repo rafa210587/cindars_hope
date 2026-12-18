@@ -26,7 +26,8 @@ test('Colosso contra nível 23 • pancada desconta defesa e preserva o saldo de
 test('a esquiva em sequência cobra o custo exibido, limita a fadiga e descansa',()=>{
   const {s}=partida(30),a=s.adv;
   const base=A.dodgeCost(s);
-  for(const fator of [1,1.25,1.5,1.5]){
+  const step=.25*(1-.30*(a.attributes.breath*.005/.19));
+  for(const fator of [1,1+step,1+2*step,1+2*step]){
     const energia=s.energy;
     assert.equal(A.dodgeCost(s),base*fator);
     A.act(s,'av:dodge');

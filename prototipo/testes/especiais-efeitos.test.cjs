@@ -6,7 +6,7 @@ function sample(view,clock=1){
    if(k in obj)return obj[k];
    return (...args)=>{
      for(const a of args)if(typeof a==='number')assert.ok(Number.isFinite(a),k+' com coordenada inválida');
-     if(k==='lineTo'||k==='ellipse')strokes.push([k,...args]);
+     if(k==='fillRect'||k==='lineTo'||k==='ellipse')strokes.push([k,...args]);
    };
  }});
  drawGround(ctx,{adv:{clock,run:1,floor:1},scene:'cave'},view,clock,1280,720);
@@ -27,7 +27,7 @@ test('a chuva sinaliza cada área e cada meteoro desce até o ponto marcado',()=
  const areas=[.2,.5,.8].map(x=>({x,y:.4,radiusPx:16}));
  const pending={id:'starfallMeteorRain',areas,at:1.5,duration:1,x:.5,y:.5};
  const cues=sample({enemies:[{x:.3,y:.5,pending}]});
- for(const a of areas)assert.ok(cues.some(([k,x])=>k==='ellipse'&&x===a.x*1280));
+ for(const a of areas)for(const dir of [-1,1])assert.ok(cues.some(([k,x,y])=>k==='fillRect'&&x===a.x*1280+dir*a.radiusPx&&y===288));
  const fall=remaining=>sample({blasts:areas.map(a=>({...a,remaining,duration:1,kind:'meteor'}))});
  assert.notDeepEqual(fall(.8),fall(.1));
 });

@@ -258,7 +258,7 @@
    frame(g,left?rose:gold,-6,-16,12,10,ivory);
    if(left){
      frame(g,dark,-10,-45,20,13);
-     g.fillStyle=ivory;g.font='bold 9px monospace';g.textAlign='center';g.fillText(String(left),0,-35);
+     g.fillStyle=ivory;g.font='bold 9px "Segoe UI", system-ui, sans-serif';g.textAlign='center';g.fillText(String(left),0,-35);
    }else{
      box(g,ivory,-1,-15,2,8);box(g,ivory,-4,-12,8,2);
    }
@@ -316,7 +316,7 @@
      for(const x of [16,160,304])lamp(g,x,2);
      for(let i=0;i<6;i++)for(const row of [0,1]){
        const x=40+48*i,y=46+84*row;
-       frame(g,oak,x-17,y+7,34,12);g.fillStyle=ivory;g.font='bold 9px monospace';g.textAlign='center';g.fillText(String(1+i+row*6),x,y+16);
+       frame(g,oak,x-17,y+7,34,12);g.fillStyle=ivory;g.font='bold 9px "Segoe UI", system-ui, sans-serif';g.textAlign='center';g.fillText(String(1+i+row*6),x,y+16);
      }
    }
    for(const o of h.items.filter(a=>a.room===id)){

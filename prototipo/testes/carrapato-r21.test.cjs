@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const ateImpacto=require('./ate-impacto.cjs');
 const test=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),E=require('../estado');
@@ -8,7 +9,7 @@ function setup(){
   const s=E.novo(),a=s.adv;
   Object.assign(s,{scene:'cave',x:.5,y:.5,hp:100,energy:100,mana:100});
   Object.assign(a,{clock:10,grace:0,heading:'right',target:'tick',conflict:null});
-  const e={id:'tick',type:'enemy_ember_tick',hp:300,maxHp:300,level:46,x:s.x+18/3072,y:s.y,uses:1,phase:1,next:0};
+  const e={id:'tick',type:'enemy_ember_tick',hp:300,maxHp:300,level:46,x:s.x+18/caveWidth,y:s.y,uses:1,phase:1,next:0};
   const f=a.visited['1-1']={depth:1,enemies:[e],nodes:[],sites:[],trap:false,terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
   return {s,a,e,f};
 }
@@ -41,13 +42,14 @@ for(const evade of [false,true])test('explosão única na morte, com esquiva '+e
 test('Estouro de Corrupção espera após a morte, persiste e permite sair da área',()=>{
   for(const recuar of [false,true]){
     const {s,a,e,f}=setup();
-    e.type='enemy_blackstone_thrall';A.tick(s,.01);
-    assert.equal(e.pending.id,'action_blackstone_thrall_melee');
+    // A primeira ação é própria. Na segunda o veterano já pode usar Ruptura.
+    e.type='enemy_blackstone_thrall';e.uses=recuar?1:0;A.tick(s,.01);
+    assert.equal(e.pending.id,recuar?'school_C20':'action_blackstone_thrall_melee');
     e.pending=null;e.next=100;e.hp=1;
     ateImpacto(s,'av:light');assert.equal(e.hp,0);
     assert.equal(f.blasts.length,1);assert.equal(f.blasts[0].art,'blackstoneBurst');
     const saved=E.carregar('teste',{getItem:()=>JSON.stringify(s)});
-    if(recuar)saved.y+=60/2048;
+    if(recuar)saved.y+=60/caveHeight;
     for(let i=0;i<16;i++)A.tick(saved,.05);
     assert.equal(saved.hp,100);assert.ok(!saved.adv.corruption);
     A.tick(saved,.06);

@@ -26,7 +26,7 @@ test('Bola de Fogo grava a afinidade de Senya, e o Wyrm rejeita o feitiço e o e
     if(immune)foe.type='enemy_cindershard_wyrm';
     s.adv.spell='spell_fireball';s.adv.grimoire.push(s.adv.spell);
     A.act(s,'av:magic');assert.equal(s.adv.lastOffensiveElement,'fire');assert.equal(s.mana,75);
-    assert.equal(foe.hp===hp,immune);
+    assert.equal(foe.hp,hp);A.tick(s,.22);A.tick(s,.22);assert.equal(foe.hp===hp,immune);
     mark(s);const {events}=shoot(s),echo=events.filter(e=>e.art==='ranged_lunar_senya');
     assert.deepEqual(echo.map(e=>e.element),immune?[]:['fire']);
   }

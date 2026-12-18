@@ -1,14 +1,19 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');
 const av=require('../aventura.js'),regras=require('../populacao-caverna.js');
+const escala=require('../piso-caverna').escala,W=1536*escala,H=1024*escala;
 function gerar(andar,seed){
   const s={scene:'cave',hp:100};
   av.init(s);Object.assign(s.adv,{floor:andar,world:seed,run:1});av.view(s);
   return {s,f:s.adv.visited['1-'+andar]};
 }
 test('a população segue uma única curva de profundidade, inclusive nos andares finais',()=>{
-  assert.equal(regras.orcamento(1),54);assert.equal(regras.orcamento(101),116);
-  for(let d=2;d<=101;d++)assert.ok([0,1].includes(regras.orcamento(d)-regras.orcamento(d-1)));
+  assert.equal(regras.orcamento(1),78);assert.equal(regras.orcamento(101,3),166);
+  for(let d=1;d<=101;d++){
+    const anterior=Math.round((32+(d-1)*.36)*1.70);
+    const base=Math.round(anterior*1.25);
+    for(const bosses of [0,1,3])assert.equal(regras.orcamento(d,bosses),bosses+Math.round((base-bosses)*1.15));
+  }
 });
 test('orçamento inicial inclui todos os guardiões e preserva layouts históricos',()=>{
   const layouts={1:39638177,15:16006011,30:43812290,45:31822974,60:56759264,
@@ -19,7 +24,7 @@ test('orçamento inicial inclui todos os guardiões e preserva layouts históric
     const {area,percurso,total}=f.population;
     assert.ok(area>0&&percurso>2000);
     assert.equal(f.enemies.length,total);
-    assert.equal(total,regras.orcamento(andar));
+    assert.equal(total,regras.orcamento(andar,f.enemies.filter(e=>e.boss).length));
     assert.equal(new Set(f.enemies.map(e=>e.id)).size,total);
     assert.ok(f.enemies.every(e=>e.level===andar));
     if(andar===101)assert.equal(f.enemies.filter(e=>e.sealed).length,2);
@@ -64,7 +69,7 @@ test('a mesma espécie cresce com o andar e conserva seus PV quando o jogador so
 test('enxames, patrulhas mistas e solitários respeitam o perfil e nascem próximos',()=>{
   const rule=require('../encontros-caverna'),catalog=require('../aventura-dados').enemies;
   let mixed=0,swarm=0;
-  const distance=(a,b)=>Math.hypot((a.x-b.x)*3072,(a.y-b.y)*2048);
+  const distance=(a,b)=>Math.hypot((a.x-b.x)*W,(a.y-b.y)*H);
   let nearby=0,tagged=0;
   for(const d of [1,11,26,41,56,71,86,100,101])for(const seed of [45,713]){
     const {s,f}=gerar(d,seed),common=f.enemies.filter(e=>!e.boss);
@@ -102,12 +107,12 @@ test('patrulha percorre a toca em grupo antes do combate e continua igual após 
   const leader=members[0],route=f.terrain.mine.encounter.packs[0];
   // Observar fora do alcance de combate, na mesma distância usada pela câmera.
   for(let angle=0;angle<2*Math.PI;angle+=Math.PI/18){
-    const x=leader.x+Math.cos(angle)*680/3072,y=leader.y+Math.sin(angle)*680/2048;
+    const x=leader.x+Math.cos(angle)*680/W,y=leader.y+Math.sin(angle)*680/H;
     if(piso.clear(x,y,f.nodes)){Object.assign(s,{x,y});break;}
   }
   for(let i=0;i<28;i++)av.tick(s,.25);
   for(const e of members){
-    const dx=(e.x-e.postX)*3072,dy=(e.y-e.postY)*2048;
+    const dx=(e.x-e.postX)*W,dy=(e.y-e.postY)*H;
     assert.ok(Math.hypot(dx,dy)>22&&dx*route.dx+dy*route.dy>0);
     assert.ok(!e.pending&&piso.clear(e.x,e.y,f.nodes));
   }
@@ -116,7 +121,7 @@ test('patrulha percorre a toca em grupo antes do combate e continua igual após 
   assert.deepEqual(restored.adv.visited['1-1'].enemies,f.enemies);
 });
 test('vigias defendem o baú com visão e os encontros respeitam a geometria do bioma',()=>{
-  const distance=(a,b)=>Math.hypot((a.x-b.x)*3072,(a.y-b.y)*2048);
+  const distance=(a,b)=>Math.hypot((a.x-b.x)*W,(a.y-b.y)*H);
   let vigias=0;
   for(const d of [1,11,26,41,56,71,86,100,101])for(const seed of [45,46,713]){
     const {s,f}=gerar(d,seed),enc=f.terrain.mine.encounter;

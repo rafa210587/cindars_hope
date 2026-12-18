@@ -402,7 +402,7 @@
         px(g,ferro,u-10,v+12,21,3);px(g,'#65eaff',u-10,v+12,R(n*21/max),3);
         g.save();
         if(state.x*1500>626){g.translate(2*u,0);g.scale(-1,1);}
-        g.font='bold 6px monospace';g.textAlign='center';
+        g.font='bold 6px "Segoe UI", system-ui, sans-serif';g.textAlign='center';
         g.lineWidth=1.5;g.strokeStyle=borda;g.strokeText(n+'/'+max,u,v+22);
         g.fillStyle=fio;g.fillText(n+'/'+max,u,v+22);g.restore();
       }

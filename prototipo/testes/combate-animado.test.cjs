@@ -16,6 +16,25 @@ function arena(){
   return {s,enemy};
 }
 
+for(const id of ['C01','D01','M01'])test('pose, dano e barra seguem o tempo ativo · '+id,t=>{
+  let now=10000;t.mock.method(Date,'now',()=>now);
+  const {s,p,e}=require('./grimorio-arena.cjs')(av,require('../grimorio'))(id);
+  p.target=e.id;e.postureStun=e.recoverUntil=10;
+  av.act(s,id==='M01'?'av:slot:0':'av:light');
+  const ev=av.effects(s)[0];
+  now+=500;
+  assert.equal(art.attackAge(ev,p.clock,.5),0);
+  let prior=0;
+  for(let i=0;i<100&&e.hp===10000;i++){
+    prior=p.clock;now+=10;av.tick(s,.01);
+    assert.equal(av.view(s).enemies[0].hp,e.hp);
+    assert.equal(av.effects(s).some(v=>v.kind==='impact'&&v.target===e.id),e.hp<10000);
+  }
+  assert.ok(e.hp<10000);
+  const contact=id==='M01'?.32:ev.delaySeconds;
+  if(ev.projectile)assert.ok(ev.flight&&ev.done&&prior>contact);
+  else assert.ok(prior<contact&&art.attackAge(ev,p.clock,1)>=contact);
+});
 test('magia desenha o dano confirmado, expira e não reaparece ao carregar',t=>{
   let now=10000;
   t.mock.method(Date,'now',()=>now);
@@ -24,7 +43,8 @@ test('magia desenha o dano confirmado, expira e não reaparece ao carregar',t=>{
   const cast=av.effects(s)[0];assert.equal(cast.kind,'magic');
   assert.equal(enemy.hp,before);
   now+=190;av.tick(s,.19);assert.equal(enemy.hp,before);
-  now+=11;av.tick(s,.011);
+  now+=159;av.tick(s,.159);assert.equal(enemy.hp,before);
+  now+=1;av.tick(s,.001);
   const impact=av.effects(s).find(e=>e.kind==='impact'&&e.target===enemy.id);
   assert.equal(cast.art,'arcane_projectile');
   assert.equal(impact.amount,before-enemy.hp);
@@ -33,10 +53,8 @@ test('magia desenha o dano confirmado, expira e não reaparece ao carregar',t=>{
   const ctx=new Proxy({globalAlpha:1,fillText:(value,x,y)=>{labels.push(value);baselines.push(y);}},{
     get(target,key){return target[key]??(()=>{});}
   });
-  now+=impact.delay-1;
+  assert.equal(impact.delay,0);
   art.drawEffects(ctx,s,av.view(s),1,1536,1024,{},()=>{});
-  assert.deepEqual(labels,[]);
-  now+=1;art.drawEffects(ctx,s,av.view(s),1.1,1536,1024,{},()=>{});
   assert.deepEqual(labels,['−'+impact.amount+(impact.critical?'!':'')]);
   assert.ok(baselines[0]<=impact.ty*1024-require('../escala-criaturas').altura(enemy.type)-10,'valor do dano acima da cabeça e da barra da criatura');
   now+=1500;
@@ -82,10 +100,10 @@ test('besouro gerado no andar três abre as pinças, fecha no contato e recolhe 
   vm.runInNewContext(fs.readFileSync(require.resolve('../combate-animado.js'),'utf8'),realm);
   const {s}=arena();
   delete s.adv;
-  av.init(s);s.adv.world=1;
+  av.init(s);s.adv.world=4;
   av.act(s,'av:down');av.act(s,'av:down');
   const beetle=av.view(s).enemies.find(e=>e.type==='enemy_rot_beetle');
-  assert.ok(beetle);s.x=beetle.x+24/3072;s.y=beetle.y;
+  assert.ok(beetle);s.x=beetle.x+24/require('../piso-caverna').width;s.y=beetle.y;
   const frames=[],orientation=[];
   const ctx=new Proxy({drawImage:(img,x,y,w)=>frames.push(x/w),scale:(x,y)=>orientation.push([x,y])},{
     get(target,key){return target[key]??(()=>{});}

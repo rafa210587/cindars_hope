@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const test=require('node:test'),assert=require('node:assert/strict');
 const player=require('./reacao-combate.cjs');
 const A=require('../aventura'),E=require('../estado');require('../aldeia');require('../mochila');
@@ -33,7 +34,7 @@ test('recuperar fôlego não cria outro ataque durante a preparação ou recuper
     const s=E.novo();A.preview(s,'enemies','enemy_goblin_warchief');
     const a=s.adv,e=a.visited[a.run+'-'+a.floor].enemies[0];
     a.grace=0;s.energy=30;
-    Object.assign(e,{x:s.x+18/3072,y:s.y});
+    Object.assign(e,{x:s.x+18/caveWidth,y:s.y});
     if(state==='pending')e.pending={id:'attack',at:1};
     else if(state!=='ready')e[state]=1;
     A.act(s,'av:breathe');
@@ -58,13 +59,13 @@ for(const [phase,uses,radius] of [[1,2,48],[2,2,48],[2,3,76]])test('Ancião · �
     const a=s.adv,room=a.visited[a.run+'-100'],e=room.enemies[0];
     // Uma armadilha aleatória no ponto de medição não faz parte do golpe.
     room.trap=false;
-    Object.assign(e,{elderPhase:phase,phase,uses,x:s.x+36/3072,y:s.y,pressureReady:999});
+    Object.assign(e,{elderPhase:phase,phase,uses,x:s.x+36/caveWidth,y:s.y,pressureReady:999});
     a.grace=0;A.tick(s,.05);
     const p=e.pending;
     assert.equal(p.id,phase===2?'pounce':'action_draconic_elder_kin_elder_breath');
     assert.equal(p.radiusPx,radius);
     const protectedFactor=A.depthDefense(s,e);
-    s.y+=offset/2048;
+    s.y+=offset/caveHeight;
     for(let i=0;i<40&&e.pending===p&&!a.dead;i++)A.tick(s,.05);
     assert.notEqual(e.pending,p,'O golpe anunciado deve ser resolvido em até 2 s');
     if(phase===2&&offset>radius){

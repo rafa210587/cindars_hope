@@ -1,5 +1,7 @@
 # Nove árvores de Vaalara no protótipo
 
+Esta análise precede a revisão de atributos e armas. Consulte os [resultados com as 27 especializações](resultado-especializacoes.md) para os valores atuais.
+
 Abra o [grimório](../grimorio.html?tecnica=J1) ou pressione **U** na campanha. A busca aceita nomes e códigos. O grimório mantém quatro atalhos e uma suprema equipada. As 97 ativas ocupam 291 combinações de técnica e patente. Há 55 passivas. Os IDs antigos continuam válidos. O herói e o aliado guardam ecos e invocações separadamente.
 
 ## Builds para experimentar

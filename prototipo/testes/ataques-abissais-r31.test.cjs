@@ -1,3 +1,4 @@
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),E=require('../estado');
 require('../aldeia');
@@ -6,10 +7,10 @@ function encounter(type,offset=0){
   const s=E.novo(),a=s.adv;
   Object.assign(s,{scene:'cave',x:.5,y:.5,hp:100});
   Object.assign(a,{run:1,floor:85,clock:6,grace:0});
-  const e={id:'1-85-e1',type,level:85,x:s.x-38/3072,y:s.y,hp:250,maxHp:250,phase:1,uses:1,next:6};
+  const e={id:'1-85-e1',type,level:85,x:s.x-38/caveWidth,y:s.y,hp:250,maxHp:250,phase:1,uses:1,next:6};
   const f=a.visited['1-85']={depth:85,enemies:[e],nodes:[],sites:[],terrain:{formations:[],mine:{cell:16,rows:Array(64).fill('.'.repeat(96)),encounter:{}}}};
   A.tick(s,.025);assert.ok(e.pending);
-  s.y+=offset/2048;
+  s.y+=offset/caveHeight;
   const blows=[];
   for(let i=0;i<180&&e.pending;i++){
     const oldHp=s.hp;

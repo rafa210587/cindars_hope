@@ -13,12 +13,12 @@ function prepare(raw,floor,type,uses,mode,E,A,P,distance=22){
   let place;
   // Use a reachable open patch near the spawn with a 110px perpendicular escape lane.
   for(let radius=0;radius<=160&&!place;radius+=16)for(let i=0;i<12&&!place;i++){
-    const x=e.x+Math.cos(i*Math.PI/6)*radius/3072,y=e.y+Math.sin(i*Math.PI/6)*radius/2048;
+    const x=e.x+Math.cos(i*Math.PI/6)*radius/P.width,y=e.y+Math.sin(i*Math.PI/6)*radius/P.height;
     if(!P.clear(x,y,f.nodes))continue;
     for(const side of [-1,1]){
-      const player={x:x+side*distance/3072,y};
+      const player={x:x+side*distance/P.width,y};
       if(!P.clear(player.x,y,f.nodes)||!A.sight(s,player,{x,y}))continue;
-      const free=[-1,1].find(k=>[10,22,38,55,80,110].every(n=>P.clear(player.x,y+k*n/2048,f.nodes)));
+      const free=[-1,1].find(k=>[10,22,38,55,80,110].every(n=>P.clear(player.x,y+k*n/P.height,f.nodes)));
       if(free){place={x,y,player,key:free<0?'w':'s',heading:side<0?'right':'left'};break;}
     }
   }
@@ -32,6 +32,7 @@ function prepare(raw,floor,type,uses,mode,E,A,P,distance=22){
   return {s,e,key:place.key};
 }
 function observe(id,pack){
+  const P=PisoCaverna;
   const q=window.duel22={events:[]},tick=Aventura.tick,seen=new WeakSet();
   Aventura.tick=function(s,dt){
     const a=s.adv,f=a.visited[a.run+'-'+a.floor],e=f?.enemies.find(o=>o.id===id);
@@ -44,11 +45,11 @@ function observe(id,pack){
       const options=[['w',0,-1],['s',0,1],['a',-1,0],['d',1,0]].map(([key,dx,dy])=>{
         let free=0;
         for(let n=8;n<=120;n+=8){
-          if(!PisoCaverna.clear(s.x+dx*n/3072,s.y+dy*n/2048,f.nodes))break;
+          if(!PisoCaverna.clear(s.x+dx*n/P.width,s.y+dy*n/P.height,f.nodes))break;
           free=n;
         }
         const n=Math.min(free,64);
-        const clearance=Math.min(...packmates.map(o=>Math.hypot((s.x-o.x)*3072+dx*n,(s.y-o.y)*2048+dy*n)));
+        const clearance=Math.min(...packmates.map(o=>Math.hypot((s.x-o.x)*P.width+dx*n,(s.y-o.y)*P.height+dy*n)));
         return {key,score:clearance+free*.24};
       });
       q.escape=options.sort((u,v)=>v.score-u.score)[0].key;

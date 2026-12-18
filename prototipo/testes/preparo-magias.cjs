@@ -8,7 +8,8 @@ function measure(A,D,id){
   a.visited['1-1']={depth:1,layout:1,enemies:[e],nodes:[],sites:[],trap:false,
     terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
   a.grimoire.push(id);a.spell=id;a.grace=30;
-  function applied(){return e.hp<200||s.hp>20||a.barrier>0||!!a.reactions?.[d.reaction];}
+  // Mede a liberação da magia. Os projéteis só retiram vida ao final do voo.
+  function applied(){return !!a.flyingSpells?.some(shot=>shot.id===id)||e.hp<200||s.hp>20||a.barrier>0||!!a.reactions?.[d.reaction];}
   A.act(s,'av:magic');
   const atInput=applied(),cost=100-s.mana;
   for(let i=1;i<Math.round(d.castTime*100);i++)A.tick(s,.01);

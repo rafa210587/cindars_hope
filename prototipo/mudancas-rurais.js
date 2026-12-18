@@ -257,7 +257,7 @@
        }
        g.fillStyle='#492e27';g.fillRect(x+54,34,18,17);g.fillStyle='#ffd079';g.fillRect(x+83,36,11,8);
        g.fillStyle='#14233977';g.fillRect(x+63,0,63,52);
-       g.fillStyle='#fff';g.font='bold 12px sans-serif';g.fillText(colors[k].name,x+45,66);
+       g.fillStyle='#fff';g.font='bold 12px "Segoe UI", system-ui, sans-serif';g.fillText(colors[k].name,x+45,66);
      }
    }
    body.append(canvas);

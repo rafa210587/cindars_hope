@@ -1,8 +1,9 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const test=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),G=require('../grimorio'),T=require('../mira-controle');
 const arena=require('./grimorio-arena.cjs')(A,G);
-const W=3072,H=2048;
+const W=caveWidth,H=caveHeight;
 const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' ≠ '+y);
 const floor=s=>s.adv.visited['1-1'];
 test('mira com mouse usa ponto do mundo e limita distância sem alterar o custo',()=>{

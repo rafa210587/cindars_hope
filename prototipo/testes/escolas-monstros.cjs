@@ -19,10 +19,13 @@ for(const [type,d] of Object.entries(data.enemies)){
  assert.equal(e.mana,e.maxMana);assert.equal(e.energy,e.maxEnergy);
 }
 const seen=new Set();
-for(const [type,codes] of Object.entries(schools.profiles)){
+for(const type of Object.keys(schools.profiles)){
+ if(data.enemies[type].boss)continue;
+ const codes=schools.kit({type}).map(t=>t.code);
  const used=new Set();
- for(const condition of ['normal','bleed','chill'])for(const px of [32,65,108])for(const n of [1,2,3,4]){
-  const {s,p,e}=enemy(type,px,n);
+ for(const condition of ['normal','bleed','chill'])for(const px of [32,65,108])for(const n of [3,1,2,4])for(const turn of codes.keys()){
+  if(used.has(codes[turn]))continue;
+  const {s,p,e}=enemy(type,px,n);e.schoolTurn=turn;
   if(condition==='bleed')p.dot={status:'status_bleed',next:10,end:12,damage:1};
   if(condition==='chill')p.chillUntil=10;
   av.tick(s,.1);
@@ -40,12 +43,13 @@ for(const [type,codes] of Object.entries(schools.profiles)){
  }
  assert.deepEqual(used,new Set(codes),type);
 }
+assert.deepEqual(seen,new Set(Object.values(schools.moves).map(m=>m.code)));
 for(const [type,px] of [['enemy_veilkin_pyromancer',108],['enemy_thorn_archer',100]]){
- for(const condition of ['exhausted','first','boss','festival','cooldown']){
+ for(const condition of ['exhausted','first','festival','cooldown']){
   const e={type,uses:1},a={clock:1};schools.prepare(e,1);
   if(condition==='exhausted')e.energy=e.mana=0;
   if(condition==='first')e.uses=0;
-  if(condition==='boss')e.boss=true;
+
   if(condition==='festival')a.festivalMatch={};
   if(condition==='cooldown')e.schoolReady=5;
   assert.equal(schools.choose(e,a,px,32),undefined);

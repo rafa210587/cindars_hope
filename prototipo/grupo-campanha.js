@@ -118,7 +118,7 @@ function order(s,id){
 function intercept(s,damage){
  if(!damage||orderState(s)?.order!=='protect'||!s.adv.partyOrder.blocks)return damage;
  const m=members(s)[0];
- if(Math.hypot((m.x-s.x)*3072,(m.y-s.y)*2048)>105)return damage;
+ if(Math.hypot((m.x-s.x)*globalThis.PisoCaverna.width,(m.y-s.y)*globalThis.PisoCaverna.height)>105)return damage;
  const ratio=(m.gear.shield?.includes('tower') ? .5 : m.gear.shield ? .4 : .15)+.1*training(s,m);
  if(damage*ratio<1)return damage;
  m.lastCombat=s.adv.clock;

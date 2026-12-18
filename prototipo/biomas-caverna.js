@@ -95,8 +95,24 @@
     let frame=variants[material];
     if(frame==null)return false;
     if(material==='copper'&&Number(node.id?.split('-n').pop())%2===1)frame=2;
-    const local=band>0&&ready(biomeOres);
-    ctx.drawImage(local?biomeOres:oreSheet,frame*66,local?band*64:0,66,64,Math.round(x)-22,Math.round(y)-42,45,43);
+    const local=band>0&&ready(biomeOres),spent=node.remaining<=0;
+    // A rocha lavrada é mais baixa que o veio e já não impede os passos.
+    const hash=globalThis.PisoCaverna.layoutNoise,seed=Math.round(x)*31+Math.round(y);
+    ctx.save();ctx.translate(Math.round(x),Math.round(y));
+    lens(ctx,0,-3,24,7,shadow[band]+'73');
+    ctx.drawImage(local?biomeOres:oreSheet,spent?0:frame*66,local?band*64:0,66,64,-22,spent?-20:-42,45,spent?21:43);
+    if(spent){
+      stroke(ctx,[[-10,-15],[-3,-14],[1,-11],[6,-12],[11,-10]],shadow[band]+'ad',1.4);
+      stroke(ctx,[[1,-11],[-2,-7],[-1,-4]],shadow[band]+'ac');
+    }
+    for(let i=0;i<(spent?18:11);i++){
+      const a=hash(i,1,seed)*Math.PI*1.35-.54;
+      const r=20+hash(i,2,seed)*10,dx=Math.round(Math.cos(a)*r),dy=Math.round(Math.sin(a)*r*.36)-4;
+      const size=1+Math.floor(hash(i,3,seed)*3);
+      stoneChip(ctx,dx,dy,size,shadow[band],geology[band][0]);
+      ctx.fillStyle=accent[band]+'89';ctx.fillRect(dx-1,dy-1,size,1);
+    }
+    ctx.restore();
     return true;
   }
   function poly(ctx,points,paint,outline){
@@ -511,16 +527,6 @@
       unitySprite(ctx,u<.76?'litter_gravel':'litter_pebbles',x+6,y+7,10+u*12,7+u*7);
     }
     drawRail(ctx,mine.rail||[],seed,hash,true);
-    // A boca do poço assenta no mesmo chão. As lascas ficam nos flancos e
-    // deixam o eixo dos degraus livre para a aproximação.
-    for(const [sx,sy] of [[.17*W,.80*H],[.84*W,.23*H]]){
-      lens(ctx,sx,sy-1,17,4,'rgba(48,40,31,.27)');
-      for(let i=0;i<14;i++){
-        const u=hash(i,942+Math.floor(sx),seed),v=hash(i,943+Math.floor(sx),seed);
-        const x=sx+(i%2?1:-1)*(9+u*12),y=sy-4+v*7;
-        stoneChip(ctx,x,y,.55+u,'#514c40','#98907a');
-      }
-    }
     if(mine.siding)drawRail(ctx,mine.siding,seed,hash);
     for(const [i,p] of (formations||[]).entries())formation(ctx,p,0,seed+53*i+(p.variant||0),hash);
     ctx.restore();
@@ -799,6 +805,86 @@
     }
     ctx.restore();
   }
+  function dangerPlate(g,p,time){
+    const ink='#241b24',tone={spikes:'#ffd184',stakes:'#ee9057',blast:'#ff5635',acid:'#b4ee4b',stone:'#79e9ed'}[p.kind];
+    const active=p.active,alert=p.warning;
+    const flash=alert?Math.min(1,p.fraction):active?1:0;
+    // A antecipação aquece o pavio, sacode a pedra ou expele gotas.
+    if(alert){
+      g.translate(Math.round(Math.sin(time*37)*flash*2),-Math.round(3*flash));
+      for(let i=0;i<12;i++){
+        const t=(time*2+i*.37)%1;
+        const x=Math.round((i%2?-1:1)*(5+flash*17)*t);
+        const y=Math.round(-t*(9+i%4*5)-(p.kind==='blast'?12:0));
+        g.fillStyle=i%3?tone:'#fff3c0';g.fillRect(x,y,2+i%2,3);
+      }
+    }
+    lens(g,0,3,16,8,ink);
+    if(p.kind==='stone'){
+      if(flash>.6){
+        const lift=Math.min(1,(flash-.6)*3);
+        for(const side of [-1,1]){
+          g.save();g.scale(side,1);g.translate(8+10*lift,5-6*lift);
+          poly(g,[[-4,2],[0,-6],[7,-8],[11,-2],[10,7],[2,8]],'#45445a',ink);
+          poly(g,[[0,-6],[7,-8],[11,-2],[4,0]],'#9693a4');
+          g.fillStyle=tone;g.fillRect(3,2,4,2);
+          g.restore();
+        }
+        g.translate(0,-7*lift);
+      }
+      poly(g,[[-14,3],[-11,-10],[-4,-16],[8,-14],[14,-5],[12,4],[1,8]],'#5e6171',ink);
+      poly(g,[[-11,-10],[-4,-16],[8,-14],[3,-9],[-5,-6]],'#9ca2ad');
+      stroke(g,[[4,-14],[0,-8],[4,-5],[1,3]],alert?tone:'#3d3841',2);
+      if(alert||active)for(const i of [-8,5])lens(g,i,-4,3,p.fraction>.7?2:.8,'#fffdd0');
+    }else if(p.kind==='acid'){
+      if(active){
+        // Poça de borda irregular. As bolhas sobem no ritmo dos pulsos de ácido.
+        const phase=p.progress??.2;
+        for(let j=-16;j<=16;j++){
+          const x=j*2.5,wave=Math.sin(j*.66+time*5);
+          const reach=Math.sqrt(1-j*j/289);
+          const top=Math.round(reach*(25+4*wave+3*Math.cos(j)));
+          const base=Math.round(reach*(24+4*Math.cos(j*.87+time*5)));
+          g.fillStyle='#304722';g.fillRect(x,-top,3,top+base+3);
+          g.fillStyle='#80ad33';g.fillRect(x,-top,3,top+base);
+          g.fillStyle='#507922';g.fillRect(x,-top+3,3,Math.max(1,top+base-7));
+          if(j%3) {g.fillStyle='#b3e333';g.fillRect(x,base-3,3,2)}
+        }
+        for(let j=0;j<15;j++){
+          const v=(phase+j*.373)%1,x=Math.round(33*Math.sin(j*2.43)),y=Math.round(15*Math.cos(j*1.37)-19*v);
+          const r=1+Math.round(2*Math.sin(v*Math.PI));
+          g.fillStyle='#a7d823';g.fillRect(x-r,y-r,2*r+1,2*r+1);
+          g.fillStyle='#efffa7';g.fillRect(x-r,y-r,2,2);
+        }
+      }else{
+        lens(g,0,0,12,6,'#548728');
+        for(let i=0;i<4;i++){
+          const x=8*Math.sin(i*12),y=2*Math.cos(i*5)-3*Math.sin(time*4+i*2.6);
+          lens(g,x,y-3,3,3,'#98d544');lens(g,x-1,y-4,1,1,'#f7ffac');
+        }
+      }
+    }else if(p.kind==='blast'&&active){
+      globalThis.BrasasVaalara.sprite(g,0,0,p.progress??.24,p.rx);
+    }else if(p.kind==='blast'){
+      for(const x of [-9,-2,5]){
+        g.fillStyle='#9e3332';g.fillRect(x,-10,6,15);
+        g.fillStyle='#ff8961';g.fillRect(x,-10,2,13);
+      }
+      g.fillStyle='#48333a';g.fillRect(-11,-4,23,4);
+      stroke(g,[[0,-10],[2,-16],[7,-17]],'#ffd889',2);
+      if(alert)for(let i=0;i<12;i++){
+        const r=7+Math.sin(time*15+i)*3;
+        g.fillStyle=i%2?tone:'#ffea95';g.fillRect(6+r*Math.cos(i*2),-16+r*Math.sin(i*2),3,3);
+      }
+    }else{
+      const length=p.kind==='stakes'&&(alert||active)?6:1;
+      for(let i=-length;i<=length;i++){
+        const x=i*9,y=i%2*2,h=active?6+Math.round(24*Math.min(1,(1-(p.progress??.2))*1.8)):alert?5+7*flash:6;
+        poly(g,[[x-5,y+3],[x,y-h],[x+5,y+3]],p.kind==='stakes'?'#b56738':'#8e93a4',ink);
+        stroke(g,[[x-3,y],[x,y-h]],tone,2);
+      }
+    }
+  }
   function trapMechanism(ctx,trap,band,W,H,time){
     if(!trap)return;
     const active=trap.armed,pulse=(1+Math.sin(time*2.2))*.5;
@@ -807,6 +893,9 @@
     const scale=globalThis.PisoCaverna.escala;
     ctx.scale(1/scale,1/scale);
     if(active&&trap.revealed)pulseLight(ctx,0,0,34,accent[band],.17+pulse*.08);
+    if(trap.kind&&(active||trap.warning||trap.active)){
+      dangerPlate(ctx,trap,time);ctx.restore();return;
+    }
     lens(ctx,0,2,16,9,shadowInk);
     if([0,4,7,8].includes(band)){
       // Laje do tamanho da área de gatilho; o fio tenso relaxa após disparar.
@@ -1024,6 +1113,155 @@
     }
     ctx.restore();
   }
+  // Acompanhar a tangente do ramal de cada ponta. Os dormentes, lajes ou
+  // raízes começam na soleira e se dissolvem no próprio caminho da planta.
+  function landings(ctx,mine,band,seed,W,H,hash){
+    if(!mine.rail?.length)return;
+    const [face,dark,,vein,light]=geology[band];
+    for(const stair of globalThis.PisoCaverna.escadas){
+      const reverse=stair.area==='descent',x=stair.x*W,y=stair.y*H;
+      const rail=reverse?mine.rail.slice().reverse():mine.rail;
+      const aim=rail.find(([a,b])=>Math.hypot(a-x,b-y)>36)||rail.at(-1);
+      const angle=Math.atan2(aim[1]-y,aim[0]-x);
+      ctx.save();ctx.translate(x,y);
+      lens(ctx,0,-1,17,4,shadow[band]+'50');
+      if(!band){
+        // Soleira horizontal sob todo o vão, inclusive no lado oposto ao ramal.
+        for(let i=0;i<3;i++){
+          const w=11-i*.6;
+          ctx.fillStyle='#423127';ctx.fillRect(-w,i*3,w*2,3.6);
+          ctx.fillStyle=i%2?'#896949':'#795a40';ctx.fillRect(-w,i*3,w*2,2.75);
+          ctx.fillStyle='#b39268';ctx.fillRect(-w,i*3,w*2,.5);
+          ctx.fillStyle='#44352a';ctx.fillRect(-w+1,i*3+1,1,1);ctx.fillRect(w-2,i*3+1,1,1);
+        }
+      }else{
+        for(let i=-2;i<=2;i++){
+          stoneChip(ctx,i*4,1.5+hash(i,21,seed),2.7,dark,face);
+        }
+      }
+      ctx.rotate(angle);
+      for(let j=0;j<11;j++){
+        const t=j/10,dx=band?4+j*4:11+j*3.4,dy=(reverse?-1:1)*3*(1-t)**2;
+        ctx.save();ctx.translate(dx,dy);ctx.globalAlpha=(1-t*t)*.9;
+        lens(ctx,0,0,6,10,base[band]+'75');
+        if(!band){
+          // O tablado de madeira alcança o primeiro dormente.
+          const half=7+hash(j,100,seed);
+          ctx.fillStyle='#392d23';ctx.fillRect(-2,-half,3.8,half*2);
+          ctx.fillStyle=j%3?'#85674c':'#947859';ctx.fillRect(-2,-half,3.1,half*2-.4);
+          ctx.fillStyle='#bc9668';ctx.fillRect(-2,-half,.45,half*2-.4);
+          ctx.fillStyle='#5a432ea8';ctx.fillRect(-.5,-j%4,.45,4);
+          for(const sign of [-1,1]){
+            ctx.fillStyle='#403127';ctx.fillRect(-1,sign*5,1.3,1.3);
+          }
+        }else if(band===1||band===6){
+          for(const sign of [-1,1]){
+            const h=sign*(5+Math.sin(j)*2);
+            stroke(ctx,[[-4,h-sign],[1,h],[5,h+sign]],dark,2);
+            stroke(ctx,[[-4,h-sign],[1,h],[5,h+sign]],light,1);
+            if(j%3===0)lens(ctx,0,h-2,1.4,.9,accent[band]);
+          }
+        }else{
+          for(const sign of [-1,1]){
+            const h=sign*(5+hash(j,sign,seed)*2);
+            poly(ctx,[[-2,0],[-2,h],[0,h+sign],[2,h],[2,0]],face,dark);
+            stroke(ctx,[[-2,0],[-2,h],[0,h+sign]],j%4?light:vein,.65);
+          }
+        }
+        for(let i=0;i<3;i++){
+          const a=hash(i,j,seed),b=hash(j,i,seed);
+          stoneChip(ctx,4*a,((i+j)%2?1:-1)*(7+b*5),.5+a,shadow[band],band&&i%3===0?light:face);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+  }
+  const passages=new Map();
+  function passage(ctx,stair,x,y,band=0){
+    const up=stair.area==='ascent',key=band*2+Number(up);
+    if(!passages.has(key)){
+      const tile=document.createElement('canvas');tile.width=100;tile.height=88;
+      const g=tile.getContext('2d');g.translate(50,80);
+      const [face,dark,,,light]=geology[band],ink=shadow[band],rim=accent[band];
+      const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
+      const rock=(a,b,w,h)=>{
+        poly(g,[[a-w,b-2],[a-w+2,b-h+3],[a-2,b-h],[a+w-2,b-h+1],[a+w,b-4],[a+w-4,b],[a-w+3,b]],face,ink);
+        poly(g,[[a-w,b-2],[a-2,b-4],[a+3,b-h+4],[a+w-2,b-h+1],[a+w,b-4],[a+w-4,b],[a-w+3,b]],dark);
+        stroke(g,[[a-w+2,b-h+3],[a-2,b-h+1],[a+w-3,b-h+2]],rim+'ac');
+        box(a-4,b-h+4,3,1,ink+'90');box(a+2,b-4,2,1,light+'80');
+      };
+      lens(g,0,-5,41,9,ink+'99');
+      if(up){
+        // A abóbada de pedra fica atrás das escoras.
+        poly(g,[[-38,-7],[-33,-46],[-17,-66],[4,-73],[25,-62],[34,-43],[38,-7]],dark,ink);
+        for(let i=-2;i<=2;i++)rock(10*i,-49+Math.abs(i)*5,10,22-Math.abs(i)*2);
+        for(const side of [-1,1]){
+          rock(25*side,-35,9,23);rock(30*side,-20,8,19);
+        }
+        box(-21,-49,42,39,'#100f16');box(-18,-47,36,19,'#090910');
+        for(const side of [-1,1]){
+          const left=side*21-4;
+          box(left,-52,9,43,ink);box(left+1,-51,6,41,'#754931');
+          box(left+1,-45,2,32,'#ab7347');box(left+4,-34,1,17,'#553421');
+          box(left,-23,9,4,'#393339');box(left+1,-23,6,1,'#8b8572');
+          stroke(g,[[side*19,-33],[side*9,-48]],'#492c21',5);
+          stroke(g,[[side*18,-34],[side*10,-47]],'#ad7646',2);
+        }
+        box(-28,-55,56,10,ink);box(-27,-54,54,7,'#794b31');box(-27,-54,54,2,'#c9975b');
+        box(-19,-50,25,1,'#583520');box(11,-51,13,1,'#ad7344');
+        for(const d of [-22,20]){box(d,-55,4,10,'#453932');box(d+1,-52,2,2,'#d5b385');}
+      }else{
+        lens(g,0,-19,37,20,'#0a0b11');
+        for(let i=-2;i<=2;i++)rock(12*i,-31+Math.abs(i)*3,8,11);
+        for(const side of [-1,1])rock(31*side,-15,8,14);
+      }
+      // Os degraus da descida somem na penumbra do poço.
+      for(let i=0;i<6;i++){
+        const w=13+i*2,h=-24+i*4;
+        box(-w,h,2*w,5,ink);box(-w+1,h,2*w-2,3,face);
+        box(-w+1,h+2,2*w-2,1,rim+'af');box((i%2?1:-1)*(4+i),h,1,3,dark);
+        box(-w,h,2*w,4,'rgba(8,6,13,'+((up?.56:.98)*(5-i)/5)+')');
+      }
+      for(const side of [-1,1]){
+        rock(side*29,-10,8,15);rock(side*33,-2,8,13);rock(side*24,-1,5,8);
+        const lx=side*29,ly=up?-39:-21;
+        box(lx-3,ly,7,11,ink);box(lx-4,ly,9,2,ink);box(lx-2,ly+2,5,6,rim);box(lx-1,ly+2,2,5,'#fff7cf');
+        const glow=g.createRadialGradient(lx,ly+4,1,lx,ly+4,17);
+        glow.addColorStop(0,rim+'80');glow.addColorStop(1,rim+'00');box(lx-17,ly-13,34,34,glow);
+        for(let j=0;j<9;j++)stoneChip(g,side*(19+j*3),Math.sin(j*7)*3-1,j%3+1,ink,face);
+      }
+      const crown=up?-54:-35;
+      if(band===1){
+        for(const [a,b,r] of [[-28,-8,4],[-35,-6,3],[35,-9,5],[12,crown-5,4],[-10,crown-7,3]]){
+          box(a-1,b-r,2,r+1,'#ebce91');
+          lens(g,a,b-r,r+1,r*.65,'#346655');lens(g,a-1,b-r-1,r,r*.55,'#65bb94');
+          box(a-2,b-r-2,2,1,'#dcf2bb');
+        }
+      }else if(band===2){
+        for(const a of [-24,-20,-15,8,13,22]){
+          const b=crown+(up?8:4);
+          poly(g,[[a-2,b],[a+2,b],[a,b+5+Math.abs(a%7)]],'#91cde8');
+          box(a-1,b,1,4,'#f3fffc');
+        }
+        stroke(g,[[-24,crown],[-9,crown-2],[12,crown],[24,crown-1]],'#cceffe',2);
+      }else if(band===3||band===6){
+        for(const side of [-1,1]){
+          const a=side*32;
+          stroke(g,[[a+4,-4],[a,-7],[a+2,-10],[a-1,-14]],rim,1.3);
+          stroke(g,[[a,-7],[a-4,-6]],rim);
+          for(let j=0;j<4;j++)box(a+side*j*2,-17-j*3,1,2,rim);
+        }
+      }else if(band>=4){
+        const h=crown+1;
+        poly(g,[[-7,h],[0,h-7],[7,h],[0,h+8]],ink,rim);
+        stroke(g,[[-3,h],[0,h-3],[3,h],[0,h+4],[-3,h]],rim,1.5);
+        for(const sign of [-1,1])stroke(g,[[sign*8,h],[sign*19,h]],rim);
+      }
+      passages.set(key,tile);
+    }
+    ctx.drawImage(passages.get(key),x-50,y-80);
+  }
   function buildGround(band,seed,W,H,hash,terrainPlan){
     const canvas=globalThis.texturasPiso?new OffscreenCanvas(1,1):document.createElement('canvas');
     const scale=.75*globalThis.PisoCaverna.escala;
@@ -1039,6 +1277,7 @@
       // A gravura antiga pertence ao xisto e às paredes das ruínas.
       if([4,5,7,8].includes(band))frieze(ctx,mine,band);
       encounterFloor(ctx,mine,band,W,H,seed,hash);
+      landings(ctx,mine,band,seed,W,H,hash);
       return canvas;
     }
     ctx.fillStyle=shadow[band];ctx.fillRect(0,0,W,H);
@@ -1330,5 +1569,5 @@
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(tile,x-22,y-60);ctx.restore();
   }
-  globalThis.BiomasCaverna={catalog,bandFor,prepare,prepareHalo,buildHalo,buildGround,ground,altarLight,landmark,fragments,obstacle,ore,trapBurst,treasure};
+  globalThis.BiomasCaverna={catalog,bandFor,prepare,prepareHalo,buildHalo,buildGround,ground,altarLight,landmark,fragments,obstacle,ore,passage,trapMechanism,trapBurst,treasure};
 })();

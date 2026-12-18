@@ -319,7 +319,7 @@
     const index=e.weakStepUntil>now?2:1,rule=spec[index];
     const twin=e.type==='enemy_gravelborn_twins'&&enemies.some(o=>o!==e&&o.type===e.type&&o.weakTwinUntil>now);
     const copies=e.type==='enemy_veilkin_witch'&&enemies.some(o=>o.hp>0&&o.illusion&&o.mirrorOf===e.id);
-    const side=Math.sign(player.x-e.x),distance=Math.hypot((player.x-e.x)*3072,(player.y-e.y)*2048);
+    const side=Math.sign(player.x-e.x),distance=Math.hypot((player.x-e.x)*globalThis.PisoCaverna.width,(player.y-e.y)*globalThis.PisoCaverna.height);
     const context={e,now,twin,copies,side,distance};
     let hint=rule.hint;
     if(e.type==='enemy_draconic_elder'&&e.elderPhase===2)hint='Gelo ou combo na guarda aberta';

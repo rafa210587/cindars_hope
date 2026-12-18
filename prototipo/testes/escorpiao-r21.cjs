@@ -9,10 +9,10 @@ function prepare(E,A,P,raw){
   if(!e)throw Error('Escorpião vivo ausente no andar registrado');
   let key;
   for(const sign of [-1,1]){
-    const p={x:e.x+sign*34/3072,y:e.y};
+    const p={x:e.x+sign*34/P.width,y:e.y};
     if(!P.clear(p.x,p.y,f.nodes)||!A.sight(s,p,e))continue;
     for(const side of [-1,1]){
-      if(![8,20,36,54,70].every(n=>P.clear(p.x,p.y+side*n/2048,f.nodes)))continue;
+      if(![8,20,36,54,70].every(n=>P.clear(p.x,p.y+side*n/P.height,f.nodes)))continue;
       s.x=p.x;s.y=p.y;key=side<0?'w':'s';a.heading=sign<0?'right':'left';break;
     }
     if(key)break;

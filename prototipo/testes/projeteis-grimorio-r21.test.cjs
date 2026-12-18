@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth}=require('../piso-caverna');
 const test=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),D=require('../aventura-dados'),E=require('../estado');
 require('../mochila');require('../aldeia');
@@ -8,16 +9,16 @@ function launch(id,weapon,distance){
   Object.assign(s,{scene:'cave',x:.5,y:.5,mana:100});
   Object.assign(a,{heading:'right',right:weapon,spell:id,grimoire:[id],target:'',clock:10,grace:30});
   a.durability[weapon]=80;a.wandCharges={[weapon]:8};
-  const foe={id:'alvo',type:'enemy_kobold_sentry',hp:500,maxHp:500,x:s.x+(distance||0)/3072,y:s.y,next:100,postureStun:100,phase:1};
+  const foe={id:'alvo',type:'enemy_kobold_sentry',hp:500,maxHp:500,x:s.x+(distance||0)/caveWidth,y:s.y,next:100,postureStun:100,phase:1};
   a.visited['1-1']={depth:1,enemies:distance?[foe]:[],nodes:[],sites:[],trap:false,terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
   if(distance)a.target=foe.id;
   A.act(s,'av:magic');
   const mana=100-s.mana;
-  for(let i=0;i<6;i++)A.tick(s,.05);
+  for(let i=0;i<10;i++)A.tick(s,.05);
   const cast=A.effects(s).find(ev=>ev.kind==='magic'&&ev.art===id);
   assert.ok(cast);
   return {damage:500-foe.hp,mana,charges:a.wandCharges[weapon],contacts:cast.contacts.length,
-    reach:cast.reachPx,travel:Math.round((cast.tx-cast.x)*3072)};
+    reach:cast.reachPx,travel:Math.round((cast.tx-cast.x)*caveWidth)};
 }
 
 for(const [id,tiles,wand,chargeCost] of [

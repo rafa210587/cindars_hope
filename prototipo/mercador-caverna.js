@@ -69,8 +69,8 @@
       passos.set(m,p);
     }
     p.moving=false;
-    if(Math.hypot((s.x-m.x)*3072,(s.y-m.y)*2048)<=75)return;
-    const livre=(dx,dy,d)=>geometry.clear(m.x+dx*d/3072,m.y+dy*d/2048,f.nodes);
+    if(Math.hypot((s.x-m.x)*globalThis.PisoCaverna.width,(s.y-m.y)*globalThis.PisoCaverna.height)<=75)return;
+    const livre=(dx,dy,d)=>geometry.clear(m.x+dx*d/globalThis.PisoCaverna.width,m.y+dy*d/globalThis.PisoCaverna.height,f.nodes);
     if(p.restante<=0){
       let melhor=0;
       for(let i=0;i<8;i++){
@@ -85,7 +85,7 @@
     }
     const d=Math.min(p.restante,dt*22);
     if(!livre(p.dx,p.dy,d)){p.restante=0;return;}
-    m.x+=p.dx*d/3072;m.y+=p.dy*d/2048;
+    m.x+=p.dx*d/globalThis.PisoCaverna.width;m.y+=p.dy*d/globalThis.PisoCaverna.height;
     p.restante-=d;p.distance+=d;p.moving=true;
   }
   const api={firstVisit,current,caminhar,pose};globalThis.MercadorCaverna=api;

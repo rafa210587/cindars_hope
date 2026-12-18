@@ -5,12 +5,12 @@
   padding:5px 8px 4px;background:linear-gradient(115deg,#392433f7,#211826ed);
   border:8px solid #633523;border-image:url(arte/moldura-caderno.svg) 11 / 13px stretch;
   border-radius:0;color:#fff3da;box-shadow:0 4px 12px #110b193d;
-  font:600 12px/1.2 system-ui;font-variant-numeric:tabular-nums
+  font:var(--peso-rotulo) 12px/1.2 var(--sans);font-variant-numeric:tabular-nums
 }
 .hero-title,.hero-growth{display:flex;align-items:center;gap:7px}
 #comboHud:not([hidden]){display:flex;align-items:center;gap:4px;min-width:0;color:#ffe6ac}
 #comboHud span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#comboHud kbd{box-sizing:border-box;text-align:center;width:1.55em;font:bold 12px/1.35 system-ui;padding:0;border-radius:3px;border:1px solid #826555;background:#241723;color:#e5d1ba}
+#comboHud kbd{box-sizing:border-box;text-align:center;width:1.55em;font:var(--peso-destaque) 12px/1.35 var(--sans);padding:0;border-radius:3px;border:1px solid #826555;background:#241723;color:#e5d1ba}
 #comboHud kbd.proximo{color:#351f23;background:#ffda87;border-color:#fff0b7}
 #comboHud kbd.concluido{color:#beebae;border-color:#89be88;background:#233c32;text-decoration:line-through}
 @media(min-width:621px){
@@ -18,7 +18,7 @@
     background:#171e20ed;color:#ffe8af;border:1px solid #aa8955;text-align:center;font-size:14px}
 }
 #game .vitals #rank{display:block;color:#3d2021;background:linear-gradient(#ffdf8c,#eab461);padding:3px 5px;border-radius:3px;white-space:nowrap;box-shadow:0 2px #83472b}
-#hero-class{color:#ffe6ac;font:700 16px/1.12 Georgia,serif;text-shadow:0 2px #210f20}
+#hero-class{color:#ffe6ac;font:var(--peso-destaque) 16px/1.12 var(--serif);text-shadow:0 2px #210f20}
 #hero-points{margin-left:auto;color:var(--hud-gold);white-space:nowrap}
 #hero-points:empty{display:none}
 #game #meters{display:grid;gap:3px}
@@ -35,9 +35,9 @@
 .char-vitals>div,.meter{--resource-fill:linear-gradient(#ffffff6b 0 25%,transparent 25% 75%,#21001a44 75%),var(--tone)}
 #game .meter i:after{background:var(--resource-fill)}
 .char-vitals>div{--vital-color:var(--resource-fill)}
-.char-vitals dt{font-weight:600;color:#fff3da}
+.char-vitals dt{font-weight:var(--peso-rotulo);color:#fff3da}
 .meter b{text-align:right;color:#fff6e1}
-.meter em{font-style:normal;color:#d0bfbb;font-weight:500}
+.meter em{font-style:normal;color:#d0bfbb;font-weight:var(--peso-rotulo)}
 .meter.low b{color:var(--tone)}
 .hero-growth{flex-wrap:wrap;gap:3px;justify-content:space-between;font-size:11px;color:#ecd6bb}
 .hero-growth progress{appearance:none;height:8px;flex:0 0 100%}
@@ -47,7 +47,7 @@
 #xp-left{color:var(--hud-gold)}
 .vitals #hero-test{font-size:9px;letter-spacing:.1em}
 .char-dressing .class-identity{grid-column:1/-1;grid-row:1;padding:0;margin:0;text-align:center;background:none;border:0}
-.char-dressing .class-identity summary{padding:4px 0;min-height:0;font:700 16px Georgia;color:#ffdc90;cursor:pointer}
+.char-dressing .class-identity summary{padding:4px 0;min-height:0;font:var(--peso-destaque) 16px var(--serif);color:#ffdc90;cursor:pointer}
 .char-dressing .class-identity p{font-size:13px;color:#eed6bb;margin:4px}
 @media(prefers-reduced-motion:no-preference){
  #game .meter i:after{transition:width .18s ease-out}

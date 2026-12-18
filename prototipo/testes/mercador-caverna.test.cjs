@@ -1,3 +1,4 @@
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const E=require('../estado'),A=require('../aventura'),V=require('../aldeia'),M=require('../mercador-caverna');
 const start=()=>structuredClone(require('../evidencia/pos-correcoes/campanha-45-r9/partida-final.json'));
@@ -7,7 +8,7 @@ test('mercador caminha pelo piso, espera o cliente e conserva posição e estoqu
   const P=require('../piso-caverna'),s=start(),f=floor(s,26),m=f.merchant;
   const estoque=structuredClone(m.offers),inicio={...m};
   s.x=.1;s.y=.85;
-  const distancia=p=>Math.hypot((p.x-m.x)*3072,(p.y-m.y)*2048);
+  const distancia=p=>Math.hypot((p.x-m.x)*caveWidth,(p.y-m.y)*caveHeight);
   A.tick(s,.1);
   assert.ok(M.pose(m).moving&&Math.abs(distancia(inicio)-2.2)<.01);
   let caminho=0;

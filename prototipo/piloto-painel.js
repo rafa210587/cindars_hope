@@ -97,7 +97,7 @@ function background(){
     for(let i=0;i<2;i++){
       c.beginPath();c.ellipse(0,0,151+i*8,73+i*4,0,0,Math.PI*2);c.strokeStyle='#c4b87c55';c.stroke();
     }
-    c.textAlign='center';c.fillStyle=k||!compare?'#ffda91':'#d9e6db';c.font='bold 19px Georgia';
+    c.textAlign='center';c.fillStyle=k||!compare?'#ffda91':'#d9e6db';c.font='bold 19px Georgia, "Times New Roman", serif';
     c.fillText(k||!compare?'✦   Piloto 6   ✦':$('#baseline').value==='previous'?'Piloto 5':'Jogo atual',0,-314);
     c.restore();
   }
@@ -147,7 +147,7 @@ function render(){
       ctx.drawImage(flightCanvas,x-184*k,y-160*k,368*k,300*k);ctx.restore();
     }
     ctx.restore();
-    ctx.fillStyle='#f2e7cd';ctx.textAlign='center';ctx.font='17px system-ui';
+    ctx.fillStyle='#f2e7cd';ctx.textAlign='center';ctx.font='17px "Segoe UI", system-ui, sans-serif';
     ctx.fillText(!j&&$('#baseline').value==='game'?'Traje atual':(!j?'Referência':Mostruario.slots.armor[cfg.armor]?.name||'Roupa inicial'),compare?w*(.25+j*.5):w/2,461);
   }
   $('#seek').value=frame;$('#name').textContent=Tecnica.label(cfg.id,part.action,Piloto.actions[part.action][0])+' · '+span().toLocaleString('pt-BR',{maximumFractionDigits:3})+' s';

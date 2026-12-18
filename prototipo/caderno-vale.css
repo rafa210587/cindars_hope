@@ -1,11 +1,11 @@
 /* Páginas de atividade. A moldura e o botão de fechar vêm de caderno.css. */
 #shade .dialog[data-vale]{width:min(960px,100%);max-height:94svh}
 #shade .dialog[data-vale]>header{background:linear-gradient(90deg,#261a25,var(--vaalara-ink) 43% 57%,#261a25);border-bottom:2px solid var(--vaalara-metal)}
-#shade .dialog[data-vale] #panelTag{display:block;text-align:center;font:700 11px/1.3 system-ui;letter-spacing:.14em;color:#ffe0a9;text-transform:uppercase;margin:3px 0 -4px}
+#shade .dialog[data-vale] #panelTag{display:block;text-align:center;font:var(--peso-destaque) 11px/1.3 var(--sans);letter-spacing:.14em;color:#ffe0a9;text-transform:uppercase;margin:3px 0 -4px}
 .dialog[data-vale] #panelTitle:before,.dialog[data-vale] #panelTitle:after{content:"";width:137px;height:45px;background:var(--vaalara-seal) right center/36px 36px no-repeat,url(arte/ramo-caderno.svg) left center/98px auto no-repeat}
 .dialog[data-vale] #panelTitle:after{transform:scaleX(-1)}
 .dialog[data-vale] #panelBody{padding:16px;scrollbar-color:#a97951 #231622}
-.dialog[data-vale] #panelBody>.action,.dialog[data-vale] .split .action,.dialog[data-vale] .manifest-quantity button,.dialog[data-vale] .manifest-commands button{background:linear-gradient(#79472f,#4b2927);color:#ffdf9f;font:700 16px Georgia;text-align:center;border:2px solid #a56946;border-radius:5px;min-height:44px;box-shadow:0 2px #180f19}
+.dialog[data-vale] #panelBody>.action,.dialog[data-vale] .split .action,.dialog[data-vale] .manifest-quantity button,.dialog[data-vale] .manifest-commands button{background:linear-gradient(#79472f,#4b2927);color:#ffdf9f;font:var(--peso-destaque) 16px var(--serif);text-align:center;border:2px solid #a56946;border-radius:5px;min-height:44px;box-shadow:0 2px #180f19}
 .dialog[data-vale] #panelBody>.action{width:100%;margin-bottom:12px}
 .dialog[data-vale] button:focus-visible,.dialog[data-vale] summary:focus-visible{outline:3px solid #ffc44b;outline-offset:-3px}
 .dialog[data-vale] .source-art{background:radial-gradient(ellipse at 50% 70%,#33e5e250,transparent 55%),linear-gradient(#132c3b33,#14233988),url(arte/entrada-entardecer.webp) center 42%/cover;display:grid;place-items:center;image-rendering:pixelated;border-bottom:2px solid #b98150}
@@ -16,17 +16,17 @@
 .source-story,.source-rites,.dialog[data-vale] .manifest-form{border:3px solid #9a5f3c;border-radius:6px;box-shadow:0 3px #180f1b,inset 0 0 0 2px #e8b975;overflow:hidden}
 .source-story{text-align:center;background:#201823}
 .source-story .info{margin:12px;color:#f5e8cd}
-.source-story .info:first-of-type{font:700 21px Georgia;color:#ffe298}
+.source-story .info:first-of-type{font:var(--peso-destaque) 21px var(--serif);color:#ffe298}
 .source-story .source-choice{margin:10px;background:#17363b;border:2px solid #8a7051;text-align:left}
 .source-rites,.dialog[data-vale] .manifest-form{background:var(--paper);padding:12px;color:#3c241e}
-.dialog[data-vale] .source-rites h3{background:#66362d;color:#ffe4a6;font:700 18px Georgia;padding:10px 14px;margin:-9px -9px 10px}
+.dialog[data-vale] .source-rites h3{background:#66362d;color:#ffe4a6;font:var(--peso-destaque) 18px var(--serif);padding:10px 14px;margin:-9px -9px 10px}
 .dialog[data-vale] .source-rites .action-list+h3{margin-top:12px}
 .source-rites .action-list{gap:7px}
-.source-rites .action{position:relative;opacity:1;min-height:60px;padding:10px 9px 10px 62px;border:2px solid #315143;background:linear-gradient(#346959,#234640);color:#fff1c8;font:700 17px/1.2 Georgia;box-shadow:0 2px #73473555}
-.source-rites .action small{color:#fff6e2;font:500 13px/1.35 system-ui;margin-top:3px}
+.source-rites .action{position:relative;opacity:1;min-height:60px;padding:10px 9px 10px 62px;border:2px solid #315143;background:linear-gradient(#346959,#234640);color:#fff1c8;font:var(--peso-destaque) 17px/1.2 var(--serif);box-shadow:0 2px #73473555}
+.source-rites .action small{color:#fff6e2;font:var(--peso-rotulo) 13px/1.35 var(--sans);margin-top:3px}
 .source-rites .action.blocked{background:#ffedbe99;color:#4d2822;border-color:#bd8c55}
 .source-rites .action.blocked small{color:#7c3527}
-.source-rites .action.blocked .rite-effect{color:#334c3f;font-weight:700}
+.source-rites .action.blocked .rite-effect{color:#334c3f;font-weight:var(--peso-destaque)}
 .source-rites .action:before{content:"";position:absolute;top:50%;left:9px;transform:translateY(-50%);width:38px;height:38px;border:2px solid #d29b56;box-shadow:0 0 0 2px #543327;border-radius:50%;background:var(--patron,url(arte/selo-anya.svg)) center/30px no-repeat,#213338}
 [data-patron=Thandra]{--patron:url(arte/selo-thandra.svg)}
 [data-patron=Kanthor]{--patron:url(arte/selo-kanthor.svg)}
@@ -42,7 +42,7 @@
 .dialog[data-vale] .manifest-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;padding:16px;align-items:start}
 .dialog[data-vale] .manifest-form>*{grid-column:1;min-width:0}
 .dialog[data-vale] .manifest-form label,.dialog[data-vale] .manifest-form .info,.dialog[data-vale] .manifest-status{color:#502e24}
-.dialog[data-vale] .manifest-form label{font:700 17px Georgia;margin:4px 0 6px}
+.dialog[data-vale] .manifest-form label{font:var(--peso-destaque) 17px var(--serif);margin:4px 0 6px}
 .dialog[data-vale] .manifest-form :is(input,select){color:#37231f;background:#fff0c7;border:2px solid #94623e;font-size:15px;min-height:44px}
 .dialog[data-vale] .manifest-form select{width:100%;margin-bottom:10px}
 .dialog[data-vale] .manifest-receipt{grid-column:2;grid-row:1/6;background:#2b202a;color:#ffefd0;margin:0;padding:10px;border:2px solid #9f6545}
@@ -53,10 +53,10 @@
 .dialog[data-vale] .manifest-commands .manifest-send:disabled{background:#6b5650;color:#f2dfc6;border-color:#684737}
 .dialog[data-vale] .manifest-packed{color:#ffdb96}
 .dialog[data-vale] .farm-budget{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;color:#ffe2a1;background:#231722;padding:10px 12px;border:1px solid #936342;margin-bottom:12px}
-#panelBody .farm-project{background:var(--paper);color:#45241d;font:700 19px/1.15 Georgia;border:3px solid #98603b;padding:14px 12px 12px 112px;box-shadow:0 3px #1d0e1b;overflow-wrap:anywhere}
-#panelBody .farm-project :is(span,small,strong){font-family:system-ui;color:#4c3424}
-#panelBody .farm-project strong{color:#733220;font-weight:700}
-#panelBody .farm-project .farm-reason{color:#88331e;font-weight:700}
+#panelBody .farm-project{background:var(--paper);color:#45241d;font:var(--peso-destaque) 19px/1.15 var(--serif);border:3px solid #98603b;padding:14px 12px 12px 112px;box-shadow:0 3px #1d0e1b;overflow-wrap:anywhere}
+#panelBody .farm-project :is(span,small,strong){font-family:var(--sans);color:#4c3424}
+#panelBody .farm-project strong{color:#733220;font-weight:var(--peso-destaque)}
+#panelBody .farm-project .farm-reason{color:#88331e;font-weight:var(--peso-destaque)}
 #panelBody .farm-project .farm-value{color:#154d46}
 #panelBody .farm-project.available .farm-reason{background:#245345;text-align:center;padding:7px;border-radius:4px;color:#ffecbf}
 #panelBody .farm-project.available:hover,#panelBody .farm-project.available:focus-visible{background:var(--paper);border-color:#ffd683}
@@ -91,11 +91,11 @@
 }
 
 .divine-marks{grid-column:1/-1;margin:8px 0;color:#ffde97}
-.divine-marks summary{font:700 17px Georgia;cursor:pointer;padding:10px;text-align:left;border-block:1px solid #936440}
+.divine-marks summary{font:var(--peso-destaque) 17px var(--serif);cursor:pointer;padding:10px;text-align:left;border-block:1px solid #936440}
 .divine-seals{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .divine-seals>div{text-align:center;background:linear-gradient(#372738,#241e2c);border:1px solid #745240;padding:7px 2px;border-radius:20px 20px 4px 4px}
 .divine-seals img{width:34px;height:34px;display:block;margin:0 auto 3px}
-.divine-seals b{font:700 16px Georgia}
+.divine-seals b{font:var(--peso-destaque) 16px var(--serif)}
 .divine-seals small{display:block;color:#eedec2;font-size:12px}
 .divine-seals>div:last-child{grid-column:1/-1}
 @media(max-width:380px){#shade .dialog[data-vale] #panelTitle{font-size:17px}.dialog[data-vale] #panelTitle:after{display:none}.dialog[data-vale] .manifest-commands{flex-wrap:wrap}}

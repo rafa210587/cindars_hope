@@ -6,7 +6,7 @@ require('../aldeia');require('../mochila');
 const root='prototipo/evidencia/pos-correcoes',folder=path.join(root,'campanha-45-r18','alcance');
 const raw=fs.readFileSync(path.join(root,'campanha-45-r15','partida-final.json'),'utf8');
 function measure(raw,E,A,P,D,fire){
-  const distance=(p,q)=>Math.hypot((p.x-q.x)*3072,(p.y-q.y)*2048);
+  const distance=(p,q)=>Math.hypot((p.x-q.x)*P.width,(p.y-q.y)*P.height);
   const s=E.carregar('campanha',{getItem:()=>raw}),a=s.adv;s.scene='cave';
   const f=a.visited[a.run+'-'+a.floor];A.view(s);
   a.right='weapon_bow_meteoric';a.durability[a.right]=90;s.bag.item_ammo_arrow_wood=6;
@@ -14,7 +14,7 @@ function measure(raw,E,A,P,D,fire){
   let e;
   for(const foe of f.enemies){
     if(foe.hp<100||foe.sealed||foe.boss||/stationary|protect_anchor|idle_ambush/.test(D.enemies[foe.type].move))continue;
-    const spot=Array.from({length:48},(_,i)=>({x:foe.x+Math.cos(i*Math.PI/24)*500/3072,y:foe.y+Math.sin(i*Math.PI/24)*500/2048}))
+    const spot=Array.from({length:48},(_,i)=>({x:foe.x+Math.cos(i*Math.PI/24)*500/P.width,y:foe.y+Math.sin(i*Math.PI/24)*500/P.height}))
       .find(p=>P.clear(p.x,p.y,f.nodes)&&A.sight(s,p,foe));
     if(spot){Object.assign(s,spot);e=foe;break;}
   }
@@ -22,7 +22,7 @@ function measure(raw,E,A,P,D,fire){
   const far={x:s.x,y:s.y},start=distance(s,e),hp=e.hp;a.target=e.id;
   // A flecha parte de dentro do alcance. Depois a bancada afasta ambos os casos à mesma distância para isolar o estado de alerta.
   if(fire){
-    const near=Array.from({length:48},(_,i)=>({x:e.x+Math.cos(i*Math.PI/24)*160/3072,y:e.y+Math.sin(i*Math.PI/24)*160/2048})).find(p=>P.clear(p.x,p.y,f.nodes)&&A.sight(s,p,e));
+    const near=Array.from({length:48},(_,i)=>({x:e.x+Math.cos(i*Math.PI/24)*160/P.width,y:e.y+Math.sin(i*Math.PI/24)*160/P.height})).find(p=>P.clear(p.x,p.y,f.nodes)&&A.sight(s,p,e));
     if(!near)throw Error('Sem linha de tiro a 160 px');Object.assign(s,near);
   }
   const msg=fire?ateImpacto(s,'av:light'):A.act(s,'av:target:'+e.id);

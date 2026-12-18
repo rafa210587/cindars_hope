@@ -509,9 +509,14 @@ async function main(){
   }
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);
+  if(process.env.PROTO_ESPECIALIZACOES)return require('./especializacoes-navegador.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});
   if(process.env.PROTO_POSTURA==='1')return require('./postura-npcs.cjs')({c,evaluate,until,errors,assert,fs,path,base});
   await load();
   if(process.env.PROTO_ENGINE==='1')return require('./engine-navegador.cjs')({c,evaluate,until,assert,errors,viewport,capture,base});
+  if(process.env.PROTO_HOSTIS)return require('./hostis-navegador.cjs')({evaluate,viewport,capture,assert,errors,load,click,until,walk});
+  if(process.env.PROTO_AURAS27)return require('./auras27.cjs')({c,load,click,press,sleep,viewport,evaluate,capture,until,assert,errors,path,base});
+  if(process.env.PROTO_IDENTIDADES)return require('./identidades.cjs')({c,load,click,press,sleep,viewport,evaluate,capture,until,assert,errors,path,base,pathToFileURL});
+  if(process.env.PROTO_TRAPS)return require('./armadilhas-navegador.cjs')({evaluate,viewport,capture,assert,errors,load,click,until,walk});
   if(process.env.PROTO_RUN_ESCOLAS)return require('./run-escolas.cjs')({evaluate,until,assert,errors,press,click,sleep,fs,path,out,capture,load,viewport,stored,walk});
   if(process.env.PROTO_COMBOS_VAALARA)return require('./combos-navegador.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,fs,path,out,viewport,record});
   if(process.env.PROTO_MOBILIDADE==='1')return require('./mobilidade-navegador.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,fs,path,out});
@@ -709,6 +714,8 @@ async function main(){
   if(process.env.PROTO_OSSOS_R29){await require('./ossos-r29.cjs').browser({load,evaluate,click,until,record,sleep,assert,errors});return;}
   if(process.env.PROTO_MAPA_POSES){await require('./mapa-poses-criaturas.cjs')({load,evaluate,c,viewport,until,sleep,assert,errors});return;}
   if(process.env.PROTO_VIGOR_R39){await require('./vigor-cerco-r39.cjs')({load,evaluate,c,click,press,walk,until,sleep,assert,errors});return;}
+  if(process.argv.includes('--passagens')){await require('./passagens-chromium.cjs')({load,evaluate,click,label,press,until,sleep,assert,errors,capture,c,viewport});return;}
+  if(process.argv.includes('--descobertas')){await require('./descobertas-chromium.cjs')({load,evaluate,click,label,press,until,sleep,assert,errors,capture,c,viewport});return;}
   if(process.env.PROTO_MECANISMOS_CAVERNA){await require('./mecanismos-caverna-chromium.cjs')({load,evaluate,click,label,press,until,sleep,assert,errors});return;}
   if(process.env.PROTO_PROVISOES_R38){await require('./provisoes-retirada-r38.cjs')({load,evaluate,c,click,press,walk,until,sleep,assert,errors});return;}
   if(process.env.PROTO_RETIRADA_R37){await require('./momento-retirada-r37.cjs')({load,evaluate,c,click,press,walk,until,sleep,assert,errors});return;}

@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const test=require('node:test'), assert=require('node:assert/strict');
 const av=require('../aventura.js'),g=require('../grimorio.js'),D=require('../aventura-dados.js');
 const setup=require('./grimorio-arena.cjs')(av,g);
@@ -13,7 +14,7 @@ test('Vontade investida amplia só sete magias, em degraus, sem aumentar dano ou
    assert.equal(p.count,base.count);
    assert.ok(Math.abs(p.radius-base.radius*(1+(d.id==='M08'?0:p.areaBonus)/100))<1e-6,d.id);
    if(d.id==='M24')for(let j=0;j<p.count;j++){
-    const hit=profile=>g.pulsePoint(d.id,profile,j,{x:0,y:0},3072,2048);
+    const hit=profile=>g.pulsePoint(d.id,profile,j,{x:0,y:0},caveWidth,caveHeight);
     assert.equal(hit(p).radius,hit(base).radius);
    }
   }
@@ -25,8 +26,8 @@ test('Vontade atinge a borda nova, sem estender a profundidade do cone e da mura
   p.attributes={willpower:points};e.postureStun=100;
   const r=g.reference(d,1).radius;
   const edge=id==='M08'?g.halfWidth(id,106):r;
-  const target={...e,id:'edge',y:e.y+(edge+4)/2048};
-  const far={...e,id:'far',x:s.x+(id==='M08'?240:106+r+4)/3072};
+  const target={...e,id:'edge',y:e.y+(edge+4)/caveHeight};
+  const far={...e,id:'far',x:s.x+(id==='M08'?240:106+r+4)/caveWidth};
   p.visited['1-1'].enemies.push(target,far);
   av.act(s,'av:target:'+e.id);
   assert.equal(av.act(s,'av:slot:0'),d.name);
@@ -174,7 +175,7 @@ test('dano por uso cresce em todas as técnicas ofensivas e patentes contra alvo
    let before=0;
    for(let r=1;r<=d.maxRank;r++){
     const {s,e}=setup(d.id,r,0,level);
-    if(g.self.has(d.id))e.x=s.x+32/3072;
+    if(g.self.has(d.id))e.x=s.x+32/caveWidth;
     e.postureStun=100;
     assert.equal(av.act(s,'av:slot:0'),d.name);
     simulate(s,10);
@@ -201,11 +202,11 @@ test('raio acompanha a patente e independe do nível do herói, inclusive no lim
  }
  for(const id of ['M05','M24','C05','S20','O03'])for(const level of [1,10,80])for(let r=1;r<=g.catalog[id].maxRank;r++){
    const {s,p,e,d}=setup(id,r,0,level);
-   if(g.self.has(id))e.x=s.x+30/3072;
+   if(g.self.has(id))e.x=s.x+30/caveWidth;
    e.postureStun=100;av.act(s,'av:target:'+e.id);
    assert.equal(av.act(s,'av:slot:0'),d.name);
    const q=p.grimCasts[0],rad=id==='M24'?37:q.p.radius;
-   const targets=[-1,1,37].map(offset=>({...e,id:'b'+offset,x:q.x,y:q.y+(rad+offset)/2048}));
+   const targets=[-1,1,37].map(offset=>({...e,id:'b'+offset,x:q.x,y:q.y+(rad+offset)/caveHeight}));
    p.visited['1-1'].enemies.push(...targets);simulate(s,.4);
    assert.ok(targets[0].hp<10000,id+' dentro');
    if(id==='O03'&&r===3)assert.ok(targets[1].hp<10000&&targets[1].hp>targets[0].hp,'estilhaços');
@@ -232,7 +233,7 @@ test('30 aberturas reais e respostas do herói em cada patente causam impacto co
    for(let j=0;j<420&&p.grimPair?.id!==kit.start;j++)av.tick(s,.1);
    assert.equal(p.grimPair?.id,kit.start,key);
    // Normaliza a distância de resposta após o deslocamento da abertura.
-   e.x=s.x+(d.k===0?40:95)/3072;e.y=s.y;
+   e.x=s.x+(d.k===0?40:95)/caveWidth;e.y=s.y;
    av.act(s,'av:target:'+e.id);
    const before=e.hp;
    assert.equal(av.act(s,'av:slot:0'),d.name,key);
@@ -271,7 +272,7 @@ test('passivas permanentes, reduções de custo, extensão da área e recuperaç
   assert.equal(profile('M11').radius,area+3*r);assert.equal(profile('S05').energy,heal);
   s.village.party=['npc_pip'];assert.equal(profile('S05').energy,heal-r);s.village.party=[];
   e.postureStun=10;
-  for(const i of [-1,1])p.visited['1-1'].enemies.push({...e,id:'bat'+i,y:e.y+i*20/2048});
+  for(const i of [-1,1])p.visited['1-1'].enemies.push({...e,id:'bat'+i,y:e.y+i*20/caveHeight});
   av.act(s,'av:slot:0');const spent=s.mana;simulate(s,.4);
   assert.equal(s.mana,spent+Math.min(3*r,Math.floor(profile('M05').mana*.75)));
   assert.equal(av.effects(s).filter(x=>x.code==='M22').length,1);

@@ -1302,7 +1302,7 @@
       touchX=x;touchY=y;
       if(x||y){farmPass=null;route=[];arrival=null;}
     }
-    let stride=0,idleTime=0,fallenAt=null,slideX=0,slideY=0,dash=null,dashReadyAt=0,lastAim={x:0,y:1};
+    let caveFade=null,stride=0,idleTime=0,fallenAt=null,slideX=0,slideY=0,dash=null,dashReadyAt=0,lastAim={x:0,y:1};
     // O pulo altera só a pose. Posição, sombra e colisões ficam no piso.
     let jumpStart=null;
     const jumpDuration=.56;
@@ -1406,7 +1406,8 @@
       if(!nodes)return 'cave';
       const sites=f.sites||[];
       const solids=sites.reduce((bits,p,i)=>p.hp>0?bits|(1<<i):bits,0);
-      const mask=solids*1048576+nodes.reduce((bits,n,i)=>n.remaining>0?bits|(1<<i):bits,0);
+      const bases=(f.discoveries||[]).reduce((bits,p,i)=>caveFloor.footprint(p)?bits|(1<<i):bits,0);
+      const mask=(solids*1048576+nodes.reduce((bits,n,i)=>n.remaining>0?bits|(1<<i):bits,0))*128+bases;
       if(lastNodes!==nodes||mask!==solidMask){lastNodes=nodes;solidMask=mask;caveNav={nodes};}
       return caveNav;
     }
@@ -1457,6 +1458,10 @@
             ?point('warden-offering','Oferecer Água Viva',e.x,e.y)
             :{...point('battle',e.name,e.x,e.y),enemy:e.id,neutral:e.neutral}));
         for(const site of v.sites||[]){
+          if(site.kind==='discovery'){
+            if(!site.used||site.revisit)found.push({...point('site:'+site.id,site.label,site.x,site.y),site});
+            continue;
+          }
           const def=globalThis.BiomasCaverna?.catalog?.[site.band];if(!def||site.broken||site.opened)continue;
           if(site.kind==='breakable'&&!site.ashwingNest)continue;
           const label=site.ashwingNest?'Ninho da Matriarca Ashwing':site.kind==='trace'?'Investigar · '+def.traces[site.variant][0]:site.kind==='vista'?'Examinar · '+def.vista:'Abrir baú do andar';
@@ -1541,7 +1546,7 @@
         const distance=dist(p,s)*mapScale(s),onThreshold=p.area.startsWith('door:')&&(distance<13||s.scene==='town'&&atDoorLeaf(s,s,p)||s.village?.door===p.area.slice(5)&&distance<38),
           priority=distance-(onThreshold?100:p.area==='trap'&&distance<40?84:p.festival&&distance<17?55:p.site&&distance<25?72:p.enemy&&distance<65?66:p.npc&&distance<27?32:0);
         // A estrada fica além da placa do portão; o vão dela já está a ~68 px de tela.
-        if(priority>=bd||distance>=(p.enemy||p.area==='>town'?82:58))continue;
+        if(priority>=bd||distance>=(p.site?.kind==='discovery'?75:p.enemy||p.area==='>town'?82:58))continue;
         if(p.enemy&&!globalThis.Aventura.weaponTargetInReach(s,p.enemy))continue;
         if(reachableInteraction(s,s,p)){best=p;bd=priority;}
       }
@@ -1678,6 +1683,7 @@
       }
       if(area==='residents'){api.atStation('residents','agenda');return;}
       if(p.site){
+        if(p.site.kind==='discovery'){api.open('discovery:'+p.site.id);return;}
         if(p.site.ashwingNest){api.open('caveChest');return;}
         if(p.site.kind==='treasure'&&globalThis.Aldeia?.actions(s,'caveChest').some(a=>a.id.includes(':explore:')||a.id.endsWith(':verse'))){
           api.open('caveChest');return;
@@ -1955,12 +1961,15 @@
         if(p.stair){
           const pic=img('arte/'+p.stair.arte+'.png');
           const dx=(pos.x-p.x)*W*caveFloor.escala,dy=(pos.y-p.stair.y)*H*caveFloor.escala;
-          if(pic&&Math.abs(dx)<pic.width/2&&dy>=-pic.height&&dy<=0)return p;
+          if(globalThis.BiomasCaverna?.passage){
+            const up=p.area==='ascent';
+            if(Math.abs(dx)<=39&&dy>=-(up?74:42)&&dy<=6)return p;
+          }else if(pic&&Math.abs(dx)<pic.width/2&&dy>=-pic.height&&dy<=0)return p;
         }
         if(p.outcrop&&Math.abs(pos.x*1500-p.outcrop.x)<=19&&Math.abs(pos.y*1000-p.outcrop.y+12)<=16)return p;
         const anchor={x:p.x,y:p.y-(p.enemy?17:20)/(H*mapScale(s))};
         // O alvo de caminhada fica aos pés. O toque também alcança a silhueta acima dele.
-        const height=p.site?(p.site.kind==='vista'?90:36):0;
+        const height=p.site?(p.site.kind==='vista'?90:p.site.type==='altar'?65:36):0;
         if(height)anchor.y=clamp(pos.y,p.site.y-height/(H*mapScale(s)),p.site.y);
         const dd=Math.min(dist(anchor,pos),dist(p,pos))*mapScale(s);if(dd<d&&dd<34){best=p;d=dd;}
       }
@@ -2089,6 +2098,11 @@
         sceneKey=id;stateRef=s;crowd=bodies.criar(mapScale(s),s.scene==='town');occupants=[];obstacles=[];retryAfter=0;nearText=null;route=[];arrival=null;camera=null;hover=null;
         if(s.scene==='interior')dir='up';
         if(s.scene==='town'&&sceneAnterior==='interior')dir='down';
+        caveFade=sceneAnterior&&s.scene==='cave'&&!s.adv?.festivalMatch?{start:null}:null;
+        if(caveFade){
+          keys.clear();touchX=touchY=0;walk=false;dash=null;jumpStart=null;
+          lastAim={x:0,y:1};
+        }
         if(s.scene==='cave'&&s.adv?.heading)dir=s.adv.heading;
         tracks.clear();stride=0;idleTime=0;fallenAt=null;slideX=slideY=0;if(fx?.id!=='travel')fx=null;
         const hasBody=s.scene==='cave'&&!s.adv.dead&&!s.adv.festivalMatch&&s.adv.corpse?.floor===s.adv.floor;
@@ -2212,6 +2226,9 @@
         dx=slideX;dy=slideY;step*=Math.hypot(dx,dy);
         if(!input&&Math.hypot(dx,dy)<.03){slideX=slideY=dx=dy=0;}
       }else slideX=slideY=0;
+      if(auto&&arrival?.site?.kind==='discovery'&&dist(s,arrival)*mapScale(s)<=74&&reachableInteraction(s,s,arrival)){
+        const p=arrival;route=[];arrival=null;activate(p);return;
+      }
       if(auto&&(arrival?.area==='trap'||arrival?.node)&&dist(s,arrival)*mapScale(s)<=52&&reachableInteraction(s,s,arrival)){
         const target=arrival;route=[];arrival=null;walk=false;activate(target);return;
       }
@@ -2406,7 +2423,7 @@
       const y=header?Math.max(98,Math.ceil(header.getBoundingClientRect().bottom-canvas.getBoundingClientRect().top)+37):small?145:37;
       ctx.save();ctx.setTransform(k,0,0,k,0,0);ctx.translate(Math.round((width-span+38)/2),y);
       const label=(text,x,y,size,color,max,align='left')=>{
-        ctx.textAlign=align;ctx.textBaseline='middle';ctx.font='bold '+size+'px Georgia,serif';
+        ctx.textAlign=align;ctx.textBaseline='middle';ctx.font='bold '+size+'px Georgia, "Times New Roman", serif';
         ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle='#2b1b1b';ctx.strokeText(text,x,y,max);
         ctx.fillStyle=color;ctx.fillText(text,x,y,max);
       };
@@ -2489,6 +2506,7 @@
         for(const stair of caveFloor.escadas){
           const x=stair.x*W,y=stair.y*H;
           actors.push({x,y,draw:g=>{
+            if(art?.passage)return art.passage(g,stair,x,y,v.band);
             const pic=img('arte/'+stair.arte+'.png');
             if(pic)g.drawImage(pic,x-pic.width/2,y-pic.height);
           }});
@@ -2517,6 +2535,20 @@
           if((ev.kind==='shatter'||ev.kind==='crack')&&ev.run===s.adv.run&&ev.floor===v.floor&&Date.now()-ev.at<1100)breaks.set(ev.target,ev);
         }
         for(const site of v.sites||[]){
+          if(site.kind==='discovery'){
+            let x=site.x*W,y=site.y*H;
+            const age=s.adv.clock-site.activated;
+            const strikeAge=s.adv.clock-site.chipped;
+            if(strikeAge>=0&&strikeAge<.18&&!semTransicao?.matches)x+=Math.sin(strikeAge*80)*(1-strikeAge/.18);
+            if(site.impact&&age>=0&&age<.5){
+              const slide=Math.sin(Math.PI*age*2);
+              x+=(site.impact.x*W-x)*slide;y+=(site.impact.y*H-y)*slide;
+            }
+            if(x<visible.left-100||x>visible.right+100||y<camera.top-100||y>camera.bottom+130)continue;
+            const flat=['lake','oil','spring'].includes(site.type);
+            actors.push({x,y,depthY:flat?-1:y,flat,draw:ctx=>globalThis.DescobertasArte?.draw(ctx,site,x,y,t,s.adv.clock,img)});
+            continue;
+          }
           const x=site.x*W,y=site.y*H;if(site.sensed&&!site.opened&&!site.broken)revealMarker(x,y);
           if(site.ashwingNest){
             actors.push({x,y,draw:ctx=>{
@@ -2546,9 +2578,11 @@
           const x=(.044+.92*hash(i,4,floor))*W,y=(i%2?.144:.915)*H;
           add(x,y,i%3?'chunk_stalactites':'chunk_mushrooms_giant',54+hash(i,7,floor)*52);
         }
-        for(const n of v.nodes)if(n.remaining>0){
-          const x=n.x*W,y=n.y*H;if(n.sensed)revealMarker(x,y);
-          actors.push({x,y,draw:ctx=>{if(!art?.ore?.(ctx,n,x,y,v.band))drawSprite(ctx,'chunk_ore_mound',x,y,40);}});
+        for(const n of v.nodes){
+          const x=n.x*W,y=n.y*H;if(n.remaining>0&&n.sensed)revealMarker(x,y);
+          actors.push({x,y,flat:n.remaining<=0,depthY:n.remaining<=0?y-21/caveFloor.escala:y,draw:ctx=>{
+            if(!art?.ore?.(ctx,n,x,y,v.band)&&n.remaining>0)drawSprite(ctx,'chunk_ore_mound',x,y,40);
+          }});
         }
         const altar=hotspots(s,v).find(p=>p.altar);
         if(altar){
@@ -2562,7 +2596,7 @@
       }
       if(fx?.swing?.cancelled)fx=null;
       const rawAge=fx?t-fx.at/1000:Infinity;
-      const poseAge=fx?.swing?.contactHold?globalThis.CombateAnimado.contactAge(fx.swing,rawAge):rawAge;
+      const poseAge=globalThis.CombateAnimado?.attackAge(fx?.swing,s.adv?.clock,rawAge)??rawAge;
       const elapsed=poseAge*(fx?.swingRate||1);
       fallenAt=v?.dead?(fallenAt??t):null;
       const hit=v?.effect?.kind==='hit'?(Date.now()-v.effect.at)/1000:Infinity;
@@ -2632,7 +2666,7 @@
             // A ossada só ocupa a metade inferior da célula do atlas.
             const width=actor.vista?80:26,top=actor.ossada?76:actor.vista?132:54;
             // O objeto permanece opaco. A pose visível é recomposta depois da passagem.
-            if(opacidadeFrente(dx,dy,width,top)<1)heroBehind=true;
+            if(!actor.flat&&opacidadeFrente(dx,dy,width,top)<1)heroBehind=true;
             actor.draw(ctx);ctx.restore();
           }else actor.draw(ctx);
           continue;
@@ -2735,6 +2769,7 @@
       if(s.scene==='town'||heroBehind)mostrarPose?.(s.scene==='town'?.6:.8);
       ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
       // O contorno de perigo deve sobreviver a um baú ou a uma vista em primeiro plano.
+      if(s.scene==='cave')globalThis.DescobertasArte?.blessing(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos,img);
       globalThis.CombateAnimado?.drawGround?.(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos);
       globalThis.CombateAnimado?.drawEffects(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos,atlas,drawSprite);
       ctx.restore();
@@ -2883,8 +2918,11 @@
         const msg=globalThis.Aventura?.stepTrap(s,{x:prevX,y:prevY});
         if(msg){api.notice?.(msg);api.save?.();}
       }
-      if(walk&&(dx||dy)){
-        stride+=Math.hypot(dx,dy)*mapScale(s);dir=player.heading(dx,dy,dir);idleTime=0;
+      if(walk&&sceneKey===previousScene&&(dx||dy)){
+        // Um ciclo por altura do corpo, independente do zoom e da escala do mapa.
+        const height=(s.scene==='interior'?52:42)*actorScale(s);
+        stride+=Math.hypot(dx,dy)*mapScale(s)*70/height;
+        dir=player.heading(dx,dy,dir);idleTime=0;
         if(s.scene==='cave')s.adv.heading=dir;
       }
       else idleTime+=dt;
@@ -2944,7 +2982,15 @@
         GestosRurais.fillWell(ctx,filling,(now-filling.start)/2400);ctx.restore();
       }
       if(range)ctx.restore();
-      if(fx?.id==='travel'){const f=(now-fx.at)/400;if(f>=0&&f<1){ctx.fillStyle='rgba(19,23,19,'+(.75*(1-f))+')';ctx.fillRect(camera.left,camera.top,camera.width,camera.height);}}
+      if(caveFade){
+        caveFade.start??=performance.now();
+        const u=Math.max(0,(now-caveFade.start)/300);
+        if(u>=1)caveFade=null;
+        else{
+          ctx.fillStyle='rgba(18,16,22,'+(1-u*u*(3-2*u))+')';
+          ctx.fillRect(camera.left,camera.top,camera.width,camera.height);
+        }
+      }else if(fx?.id==='travel'&&s.scene!=='cave'){const f=(now-fx.at)/400;if(f>=0&&f<1){ctx.fillStyle='rgba(19,23,19,'+(.75*(1-f))+')';ctx.fillRect(camera.left,camera.top,camera.width,camera.height);}}
     }
     img('arte/sprites-0.png');img('arte/sprites-1.png');
     raf=requestAnimationFrame(frame);

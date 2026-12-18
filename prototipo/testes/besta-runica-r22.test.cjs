@@ -1,4 +1,5 @@
 'use strict';
+const {height:caveHeight}=require('../piso-caverna');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),{prepare}=require('./duelos-r22.cjs');
 const E=require('../estado'),A=require('../aventura'),P=require('../piso-caverna');
@@ -11,7 +12,7 @@ test('besta rúnica anuncia um corredor fixo: sair para o lado evita os chifres;
   for(const sidestep of [true,false]){
     const {s,e,key}=begin(),before=s.hp,aim={...e.pending};
     assert.equal(aim.chargeWidth,24);assert.equal(aim.duration,.9);
-    if(sidestep)P.move(s,s.x,s.y+(key==='w'?-65:65)/2048,s.adv.visited[s.adv.run+'-64'].nodes,[e]);
+    if(sidestep)P.move(s,s.x,s.y+(key==='w'?-65:65)/caveHeight,s.adv.visited[s.adv.run+'-64'].nodes,[e]);
     advance(s,aim.at-s.adv.clock+.05);
     assert.equal(e.pending,null);assert.equal(e.uses,2);
     if(sidestep)assert.equal(s.hp,before);else assert.ok(before-s.hp>20);

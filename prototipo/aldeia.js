@@ -635,7 +635,7 @@
     const terrain=globalThis.PisoCaverna||(typeof require==='function'?require('./piso-caverna.js'):null);
     const points=area==='caveChest'?f?.sites?.filter(p=>p.kind==='treasure'):
       area==='mine'?f?.nodes:terrain&&['ascent','descent'].includes(area)?[terrain.patamar(area)]:[];
-    return points?.some(p=>Math.hypot((p.x-s.x)*3072,(p.y-s.y)*2048)<95&&(!f?.terrain?.mine||globalThis.Aventura?.sight(s,s,p)));
+    return points?.some(p=>Math.hypot((p.x-s.x)*globalThis.PisoCaverna.width,(p.y-s.y)*globalThis.PisoCaverna.height)<95&&(!f?.terrain?.mine||globalThis.Aventura?.sight(s,s,p)));
   }
   const npcName=id=>D.people[id]?.name||id;
   function storyObjectives(s,q,st){
@@ -677,7 +677,7 @@
     }
     if(q.id==='mq_act3_02_thrall_mercy'&&cave&&area==='battle'&&(st.freed||0)<3){
       const foe=floor?.enemies.find(e=>e.type.endsWith('_thrall')&&e.hp>0&&!e.freed&&
-        Math.hypot((e.x-s.x)*3072,(e.y-s.y)*2048)<110&&globalThis.Aventura?.sight(s,s,e));
+        Math.hypot((e.x-s.x)*globalThis.PisoCaverna.width,(e.y-s.y)*globalThis.PisoCaverna.height)<110&&globalThis.Aventura?.sight(s,s,e));
       if(foe)opt(area+':mercy','Libertar o servo','Enfraqueça-o até a metade dos PV.',foe.hp>foe.maxHp*.5?'O servo ainda resiste.':'',()=>{foe.hp=0;foe.freed=true;foe.pending=null;st.freed=(st.freed||0)+1;return 'O servo voltou para a cidade.';});
     }
   }
@@ -1080,20 +1080,20 @@
     const flag=v.flags,done=(key)=>!!flag[key],met=(type)=>a.seen?.[type]||a.kills?.[type];
     const oldPanel=area==='battle'||area==='caveChest';
     const merchant=caveMerchant.current(s);
-    if(merchant&&(merchant.legacy?oldPanel:area==='wanderingMerchant'&&Math.hypot((merchant.x-s.x)*3072,(merchant.y-s.y)*2048)<=75)){
+    if(merchant&&(merchant.legacy?oldPanel:area==='wanderingMerchant'&&Math.hypot((merchant.x-s.x)*globalThis.PisoCaverna.width,(merchant.y-s.y)*globalThis.PisoCaverna.height)<=75)){
       merchantActions(s,area,opt,merchant);
     }
     if(oldPanel){
       const depth=a.floor;
       const king=a.visited?.[a.run+'-'+depth]?.enemies?.find(e=>e.type==='enemy_scrounger_king'&&e.hp>0);
-      const seen=s.scene==='cave'&&king&&met(king.type)&&Math.hypot((king.x-s.x)*3072,(king.y-s.y)*2048)<150&&globalThis.Aventura?.sight(s,s,king);
+      const seen=s.scene==='cave'&&king&&met(king.type)&&Math.hypot((king.x-s.x)*globalThis.PisoCaverna.width,(king.y-s.y)*globalThis.PisoCaverna.height)<150&&globalThis.Aventura?.sight(s,s,king);
       const rare=Object.entries(s.bag).filter(([id])=>/_gold$|mithril|meteor|relic_|essence_|wyrmling_scale|frost_core/.test(id));
       if(seen&&!done('scq_scrounger_bargain'))opt(area+':bargain','Barganha do Rei Sucateiro','Entregue 3 itens raros · anel e mercador no andar',rare.reduce((n,[,qty])=>n+qty,0)<3?'Requer 3 itens raros.':'',()=>{
         let left=3;for(const [id,n] of rare){const spend=Math.min(left,n);add(s.bag,id,-spend);left-=spend;if(!left)break;}
         flag.scq_scrounger_bargain=true;flag.scrounger_floor=depth;add(s.bag,'item_accessory_scrounger_ring',1);return 'O Rei ofereceu seu anel. Agora recebe viajantes neste andar.';
       });
       const wardenNear=s.scene==='cave'&&!a.dead&&!a.festivalMatch&&a.visited?.[a.run+'-'+depth]?.enemies?.some(e=>
-        e.type==='enemy_silence_warden'&&e.hp>0&&!e.sealed&&Math.hypot((e.x-s.x)*3072,(e.y-s.y)*2048)<=62&&globalThis.Aventura?.sight(s,s,e));
+        e.type==='enemy_silence_warden'&&e.hp>0&&!e.sealed&&Math.hypot((e.x-s.x)*globalThis.PisoCaverna.width,(e.y-s.y)*globalThis.PisoCaverna.height)<=62&&globalThis.Aventura?.sight(s,s,e));
       if(wardenNear&&!done('scq_warden_offering')){
         const id=livingWaterId(s);
         opt(area+':offering','Oferenda ao Guardião do Silêncio','1 Água Viva',id?'':'Requer Água Viva.',()=>{
@@ -1111,7 +1111,7 @@
           });
           else if(duel.outcome==='active')opt(area+':ritual','Duelo ritual em andamento','Ataque apenas o chefe. Os integrantes do bando aguardam.','Vença o chefe primeiro.',()=>{});
           else opt(area+':retry','Desafio ritual encerrado',duel.outcome==='failed'?'O bando perdeu um integrante ou seu chefe caiu fora do duelo.':'Você deixou o encontro.','Tente em outra incursão.',()=>{});
-        }else if(!duel&&chief?.hp>0&&Math.hypot((chief.x-s.x)*3072,(chief.y-s.y)*2048)<=200&&globalThis.Aventura?.sight(s,s,chief)){
+        }else if(!duel&&chief?.hp>0&&Math.hypot((chief.x-s.x)*globalThis.PisoCaverna.width,(chief.y-s.y)*globalThis.PisoCaverna.height)<=200&&globalThis.Aventura?.sight(s,s,chief)){
           const members=chief.pack?floor.enemies.filter(e=>e!==chief&&e.pack===chief.pack&&!e.sealed):[];
           const missing=members.some(e=>e.hp<=0);
           const briefing=members.length?'Enfrente o chefe e poupe os guardas ('+members.length+').':'O chefe está sozinho. Vença o duelo ritual.';
@@ -1124,7 +1124,7 @@
         }
       }
       const nest=ashwingNest(s);
-      if(nest&&Math.hypot((s.x-nest.x)*3072,(s.y-nest.y)*2048)<=68&&globalThis.Aventura?.sight(s,s,nest))
+      if(nest&&Math.hypot((s.x-nest.x)*globalThis.PisoCaverna.width,(s.y-nest.y)*globalThis.PisoCaverna.height)<=68&&globalThis.Aventura?.sight(s,s,nest))
         opt(area+':egg','Recolher ovo frio','Leve o ovo à incubadora na oficina de Nimble.','',()=>{flag.coldEgg=true;return 'Ovo do ninho recolhido.';});
     }
     if(area==='workshop'&&flag.coldEgg&&atNimbleIncubator(s))opt('workshop:egg','Incubar o ovo na oficina de Nimble','A incubação demora sete dias.','',()=>{flag.coldEgg=false;v.eggDay=s.day;return 'Incubação iniciada.';});

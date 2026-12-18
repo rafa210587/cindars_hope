@@ -746,7 +746,15 @@ const Oficina = (() => {
     group('pernas',()=>legs.forEach(leg));
     const inFront=l=>costume&&!costume.equipped&&A(dx)<.1?dy>0:l.near;
     group('bracos',()=>limbs.filter(l=>!inFront(l)).forEach(arm));
-    group('roupa',()=>{torso();opt.insignia?.(ctx,p);pendant();if(p.back)mantle();adorn('roupa')});
+    group('roupa',()=>{
+      torso();
+      if(opt.neckHeight&&!opt.portrait&&!p.back&&!g?.fold){
+        const nape=dot(head,-dx*2,12),collar=dot(chest,dx*2,-1);
+        part(nape,collar,4,3,skin);
+        line(boot[1],dot(collar,-3,0),dot(collar,0,2));
+        line(boot[1],dot(collar,0,2),dot(collar,3,0));
+      }
+      opt.insignia?.(ctx,p);pendant();if(p.back)mantle();adorn('roupa')});
     group('frente',()=>{
       limbs.filter(inFront).forEach(arm);
       // Preserve o contorno da cabeça em todo o arco, inclusive no saque e no retorno.

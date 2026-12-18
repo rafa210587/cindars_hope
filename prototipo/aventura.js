@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const D = globalThis.AventuraDados || require('./aventura-dados.js');
+  const pressure=globalThis.PressaoEscolas||require('./pressao-escolas.js');
   const grim=globalThis.Grimorio||require('./grimorio.js');
   const tactics=globalThis.TaticasInimigos||require('./taticas-inimigos.js');
   const creatureMotion=globalThis.CriaturasAnimadas||require('./criaturas-animadas.js');
@@ -54,7 +55,7 @@
   const biomeJourneys=[...biomePreviews].map(([id,depth])=>[id,bands.find(([max])=>depth<=max)[1]]);
   const entries = Object.entries;
   const num = (x,min,max)=>Math.max(min,Math.min(max,x));
-  const caveWidth=1536*caveFloor.escala,caveHeight=1024*caveFloor.escala,caveTilePixels=16*caveFloor.escala;
+  const caveWidth=1536*caveFloor.escala,caveHeight=1024*caveFloor.escala,caveTilePixels=caveFloor.combatTile;
   const dist = (a,b)=>Math.hypot((a.x-b.x)*caveWidth,(a.y-b.y)*caveHeight)/1280;
   const nextXp = n=>Math.round(60*n**1.5);
   const fonteLevel=70;
@@ -207,7 +208,7 @@
   const sequenciaEsquiva=a=>a.fadigaEsquiva?.ate>a.clock&&a.fadigaEsquiva.andar===a.floor&&a.fadigaEsquiva.run===a.run?a.fadigaEsquiva.acumulos:0;
   const dodgeCost=s=>{
     const sequencia=s.scene==='cave'&&!s.adv.festivalMatch?sequenciaEsquiva(s.adv):0;
-    return Math.max(1,D.mobilityStamina.roll*staminaCost(s.adv)*(grim.rites.buff(s.adv,'C01')?.5:s.adv.rites?.flank>s.adv.clock?1-.1*grim.rank(s.adv,'LP1'):1)*(retreating(s)||grim.rites.buff(s.adv,'S06')?.turned?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)])*(1+.25*sequencia));
+    return Math.max(1,D.mobilityStamina.roll*staminaCost(s.adv)*(grim.rites.buff(s.adv,'C01')?.5:s.adv.rites?.flank>s.adv.clock?1-.1*grim.rank(s.adv,'LP1'):1)*(retreating(s)||grim.rites.buff(s.adv,'S06')?.turned?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)])*(1+.25*sequencia*(1-.30*training(s.adv,'breath'))));
   };
   const healingSealed=s=>s.scene==='cave'&&s.adv?.floor===100&&!s.adv.festivalMatch;
   const healingBlock=s=>healingSealed(s)?trainText(
@@ -225,6 +226,7 @@
       delete a.rites.buffs.S16;
     }
   };
+  const basicProjectiles=new Set(['skill_magic_fire_spark','arcane_projectile','spell_fireball','spell_ice_spike']);
   const wandProfiles={
     weapon_wand_simple:{spell:'arcane_projectile',mana:4,damage:10,charges:20},
     weapon_wand_fire:{spell:'spell_fireball',mana:5,damage:12,charges:15},
@@ -244,12 +246,21 @@
     return (d.discipline===1&&a.variants?.magic==='anya'||d.discipline===2&&a.variants?.magic==='senya')?seed.rank:0;
   }
   const seedOutput=[0,.20,.28,.35],seedCrit=[0,.08,.12,.15];
-  function powerMana(s,id,d){
+  function blessed(s,god){return s.adv.blessing?.god===god&&s.adv.blessing.until>s.adv.clock;}
+  const regeneration=s=>blessed(s,'Thandra')?1.35:1;
+  const guardCost=s=>blessed(s,'Kanthor')?.75:1;
+  const dashCost=s=>D.mobilityStamina.dash*(blessed(s,'Merithus')?.8:1);
+  const attackEnergy=(s,n)=>blessed(s,'Kaand')?Math.round(n*9)/10:n;
+  const skillEnergy=(s,d,n=d.energy||0)=>d.damage?attackEnergy(s,n):n;
+  const powerCooldown=(s,cd)=>blessed(s,'Selen')?Math.round(cd*800)/1000:cd;
+  const powerCost=(s,n)=>blessed(s,'Selen')&&n?Math.max(1,Math.round(n*.85)):n;
+  function powerMana(s,id,d,discount=0){
     const standard=Math.ceil((wandProfiles[channel(s,id,d)]?.mana??d.mana??0)*(1+modifier(s,'MpCostIncreasePercent')));
     const base=standard?Math.max(1,Math.round(standard*(1-training(s.adv,'intelligence')*build.manaSaving))):0;
     const rank=seedRank(s.adv,d);
-    if(!rank)return base;
-    return d.discipline===1?Math.ceil(base*[100,70,60,50][rank]/100):base+Math.ceil(base*[0,5,8,10][rank]/100);
+    const cost=!rank?base:
+      d.discipline===1?Math.ceil(base*[100,70,60,50][rank]/100):base+Math.ceil(base*[0,5,8,10][rank]/100);
+    return powerCost(s,discount?Math.max(1,cost-discount):cost);
   }
   function commitConfluence(s,d,plan){
     const a=s.adv,rank=a.ranks.magic_capstone_elemental_confluence,variant=a.variants?.magic;
@@ -302,23 +313,28 @@
     else if(value===100){if(a.protectionWear)delete a.protectionWear[id];}
     else (a.protectionWear??={})[id]=100-value;
   }
-  function wearProtection(a,id,amount){
+  function wearProtection(s,id,amount){
+    const a=s.adv;
     if(!id||a.festivalMatch||amount<=0)return;
-    const wear=amount/(1+.06*upgrade(a,id).rank);
+    const wear=amount*(blessed(s,'Thoren')?.5:1)/(1+.06*upgrade(a,id).rank);
     setIntegrity(a,id,Math.round((integrity(a,id)-wear)*100)/100);
   }
   function wearWeapon(s,id,amount=1){
     const a=s.adv;
     if(!usable(a,id))return;
-    const cost=amount*(1-modifier(s,'ToolDurabilityPercent'))*(1-mark(s,'DurabilityLossReductionPercent'));
-    setIntegrity(a,id,a.durability[id]-Math.max(0,cost));
+    const cost=amount*(blessed(s,'Thoren')?.5:1)*(1-modifier(s,'ToolDurabilityPercent'))*(1-mark(s,'DurabilityLossReductionPercent'));
+    setIntegrity(a,id,Math.round((a.durability[id]-Math.max(0,cost))*1e6)/1e6);
   }
-  function wearStrike(s,offhandOnly=false){
+  function wearStrike(s,offhandOnly=false,basic=false){
     const a=s.adv;
     if(grim.rites.buff(a,'O01')){delete a.rites.buffs.O01;return}
     if(offhandOnly&&!paired(a)){wearWeapon(s,a.left);return;}
     if(!weapon(s).two&&!D.weapons[a.left]?.two)wearWeapon(s,a.left,.5);
-    wearWeapon(s,a.right);
+    // Arcos também consomem flechas. Cajados têm alto volume de ataques entre magias.
+    // A última unidade continua pagando um golpe íntegro, sem uma sobra artificial.
+    const discounted=basic&&a.durability[a.right]>1;
+    const rate=discounted&&/^weapon_bow_/.test(a.right)?.8:discounted&&/^weapon_staff_/.test(a.right)?.75:1;
+    wearWeapon(s,a.right,rate);
   }
   function equipmentWarning(a){
     if(!a||a.dead)return '';
@@ -355,16 +371,16 @@
     const factor=protectionFactor(s.adv,id);
     return factor===1?base:{...base,flat:base.flat*factor,block:base.block*factor};
   }
-  const defense=s=>(armorProfile(s).flat||0)+(shieldProfile(s).flat||0)+(s.adv.worn?.shield&&usable(s.adv,s.adv.right)&&/weapon_(sword|dagger|spear|axe|hammer)_/.test(s.adv.right)?s.adv.ranks.melee_guarded_stance||0:0);
+  const defense=s=>(blessed(s,'Kanthor')?1.25:1)*((armorProfile(s).flat||0)+(shieldProfile(s).flat||0)+(s.adv.worn?.shield&&usable(s.adv,s.adv.right)&&/weapon_(sword|dagger|spear|axe|hammer)_/.test(s.adv.right)?s.adv.ranks.melee_guarded_stance||0:0));
   const weightFactor=(s,key)=>1-((armorProfile(s)[key]||0)+(shieldProfile(s)[key]||0));
-  const vigorRegenFactor=s=>(s.adv.draughtUntil>s.adv.clock?1.5:1)*(s.village?.restedUntilSleep?1.10:1)*weightFactor(s,'regen')*(1+training(s.adv,'breath')*build.staminaRegen)*(1+.15*cloak(s.adv,5)+.05*defensivePieces(s.adv,'swift'));
+  const vigorRegenFactor=s=>regeneration(s)*(s.adv.draughtUntil>s.adv.clock?1.5:1)*(s.village?.restedUntilSleep?1.10:1)*weightFactor(s,'regen')*(1+training(s.adv,'breath')*build.staminaRegen)*(1+.15*cloak(s.adv,5)+.05*defensivePieces(s.adv,'swift'));
   const vigorRegen=s=>D.caveStaminaRate*vigorRegenFactor(s);
   // Bônus linear até metade da reserva. Integrar a curva para não depender do FPS.
   function recoverVigor(s,seconds){
     const cap=maxEnergy(s.adv),base=vigorRegen(s);
     const {threshold,extraPerSecond}=D.lowStamina,limit=cap*threshold;
     if(seconds>0&&s.energy<limit&&!s.adv.festivalMatch){
-      const k=extraPerSecond/limit,rate=base+k*(limit-s.energy);
+      const k=extraPerSecond*regeneration(s)*(1+.30*training(s.adv,'breath'))/limit,rate=base+k*(limit-s.energy);
       const accelerated=Math.min(seconds,Math.log(rate/base)/k);
       s.energy+=rate*(-Math.expm1(-k*accelerated))/k;
       seconds-=accelerated;
@@ -401,7 +417,7 @@
   function speed(s){
     const a=s.adv;if(!a)return 1;
     if(a.rootUntil>a.clock)return 0;
-    let scale=(1-modifier(s,'MoveSpeedReductionPercent'))*weightFactor(s,'move')*(1+curve(invested(a,'dexterity'),3));
+    let scale=(blessed(s,'Merithus')?1.2:1)*(1-modifier(s,'MoveSpeedReductionPercent'))*weightFactor(s,'move')*(1+curve(invested(a,'dexterity'),3));
     if(globalThis.Mochila?.pendingUse?.(s))scale*=.45;
     if(s.scene!=='cave')scale*=build.surfaceSpeed*(1+.10*cloak(a,4));
     if(s.scene==='cave'&&a.attackStepUntil>a.clock)scale*=.55;
@@ -439,7 +455,7 @@
       s.adv.chargingSkill=null;
       const stunReduction=status.includes('stun')?[0,.12,.16,.20][rhythmRank(s.adv,'kanthor')]:0;
       const seconds=creature==='enemy_drow_shadow_warden'?.5:.35;
-      s.adv.staggerUntil=s.adv.clock+seconds*(1-modifier(s,'PostureTakenReductionPercent'))*(1-stunReduction);return;
+      s.adv.staggerUntil=s.adv.clock+seconds*(1-.20*training(s.adv,'breath'))*(1-modifier(s,'PostureTakenReductionPercent'))*(1-stunReduction);return;
     }
     const a=s.adv,recovery=Math.max(.3,1-.12*(a.ranks.survival_status_recovery||0));
     if(status.includes('root')){
@@ -469,7 +485,7 @@
     else if(/corruption/.test(status)){
       s.mana=Math.max(0,s.mana-4);a.corruption=(a.corruption||0)+1;
     }else if(/durability/.test(status)&&a.right){
-      a.durability[a.right]=Math.max(0,(a.durability[a.right]||0)-Math.ceil(durabilityMax(a,a.right)*.02));
+      a.durability[a.right]=Math.max(0,(a.durability[a.right]||0)-Math.ceil(durabilityMax(a,a.right)*.02)*(blessed(s,'Thoren')?.5:1));
     }
   }
   const bandFor = floor=>Math.max(0,bands.findIndex(([max])=>floor<=max));
@@ -540,7 +556,7 @@
   const eliteAffixes=['Frenzied','Armored','Vampiric','Volatile','Warded'];
   const eliteNames={Frenzied:'Frenético',Armored:'Blindado',Vampiric:'Vampírico',Volatile:'Volátil',Warded:'Protegido'};
   const voidAssassin='enemy_veilkin_voidassassin',voidBlink='action_veilkin_voidassassin_special';
-  const eliteBlastRadius=2.2*16*caveFloor.escala;
+  const eliteBlastRadius=2.2*caveTilePixels;
   function rollElite(e,world,run,slot){
     if(e.level<6)return;
     const hash=seedHash([world,run,e.level,slot,e.type,'elite'].join('|'));
@@ -666,7 +682,7 @@
     const base=boss?Math.max(legacyBossBase,(d.hp||0)*authoredFraction):speciesBase;
     // Aplica-se só ao gerar um guardião. Um andar revisitado mantém os PV do snapshot.
     const gateHealth=boss&&level>=10&&level<=100?milestoneHealth(level):0;
-    const factor=boss&&level===101?build.bossHp.finalFactor:1;
+    const factor=boss&&level===101?build.bossHp.finalFactor*(finalGuardians.includes(type)?D.sourceBalance.hp:1):1;
     let hp=Math.round(factor*Math.max(gateHealth,base+(boss?(level-1)*.50:tactics.vitality(level))));
     if(d.mini&&!boss){
       // O desafio intermediário usa a ficha da espécie até o orçamento do marco anterior.
@@ -684,7 +700,7 @@
   function enemyDamage(e,base,bonus=tactics.power(e)){
     // Snapshots anteriores conservam seu perfil de combate original.
     if(!e.level)return base;
-    const scaled=((e.boss?base:num(base,2,20))+bonus)*(e.packPower??1);
+    const scaled=((e.boss?base:num(base,2,20))+bonus)*(e.packPower??1)*(e.schoolPressure??1);
     return e.eliteAffix?Math.round(scaled*1.25):scaled;
   }
   const checkedSoulVessels=new WeakSet();
@@ -727,6 +743,11 @@
     }
     return next.floor;
   }
+  const discoveries=(globalThis.Descobertas||require('./descobertas.js')).create({
+    A:(...args)=>A(...args),dist,sight,neutral,add,healPlayer,maxHP,maxMana,maxEnergy,makeEnemy,suffer,hostileStatus,
+    grid:caveFloor,grim,provenance,durabilityMax,rng,itemName:(id)=>itemName(id),foundGold:(...args)=>foundGold(...args),minedCount:(...args)=>minedCount(...args),
+    damage:(s,e,n,status,p)=>hit(s,e,n,status,false,'environment',p,0,null,false)
+  });
   function floorState(s) {
     const a=s.adv, depth=a.floor, key=a.run+'-'+depth;
     if(a.festivalMatch)return caveFloor.attachSites(a.festivalMatch.arena,'festival',s);
@@ -829,6 +850,9 @@
           const balance=D.commonPacks;
           e.hp=e.maxHp=Math.round(e.maxHp*(depth<=balance.earlyEnd?balance.earlyHp:balance.hp));
           rollElite(e,a.world,a.run,comuns.length);
+          const bonus=pressure.factors(e,depth);
+          if(bonus.hp>1)e.hp=e.maxHp=Math.round(e.maxHp*bonus.hp);
+          if(bonus.damage>1)e.schoolPressure=bonus.damage;
           if(size>1){
             e.pack=pack;
             if(depth>balance.earlyEnd)e.packPower=balance.power;
@@ -840,6 +864,8 @@
     }
     const fresh=caveFloor.attachSites({depth,biomeBand,enemies,nodes,chest:false,trap:true,layout},key,null,true,definirElenco);
     fresh.merchant=caveMerchant.firstVisit(a,fresh,caveFloor);
+    schoolTraps.install(fresh,a,makeEnemy);
+    fresh.discoveries=caveFloor.placeDiscoveries(fresh,a.world+'|'+key);
     return fresh;
   }
   const creatureScale=globalThis.EscalaCriaturas||require('./escala-criaturas.js');
@@ -864,6 +890,44 @@
     const amount=suffer(s,width>=14?6:width>=12?4:3,'physical',enemy,outcome);
     if(amount)visual(s,'impact',enemy,s,{...outcome,amount,creature:enemy.type,element:'physical'});
   }
+  // A folga passiva não empurra. Só o passo bloqueado transfere impulso.
+  function shove(s,body,target,dx,dy,x,y,floor){
+    const a=s.adv,hero=target===s;
+    if(body===s||body.illusion||a.festivalMatch||target.illusion||target.hp<=0||
+       target.pushUntil>a.clock||hero&&(a.grace>a.clock||guardActive(s)))return;
+    const ux=(target.x-x)*caveWidth,uy=(target.y-y)*caveHeight;
+    const gap=Math.hypot(ux,uy);
+    if(!gap||(ux*dx*caveWidth+uy*dy*caveHeight)/gap<=0)return;
+    // Um passo curto, testado contra o piso e todas as outras bases.
+    const before={x:target.x,y:target.y};
+    for(let i=1;i<=3;i++){
+      const point={type:target.type,boss:target.boss,x:before.x+i*ux/gap/caveWidth,y:before.y+i*uy/gap/caveHeight};
+      if(!caveFloor.clear(point.x,point.y,floor.nodes)||!hero&&!caveFloor.separado(point,s)||
+         floor.enemies.some(o=>o!==target&&o!==body&&o.hp>0&&!o.sealed&&!caveFloor.separado(point,o)))break;
+      target.x=point.x;target.y=point.y;
+    }
+    if(target.x===before.x&&target.y===before.y)return;
+    target.pushUntil=a.clock+.16;
+    if(hero){
+      if(!(a.pushRecovery>a.clock)){
+        const casts=a.grimCasts?.filter(q=>!q.ally&&!q.step&&a.clock<q.start+grim.windMs(grim.catalog[q.id])/1000)||[];
+        if(a.pendingSpell||a.charge!=null||a.chargingSkill||casts.length||swings.get(a)?.some(q=>!q.origin)){
+          interruptAttack(a);cancelSpell(s);
+          if(casts.length){
+            a.grimCasts=a.grimCasts.filter(q=>!casts.includes(q));
+            for(const ev of effects(s))if(ev.kind==='grim'&&ev.actor==='player'&&casts.some(q=>grim.catalog[q.id].action===ev.art))ev.cancelled=ev.done=true;
+          }
+          a.pushRecovery=a.clock+1.2;
+        }
+      }
+      stepTrap(s,before);
+    }else if(target.pending&&!(target.pushRecovery>a.clock)){
+      target.pending=null;target.contactAt=null;delete target.packTurn;
+      target.next=Math.max(target.next||0,a.clock+.25);
+      target.pushRecovery=a.clock+1.2;
+      for(const ev of effects(s))if(ev.kind==='windup'&&ev.actor===target.id)ev.cancelled=ev.done=true;
+    }
+  }
   function moveOnFloor(s,body,x,y,approach){
     const floor=floorState(s),others=floor.enemies.filter(e=>e!==body&&e.hp>0&&!e.sealed);
     if(body!==s&&s.hp>0)others.push(s);
@@ -874,7 +938,8 @@
       const gap=((x-o.x)*caveWidth)**2+((y-o.y)*caveHeight)**2;
       return gap>=(radiusFor(body)+radiusFor(o))**2||gap>=((px-o.x)*caveWidth)**2+((py-o.y)*caveHeight)**2;
     }):null;
-    caveFloor.move(body,x,y,floor.nodes,others,space,body===s?null:s);
+    caveFloor.move(body,x,y,floor.nodes,others,space,body===s?null:s,
+      body===s?null:(target,dx,dy,px,py)=>shove(s,body,target,dx,dy,px,py,floor));
   }
   function dashOnFloor(s,axis,distance){
     const f=floorState(s),enemies=living(s),steps=Math.ceil(distance/2);
@@ -1041,8 +1106,12 @@
     const nest=globalThis.Aldeia?.ashwingNest?.(s);
     const sites=(f?.sites||[]).map(p=>({...p,band,ashwingNest:p===nest,sensed:sensed(p),broken:p.kind==='breakable'&&!p.hp,opened:p.kind==='treasure'&&!!f.chest}));
     for(const e of f?.enemies||[])if(e.hp&&e.soulVessel?.hp&&!e.deathWardUsed)sites.push({...e.soulVessel,band});
+    f?.discoveries?.forEach((p,i)=>{
+      sites.push(discoveries.view(s,p,i,band));
+      if(p.type==='wall'&&p.used&&p.dest)sites.push(discoveries.view(s,{...p,...p.dest},i+f.discoveries.length,band));
+    });
     const mechanism=f?.terrain?.mine?.encounter?.trap;
-    const trap=mechanism?{...mechanism,armed:!!f.trap,revealed:!!f.trap&&(a.revealUntil>a.clock||modifier(s,'TrapDetectionRadiusFlat')>0)}:null;
+    const trap=mechanism?schoolTraps.view(mechanism,!!f.trap,!!f.trap&&(blessed(s,'Alihana')&&dist(s,mechanism)*1280<400||a.revealUntil>a.clock||modifier(s,'TrapDetectionRadiusFlat')>0)):null;
     return {floor:a.floor,band,sites,trap,blasts:f?.blasts||[],hazards:f?.hazards||[],blastRadius:eliteBlastRadius,shots:f?.shots||[],terrain:f?.terrain,biome:bands[currentBand(a)][1],enemies,nodes,target:a.target,effect:a.effect,dead:a.dead,layout:f?.layout||0,hiddenHUD};
   }
   // Somente apresentação. As filas pertencem ao objeto da expedição e não entram no save.
@@ -1052,7 +1121,7 @@
     // Um aviso para a ativação, mesmo quando uma área acerta várias criaturas.
     if(effects(s).some(ev=>ev.kind==='grimPassive'&&ev.code===id&&s.adv.clock-ev.clock<1))return;
     const lane=effects(s).filter(ev=>ev.kind==='grimPassive'&&s.adv.clock-ev.clock<1).length;
-    visual(s,'grimPassive',s,s,{code:id,clock:s.adv.clock,lane:lane%3});
+    visual(s,'grimPassive',s,s,{code:id,rank:grim.rank(s.adv,id),clock:s.adv.clock,lane:lane%3});
   }
   // O aviso pertence ao início do golpe, não a cada área, projétil ou elo do combo.
   const basicMoves=new Set(['claw','echoTouch','riftClaw','voidGlob','acolyteVoidBolt','reaverSlash','wardenCleave']);
@@ -1063,7 +1132,7 @@
     let queue=visuals.get(s.adv);if(!queue){queue=[];visuals.set(s.adv,queue);}
     const at=Date.now();
     while(queue.length&&(at-queue[0].at>3500||queue.length>=96))queue.shift();
-    queue.push({kind,at,scene:s.scene,floor:s.adv.floor,run:s.adv.run,x:from.x,y:from.y,tx:to?.x??from.x,ty:to?.y??from.y,
+    queue.push({kind,at,started:s.adv.clock,scene:s.scene,floor:s.adv.floor,run:s.adv.run,x:from.x,y:from.y,tx:to?.x??from.x,ty:to?.y??from.y,
       actor:from===s?'player':from.id,target:to===s?'player':to?.id,...details});
     return queue[queue.length-1];
   }
@@ -1087,15 +1156,28 @@
   function miningYield(s,node,ore){
     if(s.adv.pick<ore.tier)return {item_material_stone:1};
     if(node.remaining!==1)return {};
-    const items={[ore.item]:ore.count||1};
+    const items={[ore.item]:minedCount(s,node.id,ore.count||1)};
     const extra=rng(s.adv.world+'|'+node.id+'|material')()<.05*(s.adv.ranks.crafting_material_eye||0);
     items.item_material_stone=(items.item_material_stone||0)+1+Number(extra);
     return items;
   }
+  function minedCount(s,id,count){
+    if(!blessed(s,'Thoren'))return count;
+    const bonus=count*.2;
+    const extraOre=Math.floor(bonus)+(rng(s.adv.world+'|'+id+'|Thoren')()<bonus%1?1:0);
+    return count+extraOre;
+  }
+  function foundGold(s,base){
+    const value=base*(blessed(s,'Finan')?1.2:1)+(s.adv.goldRemainder||0);
+    const coins=Math.floor(value+1e-8);
+    s.adv.goldRemainder=value-coins;
+    s.gold+=coins;
+    return coins;
+  }
   function chestSupplies(s,f){
     const tier=num(f.terrain?.mine?.encounter?.cacheRisk?.tier||0,0,3);
     const base=8+tier*(2+Math.min(3,Math.floor(s.adv.floor/25)));
-    const gold=base*(1+mark(s,'GoldFindPercent'))+(s.adv.goldRemainder||0);
+    const gold=base*(1+mark(s,'GoldFindPercent'))*(blessed(s,'Finan')?1.2:1)+(s.adv.goldRemainder||0);
     const coins=Math.floor(gold+1e-8),items={item_material_stone:2};
     if(tier){
       const ores=f.nodes.map(n=>D.ores[n.type]).filter(o=>o&&o.tier<=s.adv.pick);
@@ -1112,12 +1194,13 @@
   }
   function deliverLoot(s,e,extra,allowRare){
     const a=s.adv,d=D.enemies[e.type],table=D.loot[d.loot],random=rng(a.world+'|'+e.id+'|loot');
+    const drops=blessed(s,'Finan')?1.3:1;
     const major=!!(e.boss||d.boss||d.mini),varied=D.variedEssences[e.type];
     const essence=varied?varied[Math.floor(rng(a.world+'|'+e.id+'|elemento')()*varied.length)]:table?.essence||D.bandEssences[d.band];
     const startingCount=essence?s.bag[essence]||0:0;
     if(e.type==='enemy_glacier_maw')add(s,'item_quest_glacier_hide',1);
     if(table){
-      function award(row){if(row&&random()<row.chance)add(s,row.id,row.min+Math.floor(random()*(row.max-row.min+1)));}
+      function award(row){if(row&&random()<row.chance*drops)add(s,row.id,row.min+Math.floor(random()*(row.max-row.min+1)));}
       function pick(rows){
         let roll=random()*rows.reduce((sum,row)=>sum+row.weight,0);
         award(rows.find(row=>(roll-=row.weight)<0));
@@ -1131,7 +1214,7 @@
     }
     if(!essence)return;
     const chance=(table?.chance??D.commonEssenceChance)*(d.elite||e.eliteAffix?D.eliteEssenceMultiplier:1);
-    if(!major&&random()>=chance)return;
+    if(!major&&random()>=chance*drops)return;
     const first=a.kills[e.type]===1?D.firstEssenceQuantities[e.type]:0;
     const quantity=Math.max(first||0,D.essenceQuantities[e.type]||1);
     // Um primário ou garantido que já entregou a mesma essência satisfaz a recompensa do abate.
@@ -1225,6 +1308,7 @@
     const a=s.adv,r=dodgeWindows.get(a);
     if(!r||r.until||at<r.start||at>r.start+D.rollTiming.perfect+1e-8||r.key!==lunarEncounterKey(s))return;
     r.until=a.clock+.8;
+    if(grim.specialty(a,'abjuration')==='monk')grim.rites.state(a).moonstep=a.clock+5;
     s.energy=Math.min(maxEnergy(a),s.energy+Math.min(D.mobilityStamina.perfectRefund,r.cost/2));
     visual(s,'block',s,s,{perfectDodge:true});
   }
@@ -1248,7 +1332,9 @@
       // a amplificação do Ancião para o sopro, o bote e os demais especiais.
       const elderStrike=enemyAttack.elderPhase&&
         (outcome?.art==='action_draconic_elder_melee'||outcome?.art==='action_draconic_void_wyrm_tail_swipe');
-      const pressure=elderStrike ? .30 : enemyAttack.elderPhase ? 1.8 : enemyAttack.boss ? .40 : .32;
+      const guardian=a.floor===101&&finalGuardians.includes(enemyAttack.type||enemyAttack.creature);
+      const pressure=elderStrike ? .30 : enemyAttack.elderPhase ? D.elderBalance.specialPressure :
+        guardian ? D.sourceBalance.pressure : enemyAttack.boss ? .40 : .32;
       damage=Math.round(damage*(1+depth*pressure));
     }
     if(a.rites&&damage>0){
@@ -1297,6 +1383,7 @@
     damage=Math.max(1,Math.round(damage*(1+mark(s,'DamageDealtAndTakenPercent'))));
     if(guardActive(s)&&(!enemyAttack||facingAttack(s,source))){
       if(outcome)outcome.guarded=true;
+      if(enemyAttack&&grim.specialty(a,'heavy')==='paladin')grim.rites.state(a).holy=a.clock+4;
       if(enemyAttack?.type){
         if(enemyAttack.provokedRank===3&&enemyAttack.provokedUntil>a.clock)hitPosture(a,enemyAttack,damage);
         if(grim.rites.buff(a,'O24')){
@@ -1309,7 +1396,8 @@
         ?outcome.contactAt>=a.perfectGuardUntil-.15-1e-8&&outcome.contactAt<=a.perfectGuardUntil+1e-8
         :a.clock<=a.perfectGuardUntil;
       if(enemyAttack&&a.perfectGuardUntil!=null&&perfect){
-        wearProtection(a,a.worn?.shield,.15);
+        if(grim.specialty(a,'light')==='duelist')grim.rites.state(a).riposte=a.clock+4;
+        wearProtection(s,a.worn?.shield,.15);
         const armor=a.worn?.armor;
         if(armor&&a.grimWard?.id==='O10'&&a.grimWard.rank===3)setIntegrity(a,armor,integrity(a,armor)+5);
         if(enemyAttack?.type&&grim.rites.buff(a,'C24')){
@@ -1335,12 +1423,12 @@
         const impact=enemyAttack.boss||profile?.boss?1.5:enemyAttack.eliteAffix||profile?.elite?1.2:.9;
         const stability=modifier(s,'BlockStabilityPercent')+mark(s,'BlockStabilityPercent');
         const cost=Math.max(1,Math.round(maxEnergy(a)*damage/maxHP(a)*impact*(1-stability)*(1-stabilityBonus(a))));
-        s.energy=Math.max(0,s.energy-cost);
+        s.energy=Math.max(0,s.energy-cost*guardCost(s));
         if(!s.energy)endGuard(s);
       }
       const beforeBlock=damage;
       damage=Math.ceil(damage*blockFactor(s));
-      if(enemyAttack&&damage<beforeBlock)wearProtection(a,a.worn?.shield,Math.min(2,.4+(beforeBlock-damage)/35));
+      if(enemyAttack&&damage<beforeBlock)wearProtection(s,a.worn?.shield,Math.min(2,.4+(beforeBlock-damage)/35));
     }
     const steady=a.grimWard?.id==='C23'&&a.barrier>0;
     const shield=Math.min(a.barrier,damage);a.barrier-=shield;damage-=shield;
@@ -1354,12 +1442,13 @@
       }
     }
     grim.absorb(a,shield);
+    if(enemyAttack&&damage>0)a.lastThreat=a.clock+4;
     if(enemyAttack&&damage>0&&s.village?.party?.length)
       damage=(globalThis.GrupoCampanha||require('./grupo-campanha.js')).intercept(s,damage);
     if(enemyAttack&&damage>0&&(!element||element==='physical')){
       const armor=armorProfile(s);
       const absorbed=Math.min(incoming,(armor.flat||0)+(armor.resist||0)*incoming);
-      wearProtection(a,a.worn?.armor,Math.min(1.5,absorbed/40));
+      wearProtection(s,a.worn?.armor,Math.min(1.5,absorbed/40));
     }
     if(damage>=s.hp&&a.rescueUntil>a.clock){damage=Math.max(0,s.hp-1);a.rescueUntil=0;
       if(a.grimRescueUse?.rank===3){
@@ -1448,7 +1537,18 @@
   function hit(s,e,raw,status,magical=false,art='',origin=s,delay=0,ammo=null,primary=true,extraCrit=0,spellCrit=null,attackStyle='',sourcePoint=null,finisher=false,solar=false) {
     if(!e||e.hp<=0)return '';
     const a=s.adv,d=D.enemies[e.type];
+    if(e.defenseReady<=a.clock&&(attackStyle===':light'||art==='companion')&&!magical&&raw>0){
+      const defense=monsterSchools.defend(e,s,sourcePoint||origin,caveFloor,floorState(s),visual);
+      if(!defense)return d.name+' · esquivou';
+      raw*=defense;
+    }
     if(attackStyle&&a.rites){
+      if(a.rites.temper>a.clock){raw*=1.55;delete a.rites.temper}
+      if(a.rites.blade?.until>a.clock&&/^weapon_(sword|dagger|axe|spear|hammer|mace|flail)_/.test(art)){
+        raw+=a.rites.blade.power*.65;delete a.rites.blade;
+        s.mana=Math.min(maxMana(a),s.mana+4);
+        visual(s,'grimPulse',s,e,{art:grim.catalog.M21.action,code:'M21',rank:2,radius:18});
+      }
       if(a.rites.charge>a.clock){raw*=1.25;delete a.rites.charge}
       if(grim.rites.buff(a,'C18')){
         delete a.rites.buffs.C18;
@@ -1561,6 +1661,10 @@
         visual(s,'deflect',screen,e,{art:'ward',element:'ward'});
       }
     }
+    if(e.coverUntil>a.clock&&art!=='periodic'&&!/flail|hammer/.test(art)&&support.covered(s,floorState(s),e)){
+      raw*=.72;
+      visual(s,'deflect',e,e,{art:'ward',element:'ward'});
+    }
     // Guardiões resistem à ofensiva conjunta até o grupo abrir a guarda.
     const duoResistance=e.boss&&e.level&&a.grimPair?.until>a.clock&&a.grimPair.key===s.village?.party?.[0]&&
       !(e.coreExposed>a.clock||e.recoverUntil>a.clock||e.postureStun>a.clock);
@@ -1601,7 +1705,7 @@
       if(a.weaknessUntil>a.clock)raw*=.85;
       raw*=1+(a.meals?.damage?.value||0)+(a.meals?.feast?.value||0)+(magical?(a.meals?.magic?.value||0):0);
       if(ranged){
-        const nyx=lunarRank(s,'nyx',e),radius=2.5*16*caveFloor.escala;
+        const nyx=lunarRank(s,'nyx',e),radius=2.5*caveTilePixels;
         const isolated=nyx&&living(s).every(o=>o===e||neutral(s,o)||!a.lunarEncounter.members.includes(o.id)||dist(o,e)*1280>radius);
         const chance=critChance(a,weaponCrit(gear)+(isolated?[0,.08,.12,.15][nyx]:0));
         didCrit=rollCritical(a,chance);
@@ -1629,10 +1733,17 @@
       e.recoverUntil>a.clock?1.20:1,e.mirrorBrokenUntil>a.clock?1.5:1);
     const prey=D.skills.skill_ranged_marked_prey;
     const marked=(ranged&&e.markedUntil>a.clock?1+prey.rangedBonus+prey.rangedBonusPerRank*(num(e.markedRank||1,1,3)-1):1)*vulnerability*(a.fearUntil>a.clock?.8:1);
+    if(primary&&art!=='periodic'&&art!=='companion'){
+      if(!magical&&blessed(s,'Kaand'))raw*=1.18;
+      if(blessed(s,'Telisandra')&&e.hp<.35*e.maxHp)raw*=1.20;
+      if(blessed(s,'Nyx')&&(e.eliteAffix||d.elite))raw*=1.15;
+    }
     const dealt=Math.round(critical*Math.max(1,Math.round(raw*marked*(1+mark(s,'DamageDealtAndTakenPercent'))-eliteDefense(e)*.2*(e.wounded>a.clock?.85:1))));
     const echoRank=ranged&&a.lastOffensiveElement&&!(wyrm&&a.lastOffensiveElement==='fire')?lunarRank(s,'senya',e):0;
     const before=e.hp;reveal(s,e);
-    const replica=gear.runes.includes('echo')?Math.round(dealt*.25):0;
+    // O eco é dano adicional do mesmo impacto, sem novo custo, crítico ou gatilho.
+    const senya=primary&&art!=='periodic'&&art!=='companion'&&blessed(s,'Senya')&&rng([a.world,e.id,a.clock,art,'Senya'].join('|'))()<.2;
+    const replica=(gear.runes.includes('echo')?Math.round(dealt*.25):0)+(senya?Math.round(dealt*.5):0);
     if(consumeDeathWard(s,e,dealt+replica))return 'O filactério negou o golpe fatal e perdeu a proteção.';
     e.hp=Math.max(0,e.hp-dealt);
     if(a.rites&&before>e.hp)grim.rites.afterHit(s,grimApi,e,before-e.hp,art);
@@ -1723,6 +1834,8 @@
       e.reassembled=true;e.hp=1;e.reassembleAt=a.clock+2;e.pending=null;e.burn=0;delete e.periodic;return 'O esqueleto desabou. Destrua os ossos!';
     }
     e.dead=true;
+    if(e.raised){e.pending=null;if(a.target===e.id)a.target=null;return d.name+' voltou ao pó.';}
+    if(e.pack&&!e.boss&&!e.illusion)e.fellAt=a.clock;
     if(e.illusion){
       const enemies=floorState(s).enemies,caster=enemies.find(other=>other.id===e.mirrorOf);
       if(caster&&!enemies.some(other=>other.illusion&&other.mirrorOf===caster.id&&other.hp>0))caster.mirrorBrokenUntil=a.clock+2.5;
@@ -1733,6 +1846,7 @@
     ritualDeath(s,e,true);
     if(e.eliteAffix==='Volatile'||deathMoves[e.type])armDeathBlasts(s,floorState(s),e);
     a.kills[e.type]=(a.kills[e.type]||0)+1;
+    if(blessed(s,'Nyx'))healPlayer(s,maxHP(a)*.03);
     if(a.target===e.id)a.target=null;
     const levelGap=(e.level||a.floor)-s.level;
     const frontier=frontierXp(s,e);
@@ -1751,7 +1865,12 @@
       const next=floorState(s).enemies.find(other=>other.type===remainingGuardians(a)[0]&&other.hp>0);
       if(next){
         next.sealed=false;a.target=next.id;
-        next.next=next.type==='boss_cindrathel'?a.clock:a.clock+2;
+        next.next=a.clock+D.sourceBalance.breather;
+        // Só ao liberar o sucessor. Reabrir o piso não repete a restauração.
+        const refill=D.sourceBalance.restore;
+        healPlayer(s,Math.round(maxHP(a)*refill),'source');
+        s.energy=Math.min(maxEnergy(a),s.energy+Math.round(maxEnergy(a)*refill));
+        s.mana=Math.min(maxMana(a),s.mana+Math.round(maxMana(a)*refill));
         if(next.type==='boss_cindrathel')mirrorBuild(s,next);
       }
     }
@@ -1779,6 +1898,9 @@
     return pose?(attackLabels[pose[1]]||'golpe'):action.name||'golpe';
   }
   const monsterSchools=(globalThis.EscolasMonstros||require('./escolas-monstros.js')).criar(grim);
+  const support=(globalThis.ApoioHostil||require('./apoio-hostil.js')).create({
+    dist,sight,neutral,visual,tier:monsterSchools.tier,mini:o=>D.enemies[o.type]?.mini
+  });
   const namedMoves={
     ...monsterSchools.moves,
     meteorLunge:{name:'Investida dos focos',kind:11,range:4,windup:1.15,recovery:1.4,cd:6,element:'physical',damage:32,heavyPower:1.5,chargeWidth:18,tipReach:30},
@@ -2010,7 +2132,7 @@
       f.enemies.every(o=>o===e||!o.hp||o.sealed||caveFloor.separado(body,o));
   }
   function backFlank(s,e){
-    const axis=direction(s),tile=16*caveFloor.escala;
+    const axis=direction(s),tile=caveTilePixels;
     const side=(seedHash(e.id)&1)?1:-1;
     for(const sign of [side,-side]){
       const p={x:s.x+(-axis.x*.75-axis.y*.3*sign)*tile/caveWidth,
@@ -2302,8 +2424,7 @@
     if(caught)visual(s,avoided?'deflect':'impact',e,s,{...art,amount:before-s.hp,down:a.dead});
     return a.dead?'Você caiu. Escolha como retornar.':'';
   }
-  // Só disputas recentes de uma mesma janela. A fila não integra o snapshot.
-  const waitingForTurn=new WeakMap();
+  // A prioridade de impacto acompanha o inimigo ao reabrir durante uma disputa.
   const waitingForSlot=new WeakMap(),rotation=new WeakMap();
   function selectActive(a,visible){
     const limit=Math.min(7,5+Math.floor((a.floor-1)/25));
@@ -2337,6 +2458,7 @@
   function encounter(s,f,e,group){
     const a=s.adv,d=D.enemies[e.type],meteor=e.boss&&e.type==='enemy_meteor_ooze_king';
     monsterSchools.prepare(e,a.clock);
+    monsterSchools.stance(e,s,caveFloor);
     if(e.type==='enemy_whisper_of_veyraath'&&dist(s,e)*1280<=6*caveTilePixels&&sight(s,e,s)){
       e.whisperSeconds=(e.whisperSeconds||0)+a.step;
       if(e.whisperSeconds>=10){e.whisperSeconds-=10;hostileStatus(s,'status_fear',e.type);visual(s,'release',e,s,{art:'whisperFear',element:'arcane',creature:e.type});}
@@ -2384,6 +2506,7 @@
     });
     const duel=e.boss||d.mini;
     if(duel&&!e.pending&&e.recoverUntil>a.clock)return '';
+    if(support.act(s,f,e))return '';
     if(!e.pending&&(e.riposte&&e.pressureReady>a.clock||preparePressure(s,e,group)))return '';
     let actId=creatureAction(s,e,set,summonId),boneSites;
     // O tambor precisa de um aliado ao alcance, não de contato com o herói.
@@ -2405,11 +2528,16 @@
     if(!e.pending&&e.type==='enemy_draconic_wyrmling'&&!e.uses&&e.pack&&
        group.some(o=>o.pack===e.pack&&o.type==='enemy_drow_shadowblade'))actId='sparkBreath';
     if(!e.pending&&tactics.focusMask(e)&&!(e.chargeReady>a.clock))actId='meteorLunge';
-    if(!e.boss&&!e.pending&&(actId==='acolyteVoidBolt'||/_(melee|ranged)$/.test(actId))){
+    // Aberturas e transições pertencem à criatura. Intercale escolas entre os padrões.
+    const basicSlot=actId==='acolyteVoidBolt'||/_(melee|ranged)$/.test(actId);
+    const rotationSlot=e.uses%4===3&&!(e.gateOpening!==e.phase&&gatePatterns[e.type])&&
+      actId!==summonId&&e.elderPhase!==2&&!(e.airborneUntil>a.clock)&&!e.phaseReady;
+    if(!e.pending&&(e.boss?rotationSlot:basicSlot||rotationSlot)){
       const school=monsterSchools.choose(e,a,dist(s,e)*1280,caveTilePixels);
       if(school&&sight(s,e,s))actId=school;
     }
     const attack=namedMoves[actId]||D.enemyActions[actId]||{name:'Ataque',kind:0,range:1,cd:2.6,windup:.55};
+    const schoolRank=monsterSchools.moves[actId]?monsterSchools.rank(e,attack.code):0;
     // Um morcego pode circular como atirador, mas precisa se aproximar para morder.
     const ranged=[1,2,3,9].includes(attack.kind);
     const broodOpening=!e.uses&&(actId==='miteBrood'||e.boss&&a.floor===20&&actId==='action_fungal_patriarch_special'||e.boss&&e.type==='enemy_gravedelver_artificer_lord'&&e.phase===1&&actId===summonId);
@@ -2425,7 +2553,7 @@
     const markedRange=(scorpionCharge||attack.chargeWidth?attack.range:markedTiles)*caveTilePixels/1280;
     const contact=meleeReach(attack);
     // Duas solas em contato lateral ocupam 16 px; o último passo pode parar a uma fração de pixel delas.
-    const range=actId==='action_orc_drummer_special' ? .3 : markedRange||(blink||dive||actId==='ashStorm'?2.5*16*caveFloor.escala/1280:0)||openingRange||(contact?Math.max(contact,17/1280):e.elderPhase===2?.16:ranged||approachCharge||rangedSummon?num((attack.range||4)*.035,.08,.18):.038);
+    const range=actId==='action_orc_drummer_special' ? .3 : markedRange||(blink||dive||actId==='ashStorm'?2.5*caveTilePixels/1280:0)||openingRange||(contact?Math.max(contact,17/1280):e.elderPhase===2?.16:ranged||approachCharge||rangedSummon?num((attack.range||4)*.035,.08,.18):.038);
     const distance=dist(e,s);
     if(e.distracted>a.clock)return '';
     if(e.pending){
@@ -2433,7 +2561,7 @@
       const destination=e.pending,action=namedMoves[destination.id]||D.enemyActions[destination.id]||attack;e.pending=null;
       if(monsterSchools.moves[destination.id]&&!destination.follow){
         if(!monsterSchools.release(e,action,a.clock)){e.next=a.clock+.45;return '';}
-        visual(s,'grimPulse',e,destination,{art:action.art,code:action.code,rank:1,step:0,
+        visual(s,'grimPulse',e,destination,{art:action.art,code:action.code,rank:destination.rank||1,step:0,
           radius:destination.radiusPx||destination.sweepPx||destination.conePx||24,enemy:true});
       }
       if(destination.pressure){
@@ -2448,6 +2576,7 @@
       }
       if(destination.id==='action_cindershard_wyrm_special')e.breathed=true;
       const art={art:destination.id,element:destination.element||action.element,form:action.kind,creature:e.type};
+      if(destination.rank)art.rank=destination.rank;
       if(destination.follow&&destination.remaining)art.step=Math.max(0,(action.combo||action.projectiles||1)-destination.remaining);
       if(destination.id==='mirrorRiposte'||duel&&(destination.sweepPx||destination.chargeWidth||destination.beamWidth||destination.conePx))art.contactAt=destination.at;
       if(destination.radiusPx)art.radiusPx=destination.radiusPx;
@@ -2474,7 +2603,8 @@
       if(e.elderPhase===3&&destination.id===summonId)e.coreExposed=e.landedUntil=a.clock+5;
       e.recoverUntil=a.clock+(action.recovery||.45);
       if(e.elderPhase&&destination.id==='pounce'){
-        e.recoverUntil=a.clock+1.05;
+        e.recoverUntil=a.clock+D.elderBalance.landing;
+        e.coreExposed=Math.max(e.coreExposed||0,e.recoverUntil);
         e.next=Math.max(e.next,e.recoverUntil);
       }
       if(duel&&destination.sweepPx&&action.kind===0){
@@ -2482,6 +2612,10 @@
         e.next=Math.max(e.next,e.recoverUntil);
       }
       if(e.elderPhase)e.next=a.clock+(e.next-a.clock)*D.elderBalance.interval;
+      if(e.boss&&a.floor===101&&finalGuardians.includes(e.type)&&!destination.follow){
+        e.recoverUntil=Math.max(e.recoverUntil,a.clock+D.sourceBalance.recovery);
+        e.next=Math.max(e.next,e.recoverUntil);
+      }
       if(destination.id==='sparkBreath')e.breathRestUntil=e.recoverUntil;
       if(destination.lanes)e.coreExposed=e.recoverUntil;
       if(destination.id==='action_deep_angler_special'){
@@ -2623,6 +2757,8 @@
         return '';
       }
       const elderArea=e.elderPhase&&destination.radiusPx&&(destination.id==='pounce'||destination.id==='action_draconic_elder_kin_elder_breath');
+      // O empurrão da investida não pode tirar a vítima do próprio impacto.
+      const atContact=destination.chargeWidth||action.landingRadius?{x:s.x,y:s.y}:s;
       const guardSource=destination.chargeWidth||action.landingRadius||elderArea||destination.id==='action_ashwing_matriarch_special'?{x:e.x,y:e.y}:e;
       if(destination.flank&&(destination.id===voidBlink||action.blink)){
         e.blinkReady=a.clock+action.cd;e.lastBlinkUse=e.uses;
@@ -2648,7 +2784,7 @@
         }
       }
       if(action.landingRadius&&destination.radiusPx){
-        const missed=dist(s,destination)*1280>destination.radiusPx||dist(e,destination)*1280>destination.radiusPx||!sight(s,e,s)||a.grace>a.clock;
+        const missed=dist(atContact,destination)*1280>destination.radiusPx||dist(e,destination)*1280>destination.radiusPx||!sight(s,e,s)||a.grace>a.clock;
         if(missed){
           e.chargeMissUntil=e.recoverUntil=a.clock+action.missRecovery;
           e.next=Math.max(e.next,e.recoverUntil);return '';
@@ -2660,7 +2796,7 @@
       }
       if(destination.id==='action_ashwing_matriarch_special'){
         e.airborneUntil=0;e.landedUntil=a.clock+3;e.coreExposed=e.landedUntil;e.next=e.landedUntil;
-        if(dist(e,s)*1280>(destination.radiusPx||16*caveFloor.escala))return '';
+        if(dist(e,s)*1280>(destination.radiusPx||caveTilePixels))return '';
       }
       const warlordCharge=destination.id==='action_orc_warlord_special';
       if(warlordCharge&&(dist(e,s)>.038||!sight(s,e,s))){
@@ -2689,7 +2825,7 @@
       const reforco=direto?Math.min(potencia*.77,Math.max(0,(62-potencia)*.40)):0;
       const impacto=potencia*.65+reforco;
       let raw=Math.max(1,impacto*phasePower+echo*.3);
-      if(monsterSchools.moves[destination.id])raw*=action.power||1;
+      if(monsterSchools.moves[destination.id])raw*=(action.power||1)*(1+.08*((destination.rank||1)-1));
       // Especial já em preparação num save antigo conserva o impacto anterior.
       const marked=destination.duration>=action.windup&&(!(action.groundRadius||action.targetRadius||action.landingRadius)||destination.radiusPx)&&(!action.beamWidth||destination.beamWidth)&&(!action.chargeWidth||destination.chargeWidth);
       if(action.heavyPower&&(marked||destination.sweepPx&&destination.id!=='mirrorRiposte')){
@@ -2723,7 +2859,7 @@
         }
         return '';
       }
-      if(destination.flank&&dist(e,s)*1280>(destination.radiusPx||1.5*16*caveFloor.escala))return '';
+      if(destination.flank&&dist(e,s)*1280>(destination.radiusPx||1.5*caveTilePixels))return '';
       if(destination.lanes){
         const hitLane=destination.lanes.some(line=>{
           const dx=(line.tx-line.x)*caveWidth,dy=(line.ty-line.y)*caveHeight,len=Math.hypot(dx,dy);
@@ -2735,7 +2871,7 @@
       }else if(destination.beamWidth||destination.chargeWidth){
         const dx=(destination.x-guardSource.x)*caveWidth,dy=(destination.y-guardSource.y)*caveHeight,len=Math.hypot(dx,dy);
         if(len<1)return '';
-        const x=(s.x-guardSource.x)*caveWidth,y=(s.y-guardSource.y)*caveHeight,along=(dx*x+dy*y)/len;
+        const x=(atContact.x-guardSource.x)*caveWidth,y=(atContact.y-guardSource.y)*caveHeight,along=(dx*x+dy*y)/len;
         if(along<0||along>len+1e-7||Math.abs(x*dy-y*dx)/len>(destination.chargeWidth||destination.beamWidth))return '';
         if(destination.chargeWidth&&along>dist(guardSource,e)*1280+(action.tipReach||destination.chargeWidth))return '';
       }else if(destination.sweepPx){
@@ -2824,7 +2960,7 @@
         // Espaçar o primeiro impacto de atacantes distintos antes de anunciar o golpe.
         // Guardiões conservam a prioridade e as sequências já anunciadas seguem até o fim.
         if(!duel&&group.length>=3){
-          const prior=waitingForTurn.get(e);
+          const prior=e.packTurn;
           const since=prior?.until>=a.clock?prior.since:a.clock;
           // Com o chefe ao alcance, abrir uma janela entre impactos de atacantes distintos.
           const siege=group.length>=7&&group.some(o=>o.boss&&o.hp>0&&dist(s,o)*1280<=120);
@@ -2832,19 +2968,19 @@
           const blocked=group.some(other=>{
             if(other===e)return false;
             if(clashesWithPack(other,contactAt,attack,a.step,interval,siege))return true;
-            const turn=waitingForTurn.get(other);
+            const turn=other.packTurn;
             return turn?.until>=a.clock&&turn.since+1.2<a.clock&&
               (turn.since<since||turn.since===since&&other.id<e.id)&&Math.abs(turn.contact-contactAt)<interval;
           });
           if(blocked){
-            waitingForTurn.set(e,{since,until:a.clock+.45,contact:contactAt+.16});
+            e.packTurn={since,until:a.clock+.45,contact:contactAt+.16};
             e.next=a.clock+.16;
             return '';
           }
         }
         e.contactAt=contactAt;
       }
-      waitingForTurn.delete(e);
+      delete e.packTurn;
       e.pending={id:actId||'',depthBonus:tactics.power(e),form:attack.kind,element:attack.element,at:a.clock+duration,duration,x:s.x,y:s.y};
       if((!duel||tactics.vaivem?.(a))&&!attack.beamWidth&&(attack.kind===1||attack.kind===2)){
         const ponto=tactics.antecipar?.(a,duration,caveWidth,caveHeight);
@@ -2876,7 +3012,11 @@
         }
       }
       if(attack.groundRadius)Object.assign(e.pending,{x:e.x,y:e.y,radiusPx:range*1280});
-      if(attack.targetRadius)e.pending.radiusPx=attack.targetRadius;
+      if(schoolRank){
+        e.pending.rank=schoolRank;
+        if(attack.groundRadius)e.pending.radiusPx+=4*(schoolRank-1);
+      }
+      if(attack.targetRadius)e.pending.radiusPx=attack.targetRadius+(schoolRank?4*(schoolRank-1):0);
       // O salto amplo exige sair antes ou esquivar no impacto. A marca já nasce com o raio final.
       if(e.elderPhase&&actId==='pounce')e.pending.radiusPx=e.uses%2===1?76:48;
       if(e.elderPhase&&actId==='action_draconic_elder_kin_elder_breath')e.pending.radiusPx=48;
@@ -2912,7 +3052,7 @@
         e.pending.beamWidth=attack.beamWidth;
       }
       if(dive){
-        e.airborneUntil=e.pending.at;e.pending.radiusPx=16*caveFloor.escala;
+        e.airborneUntil=e.pending.at;e.pending.radiusPx=caveTilePixels;
       }else if(actId==='ashStorm'){
         e.pending.x=e.x;e.pending.y=e.y;e.pending.radiusPx=range*1280;
       }
@@ -2925,6 +3065,7 @@
       }
       if(broodOpening){e.pending.x=e.x;e.pending.y=e.y;e.pending.broodOpening=true;}
       if(attack.cone||actId==='action_cindershard_wyrm_special')e.pending.conePx=range*1280;
+      if(schoolRank>1)for(const k of ['conePx','sweepPx'])if(e.pending[k])e.pending[k]+=3*(schoolRank-1);
       if(actId==='wyrmRoar'){e.pending.x=e.x;e.pending.y=e.y;}
       if(actId==='action_orc_warlord_melee'&&s.hp<maxHP(a)*.30)e.pending.execution=true;
       if(e.type==='boss_ithryndor')e.pending.phase=e.phase;
@@ -3007,6 +3148,7 @@
     }
     return 'Disputa entre '+D.enemies[first.type].name+' e '+D.enemies[second.type].name+'.';
   }
+  const schoolTraps=globalThis.ArmadilhasEscolas||require('./armadilhas-escolas.js');
   function stepTrap(s,from=s){
     const a=s.adv;
     if(s.scene!=='cave'||!a||a.dead)return '';
@@ -3017,7 +3159,8 @@
     const t=num(-(x*dx+y*dy)/(dx*dx+dy*dy||1),0,1);
     if((x+t*dx)**2+(y+t*dy)**2>1)return '';
     f.trap=false;
-    effect(s,'trap',p,s,{band:currentBand(a)});
+    effect(s,'trap',p,s,{band:currentBand(a),mechanism:p.device?.kind});
+    if(p.device)return schoolTraps.trigger(p,a.clock);
     const damage=suffer(s,8);
     return a.dead?'Você caiu na armadilha.':damage?'Armadilha acionada · −'+damage+' PV':'O mecanismo disparou.';
   }
@@ -3103,6 +3246,7 @@
         resolveCast(s,pending.id,D.spells[pending.id],pending, true);
       }
     }
+    if(a.flyingSpells)advanceSpells(s);
     if(a.repairJob&&a.clock>=a.repairJob.finish){
       const job=a.repairJob,condition=a.durability[job.weapon];
       if(Number.isFinite(condition))a.durability[job.weapon]=Math.max(condition,Math.min(job.cap,condition+job.increase));
@@ -3112,7 +3256,7 @@
     syncPoints(s);
     // O GameTimeTick das três cenas concede pontos inteiros a cada segundo ativo.
     if(Math.floor(a.clock+1e-8)>previousSecond&&s.mana<maxMana(a)){
-      const earned=(a.manaCarry||0)+manaRegen(a)*recoveryFactor(a),whole=Math.floor(earned+1e-8);
+      const earned=(a.manaCarry||0)+manaRegen(a)*regeneration(s)*recoveryFactor(a),whole=Math.floor(earned+1e-8);
       a.manaCarry=Math.max(0,earned-whole);
       s.mana=Math.min(maxMana(a),s.mana+whole);
     }
@@ -3122,13 +3266,13 @@
       s.energy=Math.min(maxEnergy(a),s.energy+activeSeconds*surfaceVigorRegen(s));
       return '';
     }
-    crisis(s);if(crisisRank(s)===3&&!healingSealed(s))s.hp=Math.min(maxHP(a),s.hp+dt*recoveryFactor(a));
+    crisis(s);if(crisisRank(s)===3&&!healingSealed(s))s.hp=Math.min(maxHP(a),s.hp+dt*regeneration(s)*recoveryFactor(a));
     const f=floorState(s);
     if(bodyContacts.get(a)?.floor!==f)bodyContacts.set(a,{floor:f,inside:false,ready:0});
     caveMerchant.caminhar?.(s,f,dt,caveFloor);
     const guardSeconds=heldGuards.has(s)?dt:num((a.guard||0)-(a.clock-dt),0,dt);
     if(guardSeconds>0){
-      s.energy=Math.max(0,s.energy-18*guardSeconds);
+      s.energy=Math.max(0,s.energy-18*guardCost(s)*guardSeconds*(1-.2*training(a,'breath')));
       a.surfaceVigorReady=a.clock+D.surfaceStamina.delay;
       if(!s.energy)endGuard(s);
     }
@@ -3136,11 +3280,14 @@
     recoverVigor(s,Math.min(sinceRoll,dt-guardSeconds));
     a.step=dt;const triggered=stepTrap(s);
     if(a.dead)return triggered;
+    discoveries.tick(s,f,dt);
+    if(a.dead)return 'Você caiu.';
     volatileBlasts(s,f,dt);
     if(a.dead)return 'Você caiu. Escolha como retornar.';
     advanceShots(s,f,dt);
     if(a.dead)return 'Você caiu. Escolha como retornar.';
     hostileFloorEffects(s,f);
+    schoolTraps.tick(s,f,caveFloor,sight,suffer,visual);
     if(a.dead)return 'Você caiu. Escolha como retornar.';
     let report=triggered||weaponReport||(a.festivalMatch?'':conflict(s,f));
     if(s.village?.party?.length&&!a.festivalMatch&&!ritualHere(s)){
@@ -3207,7 +3354,7 @@
     }
     if(a.dead)return 'Você caiu. Escolha como retornar.';
     for(const e of f.enemies)if(e.pending&&e.type==='enemy_silence_warden'&&neutral(s,e))delete e.pending;
-    const visible=f.enemies.filter(e=>e.hp>0&&!e.sealed&&!neutral(s,e)&&!witness(s,e)&&(e.pending||(e.provokedUntil>a.clock||dist(s,e)<.30)&&sight(s,s,e)))
+    const visible=f.enemies.filter(e=>e.hp>0&&!e.sealed&&!neutral(s,e)&&!witness(s,e)&&(e.pending||(e.provokedUntil>a.clock||dist(s,e)<(blessed(s,'Alihana')?.21:.30))&&sight(s,s,e)))
       .sort((x,y)=>Number(!!y.pending)-Number(!!x.pending)||Number(!!y.boss)-Number(!!x.boss)||Number(!!D.enemies[y.type]?.mini)-Number(!!D.enemies[x.type]?.mini)||dist(s,x)-dist(s,y));
     const active=selectActive(a,visible);
     updateLunar(s,active);
@@ -3243,23 +3390,13 @@
       if(!Object.keys(states).length)delete e.periodic;
     }
     if(inCamp(s)&&!active.length){
-      if(!healingSealed(s))s.hp=Math.min(maxHP(a),s.hp+dt*recoveryFactor(a));
-      s.energy=Math.min(maxEnergy(a),s.energy+2*(dt-guardSeconds));
+      if(!healingSealed(s))s.hp=Math.min(maxHP(a),s.hp+dt*regeneration(s)*recoveryFactor(a));
+      s.energy=Math.min(maxEnergy(a),s.energy+2*regeneration(s)*(dt-guardSeconds));
     }
     if(dt>0&&!a.dead){
       patrolPacks(s,f,active,dt);
-      for(const [i,e] of active.entries()){
-        if(e.hp<=0||e.pending)continue;
-        for(const other of [s,...active.slice(0,i)]){
-          if(other.hp<=0)continue;
-          const dx=(e.x-other.x)*caveWidth,dy=(e.y-other.y)*caveHeight;
-          const distance=Math.hypot(dx,dy),spacing=other!==s&&f.terrain?.mine?.encounter&&!a.festivalMatch?
-            radiusFor(e)+radiusFor(other):(e.boss||other.boss?18:13);
-          if(distance>=spacing)continue;
-          const push=Math.min(spacing-distance,dt*65);
-          moveOnFloor(s,e,e.x+(distance?dx/distance:1)*push/caveWidth,e.y+(distance?dy/distance:0)*push/caveHeight);
-        }
-      }
+      const spacing=f.terrain?.mine?.encounter&&!a.festivalMatch?radiusFor:null;
+      for(const e of active)if(!(e.recoverUntil>a.clock))caveFloor.acomodar(e,s,f.enemies,f.nodes,dt,spacing);
     }
     return report||consumed||'';
   }
@@ -3271,8 +3408,22 @@
       s.adv.deepestXpFloor=s.adv.floor;discoveryXp=rewardXp(s,15*Math.ceil(s.adv.floor/10));
     }
     // Procurar piso livre protege a chegada inclusive ao revisitar um snapshot antigo.
+    const stair=caveFloor.escadas.some(({area})=>{
+      const p=caveFloor.patamar(area);
+      return entrance.x===p.x&&entrance.y===p.y;
+    });
     let best=-1,chosen=entrance;
-    for(let ring=0;ring<=12;ring++){
+    if(stair){
+      s.adv.heading='down';
+      // A trégua de chegada protege o patamar. Só desviar se a base estiver ocupada.
+      for(const offset of [0,12,24,36,48]){
+        const x=entrance.x,y=entrance.y+offset/caveHeight;
+        if(caveFloor.clear(x,y,f.nodes)&&foes.every(e=>Math.hypot((x-e.x)*caveWidth,(y-e.y)*caveHeight)>=36)){
+          chosen={x,y};best=Infinity;break;
+        }
+      }
+    }
+    for(let ring=0;best<150&&ring<=12;ring++){
       for(let i=0;i<(ring?24:1);i++){
         const angle=i*Math.PI/12,x=entrance.x+ring*36*Math.cos(angle)/caveWidth,y=entrance.y+ring*36*Math.sin(angle)/caveHeight;
         if(!caveFloor.clear(x,y,f.nodes))continue;
@@ -3322,7 +3473,8 @@
     if(m.lost)s.hp=Math.max(1,Math.ceil(maxHP(a)*.25));
     delete a.festivalMatch;return won?'Vitória registrada na festa.':m.lost?'Os árbitros encerraram o encontro. Você pode tentar novamente.':'Você deixou o encontro.';
   }
-  function go(s,floor,entrance) {
+  function go(s,floor,entrance=caveFloor.patamar('ascent')) {
+    if(s.scene!=='cave')s.adv.expedition=(s.adv.expedition||0)+1;
     delete s.adv.reactions;
     delete s.adv.grimCasts;delete s.adv.grimPair;delete s.adv.grimDuos;
     if(s.adv.grimWard)delete s.adv.grimWard.duo;
@@ -3614,24 +3766,27 @@
     const profile=profileFor(id),ranged=w.type===4,left=usable(a,a.left)&&!w.two&&!D.weapons[a.left].two;
     const skill=ranged?a.ranks.ranged_steady_hand:a.ranks.melee_iron_grip;
     const offhand=left?Math.max(1,Math.round(weaponDamage(a.left)*reinforced(a,a.left)*.2)):0;
-    let scaling=0;
-    if(w.scaling){
+    const weights=intact&&grim.affinity(id);
+    const focus=weights?grim.weighted(a,weights):0;
+    // A parcela inicial da ficha continua valendo mesmo sem pontos investidos.
+    let scaling=weights&&w.scaling?Math.round(w.scaling[1]+w.scaling[3]):0;
+    if(w.scaling&&!weights){
       const [primary,p,secondary,q]=w.scaling;
       const bonus=(1+invested(a,attributes[primary][0]))*p+(1+invested(a,attributes[secondary][0]))*q;
       // Mathf.RoundToInt resolve empates para o inteiro par.
       const lower=Math.floor(bonus);
       scaling=Math.abs(bonus-lower-.5)<1e-8?lower+lower%2:Math.round(bonus);
     }
-    const str=invested(a,'strength'),balance=build.swordStrength;
-    const flat=id.startsWith('weapon_sword_')&&!w.two&&str>balance.full?
-      balance.full+Math.round((str-balance.full)*balance.extra):str;
+    const str=invested(a,'strength');
+    const flat=weights?Math.round(focus*(paired(a)?.78:1)):str;
     let damage=(intact?weaponDamage(id)*reinforced(a,id)+scaling+(skill||0):D.unarmed.damage)+1+flat+offhand;
     // Os bônus planos não devem ser pagos em dobro pela cadência das duas adagas.
-    if(paired(a))damage-=Math.round(.47*(scaling+invested(a,'strength')));
+    if(!weights&&paired(a))damage-=Math.round(.47*(scaling+invested(a,'strength')));
     if(ranged)damage+=arrows[arrow(s)?.split('_').pop()]||0;
     if(w.two&&!ranged&&!paired(a))damage*=1+.05*(a.ranks.melee_two_handed_momentum||0);
     let tempo=profile?1.2/profile[1]:D.unarmed.cooldown/.32;
     if(ranged)tempo=w.cd/.32*(1-.08*(a.ranks.ranged_quick_nock||0));
+    if(blessed(s,'Telisandra'))tempo/=1.15;
     const speed=D.attackSpeed;
     const dual=paired(a)||left&&[id,a.left].every(w=>w.startsWith('weapon_sword_'));
     const dualBonus=dual?speed.dualPerRank*Math.min(3,a.ranks.melee_dual_wield_flow||0):0;
@@ -3640,13 +3795,13 @@
     const baseEnergy=profile?Math.round(8*profile[2]/25*(materials[material]?.[1]||1)):D.unarmed.energy;
     const heavyWeapon=/^weapon_(axe|hammer|mace)_/.test(id)||id==='weapon_sword_blackstone';
     const efficiency=heavyWeapon?1-training(a,'strength')*build.heavySaving:1;
-    const energy=Math.max(1,Math.round(baseEnergy*staminaCost(a)*efficiency));
+    const energy=attackEnergy(s,Math.max(1,Math.round(baseEnergy*staminaCost(a)*efficiency)));
     // Alcance nominal. O contato com a criatura também considera o porte dela.
     const reachTiles=id==='weapon_sword_mithril'?1.45:profile?profile[3]:D.unarmed.range;
     let range=reachTiles*caveTilePixels/1280;
     if(ranged)range=(range+.5*caveTilePixels/1280*(a.ranks.ranged_long_sight||0))*(1+lunarBonus[lunarRank(s,'alihana')]);
     const heavyScale=!intact?1.75:ranged?1.90:profile===weaponProfiles.hammer?2.12:profile===weaponProfiles.axe?2.06:1.96;
-    return {id,intact,ranged,damage,range,energy,heavyScale,lightRecovery:.32*tempo,heavyRecovery:.75*tempo};
+    return {id,intact,ranged,damage,range,energy,heavyScale,lightRecovery:.32*tempo,heavyRecovery:.75*tempo*(1-.15*training(a,'breath'))};
   }
   function spellPower(s,id,d,rank=1){
     if(!d.damage)return 0;
@@ -3663,7 +3818,7 @@
   function stats(s){
     const a=s.adv,atk=strike(s),spell=D.spells[a.spell],raw=(1+mark(s,'DamageDealtAndTakenPercent'))*(1+(a.meals?.damage?.value||0)+(a.meals?.feast?.value||0));
     const rows=[],add=(group,id,label,value,unit='',lowerBetter=false)=>rows.push({id,label,group,value:Math.round(value*100)/100,unit,lowerBetter});
-    const weaponFactor=atk.ranged?1:meleeDamageFactor(a);
+    const weaponFactor=(atk.ranged?1:meleeDamageFactor(a))*(blessed(s,'Kaand')?1.18:1);
     add('Ataque','lightDamage','Dano leve bruto',Math.round(atk.damage*raw*weaponFactor));
     add('Ataque','heavyDamage','Dano pesado bruto',Math.round(atk.damage*atk.heavyScale*raw*weaponFactor));
     const gear=upgrade(a,atk.id);
@@ -3703,7 +3858,7 @@
     add('Vitais','mana','Mana máxima',maxMana(a));
     add('Magia','focusPierce','Penetração da defesa de profundidade',magicFocus(a)?Math.round(build.focusPierce*100):0,'%');
     add('Magia','focusOpening','Magia com guarda de chefe aberta (máx.)',magicFocus(a)?Math.round(build.focusOpening*100):0,'%');
-    add('Vitais','manaRegen','Recuperação de mana',manaRegen(a)*recoveryFactor(a),'/s');
+    add('Vitais','manaRegen','Recuperação de mana',manaRegen(a)*regeneration(s)*recoveryFactor(a),'/s');
     add('Vitais','energy','Vigor máximo',maxEnergy(a));
     add('Vitais','vigorRegen','Recuperação de vigor na caverna',vigorRegen(s),'/s');
     add('Vitais','surfaceVigorRegen','Recuperação de vigor na superfície',surfaceVigorRegen(s),'/s');
@@ -3800,7 +3955,7 @@
     if(s.scene!=='cave'||s.adv.festivalMatch)return [];
     const f=floorState(s);
     const vessels=f.enemies.filter(e=>e.hp>0&&!e.deathWardUsed&&e.soulVessel?.hp).map(e=>e.soulVessel);
-    return [...f.sites,...vessels].filter(p=>p.kind==='breakable'&&p.hp>0);
+    return [...f.sites,...vessels].filter(p=>p.kind==='breakable'&&p.hp>0).concat((f.discoveries||[]).filter(discoveries.fragile));
   }
   function breakableInSwing(s,range,ranged){
     const axis=globalThis.MiraControle?.vetor?.(s)||direction(s),reach=range*1280;
@@ -3813,7 +3968,7 @@
     }
     return nearest;
   }
-  function breakByPower(s,from,point,radius,cone=false,contains=null){
+  function breakByPower(s,from,point,radius,cone=false,contains=null,fire=false){
     const dx=(point.x-from.x)*caveWidth,dy=(point.y-from.y)*caveHeight;
     const length=Math.hypot(dx,dy)||1;
     for(const p of destructibles(s)){
@@ -3824,7 +3979,8 @@
         const x=(p.x-from.x)*caveWidth,y=(p.y-from.y)*caveHeight,along=(x*dx+y*dy)/length;
         if(along<0||Math.hypot(x,y)>radius+8||Math.abs(x*dy-y*dx)/length>8+.32*along)continue;
       }else if(dist(p,point)*1280>Math.max(10,radius)||!sight(s,point,p))continue;
-      damageBreakable(s,p);
+      if(p.kind==='discovery')discoveries.strike(s,floorState(s),p,fire);
+      else damageBreakable(s,p);
     }
   }
   function damageBreakable(s,site,amount=1){
@@ -3839,8 +3995,7 @@
     const roll=rng([s.adv.world,s.adv.run,s.adv.floor,site.id,'destrocos'].join('|'))();
     let bonus='';
     if(roll<.25){
-      const gold=2+band+Math.floor(roll*16);
-      s.gold+=gold;bonus='+'+gold+' ouro';
+      const gold=foundGold(s,2+band+Math.floor(roll*16));bonus='+'+gold+' ouro';
     }else if(roll<.5){
       const extra=roll<.40?['copper_ore','copper_ore','iron_ore','iron_ore','silver_ore','mithril_ore','arcane_crystal','mithril_ore','arcane_crystal'].map(k=>'item_material_'+k)[band]:'item_consumable_potion_hp_small';
       add(s,extra);bonus='+1 '+itemName(extra);
@@ -3890,6 +4045,7 @@
     staff:[.53,.69,380],wand:[.45,.67,460],bow:[.49,.49,680],crossbow:[.32,.32,900]
   };
   function cancelSwings(a){
+    delete a.flyingSpells;
     chains.delete(a);
     dodgeWindows.delete(a);
     for(const shot of swings.get(a)||[])shot.ev.done=true;
@@ -3930,6 +4086,7 @@
   }
   function resolveContact(s,q,e){
     const a=s.adv,{held,heavy,heldSeconds,ammo,ranged,status,intact,damage}=q;
+    if(e.kind==='discovery')return discoveries.strike(s,floorState(s),e,ammo?.endsWith('_fire')||held==='weapon_wand_fire',heavy?2:1);
     if(e.kind==='breakable')return damageBreakable(s,e);
     const bonus=q.bonus;
     let scale=q.scale;
@@ -3975,7 +4132,7 @@
     const half=sweep&&(sweep[1]+(q.heavy?10:0)+(q.bonus?.arc||0))*Math.PI/180;
     let best=null,first=Infinity;
     function consider(e,object){
-      if(!e.hp||object&&e.kind!=='breakable'||!object&&(e.sealed||neutral(s,e)))return;
+      if(e.kind!=='discovery'&&(!e.hp||object&&e.kind!=='breakable'||!object&&(e.sealed||neutral(s,e))))return;
       const dx=(e.x-origin.x)*caveWidth,dy=(e.y-origin.y)*caveHeight;
       const along=dx*axis.x+dy*axis.y,side=Math.abs(dx*axis.y-dy*axis.x);
       const distance=Math.hypot(dx,dy);
@@ -4007,6 +4164,7 @@
       if(e.hp>0&&!e.deathWardUsed&&e.soulVessel)consider(e.soulVessel,true);
     }
     for(const site of f.sites||[])consider(site,true);
+    for(const site of f.discoveries||[])if(discoveries.fragile(site)&&(site.type!=='oil'||q.ammo?.endsWith('_fire')||q.held==='weapon_wand_fire'))consider(site,true);
     return best;
   }
   // Avança somente os golpes. O laboratório também usa este passo com a IA parada.
@@ -4037,7 +4195,7 @@
       ev.done=true;
       if(target){
         const message=resolveContact(s,q,target);
-        if(edges.length>1&&target.kind!=='breakable'){
+        if(edges.length>1&&target.kind!=='breakable'&&target.kind!=='discovery'){
           const cap=build.sweep[q.model][0]+Number(q.heavy)+(q.bonus?.targets||0);
           let count=1;
           for(const {e,edge} of edges.sort((x,y)=>x.score-y.score||x.e.id.localeCompare(y.e.id))){
@@ -4061,10 +4219,10 @@
   function combatActions(s){
     const a=s.adv,atk=strike(s),light=atk.energy,empty=atk.ranged&&!arrow(s)?'Aljava vazia · equipe ou compre flechas':'';
     const rows=[A('light',reactionReady(s)?'Contra-ataque':'Ataque leve','X · '+light+' vigor',empty||cooldown(s,'weapon')||(s.energy<light?'Vigor insuficiente':'')),
-      A('heavy','Ataque pesado','Q · '+(light+3)+' vigor',empty||cooldown(s,'weapon')||(s.energy<light+3?'Vigor insuficiente':'')),
-      a.charge?A('release','Liberar ataque carregado','Carga '+Math.min(100,Math.floor((a.clock-a.charge.start)*100))+'%',empty||(s.energy<light+5?'Vigor insuficiente':'')):A('charge','Preparar ataque carregado','Acumular força e liberar sobre o alvo',empty||cooldown(s,'weapon')),
-      A('block','Bloquear','Guarda frontal · apare nos últimos 0,15 s · 18 de vigor por segundo',s.energy<1?'Requer 1 de vigor':''),
-      A('dash','Impulso frontal','Ctrl · '+D.mobilityStamina.dash+' vigor · sem proteção',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dash')||(s.energy<D.mobilityStamina.dash?'Vigor insuficiente':'')),
+      A('heavy','Ataque pesado','Q · '+(light+attackEnergy(s,3))+' vigor',empty||cooldown(s,'weapon')||(s.energy<light+attackEnergy(s,3)?'Vigor insuficiente':'')),
+      a.charge?A('release','Liberar ataque carregado','Carga '+Math.min(100,Math.floor((a.clock-a.charge.start)*100))+'%',empty||(s.energy<light+attackEnergy(s,5)?'Vigor insuficiente':'')):A('charge','Preparar ataque carregado','Acumular força e liberar sobre o alvo',empty||cooldown(s,'weapon')),
+      A('block','Bloquear','Guarda frontal · apare nos últimos 0,15 s · '+18*guardCost(s)+' de vigor por segundo',s.energy<guardCost(s)?'Requer 1 de vigor':''),
+      A('dash','Impulso frontal','Ctrl · '+dashCost(s)+' vigor · sem proteção',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dash')||(s.energy<dashCost(s)?'Vigor insuficiente':'')),
       A('dodge','Esquivar','Proteção por 0,40 s · '+dodgeCost(s).toFixed(1)+' vigor',a.rootUntil>a.clock?rootedMessage:cooldown(s,'dodge')||(s.energy<dodgeCost(s)?'Vigor insuficiente':'')),
       A('magic',D.spells[a.spell].name,'Magia preparada · '+powerMana(s,a.spell,D.spells[a.spell])+' mana',castBlock(s,a.spell,D.spells[a.spell])),
       A('breathe','Recuperar o fôlego','+16 vigor e +6 mana · recarga de 5 s · expõe à reação do alvo',cooldown(s,'breathe'))];
@@ -4081,7 +4239,7 @@
       return {cone,radial,radius:radial?reach:0,reach};
     }
     if(d.pulses>1){
-      const tile=16*caveFloor.escala/1280;
+      const tile=caveTilePixels/1280;
       return {cone,radial,radius:d.range*tile,reach:d.targetingRange*tile};
     }
     const launch=s&&id.startsWith('skill_ranged_')&&d.damage>0?1+lunarBonus[lunarRank(s,'alihana')]:1;
@@ -4089,7 +4247,7 @@
       const tiles=d.range+.5*(s?.adv.ranks.ranged_long_sight||0);
       return {cone:false,radial:false,radius:0,reach:tiles*caveTilePixels/1280*launch};
     }
-    const units=d.maxCharge||id==='skill_ranged_marked_prey'?16*caveFloor.escala/1280:.07;
+    const units=d.maxCharge||id==='skill_ranged_marked_prey'?caveTilePixels/1280:.07;
     return {cone,radial,radius:Math.max(.13,(d.radius||1)*.06),reach:Math.max(.105,((d.range||4)+(d.dash||d.leap||0))*units)*launch};
   }
   function bowPaths(s,id,reach){
@@ -4146,6 +4304,7 @@
     if(s.adv.rootUntil>s.adv.clock&&travelsOnCast(id,d))return rootedMessage;
     if(s.adv.silenceUntil>s.adv.clock)return 'Silêncio impede a conjuração';
     if(s.adv.pendingSpell&&D.spells[id])return 'Conjuração em andamento';
+    if(basicProjectiles.has(id)&&s.adv.grimReady>s.adv.clock)return 'Em recarga.';
     if(cooldown(s,id))return cooldown(s,id);
     const w=wandFor(s,id,d);
     if(w&&!charges(s.adv,w)&&!s.adv.grimoire.includes(id))return 'Varinha sem cargas · descanse para recarregar';
@@ -4153,7 +4312,7 @@
       if(!strike(s).ranged)return 'Requer um arco equipado em boas condições';
       const count=d.projectiles||1;if(arrowCount(s,arrow(s))<count)return 'Requer '+count+' flecha(s) do mesmo tipo';
     }
-    if(s.mana<powerMana(s,id,d)||(!D.spells[id]&&s.energy<(d.energy||0)))return 'Mana ou vigor insuficiente';
+    if(s.mana<powerMana(s,id,d)||(!D.spells[id]&&s.energy<skillEnergy(s,d)))return 'Mana ou vigor insuficiente';
     if(supplies[id]&&!chargeItem(s,supplies[id]))return 'Requer '+itemName(supplies[id]);
     if(id==='skill_crafting_irrigador_portatil'&&!irrigationTargets(s).length)return 'Requer canteiros preparados e secos na fazenda';
     if(id.includes('repair')||id.includes('field_patch')){
@@ -4203,6 +4362,7 @@
   }
   function actions(s,area) {
     init(s);const a=s.adv,rows=[];
+    if(area?.startsWith('discovery:')&&s.scene==='cave')return discoveries.options(s,floorState(s),area.slice(10));
     if(a.festivalMatch&&['mine','ascent','descent','shrine'].includes(area))return [];
     if(a.dead)return area==='corpse'||area==='battle'||area==='shrine'?[A('tear','Usar Lágrima da Deusa','Reviver aqui com vida cheia',healingBlock(s)||(!a.corpse?.items.item_goddess_tear?'Sem lágrima no corpo':'')),A('respawn','Despertar na Fonte','Nova incursão; os marcos permanecem')]:[];
     switch(area){
@@ -4238,7 +4398,8 @@
         rows.push(A('caveChest','Abrir baú do andar',detail,f.chest?'Baú vazio':far?'Aproxime-se do baú.':guarded?'Afaste ou derrote os vigias do baú.':''));
         if(f.trap&&(!encounter||p)){
           const far=p&&(dist(s,p)*1280>60||!sight(s,s,p));
-          rows.push(A('trap','Investigar armadilha',p?'Desarmar o mecanismo pela borda':a.revealUntil>a.clock||modifier(s,'TrapDetectionRadiusFlat')?'Mecanismo revelado · desarme seguro':'Tentar desarmar o mecanismo',far?'Aproxime-se do mecanismo.':''));
+          const name=schoolTraps.types[p?.device?.kind]?.name;
+          rows.push(A('trap',name?'Desarmar · '+name:'Investigar armadilha',p?'Desarmar o mecanismo pela borda':a.revealUntil>a.clock||modifier(s,'TrapDetectionRadiusFlat')?'Mecanismo revelado · desarme seguro':'Tentar desarmar o mecanismo',far?'Aproxime-se do mecanismo.':''));
         }
         return rows;
       }
@@ -4308,7 +4469,7 @@
         a.slots.forEach((id,i)=>{if(id)rows.push(A('slot:'+i,'Usar '+D.skills[id].name,'Encaixe '+(i+1),castBlock(s,id,D.skills[id])));});
         for(const id of new Set([...a.grimoire,...equippedSpells(a)].filter(k=>D.spells[k]))){
           const d=D.spells[id],description=d.description?' · '+d.description:'';
-          rows.push(A('spell:'+id,d.name,powerMana(s,id,d)+' mana · '+d.cd+' s de recarga'+description,a.spell===id?'Preparada':''));
+          rows.push(A('spell:'+id,d.name,powerMana(s,id,d)+' mana · '+(powerCooldown(s,d.cd)+' s de recarga')+description,a.spell===id?'Preparada':''));
         }
         rows.push(A('cast','Conjurar '+D.spells[a.spell].name,'Usa a magia preparada',castBlock(s,a.spell,D.spells[a.spell])));
         return rows;
@@ -4480,12 +4641,14 @@
       if(held+1e-9<minHold)return 'Disparo cancelado antes da tensão mínima.';
       charge=num((held-minHold)/(d.chargeTime-minHold),0,1);
       energy=Math.round(energy+(d.maxEnergy-energy)*charge);
-      if(s.energy<energy)return 'Disparo cancelado · vigor insuficiente para essa tensão.';
+      if(s.energy<skillEnergy(s,d,energy))return 'Disparo cancelado · vigor insuficiente para essa tensão.';
     }
     const ammo=id.startsWith('skill_ranged_')&&d.damage?arrow(s):null;
     if(ammo)spendArrows(s,ammo,d.projectiles||1);
     const mana=powerMana(s,id,d);
-    s.mana-=mana;if(!D.spells[id])s.energy-=energy;a.cooldowns[id]=a.clock+(d.cd||1);
+    s.mana-=mana;if(!D.spells[id])s.energy-=skillEnergy(s,d,energy);
+    if(basicProjectiles.has(id))a.grimReady=a.clock+.48;
+    a.cooldowns[id]=a.clock+powerCooldown(s,d.cd??1);
     if(wand){a.wandCharges??={};a.wandCharges[wand]=charges(a,wand)-1;}
     if(s.scene==='cave'&&D.spells[id])a.attackStepUntil=Math.max(a.attackStepUntil||0,a.clock+.30);
     const used=chargeItem(s,supplies[id]),potency=payload(used);
@@ -4508,6 +4671,38 @@
     }
     const axis=direction(s);
     return {x:s.x+axis.x*reach*1280/caveWidth,y:s.y+axis.y*reach*1280/caveHeight};
+  }
+  // A conjuração paga o custo uma vez. O voo mantém IDs e coordenadas simples
+  // para que salvar e voltar no meio do trajeto não antecipe nem duplique o dano.
+  const aimedSpells=new Set(['arcane_projectile','spell_fireball','spell_ice_spike','skill_magic_fire_spark']);
+  function advanceSpells(s){
+    const a=s.adv,shots=a.flyingSpells;
+    delete a.flyingSpells;
+    for(const shot of shots){
+      if(a.dead||s.scene!=='cave'||a.run!==shot.run||a.floor!==shot.floor||!aimedSpells.has(shot.id))continue;
+      const {id,origin,point}=shot,d=D.spells[id]||D.skills[id];
+      const target=shot.target&&living(s).find(e=>e.id===shot.target&&!neutral(s,e));
+      const contact=target&&sight(s,origin,target);
+      if(contact){
+        point.x=target.x;point.y=target.y;
+        const ev=effects(s).findLast(v=>v.kind==='magic'&&v.art===id&&v.started===shot.start);
+        if(ev){ev.tx=point.x;ev.ty=point.y;ev.contacts=[{...point}];}
+      }
+      if(a.clock+1e-9<shot.at){(a.flyingSpells??=[]).push(shot);continue;}
+      if(!sight(s,origin,point))continue;
+      breakByPower(s,origin,point,shot.radius,false,null,d.offensiveElement==='fire');
+      if(!contact||!target.hp||a.dead)continue;
+      const blast=build.blast[id];
+      const others=blast&&living(s).filter(o=>o!==target&&!neutral(s,o)&&
+        dist(point,o)*1280<=blast.radius+1e-7&&sight(s,point,o)&&sight(s,origin,o));
+      const strike=(foe,power,status)=>hit(s,foe,power,status,true,id,s,0,null,true,shot.extraCrit,shot.critical);
+      const message=strike(target,shot.power,shot.status);
+      if(message)globalThis.Estado?.nota(s,message);
+      if(blast)for(const foe of others){
+        const falloff=1-.5*dist(point,foe)*1280/blast.radius;
+        strike(foe,shot.power*blast.edge*falloff,'');
+      }
+    }
   }
   function resolveCast(s,id,d,plan,release){
     const a=s.adv,{rank,castPower,wand,charge,ammo,used,potency}=plan;
@@ -4542,9 +4737,21 @@
     const castEvent=previous||effect(s,'magic',s,aimPoint,{art:id,rank:grim.divineRank(a,id),element:d.status||'',form:d.shape,projectiles:d.projectiles||1,charge,fromDraw:!!d.maxCharge,flightSpeed,payloadFamily,radiusPx:radius*1280,reachPx:reach*1280,contacts:paths?.fan?paths.ends.slice():atTarget&&e?[{x:e.x,y:e.y}]:[]});
     if(plan===a.pendingSpell)return d.name+(atTarget&&!e?' · sem contato':' · conjurando');
     commitConfluence(s,d,plan);
+    if(aimedSpells.has(id)&&s.scene==='cave'){
+      const start=release?plan.ready-d.castTime:a.clock;
+      const element=d.status||(wand==='weapon_wand_fire'?'burn':wand==='weapon_wand_frost'?'chill':'');
+      const rank=d.discipline===2?(plan.seedRank||0):0;
+      const critical=e&&D.spells[id]?rollCritical(a,critChance(a,focusCrit(a)+seedCrit[rank])):null;
+      if(d.offensiveElement)a.lastOffensiveElement=d.offensiveElement;
+      if(build.blast[id])castEvent.blastPx=build.blast[id].radius;
+      if(e||object)(a.flyingSpells??=[]).push({id,start,at:start+powerImpactDelay(id,d)/1000,
+        run:a.run,floor:a.floor,origin:{x:caster.x,y:caster.y},point:{x:aimPoint.x,y:aimPoint.y},
+        target:e?.id,radius:radius*1280,power:castPower*(1+seedOutput[rank]),status:element,critical,extraCrit:seedCrit[rank]});
+      return d.name+(e||object?'':' · sem contato');
+    }
     if(offensiveSpell&&s.scene==='cave'){
       const center=d.shape===2&&!(d.pulses>1)?caster:aimPoint;
-      breakByPower(s,caster,center,(cone?reach:radius)*1280,cone);
+      breakByPower(s,caster,center,(cone?reach:radius)*1280,cone,null,d.offensiveElement==='fire'||id.includes('fire'));
     }
     if(d.reaction){
       reactions.activate(a,d);
@@ -4631,21 +4838,9 @@
         }
         return d.name+' · '+result;
       }
-      const blast=build.blast[id];
-      const center=blast&&{x:e.x,y:e.y};
-      const neighbors=blast&&living(s).filter(o=>o!==e&&!neutral(s,o)&&
-        dist(center,o)*1280<=blast.radius+1e-7&&sight(s,center,o)&&sight(s,caster,o));
       const hpBefore=e.hp;
       let result=hit(s,e,directPower,element,!!magical,id,s,impactDelay,ammo,true,seedCrit[offensive],spellCrit);
       if(d.drain&&e.hp<hpBefore&&s.hp>0)healPlayer(s,(hpBefore-Math.max(0,e.hp))*d.drain,'drain');
-      if(blast){
-        castEvent.blastPx=blast.radius;
-        for(const foe of neighbors){
-          const falloff=1-.5*dist(center,foe)*1280/blast.radius;
-          hit(s,foe,directPower*blast.edge*falloff,'',true,id,s,impactDelay,ammo,true,0,spellCrit);
-        }
-        return d.name+' · '+result;
-      }
       if(d.maxCharge&&e.hp>0)hitPosture(a,e,directPower*(d.posture+(d.maxPosture-d.posture)*charge));
       if(brokeGuard)triggerRhythm(a);
       const extra=d.shape===2?3:cone?(d.targets||3):Math.max(d.targets||1,d.projectiles||1,d.pierce||1);
@@ -4774,6 +4969,12 @@
     if(typeof id!=='string'||!id.startsWith('av:'))return null;
     init(s);const a=s.adv,[,cmd,arg]=id.split(':');
     if(['charge','light','heavy','slot','cast','magic','block','breathe','dash'].includes(cmd)&&globalThis.Mochila?.pendingUse?.(s))return 'Consumindo item. Esquive para cancelar.';
+    if(cmd==='discover'&&s.scene==='cave'&&/^av:discover:\d+:[\w-]+$/.test(id))return discoveries.use(s,floorState(s),id);
+    if(cmd==='choose'){
+      const args=id.split(':');
+      if(args.length!==5)return 'Escolha inválida.';
+      return grim.choose(s,arg,args[3],args[4]);
+    }
     if(cmd==='grim'){
       const parts=id.split(':');
       if(parts.length!==4||!/^([012])$/.test(parts[3]))return 'Treino indisponível.';
@@ -4838,12 +5039,12 @@
         const e=hitObject?null:target;
         const heldSeconds=cmd==='release'?a.clock-a.charge.start:0;
         const fraction=num(heldSeconds,0,1);a.charge=null;
-        const stamina=atk.energy+(cmd==='release'?5:heavy?3:0);
+        const stamina=atk.energy+attackEnergy(s,cmd==='release'?5:heavy?3:0);
         s.energy-=stamina;
         const recovery=baseRecovery*(bonus?.recovery||1);
         a.cooldowns.weapon=a.clock+recovery;
         a.attackStepUntil=Math.max(a.attackStepUntil||0,a.clock+(heavy?.40:ranged&&e?.markedUntil>a.clock?build.archery.lightStep:.22));
-        wearStrike(s);
+        wearStrike(s,false,true);
         const reply=!heavy&&reactionReady(s);
         if(reply)dodgeWindows.delete(a);
         const scale=(heavy?atk.heavyScale+fraction*1.25:reply?1.25:1)*(bonus?.damage||1);
@@ -4861,13 +5062,13 @@
       case 'block':{
         interruptAttack(a);
         if(!guardActive(s)&&(a.guardRearmAt||0)<=a.clock+1e-8&&(!a.guard||a.clock-a.guard>=.4-1e-8))a.perfectGuardUntil=a.clock+.15;
-        a.guard=a.clock+2;s.energy-=1;effect(s,'block',s);return 'Guarda erguida.';
+        a.guard=a.clock+2;s.energy-=guardCost(s);effect(s,'block',s);return 'Guarda erguida.';
       }
       case 'dash':{
         const from={x:s.x,y:s.y};
         dashOnFloor(s,direction(s),Math.min(36,dodgeDistance(s)*.65));
         if(s.x===from.x&&s.y===from.y)return 'Caminho bloqueado.';
-        s.energy-=D.mobilityStamina.dash;a.cooldowns.dash=a.clock+1;
+        s.energy-=dashCost(s);a.cooldowns.dash=a.clock+1;
         const trap=stepTrap(s,from);
         effect(s,'dodge',from,s,{actor:'player',freeDash:true});
         return trap||'Impulso frontal.';
@@ -4927,6 +5128,8 @@
       }
       case 'trap':{
         const f=floorState(s);f.trap=false;
+        const p=f.terrain?.mine?.encounter?.trap;
+        if(p)delete p.device;
         if(!f.terrain?.mine?.encounter&&f.layout%3===0&&(a.revealUntil||0)<=a.clock&&!modifier(s,'TrapDetectionRadiusFlat')){const n=suffer(s,8);return a.dead?'Você caiu na armadilha.':'Armadilha acionada · −'+n+' PV';}
         add(s,'item_material_stone',2);rewardXp(s,8);return 'Armadilha desarmada · 2 pedras.';
       }
@@ -4968,7 +5171,7 @@
         if(a.respecs&&s.gold<250)return 'Ouro insuficiente.';
         if(a.respecs)s.gold-=250;a.respecs++;a.points+=Object.values(a.ranks).reduce((sum,n)=>sum+n,0);
         if(a.confluence){if(a.pendingSpell?.seedRank)cancelSpell(s);a.confluence.ledger=[];a.confluence.until=0;a.confluence.rank=0;}
-        delete s.packReservations;delete s.quickPreset;delete a.battleRhythm;if(a.lunarEncounter)a.lunarEncounter.until=0;delete a.grimPack;delete a.grimFinish;delete a.grimCasts;delete a.grimDuos;delete a.rites;a.ranks={};a.variants={};a.tradeFocus=null;a.forge=null;a.slots=[null,null,null,null];a.chargingSkill=null;a.confirm=null;a.selected=null;
+        delete s.packReservations;delete s.quickPreset;delete a.battleRhythm;if(a.lunarEncounter)a.lunarEncounter.until=0;delete a.grimPack;delete a.grimFinish;delete a.grimCasts;delete a.grimDuos;delete a.rites;delete a.specializations;delete a.evolutions;a.ranks={};a.variants={};a.tradeFocus=null;a.forge=null;a.slots=[null,null,null,null];a.chargingSkill=null;a.confirm=null;a.selected=null;
         s.hp=Math.min(s.hp,maxHP(a));s.energy=Math.min(s.energy,maxEnergy(a));s.mana=Math.min(s.mana,maxMana(a));
         return 'Pontos reembolsados.';
       }
@@ -5169,8 +5372,8 @@
     if(d.action==='skill_melee_offhand_cut'){a.right='weapon_dagger_copper';a.durability[a.right]=100;}
     a.tree=tree;a.selected=id;go(s,1);return 'skills';
   }
-  const spellCost=(s,id)=>D.spells[id]?{mana:powerMana(s,id,D.spells[id]),cooldown:D.spells[id].cd||1}:null;
-  const grimApi={caveFloor,healingReceived,passive,direction,usable,reinforced,weaponDamage,strike,powerMana,buffDuration,staminaCost,modifier,arrow,arrowCount,spendArrows,
+  const spellCost=(s,id)=>D.spells[id]?{mana:powerMana(s,id,D.spells[id]),cooldown:powerCooldown(s,D.spells[id].cd??1)}:null;
+  const grimApi={powerCooldown,skillEnergy,caveFloor,healingReceived,passive,direction,usable,reinforced,weaponDamage,strike,powerMana,buffDuration,staminaCost,modifier,arrow,arrowCount,spendArrows,
     chargeItem,itemName,durabilityMax,limits,dodgeOnFloor,effect,visual,healPlayer,grantBlessing,recoveryFactor,
     sight,hit,hitPosture,resistStatus,reveal,moveOnFloor,breakByPower,w:caveWidth,h:caveHeight,
     distance:(p,q)=>dist(p,q)*1280,
@@ -5200,6 +5403,7 @@
       if(s.adv.grimWard)delete s.adv.grimWard.duo;
     }
     const [scene,x,y,facing]=arrivals[destination];
+    if(scene==='cave'&&s.scene!=='cave'&&s.adv)s.adv.expedition=(s.adv.expedition||0)+1;
     Object.assign(s,{scene,x,y,house:null});
     const v=s.village;
     if(v){
@@ -5209,7 +5413,7 @@
     }
     return {x,y,facing};
   }
-  const api={guardianFocus,land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally)=>grim.profile(s,grim.catalog[id],r,grimApi,ally),
+  const api={guardianFocus,land,recommendedLevel,frontierXp,depthDefense,restElder,grimProfile:(s,id,r,ally,choices)=>grim.profile(s,grim.catalog[id],r,grimApi,ally,choices),
     companionPower:(s,m)=>grim.basicPower(s,m,grimApi),advanceWeapons,dodgeCost,dodgeDistance,dodgeRecovery,stats,reviewTraining,nextXp,wearSlot,spellCost,cancelSpell,clearSpellBarrier,grantBlessing,itemActions,powerImpactDelay,biomeJourneys,biomeName:(floor,a)=>bands[a?.visited?.[a.run+'-'+floor]?.biomeBand??bandFor(floor)][1],attackLabel,init,limits,arrive,actions,act,preset,presets,presetArea,preview,info,view,tick,stepTrap,rewardXp,firstHarvestXp,modifier,craftPlan,commitCraft,speed,effects,sight};
   Object.assign(api,{integrity,equipmentWarning,durabilityMax,reactionReady,comboInfo,healingBlock,sleepStatus,recoveryFactor});
   api.aimable=grimApi.foes;

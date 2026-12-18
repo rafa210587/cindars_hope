@@ -238,64 +238,10 @@ function ignition(ctx,x,y,t,r){
 }
 // M05. O núcleo rompe primeiro, depois os jatos se abrem e as gotas caem no piso.
 function fireballSplash(ctx,x,y,age,radius,variant='fireball',step=0){
- const compact=variant!=='fireball',meteor=variant==='meteor',mine=variant==='mine';
- // A repetição muda a direção das fagulhas, nunca o raio do pulso.
- const rotation=compact?step*2.4+.56:0;
- if(compact)age*=meteor?1.62:mine?1.8:1.37;
- if(age<0||age>=.88)return;
- const {box,line}=brushes(ctx),frame=Math.floor(age*24);
- const ink=['#a52c2b','#fa511c','#ffab1b','#fff3a1'];
- ctx.save();
- ctx.globalAlpha*=clamp((.88-age)*4);
- for(let i=0;i<(compact?7:10);i++){
-   const b=i*2.4+.27+rotation,dx=cos(b),dy=sin(b)*.78;
-   const p=clamp((age-.013*(i%4))/.44);
-   if(!p)continue;
-   const range=radius*(.74+.23*cos(i*5)),peak=12+6*(i%4);
-   const head=1-(1-p)**3,tail=clamp((p-.17)*1.26);
-   if(p<.91){
-     ribbon(box,t=>{
-       const f=tail+(head-tail)*t;
-       const curl=sin(PI*t)*(i%2?5:-5);
-       return [x+dx*range*f-dy*curl,y+dy*range*f+dx*curl-14*(1-f)-peak*f*f*(1-p)];
-     },(7+i%3*2)*(1-p*p),ink,23);
-     // Línguas irregulares se desprendem da frente da explosão.
-     for(let j=0;j<3;j++){
-       const f=tail+(head-tail)*(.38+j*.24);
-       const u=x+dx*range*f,v=y+dy*range*f-12*(1-f)-peak*f*f*(1-p);
-       if(compact&&j!==1)continue;
-       if(!compact&&p<.71&&j===1&&i%2===0)flame(ctx,u,v+6,2,frame+i+j,i%3);
-       else if(p<.8)flame(ctx,u+j-1,v+3,1,frame+i+j,j%2);
-     }
-   }
-   if(p>.48&&age<.58+.035*(i%4))
-     flame(ctx,x+dx*range,y+dy*range+2,!compact&&p<.73&&i%3===0?2:1,frame+i,i%2);
- }
- if(age<.32){
-   const f=age/.32;
-   const cores=compact?1:2;
-   for(let j=-cores;j<=cores;j++){
-     const u=x+j*(3+5*f),v=y-4-10*f+Math.abs(j)*2;
-     flame(ctx,u,v,Math.max(1,round(((compact?3:4)-Math.abs(j)*.8)*(1-f))),frame+j,j<0);
-   }
-   if(age<.12){
-     const w=(compact?10:17)*(1-age/.12);
-     for(let j=-12;j<=12;j++){
-       const half=w*(1-Math.abs(j)/13);
-       box('#fffad2',x-half,y-16+j,2*half,1);
-     }
-   }
- }
- for(let i=0;i<(compact?10:18);i++){
-   const p=(age-.036*(i%4))/(.46+.055*(i%5));
-   if(p<0||p>=1)continue;
-   const b=i*2.4+rotation,r=radius*(.48+.5*(i%7)/6),height=18+(i*13)%35;
-   const dx=cos(b)*r,dy=sin(b)*r*.78;
-   const u=x+dx*p,v=y+dy*p-14*(1-p)-4*height*p*(1-p);
-   line('#ec571c',u,v,u-dx*.065,v-(dy+14-4*height*(1-2*p))*.065,2);
-   box(i%3?'#ffcd43':'#fffac7',u-1,v-1,i%4?2:3);
- }
- ctx.restore();
+ const duration={meteor:.57,mine:.52,shell:.58,bomb:.69,fireball:.84,solar:.87}[variant];
+ if(age<0||age>=duration)return;
+ if(!globalThis.BrasasVaalara&&typeof require==='function')require('./efeitos-brasa.js');
+ globalThis.BrasasVaalara.sprite(ctx,x,y,age/duration,radius,variant==='solar',step%2===1);
 }
 // Fragmentos balísticos. O ponto de queda é amostrado dentro da área resolvida.
 function debris(ctx,x,y,age,radius,material,step=0){
@@ -328,6 +274,25 @@ function crystal(ctx,x,y,h,tilt){
    if(q>.23)box('#edffff',a-width,b,1,1);
  }
 }
+// Lascas facetadas. A altura segue a parábola do voo e há um quique curto ao cair.
+function splinters(box,x,y,age,radius,count,seed=0,stone=false){
+ if(age<0||age>.82)return;
+ for(let j=0;j<count;j++){
+   const b=j*2.399+seed,d=radius*(.36+.63*Math.abs(sin(9*j+3)));
+   const f=(age-j%4*.014)/(.31+.08*(j%4));
+   if(f<0||f>1.42)continue;
+   const bounce=f>1,q=bounce?(f-1)/.42:f;
+   const u=x+cos(b)*d*f,v=y+sin(b)*d*f*.55-(bounce?5:17+j%5*6)*4*q*(1-q);
+   const h=Math.max(1,round((3+j%4)*(bounce?.45:1)));
+   const tilt=sin(b+f*6)*h*.8;
+   for(let i=-h;i<=h;i++){
+     const w=Math.max(1,round((stone?.86:.44)*h*(1-Math.abs(i/h)**(stone?4:1))));
+     const px=u-w+tilt*i/h;
+     box(stone?'#51343b':'#23548b',px,v+i,w*2,1);
+     box(stone?i<-h*.5?'#f1bf7a':'#af7251':i<0?'#f7ffff':'#80e4fa',px,v+i,w+1,1);
+   }
+ }
+}
 // Faixa afilada com camadas que seguem a normal da curva.
 function ribbon(box,point,width,colors,steps=32){
  const pts=Array.from({length:steps+1},(_,i)=>point(i/steps));
@@ -339,7 +304,7 @@ function ribbon(box,point,width,colors,steps=32){
    if(size>0)box(colors[k],u-dy*offset-size/2,v+dx*offset-size/2,size);
  }
 }
-function magic(ctx,{n,rank,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facing,step,areaBonus=0,fade=1}){
+function magic(ctx,{n,rank,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facing,step,areaBonus=0,fade=1}){
  const t=2,up=rank>=2,c=cos(a),s=sin(a),ty=y-30,z=time-1.15,w=ease((time-.63)/.52);
  const blue='#82e6ff',green='#75efae',gold='#ffcb6e',fire='#ff7026',violet='#c4a1ff',acid='#baff49';
  const {box,line,oval,halo,arc,spark,blast,rune,bolt}=brushes(ctx);
@@ -364,14 +329,23 @@ function magic(ctx,{n,rank,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facin
    const col=n===11?acid:n===3?blue:fire;
    projectile(x,n===11?y:ty,w,col,n===5?11:5);
  }
- if(n===5)fireballSplash(ctx,x,y,z,R||42);
+ if(n===5){
+   fireballSplash(ctx,x,y,z,R||42,evolution==='a'?'solar':'fireball');
+   if(evolution==='b'&&z>.18&&z<1.12){
+     const spread=(R||42)*.78*ease((z-.18)/.32);
+     for(let j=0;j<13;j++){
+       const u=x+cos(j*2.4)*spread*(.5+j%3*.25),v=y+sin(j*2.4)*spread*.53;
+       flame(ctx,u,v,1.1+.42*sin(j+z*13),Math.floor(z*15)+j,j%2);
+     }
+   }
+ }
  if(n===1&&z>=0&&z<.52){
    for(let j=-1;j<=1;j++){
      const f=clamp(z*2.2),u=x+j*13*f,v=y-12-13*sin(f*PI)*(1-.4*Math.abs(j));
      flame(ctx,u,v,j===0&&f<.38?2:1,Math.floor(z*18)+j+1,j<0);
    }
  }
- if([1,3,11].includes(n))blast(x,n===11?y:ty,z*2,n===11?acid:n===3?blue:fire);
+ if([1,11].includes(n))blast(x,n===11?y:ty,z*2,n===11?acid:fire);
  if(n===11&&z>=0){
    if(!step)debris(ctx,x,y,z,R,['#284730','#86bf29','#eeff83']);
    const spread=R*(step>0?1:.38+.62*ease(z*5));
@@ -383,9 +357,19 @@ function magic(ctx,{n,rank,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facin
      if(h>18)line(acid,xx-2,yy-h,xx-4,yy-h-3,1);
    }
  }
- if(n===3&&z>0)for(let i=-2;i<=2;i++){
-   const p=clamp((z-Math.abs(i)*.035)*6)*(1-ease((z-.55)*2.5));
-   crystal(ctx,x+i*6,y-3+cos(i*3)*3,(20+9*cos(i*3))*p,i*5);
+ if(n===3){
+   for(let j=0;j<6;j++){
+     const f=clamp((z+.16-.012*j)*9);
+     if(f>0&&f<1)spark('#c0ffff',x+(j%2?1:-1)*(1-f)*32,y-5-j*2,3);
+   }
+   for(let i=-2;i<=2;i++){
+     const lag=Math.abs(i)*.025,p=ease((z-lag)*9)*(1-ease((z-.43-lag)*7));
+     const h=(28+rank*8+11*cos(i*3)-Math.abs(i)*6)*p;
+     crystal(ctx,x+i*7,y-2+cos(i*3)*3,h,i*(4+rank));
+     if(h>10&&z<.4)spark('#f5ffff',x+i*(11+rank),y-h,2);
+   }
+   splinters(box,x,y,z,24+rank*6,6+rank*3);
+   splinters(box,x,y-8,z-.45,25,7,2);
  }
  if(n===8){
    for(let j=0;j<17;j++){
@@ -396,7 +380,13 @@ function magic(ctx,{n,rank,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facin
      line('#396899',bx,by,u,v,4);line(blue,bx,by-1,u,v-1,2);
      line('#efffff',u-4*c,v-4*s,u+5*c,v+5*s,1);
    }
-   if(z>=0)blast(x,ty,z*2,blue,28,8);
+   for(let j=-rank;j<=rank;j++){
+     const t=z-Math.abs(j)*.024;
+     const [u,v]=loc(dist-6-Math.abs(j)*5,j*10);
+     const h=(19+rank*5+10*sin(j*8))*ease(t*10)*(1-ease((t-.21)*6));
+     crystal(ctx,u,v,h,c*18+j*4);
+   }
+   splinters(box,x,y,z+.01,32+rank*8,8+rank*3,3);
  }
  if(n===23){
    debris(ctx,x,y,z,R,['#375695','#6dc7ff','#e6ffff']);
@@ -404,12 +394,12 @@ function magic(ctx,{n,rank,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facin
    for(let j=-count;j<=count;j++){
      const [u,v]=loc(dist+8*sin(j*2),j*R/count);
      const t=z+.13-Math.abs(j)*.036;
-     const h=((up?38:30)+11*cos(j*5))*ease(t*6)*(1-ease((t-.76)*3.5));
+     const h=(24+rank*11+11*cos(j*5))*ease(t*8)*(1-ease((t-.67)*5));
      if(h>1){
        crystal(ctx,u,v,h,8*sin(j*9+1));
        crystal(ctx,u+4,v+1,h*.49,-9*cos(j));
      }
-     if(t>.78)blast(u,v-13,(t-.78)*4,blue,14,4);
+     if(t>.68)splinters(box,u,v-8,t-.68,19,3,j);
    }
  }
  if(n===6){
@@ -558,7 +548,7 @@ function campaignMagic(ctx,d,ev,seconds,W,H,hand,step=ev.step||0){
  }
  ctx.save();
  ctx.globalAlpha*=clamp((1.14-seconds)*3);
- magic(ctx,{n,rank,hx,hy,x,y,hand:hand||loc(13,0,27),a,R,time,targets,loc,dist,move:dist,step,areaBonus:ev.areaBonus,facing:round(a*4/PI)});
+ magic(ctx,{n,rank,evolution:ev.evolution,hx,hy,x,y,hand:hand||loc(13,0,27),a,R,time,targets,loc,dist,move:dist,step,areaBonus:ev.areaBonus,facing:round(a*4/PI)});
  ctx.restore();
 }
 // Kanthor surge atrás do herói. Os fragmentos de guarda ficam à frente dos pés.
@@ -708,7 +698,22 @@ function impactArt(ctx,d,ev,age,W,H){
  case 'C10':case 'C13':case 'C20':
    debris(ctx,x,y,ms/1000,reach,rock,step);
    fissures(n===10?5:n===13?8:7,n===20?reach:n===13?reach:range,n===10?gold:n===13?light:'#ff5736');
-   if(n===13||n===20)for(let j=0;j<7;j++){
+   if(n===20){
+     for(let i=-3;i<=3;i++){
+       const f=ms/1000-Math.abs(i)*.025,rise=ease(f*9)*(1-ease((f-.22)*5));
+       const u=x+i*reach*.21,v=y+sin(i*4)*9;
+       const h=round((Math.abs(i)<=1?7+rank*2:16+rank*6+10*cos(i*4))*rise);
+       for(let j=0;j<h;j++){
+         const w=round((7+rank)*Math.min(1,(h-j)/6));
+         const left=u-w+i*j*.16+round(sin(j*.65));
+         box('#402c36',left,v-j,w*2,1);
+         box(j>=h-5?'#ffcd80':'#be764b',left+1,v-j,w,1);
+         if(j>=h-4)box('#ea9754',left+w,v-j,w,1);
+       }
+     }
+     splinters(box,x,y,ms/1000,reach,10+rank*3,step,true);
+   }
+   if(n===13)for(let j=0;j<7;j++){
      const b=j*2.4+step,r=reach*q*(.57+.36*cos(j*9));
      const u=x+cos(b)*r,v=y+sin(b)*r*.7;
      ribbon(box,t=>[u+cos(b)*t*8,v-t*lift*(10+8*(j%3))],9,['#342537','#805044',n===13?'#e9bc87':'#ef542a',gold],16);
@@ -1028,7 +1033,7 @@ function draw(ctx,ev,age,W,H){
  if(!id)return;
  if(ev.kind==='grimPassive'){
    const x=ev.x*W,y=ev.y*H-65-age*.018-ev.lane*16;
-   ctx.save();ctx.textAlign='center';ctx.font='bold 13px Georgia';
+   ctx.save();ctx.textAlign='center';ctx.font='bold 13px Georgia, "Times New Roman", serif';
    ctx.globalAlpha*=Math.max(0,Math.min(1,(1100-age)/350));
    const text='◆ '+Grimorio.catalog[id].name;
    ctx.strokeStyle='#140d20';ctx.lineWidth=3;ctx.strokeText(text,x,y);
@@ -1062,7 +1067,7 @@ function draw(ctx,ev,age,W,H){
      campaignMagic(ctx,d,ev,age/1000,W,H);
      if(ev.ally&&age<600){
        ctx.save();ctx.globalAlpha*=1-(age/600)**2;
-       ctx.font='bold 12px Georgia';ctx.textAlign='center';ctx.fillStyle='#fff2b4';
+       ctx.font='bold 12px Georgia, "Times New Roman", serif';ctx.textAlign='center';ctx.fillStyle='#fff2b4';
        ctx.fillText(d.name,ev.tx*W,ev.ty*H-54-age/30);ctx.restore();
      }
    }

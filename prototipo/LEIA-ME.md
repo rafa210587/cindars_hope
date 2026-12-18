@@ -1,5 +1,17 @@
 # Jogar Cindar’s Hope
 
+[Durabilidade, defesas das criaturas e 27 duplas em campanha](evidencia/recursos-duplas.md)
+
+[Novo piloto, ajustes das especializações e dos pisos 100 e 101](evidencia/balanco-tatico.md)
+
+[Grupos mistos, apoio entre monstros e comparação das 27 builds](evidencia/cooperacao-hostil.md)
+
+[Vídeo e revisão visual das habilidades, buffs e poderes dos monstros](evidencia/identidades-vaalara.md)
+
+[Animações, grimório e teste das 27 builds](evidencia/vaalara-combate.md)
+
+[Especializações, evoluções de patente III, armas e cavernas](evidencia/resultado-especializacoes.md) · Pressione **U** para abrir o grimório.
+
 ## Prontidão e pulo
 
 O herói e os companheiros combatentes assumem a postura da arma durante o confronto. Após quatro segundos sem ameaça a postura relaxa. Aos sete segundos o herói começa a guardar o equipamento.

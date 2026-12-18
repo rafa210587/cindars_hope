@@ -97,7 +97,7 @@ function courtyard(){
 }
 const floor=courtyard();
 function title(x,y,t,size,color='#fff1ce'){
- C.fillStyle=color;C.font='bold '+size+'px Georgia';C.textAlign='center';C.fillText(t,x,y);
+ C.fillStyle=color;C.font='bold '+size+'px Georgia, "Times New Roman", serif';C.textAlign='center';C.fillText(t,x,y);
 }
 // Caminho parametrizado por distância para conservar a passada durante as curvas.
 const loopPath=[0];

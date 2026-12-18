@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const E=require('../estado'),A=require('../aventura'),P=require('../piso-caverna');
 require('../aldeia');require('../mochila');
@@ -10,7 +11,7 @@ function floor(depth,ratio){
   for(const other of f.enemies)if(other!==e)other.sealed=true;
   f.trap=false;f.shots=[];Object.assign(a,{conflict:null,grace:0,barrier:0,dot:null,fonteExposure:null});
   Object.assign(e,{hp:Math.ceil(e.maxHp*ratio),uses:0,next:a.clock,pending:null});
-  const near=Array.from({length:16},(_,i)=>({x:e.x+Math.cos(i*Math.PI/8)*36/3072,y:e.y+Math.sin(i*Math.PI/8)*36/2048})).find(p=>P.clear(p.x,p.y,f.nodes)&&A.sight(s,p,e));
+  const near=Array.from({length:16},(_,i)=>({x:e.x+Math.cos(i*Math.PI/8)*36/caveWidth,y:e.y+Math.sin(i*Math.PI/8)*36/caveHeight})).find(p=>P.clear(p.x,p.y,f.nodes)&&A.sight(s,p,e));
   Object.assign(s,near);s.hp=100;
   return {s,a,f,e};
 }
@@ -24,9 +25,9 @@ function release(s,e){const pending=e.pending;tickUntil(s,()=>e.pending!==pendin
 const ids={80:['gateTentacles','gatePortal','gateErosion'],90:['heraldLance','heraldInversion','heraldRift']};
 test('Guardião na parede chama dois espreitadores em piso livre e eles saem da emboscada',()=>{
   const {s,a,e,f}=floor(80,1);
-  const gap=(p,q)=>Math.hypot((p.x-q.x)*3072,(p.y-q.y)*2048);
-  while(P.clear(e.x+4/3072,e.y,f.nodes))e.x+=4/3072;
-  s.x=e.x-120/3072;s.y=e.y;
+  const gap=(p,q)=>Math.hypot((p.x-q.x)*caveWidth,(p.y-q.y)*caveHeight);
+  while(P.clear(e.x+4/caveWidth,e.y,f.nodes))e.x+=4/caveWidth;
+  s.x=e.x-120/caveWidth;s.y=e.y;
   assert.ok(P.clear(s.x,s.y,f.nodes)&&A.sight(s,s,e));
   e.pressureReady=a.clock+10;
   tickUntil(s,()=>e.pending?.id==='action_abyssal_gatekeeper_special');
@@ -44,7 +45,7 @@ test('Guardião na parede chama dois espreitadores em piso livre e eles saem da 
 });
 test('atacantes desviam para o lado oposto ao aliado à frente, sem reagir a mortos ou a quem está atrás',()=>{
   const T=require('../taticas-inimigos'),e={x:.5,y:.5},s={x:.55,y:.5};
-  const turn=(dx,dy,hp=1)=>T.flancoLivre(e,[e,{x:e.x+dx/3072,y:e.y+dy/2048,hp}],s,3072,2048,1);
+  const turn=(dx,dy,hp=1)=>T.flancoLivre(e,[e,{x:e.x+dx/caveWidth,y:e.y+dy/caveHeight,hp}],s,caveWidth,caveHeight,1);
   assert.equal(turn(36,8),-1);assert.equal(turn(36,-8),1);
   assert.equal(turn(-18,5),0);assert.equal(turn(36,8,0),0);assert.equal(turn(36,40),0);
 });
@@ -89,7 +90,7 @@ test('as bordas avançam entre pulsos, ferem fora da zona segura e preservam o j
     const {s,a,e}=floor(80,.20);tickUntil(s,()=>e.pending);
     assert.equal(e.pending.safeRadiusPx,120);
     if(unsafe){
-      const outside=Array.from({length:32},(_,i)=>({x:e.x+Math.cos(i*Math.PI/16)*145/3072,y:e.y+Math.sin(i*Math.PI/16)*145/2048})).find(p=>P.clear(p.x,p.y,a.visited[a.run+'-80'].nodes)&&A.sight(s,p,e));
+      const outside=Array.from({length:32},(_,i)=>({x:e.x+Math.cos(i*Math.PI/16)*145/caveWidth,y:e.y+Math.sin(i*Math.PI/16)*145/caveHeight})).find(p=>P.clear(p.x,p.y,a.visited[a.run+'-80'].nodes)&&A.sight(s,p,e));
       assert.ok(outside);Object.assign(s,outside);
     }
     const hp=s.hp;release(s,e);assert.equal(s.hp<hp,unsafe);

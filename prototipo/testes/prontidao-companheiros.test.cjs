@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
 const noop=()=>{},ctx=new Proxy({},{get:()=>noop});
 const env=vm.createContext({
-  document:{createElement:()=>({getContext:()=>ctx})},
+  PisoCaverna:require('../piso-caverna'),document:{createElement:()=>({getContext:()=>ctx})},
   ArsenalVisual:require('../arsenal-visual'),Grimorio:{allyLevel:()=>1}
 });
 for(const file of ['aldeia-dados','rotinas-cidade','piloto-catalogo','piloto-tecnicas','piloto-corpo','piloto-elementos','manequim','piloto-arte','elenco-articulado','habitantes-animados','gestos-equipados','grupo-campanha']){

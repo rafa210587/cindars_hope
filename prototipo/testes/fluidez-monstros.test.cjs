@@ -4,9 +4,12 @@ const A=require('../aventura'),D=require('../aventura-dados');
 const setup=require('./grimorio-arena.cjs')(A,require('../grimorio'));
 const {preset}=require('./combate-fluidez.cjs');
 test('PV dos grupos e guardiões na semente 713 sobem uma vez',()=>{
- for(const [n,hp] of [[15,62],[25,75],[30,547],[60,1091]]){
+ for(const [n,hp] of [[15,62],[25,Math.round(75*(1+.16*5/30))],[30,547],[60,1091]]){
   const {s}=preset(n),foes=s=>s.adv.visited['1-'+n].enemies.filter(e=>!e.sealed);
-  assert.equal(Math.min(...foes(s).map(e=>e.maxHp)),hp);
+  // O grupo misto do piso 15 inclui um perseguidor com PV base diferentes.
+  const sample=foes(s).filter(e=>n!==15||e.type==='enemy_orc_grunt');
+  assert.equal(Math.min(...sample.map(e=>e.maxHp)),hp);
+  if(n===15)assert.equal(foes(s).find(e=>e.type==='enemy_orc_nyx_stalker').maxHp,61);
   foes(s)[0].hp=3;
   const copy=structuredClone(s);A.view(copy);A.view(copy);assert.equal(foes(copy)[0].hp,3);
  }

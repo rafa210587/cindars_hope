@@ -1,0 +1,20 @@
+/* Famílias locais para a abertura, o jogo, o grimório e o atlas offline. */
+:root {
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: 'Segoe UI', system-ui, sans-serif;
+  --peso-texto: 400;
+  --peso-rotulo: 600;
+  --peso-destaque: 700;
+  --texto: var(--peso-texto) 15px/1.45 var(--sans);
+  --fala: var(--peso-texto) 18px/1.45 var(--serif);
+  --titulo-painel: var(--peso-destaque) clamp(24px, 2.4vw, 32px)/1.15 var(--serif);
+  --subtitulo: var(--peso-destaque) 1.4rem/1.2 var(--serif);
+  --menu: var(--peso-texto) 1.2rem/1.25 var(--serif);
+  font-kerning: normal;
+}
+
+:where(button, input, textarea, select) { font: inherit }
+:where(h1, h2, h3, h4) { font-family: var(--serif); text-wrap: balance }
+:where(kbd, time, .meter, .calendar, .vitals, .gold, #readout, .quest-goal-count, .quest-tabs) {
+  font-variant-numeric: tabular-nums;
+}

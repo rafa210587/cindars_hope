@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const test=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),D=require('../aventura-dados');
 const arena=require('./grimorio-arena.cjs')(A,require('../grimorio'));
@@ -6,7 +7,7 @@ const sword='weapon_sword_iron',bow='weapon_bow_basic';
 function setup(id=sword,distance=24){
   const {p,s,e}=arena('C01');
   p.right=id;p.durability[id]=100;p.ranks={};p.left=null;p.slots.fill(null);
-  e.x=s.x+distance/3072;s.mana=25;
+  e.x=s.x+distance/caveWidth;s.mana=25;
   return {s,p,e};
 }
 function input(s,key){
@@ -124,7 +125,7 @@ test('o arco do espadão e do mangual alcança um alvo lateral fora da varredura
     const {s,e,p}=setup(id),keys=A.comboInfo(s).keys;
     for(const key of keys.slice(0,-1))strike(s,key);
     const angle=degrees*Math.PI/180;
-    const side={...e,id:'outro',x:s.x+Math.cos(angle)*30/3072,y:s.y+Math.sin(angle)*30/2048};
+    const side={...e,id:'outro',x:s.x+Math.cos(angle)*30/caveWidth,y:s.y+Math.sin(angle)*30/caveHeight};
     p.visited['1-1'].enemies.push(side);
     const control=structuredClone(s);
     strike(control,keys.at(-1));strike(s,keys.at(-1));

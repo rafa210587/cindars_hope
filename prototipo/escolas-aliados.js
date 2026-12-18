@@ -62,7 +62,7 @@ function choose(s,m,e,api,kit,list,catalog){
    if(id==='S18'&&(hp>=.3||r.breath))continue;
    if(guards.has(id)&&a.barrier>0)continue;
    if(heals.has(id)&&hp>=(kit.healBelow??1)&&!(cleanse&&['S05','S13'].includes(id)))continue;
-   if(['O01','O06','O10'].includes(id)&&!(a.right&&a.durability[a.right]<api.durabilityMax(a,a.right)))continue;
+   if(['O01','O06','O10'].includes(id)&&!(a.right&&a.durability[a.right]<=api.durabilityMax(a,a.right)*.75))continue;
    if(['S01','S15'].includes(id)&&a.revealUntil>now)continue;
    if(disengage.has(id)&&gap>100&&hp>.6)continue;
    if(explicitAim.has(id)&&holds)continue;

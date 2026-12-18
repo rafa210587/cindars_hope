@@ -39,7 +39,7 @@ function run(plan,rank,seed,count,level=50,boss=null){
  const start=s.hp;
  let random=seed;
  const rand=()=>((random=Math.imul(1664525,random)+1013904223>>>0)/4294967296);
- const positions=Array.from({length:count},(_,i)=>({x:s.x+(i===0?32:19+rand()*35)/3072,y:s.y+(i===0?0:(rand()-.5)*58)/2048}));
+ const positions=Array.from({length:count},(_,i)=>({x:s.x+(i===0?32:19+rand()*35)/globalThis.PisoCaverna.width,y:s.y+(i===0?0:(rand()-.5)*58)/globalThis.PisoCaverna.height}));
  const targets=f.enemies=positions.map((pt,i)=>({...e,...pt,id:'bat'+i,level,hp:100000,maxHp:100000,next:120,postureStun:120}));
  if(boss){
    Object.assign(targets[0],{type:boss.type,boss:true,phase:1,level:boss.level});
@@ -51,6 +51,7 @@ function run(plan,rank,seed,count,level=50,boss=null){
  const counts=skills.map(()=>0);
  const observe=before=>{if(s.hp>before)recovery+=s.hp-before;else damageReceived+=before-s.hp};
  for(let step=0;step<300;step++){
+   plan.input?.(s,step);
    if(step%5===0){
      for(let i=0;i<count;i++)Object.assign(targets[i],positions[i]);
      for(let n=0;n<skills.length;n++){

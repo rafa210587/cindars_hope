@@ -43,7 +43,7 @@
  }
  function oval(g,c,x,y,w,h){g.fillStyle=c;g.beginPath();g.ellipse(int(x),int(y),w,h,0,0,Math.PI*2);g.fill();}
  function text(g,str,x,y,size=9){
-   g.font='bold '+size+'px Georgia,serif';g.textAlign='center';
+   g.font='bold '+size+'px Georgia, "Times New Roman", serif';g.textAlign='center';
    g.fillStyle=dark;g.fillText(str,x+1,y+1);g.fillStyle=cream;g.fillText(str,x,y);
  }
  function sprig(g,x,y,i,t,color){

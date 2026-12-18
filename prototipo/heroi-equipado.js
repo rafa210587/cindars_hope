@@ -12,7 +12,7 @@ globalThis.HeroiEquipado=(()=>{
     const hideStarter=!!input.rural&&!worn.armor&&weapon==='weapon_sword_iron'&&
       !upgrade.level&&(!upgrade.element||upgrade.element==='none')&&!upgrade.runes?.length;
     return {id:model?weapon:'weapon_sword_iron',empty:!model,shovel,carry:'hand',
-      stepWidth:1.6,posture:{advance:2,depth:10,shoulderSlope:.3},dir:input.dir||'down',farmer:!worn.armor,hideStarter,
+      neckHeight:3,stepWidth:1.6,posture:{advance:2,depth:10,shoulderSlope:.3},dir:input.dir||'down',farmer:!worn.armor,hideStarter,
       proportions:globalThis.Manequim?.proportions("player",input.proportions),
       suit:armor?.style||'base',armorVariant:armor?.variant||0,dye:a.dye,
       cloak:catalog.cape[worn.cape],pendant:ForjaJogo.model(worn.amulet),

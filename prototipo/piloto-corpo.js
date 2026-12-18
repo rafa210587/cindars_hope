@@ -79,7 +79,7 @@ const Piloto = (() => {
     staff:{bend:1,advance:1,pitch:.84},
     wand:{bend:1,advance:2,pitch:.94}
   };
-  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,posture,stepWidth=0,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase},frame){
+  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,posture,stepWidth=0,neckHeight=0,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase},frame){
     const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
     const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
     const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
@@ -167,7 +167,7 @@ const Piloto = (() => {
     const hip=point(push*.42,step*.45+sway*.8,25-sink);
     const chest=point(push,step*.25+sway*.75,38-sink);
     const profileView=abs(dx)>.99&&(walk||idle)&&!g;
-    const head=point(push+lean-(profileView?1:0),step*.18+sway*(walk?.48:1.42),53-sink-ev*2-(g?.bowHead||0));
+    const head=point(push+lean-(profileView?1:0),step*.18+sway*(walk?.48:1.42),53+neckHeight*(1-(g?.fold||0))-sink-ev*2-(g?.bowHead||0));
     const span=stance?.span??8;
     const anchored=posture&&(walk||idle)&&!g&&!sentado&&!air&&!crouch&&!brace&&!turn&&
       !drive&&!shield&&!inHand&&!offhand&&!stance?.equipped&&!readiness&&!sprint;

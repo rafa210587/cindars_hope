@@ -51,9 +51,9 @@ test('Bola de Fogo espalha chamas para os dois lados e dissipa as brasas',()=>{
   const frame=(age,radius=54)=>{
     const r=recorder();
     fx.draw(r.ctx,{kind:'grimPulse',art:G.catalog.M05.action,scene:'cave',
-      x:.4,y:.5,tx:.5,ty:.5,rank:2,radius},age,3072,2048);
+      x:.4,y:.5,tx:.5,ty:.5,rank:2,radius},age,PisoCaverna.width,PisoCaverna.height);
     r.balanced();
-    return r.strokes.map(([,ink,x])=>x-1536);
+    return r.strokes.map(([,ink,x])=>x-PisoCaverna.width/2);
   };
   const spread=frame(270);
   assert.ok(Math.min(...spread)<-38&&Math.max(...spread)>38);

@@ -39,3 +39,20 @@ test('previsão respeita a expedição, o snapshot carregado e a ficha do chefe 
   assert.equal(av.previewFloor(s,1),a.visited['2-1']);
   assert.equal(av.previewFloor(s,101),undefined);
 });
+test('ida, volta e patamar ocupado mantêm o eixo da passagem',()=>{
+  const piso=require('../piso-caverna.js'),s=partida();
+  s.scene='cave';
+  const entrada=piso.patamar('ascent'),saida=piso.patamar('descent');
+  av.arrive(s,entrada);
+  assert.deepEqual([s.x,s.y,s.adv.heading],[entrada.x,entrada.y,'down']);
+  av.act(s,'av:down');
+  assert.deepEqual([s.adv.floor,s.x,s.y],[2,entrada.x,entrada.y]);
+  av.act(s,'av:up');
+  assert.deepEqual([s.adv.floor,s.x,s.y],[1,saida.x,saida.y]);
+  const f=s.adv.visited['1-1'];
+  f.enemies=[{hp:10,...entrada}];
+  av.arrive(s,entrada);
+  assert.equal(s.x,entrada.x);
+  assert.ok((s.y-entrada.y)*piso.height>=36);
+  assert.ok(piso.clear(s.x,s.y,f.nodes));
+});

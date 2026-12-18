@@ -12,11 +12,11 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
     const s=Estado.novo();Object.assign(s,{scene:'cave',intro:-1,tutorial:false});
     Object.assign(s.adv,{world:713,grace:10000});Aventura.view(s);
     const e=PisoCaverna.escadas.find(p=>p.area==='descent');
-    s.x=e.x;s.y=e.y+42/2048;
+    s.x=e.x;s.y=e.y+42/PisoCaverna.height;
     const f=s.adv.visited['1-1'];f.sites[0].seen=true;
     Estado.salvar(s,'teste');
-    const draw=PersonagemAnimado.draw;
-    PersonagemAnimado.draw=(ctx,img,x,y,...rest)=>{
+    const draw=HeroiEquipado.draw;
+    HeroiEquipado.draw=(ctx,img,x,y,...rest)=>{
       const cv=ctx.canvas,r=cv.getBoundingClientRect(),p=new DOMPoint(x,y).matrixTransform(ctx.getTransform());
       window.pesNaTela={x:r.left+p.x*r.width/cv.width,y:r.top+p.y*r.height/cv.height};
       return draw(ctx,img,x,y,...rest);
@@ -27,7 +27,7 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
   await until('window.pesNaTela&&document.querySelector("#shade").hidden');
   async function position(area){
     return evaluate(`(()=>{const s=partida(),e=PisoCaverna.escadas.find(p=>p.area==='${area}'),f=s.adv.visited[s.adv.run+'-'+s.adv.floor];
-      return {x:(s.x-e.x)*3072,y:(s.y-e.y)*2048,free:PisoCaverna.clear(s.x,s.y,f.nodes)};
+      return {x:(s.x-e.x)*PisoCaverna.width,y:(s.y-e.y)*PisoCaverna.height,free:PisoCaverna.clear(s.x,s.y,f.nodes)};
     })()`);
   }
   async function walk(key,ms){
@@ -47,6 +47,7 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
   }
   const photos=[];
   for(const [area,action,next] of [['descent','Descer ao andar 2',2],['ascent','Subir ao andar 1',1]]){
+    await sleep(400);
     const arrived=await position(area);
     assert.ok(arrived.free&&Math.abs(arrived.x)<35&&arrived.y>=0&&arrived.y<70,'patamar '+area+JSON.stringify(arrived));
     await walk('s',180);
@@ -79,6 +80,7 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
     }
     return cv.toDataURL('image/webp',.95).split(',')[1];
   })()`);
+  fs.mkdirSync(path.join(out,'biomas'),{recursive:true});
   fs.writeFileSync(path.join(out,'biomas','escadas-subida-descida.webp'),Buffer.from(sheet,'base64'));
   assert.deepEqual(errors,[]);console.log('PASS · contato frontal, E, descida, subida, retorno seguro e estado restaurado em 412 px.');
 };

@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const ateImpacto=require('./ate-impacto.cjs');
 const test=require('node:test'),assert=require('node:assert/strict');
 const av=require('../aventura.js'),forge=require('../equipamento-jogo.js');
@@ -7,7 +8,7 @@ function campaign(id='weapon_sword_iron'){
   av.init(s);
   const a=s.adv;
   a.world=713;a.right=id;a.durability[id]=100;a.worn={};
-  const foe={id:'bat',type:'enemy_cave_bat',hp:500,maxHp:500,x:s.x+20/3072,y:s.y,phase:1,next:30};
+  const foe={id:'bat',type:'enemy_cave_bat',hp:500,maxHp:500,x:s.x+20/caveWidth,y:s.y,phase:1,next:30};
   a.visited['1-1']={depth:1,layout:1,enemies:[foe],nodes:[],sites:[],trap:false,
     terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
   a.target=foe.id;
@@ -68,7 +69,7 @@ test('marca, distância e abertura do chefe mudam a flecha e a indicação da ba
   function shoot(gap,marked,open=false){
     const {s,a,foe}=campaign('weapon_bow_steel');
     s.bag.item_ammo_arrow_wood=10;
-    Object.assign(foe,{level:100,boss:true,x:s.x+gap/3072,markedUntil:marked?10:0,recoverUntil:open?2:0});
+    Object.assign(foe,{level:100,boss:true,x:s.x+gap/caveWidth,markedUntil:marked?10:0,recoverUntil:open?2:0});
     const cue=av.view(s).enemies[0].shotCue;
     ateImpacto(s,'av:light');
     const impact=av.effects(s).find(x=>x.kind==='impact');
@@ -87,7 +88,7 @@ test('marca, distância e abertura do chefe mudam a flecha e a indicação da ba
 test('a esquiva com arco exige disparo recente e presa marcada, sem ampliar proteção',()=>{
   const {s,a,foe}=campaign('weapon_bow_steel');
   s.bag.item_ammo_arrow_wood=10;
-  foe.x=s.x+120/3072;foe.markedUntil=10;a.heading='up';
+  foe.x=s.x+120/caveWidth;foe.markedUntil=10;a.heading='up';
   assert.equal(av.dodgeDistance(s),54);
   ateImpacto(s,'av:light');
   assert.ok(Math.abs(a.attackStepUntil-a.clock-.12)<1e-8);
@@ -96,7 +97,7 @@ test('a esquiva com arco exige disparo recente e presa marcada, sem ampliar prot
   a.heading='up';assert.equal(av.dodgeDistance(s),81);
   const start=s.y,energy=s.energy,cost=av.dodgeCost(s);
   av.act(s,'av:dodge');
-  assert.ok(Math.abs((start-s.y)*2048-81)<1e-6);
+  assert.ok(Math.abs((start-s.y)*caveHeight-81)<1e-6);
   assert.equal(s.energy,energy-cost);
   assert.equal(a.grace-a.clock,.40);
   a.clock=2;assert.equal(av.dodgeDistance(s),54);

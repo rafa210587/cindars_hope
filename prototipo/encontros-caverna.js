@@ -65,8 +65,53 @@
     {puzzle_golem:[1,1],mirror_adept:[1,2],clockwork_guard:[3,5]},
     {drow_shadowblade:[2,4],drow_arcane_adept:[1,2],drow_shadow_warden:[1,1]},
     {drow_shadowblade:[2,3],draconic_wyrmling:[1,2]},
-    {corrupted_bone_knight:[2,3],corrupted_lich_shard:[4,7]},
-    {ninrorin_void_knight:[2,3],ninrorin_void_acolyte:[1,2]}
+    {corrupted_bone_knight:[2,3],corrupted_lich_shard:[1,1]},
+    {ninrorin_void_knight:[2,3],ninrorin_void_acolyte:[1,2]},
+    // Pedra. Sentinelas seguram o corredor para os batedores. Enxames
+    // menores partilham o abrigo com uma criatura maior.
+    {kobold_sentry:[1,2],kobold_scout:[2,3]},
+    {bandit_scavenger:[2,3],goblin_grashnaar_scavenger:[2,3]},
+    {roost_cave_bat:[1,2],cave_bat:[3,5]},
+    {mossling:[2,3],blackroot_sprout:[2,3]},
+    {stone_rat:[2,3],cave_mite:[3,5]},
+    // Fungos. O xamã prende os alvos para as armadilhas e os retalhadores.
+    {goblin_shredder:[2,3],goblin_urudakh_trapper:[1,2],goblin_shaman:[1,1]},
+    {orc_grunt:[2,3],orc_nyx_stalker:[1,2],orc_drummer:[1,1]},
+    {mycelial_warden:[1,1],mycobulwark:[1,2],fungal_spreader:[1,2]},
+    {mycobulwark:[1,2],spore_imp:[2,3]},
+    {rootsnare:[1,1],thorn_archer:[2,3]},
+    {kobold_trapmaster:[1,1],goblin_urudakh_trapper:[2,3]},
+    // Gelo. Um pregador com sua guarda morta ou uma frente de zelotes.
+    {frostbound_revenant:[1,2],glassbone:[2,3],coldcult_preacher:[1,1]},
+    {cultist_zealot:[2,3],cold_cult_acolyte:[1,2],coldcult_preacher:[1,1]},
+    {veilkin_iceblade:[1,2],veilkin_skirmisher:[2,3]},
+    {icebound_sentinel:[1,1],frost_wailer:[2,3]},
+    {duergar_shieldbreaker:[1,1],duergar_frostdelver:[2,4]},
+    // Forja. Escolta contra quem tenta alcançar o conjurador.
+    {ember_hound:[2,3],veilkin_pyromancer:[1,1]},
+    {veilkin_pyrecaller:[1,1],veilkin_pyromancer:[1,1],scorched_cultist:[2,3]},
+    {lava_bulwark:[1,2],cinder_spitter:[2,3]},
+    {orc_kaand_berserker:[2,3],orc_kaand_ashcaller:[1,1]},
+    {furnace_warden:[1,1],scorched_cultist:[2,3]},
+    // Ruínas. Defensores dos espelhos e artífices com autômatos.
+    {clockwork_guard:[2,3],gnome_tinkerer:[1,1]},
+    {mirror_golem:[1,1],mirror_adept:[1,2]},
+    {sealed_knight:[1,2],oathless_shade:[2,3],gravedelver_runepriest:[1,1]},
+    {puzzle_golem:[1,1],gnomorin_rune_tinker:[1,2],rune_shard:[2,3]},
+    {ninrorin_echo_warrior:[2,3],ninrorin_phantom:[1,2]},
+    // Abismo. Flanqueadores e artilharia sob proteção.
+    {ninrorin_phasewalker:[2,3],ninrorin_echo_shade:[1,2]},
+    {drow_shadow_warden:[1,1],drow_arcane_adept:[1,2]},
+    {abyssal_void_reaver:[1,2],abyssal_riftstalker:[2,3]},
+    {shadow_sentinel:[1,1],void_spitter:[2,3]},
+    {mindbound_thrall:[2,3],blackstone_thrall:[2,3]},
+    // Núcleo. Um fragmento de lich por escolta. O coro precisa de uma vanguarda.
+    {corrupted_draconic_spawn:[2,3],corrupted_lich_shard:[1,1]},
+    {corrupted_bone_knight:[1,2],void_husk:[2,3],corrupted_lich_shard:[1,1]},
+    {ninrorin_void_sentinel:[1,1],ninrorin_void_knight:[1,2],ninrorin_void_acolyte:[1,1]},
+    {draconic_elder_kin:[1,2],draconic_ashspitter:[1,2],corrupted_draconic_spawn:[2,3]},
+    {void_husk:[2,3],dread_chorister:[1,2],dread_choir:[1,1]},
+    {veilkin_voidknight:[1,2],veilkin_blademaster:[2,3]}
   ];
   function habit(type,catalog){
     const d=catalog[type];
@@ -74,7 +119,7 @@
        /stationary|ambush|burrow|protect_anchor/.test(d.move))return 'solo';
     if(/swarm/.test(d.move)||/moth|tick|_mite$|brood_larva|shoal/.test(type))return 'swarm';
     if(/rime_stalker|voidassassin|_scrounger|abyssal_hound|crystal_hound/.test(type))return 'pair';
-    if(/drummer|goblin_shaman|grimfang_packleader/.test(type))return 'support';
+    if(/drummer|goblin_shaman|grimfang_packleader|corrupted_lich_shard|coldcult_preacher|gravedelver_runepriest/.test(type))return 'support';
     return 'pack';
   }
   function broods(count,species,catalog,random){
@@ -88,10 +133,11 @@
     let left=count;
     const add=members=>{groups.push({members,size:members.length});left-=members.length;};
     // Uma formação de cada vez, com espaço para patrulhas menores e solitários.
-    for(let n=0;n<2&&mixes.length;n++){
+    const mixedBudget=Math.round(count*.38);
+    while(mixes.length&&count-left<mixedBudget){
       const [row]=mixes.splice(roll(0,mixes.length-1),1);
       const members=Object.entries(row).flatMap(([k,range])=>Array(roll(...range)).fill('enemy_'+k));
-      if(left>=reserve+members.length)add(members);
+      if(left>=reserve+members.length&&count-left+members.length<=mixedBudget+3)add(members);
     }
     let choices=[];
     while(left-reserve>=2&&social.length){
@@ -129,7 +175,40 @@
       }
     }
   }
-  const api={plan,broods,visible,dress,habit,formations};
+  const chances={
+    camp:12,anvil:9.6,pack:12,vein:12,garden:14.4,wall:16,crystal:9.6,remains:9.6,
+    cart:8,spring:12,cursed:6.4,nest:9.6,eggs:8,statue:6.4,unstable:9.6,tomb:4.8,spores:12,oil:8
+  };
+  const gods=['Merithus','Kanthor','Kaand','Finan','Thoren','Thandra','Telisandra','Alihana','Senya','Nyx','Selen'];
+  const affinities={
+    stone:['Thoren','Finan'],fungal:['Thandra','Alihana'],ice:['Selen','Kanthor'],
+    fire:['Kaand','Telisandra'],ruins:['Finan','Senya'],abyss:['Nyx','Alihana'],core:['Merithus','Selen']
+  };
+  function discoveries(layout,theme='stone'){
+    // Fluxo exclusivo para não deslocar os sorteios históricos do piso.
+    let seed=layout^0x73697465;
+    function random(){
+      seed=(seed+0x6d2b79f5)|0;
+      let n=Math.imul(seed^(seed>>>15),seed|1);
+      n^=n+Math.imul(n^(n>>>7),n|61);
+      return ((n^(n>>>14))>>>0)/4294967296;
+    }
+    const items=[];
+    if(random()<.12)items.push({type:'lake',god:'Anya'});
+    const roll=random(),count=roll<.40?0:roll<.82?1:2;
+    const pool=[...gods,...(affinities[theme]||[])];
+    for(let i=0;i<count;i++){
+      const god=pool[Math.floor(random()*pool.length)];
+      items.push({type:'altar',god});
+      for(let j=pool.length-1;j>=0;j--)if(pool[j]===god)pool.splice(j,1);
+    }
+    // Sorteios independentes. Em caso de excesso, os últimos da tabela têm
+    // a mesma chance de entrar nas quatro vagas que os primeiros.
+    const extras=Object.entries(chances).filter(([,percent])=>random()*100<percent);
+    while(extras.length>4)extras.splice(Math.floor(random()*extras.length),1);
+    return items.concat(extras.map(([type])=>({type})));
+  }
+  const api={plan,broods,visible,dress,habit,formations,discoveries};
   globalThis.EncontrosCaverna=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

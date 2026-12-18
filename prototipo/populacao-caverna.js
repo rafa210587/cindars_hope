@@ -2,8 +2,10 @@
 (() => {
   'use strict';
   // Chefes ocupam vagas do elenco. A geometria só limita posições fisicamente disponíveis.
-  function orcamento(andar){
-    return Math.round((32+(andar-1)*.36)*1.70);
+  function orcamento(andar,chefes=0){
+    const base=Math.round((32+(andar-1)*.36)*1.70);
+    const comuns=Math.round(base*1.25)-chefes;
+    return chefes+Math.round(comuns*1.15);
   }
   // A mesma malha serve para medir o chão e encontrar um percurso entre patamares.
   function medir(mine,escala,inicio,fim,livre){

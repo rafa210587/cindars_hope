@@ -1,11 +1,12 @@
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),E=require('../estado');require('../aldeia');
 function charge(side){
   const s=E.novo(),a=s.adv;Object.assign(s,{scene:'cave',x:.5,y:.5,hp:100});
   Object.assign(a,{run:1,floor:92,clock:6,grace:0});
-  const e={id:'1-92-e1',type:'enemy_reality_render',level:92,x:s.x-55/3072,y:s.y,hp:200,maxHp:200,phase:1,uses:1,next:6};
+  const e={id:'1-92-e1',type:'enemy_reality_render',level:92,x:s.x-55/caveWidth,y:s.y,hp:200,maxHp:200,phase:1,uses:1,next:6};
   a.visited['1-92']={depth:92,enemies:[e],nodes:[],sites:[],terrain:{formations:[],mine:{cell:16,rows:Array(64).fill('.'.repeat(96)),encounter:{}}}};
-  A.tick(s,.025);const signal={...e.pending};s.y+=side/2048;
+  A.tick(s,.025);const signal={...e.pending};s.y+=side/caveHeight;
   for(let i=0;i<80&&e.pending;i++)A.tick(s,.025);
   return {s,e,signal};
 }

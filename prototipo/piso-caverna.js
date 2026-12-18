@@ -1,8 +1,8 @@
 /* Limites do piso e contato das rodas do carrinho em pixels do mapa. */
 (() => {
   // A planta e os saves usam a malha original. Cada unidade da planta ocupa
-  // dois pixels físicos; corpos e objetos têm medidas físicas próprias.
-  const W=1536,H=1024,escala=2;
+  // 15% mais pixels físicos, preservando as medidas dos corpos e objetos.
+  const W=1536,H=1024,escala=2.645;
   const escadas=[
     {area:'ascent',x:.17,y:.80,arte:'escada-subida',label:'Subir um nível',profundidade:15},
     {area:'descent',x:.84,y:.23,arte:'escada-descida',label:'Descer um nível',profundidade:34}
@@ -105,9 +105,7 @@
     mine.chambers=chambers;
     return mine;
   }
-  function populateMine(f,mine,noise,ajustarPopulacao){
-    const {cell,rail}=mine,candidates=[],reserved=fixedAnchors(f);
-    function railDistance(x,y){
+  function trackDistance(rail,x,y){
       let best=Infinity;
       for(let i=1;i<rail.length;i++){
         const [a,b]=rail[i-1],[c,d]=rail[i],dx=c-a,dy=d-b;
@@ -115,7 +113,10 @@
         best=Math.min(best,Math.hypot(x-a-t*dx,y-b-t*dy));
       }
       return best;
-    }
+  }
+  function populateMine(f,mine,noise,ajustarPopulacao){
+    const {cell,rail}=mine,candidates=[],reserved=fixedAnchors(f);
+    const railDistance=(x,y)=>trackDistance(rail,x,y);
     for(let j=10;j<57;j++)for(let i=8;i<89;i++){
       const x=(i+.5)*cell,y=(j+.5)*cell;
       if(!mineFloor(mine,x,y)||!mineFloor(mine,x-12,y+20)||!mineFloor(mine,x+12,y+28))continue;
@@ -234,7 +235,7 @@
         const watch=sight?(distance<=64?300:150):0;
         const routeBias=room%3===1?-Math.abs(p.track-36)*1.2:Math.min(32,p.track)*.35;
         return -distance+watch+(wallDweller&&p.edge?22:0)+routeBias-(p.neighbors||0)*60;
-      },e.pack?12:16,7,true);
+      },e.pack?11:14,5,true);
       if(!placed){
         const excedentes=new Set(patrol.slice(i));
         f.enemies=f.enemies.filter(enemy=>!excedentes.has(enemy));
@@ -296,10 +297,126 @@
     }
     const goals=[...fixedAnchors(f),...orePositions(f.nodes),...f.sites];
     if(trap)goals.push(trap);
-    return goals.every(p=>{
+    const ok=goals.every(p=>{
       const at=index(p.x,p.y+.022);
       return [0,1,-1,cols,-cols,cols+1,cols-1].some(d=>visited[at+d]===1);
     });
+    return {ok,step,cols,visited,queue:queue.subarray(0,end)};
+  }
+  // Elipses de apoio em pixels físicos. A copa, o símbolo e a parte
+  // alta dos objetos podem sobrepor o personagem quando passa por trás.
+  const floorByNodes=new WeakMap();
+  const footprints={
+    altar:[21,10],lake:[60,27],camp:[24,10],anvil:[13,7],pack:[14,6],vein:[19,8],
+    garden:[18,7],wall:[28,9],crystal:[19,8],cart:[21,9],spring:[29,13],cursed:[18,9],
+    nest:[19,8],eggs:[18,8],statue:[15,8],unstable:[19,8],tomb:[23,12],spores:[17,7]
+  };
+  const permanent=new Set(['altar','lake','camp','anvil','cart','spring','cursed','statue','tomb']);
+  function footprint(p){
+    return p.used&&!permanent.has(p.type)?null:footprints[p.type];
+  }
+  function discoveryAt(x,y,nodes){
+    const items=floorByNodes.get(nodes)?.discoveries;
+    if(!items)return false;
+    for(const p of items){
+      const base=footprint(p);
+      if(!base)continue;
+      const dx=(x-p.x)*W*escala,dy=(y-p.y)*H*escala;
+      if((dx/(base[0]+8))**2+(dy/(base[1]+4))**2<1)return true;
+    }
+    return false;
+  }
+  const accessByFloor=new WeakMap();
+  function placeDiscoveries(f,key){
+    const access=accessByFloor.get(f);
+    if(!access)return f.discoveries||[];
+    accessByFloor.delete(f);
+    const {step,cols,visited,queue}=access;
+    if(f.depth>=100||f.enemies.some(e=>e.boss))return [];
+    const mine=f.terrain.mine,items=encounters.discoveries(f.layout,mine.theme);
+    if(!items.length)return [];
+    const anchors=fixedAnchors(f),occupied=[...f.sites,...orePositions(f.nodes)];
+    if(mine.encounter.trap)occupied.push(mine.encounter.trap);
+    if(f.merchant)occupied.push(f.merchant);
+    const point=at=>({x:(at%cols)*step/W,y:Math.floor(at/cols)*step/H});
+    const quiet=mine.encounter.zones.find(zone=>zone.role==='quiet');
+    const free=p=>(!quiet||distance(p,quiet)>=68)&&!anchors.some(a=>distance(a,p)<100)&&!occupied.some(a=>distance(a,p)<52)
+      &&!f.enemies.some(e=>distance(e,p)<28);
+    // Uma passagem atravessa rocha real entre dois trechos já alcançáveis.
+    function passage(at){
+      for(const delta of [-cols,-1,1,cols,-cols-1,-cols+1,cols-1,cols+1]){
+        const near=point(at+delta*2);
+        if(mineFloor(mine,near.x*W,near.y*H))continue;
+        for(let j=8;j<=24;j++){
+          const to=at+j*delta;
+          if(visited[to]!==1)continue;
+          const dest=point(to);
+          if(distance(point(at),dest)<=36*step&&free(dest))return dest;
+        }
+      }
+    }
+    // Priorizar o leito natural para a água, a lateral dos trilhos para carga
+    // e nichos na rocha para objetos verticais. A rota principal fica livre.
+    function habitat(type,p){
+      const x=p.x*W,y=p.y*H,track=trackDistance(mine.rail,x,y);
+      const edge=!mineFloor(mine,x,y-34)||!mineFloor(mine,x-32,y)||!mineFloor(mine,x+32,y);
+      if(type==='lake'||type==='spring')return mine.theme==='fungal'?track<25:track>46;
+      if(type==='cart'||type==='pack'||type==='remains')return track>=17&&track<=42;
+      if(type==='altar'||type==='camp')return track>42&&edge;
+      if(['vein','garden','crystal','nest','eggs','statue','tomb','anvil'].includes(type))return track>24&&edge;
+      return track>25;
+    }
+    // A malha já exclui rocha, escadas, minério e armadilhas. Reserve a
+    // base somente se todas as outras células continuarem conectadas.
+    const open=visited.slice(),seen=new Uint32Array(open.length),walk=new Int32Array(queue.length);
+    const neighbors=[1,-1,cols,-cols];
+    let serial=0,remaining=queue.length;
+    function reserveBase(at,item){
+      const base=footprint(item);
+      if(!base)return true;
+      const blocked=[];
+      for(let dy=-1;dy<=1;dy++)for(let dx=-2;dx<=2;dx++){
+        const index=at+dy*cols+dx;
+        if(open[index]===1&&((dx*step*escala)/(base[0]+8))**2+((dy*step*escala)/(base[1]+4))**2<1){
+          blocked.push(index);open[index]=0;
+        }
+      }
+      let end=1;serial++;
+      walk[0]=queue[0];seen[walk[0]]=serial;
+      for(let i=0;i<end;i++)for(const delta of neighbors){
+        const next=walk[i]+delta;
+        if(open[next]===1&&seen[next]!==serial){seen[next]=serial;walk[end++]=next;}
+      }
+      if(end===remaining-blocked.length){remaining=end;return true;}
+      for(const index of blocked)open[index]=1;
+      return false;
+    }
+    const results=[];
+    for(const [i,item] of items.entries()){
+      const start=Math.floor(layoutNoise(i,9451,f.layout)*queue.length);
+      for(let j=0;j<queue.length*2;j++){
+        const at=queue[(start+j)%queue.length],p=point(at);
+        if(visited[at+cols]!==1||!free(p)||!clear(p.x,p.y+42/(H*escala),f.nodes))continue;
+        // Assegurar que a base não corte a única faixa de circulação de um corredor.
+        const margin=item.type==='lake'?3:item.type==='spring'?2:1;
+        if(item.type!=='wall'&&footprint(item)&&![-1,1].some(dir=>{
+          for(let k=-margin;k<=margin;k++)if(visited[at+dir*cols+k]!==1)return false;
+          return true;
+        }))continue;
+        if(j<queue.length&&item.type!=='wall'&&!habitat(item.type,p))continue;
+        if(item.type==='wall'){
+          item.dest=passage(at);
+          if(!item.dest)continue;
+          if(!reserveBase(at,item))continue;
+          occupied.push(item.dest);
+        }else if(item.type==='lake'&&[-2,2,-2*cols,2*cols].some(d=>visited[at+d]!==1))continue;
+        if(item.type!=='wall'&&!reserveBase(at,item))continue;
+        occupied.push(p);
+        results.push({...item,...p,id:key+'-discovery'+i,kind:'discovery',used:false});
+        break;
+      }
+    }
+    return results;
   }
   function attachSites(f,key,player,fresh=false,definirElenco=null){
     if(!f.sites){
@@ -328,7 +445,7 @@
       f.sites=sites;
     }
     if(fresh&&!f.terrain){
-      let mine;
+      let mine,access;
       const band=f.biomeBand??(f.depth<=10?0:f.depth<=25?1:f.depth<=40?2:3);
       if(band===0)mine=buildStoneMine(f);
       else if(band===1){
@@ -345,7 +462,7 @@
         const regras=globalThis.PopulacaoCaverna||require('./populacao-caverna.js');
         const medidas=regras.medir(mine,escala,patamar('ascent'),patamar('descent'),(x,y)=>clear(x,y,f.nodes));
         const chefes=f.enemies.filter(e=>e.boss).length;
-        const total=regras.orcamento(f.depth);
+        const total=regras.orcamento(f.depth,chefes);
         f.enemies=definirElenco(total-chefes);
         f.population={...medidas,total};
       });
@@ -354,12 +471,15 @@
         // câmaras em vez de insistir nas mesmas imediações.
         if(attempt%4===0)mine.encounter=encounters.plan(mine,(a,b)=>noise(a+attempt*119,b));
         populateMine(f,mine,(a,b)=>layoutNoise(2101+a,b+809+attempt*193,f.layout),ajustarPopulacao);
-        if(acessosLivres(f))break;
+        access=acessosLivres(f);
+        if(access.ok)break;
       }
       if(!mine.encounter.trap)f.trap=false;
       encounters.dress(mine,f,noise);
+      accessByFloor.set(f,access);
     }
     if(f.terrain&&reliefByNodes.get(f.nodes)!==f.terrain)reliefByNodes.set(f.nodes,f.terrain);
+    if(floorByNodes.get(f.nodes)!==f)floorByNodes.set(f.nodes,f);
     if(sitesByNodes.get(f.nodes)!==f.sites)sitesByNodes.set(f.nodes,f.sites);
     return f;
   }
@@ -413,7 +533,7 @@
   function clear(x,y,nodes){
     const relief=reliefByNodes.get(nodes),px=x*W,py=y*H;
     return px>=.067*W+footX&&px<=.946*W-footX&&py>=.13*H+footY&&py<=.918*H-footY&&
-      !touchesRect(px,py,left,top,right,bottom)&&!tocaEscada(px,py)&&!oreAt(x,y,nodes)&&!siteAt(x,y,nodes)&&
+      !touchesRect(px,py,left,top,right,bottom)&&!tocaEscada(px,py)&&!oreAt(x,y,nodes)&&!siteAt(x,y,nodes)&&!discoveryAt(x,y,nodes)&&
       (!relief?.mine||mineClear(relief.mine,px,py))&&
       insideBanks(px-footX,py,relief?.banks)&&insideBanks(px+footX,py,relief?.banks)&&
       !relief?.formations.some(p=>((px-p.x)/(p.rx+footX))**2+((py-p.y)/(p.ry+footY))**2<1);
@@ -440,7 +560,7 @@
     if(set)contacts.delete(hero);
     return set;
   }
-  function move(body,x,y,nodes,others=[],approach=null,hero=null){
+  function move(body,x,y,nodes,others=[],approach=null,hero=null,onContact=null){
     let px=clamp(body.x,.067,.946),py=clamp(body.y,.13,.918);
     const dx=clamp(x,.067,.946)-px,dy=clamp(y,.13,.918)-py;
     // Um save anterior pode ter uma criatura parada entre as rodas ou sobre um veio.
@@ -450,12 +570,16 @@
       if(!clear(x,y,nodes))return false;
       for(const other of others)if(!separado(probe,other)){
         if(step&&hero===other)encostar(hero,body);
+        if(step&&onContact)onContact(other,x-px,y-py,px,py);
         return false;
       }
       return true;
     }
     if(!allowed(px,py)){
       const onFloor=clear(px,py,nodes);
+      // Um corpo empilhado em movimento será separado a passos curtos no
+      // próximo ajuste local. Não transportá-lo até outra célula da sala.
+      if(hero&&onFloor&&body.hp>0&&!body.boss)return;
       const free=nearby(px,py,(cx,cy)=>{
         if(!allowed(cx,cy))return false;
         if(onFloor){
@@ -472,6 +596,50 @@
       if(dy&&allowed(px,py+dy/steps,true)&&(!approach||approach(px,py+dy/steps,px,py)))py+=dy/steps;
     }
     body.x=clamp(px,.067,.946);body.y=clamp(py,.13,.918);
+  }
+  // Só a criatura móvel cede. Avalia um passo por quadro, independentemente
+  // do número de vizinhos. Um desvio lateral permite escapar junto à parede.
+  function acomodar(body,hero,neighbors,nodes,dt,radius){
+    if(!(dt>0)||body.pending||body.hp<=0||body.sealed)return;
+    const sx=W*escala,sy=H*escala,near=[];
+    let nx=0,ny=0,max=0;
+    const [bx,by]=baseDoCorpo(body);
+    function consider(o){
+      if(o===body||o.hp<=0||o.sealed)return;
+      const x=(body.x-o.x)*sx,y=(body.y-o.y)*sy;
+      if(Math.abs(x)>54||Math.abs(y)>54)return;
+      const [ox,oy]=baseDoCorpo(o),rx=bx+ox,ry=by+oy;
+      const hard=(x/rx)**2+(y/ry)**2;
+      const gap=Math.hypot(x,y);
+      const reach=o===hero?Math.max(13,ry+3):
+        radius?radius(body)+radius(o):Math.max(18,ry+6);
+      const target=Math.max(reach,gap&&hard?gap/Math.sqrt(hard):rx);
+      near.push({x,y,rx,ry,hard,target});
+      if(gap>=target-1e-5)return;
+      const force=target-gap;
+      nx+=gap?force*x/gap:force;ny+=gap?force*y/gap:0;
+      max=Math.max(force,max);
+    }
+    consider(hero);
+    for(const o of neighbors)consider(o);
+    if(!max)return;
+    const step=Math.min(max,65*dt,3),axis=Math.atan2(ny,nx);
+    // A solução nunca cria outra sobreposição. Se já houver várias,
+    // reduz a penetração sem piorar o contato com os pés do jogador.
+    let best=0,tx=body.x,ty=body.y;
+    for(const angle of [0,Math.PI/4,-Math.PI/4,Math.PI/2,-Math.PI/2,Math.PI]){
+      const dx=step*Math.cos(axis+angle),dy=step*Math.sin(axis+angle);
+      let score=0;
+      for(const n of near){
+        const x=n.x+dx,y=n.y+dy,d=(x/n.rx)**2+(y/n.ry)**2;
+        if(d<Math.min(1,n.hard)-1e-8){score=-1;break}
+        score+=100*(Math.min(1,d)-Math.min(1,n.hard))+
+          Math.min(n.target,Math.hypot(x,y))-Math.min(n.target,Math.hypot(n.x,n.y));
+      }
+      const x=body.x+dx/sx,y=body.y+dy/sy;
+      if(score>best+1e-5&&clear(x,y,nodes)){best=score;tx=x;ty=y}
+    }
+    body.x=tx;body.y=ty;
   }
   // Último recurso no cerco. Um corpo comum cede um passo curto sem atravessar
   // a parede, o herói ou outro inimigo. Não deslocar ataques já anunciados.
@@ -525,6 +693,6 @@
     }
     return best;
   }
-  const api={escala,escadas,patamar,clear,move,separado,baseDoCorpo,encostar,contatos,abrirPassagem,cart,orePositions,attachSites,layoutNoise,arenaPoint};globalThis.PisoCaverna=api;
+  const api={escala,combatTile:32,width:W*escala,height:H*escala,escadas,patamar,clear,move,separado,baseDoCorpo,encostar,contatos,acomodar,abrirPassagem,cart,orePositions,footprint,attachSites,placeDiscoveries,layoutNoise,arenaPoint};globalThis.PisoCaverna=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

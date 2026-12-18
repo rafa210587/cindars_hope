@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const book=require('../grimorio'),powers=require('../poderes-visuais');
 require('../piso-caverna');
@@ -17,7 +18,7 @@ function sample(id,age,override={}){
       };
     }});
   const ev=Object.freeze({kind:'grim',scene:'cave',art:d.action,x:.5,y:.5,tx:book.self.has(id)?.5:.53,ty:.5,radius:32,rank:1,step:0,...override});
-  assert.equal(powers.drawTechnique(ctx,ev,age,3072,2048),true);
+  assert.equal(powers.drawTechnique(ctx,ev,age,caveWidth,caveHeight),true);
   assert.equal(depth,0);
   return marks;
 }
@@ -50,13 +51,13 @@ test('impactos em sequência respeitam o raio de cada queda e se dissipam',()=>{
     for(let r=1;r<=d.maxRank;r++){
       const profile=book.reference(d,r,1);
       for(let step=0;step<profile.count;step++){
-        const point=p=>book.pulsePoint(id,p,step,{x:.53,y:.5},3072,2048);
+        const point=p=>book.pulsePoint(id,p,step,{x:.53,y:.5},caveWidth,caveHeight);
         const {radius}=point(profile);
         assert.deepEqual(point(book.reference(d,r,80)),point(profile));
         const event={kind:'grimPulse',code:id,rank:r,radius,step};
         const marks=sample(id,160,event).filter(m=>m[0]==='fillRect');
-        assert.ok(marks.some(m=>m[1]<.53*3072-radius*.4),id);
-        assert.ok(marks.some(m=>m[1]>.53*3072+radius*.4),id);
+        assert.ok(marks.some(m=>m[1]<.53*caveWidth-radius*.4),id);
+        assert.ok(marks.some(m=>m[1]>.53*caveWidth+radius*.4),id);
         assert.deepEqual(sample(id,900,event),[]);
       }
     }
@@ -64,7 +65,7 @@ test('impactos em sequência respeitam o raio de cada queda e se dissipam',()=>{
 });
 
 test('cerco vem de fora da câmera e usa o destino de cada pulso',()=>{
-  const W=3072,H=2048;
+  const W=caveWidth,H=caveHeight;
   for(const id of ['O18','O20']){
     const d=book.catalog[id],p=book.reference(d,2);
     const cast={id,p,x:.5,y:.5,start:0,run:1,floor:1};
@@ -103,9 +104,10 @@ test('cada poder final ganha desenho próprio por patente com raio e pulso fixos
 
 test('leque acompanha a mira nos dois lados e não emite após o contato',()=>{
   for(const dir of [1,-1]){
-    const tips=sample('D05',350,{tx:.5+dir*.03}).filter(m=>m[0]==='fillRect');
+    // A fagulha de 4 px marca cada ponta. As penas e farpas têm pixels menores.
+    const tips=sample('D05',350,{tx:.5+dir*.03}).filter(m=>m[0]==='fillRect'&&m[3]===4&&m[4]===4);
     assert.equal(tips.length,3);
-    for(const [,x] of tips)assert.ok(dir*(x-1536)>35);
+    for(const [,x] of tips)assert.ok(dir*(x-caveWidth/2)>35);
     assert.equal(new Set(tips.map(m=>m[2])).size,3);
   }
   assert.deepEqual(sample('D05',420),[]);

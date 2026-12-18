@@ -241,6 +241,10 @@
     const theta=Math.atan2(v-y,u-x),dx=Math.cos(theta),dy=Math.sin(theta);
     const scale=W/(1536*(globalThis.PisoCaverna?.escala||2)),radius=(ev.radius??32)*scale;
     const t=age/wind,tau=2*Math.PI;
+    const mark=globalThis.Assinaturas?.motifs[id];
+    const stamp=(x,y,size=1,flip=false,key=mark?.[0])=>{
+      if(mark)globalThis.Assinaturas.stamp(ctx,key,mark[2],x,y,size,flip);
+    };
     const [color,light]=[
       ['#f18456','#fff2c2'],['#6bcacf','#faffda'],['#bc97ff','#fff2ff'],
       ['#69c779','#dcff92'],['#eb923b','#fff2a2']
@@ -271,7 +275,7 @@
           const a=j*tau/4+t*2;
           point(sx+Math.cos(a)*r,sy+Math.sin(a)*r,2+j%2,j%2?color:light);
         }
-        if(t>.24)spark(sx,sy,3);
+        if(t>.24){spark(sx,sy,3);stamp(sx,sy,.85,dx<0)}
       }
       if(phase>0&&d.k===0&&[3,8,23,24].includes(d.i)){
         for(const side of [-1,1]){
@@ -323,6 +327,16 @@
             const angle=b+side*.55;
             stroke([tip,[tip[0]-Math.cos(angle)*6,tip[1]-Math.sin(angle)*6]],1.5,light);
           }
+          // A pena oscila atrás do encaixe. A ponta gira com a trajetória.
+          const ax=Math.cos(b),ay=Math.sin(b);
+          for(let m=0;m<6;m++){
+            const width=1+Math.floor(m*.54);
+            for(let j=-width;j<=width;j++){
+              point(tip[0]-ax*m-ay*j,tip[1]-ay*m+ax*j,1.45,j<=0?light:ink);
+              if(m>1)point(tail[0]-ax*m-ay*j,tail[1]-ay*m+ax*j,1.2,j<0?ink:dark);
+            }
+          }
+          if(id==='D03'||id==='D21'||id==='D06'||id==='D15')stamp(tip[0]-ax*9,tip[1]-ay*9,1,ax<0);
           spark(...tip,id==='D03'?5:3);
         }
       }else if(phase>0&&d.k>=3&&id!=='O18'&&id!=='O20'){
@@ -334,7 +348,10 @@
             point(a+Math.cos(angle)*18,b+Math.sin(angle)*8-phase*21,3,j%2?color:light);
           }
         }else{
-          point(a,b,10,dark);point(a,b,6,color);spark(a+2,b-5,3);
+          const item=['O05','S05','O11','S13'].includes(id)?'flask':id==='O03'?'mine':mark?.[0];
+          if(mark)stamp(a,b,1.25,phase>.52,item);
+          else {point(a,b,10,dark);point(a,b,6,color)}
+          spark(a+2,b-5,3);
         }
       }
     }
@@ -342,7 +359,8 @@
     return true;
   }
   function drawEvent(ctx,ev,age,W,H){
-    if(!globalThis.Grimorio?.actions[ev.art]?.newSkill)globalThis.Assinaturas?.draw(ctx,ev,age,W,H);
+    if(ev.kind==='grimPassive')globalThis.Assinaturas?.passive(ctx,ev.code,ev.x*W,ev.y*H,age,ev.rank||1);
+    else globalThis.Assinaturas?.draw(ctx,ev,age,W,H);
     if(!drawTechnique(ctx,ev,age,W,H))globalThis.GrimorioEfeitos?.draw(ctx,ev,age,W,H);
   }
   const api={profiles,draw,pose,drawTechnique,drawEvent,windMs};globalThis.PoderesVisuais=api;

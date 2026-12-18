@@ -1,0 +1,101 @@
+/* Três páginas do grimório. A árvore e a ficha mantêm escalas independentes. */
+body{background:#100f18;color:#f2e6d3}
+body:before{opacity:.57}
+main{padding:10px 1.7%;max-width:1610px}
+header{min-height:56px;gap:12px;border-bottom:1px solid #ad8759}
+h1{font-size:clamp(20px,2.1vw,32px)}
+#searchBox{width:30%;max-width:370px}
+#find{padding:10px 14px;background:#12121edb;border-color:#937044;border-radius:3px;font:14px var(--sans)}
+.bar{font:14px var(--sans)}
+.bar button{border:1px solid #a78c615c;background:#171520ab}
+#grid{grid-template-columns:clamp(248px,20vw,300px) minmax(0,1fr) clamp(344px,30vw,420px);gap:14px;align-items:start;margin:14px auto}
+#tree,#schools{background:#141422e8;box-shadow:inset 0 0 0 3px #100f18, inset 0 0 0 4px #bf9a5a36;border:1px solid #967343;padding:14px}
+#schools,#preview{position:sticky;top:10px;max-height:calc(100vh - 26px);overflow:auto;scrollbar-width:thin;scrollbar-color:#84634d #17121b}
+#library{background:none;border:0;padding:0}
+#groups{gap:0;border:1px solid #987551;border-radius:3px}
+#groups button{padding:5px;font-size:15px}
+#nav{display:grid;gap:6px;padding:7px 0 12px;justify-content:stretch}
+#nav button{gap:12px;border:1px solid transparent;border-radius:3px;padding:8px;font-weight:var(--peso-texto);font-size:17px;min-height:52px}
+#nav button:hover{background:#ffdcbb10}
+#nav button.on{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 19%,transparent),transparent);font-weight:var(--peso-destaque)}
+#nav button.on:after{content:'✦';margin-left:auto}
+#nav canvas{width:34px;height:34px}
+#tree{background:radial-gradient(ellipse at center,#17172be6,#12111ee6),url(arte/entrada-entardecer.webp) center/cover;padding:12px}
+#title{margin:2px 0 4px;font-weight:var(--peso-texto);font-size:clamp(21px,1.8vw,31px)}
+#desc{color:#e7ceb1;font-size:16px;margin:0 0 12px}
+#tree #map{height:clamp(540px,calc(100vh - 264px),805px);background:none}
+#tree #map.dense{min-height:644px}
+.tier{font:13px var(--sans);color:#c4a06e}
+.lines path{stroke:#86715a;stroke-width:1.8}
+.lines path.focus{stroke:#ffda81;stroke-width:3}
+.lines path.open{stroke:var(--a)}
+#map .nd{width:min(138px,var(--cell));height:auto;min-height:68px;padding:4px 3px 5px;display:grid;place-items:center;align-content:center;gap:2px;aspect-ratio:auto;border:1px solid #796550;border-radius:4px;transform:translate(-50%,-50%);box-shadow:0 2px 0 1px #100e16;background:linear-gradient(#302939,#201e2b)}
+#map .nd canvas{width:35px;height:35px;transform:none;filter:none}
+#map .nd span{position:static;display:block;transform:none;padding:0;white-space:normal;background:none;border:0;color:#e6d9c7;font:13px/1.1 var(--serif);overflow-wrap:anywhere;max-width:100%}
+#map .nd.pass span:before{content:'◆ ';font-size:10px;color:var(--a)}
+#map .nd i{left:50%;bottom:-8px;transform:translateX(-50%)}
+#map .nd.big{border-color:#d3a461;background:linear-gradient(#503239,#261c27)}
+#map .nd.owned{border-color:var(--a)}
+#map .nd.can,#map .nd.trainable{border-color:#7bbca2;box-shadow:inset 0 0 15px #579e8220}
+#map .nd.pass:after{transform:none}
+#map .nd:is(.selected,:hover,:focus-visible){border-color:#ffdf83;background:linear-gradient(#55414a,#2b202b);box-shadow:0 0 0 2px #261722,0 0 0 3px #ffdb90,0 0 24px #ffd38c56}
+#map .nd.selected span{color:#ffe393;font-weight:var(--peso-destaque)}
+.below{border-top:1px solid #89705073;padding-top:10px;margin-top:8px;font:13px var(--sans)}
+#specBox .pathList{grid-template-columns:1fr}
+.pathBox{margin:0;border:1px solid #876841;background:#201b29}
+.pathBox summary{padding:10px;font-size:15px}
+.pathBox button.path{font:14px/1.35 var(--sans);background:#ffffff04;border-color:#88705b77}
+.pathBox button.path:hover:not(:disabled){background:#ffffff0e;text-shadow:none;border-color:#efc17a}
+.pathBox .path b{font: var(--peso-destaque) 16px var(--serif)}
+.pathBox .pathFooter{color:#cebdab;padding:9px}
+#grid #preview{margin:0;padding:15px 16px;border:4px double #7a4c2a;border-image:none;box-shadow:0 3px 15px #100b18;background:linear-gradient(90deg,#b57c4425,transparent 12% 88%,#b57c4425),#f3dbac}
+#kind{font:var(--peso-rotulo) 12px var(--sans);text-transform:uppercase}
+#name{font-weight:var(--peso-texto);margin:3px 0 10px}
+#film{border:1px solid #472529}
+.controls{padding:3px;background:#231d27}
+#preview .dir{gap:4px;justify-content:center;margin-bottom:6px}
+#preview .dir button{font-size:15px;min-height:30px;border:0}
+.rank{font:14px var(--sans)}
+.rank button{min-height:32px}
+#category,#preview #category{display:none}
+#effect{margin:12px 0;font:16px/1.4 var(--serif)}
+#evoBox{margin:10px 0}
+#grid #buy{width:100%;margin:6px auto}
+#levelPicker{font:14px var(--sans)}
+#grid #willPanel{margin:0}
+@media(max-width:1150px){
+ #grid{grid-template-columns:minmax(0,1fr) 340px;gap:12px}
+ #grid #schools{position:static;max-height:none;overflow:visible;grid-column:1/-1;padding:8px 12px}
+ #grid #schools #nav{display:flex;align-items:center;justify-content:center;padding:0 0 6px}
+ #grid #nav button{flex-direction:row;gap:5px;min-height:40px;padding:4px 8px;font-size:15px}
+ #nav button.on:after{content:none}
+ #specBox .pathList{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #library{margin:0 0 6px}
+ #groups button{min-height:32px}
+ #grid #tree{padding:8px}
+ header{flex-wrap:wrap;justify-content:space-between}
+ .bar{font-size:13px}
+ #map.dense .nd span{font-size:12px}
+}
+@media(max-width:800px){
+ #grid{display:block}
+ #grid #preview{position:relative;top:auto;max-height:none;margin:12px auto;width:100%;max-width:520px;padding:12px}
+ #grid #schools{margin-bottom:10px}
+ header{justify-content:center;gap:6px}
+ #searchBox{order:2;width:100%;max-width:100%}
+ #specBox .pathList{grid-template-columns:1fr}
+ #tree #map,#tree #map.dense{height:540px;min-height:0}
+ #map .nd{min-height:56px;width:min(86px,var(--cell))}
+ #map:not(.dense) .nd span{display:block!important;font-size:12px}
+ #map.dense .nd canvas{width:38px;height:38px}
+ #map.dense .nd.pass{border-style:dashed}
+ #grid #nav button{justify-content:center}
+ #grid #nav canvas{width:28px;height:28px}
+ .below{flex-wrap:wrap}
+ #grid #mobile{display:block;padding:12px}
+}
+
+/* Nomes e narrativa acompanham as falas. Instruções seguem os controles. */
+h1, #title, #name {font-family:var(--serif);font-weight:var(--peso-destaque)}
+#effect, #req, #why, .controls, #kind, .dir, .below, footer {font-family:var(--sans);line-height:1.4}
+#effect {font-size:15px}

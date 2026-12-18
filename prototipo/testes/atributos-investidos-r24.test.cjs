@@ -25,7 +25,7 @@ test('a ficha aplica o peso específico da arma, força e o intervalo autorado d
   const s=E.novo(),a=s.adv;s.level=64;a.right='weapon_bow_meteoric';a.durability[a.right]=80;
   const raw=stats(s);assert.equal(raw.attackCooldown,.8);
   choose(s,'dexterity');assert.equal(stats(s).lightDamage,raw.lightDamage+1);
-  choose(s,'strength');assert.equal(stats(s).lightDamage,raw.lightDamage+2);
+  choose(s,'strength');assert.equal(stats(s).lightDamage,raw.lightDamage+1); // 90% de Destreza e 10% de Força, arredondados juntos.
   a.ranks.ranged_quick_nock=3;assert.equal(stats(s).attackCooldown,+(.8*.76/1.005).toFixed(2));
   // Mesmo quando duas mãos são exigidas, o arco escapa do bônus exclusivo de corpo a corpo.
   const arrow=stats(s).lightDamage;a.ranks.melee_two_handed_momentum=3;assert.equal(stats(s).lightDamage,arrow);

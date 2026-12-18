@@ -34,12 +34,12 @@
 .arrival-art.paused .arrival-light{animation-play-state:paused}
 @keyframes arrival-glow{from{opacity:.12}to{opacity:.85}}
 .arrival-caption{text-align:center;text-shadow:0 2px 5px #060406,0 0 12px #07050a;max-width:100%}
-.arrival-title{display:flex;justify-content:center;align-items:center;gap:14px;color:#f6d48d;font:600 clamp(12px,1vw,16px) Georgia,serif;letter-spacing:.2em;text-transform:uppercase}
+.arrival-title{display:flex;justify-content:center;align-items:center;gap:14px;color:#f6d48d;font:var(--peso-rotulo) clamp(12px,1vw,16px) var(--serif);letter-spacing:.2em;text-transform:uppercase}
 .arrival-title:before,.arrival-title:after{content:"";width:clamp(22px,6vw,94px);height:1px;background:linear-gradient(90deg,transparent,#e1ba74)}
 .arrival-title:after{transform:rotate(180deg)}
-#panelBody .arrival-line{color:#fff3d9;font:clamp(19px,2.1vw,34px)/1.3 Georgia,serif;max-width:44ch;text-wrap:balance;margin:12px auto 20px}
+#panelBody .arrival-line{color:#fff3d9;font:clamp(19px,2.1vw,34px)/1.3 var(--serif);max-width:44ch;text-wrap:balance;margin:12px auto 20px}
 .arrival-controls{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-#panelBody .arrival-controls button{width:auto;margin:0;min-height:44px;padding:8px 15px;border:1px solid #b8945d88;border-radius:5px;background:#111c21b8;color:#f9ebd1;font:15px Georgia,serif}
+#panelBody .arrival-controls button{width:auto;margin:0;min-height:44px;padding:8px 15px;border:1px solid #b8945d88;border-radius:5px;background:#111c21b8;color:#f9ebd1;font:15px var(--serif)}
 #panelBody .arrival-controls .arrival-next{color:#271c15;background:#f1d093;border-color:#ffe3ab}
 #panelBody .arrival-controls button:is(:hover,:focus-visible){outline:2px solid #ffdf92;outline-offset:2px}
 .arrival-progress{position:absolute;bottom:0;width:100%;height:3px;display:flex;gap:4px}
@@ -59,4 +59,102 @@
  .arrival-art .arrival-scene.current::after{display:none}
  .arrival-scene{transition:none}
  .arrival-scene.current .arrival-light{animation:none;opacity:0}
+}
+
+/* Menu da estrada. A ação da campanha fica em relevo sobre a madeira escura. */
+#title .title-actions{
+ --brass:#b78d59;
+ --grain:repeating-linear-gradient(0deg,transparent 0 2px,#361c1309 2px 3px,transparent 3px 6px,#fff3be08 6px 7px);
+ position:relative;width:min(100%,25rem);max-width:none;padding:12px;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;
+ border:1px solid #be955f;border-radius:4px;
+ background:var(--grain),linear-gradient(115deg,#333038,#221f28 45%,#191a22);
+ box-shadow:0 0 0 3px #161319,0 0 0 4px #6d533c,inset 0 0 0 3px #17151d,inset 0 0 0 4px #705439,0 9px 18px #0b0a1055;
+}
+#title .title-actions:before,#title .title-actions:after{
+ content:"";position:absolute;left:50%;width:46px;height:10px;pointer-events:none;
+ transform:translateX(-50%);top:-5px;
+ background:linear-gradient(#fee4a3,#a46e39);
+ clip-path:polygon(0 40%,32% 40%,32% 24%,41% 24%,41% 0,59% 0,59% 24%,68% 24%,68% 40%,100% 40%,100% 60%,68% 60%,68% 76%,59% 76%,59% 100%,41% 100%,41% 76%,32% 76%,32% 60%,0 60%);
+}
+#title .title-actions:after{top:auto;bottom:-5px}
+#title .title-actions>*{grid-column:1/-1}
+#title .title-actions button{
+ display:flex;align-items:center;gap:11px;min-height:44px;padding:8px 13px;
+ color:#faebcb;border:1px solid #806953;border-radius:3px;
+ background:var(--grain),linear-gradient(#3b393d,#29282e);
+ box-shadow:inset 0 1px #f1cf9630,0 2px #110e15;
+ text-shadow:0 2px #151019;font-size:1.08rem;letter-spacing:.01em;
+}
+#title .title-actions button:before{
+ content:"";flex:none;width:24px;height:24px;
+ background:var(--symbol) center/contain no-repeat;image-rendering:pixelated
+}
+#title #start{
+ --symbol:url("arte/selo-anya.svg");
+ min-height:51px;font-size:1.22rem;gap:10px;padding-inline:13px;
+ border-color:#ffebae;color:#332516;text-shadow:0 1px #fff0b7b0;
+ background:var(--grain),linear-gradient(#ffe6a8,#eac27f);
+ box-shadow:inset 0 0 0 2px #b98244,inset 0 0 0 3px #fff0b5,0 3px #794932;
+}
+#title #start span{margin-left:auto;font:var(--peso-destaque) 1.45rem/1 var(--sans)}
+#title #start:disabled{filter:grayscale(.8);opacity:.7;cursor:default}
+#title #save-summary{
+ text-align:center;color:#efd7a6;font-size:.91rem;padding:1px 3px 2px;overflow-wrap:anywhere;
+}
+#title #new-title{
+ --symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23b98d55' d='M1 3h12v10H1zM3 1h12v10H3z'/%3E%3Cpath fill='%23ffe6ab' d='M2 4h10v8H2zM4 2h10v2H4z'/%3E%3Cpath fill='%23375040' d='M6 5h2v2h2v2H8v2H6V9H4V7h2z'/%3E%3C/svg%3E");
+ border-color:var(--brass);color:#ffe1a1;
+}
+#title #secondary{
+ --symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23dfac69' d='M1 3l5-2 5 2 4-2v12l-4 2-5-2-5 2z'/%3E%3Cpath fill='%23ffdda0' d='M1 3l5-2v12l-5 2zM11 3l4-2v12l-4 2z'/%3E%3Cpath fill='%237b5636' d='M3 10h2v1H3zM5 8h2v1H5zM8 9h2v1H8z'/%3E%3Cpath stroke='%23a13729' stroke-width='1.5' d='M9 4l4 4m0-4L9 8'/%3E%3C/svg%3E");
+}
+#title button[data-panel=animation]{
+ --symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2383c4bc' d='M1 1h12v11H1z'/%3E%3Cpath fill='%23223440' d='M2 2h10v9H2z'/%3E%3Cpath fill='%23e5b873' d='M4 4h11v11H4z'/%3E%3Cpath fill='%2336293e' d='M5 5h9v9H5z'/%3E%3Cpath fill='%23ffe9b6' d='M8 6v7l5-3.5z'/%3E%3C/svg%3E");
+}
+#title :is(#secondary,button[data-panel=animation],#new-title):after{
+ content:"";width:7px;height:7px;border:solid #e5c78d;border-width:2px 2px 0 0;
+ transform:rotate(45deg);margin-left:auto;margin-right:4px;flex:none;
+}
+#title .title-actions :is([data-panel=controls],[data-panel=system]){
+ grid-column:auto;justify-content:center;padding:6px;gap:7px;font-size:1rem;
+ background:var(--grain),linear-gradient(#30403e,#243030);border-color:#637469;color:#ffedcd;
+}
+#title button[data-panel=controls]{
+ --symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2391bbaa' d='M2 4h12v2h1v7h-3v-2H4v2H1V6h1z'/%3E%3Cpath stroke='%23223737' stroke-width='1.5' d='M3 8h5M5.5 5.5v5'/%3E%3Cpath fill='%23704439' d='M10 8h2v2h-2zM12 6h2v2h-2z'/%3E%3C/svg%3E");
+}
+#title button[data-panel=system]{
+ --symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2391bbaa' d='M1 6h3l4-4v12l-4-4H1z'/%3E%3Cpath fill='none' stroke='%23ebd499' d='M10 5l2 2v2l-2 2m2-8 3 3v4l-3 3'/%3E%3C/svg%3E");
+}
+#title .title-actions .language-choice{
+ padding:8px 3px 0 10px;min-height:46px;border-top:1px solid #a888595e;
+ color:#dfcda8;font-size:.94rem;gap:8px;
+}
+#title .language-choice select{
+ min-height:38px;min-width:9rem;padding:6px 10px;
+ background:#171b22;color:#ffebbf;border-color:#93734f;cursor:pointer;font-size:1rem;
+}
+#title .title-actions button:hover:enabled{border-color:#ffe299;filter:brightness(1.08)}
+#title .title-actions :is(button,select):focus-visible{outline:2px solid #8ce9dc;outline-offset:2px}
+#title .title-actions button:active:enabled{transform:translateY(1px);box-shadow:inset 0 2px 4px #20111966}
+@media(max-width:450px){
+ #title .title-actions{width:calc(100% + 5vw);margin-inline:-2.5vw;padding:11px;gap:7px}
+ #title #start{font-size:1.15rem;padding-inline:10px;gap:8px}
+ #title .title-actions :is([data-panel=controls],[data-panel=system]){
+   gap:5px;padding:3px 5px;text-align:center;line-height:1.18;
+ }
+ #title .title-actions :is([data-panel=controls],[data-panel=system]):before{width:20px;height:20px}
+}
+@media(max-width:370px){
+ #title .title-actions{padding:10px;gap:6px}
+ #title .title-actions button{padding-inline:8px;gap:7px;font-size:1rem}
+ #title #start{font-size:1.04rem;padding-inline:8px;gap:6px}
+ #title #start span{font-size:1.1rem}
+ #title .title-actions button:before{width:19px;height:19px}
+ #title .title-actions :is([data-panel=controls],[data-panel=system]){gap:5px;font-size:.94rem}
+}
+@media(max-height:670px) and (min-width:701px){
+ #title .title-actions{padding:10px;gap:6px}
+ #title .title-actions button{min-height:36px;padding-block:4px}
+ #title #start{min-height:44px}
 }

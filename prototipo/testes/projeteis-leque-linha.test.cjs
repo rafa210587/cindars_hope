@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const test=require('node:test'),assert=require('node:assert/strict');
 const av=require('../aventura.js'),state=require('../estado.js');
 const line='skill_ranged_line_piercer',fan='skill_ranged_multishot_fan',wood='item_ammo_arrow_wood';
@@ -8,7 +9,7 @@ function scenario(ability,points,{wall,locked,ids,origin,longSight=0}={}){
   const a=s.adv;a.world=713;a.heading='right';a.right='weapon_bow_basic';a.durability[a.right]=80;
   a.slots[0]=ability;a.ranks.ranged_long_sight=longSight;s.bag[wood]=10;
   const enemies=points.map(([dx,dy],i)=>({id:ids?.[i]||'e'+i,type:'enemy_cave_bat',hp:200,maxHp:200,
-    x:s.x+dx/3072,y:s.y+dy/2048,next:100,phase:1}));
+    x:s.x+dx/caveWidth,y:s.y+dy/caveHeight,next:100,phase:1}));
   const rows=Array(64).fill('.'.repeat(96));
   if(wall)for(let i=0;i<rows.length;i++)rows[i]=rows[i].slice(0,wall)+'#'+rows[i].slice(wall+1);
   a.visited['1-1']={depth:1,enemies,nodes:[],sites:[],trap:false,terrain:{mine:{cell:16,rows,encounter:{}},formations:[]}};

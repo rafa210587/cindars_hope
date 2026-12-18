@@ -1,4 +1,5 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const ateImpacto=require('./ate-impacto.cjs');
 const test=require('node:test');
 const assert=require('node:assert/strict');
@@ -25,7 +26,7 @@ test('Mira Longa acrescenta meio tile por ponto tanto à ficha quanto ao disparo
     const s=game(),e=enemy(s),a=s.adv;
     a.right='weapon_bow_basic';a.durability[a.right]=80;
     a.ranks.ranged_long_sight=rank;s.bag.item_ammo_arrow_wood=3;
-    const expected=192+rank*16;e.x=s.x+(expected+offset)/3072;
+    const expected=192+rank*16;e.x=s.x+(expected+offset)/caveWidth;
     assert.equal(sheet(s).reach,expected);assert.equal(av.weaponTargetInReach(s,e.id),offset<0);
     ateImpacto(s,'av:light');assert.equal(e.hp<200,offset<0);assert.equal(s.bag.item_ammo_arrow_wood,2);
   }
@@ -39,7 +40,7 @@ test('ficha, seleção e golpes usam o mesmo limite nas oito direções',()=>{
       const s=game(),e=enemy(s);s.adv.right=id;s.adv.durability[id]=80;s.bag.item_ammo_arrow_wood=4;
       const flight=/^weapon_(bow|crossbow|wand|staff)_/.test(id);
       const distance=32*tiles+(flight?0:4)+offset,angle=dir*Math.PI/4;
-      e.x=s.x+Math.cos(angle)*distance/3072;e.y=s.y+Math.sin(angle)*distance/2048;
+      e.x=s.x+Math.cos(angle)*distance/caveWidth;e.y=s.y+Math.sin(angle)*distance/caveHeight;
       const label=[id,action,dir,offset].join(' ');
       assert.equal(sheet(s).reach,32*tiles,label);
       assert.equal(av.weaponTargetInReach(s,e.id),offset<=0,label);
@@ -50,7 +51,7 @@ test('ficha, seleção e golpes usam o mesmo limite nas oito direções',()=>{
   }
 });
 function enemy(s){
-  const e={id:'bat',type:'enemy_cave_bat',hp:200,maxHp:200,x:s.x+20/3072,y:s.y,phase:1,next:0};
+  const e={id:'bat',type:'enemy_cave_bat',hp:200,maxHp:200,x:s.x+20/caveWidth,y:s.y,phase:1,next:0};
   s.adv.visited['1-1'].enemies=[e];s.adv.target=e.id;return e;
 }
 test('cada arma cobra o vigor e o intervalo projetados e aplica o dano no último golpe íntegro',()=>{

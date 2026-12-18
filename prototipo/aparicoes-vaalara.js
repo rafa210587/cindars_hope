@@ -1,6 +1,6 @@
 // Bustos espectrais. Coordenadas no plano vertical do personagem, chão 2:1.
 // Paletas e atributos dos retratos em Vaalara / Deuses. A lâmina, os braços,
-// o cabelo e os halos são animados separadamente em uma grade de 112 x 84.
+// o cabelo e os mantos são animados separadamente em uma grade de 112 x 84.
 (()=>{
 'use strict';
 const gods={
@@ -14,6 +14,8 @@ const gods={
 };
 // contorno, tecido, dobra, luz, brilho, cabelo, mecha, pele, sombra da pele
 const inks={
+ Merithus:'2e1724 702331 bd463b f49053 fff1b5 42202e 953f2d ffcc97 b96a45',
+ Finan:'252036 245046 498463 f7bc47 fff5ad 693e2d c57c3b e69b65 955037',
  Selen:'0b152d 10294d 21508a 77ccf4 e8feff 101128 263f6e f4e1d5 aa8d98',
  Senya:'310f29 821939 dc3a21 ff882a fff7ac 771329 f95322 ffe0ac b95642',
  Alihana:'223451 4b7891 91bacc e5faff ffffc9 b0cfe8 f7ffff ffe6cf bb8780',
@@ -55,16 +57,30 @@ function sprite(name,t){
    }
  }
  const steel=['Kanthor','Kaand','Thoren'].includes(name),wild=name==='Telisandra',fire=name==='Senya';
- const flow=sin(t*PI),twist=sin(2*PI*t),strike=cap((t-.22)*5),sides=[-1,1];
- // Discos lunares, eclipse e coroa de folhas.
- const moon=name==='Nyx'||name==='Alihana'||fire||steel;
- if(moon){
-   const mx=fire||name==='Nyx'?0:-9;
-   oval(3,mx,18,18);oval(name==='Nyx'?0:fire||name==='Kaand'?2:4,mx,18,17);
-   if(name==='Alihana'){
-     b.globalCompositeOperation='destination-out';oval(0,mx+6,15,14);b.globalCompositeOperation='source-over';
+ const flow=sin(t*PI),twist=sin(2*PI*t),strike=cap((t-.17)*5.4)**2*(1-.38*cap((t-.48)*3)),sides=[-1,1];
+ // Símbolos dos retratos. A luz acompanha o movimento dos ombros.
+ function crescent(x,y,r,side){
+   for(let i=-r;i<=r;i++){
+     const k=i/r,w=round(r*Math.sqrt(1-k*k));
+     const edge=round((1-k*k)*r*.48)+1;
+     const left=x+side*w-(side>0?edge:0);
+     dot(3,left,y+i,edge,1);dot(4,left+(side>0?edge-1:0),y+i);
    }
-   if(name==='Nyx')for(let j=0;j<9;j++)dot(4,-9+2*j,4+round((j-4)**2/5));
+ }
+ if(name==='Alihana')crescent(-21,14,12,-1);
+ if(name==='Nyx'){
+   // Asas de corvo dobram sobre o manto.
+   for(const s of sides)for(let i=0;i<6;i++){
+     const x=s*(44-i*4),y=39-i*4-(8+i*2)*flow;
+     poly(0,9*s,41,x,y,x+s*4,y-8,x+s*6,y+5,s*21,47+i);
+     poly(i%2?1:2,15*s,39,x,y,x+3*s,y-4,x+4*s,y+2);
+     dot(3,x,y,2,1);
+   }
+ }
+ if(steel)for(const s of sides){
+   const x=s*18;
+   poly(0,x,32,x+s*4,21,x+s*12,29,x+s*17,46,x+s*9,42);
+   poly(2,x,31,x+s*4,23,x+s*8,31,x+s*13,41,x+s*6,39);
  }
  if(wild||name==='Thandra'){
    for(const s of sides)for(let i=0;i<3;i++){
@@ -150,13 +166,15 @@ function sprite(name,t){
    oval(8,u+2,v+2,3);dot(7,u,v,5,4);dot(4,u,v,3,1);
  }
  if(name==='Kaand'||name==='Thoren'){
-   const y=10+strike*(name==='Kaand'?17:32);
+   const y=10+strike*(name==='Kaand'?21:34);
    arm(1,26,25+strike*19);arm(-1,-28,49);
    line(0,16,55,38,y,5);line(3,17,55,39,y,2);
    if(name==='Kaand'){
      for(const s of sides){
        poly(0,39,y,39+s*9,y-7,39+s*13,y-9,39+s*14,y+7,39+s*8,y+5);
        poly(2,39,y,39+s*12,y-7,39+s*13,y+6,39+s*8,y+4);
+       poly(3,39+s*6,y,39+s*12,y-6,39+s*12,y+5);
+       dot(4,39+s*11,y-2,1,4);
        line(3,39+s*13,y-8,39+s*14,y+6,2);line(4,39+s*14,y+4,39+s*11,y+6);
      }
    }else{
@@ -168,19 +186,19 @@ function sprite(name,t){
  }else if(name==='Selen'){
    // Selen Nilvanur, laúde-lança e os três astros do vitral.
    for(const s of [-1,0,1]){
-     oval(s?3:'#f2644a',s*24,7,6);
-     if(s)oval(0,s*24+s*2,6,5);
+     if(s)crescent(s*24,9+round(twist*s*3),6,s);
+     else poly('#f2644a',0,1,4,5,0,9,-4,5);
    }
    arm(1,22,35);
    line(0,-18,69,36,12,5);line(3,-17,69,37,12,3);
    poly(3,29,16,42,2,38,18);line(4,34,17,42,2);
    poly(2,-16,69,5,31,1,58);line(4,-16,69,5,31);line(3,5,31,24,25,2);
-   for(let i=0;i<6;i++)line(i%2?4:3,6+i*3,32-i,4+i*3,52-i*3);
+   for(let i=0;i<6;i++)line(i%2?4:3,6+i*3,32-i,4+i*3+twist*2,52-i*3);
    arm(-1,-4+10*flow,42+twist*4);
  }else if(name==='Kanthor'){
    arm(-1,-28,43);arm(1,21,43);
    poly(3,-27,47,-48,17,-43,20,-25,44);line(4,-48,17,-26,45);line(4,-33,47,-22,39,2);
-   const x=34-8*strike;
+   const x=34-13*strike;
    for(const s of sides){
      poly(0,x,29,x+s*15,34,x+s*12,55,x,66);
      poly(2,x,31,x+s*13,35,x+s*10,54,x,64);
@@ -200,27 +218,45 @@ function sprite(name,t){
  }else if(name==='Thandra'||wild){
    arm(-1,-23,42);arm(1,23,37-flow*4);
    if(wild)for(const s of sides){
-     const x=s*31;poly(0,x-9,34,x-4,40,x+5,40,x+10,34,x+8,50,x,59,x-8,50);
+     const x=s*(28+7*strike);poly(0,x-9,34,x-4,40,x+5,40,x+10,34,x+8,50,x,59,x-8,50);
      for(const k of sides){line(4,x+k*2,47,x+k*5,45);line(2,x+k*5,52,x,56);}
    }else{
-     oval(3,25,28,6);oval(4,25,27,4);
+     for(let k=0;k<5;k++){
+       const a=k*2*PI/5+twist*.5,px=25+cos(a)*(3+5*flow),py=27+sin(a)*(3+5*flow);
+       poly(3,25,28,px-2,py,px,py-3,px+2,py,px,py+3);
+     }
+     oval(4,25,27,3);
      for(let j=0;j<6;j++){const a=j*PI/3+t*3;dot(4,25+10*cos(a),28+10*sin(a),2);}
    }
  }else{
    for(const s of sides){
-     const x=s*32,y=40-16*flow;
+     const x=s*(23+10*flow),y=40-16*flow+s*twist*5;
      arm(s,x,y);
-     if(fire&&s===1){
+     if(fire){
        line(4,x+2,y+2,x+2,y-7,2);poly(3,x-4,y-10,x+8,y-10,x+4,y-5,x,y-5);
        dot(4,x-4,y-10,13,1);
-       for(let i=0;i<5;i++)line(i%2?4:3,x+i*2-2,y-11,x+i*2-4+twist*3,y-13-abs(sin(t*10+i))*8,2);
+       if(s===1)for(let i=0;i<5;i++)line(i%2?4:3,x+i*2-2,y-11,x+i*2-4+twist*3,y-13-abs(sin(t*10+i))*8,2);
      }else{
-       const r=name==='Alihana'?20:13;
-       for(let i=-r;i<=r;i++){
-         const u=x+s*(3+round(Math.sqrt(r*r-i*i)*.64));
-         dot(3,u,y+i,3,2);dot(4,u,y+i);
+       if(name==='Finan'){
+         const u=x+s*4,v=y-8;
+         poly(3,u-6,v,u,v-7,u+6,v,u,v+7);
+         dot(1,u-2,v-2,4,4);line(4,u-5,v,u,v-6);
+       }else if(name==='Merithus'){
+         for(let j=0;j<4;j++){
+           const v=y+j*4;
+           poly(2,x,v,x+s*15,v-13,x+s*10,v-2,x,v+4);
+           line(4,x,v,x+s*15,v-13);
+         }
+       }else if(name==='Alihana'){
+         crescent(x+3*s,y-1,12+round(flow*3),s);
+         poly(3,x-2,y+1,x+1,y+7,x+2,y+1);
+       }else{
+         for(let j=0;j<4;j++){
+           const v=y+8+j*5,u=x+s*(j*3+twist*2);
+           poly(j%2?1:2,u,v,u+s*8,v-5,u+s*3,v+8,u,v+11);
+           dot(3,u+s*2,v+3,1,2);
+         }
        }
-       if(name==='Alihana')line(4,x+s*3,y-r,x+s*3,y+r);
      }
    }
  }
@@ -240,9 +276,70 @@ function pose(name,t){
  }
  return poses.get(key);
 }
+// Duração, instante do gesto e motivo lançado. O gesto coincide com o golpe da técnica.
+const cues={
+ P1:[885,320,'shale'],C08:[760,290,'fang'],C20:[970,335,'shale'],
+ A1:[840,325,'guard'],C23:[1010,310,'guard'],C24:[1090,340,'blade'],
+ J3:[995,315,'forge'],O10:[755,310,'hammer'],O23:[885,320,'forge'],O24:[1060,330,'hammer'],
+ L1:[710,305,'silver'],D24:[1070,420,'silver'],A3:[895,330,'prism'],
+ L3:[705,295,'quill'],N7:[1060,335,'raven'],D18:[940,420,'raven'],S11:[735,290,'quill'],
+ L4:[1030,330,'lyre'],M18:[1010,325,'cinder'],senya_rupture:[895,260,'cinder'],
+ M15:[965,315,'lily'],S21:[1030,340,'foam'],A5:[1100,350,'lily'],anya_echo:[925,255,'foam'],
+ J1:[920,310,'leaf'],D01:[755,420,'seed'],S08:[950,320,'leaf'],O05:[1050,340,'seed'],
+ J4:[940,310,'hunt'],S24:[1080,330,'paw']
+};
+function fragments(ctx,palette,motif,t,alpha,mirrored){
+ const dot=(i,x,y,w=1,h=w)=>{ctx.fillStyle=palette[i];ctx.fillRect(round(x),round(y),w,h)};
+ const count=motif==='raven'||motif==='quill'?10:16;
+ for(let i=0;i<count;i++){
+   const side=(i%2?1:-1)*(mirrored?-1:1);
+   const f=(t-.2-(i%5)*.066)*1.97;
+   if(f<=0||f>=1)continue;
+   ctx.globalAlpha=alpha*.92*sin(f*PI);
+   const x=side*(21+(12+i%4*6)*f),y=-60+i%4*6-25*f;
+   const px=x+side*4*sin(i+f*6),py=y-24*4*f*(1-f);
+   switch(motif){
+     case 'shale':case 'fang':case 'forge':case 'hammer':{
+       const u=motif==='hammer'||motif==='forge'?38+side*f*(10+i):x;
+       const v=-46-4*f*(1-f)*(18+i)+f*f*26;
+       dot(2,u,v,4,5);dot(3,u,v,3,3);dot(4,u,v,2,1);
+       if(motif==='fang'||motif==='forge')dot(4,u-side*2,v-3,1,3);
+       break;
+     }
+     case 'guard':case 'blade':case 'silver':case 'prism':{
+       const u=motif==='guard'?x*.68:px,v=motif==='blade'?py:y;
+       dot(3,u-1,v-2,3,6);dot(4,u,v-4,1,9);dot(4,u-2,v,5,1);
+       if(motif==='prism')dot(6,u+3,v+3,2);
+       break;
+     }
+     case 'paw':case 'hunt':{
+       if(i>7)break;
+       const u=side*(38+i),v=-88+f*39+i;
+       dot(4,u,v,3,1);dot(3,u+side*3,v-1,2);
+       if(motif==='paw'){dot(2,u-1,v+3,5,4);dot(4,u-2,v-2,1,2);}
+       break;
+     }
+     case 'raven':case 'quill':case 'leaf':case 'seed':case 'lily':case 'foam':{
+       const v=motif==='raven'||motif==='quill'?y-30+f*39:py;
+       const s=sin(i+f*9)>0?side:-side;
+       dot(2,px,v,3,4);dot(3,px+s,v-2,3,4);dot(4,px+2*s,v-3,2,2);
+       if(motif==='raven'||motif==='leaf'||motif==='lily')dot(3,px-s,v+3,2,2);
+       if(motif==='seed'||motif==='foam')dot(4,px+side*3,v+5,2);
+       if(motif==='quill')dot(1,px-s,v+3,2,4);
+       break;
+     }
+     case 'lyre':{
+       const v=y+10*sin(i+f*7);
+       dot(3,x,v,4,3);dot(4,x+3,v-6,1,7);dot(3,x+4,v-6,2,2);break;
+     }
+     case 'cinder':
+       dot(2,px,py,4,6);dot(3,px+1,py-3,3,6);dot(4,px+1,py+2,2,3);break;
+   }
+ }
+}
 function draw(ctx,id,x,y,age,height=42,rank=3){
  if(rank<2)return;
- const name=rank===3&&gods[id],life=name?910:590;
+ const name=rank===3&&gods[id],cue=name&&cues[id],life=cue?cue[0]:590;
  if(age<0||age>=life)return;
  const t=age/life,k='CDMSO'.indexOf(id[0]),ink=gods[id]?inks[gods[id]][3]:['#ffba64','#85efed','#cd99ff','#95ff89','#ff9443'][k];
  if(!ink)return;
@@ -253,32 +350,24 @@ function draw(ctx,id,x,y,age,height=42,rank=3){
  ctx.globalAlpha*=Math.min(1,t*6,(1-t)*3)*(low?.54:1);
  const alpha=ctx.globalAlpha;
  if(name){
-   const rise=low?0:round(10*(1-cap(t*4))-3*sin(t*PI));
-   const halo=ctx.createRadialGradient(0,-78,3,0,-78,64);
-   halo.addColorStop(0,ink+'75');halo.addColorStop(1,ink+'00');
-   ctx.fillStyle=halo;ctx.fillRect(-65,-142,130,128);
-   ctx.globalAlpha=alpha*.68;
-   ctx.drawImage(pose(name,t),-70,-113+rise,140,105);
-   ctx.globalAlpha=alpha;
- }
- // Os três selos orbitam no plano do chão. A escola determina o desenho da trilha.
- const count=rank===2?6:name?24:16;
- for(let i=0;i<count;i++){
-   const a=i*2.4+t*(low?0:1.6),p=(i*.37+t)%1,r=(21+16*(i%4)/3)*(1+.2*sin(t*PI));
-   const u=round(r*cos(a)*(name?1.6:1)),v=round(.48*r*sin(a)-p*(name?92:32));
-   ctx.globalAlpha=alpha*sin(p*PI);
-   ctx.fillStyle=ink;ctx.fillRect(u,v,2,2);
-   if(i%4===0){ctx.fillRect(u-2,v,6,1);ctx.fillRect(u,v-3,1,7);ctx.fillStyle='#fffbd8';ctx.fillRect(u,v,2,2);}
- }
- ctx.globalAlpha=alpha;
- for(let i=0;i<rank;i++){
-   const a=i*2*PI/rank+(low?0:t*2),r=19+(rank===2?6:14)*sin(PI*t);
-   for(let j=0;j<(rank===2?7:14);j++){
-     const b=a-j*.065,u=round(r*cos(b)),v=round(r*.48*sin(b));
-     ctx.fillStyle=j===0?'#fff9d3':ink;ctx.fillRect(u,v,j<3?3:2,j<2?3:1);
+   const [,hit,motif]=cue;
+   const phase=low ? .38 : age<hit ? .37*age/hit : .37+.63*(age-hit)/(life-hit);
+   const lift=low?0:round(12*(1-cap(t*5))-3*sin(t*PI));
+   const offset=low?0:round(({Nyx:-8,Alihana:5,Senya:4,Selen:-4,Telisandra:-3}[name]||0)*sin(phase*PI*2));
+   const glow=ctx.createRadialGradient(0,-78,3,0,-78,64);
+   glow.addColorStop(0,ink+'70');glow.addColorStop(1,ink+'00');
+   ctx.fillStyle=glow;ctx.fillRect(-65,-142,130,128);
+   ctx.globalAlpha=alpha*(.68+.1*sin(phase*PI));
+   ctx.drawImage(pose(name,phase),-70+offset,-112+lift,140,105);
+   if(!low)fragments(ctx,inks[name],motif,phase,alpha,id.startsWith('D'));
+ }else if(!low){
+   for(let i=0;i<(rank===2?6:12);i++){
+     const p=(i*.37+t)%1;
+     ctx.globalAlpha=alpha*sin(p*PI);ctx.fillStyle=ink;
+     ctx.fillRect(round((i%2?1:-1)*(11+i+3*sin(p*5+i))),round(-p*36),2,3);
    }
  }
  ctx.restore();
 }
-globalThis.AparicoesVaalara={gods,draw};
+globalThis.AparicoesVaalara={gods,draw,portrait:(name,phase)=>inks[name]&&pose(name,phase)};
 })();

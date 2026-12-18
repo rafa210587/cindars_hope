@@ -1,10 +1,11 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const fs=require('node:fs'),path=require('node:path');
 const dir=path.join(__dirname,'../evidencia/pos-correcoes/campanha-45-r20/duelos');
 function castAt(E,A,spell,distances){
   const s=E.novo(),a=s.adv;s.scene='cave';s.x=.5;s.y=.5;s.level=12;s.mana=100;a.world=713;a.clock=10;
   a.floor=1;a.run=1;a.right='weapon_staff_oak';a.durability[a.right]=80;
-  const es=distances.map((n,i)=>({id:'alvo'+i,type:'enemy_kobold_sentry',hp:500,maxHp:500,x:s.x+Math.cos(i*Math.PI/2)*n/3072,y:s.y+Math.sin(i*Math.PI/2)*n/2048,next:100,postureStun:100,phase:1}));
+  const es=distances.map((n,i)=>({id:'alvo'+i,type:'enemy_kobold_sentry',hp:500,maxHp:500,x:s.x+Math.cos(i*Math.PI/2)*n/caveWidth,y:s.y+Math.sin(i*Math.PI/2)*n/caveHeight,next:100,postureStun:100,phase:1}));
   a.visited['1-1']={depth:1,enemies:es,nodes:[],sites:[],trap:false,terrain:{mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}},formations:[]}};
   const grimoire=spell!=='skill_magic_fire_spark';
   a.target=es[0].id;a.spell=grimoire?spell:'spell_ice_nova';a.grimoire.push(a.spell);a.ranks.magic_fire_spark=1;a.slots[0]='skill_magic_fire_spark';

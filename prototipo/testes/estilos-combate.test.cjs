@@ -84,16 +84,16 @@ test('Fôlego reduz o custo real de técnicas físicas sem mudar a mana',()=>{
   near(s.energy,100-profile.energy);near(s.mana,100-profile.mana);
  }
 });
-test('a técnica escolhe uma única escala ágil apenas em espada de uma mão ou par de adagas',()=>{
+test('cada arma pesa seus próprios atributos sem trocar de escala conforme o investimento',()=>{
  const {s,p}=arena('C01',2,0,76);
  for(const [id,agile] of [['weapon_sword_steel',true],['weapon_dagger_steel',true],['weapon_sword_blackstone',false],['weapon_hammer_steel',false]]){
   p.right=id;p.durability[id]=50;p.attributes={strength:20,dexterity:40};
   const v=A.grimProfile(s,'C01',2);
   assert.equal(v.attribute,agile?'dexterity':'strength');
-  assert.equal(v.power,Math.round((8+76*.23+(agile?32:20)*.48+v.bonus)*1.25));
+  assert.equal(v.power,Math.round((8+76*.23+(id==='weapon_dagger_steel'?40:id==='weapon_sword_steel'?33:id==='weapon_sword_blackstone'?27:20)*.48+v.bonus)*1.25));
   assert.equal(A.grimProfile(s,'C24',2).attribute,'strength');
   p.attributes={strength:32,dexterity:40};
-  assert.equal(A.grimProfile(s,'C01',2).attribute,'strength');
+  assert.equal(A.grimProfile(s,'C01',2).attribute,agile?'dexterity':'strength');
   p.durability[id]=0;
   p.attributes={dexterity:40};assert.equal(A.grimProfile(s,'C01',2).attribute,'strength');
  }

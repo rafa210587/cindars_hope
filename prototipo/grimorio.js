@@ -1,6 +1,9 @@
 // O grimório usa os pontos, inventário e relógio de Aventura. Nenhum estado de jogo vive na prévia.
 (function(){
 'use strict';
+const paths=globalThis.Especializacoes||require('./especializacoes.js');
+const evo=globalThis.Evolucoes||require('./evolucoes.js');
+const specialties=paths.specialties,evolutions=evo.options;
 const data=globalThis.GrimorioDados||require('./grimorio-dados.js');
 const D=globalThis.AventuraDados||require('./aventura-dados.js');
 const codes='CDMSO', trees=['melee','ranged','magic','survival','crafting'];
@@ -35,6 +38,15 @@ function areaProfile(d,r,a){
 }
 const self=new Set('C03 C05 C08 C13 C20 C21 C23 C24 D23 M06 M15 S01 S05 S06 S10 S11 S13 S15 S16 S18 S21 S23 S24 O01 O06 O10 O15 O16 O24'.split(' '));
 const elements={M01:'fire',M05:'fire',M03:'ice',M08:'ice',M10:'lightning',M11:'poison',M18:'lightning',M23:'ice',M24:'fire',O23:'lightning'};
+// Recarga em segundos por técnica. Impedir que proteção, controle ou cura
+// longa sejam renovados a cada golpe. Os ritos têm tempos próprios no catálogo.
+const recovery={
+ C01:3,C03:7,C05:4,C06:4,C08:6,C10:6,C11:6,C13:7,C15:7,C16:7,C18:7,C20:10,C21:10,C23:12,C24:24,
+ D01:6,D03:3,D05:4,D06:5,D08:4,D10:7,D11:6,D13:6,D15:7,D16:7,D18:8,D20:10,D21:10,D23:10,D24:24,
+ M01:2,M03:5,M05:4,M06:6,M08:6,M10:6,M11:8,M13:7,M15:9,M16:7,M18:9,M20:10,M21:8,M23:10,M24:24,
+ S01:25,S03:6,S05:9,S06:10,S08:6,S10:42,S11:10,S13:12,S15:25,S16:12,S18:30,S20:10,S21:15,S23:10,S24:24,
+ O01:12,O03:4,O05:6,O06:10,O08:6,O10:14,O11:7,O13:8,O15:75,O16:9,O18:8,O20:10,O21:10,O23:10,O24:24
+};
 for(const [k,tree] of data.trees.entries())for(const node of tree.nodes){
  const i=node.id,id=key(k,i),prior=old[k][i-1];
  const storage=D.nodes[prior]?prior:'grim_'+id;
@@ -42,7 +54,7 @@ for(const [k,tree] of data.trees.entries())for(const node of tree.nodes){
  const tier=data.rows.findIndex(row=>row.includes(i));
  const cost=[6,7,8,10,12,15,21][tier];
  const d=catalog[id]={...node,id,i,k,storage,action,tier,maxRank:node.fx?3:2,name:node.label,damage:attack[k].includes(i)?1:0,
-    mana:k===2?cost+(i===24?12:0):0,energy:k===2?0:k===1?cost-2:cost,cd:id==='M06'?6:[2,3,4,6,7,10,24][tier],
+    mana:k===2?cost+(i===24?12:0):0,energy:k===2?0:k===1?cost-2:cost,cd:recovery[id]??0,
     offensiveElement:elements[id],radius:self.has(id)||i>=10?2:0};
  if(action){
    actions[action]=d;
@@ -143,6 +155,32 @@ function buy(s,id,expected){
  if(id==='O07')a.grimPack=true;
  return d.name+' · patente '+(expected+1);
 }
+function specialty(a,key,preview=false){
+ const id=a.specializations?.[key];
+ return id&&specialties[key]?.some(o=>o.id===id)&&(preview||spent(a,bySchool[key])>=15)?id:null;
+}
+function choiceBlock(s,kind,key,id){
+ const a=s.adv,options=kind==='spec'?specialties:kind==='evo'?evolutions:null;
+ if(!options||!Object.hasOwn(options,key)||id!=='none'&&!options[key].some(o=>o.id===id))return 'Escolha inválida.';
+ if(a.dead||a.festivalMatch)return 'Escolha indisponível agora.';
+ if(kind==='spec'&&spent(a,bySchool[key])<15)return 'Invista 15 pontos nesta árvore.';
+ if(kind==='evo'&&rank(a,key)!==3)return 'Requer patente III.';
+ if(s.scene==='cave'){
+   const f=a.visited?.[a.run+'-'+a.floor];
+   if(a.pendingSpell||a.chargingSkill||a.grimCasts?.length||a.grimReady>a.clock||a.rites?.summons?.hero?.until>a.clock||
+     f?.shots?.length||f?.enemies?.some(e=>e.hp>0&&!e.sealed&&(e.pending||Math.hypot((s.x-e.x)*globalThis.PisoCaverna.width,(s.y-e.y)*globalThis.PisoCaverna.height)<384)))
+     return 'Escolha fora de combate, longe de criaturas e sem invocação ativa.';
+ }
+ return '';
+}
+function choose(s,kind,key,id){
+ const reason=choiceBlock(s,kind,key,id);
+ if(reason)return reason;
+ const field=kind==='spec'?'specializations':'evolutions',map=s.adv[field]??={};
+ if(id==='none'){delete map[key];return 'Escolha removida.'}
+ map[key]=id;
+ return (kind==='spec'?specialties:evolutions)[key].find(o=>o.id===id).name+' · ativada';
+}
 function slotBlock(a,action){
  const d=actions[action];
  if(!d||!rank(a,d.id))return 'Treine esta habilidade primeiro.';
@@ -191,17 +229,18 @@ function perHit(d,p){
 }
 const restore=new Set(['S05','S13','M15','S16','S18']);
 const shield=new Set(['C03','C23','C24','M06','S10','O01','O10','O16','S24','O24']);
-const reference=(d,r,level=1,willpower=0)=>profile({level,adv:{ranks:{},attributes:{willpower}}},d,r,{
+const reference=(d,r,level=1,willpower=0,choices)=>profile({level,adv:{ranks:{},attributes:{willpower}}},d,r,{
  usable:()=>false,reinforced:()=>1,strike:()=>({damage:0}),modifier:()=>0,powerMana:()=>d.mana
-});
-function profile(s,d,r,api,ally=null){
+},null,choices);
+function profile(s,d,r,api,ally=null,choices=null,baseOnly=false){
+ if(choices)s={...s,adv:{...s.adv,specializations:choices.specializations,evolutions:choices.evolutions}};
  r=Math.min(r,d.maxRank);
  const a=s.adv,k=d.k,id=d.id,up=r>=2,level=s.level;
  if(ally){
    // A técnica equivalente do herói define o teto, incluindo a sequência inteira.
-   const p=profile(s,d,r,api);
+   const p=profile(s,d,r,api,null,null,true);
    const learned=rank(a,id);
-   const hero=learned&&learned<r?profile(s,d,learned,api):p;
+   const hero=learned&&learned<r?profile(s,d,learned,api,null,null,true):p;
    const factor=companionFactor(s,ally,api,d.school);
    const power=hero.power*factor*hero.count/p.count;
    const heal=Math.floor(hero.heal*factor);
@@ -209,13 +248,16 @@ function profile(s,d,r,api,ally=null){
  }
  const weapon=api.usable(a,a.right)?a.right:'';
  const w=D.weapons[weapon],staff=/^weapon_(wand|staff)_/.test(weapon);
- const agile=k===0&&d.damage&&w&&(weapon.startsWith('weapon_dagger_')||!w.two&&weapon.startsWith('weapon_sword_'))&&
-   (a.attributes?.dexterity||0)*D.build.finesse>(a.attributes?.strength||0);
- const attribute=agile?'dexterity':['strength','dexterity','intelligence','constitution','intelligence'][k];
- const stat=(a.attributes?.[attribute]||0)*(agile?D.build.finesse:1);
+ const primary=['strength','dexterity','intelligence','constitution','intelligence'][k];
+ const family=weapon.split('_')[1];
+ const usesWeapon=k===0&&d.damage&&!['staff','wand','bow','crossbow'].includes(family)||k===1&&family==='bow'||k===2&&staff;
+ const weights=(usesWeapon&&paths.affinity(weapon))||{[primary]:1};
+ const [attribute,secondaryAttribute]=Object.keys(weights);
+ const stat=paths.weighted(a,weights);
  const affinity=weapon==='weapon_wand_fire'&&elements[id]==='fire'||weapon==='weapon_wand_frost'&&elements[id]==='ice';
  const tool=(w?api.weaponDamage(weapon):0)*api.reinforced(a,weapon)*(affinity?1.25:1);
- const bonus=k<2?api.strike(s).damage*.46:k===2&&staff?tool*.58:k===4&&weapon.includes('hammer')?tool*.45:0;
+ const imbued=d.school==='conjuration'&&specialty(a,'conjuration',!!choices)==='blade'&&['sword','dagger','axe','spear','hammer','mace','flail'].includes(family);
+ const bonus=imbued?tool*.55:k<2?api.strike(s).damage*.46:k===2&&staff?tool*.58:k===4&&weapon.includes('hammer')?tool*.52:0;
  const base=(8+level*.23+stat*.48+bonus+(id==='M10'?rank(a,'M09'):0))*[1,1.14,1.29,1.46,1.66,1.9,2.22][d.tier]*[0,1,1.25,1.52][r];
  const raw=id==='M24'?[0,26,34,43][r]+(level*.18+stat*.34+bonus*.67)*[0,1,1.1,1.22][r]:base;
  // Armas de entrada convertem menos do poder de níveis altos. Reforços recuperam a diferença.
@@ -224,21 +266,31 @@ function profile(s,d,r,api,ally=null){
  const mastery=starter?1-Math.min(1,Math.max(0,(level-12)/40))*Math.max(0,30-2*reforco)/100:1;
  const power=Math.max(1,Math.round(raw*(k===1&&d.damage?1.22:1)*(k<=2?mastery:1)*(k===2?1+api.modifier(s,'MagicDamagePercent'):1)));
  const ward=id==='M06'&&r===1 ? .80 : 1;
- const healingStat=agile?(a.attributes?.strength||0):stat;
- const heal=Math.round(([0,22,30,41][r]+level*.18+healingStat*.27)*(1+.075*d.tier)*ward);
+ const support=shield.has(id)||restore.has(id)||id==='S21'||id==='A5';
+ const maxLife=api.limits&&support?api.limits(s).hp:100+5*(a.attributes?.constitution||0);
+ const vitality=support?Math.min(24,Math.max(0,maxLife-100)*.04+Math.min(75,a.attributes?.willpower||0)*.12):0;
+ const healingStat=a.attributes?.[primary]||0;
+ const heal=Math.round(([0,22,30,41][r]+level*.18+healingStat*.27+vitality)*(1+.075*d.tier)*ward);
  const area=areaProfile(d,r,a);
  const count=({L4:up?3:2,N3:up?5:4,A5:up?3:2,E1:r===3?2:1,M20:r===3?3:1,C20:up?3:2,D10:up?20:14,M18:up?5:3,M21:up?5:3,M24:[0,8,14,20][r],S21:up?4:3,O20:up?5:3,M11:6,D24:3,O21:3,O18:3,C18:2,C21:2})[id]||1;
  const duration=id==='A5'?(up?6:4):id==='N3'?count-1:id==='M24'?[0,4,6,8][r]:id==='M11'?5:count>1?Math.min(2.4,.38*(count-1)):0;
  const magic=k===2;
- const mana=magic?Math.max(1,api.powerMana(s,d.action,d)-(rank(a,'M02')||0)):0;
+ const mana=magic?Math.max(1,api.powerMana(s,d.action,d,rank(a,'M02')||0)):0;
  const vow=id==='C24'||id==='O24'?[0,18,24,32][r]:0;
  const baseSeconds=id==='S24'?[0,10,13,16][r]:vow?(id==='C24'?8:10)+2*(r-1):
    id==='S06'||id==='S11'?(r===3?7:up?5:3):id==='S16'?(r===3?8:up?6:4):0;
  const seconds=baseSeconds*(api.buffDuration?.(a)??1);
- const repair=Math.round(heal*(id==='O01'?1.5:1)*(1+.1*rank(a,'O09')));
+ const repair=Math.round((heal-Math.round(vitality*(1+.075*d.tier)*ward))*(id==='O01'?1.5:1)*(1+.1*rank(a,'O09')));
  const cost=d.energy-(k===4?rank(a,'O07'):0)-(k===3&&s.village?.party?.length?rank(a,'S22'):0);
  const energy=Math.max(0,Math.round(cost*(k<2?(api.staminaCost?.(a)??1):1)));
- return {rank:r,power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,...area,count,duration,attribute,weapon,bonus,energy,mana,cd:id==='M16'?[0,7,5,4][r]:d.cd};
+ const p={weights,secondaryAttribute,rank:r,power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,...area,count,duration,attribute,weapon,bonus,energy,mana,cd:id==='M16'?[0,7,5,4][r]:d.cd};
+ if(!baseOnly){
+   paths.adjust(s,d,p,specialty(a,d.school,!!choices),api);
+   evo.apply(s,d,p);
+   if(api.powerCooldown)p.cd=api.powerCooldown(s,p.cd);
+   if(api.skillEnergy)p.energy=api.skillEnergy(s,d,p.energy);
+ }
+ return p;
 }
 function block(s,d,api){
  const a=s.adv,id=d.id;
@@ -304,7 +356,8 @@ function cast(s,d,api,ally=null,foe=null){
  if(!ally){
    if(ammo)api.spendArrows(s,ammo,1);
    if(item&&--s.bag[item]===0)delete s.bag[item];
-   a.cooldowns[d.action]=a.clock+p.cd;a.grimReady=a.clock+.48;
+   a.cooldowns[d.action]=a.clock+p.cd;
+   a.grimReady=a.clock+.48;
    s.energy-=p.energy;s.mana-=p.mana;
    if(s.scene==='cave'){
      const step=steps[id]*(r>=2&&['C01','C16','D11'].includes(id)?1.2:1);
@@ -319,12 +372,16 @@ function cast(s,d,api,ally=null,foe=null){
  const aim=target||origin;
  const q={id,...(departure?{departure}:{}),from:{x:origin.x,y:origin.y},x:aim.x,y:aim.y,start:a.clock,run:a.run,floor:a.floor,
    ally:ally?.key||'',rank:r,ammo,step:0,p,target:target?.id||null,impacts:{}};
- if(!ally)api.effect(s,'grim',s,aim,{art:d.action,rank:r,areaBonus:p.areaBonus,radius:p.radius,...(departure?{departure}:{})});
+ if(!ally)api.effect(s,'grim',s,aim,{art:d.action,rank:r,evolution:p.evolution,areaBonus:p.areaBonus,radius:p.radius,...(departure?{departure}:{})});
  else api.visual(s,'grim',origin,aim,{art:d.action,ally:ally.key,rank:r,areaBonus:p.areaBonus,radius:p.radius});
  combo.cast(s,q,api);
- if(here){if(!ally)q.serial=a.riteSerial=(a.riteSerial||0)+1;rites.cast(s,q,api)}
+ if(here){if(!ally)q.serial=a.riteSerial=(a.riteSerial||0)+1;rites.cast(s,q,api);if(!ally){paths.cast(s,q,api);evo.cast(s,q,api,rites)}}
  const hp=s.hp,durability=a.durability[a.right],dot=a.dot;
  if(restore.has(id))api.healPlayer(s,p.heal*(a.linkUntil>a.clock?1.35:1),ally?'ally':'self');
+ if(id==='M15'&&p.spec==='priest'&&here&&api.healingReceived(s,p.heal,'self')>0){
+   const excess=hp+api.healingReceived(s,p.heal*(a.linkUntil>a.clock?1.35:1),'self')-api.limits(s).hp;
+   if(excess>=2){const before=a.barrier;api.grantBlessing(a,Math.floor(Math.min(excess*.5,api.limits(s).hp*.15)));if(a.barrier>before)a.grimWard={id,serial:q.serial,rank:r}}
+ }
  if(!ally&&['C24','O24','S24'].includes(id)&&here){
    q.castNo=a.grimCastNo=(a.grimCastNo||0)+1;
    const token={id,rank:r,castNo:q.castNo};
@@ -338,7 +395,7 @@ function cast(s,d,api,ally=null,foe=null){
  }
  switch(id){
  case 'S01':case 'S15':
-   a.revealUntil=a.clock+[0,9,14,20][r];
+   a.revealUntil=a.clock+[0,9,14,20][r]+(p.revealSeconds||0);
    if(r===3&&id==='S01')a.threatUntil=a.revealUntil;
    if(id==='S15'){
      a.beaconUntil=a.revealUntil;a.beaconRank=r;
@@ -368,10 +425,14 @@ function cast(s,d,api,ally=null,foe=null){
  case 'O01':case 'O06':case 'O10':
    if(a.right&&Number.isFinite(a.durability[a.right]))a.durability[a.right]=Math.min(api.durabilityMax(a,a.right),a.durability[a.right]+p.repair);break;
  case 'O05':if(s.scene==='farm')for(const b of s.village.plots.filter(b=>b.tilled&&!b.watered).slice(0,[0,3,5,8][r])){b.watered=true;credit(a,q)};break;
- case 'O15':a.efficiencyUntil=a.clock+[0,30,45,60][r];a.efficiency=[0,.15,.25,.35][r];a.grimWork={id,rank:r,ally:q.ally};break;
+ case 'O15':a.efficiencyUntil=a.clock+[0,30,45,60][r]+(p.workSeconds||0);a.efficiency=[0,.15,.25,.35][r]+(p.workBonus||0);a.grimWork={id,rank:r,ally:q.ally};break;
  case 'O24':a.grimForgeDay=s.day;if(!here){a.forge='quality';a.grimFinish=r;}else {a.vowUntil=a.clock+p.seconds;a.vowBonus=p.vow;}break;
  }
  if(r===3&&id==='M15'&&/burn|poison|toxic/.test(a.dot?.status||''))a.dot=null;
+ if(here&&!ally&&p.spec==='smith'&&a.durability[a.right]>durability){
+   a.rites.temper=a.rites.forgedUntil=a.clock+8;
+   api.healPlayer(s,Math.ceil(api.limits(s).hp*.05),'forge');
+ }
  if(s.hp>hp||a.durability[a.right]>durability||dot&&dot!==a.dot)credit(a,q);
  if(a.grimWard?.id===id&&!ally&&q.credited)a.grimWard.credited=true;
  if(here){
@@ -423,7 +484,7 @@ function impact(s,q,api,index){
  const focus=units.find(e=>e.id===q.target);
  if(focus&&['D24','M21','D18'].includes(id)&&dist(q.from,focus)<256)Object.assign(point,{x:focus.x,y:focus.y});
  const shape=id==='M08'?insideForward:id==='M23'&&p.areaBonus?insideWall:null;
- if(!q.ally&&d.damage&&index===0)api.breakByPower(s,q.from,point,d.radius||spread?radius:0,false,shape?e=>shape(q,e,api):null);
+ if(!q.ally&&d.damage&&index===0)api.breakByPower(s,q.from,point,d.radius||spread?radius:0,false,shape?e=>shape(q,e,api):null,elements[id]==='fire');
  let victims=units.filter(e=>dist(point,e)<=radius+.0001&&(id!=='M23'||!p.areaBonus||insideWall(q,e,api))&&api.sight(s,point,e)).sort((l,r)=>dist(l,point)-dist(r,point));
  if(id==='O18'&&q.rank===3&&index===p.count-1)victims=units.filter(e=>insideForward(q,e,api)&&dist(e,q.from)<=dist(point,q.from)+p.radius);
  if(['L3','N1','N2','N3','N5','C01','C11','C16','C18','D01','D03','D06','D11','D13','D16','D18','D24','M01','M03','M21','S08','O08'].includes(id))victims=victims.slice(0,1);
@@ -451,13 +512,13 @@ function impact(s,q,api,index){
  if(q.rank===3)rites.finish(s,q,api,index,units,point,victims);
  if(id==='S21'||id==='A5')rites.areaHeal(s,q,api,index);
  const bound=['S08','O08'].includes(id)?victims[0]:null;
- api.visual(s,'grimPulse',q.from,bound||point,{...(q.departure?{departure:q.departure}:{}),art:d.action,code:id,areaBonus:p.areaBonus,radius,chained:id==='M10'&&victims.length>0,ally:q.ally,rank:q.rank,step:index});
+ api.visual(s,'grimPulse',q.from,bound||point,{...(q.departure?{departure:q.departure}:{}),art:d.action,code:id,evolution:p.evolution,areaBonus:p.areaBonus,radius,chained:id==='M10'&&victims.length>0,ally:q.ally,rank:q.rank,step:index});
  const solar=combo.trigger(s,q,api,index,point,units,victims);
  let last=q.from;
  for(const e of victims){
    if(e.hp<=0)continue;
    const link=linkBonus(s,q);
-   rites.contact(s,q,api,e,index,units,point);
+   if(!q.ally)evo.contact(s,q,api,rites,e,index,units,point);
    const wet=e.wetUntil>a.clock,oil=e.pitchUntil>a.clock;
    const discharge=e.conductorUntil>a.clock&&elements[id]==='lightning';
    if(discharge){
@@ -469,6 +530,9 @@ function impact(s,q,api,index){
      }
    }
    const reaction=discharge||wet&&['M10','M18','M03','M08','O23'].includes(id)||oil&&['M01','M05','M24','O03'].includes(id);
+   const specialtyBonus=q.ally?1:paths.contact(s,q,api,rites,e,units,point,reaction);
+   rites.contact(s,q,api,e,index,units,point);
+   if(p.spec==='storm'&&wet&&['M10','M18'].includes(id)&&!q.storm){q.storm=true;refund(id,'mana',2)}
    const control=['M03','M08','M13','M23','S08','S20','O08','O11','D13'].includes(id);
    if(id==='M24'&&index===0&&!e.boss)e.distracted=a.clock+.85;
    if(['D01','P1','N3','E1'].includes(id)||id==='N2'&&e.distracted>a.clock)combo.prep(a,q,e);
@@ -501,7 +565,7 @@ function impact(s,q,api,index){
    const attenuation=spread&&repeat?Math.max(.2,(id==='M24'?.76:.60)**repeat):1;
    const bonus=link*(reaction?1.32:1)*(a.vowUntil>a.clock?1+(a.vowBonus||18)/100:1);
    const crowd=!q.ally&&victims.indexOf(e)>=3?({crafting:.55,heavy:.72})[d.school]||1:1;
-   const raw=crowd*perHit(d,p)*(id==='M05'&&q.rank===3?.82:1)*attenuation*bonus*(spark&&spark!==e ? .4 : 1);
+   const raw=specialtyBonus*crowd*perHit(d,p)*(id==='M05'&&q.rank===3?.82:1)*attenuation*bonus*(spark&&spark!==e ? .4 : 1);
    if(reaction){
      if(oil&&['M01','M05','M24','O03'].includes(id))e.pitchUntil=0;
      if(!q.ally&&rank(a,'M19')&&!(q.reacted||=[]).includes(e.id)){
@@ -541,6 +605,6 @@ function advance(s,api){
  });
  if(!a.grimCasts.length)delete a.grimCasts;
 }
-const grim={describe:book.describe,rites,schools,familySpent,duos:combo.duos,ready:combo.ready,pruneDuos:combo.prune,practice,threshold,divineRank,credit,absorb,willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
+const grim={specialties,evolutions,specialty,choiceBlock,choose,affinity:paths.affinity,weighted:paths.weighted,describe:book.describe,rites,schools,familySpent,duos:combo.duos,ready:combo.ready,pruneDuos:combo.prune,practice,threshold,divineRank,credit,absorb,willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
 globalThis.Grimorio=grim;if(typeof module!=='undefined')module.exports=grim;
 })();

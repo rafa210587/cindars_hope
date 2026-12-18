@@ -1,11 +1,12 @@
 'use strict';
+const {width:caveWidth,height:caveHeight}=require('../piso-caverna');
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),E=require('../estado');require('../aldeia');require('../mochila');
 function trial(type,step=0,world=41,restore=false){
   let s=E.novo(),a=s.adv;
   Object.assign(s,{scene:'cave',x:.5,y:.5,hp:100});
   Object.assign(a,{run:1,floor:91,clock:12,world,grace:0});
-  let e={id:'1-91-e3',type,level:91,x:.5+52/3072,y:.5,hp:180,maxHp:180,phase:1,next:12,uses:2};
+  let e={id:'1-91-e3',type,level:91,x:.5+52/caveWidth,y:.5,hp:180,maxHp:180,phase:1,next:12,uses:2};
   a.visited['1-91']={depth:91,enemies:[e],nodes:[],sites:[],trap:false,terrain:{formations:[],mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}}}};
   A.tick(s,.025);const signal={...e.pending};assert.ok(signal.id);
   if(restore){
@@ -13,7 +14,7 @@ function trial(type,step=0,world=41,restore=false){
     assert.ok(E.salvar(s,'teste',store));s=E.carregar('teste',store);a=s.adv;e=a.visited['1-91'].enemies[0];
     assert.deepEqual(e.pending,signal);
   }
-  s.y+=step/2048;
+  s.y+=step/caveHeight;
   for(let i=0;i<100&&e.pending;i++)A.tick(s,.025);
   return {signal,hp:s.hp,status:a.dot?.status||null};
 }
