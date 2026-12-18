@@ -391,8 +391,8 @@ function magic(ctx,{n,rank,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facin
    for(let j=0;j<17;j++){
      const p=(z+.42)*1.55-j%5*.052;
      if(p<0||p>1)continue;
-     const along=dist*(1-(1-p)**2),side=p*Grimorio.halfWidth('M08',along,{areaBonus})*sin(j*45),height=17+cos(j*7)*10;
-     const [u,v]=loc(along,side,height),[bx,by]=loc(along-15,side*.87,height+2);
+     const along=dist-Math.max(0,dist-14)*(1-p)**2,side=p*Grimorio.halfWidth('M08',along,{areaBonus})*sin(j*45),height=17+cos(j*7)*10;
+     const [u,v]=loc(along,side,height),[bx,by]=loc(Math.max(Math.min(12,dist),along-15),side*.87,height+2);
      line('#396899',bx,by,u,v,4);line(blue,bx,by-1,u,v-1,2);
      line('#efffff',u-4*c,v-4*s,u+5*c,v+5*s,1);
    }
@@ -654,7 +654,7 @@ function impactArt(ctx,d,ev,age,W,H){
  function gust(side,b,ink){
    ribbon(box,t=>{
      const r=reach*(n===21?1-.54*p:.45+.55*q)*(1-.26*t),w=b+side*(1-t)*1.62;
-     return [x+cos(w)*r,h+sin(w)*r*.74-(1-t)*5];
+     return [x+cos(w)*r,y-10+sin(w)*Math.min(11,r*.55)-(1-t)*2];
    },8*(1-p*p),[ink===gold?'#983728':'#265478',ink,ink===gold?light:'#d6ffff','#ffffff']);
  }
  function fissures(count,r,col){
@@ -791,7 +791,7 @@ function impactArt(ctx,d,ev,age,W,H){
  case 'D23':
    for(let j=0;j<4;j++){
      const tip=j*PI/2+4+tau*(1.36*p-.36*p*p);
-     const at=b=>[x+cos(b)*reach,y-15+sin(b)*reach*.74];
+     const at=b=>[x+cos(b)*reach,y-10+sin(b)*Math.min(11,reach*.6)];
      ribbon(box,t=>at(tip-(1-t)*1.04),6*(1-p*p),['#3d3a80','#8494e2',ice,'#f4ffff'],44);
      const [u,v]=at(tip);
      for(const side of [-1,1])line(light,u,v,u+sin(tip)*9+side*cos(tip)*5,v-cos(tip)*7+side*sin(tip)*4,2);
@@ -884,7 +884,7 @@ function impactArt(ctx,d,ev,age,W,H){
    }break;
  case 'S15':flame(ctx,x,y-32-q*26,2,Math.floor(ms/58),true);spray(x,y-43,gold,22,6);break;
  case 'S16':
-   for(const side of [-1,1])ribbon(box,t=>[x+side*16*sin(t*6+p*3),y-32*t-3],5,['#235047',side===1?green:gold,light],44);
+   for(const side of [-1,1])ribbon(box,t=>[x+side*18*sin(t*6+p*3),y-20*t-3],5,['#235047',side===1?green:gold,light],44);
    break;
  case 'S23':
    for(let i=0;i<3;i++){gust(-1,q*4+i*2.1,green);leaf(x+cos(i*2.1+q*4)*30,y-8+sin(i*2.1+q*4)*14,1);}
@@ -893,7 +893,7 @@ function impactArt(ctx,d,ev,age,W,H){
    const bloom=ease(p*3.8);
    for(const side of [-1,1]){
      for(let i=0;i<3+rank;i++){
-       const u=x+side*8,v=h+6-i*2;
+       const u=x+side*12,v=h+6-i*2;
        const size=(18+rank*5-i*1.6)*bloom;
        ribbon(box,t=>[u+side*size*(t+.18*sin(t*PI)),v-t*(9+i*7+9*lift)*bloom+5*sin(t*PI)],9-i*.5,
          ['#17464d','#349c81',i%2?green:'#8fffe0','#fffecb']);
@@ -904,13 +904,13 @@ function impactArt(ctx,d,ev,age,W,H){
    spark(light,x,y-47-9*lift,4+rank);break;
  }
  case 'O01':case 'O06':case 'O10':case 'O24':{
-   const u=x+17,v=y-6;
+   const u=x+27,v=y-6;
    if(n!==1){
      box('#343043',u-6,v-9,13,10);box(metal,u-10,v-12,21,5);
      box('#697082',u-7,v-8,15,3);box(light,u-10,v-12,20,1);
    }
-   const top=v-13-19*(1-ease(p*3))+9*ease((p-.42)*2);
-   line(wood,u+12,top-12,u,top,4);box('#504458',u-6,top-5,12,9);box(metal,u-6,top-3,11,5);
+   // O personagem já empunha o martelo. O brilho marca a batida na bigorna.
+   if(n!==1&&p<.38)box(light,u-4,v-14,9,2);
    if(n===6||n===24)flame(ctx,u,v-11,n===24?2:1,Math.floor(ms/64),false);
    if(n===10)shield(x-12,h,9,ice);
    if(n===24){
@@ -1118,6 +1118,25 @@ function siegeFlight(ctx,id,j,left,x,y,duration){
 }
 function fields(ctx,s,W,H){
  const a=s.adv;
+ const trail=a.grimDuos?.M16;
+ if(s.scene==='cave'&&trail?.until>a.clock&&trail.floor===a.floor&&trail.run===a.run&&Grimorio.ready(a,'M05')){
+   ctx.save();
+   for(let i=0;i<=18;i++){
+     const t=i/18,x=(trail.from.x*(1-t)+trail.to.x*t)*W,y=(trail.from.y*(1-t)+trail.to.y*t)*H;
+     ctx.fillStyle='#d9502a99';ctx.fillRect(x-3,y-2,7,3);
+     ctx.fillStyle='#ffce74';ctx.fillRect(x,y-3-3*sin(a.clock*8+i*3),2,2);
+   }
+   ctx.restore();
+ }
+ if(s.scene==='cave'&&a.beaconUntil>a.clock&&globalThis.PisoCaverna?.patamar){
+   const exit=a.beaconRank===3&&a.rites?.waypoint||PisoCaverna.patamar('ascent'),dx=(exit.x-s.x)*W,dy=(exit.y-s.y)*H;
+   if(Math.hypot(dx,dy)>(exit===a.rites?.waypoint?5:64)){
+     ctx.save();ctx.translate(s.x*W,s.y*H);ctx.rotate(Math.atan2(dy,dx));
+     const u=39+Math.sin(a.clock*5)*3;
+     ctx.beginPath();ctx.moveTo(u,-7);ctx.lineTo(u+12,0);ctx.lineTo(u,7);ctx.lineTo(u+3,0);ctx.closePath();
+     ctx.strokeStyle='#102621';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#baffa7';ctx.fill();ctx.restore();
+   }
+ }
  for(const q of a.grimCasts||[]){
    if(q.floor!==a.floor||q.run!==a.run||s.scene!=='cave')continue;
    const scale=W/(1536*(globalThis.PisoCaverna?.escala||2)),p=q.p,age=a.clock-q.start,x=q.x*W,y=q.y*H;

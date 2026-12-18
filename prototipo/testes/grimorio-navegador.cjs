@@ -4,6 +4,8 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
  await c('Page.navigate',{url:pathToFileURL(path.join(base,'grimorio.html')).href});
  await until('document.readyState==="complete" && typeof paint==="function"');
  await until('base.naturalWidth>0');
+ const save=capture;
+ if(process.env.PROTO_GRIMORIO==='maestria')capture=(name,...args)=>['vontade-campanha','grimorio-compra','sinergias'].includes(name)?save('maestria-'+name,...args):Promise.resolve();
  if(process.env.PROTO_GALERIA_TECNICAS){
    await viewport(1120,1000);
    await evaluate("document.documentElement.style.overflow='hidden';true");
@@ -13,7 +15,7 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
      const g=sheet.getContext('2d');g.fillStyle='#16242a';g.fillRect(0,0,1120,1000);
      g.fillStyle='#f7d9a1';g.font='bold 19px Georgia';g.textAlign='center';
      for(let k=0;k<5;k++)for(let r=1;r<=3;r++){
-       t=k;n=24;facing=0;compare(r);playing=false;age=[1440,2005,1375,1550,1620][k];paint();
+       selectSkill('CDMSO'[k]+'24');facing=0;compare(r);playing=false;age=[1440,2005,1375,1550,1620][k];paint();
        const x=9+(r-1)*368,y=200*k;
        g.fillText(Grimorio.catalog['CDMSO'[k]+'24'].name+'  ·  '+'I'.repeat(r),x+180,y+25);
        if(k===0)g.drawImage($('film'),0,0,320,166,x,y+31,360,164);
@@ -22,9 +24,37 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
      sheet.id='finais';return true;
    })()`);
    await capture('patentes-finais','png');
-   await evaluate("document.documentElement.style.overflow='';document.getElementById('finais').remove();t=0;n=3;render();compare(2);playing=false;age=1330;paint();true");
+   await evaluate("document.documentElement.style.overflow='';document.getElementById('finais').remove();selectSkill('C03');compare(2);playing=false;age=1330;paint();true");
    await viewport(1440,960);
    await capture('guarda-travessia','png');
+ }
+ if(process.env.PROTO_GRIMORIO==='nove'){
+   assert.equal(await evaluate(`(()=>{
+     let nodes=0;
+     for(let i=0;i<3;i++){
+       $('groups').children[i].click();
+       for(let j=0;j<$('nav').childElementCount;j++){
+         $('nav').children[j].click();nodes+=$('map').querySelectorAll('.nd').length;
+       }
+     }
+     $('find').value='silencio final';search();$('matches').firstChild.click();
+     if(currentSkill().id!=='N7')throw Error('busca');
+     compare(3);playing=false;age=1240;paint();
+     return nodes;
+   })()`),152);
+   await capture('nove-escolas','png');
+   await viewport(410,900);await sleep(220);
+   assert(await evaluate("document.documentElement.scrollWidth<=innerWidth"));
+   await capture('nove-escolas-mobile','png');
+   await viewport(1440,960);
+   assert(await evaluate(`(()=>{
+     for(const k of kits){
+       $('npc').value=kits.indexOf(k);companion();
+       if($('comp').querySelectorAll('button').length!==15)throw Error(k.name);
+     }
+     return kits.length===30;
+   })()`));
+   capture=(name,...args)=>save('escolas-'+name,...args);
  }
  let checked=0;
  for(let school=0;school<5;school++)checked+=await evaluate(`(()=>{
@@ -36,7 +66,7 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
    try{
      for(const d of Object.values(Grimorio.catalog)){
        if(d.k!==${school})continue;
-       t=d.k;n=d.i;
+       selectSkill(d.id);
        for(let r=1;r<=d.maxRank;r++){
          compare(r);playing=false;
          for(facing=0;facing<8;facing++)for(age of [990,1190,1340])paint();
@@ -47,10 +77,21 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
      return seen.size;
    }finally{PoderesVisuais.drawEvent=original;}
  })()`);
- assert.equal(checked,155);console.log('Efeitos compartilhados',checked);
+ assert.equal(checked,291);console.log('Efeitos compartilhados',checked);
+ await evaluate(`(()=>{
+   selectSkill('M05');compare(3);
+   if($('duos').children.length!==2||$('rank3').hidden||!$('practiceLabel').textContent.includes('100'))throw Error('M05');
+   $('duos').firstChild.click();
+   if(currentSkill().id!=='M16')throw Error('M16');
+   selectSkill('M02');
+   if(!$('rank3').hidden||!$('practice').hidden||!$('seeDuos').hidden||$('duos').children.length)throw Error('M02');
+   selectSkill('S24');
+   if(!$('practiceLabel').textContent.includes('8 usos'))throw Error('S24');
+   return true;
+ })()`);
  await evaluate(`(()=>{
    for(const id of Grimorio.willSpells){
-     const d=Grimorio.catalog[id];t=d.k;n=d.i;
+     const d=Grimorio.catalog[id];selectSkill(d.id);
      $('willPoints').value='40';compare(2);playing=false;
      if($('willPanel').hidden||previewProfile.areaBonus!==24)throw Error(id+' Vontade');
      const boosted=previewProfile.radius;
@@ -59,12 +100,12 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
      $('willToggle').click();
      if(previewProfile.radius!==boosted)throw Error(id+' restauração');
    }
-   t=2;n=5;render();compare(2);facing=0;playing=false;age=1370;sync();paint();
+   selectSkill('M05');compare(2);facing=0;playing=false;age=1370;sync();paint();
    return true;
  })()`);
  await capture('arvore-vontade','png');
  await evaluate("$('willPoints').value='0';true");
- await evaluate('t=2;n=10;render();turn(0);compare(2);playing=false;age=1240;sync();paint();true');
+ await evaluate('selectSkill("M10");turn(0);compare(2);playing=false;age=1240;sync();paint();true');
  await capture('arvore-corrente','png');
  if(process.env.PROTO_GALERIA_TECNICAS){
    await viewport(1600,810);
@@ -79,7 +120,7 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
        g.font='bold 16px Georgia';g.textAlign='center';
        let i=0;
        for(const d of Object.values(Grimorio.actions).filter(d=>d.k===${school})){
-         t=d.k;n=d.i;facing=0;compare(2);playing=false;
+         selectSkill(d.id);facing=0;compare(2);playing=false;
          age=({M10:1240,M18:1187,M21:1320,M24:1440,D10:1320,D16:1240,D05:1088,D20:1088,O23:1185,M08:1120})[d.id]||1310;
          paint();
          const x=i%5*320,y=Math.floor(i/5)*270;
@@ -94,13 +135,21 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
    await viewport(1440,960);
  }
  let total=0;
- if(!process.env.PROTO_SO_COMBATE)for(let i=0;i<5;i++)for(let r=1;r<=2;r++){
-   let frames=0;
-   for(let first=1;first<=24;first+=3)frames+=await evaluate('(()=>{playing=false;t='+i+';rank='+r+';let frames=0;for(n='+first+';n<'+(first+3)+';n++){compare(rank);playing=false;for(let dir=0;dir<8;dir++){facing=dir;for(age=0;age<duration();age+=125){paint();frames++}}}facing=1;n=24;return frames})()');
-   assert(frames>=4608);total+=frames;
-   console.log(i,r,frames);
+ if(!process.env.PROTO_SO_COMBATE){
+   const ids=await evaluate('Object.keys(Grimorio.catalog)');
+   for(let first=0;first<ids.length;first+=3)total+=await evaluate(`(()=>{
+     let frames=0;
+     for(const id of ${JSON.stringify(ids.slice(first,first+3))}){
+       selectSkill(id);
+       for(let r=1;r<=currentSkill().maxRank;r++){
+         compare(r);playing=false;
+         for(let dir=0;dir<8;dir++){facing=dir;for(age=0;age<duration();age+=125){paint();frames++}}
+       }
+     }
+     return frames;
+   })()`);
+   assert(total>=401*8*24);
  }
- if(!process.env.PROTO_SO_COMBATE)total+=await evaluate('(()=>{let frames=0;rank=3;n=24;for(t=0;t<5;t++){compare(3);playing=false;for(let dir=0;dir<8;dir++){facing=dir;for(age=0;age<duration();age+=125){paint();frames++}}}t=2;facing=1;return frames})()');
  console.log('Quadros',total);
  if(process.env.PROTO_GRIMORIO_PORTATIL){
    await c('Page.navigate',{url:pathToFileURL(path.join(base,'evidencia/grimorio-animado.html')).href});
@@ -122,7 +171,9 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
      const ctx=canvas.getContext('2d');ctx.translate(-1256,-990);
      let frames=0;
      for(const d of Object.values(Grimorio.actions).filter(d=>d.k===${k}))for(let r=1;r<=d.maxRank;r++)for(let dir=0;dir<8;dir++){
-       const {s}=setup(d.id,r,dir);
+       const {s,p}=setup(d.id,r,dir);
+       if(d.id==='P1'){p.right='weapon_hammer_iron';p.durability[p.right]=40}
+       if(['N2','N4','N7'].includes(d.id))p.rites={floor:1,run:1,buffs:{},echoes:{hero:3},summons:{},zones:[]};
        const msg=Aventura.act(s,'av:slot:0');
        if(msg!==d.name)throw Error(d.id+' '+msg);
        const seen=new Map();
@@ -145,7 +196,7 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
    })()`);
    console.log('Combate',k,count);assert(count>0);
  }
- await evaluate('(()=>{const s=Estado.novo();Aventura.preset(s,"av-cave");s.level=38;s.adv.attributes={willpower:20};s.intro=-1;s.tutorial=false;Aventura.actions(s,"skills");return Estado.salvar(s,"campanha")})()');
+ await evaluate('(()=>{const s=Estado.novo();Aventura.preset(s,"av-cave");s.level=38;s.adv.attributes={willpower:20};s.intro=-1;s.tutorial=false;Aventura.actions(s,"skills");s.adv.grimPractice={M01:40,M03:40,M08:40,M10:40,M18:40,M24:100};return Estado.salvar(s,"campanha")})()');
  await load();await click("#start");await sleep(400);await press("u","KeyU");await until('!!document.querySelector("#grimorio")');await sleep(700);
  const id=(await c("Page.getFrameTree")).frameTree.childFrames.find(f=>f.frame.url.includes("grimorio.html")).frame.id;
  const {executionContextId:contextId}=await c("Page.createIsolatedWorld",{frameId:id,worldName:"grimorio-teste"});
@@ -155,13 +206,21 @@ module.exports=async function({c,load,viewport,evaluate,click,press,capture,unti
  await inside('Array.from(document.querySelectorAll(".nd")).find(el=>+el.dataset.i===5).click()');
  assert.match(await inside('document.querySelector("#willLabel").textContent'),/20 .*12%/);
  assert(await inside('document.querySelector("#willSim").hidden'));
+ assert.match(await inside('document.querySelector("#practiceLabel").textContent'),/0\/40/);
+ assert.equal(await inside('document.querySelectorAll("#duos button").length'),2);
  await capture('vontade-campanha','png');
- for(let i of [1,2,3,6,10,17,20,22,24]){
-   await inside('Array.from(document.querySelectorAll(".nd")).find(el=>+el.dataset.i==='+i+').click()');
+ await inside('document.querySelector("#seeDuos").click()');
+ assert(await inside('document.activeElement.matches("#duos button")'));
+ await capture('sinergias','png');
+ await inside('document.querySelector("#allyMode").value="protect";document.querySelector("#allyMode").dispatchEvent(new Event("change"))');await sleep(250);
+ assert(await evaluate('Estado.carregar("campanha").adv.allyMode==="protect"'));
+ for(let i of [1,3,9,8,10,18,22,24]){
+   await inside('Array.from(document.querySelectorAll(".nd")).find(el=>el.dataset.id==="M' + String(i).padStart(2,'0') + '").click()');
    for(let j=0;j<(i===24?3:2);j++){
      const result=await inside('(()=>{const b=document.querySelector("#buy");if(b.disabled)return b.textContent;b.click();return ""})()');
      assert(!result,'Compra '+i+' '+result);await sleep(130)
    }
+   if(i===1)assert(await inside('document.querySelector("#buy").disabled && document.querySelector("#practiceLabel").textContent.includes("40/100")'));
  }
  await inside('document.querySelector("#slots button").click()');await sleep(450);
  console.log(await evaluate('Estado.carregar("campanha").adv.slots'));

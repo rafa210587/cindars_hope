@@ -190,7 +190,7 @@
     }
     plan.forge=true;return plan;
   }
-  function commitCraft(s,plan){if(plan?.forge){s.adv.forgeDay=s.day;s.adv.forge=null;delete s.adv.grimFinish;}}
+  function commitCraft(s,plan){if(plan?.forge){if(s.adv.grimFinish)grim.credit(s.adv,{id:'O24'});s.adv.forgeDay=s.day;s.adv.forge=null;delete s.adv.grimFinish;}}
   function durabilityMax(a,id){return a.weaponMax?.[id]||D.weapons[id]?.durability||100;}
   function payload(id){return (id?.includes('_living_forge_q2')?1.35:id?.includes('_living_forge_q1')?1.15:1)*(id?.endsWith('_potency')?1.08:1);}
   function chargeItem(s,base){
@@ -207,7 +207,7 @@
   const sequenciaEsquiva=a=>a.fadigaEsquiva?.ate>a.clock&&a.fadigaEsquiva.andar===a.floor&&a.fadigaEsquiva.run===a.run?a.fadigaEsquiva.acumulos:0;
   const dodgeCost=s=>{
     const sequencia=s.scene==='cave'&&!s.adv.festivalMatch?sequenciaEsquiva(s.adv):0;
-    return Math.max(1,D.mobilityStamina.roll*staminaCost(s.adv)*(retreating(s)?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)])*(1+.25*sequencia));
+    return Math.max(1,D.mobilityStamina.roll*staminaCost(s.adv)*(grim.rites.buff(s.adv,'C01')?.5:s.adv.rites?.flank>s.adv.clock?1-.1*grim.rank(s.adv,'LP1'):1)*(retreating(s)||grim.rites.buff(s.adv,'S06')?.turned?.70:1)*(1-modifier(s,'DashDodgeStaminaReductionPercent'))*(1-.10*(s.adv.ranks.melee_dodge_training||0))*(1-[0,.30,.38,.45][crisisRank(s)])*(1+.25*sequencia));
   };
   const healingSealed=s=>s.scene==='cave'&&s.adv?.floor===100&&!s.adv.festivalMatch;
   const healingBlock=s=>healingSealed(s)?trainText(
@@ -217,7 +217,14 @@
     if(healingSealed(s)&&source!=='ally'&&source!=='drain')return 0;
     return Math.round(n*(1+modifier(s,'HealingReceivedPercent'))*recoveryFactor(s.adv));
   };
-  const healPlayer=(s,n,source)=>{s.hp=Math.min(maxHP(s.adv),s.hp+healingReceived(s,n,source));};
+  const healPlayer=(s,n,source)=>{
+    const a=s.adv,before=s.hp;
+    s.hp=Math.min(maxHP(a),s.hp+healingReceived(s,n,source));
+    if(s.hp>before&&s.village?.party?.length&&grim.rites.buff(a,'S16')){
+      a.rites.shared=Math.min(20,(a.rites.shared||0)+Math.ceil((s.hp-before)*.25));
+      delete a.rites.buffs.S16;
+    }
+  };
   const wandProfiles={
     weapon_wand_simple:{spell:'arcane_projectile',mana:4,damage:10,charges:20},
     weapon_wand_fire:{spell:'spell_fireball',mana:5,damage:12,charges:15},
@@ -308,6 +315,7 @@
   }
   function wearStrike(s,offhandOnly=false){
     const a=s.adv;
+    if(grim.rites.buff(a,'O01')){delete a.rites.buffs.O01;return}
     if(offhandOnly&&!paired(a)){wearWeapon(s,a.left);return;}
     if(!weapon(s).two&&!D.weapons[a.left]?.two)wearWeapon(s,a.left,.5);
     wearWeapon(s,a.right);
@@ -443,7 +451,11 @@
       const ringFactor=status.includes('chill')?1-.5*modifier(s,'RootImmuneChillResist'):1;
       a.chillUntil=a.clock+3*recovery*(1-(a.meals?.cold?.value||0))*(a.iceResistUntil>a.clock?.5:1)*ringFactor*(1-gearResistance(a,'frost'));
     }else if(/burn|fire|poison|toxic|bleed/.test(status)){
-      if(a.antidoteUntil>a.clock&&/poison|toxic/.test(status))return;
+      if(status.includes('bleed')&&grim.rites.buff(a,'S05'))return;
+      if(a.antidoteUntil>a.clock&&/poison|toxic/.test(status)){
+        if(grim.rites.buff(a,'S13')){s.energy=Math.min(maxEnergy(a),s.energy+8);delete a.rites.buffs.S13}
+        return;
+      }
       const resist=/burn|fire/.test(status)?(a.ranks.survival_heat_temper||0)+modifier(s,'FireHeatResistFlat'):(a.ranks.survival_toxic_sense||0);
       const duration=(creature==='enemy_ember_scorpion'&&status==='status_burn'?3:4)*(status.includes('bleed')?1:1-gearResistance(a,status));
       a.dot=tactics.addDot(a.dot,{status,end:a.clock+duration*recovery*(/burn|fire/.test(status)&&a.fireResistUntil>a.clock?.5:1),next:a.clock+1,damage:Math.max(1,3-Math.floor(resist/3))},a.clock);
@@ -1197,6 +1209,7 @@
   }
   function grantBlessing(a,points){
     const spell=a.spellBarrier?.points||0;
+    if(points>a.barrier-spell)delete a.grimWard;
     a.barrier=spell+Math.max(points,a.barrier-spell);
   }
   function facingAttack(s,source){
@@ -1237,6 +1250,10 @@
         (outcome?.art==='action_draconic_elder_melee'||outcome?.art==='action_draconic_void_wyrm_tail_swipe');
       const pressure=elderStrike ? .30 : enemyAttack.elderPhase ? 1.8 : enemyAttack.boss ? .40 : .32;
       damage=Math.round(damage*(1+depth*pressure));
+    }
+    if(a.rites&&damage>0){
+      damage=grim.rites.incoming(s,grimApi,damage,element,enemyAttack);
+      if(!damage)return 0;
     }
     const protegido=!!a.spellBarrier;
     if(a.spellBarrier){
@@ -1280,12 +1297,25 @@
     damage=Math.max(1,Math.round(damage*(1+mark(s,'DamageDealtAndTakenPercent'))));
     if(guardActive(s)&&(!enemyAttack||facingAttack(s,source))){
       if(outcome)outcome.guarded=true;
+      if(enemyAttack?.type){
+        if(enemyAttack.provokedRank===3&&enemyAttack.provokedUntil>a.clock)hitPosture(a,enemyAttack,damage);
+        if(grim.rites.buff(a,'O24')){
+          delete a.rites.buffs.O24;
+          hit(s,enemyAttack,damage*.5,'burn',true,grim.catalog.O24.action);
+        }
+      }
       // A simulação do navegador pode atravessar o instante anunciado entre duas atualizações.
       const perfect=Number.isFinite(outcome?.contactAt)
         ?outcome.contactAt>=a.perfectGuardUntil-.15-1e-8&&outcome.contactAt<=a.perfectGuardUntil+1e-8
         :a.clock<=a.perfectGuardUntil;
       if(enemyAttack&&a.perfectGuardUntil!=null&&perfect){
         wearProtection(a,a.worn?.shield,.15);
+        const armor=a.worn?.armor;
+        if(armor&&a.grimWard?.id==='O10'&&a.grimWard.rank===3)setIntegrity(a,armor,integrity(a,armor)+5);
+        if(enemyAttack?.type&&grim.rites.buff(a,'C24')){
+          grim.rites.move(s,grimApi,enemyAttack,s,32);hitPosture(a,enemyAttack,incoming);
+          delete a.rites.buffs.C24;
+        }
         delete a.perfectGuardUntil;
         healPlayer(s,maxHP(a)*modifier(s,'RelicPerfectBlockHealPercent'));
         triggerRhythm(a,true);
@@ -1312,7 +1342,18 @@
       damage=Math.ceil(damage*blockFactor(s));
       if(enemyAttack&&damage<beforeBlock)wearProtection(a,a.worn?.shield,Math.min(2,.4+(beforeBlock-damage)/35));
     }
+    const steady=a.grimWard?.id==='C23'&&a.barrier>0;
     const shield=Math.min(a.barrier,damage);a.barrier-=shield;damage-=shield;
+    if(shield&&a.grimWard?.rank===3){
+      const ward=a.grimWard;
+      if(ward.id==='C03'&&enemyAttack?.type&&a.clock-ward.start<=.5)hitPosture(a,enemyAttack,shield);
+      if(ward.id==='O16'&&element==='lightning'&&a.rites)a.rites.charge=a.clock+8;
+      if(ward.id==='M06'&&a.barrier<=(a.spellBarrier?.points||0)){
+        for(const foe of grimApi.foes(s))if(dist(foe,s)*1280<70&&sight(s,s,foe))
+          hit(s,foe,shield*.65,element==='fire'?'burn':element==='ice'?'chill':null,true,grim.catalog.M06.action);
+      }
+    }
+    grim.absorb(a,shield);
     if(enemyAttack&&damage>0&&s.village?.party?.length)
       damage=(globalThis.GrupoCampanha||require('./grupo-campanha.js')).intercept(s,damage);
     if(enemyAttack&&damage>0&&(!element||element==='physical')){
@@ -1320,10 +1361,16 @@
       const absorbed=Math.min(incoming,(armor.flat||0)+(armor.resist||0)*incoming);
       wearProtection(a,a.worn?.armor,Math.min(1.5,absorbed/40));
     }
-    if(damage>=s.hp&&a.rescueUntil>a.clock){damage=Math.max(0,s.hp-1);a.rescueUntil=0;}
+    if(damage>=s.hp&&a.rescueUntil>a.clock){damage=Math.max(0,s.hp-1);a.rescueUntil=0;
+      if(a.grimRescueUse?.rank===3){
+        a.grace=a.clock+1;
+        for(const o of grimApi.foes(s))if(dist(o,s)*1280<80&&sight(s,s,o))grim.rites.move(s,grimApi,o,s,42);
+      }
+      grim.credit(a,a.grimRescueUse);}
     if(damage>0){
       if(enemyAttack)globalThis.GestosEquipados?.threat?.(a);
-      if(a.pendingSpell&&damage<=3*grim.rank(a,'M17'))passive(s,'M17');
+      if(steady&&a.pendingSpell)a.stableUntil=a.clock+1;
+      else if(a.pendingSpell&&damage<=3*grim.rank(a,'M17'))passive(s,'M17');
       else cancelSpell(s);
     }
     if(damage>=s.hp&&s.hp>0&&!a.festivalMatch){
@@ -1398,9 +1445,19 @@
     visual(s,'windup',e,s,{art:move,element:element||'physical',creature:e.type});
     return true;
   }
-  function hit(s,e,raw,status,magical=false,art='',origin=s,delay=0,ammo=null,primary=true,extraCrit=0,spellCrit=null,attackStyle='',sourcePoint=null,finisher=false) {
+  function hit(s,e,raw,status,magical=false,art='',origin=s,delay=0,ammo=null,primary=true,extraCrit=0,spellCrit=null,attackStyle='',sourcePoint=null,finisher=false,solar=false) {
     if(!e||e.hp<=0)return '';
     const a=s.adv,d=D.enemies[e.type];
+    if(attackStyle&&a.rites){
+      if(a.rites.charge>a.clock){raw*=1.25;delete a.rites.charge}
+      if(grim.rites.buff(a,'C18')){
+        delete a.rites.buffs.C18;
+        const side=grimApi.foes(s).find(o=>o!==e&&dist(o,e)*1280<48&&sight(s,s,o));
+        if(side)hit(s,side,raw*.5,null,false,grim.catalog.C18.action);
+      }
+      if(grim.rites.buff(a,'O06')){status='burn';delete a.rites.buffs.O06}
+      if(a.rites.execution?.target===e.id&&a.rites.execution.until>a.clock){raw*=1.3;delete a.rites.execution}
+    }
     const oil=a.coating;
     const oilElement=oil&&oil.weapon===a.right&&oil.until>a.clock&&art===a.right?oil.element:null;
     const oilBonus=D.oilVulnerabilities[oilElement]?.includes(e.type)?1.25:1;
@@ -1515,7 +1572,7 @@
       if(e.type!=='enemy_glacier_maw'||a.floor>=40)
         raw*=e.pending?.pressure?(early?.20:.39):early?.39:.74;
     }
-    const aimed=ranged&&e.markedUntil>a.clock&&(guardOpen(a,e)&&e.boss||longMark(a,e,sourcePoint||origin));
+    const aimed=ranged&&e.markedUntil>a.clock&&(solar||guardOpen(a,e)&&e.boss||longMark(a,e,sourcePoint||origin));
     // A guarda adicional diminui até o Abismo, onde os chefes já têm defesas
     // próprias por fase. Foco e perfuração continuam atuando na profundidade.
     if(e.boss&&e.level&&e.level<80&&!e.illusion&&!a.festivalMatch&&s.scene==='cave'){
@@ -1578,6 +1635,7 @@
     const replica=gear.runes.includes('echo')?Math.round(dealt*.25):0;
     if(consumeDeathWard(s,e,dealt+replica))return 'O filactério negou o golpe fatal e perdeu a proteção.';
     e.hp=Math.max(0,e.hp-dealt);
+    if(a.rites&&before>e.hp)grim.rites.afterHit(s,grimApi,e,before-e.hp,art);
     if(guardian&&primary&&art!=='periodic'&&art!=='companion'&&e.hp<before)lastGuardian.set(a,e.id);
     const weight=e.hp<before?(finisher?2:attackStyle===':heavy'?1:0):0;
     if(e.hp<before&&art!=='periodic')globalThis.Som?.impacto?.(didCrit?'critico':magical?'magia':'normal',delay,weight);
@@ -1720,7 +1778,9 @@
     const pose=/\batk_(\w+)/.exec(action.name||'');
     return pose?(attackLabels[pose[1]]||'golpe'):action.name||'golpe';
   }
+  const monsterSchools=(globalThis.EscolasMonstros||require('./escolas-monstros.js')).criar(grim);
   const namedMoves={
+    ...monsterSchools.moves,
     meteorLunge:{name:'Investida dos focos',kind:11,range:4,windup:1.15,recovery:1.4,cd:6,element:'physical',damage:32,heavyPower:1.5,chargeWidth:18,tipReach:30},
     wardenBash:{name:'Encontrão do Véu',kind:0,damage:30,element:'physical',range:1.5,cone:true,windup:.85,recovery:.8,cd:4,heavyPower:1.05,pushTiles:3,debuff:'status_stun'},
     wardenCleave:{...D.enemyActions.action_drow_shadow_warden_guardian_slam,name:'Maça do Véu',sweep:true},
@@ -2101,6 +2161,7 @@
       const sx=(s.x-shot.x)*caveWidth,sy=(s.y-shot.y)*caveHeight;
       const along=num(sx*shot.dx+sy*shot.dy,0,step);
       const closest={x:shot.x+shot.dx*along/caveWidth,y:shot.y+shot.dy*along/caveHeight};
+      if(s.adv.rites&&grim.rites.shot(s,grimApi,shot,Math.hypot(sx-along*shot.dx,sy-along*shot.dy)<13&&sight(s,shot,closest)))continue;
       if(!s.adv.dead&&Math.hypot(sx-along*shot.dx,sy-along*shot.dy)<13&&sight(s,shot,closest)){
         const before=s.hp;
         const outcome={};
@@ -2275,6 +2336,7 @@
   }
   function encounter(s,f,e,group){
     const a=s.adv,d=D.enemies[e.type],meteor=e.boss&&e.type==='enemy_meteor_ooze_king';
+    monsterSchools.prepare(e,a.clock);
     if(e.type==='enemy_whisper_of_veyraath'&&dist(s,e)*1280<=6*caveTilePixels&&sight(s,e,s)){
       e.whisperSeconds=(e.whisperSeconds||0)+a.step;
       if(e.whisperSeconds>=10){e.whisperSeconds-=10;hostileStatus(s,'status_fear',e.type);visual(s,'release',e,s,{art:'whisperFear',element:'arcane',creature:e.type});}
@@ -2343,6 +2405,10 @@
     if(!e.pending&&e.type==='enemy_draconic_wyrmling'&&!e.uses&&e.pack&&
        group.some(o=>o.pack===e.pack&&o.type==='enemy_drow_shadowblade'))actId='sparkBreath';
     if(!e.pending&&tactics.focusMask(e)&&!(e.chargeReady>a.clock))actId='meteorLunge';
+    if(!e.boss&&!e.pending&&(actId==='acolyteVoidBolt'||/_(melee|ranged)$/.test(actId))){
+      const school=monsterSchools.choose(e,a,dist(s,e)*1280,caveTilePixels);
+      if(school&&sight(s,e,s))actId=school;
+    }
     const attack=namedMoves[actId]||D.enemyActions[actId]||{name:'Ataque',kind:0,range:1,cd:2.6,windup:.55};
     // Um morcego pode circular como atirador, mas precisa se aproximar para morder.
     const ranged=[1,2,3,9].includes(attack.kind);
@@ -2365,6 +2431,11 @@
     if(e.pending){
       if(a.clock<e.pending.at)return '';
       const destination=e.pending,action=namedMoves[destination.id]||D.enemyActions[destination.id]||attack;e.pending=null;
+      if(monsterSchools.moves[destination.id]&&!destination.follow){
+        if(!monsterSchools.release(e,action,a.clock)){e.next=a.clock+.45;return '';}
+        visual(s,'grimPulse',e,destination,{art:action.art,code:action.code,rank:1,step:0,
+          radius:destination.radiusPx||destination.sweepPx||destination.conePx||24,enemy:true});
+      }
       if(destination.pressure){
         // Distração e atordoamento podem sincronizar golpes anunciados em momentos distintos.
         // Cancele o excesso e exija outro aviso antes da próxima tentativa.
@@ -2566,8 +2637,13 @@
           const x=(ally.x-guardSource.x)*caveWidth,y=(ally.y-guardSource.y)*caveHeight;
           const t=num((dx*x+dy*y)/(dx*dx+dy*dy||1),0,1);
           if(Math.hypot(x-t*dx,y-t*dy)<=destination.chargeWidth){
-            a.partyStunnedUntil=a.clock+2.5;
-            visual(s,'impact',e,ally,{art:'meteorLunge',element:'physical'});
+            if(a.grimWard?.id==='C23'&&a.barrier>0&&dist(s,ally)*1280<=105){
+              grim.credit(a,a.grimWard);
+              visual(s,'deflect',s,ally,{art:'meteorLunge',element:'physical'});
+            }else{
+              a.partyStunnedUntil=a.clock+2.5;
+              visual(s,'impact',e,ally,{art:'meteorLunge',element:'physical'});
+            }
           }
         }
       }
@@ -2613,6 +2689,7 @@
       const reforco=direto?Math.min(potencia*.77,Math.max(0,(62-potencia)*.40)):0;
       const impacto=potencia*.65+reforco;
       let raw=Math.max(1,impacto*phasePower+echo*.3);
+      if(monsterSchools.moves[destination.id])raw*=action.power||1;
       // Especial já em preparação num save antigo conserva o impacto anterior.
       const marked=destination.duration>=action.windup&&(!(action.groundRadius||action.targetRadius||action.landingRadius)||destination.radiusPx)&&(!action.beamWidth||destination.beamWidth)&&(!action.chargeWidth||destination.chargeWidth);
       if(action.heavyPower&&(marked||destination.sweepPx&&destination.id!=='mirrorRiposte')){
@@ -3086,7 +3163,7 @@
           if(e.markedUntil>a.clock&&grim.rank(a,'D22')){e.markedUntil+=.3*grim.rank(a,'D22');passive(s,'D22');}
           const assist=grim.assist(s,m,e,grimApi);
           // A técnica ofensiva ocupa esse ataque. Aplicar ambos dobrava o pico do turno.
-          if(assist&&grim.catalog[a.grimPair.id].damage)return assist;
+          if(assist&&grim.catalog[m.lastTechnique].damage)return assist;
           let damage=grim.basicPower(s,m,grimApi);
           if(focus){
             const {role,skill}=focus;
@@ -3148,6 +3225,13 @@
     if(!a.dead)for(const e of f.enemies){
       if(e.hp<=0||e.sealed)continue;
       const states=restorePeriodic(e);if(!states)continue;
+      if(e.fever){
+        if(a.clock>=e.fever.until)delete e.fever;
+        else if(dist(e,e.fever)*1280>4){
+          for(const id of e.fever.bleedOnly?['status_bleed']:['status_bleed','status_poison'])if(states[id])states[id].next=a.clock;
+          delete e.fever;
+        }
+      }
       for(const [id,effect] of Object.entries(states)){
         if(e.type==='enemy_cindershard_wyrm'&&id==='status_burn'){delete states[id];continue;}
         if(a.clock+1e-9<effect.next)continue;
@@ -3180,6 +3264,7 @@
     return report||consumed||'';
   }
   function arrive(s,entrance={x:.5,y:.6}){
+    if(s.adv.rites&&(s.adv.rites.run!==s.adv.run||s.adv.rites.floor!==s.adv.floor))delete s.adv.rites;
     const f=floorState(s),foes=f.enemies.filter(e=>e.hp>0&&!e.sealed);
     let discoveryXp=0;
     if(s.adv.floor>s.adv.deepestXpFloor){
@@ -3239,7 +3324,8 @@
   }
   function go(s,floor,entrance) {
     delete s.adv.reactions;
-    delete s.adv.grimCasts;delete s.adv.grimPair;
+    delete s.adv.grimCasts;delete s.adv.grimPair;delete s.adv.grimDuos;
+    if(s.adv.grimWard)delete s.adv.grimWard.duo;
     cancelSwings(s.adv);
     cancelSpell(s);
     const a=s.adv;if(a.floor!==floor&&ritualHere(s)?.outcome==='active')s.village.duel.outcome='abandoned';
@@ -3264,12 +3350,14 @@
   const trainText=(pt,en)=>globalThis.Idioma?.escolher(pt,en)||pt;
   function trainingRequirements(s,id){
     const a=s.adv,d=D.nodes[id],rank=a.ranks[id]||0,tier=treeTier(a,d.tree),cap=Math.min(d.rank||5,tier+1,5);
+    const technique=grim.actions[grim.aliases[d.action]],need=grim.threshold(technique?.id,rank);
     const check=(key,label,have,need,reason)=>({key,label,have,need,ok:have>=need,reason});
     return [
       check('level',trainText('Nível do personagem','Character level'),s.level,d.level||1,'Requer nível '+(d.level||1)),
       check('tree',trainText('Pontos investidos na árvore','Points invested in tree'),treeSpent(a,d.tree),tierSpend[d.tier-1],'Invista mais pontos nesta árvore para abrir o grau '+d.tier),
       ...(d.pre||[]).map(req=>check(req,D.nodes[req]?.name||req,a.ranks[req]||0,1,'Requer '+(D.nodes[req]?.name||req))),
       ...(rank>=cap&&rank<(d.rank||5)?[check('rankTree',trainText('Investimento para a próxima patente','Investment for the next rank'),treeSpent(a,d.tree),tierSpend[rank-1],'Patente máxima disponível')]:[]),
+      ...(need?[check('practice',trainText('Usos no grimório · ','Grimoire uses · ')+technique.name,grim.practice(a,technique.id),need,'Pratique '+technique.name+' no grimório · '+grim.practice(a,technique.id)+'/'+need)]:[]),
       check('cap',trainText('Limite de patente neste grau','Rank limit at this tier'),cap,rank+1,'Patente máxima disponível'),
       check('points',trainText('Pontos disponíveis','Available points'),a.points,1,'Requer 1 ponto de habilidade')
     ];
@@ -4052,7 +4140,7 @@
   }
   function castBlock(s,id,d) {
     const technique=grim.actions[id]?.id;
-    if(healingSealed(s)&&(d?.heal||id==='spell_heal'||id==='skill_survival_last_breath'||grim.restore.has(technique)||technique==='S21'))return healingBlock(s);
+    if(healingSealed(s)&&(d?.heal||id==='spell_heal'||id==='skill_survival_last_breath'||grim.restore.has(technique)||['S21','A5'].includes(technique)))return healingBlock(s);
     if(grim.actions[id])return grim.block(s,d,grimApi);
     if(grim.aliases[id]&&ready(s,grim.aliases[id]))return 'Em recarga.';
     if(s.adv.rootUntil>s.adv.clock&&travelsOnCast(id,d))return rootedMessage;
@@ -4285,7 +4373,7 @@
           const commonSpells=['arcane_projectile','spell_minor_heal','spell_fireball','spell_ice_spike',
             'spell_arcane_barrier','spell_flame_cone','spell_heal','spell_ice_nova',
             'spell_counterspell','spell_mirror_image','spell_haste','spell_drain_life'];
-          const magicTier=treeTier(a,'magic');
+          const magicTier=Math.max(treeTier(a,'magic'),tierSpend.filter(n=>grim.familySpent(a,2)>=n).length);
           for(const id of [...commonSpells,...divineSpells]){
             if(a.grimoire.includes(id))continue;
             const divine=divineSpells.includes(id);
@@ -4451,7 +4539,7 @@
     const offensiveSpell=d.damage>0&&(D.spells[id]||id.startsWith('skill_magic_'));
     const object=offensiveSpell&&!e&&!(d.pulses>1)&&d.shape===0?breakableInSwing(caster,reach,true):null;
     const aimPoint=d.pulses>1?cloudAim(s,id,d):atTarget?(singleArrow&&e?e:paths?.ends[0]||e||object||freeAim(s,reach)):s;
-    const castEvent=previous||effect(s,'magic',s,aimPoint,{art:id,element:d.status||'',form:d.shape,projectiles:d.projectiles||1,charge,fromDraw:!!d.maxCharge,flightSpeed,payloadFamily,radiusPx:radius*1280,reachPx:reach*1280,contacts:paths?.fan?paths.ends.slice():atTarget&&e?[{x:e.x,y:e.y}]:[]});
+    const castEvent=previous||effect(s,'magic',s,aimPoint,{art:id,rank:grim.divineRank(a,id),element:d.status||'',form:d.shape,projectiles:d.projectiles||1,charge,fromDraw:!!d.maxCharge,flightSpeed,payloadFamily,radiusPx:radius*1280,reachPx:reach*1280,contacts:paths?.fan?paths.ends.slice():atTarget&&e?[{x:e.x,y:e.y}]:[]});
     if(plan===a.pendingSpell)return d.name+(atTarget&&!e?' · sem contato':' · conjurando');
     commitConfluence(s,d,plan);
     if(offensiveSpell&&s.scene==='cave'){
@@ -4465,7 +4553,7 @@
     if(d.offensiveElement)a.lastOffensiveElement=d.offensiveElement;
     if(release)castEvent.contacts=e?[{x:e.x,y:e.y}]:[];
     const support=supportSpellOutput(id,d,plan.seedRank);
-    if(support.healing)healPlayer(s,support.healing);
+    if(support.healing){const hp=s.hp;healPlayer(s,support.healing);if(s.hp>hp)grim.credit(a,plan);}
     if(d.energy&&D.spells[id])s.energy=Math.min(maxEnergy(a),s.energy+d.energy);
     if(d.restore)s.mana=Math.min(maxMana(a),s.mana+d.restore*recoveryFactor(a));
     if(d.shield){
@@ -4519,7 +4607,9 @@
         for(const foe of targets){
           const statusRoll=rng(a.world+'|'+a.run+'|'+id+'|'+a.critRolls+'|'+foe.id)();
           const status=statusRoll<(d.statusChance??1)?element:null;
+          const hp=foe.hp;
           const message=hit(s,foe,directPower,status,true,id,s,impactDelay,ammo,true,seedCrit[offensive],spellCrit);
+          if(foe.hp<hp)grim.credit(a,plan);
           if(foe===e)firstHit=message;
         }
         return d.name+' · '+firstHit;
@@ -4643,7 +4733,7 @@
   function bindSlot(a,index,key){
     if(a.chargingSkill&&[key,a.slots[index]].includes(a.chargingSkill.id))a.chargingSkill=null;
     a.slots=a.slots.map(id=>id===key||id===grim.aliases[key]?null:id);
-    a.slots[index]=key;
+    a.slots[index]=key;grim.pruneDuos(a);
     return D.skills[key].name+' equipada no encaixe '+(index+1)+'.';
   }
   function reserveOverflow(s) {
@@ -4706,7 +4796,7 @@
     if(cmd==='equipSkill'){
       const key=id.split(':')[3],index=Number(arg);
       if(a.dead||!/^([0-3])$/.test(arg)||!key)return 'Encaixe indisponível.';
-      if(key==='empty'){if(a.chargingSkill?.id===a.slots[index])a.chargingSkill=null;a.slots[index]=null;return 'Encaixe liberado.';}
+      if(key==='empty'){if(a.chargingSkill?.id===a.slots[index])a.chargingSkill=null;a.slots[index]=null;grim.pruneDuos(a);return 'Encaixe liberado.';}
       if(grim.actions[key])return grim.slotBlock(a,key)||bindSlot(a,index,key);
       if(!D.skills[key]||!entries(D.nodes).some(([node,d])=>d.action===key&&a.ranks[node]>0))return 'Treine esta habilidade primeiro.';
       return bindSlot(a,index,key);
@@ -4793,6 +4883,11 @@
           a.fadigaEsquiva={ate:a.clock+2,andar:a.floor,run:a.run,acumulos:Math.min(2,sequenciaEsquiva(a)+1)};
         dodgeWindows.set(a,{start:a.clock,key:lunarEncounterKey(s),from,cost});
         a.rollVigorReady=a.clock+D.mobilityStamina.delay;
+        if(a.rites){
+          delete a.rites.buffs.C01;delete a.rites.flank;
+          const escape=grim.rites.buff(a,'S06');
+          if(escape){if(escape.turned)delete a.rites.buffs.S06;else if(retreating(s))escape.turned=true}
+        }
         s.energy-=cost;a.cooldowns.dodge=a.clock+dodgeRecovery(s);
         const triggered=stepTrap(s,from);
         effect(s,'dodge',from,s,{actor:'player'});return triggered?'Esquiva. '+triggered:'Esquiva.';
@@ -4844,7 +4939,7 @@
         return 'Baú aberto · '+suppliesText(coins,items)+'.';
       }
       case 'up':if(a.floor>1)return go(s,a.floor-1,caveFloor.patamar('descent'));
-      case 'surface':globalThis.Mochila?.cancelUse?.(s);delete a.grimCasts;delete a.grimPair;cancelSwings(a);cancelSpell(s);a.charge=null;a.chargingSkill=null;a.zone=null;land(s,'mine');a.target=null;return 'Você retornou à fazenda.';
+      case 'surface':globalThis.Mochila?.cancelUse?.(s);delete a.grimCasts;delete a.grimPair;delete a.grimDuos;cancelSwings(a);cancelSpell(s);a.charge=null;a.chargingSkill=null;a.zone=null;land(s,'mine');a.target=null;return 'Você retornou à fazenda.';
       case 'down':return go(s,a.floor+1,caveFloor.patamar('ascent'));
       case 'check':return go(s,Number(arg));
       case 'recover':return recover(s);
@@ -4873,7 +4968,7 @@
         if(a.respecs&&s.gold<250)return 'Ouro insuficiente.';
         if(a.respecs)s.gold-=250;a.respecs++;a.points+=Object.values(a.ranks).reduce((sum,n)=>sum+n,0);
         if(a.confluence){if(a.pendingSpell?.seedRank)cancelSpell(s);a.confluence.ledger=[];a.confluence.until=0;a.confluence.rank=0;}
-        delete s.packReservations;delete s.quickPreset;delete a.battleRhythm;if(a.lunarEncounter)a.lunarEncounter.until=0;delete a.grimPack;delete a.grimFinish;delete a.grimCasts;a.ranks={};a.variants={};a.tradeFocus=null;a.forge=null;a.slots=[null,null,null,null];a.chargingSkill=null;a.confirm=null;a.selected=null;
+        delete s.packReservations;delete s.quickPreset;delete a.battleRhythm;if(a.lunarEncounter)a.lunarEncounter.until=0;delete a.grimPack;delete a.grimFinish;delete a.grimCasts;delete a.grimDuos;delete a.rites;a.ranks={};a.variants={};a.tradeFocus=null;a.forge=null;a.slots=[null,null,null,null];a.chargingSkill=null;a.confirm=null;a.selected=null;
         s.hp=Math.min(s.hp,maxHP(a));s.energy=Math.min(s.energy,maxEnergy(a));s.mana=Math.min(s.mana,maxMana(a));
         return 'Pontos reembolsados.';
       }
@@ -5075,7 +5170,7 @@
     a.tree=tree;a.selected=id;go(s,1);return 'skills';
   }
   const spellCost=(s,id)=>D.spells[id]?{mana:powerMana(s,id,D.spells[id]),cooldown:D.spells[id].cd||1}:null;
-  const grimApi={passive,direction,usable,reinforced,weaponDamage,strike,powerMana,buffDuration,staminaCost,modifier,arrow,arrowCount,spendArrows,
+  const grimApi={caveFloor,healingReceived,passive,direction,usable,reinforced,weaponDamage,strike,powerMana,buffDuration,staminaCost,modifier,arrow,arrowCount,spendArrows,
     chargeItem,itemName,durabilityMax,limits,dodgeOnFloor,effect,visual,healPlayer,grantBlessing,recoveryFactor,
     sight,hit,hitPosture,resistStatus,reveal,moveOnFloor,breakByPower,w:caveWidth,h:caveHeight,
     distance:(p,q)=>dist(p,q)*1280,
@@ -5098,7 +5193,12 @@
     anya:['farm',255/1500,460/1000,'down']
   };
   function land(s,destination){
-    if(s.adv)delete s.adv.reactions;
+    if(s.adv)delete s.adv.rites;
+    if(s.adv){
+      delete s.adv.reactions;
+      delete s.adv.grimDuos;
+      if(s.adv.grimWard)delete s.adv.grimWard.duo;
+    }
     const [scene,x,y,facing]=arrivals[destination];
     Object.assign(s,{scene,x,y,house:null});
     const v=s.village;

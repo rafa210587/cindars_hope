@@ -2593,9 +2593,9 @@
       actors.push({x:(s.x+((fx?.x??s.x)-s.x)*slide)*W,y:(s.y+((fx?.y??s.y)-s.y)*slide)*H,pose,height:s.scene==='interior'?52:42,player:true});
       const escalaEfeitos=s.scene==='farm'||s.scene==='cave'?mapScale(s):1;
       const heroi=actors.at(-1);
-      if(s.scene==='cave'){
+      if(s.adv){
         ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
-        globalThis.CombateAnimado?.drawGuardians?.(ctx,s,t,W*escalaEfeitos,H*escalaEfeitos);
+        globalThis.CombateAnimado?.drawGuardians?.(ctx,s,t,W*escalaEfeitos,H*escalaEfeitos,heroi.height*actorScale(s));
         ctx.restore();
       }
       if(sono)heroi.depthY=Math.max(heroi.y,sono.y+46);

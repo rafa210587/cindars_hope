@@ -10,7 +10,7 @@ addEventListener('message',ev=>{
    // Começar na raiz da escola mais treinada, com preferência por Magia.
    t=points.reduce((best,row,i)=>sum(row)>sum(points[best])?i:best,t);
    n=1;
-   $('film').before($('effect'),$('buy'),$('slots'),$('report'),$('willPanel'));
+   $('film').before($('effect'),$('practice'),$('buy'),$('slots'),$('report'),$('willPanel'));
    $('effect').before($('category'));
  }
  if(first&&live.party)$('npc').value=kits.findIndex(k=>'npc_'+k.key===live.party);
@@ -70,7 +70,7 @@ function shortcutBar(id,v){
 }
 function liveControls(){
  if(!live)return;
- const id=codes[t]+String(n).padStart(2,'0'),v=live?.skills[id],slots=$('slots');
+ const id=currentSkill().id,v=live?.skills[id],slots=$('slots');
  slots.replaceChildren();
  $('buy').disabled=!v||!!v.reason;
  $('buy').textContent=v?.reason||'Carregando…';
@@ -90,43 +90,106 @@ function liveControls(){
  shortcutBar(id,v);
 }
 const icon=globalThis.IconeGrimorio;
-const {trees,rows,needs,kits,levels,gates}=data, $=id=>document.getElementById(id),codes='CDMSO';
-const ranks=()=>trees.map(()=>Array(25).fill(0)),sum=row=>row.reduce((a,b)=>a+b,0),tier=n=>rows.findIndex(r=>r.includes(n)),extra=n=>n===24?20:n===20?10:0;
-let t=2,n=24,points=ranks(),past=[];
-const total=()=>points.reduce((a,p)=>a+sum(p),0),node=i=>trees[t].nodes[i-1],label=i=>String(i).padStart(2,'0')+' '+node(i).label;
-function blockers(i){
- const r=points[t],need=needs[i],out=[];
- if(r[i]>=(i===24?3:2))out.push('Patente máxima');
- if(live&&live.balance<1)out.push('Orçamento esgotado');
- if(gates[tier(i)]>sum(r))out.push('Invista '+(gates[tier(i)]-sum(r))+' ponto(s) nesta árvore');
- if(extra(i)&&!r[extra(i)])out.push('Exige '+label(extra(i)));
- if(need.length&&!need.some(j=>r[j]))out.push('Aprenda '+need.map(label).join(' ou '));
- return out;
+const {kits,levels}=data,$=id=>document.getElementById(id);
+const trees=Grimorio.schools.map(s=>{
+ const ids=s.rows.flat(),index=id=>ids.indexOf(id)+1;
+ return {...s,ids,nodes:ids.map(id=>Grimorio.catalog[id]),rows:s.rows.map(r=>r.map(index)),
+   needs:[[],...ids.map(id=>(s.needs[id]||[]).map(index).filter(Boolean))]};
+});
+const ranks=()=>trees.map(t=>Array(t.nodes.length+1).fill(0)),sum=row=>row.reduce((a,b)=>a+b,0);
+let t=trees.findIndex(tree=>tree.ids.includes('M24')),n=trees[t].ids.indexOf('M24')+1,points=ranks(),past=[];
+let rows,gates,needs;
+const total=()=>points.reduce((a,p)=>a+sum(p),0),node=i=>trees[t].nodes[i-1],currentSkill=()=>node(n),
+ tier=i=>rows.findIndex(r=>r.includes(i)),label=i=>node(i).label;
+const extra=i=>{
+ const id=node(i).id,base=id[0];
+ if(!'DSO'.includes(base))return 0;
+ return trees[t].ids.indexOf(id.endsWith('24')?base+'20':id.endsWith('20')?base+'10':'')+1;
+};
+function selectSkill(id){
+ const school=trees.findIndex(s=>s.ids.includes(id));if(school<0)return;
+ t=school;n=trees[t].ids.indexOf(id)+1;render();
 }
+function blockers(i){
+ const d=node(i);
+ if(live)return [live.skills[d.id]?.reason].filter(Boolean);
+ // A demonstração ignora a prática, mas respeita custos e pré-requisitos reais.
+ const a={points:50-total(),ranks:{},grimPractice:{[d.id]:100}};
+ trees.forEach((s,j)=>s.nodes.forEach((v,k)=>{a.ranks[v.storage]=points[j][k+1]}));
+ return [Grimorio.check(a,d)].filter(Boolean);
+}
+$('undo').onclick=()=>{if(!past.length)return;({points,t,n}=past.pop());render()};
+$('reset').onclick=()=>{remember();points=ranks();render()};
+const groupNames=['Armas','Magia','Jornada'],groups=[...new Set(trees.map(s=>s.group))];
+function navigation(){
+ const group=trees[t].group;
+ $('groups').replaceChildren();
+ groups.forEach((g,i)=>{
+   const b=document.createElement('button');
+   b.textContent=groupNames[i];b.setAttribute('aria-pressed',g===group);
+   b.onclick=()=>{if(g!==group){t=trees.findIndex(s=>s.group===g);n=1;render();$('groups').children[i].focus({preventScroll:true})}};
+   $('groups').append(b);
+ });
+ $('nav').replaceChildren();
+ trees.forEach((tree,j)=>{
+   if(tree.group!==group)return;
+   const b=document.createElement('button'),pic=document.createElement('canvas'),d=tree.nodes.find(d=>d.ultimate)||tree.nodes[0];
+   pic.width=pic.height=22;icon(pic,d.k,d.i);
+   b.append(pic,tree.name);b.dataset.school=tree.id;b.setAttribute('aria-pressed',j===t);
+   b.classList.toggle('on',j===t);
+   b.onclick=()=>{t=j;n=1;render();$('nav').querySelector('.on').focus({preventScroll:true})};
+   $('nav').append(b);
+ });
+}
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function search(){
+ const q=fold($('find').value.trim()),results=$('matches');
+ results.replaceChildren();results.hidden=!q;if(!q)return;
+ const rows=[];
+ for(const tree of trees)for(const d of tree.nodes){
+   const pair=Grimorio.duos.filter(p=>p.from===d.id||p.to===d.id).map(p=>p.name+' '+p.desc).join(' ');
+   const title=fold(d.label),text=fold([title,d.id,d.effect,tree.name,pair,d.ultimate?'suprema':'',d.fx?'ativa':'passiva'].join(' '));
+   if(q.split(/\s+/).every(w=>text.includes(w)))rows.push({tree,d,priority:title.includes(q)?0:1});
+ }
+ if(!rows.length)results.textContent='Nenhuma técnica encontrada.';
+ for(const {tree,d} of rows.sort((a,b)=>a.priority-b.priority)){
+   const b=document.createElement('button'),tag=document.createElement('small');
+   tag.textContent=tree.name;tag.style.color=tree.color;b.append(d.label,tag);
+   b.onclick=()=>{$('find').value='';results.hidden=true;selectSkill(d.id);$('name').scrollIntoView({block:'nearest'})};
+   results.append(b);
+ }
+}
+$('find').oninput=search;$('find').onfocus=search;
+$('find').onkeydown=e=>{
+ if(e.key==='Escape'){e.stopPropagation();$('find').value='';search()}
+ if(e.key==='Enter')$('matches').querySelector('button')?.click();
+ if(e.key==='ArrowDown')$('matches').querySelector('button')?.focus();
+};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#searchBox'))$('matches').hidden=true});
 function remember(){past.push({points:points.map(r=>r.slice()),t,n})}
 function graph(){
  const r=points[t],map=$('map'),h=map.clientHeight,w=map.clientWidth,pos={};
  let html='',paths='';
  rows.forEach((row,k)=>{
- const y=(live?k+.5:6.5-k)*h/7;
+ const y=(live?k+.5:rows.length-.5-k)*h/rows.length;
  html+='<div class="tier" style="top:'+y+'px">'+gates[k]+' ✧</div>';
  row.forEach((i,j)=>{
  const x=w*((w<675?.5:.532)+(j-(row.length-1)/2)*(w<675?.2:.185));
  pos[i]=[x,y];const item=node(i);
- html+='<button aria-label="'+item.label+'" class="nd '+(item.fx?'':'pass ')+(r[i]?'owned':blockers(i).length?'':'can')+([10,20,24].includes(i)?' big':'')+(n===i?' selected':'')+'" style="left:'+x+'px;top:'+y+'px" data-i="'+i+'" aria-pressed="'+(n===i)+'"><canvas width="22" height="22"></canvas><i>'+'◆'.repeat(r[i])+'</i><span>'+item.label+'</span></button>';
+ html+='<button aria-label="'+item.label+'" class="nd '+(item.fx?'':'pass ')+(r[i]?'owned':blockers(i).length?'':'can')+((item.ultimate||item.i===10||item.i===20)?' big':'')+(n===i?' selected':'')+'" style="left:'+x+'px;top:'+y+'px" data-i="'+i+'" data-id="'+item.id+'" aria-pressed="'+(n===i)+'"><canvas width="22" height="22"></canvas><i>'+'◆'.repeat(r[i])+'</i><span>'+item.label+'</span></button>';
  });
  });
- for(let i=2;i<=24;i++)for(const j of [...needs[i],extra(i)].filter(Boolean)){
+ for(let i=1;i<=trees[t].nodes.length;i++)for(const j of [...needs[i],extra(i)].filter(Boolean)){
  const [x,y]=pos[j],[u,v]=pos[i],z=(y+v)/2;
- if(extra(i)===j&&i===20){const mid=(x+pos[17][0])/2;paths+='<path class="must '+(r[j]?'open ':'')+(i===n?'focus':'')+'" d="M'+x+' '+y+' L'+mid+' '+(y+(live?1:-1)*h/14)+' V'+(v+(live?-1:1)*h/14)+' L'+u+' '+v+'"/>';continue}
+ if(extra(i)===j&&node(i).i===20){const mid=x+36;paths+='<path class="must '+(r[j]?'open ':'')+(i===n?'focus':'')+'" d="M'+x+' '+y+' L'+mid+' '+(y+(live?1:-1)*h/14)+' V'+(v+(live?-1:1)*h/14)+' L'+u+' '+v+'"/>';continue}
  paths+='<path class="'+(r[j]&&r[i]?'learned ':'')+(r[j]?'open ':'')+(i===n?'focus ':'')+(extra(i)===j?'must':'')+'" d="M'+x+' '+y+' C'+x+' '+z+' '+u+' '+z+' '+u+' '+v+'"/>';
  }
  map.innerHTML='<svg class="lines" aria-hidden="true">'+paths+'</svg>'+html;
  map.querySelectorAll('button').forEach(b=>{
    const i=+b.dataset.i;
-   icon(b.firstChild,t,i);
+   icon(b.firstChild,node(i).k,node(i).i);
    if(live){
-     const id=codes[t]+String(i).padStart(2,'0');
+     const id=node(i).id;
      const slot=live.slots.findIndex(entry=>entry?.action&&entry.action===live.skills[id]?.action);
      if(slot>=0){
        const key=document.createElement('kbd');key.textContent=slot+1;
@@ -146,26 +209,62 @@ function graph(){
    else if(live)$('preview').scrollIntoView({block:'start'});
    else if(innerWidth<=800)$('preview').scrollIntoView({block:'nearest'})});
 }
+function mastery(id,current){
+ const box=$('practice'),pairs=$('duos'),d=Grimorio.catalog[id],link=$('seeDuos');
+ box.hidden=!d.fx;pairs.replaceChildren();
+ link.hidden=true;
+ link.onclick=null;
+ if(!d.fx)return;
+ const uses=live?.skills[id]?.practice||0;
+ const goal=Grimorio.threshold(id,current||1),cap=Grimorio.threshold(id,2);
+ const label=$('practiceLabel'),bar=$('practiceBar');
+ label.textContent=live?(current===3?'✦ Maestria III · completa':
+    'Para '+(current===2?'III':'II')+' · '+uses+'/'+goal+' usos válidos · 1 ponto'):
+    'Prática na campanha · II em '+Grimorio.threshold(id,1)+' usos · III em '+cap+' usos';
+ bar.hidden=!live||current===3;
+ if(!bar.hidden){bar.max=goal;bar.value=uses}
+ const equipped=code=>live?.slots.some(slot=>slot?.action===Grimorio.catalog[code].action);
+ for(const {from,to,name,desc} of Grimorio.duos){
+   if(from!==id&&to!==id)continue;
+   const other=Grimorio.catalog[from===id?to:from];
+   const button=document.createElement('button'),title=document.createElement('strong'),order=document.createElement('span');
+   button.type='button';
+   button.classList.toggle('paired',!!(equipped(from)&&equipped(to)));
+   title.textContent='✦ '+name+(live?(button.classList.contains('paired')?' · Equipada':' · Equipe ambas'):' · Sinergia');
+   order.textContent=Grimorio.catalog[from].name+' → '+Grimorio.catalog[to].name;
+   button.title='Ver '+other.name;
+   button.append(title,order,desc);
+   button.onclick=()=>{selectSkill(other.id);$('name').scrollIntoView({block:'nearest'})};
+   pairs.append(button);
+ }
+ const count=pairs.childElementCount;
+ if(!count)return;
+ link.hidden=false;
+ link.textContent=count===1?'✦ Ver sinergia':'✦ Ver '+count+' sinergias';
+ link.onclick=()=>{pairs.firstElementChild?.focus({preventScroll:true});pairs.scrollIntoView({block:'center'})};
+}
 function render(){
+ ({rows,gates,needs}=trees[t]);
  if(live)$('report').textContent='';
  const tree=trees[t],r=points[t],a=node(n),why=blockers(n),spent=total(),req=needs[n];
  document.body.style.setProperty('--a',tree.color);
- $('nav').innerHTML=trees.map((o,j)=>'<button class="'+(j===t?'on':'')+'"><canvas width="22" height="22"></canvas>'+o.name+'</button>').join('');
- Array.from($('nav').children).forEach((b,i)=>b.onclick=()=>{t=i;n=1;render();$('nav').children[i].focus({preventScroll:true})});
+ navigation();
  $('readout').textContent='Nv. mín. '+Math.max(1,spent*2)+'   ·   '+spent+' / 50 pontos';
  $('meter').innerHTML=trees.map((o,i)=>'<div style="width:'+sum(points[i])*2+'%;background:'+o.color+'"></div>').join('');
  $('title').textContent=tree.title;$('desc').textContent=tree.desc;
- $('spent').textContent=r.filter(Boolean).length+' / 24 aprendidas · '+sum(r)+' pontos';
+ $('spent').textContent=r.filter(Boolean).length+' / '+tree.nodes.length+' aprendidas · '+sum(r)+' pontos';
  $('undo').disabled=!past.length;
- $('nav').querySelectorAll("canvas").forEach((el,k)=>icon(el,k,[1,1,10,1,1][k]));graph();
- $('kind').textContent=codes[t]+String(n).padStart(2,'0')+'  ·  '+(a.fx?'Ativa':'Passiva')+'  ·  Camada '+(tier(n)+1);
+ graph();
+ $('kind').textContent=currentSkill().id+'  ·  '+(a.fx?'Ativa':'Passiva')+'  ·  Camada '+(tier(n)+1);
  $('name').textContent=a.label;$('film').setAttribute('aria-label','Demonstração de '+a.label);
  $('category').textContent=a.fx?'Efeito':'Quando se aplica';
 
  $('req').textContent=req.length?'Exige '+gates[tier(n)]+' ponto(s) na árvore e '+(extra(n)?label(extra(n))+' mais ':'')+(req.length>1?'uma entre ':'')+req.map(label).join(' / '):'Raiz da árvore · sem pré-requisitos';
+ if(a.ultimate&&tree.nodes.length<24)$('req').textContent+=' · 13 pontos no conjunto '+(a.k===2?'de Magia':'de Pesado e Leve');
  $('why').textContent=why.length===1&&why[0].startsWith('Aprenda')?'Aprenda o talento anterior.':why.filter(w=>!w.startsWith('Aprenda')&&!w.startsWith('Exige')).join(' · ')|| (why.length?'Pré-requisito pendente':'');
- $('buy').textContent=r[n]===2?'Patente II':r[n]?'Melhorar · 1 ponto':'Aprender · 1 ponto';$('buy').disabled=!!why.length;
+ $('buy').textContent=r[n]===(a.fx?3:2)?'Patente máxima':r[n]?'Melhorar · 1 ponto':'Aprender · 1 ponto';$('buy').disabled=!!why.length;
  $('buy').onclick=()=>{if(!blockers(n).length){remember();r[n]++;render()}};
+ mastery(currentSkill().id,r[n]);
  companion();liveControls();compare(live?r[n]+1:Math.max(1,r[n]));
 }
 const canvas=$('film'),ctx=canvas.getContext('2d'),base=new Image();base.src='arte/personagem.png';
@@ -198,16 +297,18 @@ function dummy(x,y,hit,dark=false){
 const survIDs=['','instinto_sobrevivencia','','isca_improvisada','','kit_emergencia','sinal_retirada','','isca_improvisada','','campo_seguro','','','kit_emergencia','','sinal_retirada','kit_emergencia','instinto_sobrevivencia','last_breath','','last_breath'];
 const craftIDs=['','field_patch','','bomba_improvisada','','irrigador_portatil','quick_repair','','marca_eficiencia','quick_repair','quick_repair','bomba_improvisada','quick_repair','marca_eficiencia','field_patch','marca_eficiencia','field_patch','quick_repair','quick_repair','','quick_repair'];
 function actor(x,y,a,f){
+ const {k:t,i:n,id:code}=currentSkill();
  const idx=n>19?({20:18,21:5,22:17,23:6,24:20})[n]:n;
  let id=['sword_steel','bow_steel','wand_simple','sword_iron','hammer_iron'][t];
- if(!t&&[4,6].includes(n))id='dagger_steel';if(!t&&[9,10].includes(n))id='hammer_steel';
+ if(code.startsWith("L")||!t&&[4,6].includes(n))id='dagger_steel';if(code==='P1'||!t&&[9,10].includes(n))id='hammer_steel';
  const opt={id:'weapon_'+id,dir:dirs8[facing],action:a,suit:['mail','leather','robe','leather','leather'][t],carry:'hand',inHand:true,level:0,sparkTime:age/1000};
  const phase=clamp(f)*.999;
  if(t===0&&[3,7,8,14,19,23,24].includes(n))opt.shield=true;
  if(t>=2){
  let p,spell;
  if(t===2){
- spell='arcana/'+MagiasVisuais.bookGesture(n);p={action:'arcana',dir:dirs8[facing],age:phase*800,t:phase};
+ spell=n>24&&currentSkill().fx?PoderesVisuais.pose(currentSkill().action):'arcana/'+MagiasVisuais.bookGesture(n);
+ p={action:'arcana',dir:dirs8[facing],age:phase*800,t:phase};
  }else if(t===3&&survIDs[idx]){
  const key='skill_survival_'+survIDs[idx];p=SobrevivenciaVisual.body(key,dirs8[facing],phase*SobrevivenciaVisual.moves[key].end);
  }else if(t===4&&craftIDs[idx]){
@@ -244,7 +345,7 @@ function showWill(d,p){
 }
 $('willToggle').onclick=()=>{
  withoutWill=!withoutWill;
- const d=Grimorio.catalog[codes[t]+String(n).padStart(2,'0')];
+ const d=Grimorio.catalog[currentSkill().id];
  sheet(d,rank);paint();
 };
 $('willPoints').onchange=()=>{withoutWill=false;compare(rank)};
@@ -268,8 +369,10 @@ function sheet(d,q){
    label.textContent=key;tr.append(label,amount);table.append(tr);
  }
  function note(text){const el=document.createElement('small');el.textContent=text;table.append(el)}
- $('effect').textContent=d.effect.replace(/\{([^}]+)\}( s\b)?/g,(_,list,unit)=>
-   unit&&p.seconds?fmt(p.seconds)+unit:list.split('|')[q-1]+(unit||''));
+ $('effect').textContent=d.effect.replace(/\{([^}]+)\}( s\b)?/g,(_,list,unit)=>{
+   if(d.newSkill&&d.fx)return list.split('|').slice(0,q).map((part,index)=>'I'.repeat(index+1)+' · '+part).join('\n');
+   return unit&&p.seconds?fmt(p.seconds)+unit:list.split('|')[q-1]+(unit||'');
+ });
  if(!d.fx){
    row('Passiva','Sem custo ou recarga');
    const triggered=['C19','C22','D19','D22','M17','M19','M22'].includes(id);
@@ -280,16 +383,19 @@ function sheet(d,q){
  if(materials[id])cost.push('1 '+materials[id]);
  if(d.k===1&&d.damage)cost.push('1 flecha');
  row('Custo por uso',cost.join(' + '));row('Recarga',p.cd+' s');
+ if(live&&d.school==='necromancy')row('Ecos disponíveis',(live.echoes||0)+' / 3');
+ if(EscolasCatalogo.summons.has(id))note('Uma invocação por vez. Use o mesmo atalho de novo para dar uma ordem sem gastar mana.');
  if(d.damage){
+   const damage=profile=>Math.round(EscolasCatalogo.summons.has(id)?profile.power*(id==='J4'?.49:.31):Grimorio.perHit(d,profile)*(id==='M05'&&q===3?.82:1));
    const first=['M24','D10','O20','O21'].includes(id);
-   row(first?'Dano base inicial':'Dano base por acerto',Math.round(Grimorio.perHit(d,base)));
-   if(liveProfile||level>1)row(liveProfile?'Com seu herói':'Nível '+level+' sem bônus',Math.round(Grimorio.perHit(d,p))+(first?' no primeiro acerto':' por acerto'));
+   row(first?'Dano base inicial':'Dano base por acerto',damage(base));
+   if(liveProfile||level>1)row(liveProfile?'Com seu herói':'Nível '+level+' sem bônus',damage(p)+(first?' no primeiro acerto':' por acerto'));
    if(liveProfile&&p.mastery<1)note('Equipamento atual reduz o dano em '+Math.round(100*(1-p.mastery))+'%. Use uma arma adequada de grau superior ou reforce a sua.');
    if(first)note('No mesmo alvo, cada repetição conserva '+(id==='M24'?76:60)+'% do acerto anterior, até o mínimo de 20% do inicial.');
  }else row('Dano direto','Nenhum');
  if(Grimorio.restore.has(id))row('Cura direta',p.heal+' PV');
  if(id==='S18')row('Vigor recuperado',p.heal);
- if(id==='S21')row('Cura por pulso',Math.ceil(p.heal/p.count)+' PV');
+ if(id==='S21'||id==='A5')row('Cura por pulso',Math.ceil(p.heal/p.count)+' PV');
  if(Grimorio.shield.has(id))row('Barreira',p.heal+' pontos');
  if(['O01','O06','O10'].includes(id))row('Reparo','Até '+p.repair+' de durabilidade');
  if(p.count>1)row('Sequência',p.count+' '+(id==='M24'?'meteoros':id==='S21'?'pulsos':'impactos')+' em '+fmt(p.duration)+' s');
@@ -299,25 +405,40 @@ function sheet(d,q){
    row('Escala com',scale+(d.damage&&weapon?' + '+weapon:''));
  }
  if(id==='M01'&&q>=2)row('Explosão','Até dois vizinhos a '+p.radius+' px · 40% do dano base');
- else if(['C01','C11','C16','C18','D01','D03','D06','D11','D13','D18','D24','M01','M03','M21','S08','O08'].includes(id))row('Alvo','Uma presa');
- else if(['M10','D16','O23'].includes(id))row('Alvos em cadeia',id==='M10'?4:3);
- else if(['D05','D08','D20','D21','M08'].includes(id))row('Alvos à frente',id==='D20'?5:3);
+ else if(['L3','N1','N2','N3','N5','C01','C11','C16','C18','D01','D03','D06','D11','D13','D18','D24','M01','M03','M21','S08','O08'].includes(id))row('Alvo','Uma presa');
+ else if(['M10','D16','O23'].includes(id))row('Alvos em cadeia',id==='M10'?(q===3?'5 + 1 molhado':q>1?5:4):q>1?4:3);
+ else if(['D05','D08','D20','D21','M08'].includes(id))row('Alvos à frente',id==='D20'?5:id==='D08'?2+q:3);
  else if(Grimorio.areas.has(id)){
    row(Grimorio.showers.has(id)?'Raio de dispersão':'Raio da área',fmt(p.radius/20)+' m');
    if(Grimorio.showers.has(id))row('Raio do primeiro impacto',fmt(Grimorio.firstImpactRadius/20)+' m');
    if(['M11','M13','M20'].includes(id))note('Escultura Arcana soma um bônus fixo ao raio.');
-   if(!Grimorio.willSpells.has(id))note('O raio aumenta com a patente da habilidade.');
+   if(!Grimorio.willSpells.has(id))note('A patente II amplia o raio da habilidade.');
  }
+ if(id==='D01'){
+   const prey=AventuraDados.skills.skill_ranged_marked_prey;
+   row('Dano à distância na presa','+'+fmt(100*(prey.rangedBonus+(q-1)*prey.rangedBonusPerRank))+'%');
+ }
+ if(q===3&&globalThis.AparicoesVaalara?.gods[id])row('Manifestação',AparicoesVaalara.gods[id]);
  if(Grimorio.willSpells.has(id))note('Cada 5 pontos investidos em Vontade aumentam a medida base em 3%, até 24% com 40 pontos.');
- if(d.damage&&d.k===0)note('Requer arma de corpo a corpo em boas condições.');
+ if(id==='P1')note('Requer martelo, machado ou arma corpo a corpo de duas mãos.');
+ else if(/^L[1-4]$/.test(id))note('Requer adaga ou espada de uma mão.');
+ else if(d.damage&&d.k===0)note('Requer arma de corpo a corpo em boas condições.');
+ if(['N2','N4','N7'].includes(id))note('Requer eco de Toque do Véu ou Poça de Veneno com Toque do Véu aprendido.');
+ if(q===3&&['N5','N6'].includes(id))note('Com um eco, ativa o efeito adicional da patente III.');
  if(d.damage&&d.k===1)note('Requer arco em boas condições. Uma flecha cobre toda a sequência.');
  if(['M01','M05','M24','O03'].includes(id))note('Breu aumenta o dano em 32% e é consumido.');
  if(['M03','M08','M10','M18','O23'].includes(id))note('Contra alvos molhados, +32% de dano.');
+ if(id==='N1')row('Alcance do toque',q===1?'2 m':'3 m');
+ if(id==='P1')note('Requer martelo, machado ou arma pesada.');
+ if(d.newSkill&&d.school==='light')note('Requer adaga ou espada de uma mão.');
+ if(d.damage&&['heavy','crafting'].includes(d.school))note('A partir do quarto alvo, o impacto conserva '+(d.school==='heavy'?72:55)+'% do dano.');
  if(d.damage)note('Base no nível 1 sem bônus, antes da defesa e dos críticos.');
- if(d.i===24)note('Suprema · apenas uma equipada por vez.');
+ const description=Grimorio.describe?.(id,q);
+ if(description)note(description);
+ if(d.ultimate)note('Suprema · apenas uma equipada por vez.');
 }
 function compare(q){
- const d=Grimorio.catalog[codes[t]+String(n).padStart(2,'0')];
+ const d=Grimorio.catalog[currentSkill().id];
  withoutWill=false;
  rank=Math.min(q,d.maxRank);
  $('rank3').hidden=d.maxRank<3;
@@ -353,7 +474,7 @@ function previewEffects(d,from,aim,targets){
  const origin=point(from),goal=point(aim);
  const emit=(kind,ms,start,end,details)=>{
    if(ms<0||ms>1150)return;
-   const ev={kind,areaBonus:p.areaBonus,scene:'cave',art:d.action,rank,...start,tx:end.x,ty:end.y,...details};
+   const ev={kind,study:true,areaBonus:p.areaBonus,scene:'cave',art:d.action,rank,...start,tx:end.x,ty:end.y,...details};
    PoderesVisuais.drawEvent(ctx,ev,ms,W,H);
  };
  const chain=d.id==='M10'||d.id==='O23'||d.id==='D16';
@@ -385,9 +506,9 @@ function previewEffects(d,from,aim,targets){
  ctx.restore();
 }
 function paint(){
- const up=rank>=2,d=Grimorio.catalog[codes[t]+String(n).padStart(2,'0')];
+ const up=rank>=2,d=currentSkill(),t=d.k,n=d.i;
  let time=age/1000,f=clamp((time-.28)/1.18),z=time-1.15,pulse=sin(f*PI),fade=clamp((time-.49)*4)*clamp((duration()/1000-.09-time)*3);
- const passive=!node(n).fx,ink=trees[t].color,blue='#82e6ff',green='#75efae',gold='#ffcb6e',fire='#ff7026',violet='#c4a1ff',acid='#baff49';
+ const passive=!d.fx,ink=trees.find(s=>s.id===d.school).color,blue='#82e6ff',green='#75efae',gold='#ffcb6e',fire='#ff7026',violet='#c4a1ff',acid='#baff49';
  ctx.imageSmoothingEnabled=false;stage(time);if(!base.naturalWidth)return;
  const a=facing*PI/4,c=cos(a),s=sin(a),self=passive||Grimorio.self.has(d.id);
  const chain=d.id==='M10'||d.id==='O23'||d.id==='D16';
@@ -397,12 +518,15 @@ function paint(){
  const multi=t===2&&[10,18,24].includes(n)||t===1&&[5,8,20,21].includes(n)||t===4&&[20,23].includes(n);
  const targets=chain?[[dist-24,0],[dist+23,-62],[dist+70,0],[dist+23,62]]
    .slice(0,d.id==='M10'?4:3).map(([u,v])=>loc(u,v)):self&&d.damage?[loc(52,-30),loc(-52,30)]:t===0&&n===11?[loc(87,(c*s>0?-1:1)*60)]:t===1&&n===20?[-2,-1,0,1,2].map(j=>loc(dist-23*Math.abs(j),j*40)):multi?(t===1&&[8,21].includes(n)?[loc(66,-18),loc(109),loc(153,18)]:[loc(dist-26,-47),[x,y],loc(dist-24,47)]):[[x,y]];
- const show=(d.damage||(!self&&!(t===4&&[5,21].includes(n))&&!(t===3&&[11,15,16,24].includes(n))&&!(t===2&&[14,16,23].includes(n))));
+ const show=!EscolasCatalogo.summons.has(d.id)&&(d.damage||(!self&&!(t===4&&[5,21].includes(n))&&!(t===3&&[11,15,16,24].includes(n))&&!(t===2&&[14,16,23].includes(n))));
  if(passive){ if(t===3){let cc=({12:blue,14:fire,17:acid,7:gold,4:fire})[n]||green;for(let j=0;j<5;j++){let [u,v]=loc(43+j*12,j%2?12:-12);oval(cc+'77',u,v,12,6);spark(cc,u,v-8*sin(time*5+j),2)}}}
- const action=t===0?([3,7,8,14,19,23,24].includes(n)?'guard':[9,10,13,16].includes(n)?'heavy':n===12?'dodge':'light'):t===1?(n===1||passive?'aim':'shot'):t===3&&[7,11,19].includes(n)?'dodge':t===3&&n===4?'guard':t===4&&n===2?'draw':'idle';
+ const action=t===0?([3,7,8,14,19,23,24].includes(n)||d.id==='L1'?'guard':[9,10,13,16].includes(n)||d.id==='P1'?'heavy':n===12?'dodge':'light'):t===1?(n===1||passive?'aim':'shot'):t===3&&[7,11,19].includes(n)?'dodge':t===3&&n===4?'guard':t===4&&n===2?'draw':'idle';
  let hand;
  const drawHero=()=>{oval('#08141599',hx,hy,21,6);hand=actor(hx,hy,action,f)};
- if(d.id==='C24'){
+ if(!passive&&rank>=2){
+   globalThis.AparicoesVaalara?.draw(ctx,d.id,hx,hy,age-1150+PoderesVisuais.windMs(d),Math.min(48,(hy-3)*.36),rank);
+ }
+ if(d.id==='C24'&&rank<3){
    ctx.save();ctx.scale(1.25,1.25);
    GrimorioEfeitos.guardianBehind(ctx,hx/1.25,hy/1.25,age-1150,rank);
    ctx.restore();
@@ -418,6 +542,7 @@ function paint(){
  if(t===4&&[1,6,10].includes(n)){let [u,v]=loc(42);entities.push([v,()=>{box('#282730',u-14,v-17,28,18);box('#757481',u-11,v-16,22,15);box('#c2b699',u-20,v-23,40,8);blast(u,v-21,z*2,gold)}])}
  entities.sort((a,b)=>a[0]-b[0]).forEach(e=>e[1]());
  if(!passive){
+   globalThis.EscolasEfeitos?.preview?.(ctx,d.id,hx,hy,z,rank);
    previewEffects(d,[hx,hy],chain?targets[0]:self?[hx,hy]:[x,y],d.id==='M16'?[loc(0)]:targets);
    return;
  }
@@ -427,10 +552,10 @@ function paint(){
  const shield=(x,y,c)=>{halo(c,x,y,42);arc(c,x-15,y,38,-1.36,1.36,5);arc('#fbffeb',x-15,y,35,-1.15,1.15,2)};
 
  const barrier=(u,v,col)=>{ctx.save();ctx.translate(u,v);ctx.rotate(Math.atan2(s*.61,c));shield(0,0,col);ctx.restore()};
- GrimorioEfeitos.flourish(ctx,t,tier(n),rank,hx,hy,z);
+ GrimorioEfeitos.flourish(ctx,t,d.tier,rank,hx,hy,z);
  if(up)GrimorioEfeitos.mastery(ctx,t,n,hx,hy,z,a,true);
  ctx.save();ctx.globalAlpha=fade;
- const idx=[2,4,7,9,12,14,17,19].indexOf(n),cap=n===22?["Guarda partilhada","Marca estendida","Mana recuperada","Kit poupado","Material recuperado"][t]:[
+ const idx=[2,4,7,9,12,14,17,19].indexOf(n),cap=n>24?d.label:n===22?["Guarda partilhada","Marca estendida","Mana recuperada","Kit poupado","Material recuperado"][t]:[
  ['Vigor poupado','Retomada rápida','Postura firme','Quebra extra','Vigor recuperado','Bloqueio firme','Ritmo pronto','Sem recuo'],
  ['Mira estável','Preparo rápido','Carga mantida','Vigor poupado','Marca na névoa','Penetração','Precisão','Vigor recuperado'],
  ['Custo reduzido','Pausa de mana','Preparo rápido','Custo estável','Passagem livre','Molhado','Concentração','Reação térmica'],
@@ -450,16 +575,29 @@ function paint(){
 }
 function companion(){
  const k=kits[+$('npc').value],level=live?.levels[k.key]||1;
- $('comp').innerHTML='<h3>'+k.role+' · Nível '+(live?.levels[k.key]||1)+'</h3><p class="tiny">'+k.combo+'</p><p class="tiny">O parceiro aprende e melhora sozinho. Cada patente passiva reforça o ataque básico e a afinidade da própria árvore. Potência bruta de 80% a 88% da sua em ações equivalentes.</p><div class="kit">'+k.ids.map((id,j)=>{
- const i=codes.indexOf(id[0]),a=trees[i].nodes[+id.slice(1)-1];
+ $('mode').hidden=!live;
+ if(live)$('allyMode').value=live.allyMode||'pair';
+ $('allyMode').onchange=()=>send({allyMode:$('allyMode').value});
+ $('comp').innerHTML='<h3>'+k.role+' · Nível '+(live?.levels[k.key]||1)+'</h3><p class="tiny">'+k.combo+'</p><p class="tiny">'+(k.rule||'')+'</p><p class="tiny">O parceiro aprende e melhora sozinho. Cada patente passiva reforça o ataque básico e a afinidade da própria árvore. Potência bruta de 80% a 88% da sua em ações equivalentes.</p><div class="kit">'+k.ids.map((id,j)=>{
+ const a=Grimorio.catalog[id],i=trees.findIndex(s=>s.id===a.school);
  const r=Grimorio.kitRank(level,j);
  const status=live?['N'+levels[j],'I · II no N'+data.upgradeLevels[j],'II · Máx.'][r]:'I no N'+levels[j]+' · II no N'+data.upgradeLevels[j];
- return '<button data-id="'+id+'"><b>'+status+'</b><span style="color:'+trees[i].color+'">'+id+'</span>'+(a.fx?'◆ ':'◇ ')+a.label+'</button>'}).join('')+'</div><p class="tiny muted">Sequência fixa por nível. Clique para localizar a habilidade do herói. O companheiro não gasta seus pontos.</p>';
- $('comp').querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=b.dataset.id;t=codes.indexOf(id[0]);n=+id.slice(1);render();if(live)compare(Grimorio.kitRank(level,k.ids.indexOf(id))||1);$('map').querySelector('.selected').scrollIntoView({block:'nearest',inline:'center'})});
+ return '<button data-id="'+id+'"><b>'+status+'</b><span style="color:'+trees[i].color+'">'+id+'</span>'+(a.fx?'◆ ':'◇ ')+a.label+'</button>'}).join('')+'</div><p class="tiny muted">12 técnicas ativas e 3 passivas por companheiro. Clique para localizar a habilidade do herói. O companheiro não gasta seus pontos.</p>';
+ if(live?.allyReason&&live.party==='npc_'+k.key){
+  const detail=document.createElement('p');detail.className='tiny';
+  detail.textContent='Última decisão · '+live.allyReason;
+  $('comp').querySelector('h3').after(detail);
+ }
+ $('comp').querySelectorAll('button').forEach(b=>b.onclick=()=>{const id=b.dataset.id;selectSkill(id);if(live)compare(Grimorio.kitRank(level,k.ids.indexOf(id))||1);$('map').querySelector('.selected').scrollIntoView({block:'nearest',inline:'center'})});
 }
 $('npc').innerHTML=kits.map((k,i)=>'<option value="'+i+'">'+k.name+'</option>').join('');
 $('npc').value=kits.findIndex(k=>k.key==='pip');$('npc').onchange=companion;
 window.addEventListener('resize',graph);$('mobile').onclick=()=>$('nav').scrollIntoView();window.addEventListener("keydown",e=>{if(e.target.matches("select,input"))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();turn(facing+(e.key==="ArrowLeft"?-1:1))}});render();requestAnimationFrame(loop);
 
+// Link de demonstração. A campanha recebe a seleção do painel do jogador.
+if(window===window.parent){
+ const demo=Grimorio.catalog[new URLSearchParams(location.search).get('tecnica')];
+ if(demo?.fx){facing=0;selectSkill(demo.id);compare(3)}
+}
 send({ready:true});
 new ResizeObserver(()=>send({height:document.querySelector('main').getBoundingClientRect().height})).observe(document.querySelector('main'));

@@ -3,6 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const A=require('../aventura'),G=require('../grimorio');
 const setup=require('./grimorio-arena.cjs')(A,G);
 require('../grimorio-efeitos');
+require('../escolas-efeitos');
 const fx=globalThis.GrimorioEfeitos;
 const magic=require('../magias-visuais'),powers=require('../poderes-visuais');
 
@@ -94,7 +95,7 @@ test('Passagem de Cinza mantém brasas entre a partida e a chegada após o pulso
 
 for(const d of Object.values(G.actions).filter(d=>d.k===2)){
   test(d.id+' · conjuração, campo e pulsos nas patentes disponíveis',()=>{
-    const gesture=magic.bookGesture(d.i);
+    const gesture=d.newSkill?powers.pose(d.action).split('/')[1]:magic.bookGesture(d.i);
     assert.ok(magic.spells[gesture]);
     assert.equal(powers.pose(d.action),'arcana/'+gesture);
     const old=G.aliases[d.action];
@@ -108,6 +109,7 @@ for(const d of Object.values(G.actions).filter(d=>d.k===2)){
     }
     for(let rank=1;rank<=d.maxRank;rank++){
       const {s}=setup(d.id,rank,5),seen=new Set(),r=recorder();
+      if(['N2','N4','N7'].includes(d.id))s.adv.rites={floor:1,run:1,buffs:{},echoes:{hero:3},summons:{},zones:[]};
       assert.equal(A.act(s,'av:slot:0'),d.name);
       do{
         fx.fields(r.ctx,s,3072,2048);
@@ -115,7 +117,7 @@ for(const d of Object.values(G.actions).filter(d=>d.k===2)){
         for(const ev of A.effects(s)){
           if(ev.art!==d.action||seen.has(ev))continue;
           seen.add(ev);
-          for(const ms of [60,170,420,840])fx.draw(r.ctx,ev,ms,3072,2048);
+          for(const ms of [60,170,420,840])powers.drawEvent(r.ctx,ev,ms,3072,2048);
         }
       }while(s.adv.grimCasts&&s.adv.clock<20);
       assert.ok([...seen].some(ev=>ev.kind==='grimPulse'));

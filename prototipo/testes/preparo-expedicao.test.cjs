@@ -164,9 +164,11 @@ test('Kanthor recompensa um acerto confirmado por bloqueio preciso, sem ativar p
   assert.equal(a.battleRhythm,undefined);delete a.dot;
   function shoot(){f.shots=[{id:'alvo',x:s.x,y:s.y,dx:1,dy:0,left:100,speed:250,damage:8,element:'physical',statuses:[]}];av.tick(s,.05);}
   const guarded=s.hp;shoot();assert.equal(s.hp,guarded);assert.ok(a.battleRhythm?.charge);
-  const injured=s.hp;ateImpacto(s,'av:light');assert.equal(s.hp,injured+3);assert.equal(a.battleRhythm.charge,false);
+  // Bloqueio à esquerda, presa à direita. Errar preserva a carga do julgamento.
+  const injured=s.hp;ateImpacto(s,'av:light');assert.equal(s.hp,injured);assert.ok(a.battleRhythm.charge);
+  a.clock+=1;a.heading='right';ateImpacto(s,'av:light');assert.equal(s.hp,injured+3);assert.equal(a.battleRhythm.charge,false);
   a.clock+=1;ateImpacto(s,'av:light');assert.equal(s.hp,injured+3);
-  a.clock=a.guard+.41;av.act(s,'av:block');shoot();s.hp=av.limits(s).hp;s.energy=40;
+  a.clock=a.guard+.41;a.heading='left';av.act(s,'av:block');shoot();a.heading='right';s.hp=av.limits(s).hp;s.energy=40;
   const cost=av.stats(s).find(row=>row.id==='attackEnergy').value;
   a.clock+=1;ateImpacto(s,'av:light');assert.equal(s.energy,40-cost+10);
 });

@@ -1162,6 +1162,9 @@
   }
   const craftReviews=new WeakMap();
   let craftSerial=0;
+  function practiceWork(s){
+    if(s.adv?.efficiencyUntil>s.adv?.clock)globalThis.Grimorio?.credit(s.adv,s.adv.grimWork);
+  }
   function workEnergy(s,energy){
     return energy>0&&s.adv?.efficiencyUntil>s.adv?.clock?Math.round(100*energy*(1-Math.min(.9,s.adv.efficiency||0)))/100:energy;
   }
@@ -1210,6 +1213,7 @@
     const v=s.village,originLots=provenance.deriveCraft(s,plan,input=>liquidation(s,input));
     if(plan.station===3&&!v.archive.recipes.includes(plan.id))v.archive.recipes.push(plan.id);
     spend(s.bag,plan.ingredients);s.energy-=plan.energy;
+    if(plan.energy>0)practiceWork(s);
     if(plan.forge)globalThis.Aventura.commitCraft(s,plan);
     v.serial=(v.serial||0)+1;v.jobs.push({id:plan.id,station:plan.station,key:v.serial,originLots,qty:plan.qty,output:plan.output,ready:Date.now()+plan.duration*1000});
     return 'Pedido registrado. Recolha na estação.';
@@ -1247,11 +1251,12 @@
       if(id.startsWith('plots:')&&energy>0&&lunar.event(s.day)==='alihana'){
         energy=Math.max(1,energy-1);detail=detail.replace(/\d+ energia/,'').trim()+' · Alihana · '+energy+' vigor';
       }
-      if(energy>0&&s.adv?.efficiencyUntil>s.adv?.clock&&/^(plots|workshop|pocket):/.test(id)){
+      const efficient=energy>0&&s.adv?.efficiencyUntil>s.adv?.clock&&/^(plots|workshop|pocket):/.test(id);
+      if(efficient){
         energy=workEnergy(s,energy);
         detail=detail.replace(/\d+ energia/,'').trim()+' · '+energy+' vigor com a marca';
       }
-      opt(id,title,detail,blocked||(s.energy<energy?'Energia insuficiente.':''),()=>{s.energy-=energy;return run();});
+      opt(id,title,detail,blocked||(s.energy<energy?'Energia insuficiente.':''),()=>{s.energy-=energy;if(efficient)practiceWork(s);return run();});
       if(area==='plots')out[out.length-1].energy=energy;
     }
     const need=(cost)=>has(s.bag,cost)?'':'Falta '+fmt(cost)+'.';
@@ -2071,7 +2076,7 @@
     return null;
   }
   const api={farmDate,workshopPlan,orderCraft,rest,projectPrice,init,actions,act,info,journal,trackQuest,reviewCraft,chestStacks:chestPlan.chestStacks,reviewChest:chestPlan.reviewChest,reviewSale,stackSaleQuote,preset,preview,fishingSpot,shipmentQuote,pendingShipment:s=>Math.round(shipmentValue(s,nextShipmentBonus(s))),presets:Object.entries(scenarios).map(([id,[name]])=>[id,name]),presetArea:id=>scenarios[id]?.[1],
-    animalCycles,growingDays,shelterFor,plotEnergy:workEnergy,
+    animalCycles,growingDays,shelterFor,plotEnergy:workEnergy,practiceWork,
     plotChoice(s,index,id){
       const v=s.village,old=v.index;
       try{v.index=index;return actions(s,'plots').find(a=>a.id==='v:plots:'+id);}

@@ -56,11 +56,19 @@ for(const key of keys){
 }
 const cv=document.createElement('canvas');cv.width=1440;cv.height=900;
 const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+// Ateliê isolado. Apenas o raio, a contagem e a duração da patente I entram no desenho.
+const profiles=new Map();
+function previewProfile(def){
+  if(!profiles.has(def.id))profiles.set(def.id,Grimorio.profile({level:1,adv:{ranks:{}}},def,1,{
+    modifier:()=>0,usable:()=>false,reinforced:()=>1,strike:()=>({damage:0}),powerMana:()=>0
+  }));
+  return profiles.get(def.id);
+}
 function hero(item,t,i){
   const {skill,id}=item,def=Grimorio.actions[skill],dir=Piloto.dirs[i];
   const weapon=item.weapon||(['bow','aim','bowMark','bowReleased'].includes(id)||def?.k===1||skill?.includes('ranged')?bow:id==='unarmed'?null:id==='shovel'?'weapon_tool_shovel':sword);
   const ranged=weapon&&Piloto.profile(weapon).family==='bow';
-  const a={right:weapon,clock:0,worn:item.armored?{armor:'item_armor_heavy_steel',cape:'cape_5'}:{},left:id==='dual'?'weapon_dagger_steel':null};
+  const a={right:weapon,clock:0,worn:item.armored?{armor:'item_armor_heavy_steel',cape:'cape_5'}:{},left:id==='dual'||skill==='skill_melee_offhand_cut'?'weapon_dagger_steel':null};
   if(id==='guard'||skill?.includes('quebra_guarda'))a.worn.shield='item_shield_tower';
   const charging=id==='aim'||id==='charge',walk=['jump','walk','ride'].includes(id);
   let action=skill?PoderesVisuais.pose(skill):id;
@@ -68,7 +76,7 @@ function hero(item,t,i){
   if(['dual','shovel','unarmed','combo'].includes(id))action='sword';
   if(ranged&&action==='sword')action='bow';
   const recovery=Piloto.duration(ranged?'shot':action==='heavy'||charging?'heavy':'light',weapon||sword);
-  const tt=t%Math.max(1.50,recovery+.45),age=id==='combo'?t%(recovery+.06):charging?Math.max(0,tt-.64):tt;
+  const tt=skill?t:t%Math.max(1.50,recovery+.45),age=id==='combo'?t%(recovery+.06):charging?Math.max(0,tt-.64):tt;
   const input={tool:item.tool,dir,age,time:t,skill,world:true,walking:walk,distance:t*87.5,dead:id==='fall',deadTime:t,
     sentado:id==='sit'&&tt>.25&&tt<1.25,unarmed:id==='unarmed',outcrop:id==='outcrop',recovery};
   if(charging){action='released';if(tt<.64)input.charge={age:tt,bow:ranged};}
@@ -93,9 +101,19 @@ function hero(item,t,i){
   if(id==='sleep')PlantaCabana.repousar(g,{x:0,y:-57,dt:t*1000,k:Math.min(1,t*2,(4.5-t)*2),f:0},0,0,42,paint);
   else paint(g);
   if(skill&&!testing){
-    const ev={art:skill,x:0,y:0,tx:.039,ty:0,rank:1,kind:def?'grim':'magic',code:def?.id,dir,radius:32};
-    if(def)GrimorioEfeitos.draw(g,ev,age*1000,1536,1024);
-    else CombateAnimado.castArt(g,ev,age*1000,1536,1024);
+    const angle=i*Math.PI/4,range=def&&Grimorio.self.has(def.id)?0:60;
+    const ev={art:skill,x:0,y:0,tx:Math.cos(angle)*range/1536,ty:Math.sin(angle)*range/1024,
+      scene:'cave',rank:1,kind:def?'grim':'magic',code:def?.id,dir,radius:32};
+    if(!def){CombateAnimado.castArt(g,ev,age*1000,1536,1024);return}
+    const profile=previewProfile(def);
+    ev.radius=profile.radius;
+    PoderesVisuais.drawEvent(g,ev,age*1000,1536,1024);
+    for(let step=0;step<profile.count;step++){
+      const ms=age*1000-Grimorio.windMs(def)-1000*Grimorio.pulseDelay(profile,step);
+      if(ms<0||ms>1150)continue;
+      const target=Grimorio.pulsePoint(def.id,profile,step,{x:ev.tx,y:ev.ty},1536,1024);
+      PoderesVisuais.drawEvent(g,{...ev,kind:'grimPulse',step,tx:target.x,ty:target.y,radius:target.radius},ms,1536,1024);
+    }
   }
 }
 const resident=(item,t,i)=>desenharMorador(g,art,item,t,i);

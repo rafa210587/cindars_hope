@@ -44,6 +44,18 @@ Use **WASD ou as setas** para andar, **E** para interagir e **M** para ver o map
 | Som | O primeiro clique ou tecla libera a trilha de abertura. Menu → Som e tela controla volume geral, música, efeitos e falas. O navegador lembra se o som foi desativado. |
 | Vozes de combate | [Quatro duelos com chefes](evidencia/Gameplay-Guardioes-Vaalara.mp4) · [Ver os oito encontros de teste](evidencia/Gameplay-Elenco-Vaalara.mp4) · [Créditos e licenças](audio/elenco/Creditos.txt). Toca uma gravação por vez, com pelo menos nove segundos entre frases durante o combate. Desativar falas mantém os gritos e efeitos. |
 
+## Maestria e sinergias
+
+Abra **U → Habilidades** e use os botões **I, II e III** para comparar os efeitos. A [prévia da Tempestade de Senya](grimorio.html?tecnica=M18) abre direto na III sem mexer na campanha. [Ver nove manifestações em movimento](evidencia/aparicoes-divinas.webp).
+
+Abra **U** para pesquisar 152 talentos. Armas reúne Combate pesado, Combate leve e À distância. Magia reúne Evocação, Conjuração, Necromancia e Abjuração. Jornada reúne Sobrevivência e Ofício. Veja as [animações](evidencia/escolas-efeitos.webp) e o [relatório dos ensaios](evidencia/resultado-escolas.md).
+
+As 97 ativas do herói custam um ponto por patente. Conte 40 usos úteis para a segunda e 100 no total para a terceira. Ataques precisam acertar, curas precisam restaurar vida e escudos precisam absorver dano. Uma chuva inteira vale um uso. O progresso fica salvo mesmo após redistribuir pontos. Último Fôlego, Sopro de Telisandra e Forja Viva de Thoren usam os marcos de 3 e 8. Eco de Anya e Ruptura de Senya, preparadas com F, mudam de aparência aos 10 e 25 usos úteis sem gastar pontos.
+
+Cada um dos 30 companheiros aprende 12 técnicas e 3 passivas. Na ficha, escolha Proteger, Preparar dupla ou Pressionar. Dê uma ordem à sua invocação repetindo o atalho enquanto ela estiver ativa. Para começar em Necromancia, aproxime-se e acerte Toque do Véu para obter um eco.
+
+Para experimentar uma das 14 sinergias, equipe **Poça de Veneno** e **Bola de Fogo** em dois dos quatro atalhos. Lance a poça e acerte a área com a bola antes que a poça evapore. A explosão consome a poça e aplica veneno. A ficha mostra os pares e a ordem das ações. Uma estrela indica o próximo atalho disponível.
+
 ## Golpes e poderes
 
 Abra **Ir direto para → Golpes e poderes** no título ou **Pausa → Golpes e poderes** durante a campanha. Escolha magia, habilidade, ataque leve, pesado ou golpe de criatura. O visor usa o desenho do jogo, permite pausar, arrastar a linha do tempo e reduzir a velocidade. A amostra visual roda separada do save.

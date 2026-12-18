@@ -96,6 +96,7 @@
       });
       fx.studyFrame(state,age,events);
       fx.drawGround(ctx,state,v,age,W,H);
+      if(globalThis.AparicoesVaalara?.gods[id])AparicoesVaalara.draw(ctx,id,px*W,py*H,elapsed,Math.min(52,py*H*.36));
       for(const e of enemies)fx.drawEnemy(ctx,state,v,age,e,e.x*W,e.y*H,EscalaCriaturas.altura(e.type)*actorRatio,W,H,atlas,Object.create(null),sprite,()=>{});
       const action=enemyAction?'':armed?(g==='heavy'?'heavy':'sword'):PoderesVisuais.pose(id);
       const selected=armed?id:id==='skill_melee_offhand_cut'?'weapon_dagger_copper':

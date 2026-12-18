@@ -544,14 +544,14 @@
     for(const kit of GrimorioDados.kits)levels[kit.key]=Grimorio.allyLevel(s,'npc_'+kit.key);
     for(const d of Object.values(Grimorio.catalog)){
       const stats=d.fx?Array.from({length:d.maxRank},(_,i)=>Aventura.grimProfile(s,d.id,i+1)):[];
-      skills[d.id]={stats,action:d.action,reason:Grimorio.check(a,d),block:d.action?Grimorio.slotBlock(a,d.action):''};
+      skills[d.id]={stats,action:d.action,practice:d.fx?Grimorio.practice(a,d.id):0,reason:Grimorio.check(a,d),block:d.action?Grimorio.slotBlock(a,d.action):''};
     }
     const slots=a.slots.map(action=>{
       if(!action)return null;
       const d=Grimorio.actions[action];
       return {action,name:AventuraDados.skills[action]?.name||d?.name||action,icon:d?[d.k,d.i]:null};
     });
-    bookFrame.contentWindow.postMessage({bookState:{points:Grimorio.points(a),balance:a.points,level:s.level,party:s.village?.party?.[0],skills,slots,levels,report}},'*');
+    bookFrame.contentWindow.postMessage({bookState:{points:Grimorio.points(a),balance:a.points,level:s.level,party:s.village?.party?.[0],allyMode:a.allyMode,allyReason:a.allyReason,echoes:a.rites?.echoes?.hero,skills,slots,levels,report}},'*');
   }
   window.addEventListener('message',ev=>{
     if(area!=='skills'||!bookFrame?.isConnected||ev.source!==bookFrame.contentWindow||!ev.data?.book)return;
@@ -561,6 +561,9 @@
       bookFrame.style.height=Math.min(2800,Math.max(530,Math.ceil(m.height)+2))+'px';return;
     }
     if(m.ready){bookState();return;}
+    if(['protect','pair','attack'].includes(m.allyMode)){
+      s.adv.allyMode=m.allyMode;persist();bookState('Tática de companhia atualizada.');return;
+    }
     let id;
     if(Object.hasOwn(Grimorio.catalog,m.buy)&&[0,1,2].includes(m.rank))id='av:grim:'+m.buy+':'+m.rank;
     if(Object.hasOwn(Grimorio.catalog,m.equip)&&[0,1,2,3].includes(m.slot)){
@@ -677,6 +680,12 @@
     spellField.append(spells,node('small',cost.mana+' mana · '+formatStatNumber.format(cost.cooldown)+' s de recarga'));
     const spellDetail=data.spells[a.spell]?.description;
     if(spellDetail)spellField.append(node('small',spellDetail));
+    if(['anya_echo','senya_rupture'].includes(a.spell)){
+      const rank=Grimorio.divineRank(a,a.spell),uses=Grimorio.practice(a,a.spell);
+      const progress=rank===3?bagText('Manifestação divina','Divine apparition'):
+        uses+'/'+(rank===1?10:25)+bagText(' usos efetivos',' effective casts');
+      spellField.append(node('small',bagText('Maestria visual ','Visual mastery ')+'I'.repeat(rank)+' · '+progress));
+    }
     const blast=data.build.blast[a.spell];
     if(blast)spellField.append(node('small',bagText(
       'Explosão no impacto · raio de '+blast.radius+' px. Vizinhos recebem até '+Math.round(blast.edge*100)+'% do dano, menos na borda.',

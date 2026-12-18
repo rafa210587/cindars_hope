@@ -42,7 +42,7 @@ test('arrasto de meteoros confirma o mesmo centro nas oito direções sem acumul
   assert.equal(release(s),undefined);assert.equal(p.grimCasts.length,1);
  }
 });
-test('75 técnicas em todas as patentes e direções só disparam depois de soltar o analógico',()=>{
+test('97 técnicas em todas as patentes e direções só disparam depois de soltar o analógico',()=>{
  let cases=0;
  for(const d of Object.values(G.actions))for(let rank=1;rank<=d.maxRank;rank++)for(let dir=0;dir<8;dir++){
   const {s,p}=arena(d.id,rank,dir),a=dir*Math.PI/4;
@@ -58,7 +58,7 @@ test('75 técnicas em todas as patentes e direções só disparam depois de solt
   }
   cases++;
  }
- assert.equal(cases,1240);
+ assert.equal(cases,97*3*8);
 });
 test('prévia da chuva usa o raio de dispersão e o primeiro impacto da patente aprendida',()=>{
  for(const rank of [1,2,3]){

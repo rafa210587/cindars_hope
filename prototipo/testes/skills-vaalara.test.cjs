@@ -3,6 +3,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const book=require('../grimorio'),powers=require('../poderes-visuais');
 require('../piso-caverna');
 require('../grimorio-efeitos');
+require('../escolas-efeitos');
 function sample(id,age,override={}){
   const d=book.catalog[id],marks=[];
   let depth=0;
@@ -20,9 +21,9 @@ function sample(id,age,override={}){
   assert.equal(depth,0);
   return marks;
 }
-test('75 técnicas têm preparação, resolução por pulso e término sem resíduos',()=>{
+test('97 técnicas têm preparação, resolução por pulso e término sem resíduos',()=>{
   const active=Object.values(book.actions);
-  assert.equal(active.length,75);
+  assert.equal(active.length,97);
   for(const d of active){
     const wind=powers.windMs(d);
     assert.equal(wind,['D10','O20','M24'].includes(d.id)?250:d.k===1?420:320);
@@ -85,8 +86,8 @@ test('cerco vem de fora da câmera e usa o destino de cada pulso',()=>{
 });
 
 test('cada poder final ganha desenho próprio por patente com raio e pulso fixos',()=>{
-  const finals=Object.values(book.actions).filter(d=>d.tier===6);
-  assert.equal(finals.length,5);
+  const finals=Object.values(book.actions).filter(d=>d.ultimate);
+  assert.equal(finals.length,9);
   for(const d of finals){
     const signatures=new Set();
     for(let rank=1;rank<=3;rank++){
@@ -116,7 +117,7 @@ test('corte duplo, raízes e engenhos têm trajetórias próprias',()=>{
   assert.notDeepEqual(pulse('S08'),pulse('O03'));
   assert.ok(pulse('S08').filter(m=>m[0]==='lineTo').length>pulse('S05').filter(m=>m[0]==='lineTo').length);
 });
-test('as 75 ativas têm movimentos distintos e preservam os impactos sucessivos',()=>{
+test('as 97 ativas têm movimentos distintos e preservam os impactos sucessivos',()=>{
   const seen=new Map();
   for(const d of Object.values(book.actions)){
     const frames=[70,180,310].map(age=>sample(d.id,age,{kind:'grimPulse',code:d.id}));

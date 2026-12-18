@@ -53,6 +53,11 @@ const layouts=[
 ['paw','g:7:11:14:-60 g:15:11:14','g sun:13:7:13','s g:11:11:13','bag c:11:13:12','horn wing:14:7:12','boot g:16:7:11','root ring:12:13:13','bag g:14:13:13','tent star:16:6:10','cloud boot:13:12:14','boot i:15:7:12','p:8:10:17 c:15:14:13','s sun:11:10:13','bolt:11:14:15 f:11:7:13','heart:6:11:12 heart:16:11:12','eye skull:11:11:12','wing heart:9:14:13','paw c:11:14:12','root g:5:8:10 g:16:8:11','sun c:11:11:13','hand heart:14:8:12','w eye:11:11:13','wing:6:11:12:270 wing:16:11:12 c:11:11:13'],
 ['scroll c:11:11:13','trail hand:14:10:15','bomb star:16:5:10','eye crystal:11:11:10','gear drop:11:11:14','f h:11:12:15','bag','gear bolt:11:10:13','h c:15:15:11','anvil','p drop:13:13:11','anvil eye:11:8:15','bolt:10:12:20 l:17:5:9','gear h:12:10:14','scroll gear:12:11:14','web','s h:11:11:12','gear trail:11:11:13','coin','anvil bomb:14:7:13','bomb:6:13:11 bomb:16:13:11 bomb:11:6:10','ring g:11:11:15','gear:11:11:21 l:11:11:12','f anvil:11:15:16']
 ];
+layouts[0].push('root h:11:7:15','moon b:13:10:15','wing b:13:10:15','moon bolt:11:12:15','eye b:5:11:12 b:17:11:12:90','wall gear:11:11:15','boot ring:16:7:11','hand moon:11:10:12');
+layouts[2].push('w drop:10:9:14','g paw:12:13:16','drop s:12:13:13','wall anvil:11:10:14','paw eye:11:15:14',
+ 'moon hand:11:12:14','skull root:11:14:15','cloud p:14:14:13','f skull:11:13:14','drop heart:10:13:13','cloud skull:11:10:12','moon skull:11:12:16',
+ 's star:11:11:14','s drop:11:11:12','moon i:13:12:13','ring g:11:11:14','wing sun:11:9:15 c:11:11:10',
+ 'paw star:16:6:10','horn paw:10:11:12','moon i:9:10:12','skull s:16:16:11','heart eye:11:10:13','s skull:11:10:13','s feather:12:11:16');
 for(const item of layouts[k][i-1].split(' ')){
 const [id,x=11,y=11,size=20,rotation=0]=item.split(':'),[color,p,q]=lib[id];
 g.save();g.translate(+x,+y);g.rotate(rotation*Math.PI/180);g.scale(size/22,size/22);g.translate(-11,-11);

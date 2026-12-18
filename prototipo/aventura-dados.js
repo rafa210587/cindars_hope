@@ -474,7 +474,7 @@
       "spell_flame_cone": {"discipline": 2, "offensiveElement": "fire", "name": "Cone de Chamas", "damage": 10, "mana": 24, "cd": 2.5, "castTime": 0.5, "status": "status_burn", "heal": 0, "energy": 0, "restore": 0, "shield": 0, "shape": 1, "range": 5},
       "spell_heal": {"discipline": 1, "name": "Cura", "damage": 0, "mana": 30, "cd": 1, "castTime": 0, "heal": 0, "energy": 0, "restore": 0, "shield": 0, "shape": 0, "range": 7},
       "spell_ice_nova": {"discipline": 2, "offensiveElement": "ice", "name": "Nova de Gelo", "damage": 14, "mana": 22, "cd": 3, "castTime": 0.4, "status": "status_chill", "statusChance": 0.6, "heal": 0, "energy": 0, "restore": 0, "shield": 0, "shape": 2, "range": 3},
-      "spell_ice_spike": {"discipline": 2, "offensiveElement": "arcane", "name": "Espinho de Gelo", "damage": 18, "mana": 20, "cd": 1, "castTime": 0, "heal": 0, "energy": 0, "restore": 0, "shield": 0, "shape": 0, "range": 7},
+      "spell_ice_spike": {"discipline": 2, "offensiveElement": "ice", "name": "Espinho de Gelo", "damage": 18, "mana": 20, "cd": 1, "castTime": 0, "heal": 0, "energy": 0, "restore": 0, "shield": 0, "shape": 0, "range": 7},
       "spell_minor_heal": {"discipline": 1, "name": "Cura Menor", "damage": 0, "mana": 18, "cd": 2, "castTime": 1.2, "heal": 30, "energy": 0, "restore": 0, "shield": 0, "shape": 3, "range": 0}
     },
     ores: {

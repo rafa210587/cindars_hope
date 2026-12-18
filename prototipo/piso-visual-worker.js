@@ -10,7 +10,7 @@ const loaded=Promise.all(textures.map(async file=>{
   importScripts('mundo-dados.js','encontros-caverna.js','piso-caverna.js',
     'galerias-fungicas.js','galerias-gelo.js?mina=2','galerias-profundas.js','biomas-caverna.js?mina=3',
     'populacao-caverna.js','procedencia.js','oficio-visual.js','magias-visuais.js','golpes-corporais.js',
-    'aventura-dados.js?v=safra2','grimorio-dados.js','grimorio.js','mercador-caverna.js',
+    'aventura-dados.js?v=safra2','grimorio-dados.js','escolas-catalogo.js','escolas-ritos.js','escolas-aliados.js','grimorio-duplas.js','grimorio.js','escolas-monstros.js','mercador-caverna.js',
     'criaturas-animadas.js','matrizes-inimigos.js','taticas-inimigos.js','aventura.js?v=ano1&mina=2');
 });
 self.onmessage=async({data:{id,band,seed,w,h,plan,world,run,depth,view}})=>{

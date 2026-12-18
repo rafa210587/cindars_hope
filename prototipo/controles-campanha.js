@@ -136,7 +136,11 @@
       const text=cave?key('rt')+' + '+['a','b','x','y'].map(key).join(' ')+' · Técnicas   '+key('rs')+(slotButton?' · Cancelar':' · Mira'):key('a')+' · '+$('near').textContent+'   '+key('view')+' · Painéis';
       if(hint.textContent!==text)hint.textContent=text;
     }
-    shortcuts.hidden=!activePad||belt.hidden||!!area()||!s.adv.slots.some(Boolean);
+    const combo=action=>{
+      const d=Grimorio.actions[action];
+      return !!d&&Grimorio.ready(s.adv,d.id);
+    };
+    shortcuts.hidden=belt.hidden||!!area()||!(activePad?s.adv.slots.some(Boolean):s.adv.slots.some(combo));
     if(belt.hidden)return;
     parts.forEach((b,i)=>{
       const labelKey=activePad?key(i?'down':'up'):matchMedia('(any-pointer:coarse)').matches?(i?'↓':'↑'):(i?'V':'Z');
@@ -156,12 +160,15 @@
     });
     for(const b of $('touchSkills').children){
       const id=b.dataset.skill,cd=s.adv.cooldowns[id]-s.adv.clock;
+      const ready=combo(id);
+      b.classList.toggle('dupla-pronta',ready);
       const time=cd>0?Math.ceil(cd)+'s':'';
       if(b.dataset.tempo!==time)b.dataset.tempo=time;
       if(!shortcuts.hidden){
         const n=Number(b.dataset.touchSlot);
         const cell=shortcuts.children[n]||element(shortcuts,'span');
-        const binding=key('abxy'[n]);
+        const binding=activePad?key('abxy'[n]):String(n+1);
+        cell.classList.toggle('dupla-pronta',ready);
         if(cell.dataset.key!==id+binding){
           cell.dataset.key=id+binding;cell.replaceChildren();
           const glyph=b.querySelector('canvas');

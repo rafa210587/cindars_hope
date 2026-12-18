@@ -26,7 +26,7 @@ const willSpells=new Set(['M05','M08','M11','M18','M20','M23','M24']);
 const willBonus=points=>Math.min(8,Math.floor(Math.max(0,points)/5))*3;
 function areaProfile(d,r,a){
  const id=d.id,up=r>=2;
- const baseRadius=id==='M01'&&up?40:id==='M24'?[0,40,60,72][r]:(up?50:36)+2*d.tier;
+ const baseRadius=({N6:r===1?40:50,A4:r===1?40:52,N7:r>1?80:54,P1:r>1?80:60,L2:up?75:62,E1:up?135:120})[id]|| (id==='M01'&&up?40:id==='M24'?[0,40,60,72][r]:(r===3?58:up?50:36)+2*d.tier);
  const sculpture=['M11','M13','M20'].includes(id)?rank(a,'M12')*3:0;
  const willPoints=willSpells.has(id)?a.attributes?.willpower||0:0;
  const areaBonus=willBonus(willPoints),normalRadius=baseRadius+sculpture;
@@ -41,7 +41,7 @@ for(const [k,tree] of data.trees.entries())for(const node of tree.nodes){
  const action=node.fx?'skill_'+trees[k]+'_grim_'+id+'_'+(elements[id]||'art'):null;
  const tier=data.rows.findIndex(row=>row.includes(i));
  const cost=[6,7,8,10,12,15,21][tier];
- const d=catalog[id]={...node,id,i,k,storage,action,tier,maxRank:i===24?3:2,name:node.label,damage:attack[k].includes(i)?1:0,
+ const d=catalog[id]={...node,id,i,k,storage,action,tier,maxRank:node.fx?3:2,name:node.label,damage:attack[k].includes(i)?1:0,
     mana:k===2?cost+(i===24?12:0):0,energy:k===2?0:k===1?cost-2:cost,cd:id==='M06'?6:[2,3,4,6,7,10,24][tier],
     offensiveElement:elements[id],radius:self.has(id)||i>=10?2:0};
  if(action){
@@ -50,6 +50,9 @@ for(const [k,tree] of data.trees.entries())for(const node of tree.nodes){
    Object.defineProperty(D.skills,action,{value:d,configurable:true});
  }
 }
+const book=globalThis.EscolasCatalogo||require('./escolas-catalogo.js');
+const schools=book.install(data,D,catalog,actions,self,areas);
+const bySchool=Object.fromEntries(schools.map(t=>[t.id,t]));
 const rank=(a,id)=>catalog[id]?Math.min(catalog[id].maxRank,a.ranks[catalog[id].storage]||0):0;
 const aliases=Object.create(null);
 for(const d of Object.values(actions)){
@@ -58,16 +61,78 @@ for(const d of Object.values(actions)){
 }
 function linkBonus(s,q){
  const a=s.adv,pair=a.grimPair,kit=kits.get(pair?.key);
+ if(q.link)return !q.ally&&q.link.until>a.clock&&q.link.key===s.village?.party?.[0]&&q.link.run===a.run&&q.link.floor===a.floor?q.link.factor:1;
  if(q.ally||!kit||pair.until<=a.clock||pair.run!==a.run||pair.floor!==a.floor||s.village?.party?.[0]!==pair.key)return 1;
- return kit.start===pair.id&&kit.finish===q.id?1.35:1.15;
+ if(pair.used)return 1;
+ const factor=[kit,kit.previous].some(x=>x&&x.start===pair.id&&x.finish===q.id)?1.35:1.15;
+ // Só o impacto de uma técnica real consome a oportunidade. Consultas de UI são puras.
+ if(q.p&&catalog[q.id]?.damage){
+   pair.used=true;
+   q.link={key:pair.key,until:pair.until,run:a.run,floor:a.floor,factor};
+ }
+ return factor;
 }
-const points=a=>data.trees.map((tree,k)=>[0,...tree.nodes.map(n=>rank(a,key(k,n.id)))]);
+const points=a=>schools.map(tree=>[0,...tree.rows.flat().map(id=>rank(a,id))]);
+const spent=(a,t)=>t.rows.flat().reduce((sum,id)=>sum+rank(a,id),0);
+const familySpent=(a,k)=>Object.values(catalog).reduce((sum,d)=>sum+(d.k===k?rank(a,d.id):0),0);
+const prepared=new Set(['anya_echo','senya_rupture']);
+const rare=new Set(['O24','S18','S24']);
+function threshold(id,current){
+ if(current!==1&&current!==2)return 0;
+ if(prepared.has(id))return current===1?10:25;
+ if(!catalog[id]?.fx)return 0;
+ return rare.has(id)?(current===1?3:8):(current===1?40:100);
+}
+function practice(a,id){
+ const value=a.grimPractice?.[id];
+ return Number.isSafeInteger(value)&&value>0?value:0;
+}
+const divineRank=(a,id)=>prepared.has(id)?1+Number(practice(a,id)>=10)+Number(practice(a,id)>=25):1;
+function allyOpening(a,q){
+ if(!q?.ally||q.opened||q.run!==a.run||q.floor!==a.floor)return;
+ q.opened=true;
+ const pair=a.grimPair,kit=kits.get(q.ally);
+ if(!kit||pair?.key===q.ally&&!pair.used&&pair.run===a.run&&pair.floor===a.floor&&
+    pair.until>a.clock&&(pair.id===kit.start||pair.id===kit.previous?.start))return;
+ a.grimPair={key:q.ally,id:q.id,rank:q.rank,run:q.run,floor:q.floor,until:a.clock+4};
+}
+function credit(a,q){
+ if(q?.ally)return allyOpening(a,q);
+ if(!q||q.ally||q.credited||!threshold(q.id,2))return;
+ if(q.serial){
+   const t=a.rites;
+   const copies=[...(a.grimCasts||[]),...Object.values(t?.buffs||{}),...Object.values(t?.summons||{}),...(t?.zones||[]),a.grimWard].filter(other=>other?.serial===q.serial);
+   if(copies.some(other=>other.credited)){q.credited=true;return}
+   for(const other of copies)other.credited=true;
+ }
+ q.credited=true;
+ // A barreira e a bênção da mesma suprema são cópias independentes após salvar.
+ if(q.castNo)for(const pending of [a.grimWard,a.grimVow,a.grimRescueUse]){
+   if(pending?.castNo===q.castNo)pending.credited=true;
+ }
+ const total=practice(a,q.id);
+ if(total<threshold(q.id,2))(a.grimPractice??={})[q.id]=total+1;
+}
+const combo=(globalThis.GrimorioDuplas||require('./grimorio-duplas.js')).create(catalog,credit,perHit);
+const rites=(globalThis.EscolasRitos||require('./escolas-ritos.js')).create({catalog,rank,credit,combo,summons:book.summons,D});
+function absorb(a,shield){
+ if(!a.grimWard||!shield)return;
+ if(a.grimWard.id==='C23'&&a.grimWard.duo){combo.ward(a);delete a.grimWard.duo;}
+ credit(a,a.grimWard);
+ if(a.barrier<=(a.spellBarrier?.points||0))delete a.grimWard;
+}
 function check(a,d){
- const p=points(a)[d.k],i=d.i,need=data.needs[i];
- if(p[i]>=d.maxRank)return 'Patente máxima.';
+ const tree=bySchool[d.school],current=rank(a,d.id),need=tree.needs[d.id];
+ if(current>=d.maxRank)return 'Patente máxima.';
+ const needed=threshold(d.id,current);
+ if(practice(a,d.id)<needed)return 'Prática insuficiente · '+practice(a,d.id)+'/'+needed+' usos.';
  if(!(a.points>0))return 'Pontos insuficientes.';
- if(p.reduce((x,y)=>x+y,0)<data.gates[d.tier])return 'Invista mais pontos nesta árvore.';
- if((i===20&&!p[10])||(i===24&&!p[20])||(need.length&&!need.some(j=>p[j])))return 'Pré-requisito pendente.';
+ if(!current){
+   if(spent(a,tree)<tree.gates[d.row])return 'Invista mais pontos nesta árvore.';
+   if(!tree.legacy&&d.ultimate&&familySpent(a,d.k)<13)return 'Invista 13 pontos em '+(d.k?'magia.':'combate corpo a corpo.');
+   if(tree.legacy&&(d.i===20&&!rank(a,key(d.k,10))||d.i===24&&!rank(a,key(d.k,20)))||
+      need.length&&!need.some(id=>rank(a,id)))return 'Pré-requisito pendente.';
+ }
  return '';
 }
 function buy(s,id,expected){
@@ -81,7 +146,7 @@ function buy(s,id,expected){
 function slotBlock(a,action){
  const d=actions[action];
  if(!d||!rank(a,d.id))return 'Treine esta habilidade primeiro.';
- return d.i===24&&a.slots.some(k=>k!==action&&actions[k]?.i===24)?'Retire a outra suprema primeiro.':'';
+ return d.ultimate&&a.slots.some(k=>k!==action&&actions[k]?.ultimate)?'Retire a outra suprema primeiro.':'';
 }
 // Desbloqueios e melhorias são derivados do XP. Nenhum ponto ou atalho do herói é utilizado.
 function kitRank(level,index){
@@ -97,7 +162,7 @@ function companionFactor(s,m,api,school){
  const skills=kits.get(m.key)?.ids||[];
  const mastery=skills.reduce((sum,id,i)=>{
    const d=catalog[id];
-   return sum+(!d.fx&&(school==null||d.k===school)?kitRank(level,i):0);
+   return sum+(!d.fx&&(school==null||d.school===school)?kitRank(level,i):0);
  },0);
  // No máximo +3 p.p. de equipamento, +2 de treino e +3 de afinidade.
  return Math.min(.88,.8+Math.min(30,weaponPower)/1000+Math.min(1,level/Math.max(1,s.level))*.02+mastery*.005);
@@ -117,8 +182,13 @@ function reward(s,xp){
  if(!kits.has(npc)||s.scene!=='cave'||s.adv.dead||s.adv.festivalMatch||xp<=0)return;
  const bank=v.companionXp??={};bank[npc]=Math.min(120000,(bank[npc]||0)+Math.floor(xp));
 }
-const coefficients={M11:.24,M18:.58,M21:.44,D10:.68,D24:.72,O18:.58,O20:.8,O21:.7,C18:.7,C21:.78,C20:.73};
-const perHit=(d,p)=>p.power*(coefficients[d.id]||1);
+const coefficients={L4:.61,N3:.28,M11:.24,M18:.58,M21:.44,D10:.68,D24:.72,O18:.58,O20:.8,O21:.7,C18:.7,C21:.78,C20:.73};
+// A chuva divide a potência entre as quedas. Bombas têm dano em área mesmo sem um alvo central.
+function perHit(d,p){
+ const scale=({M21:1,D10:.39,D05:.72,D06:.79,D08:.78,O20:.62,O21:.62,O03:.8,O18:.72})[d.id]||
+   ({conjuration:1.42,necromancy:1.22})[d.school]||1;
+ return p.power*(coefficients[d.id]||1)*(p.factor==null?scale:1);
+}
 const restore=new Set(['S05','S13','M15','S16','S18']);
 const shield=new Set(['C03','C23','C24','M06','S10','O01','O10','O16','S24','O24']);
 const reference=(d,r,level=1,willpower=0)=>profile({level,adv:{ranks:{},attributes:{willpower}}},d,r,{
@@ -132,7 +202,7 @@ function profile(s,d,r,api,ally=null){
    const p=profile(s,d,r,api);
    const learned=rank(a,id);
    const hero=learned&&learned<r?profile(s,d,learned,api):p;
-   const factor=companionFactor(s,ally,api,k);
+   const factor=companionFactor(s,ally,api,d.school);
    const power=hero.power*factor*hero.count/p.count;
    const heal=Math.floor(hero.heal*factor);
    return {...p,power,heal,repair:Math.floor(hero.repair*factor),factor,weapon:ally.gear.id,mana:0,energy:0};
@@ -157,22 +227,24 @@ function profile(s,d,r,api,ally=null){
  const healingStat=agile?(a.attributes?.strength||0):stat;
  const heal=Math.round(([0,22,30,41][r]+level*.18+healingStat*.27)*(1+.075*d.tier)*ward);
  const area=areaProfile(d,r,a);
- const count=({C20:up?3:2,D10:up?20:14,M18:up?5:3,M21:up?5:3,M24:[0,8,14,20][r],S21:up?4:3,O20:up?5:3,M11:6,D24:3,O21:3,O18:3,C18:2,C21:2})[id]||1;
- const duration=id==='M24'?[0,4,6,8][r]:id==='M11'?5:count>1?Math.min(2.4,.38*(count-1)):0;
+ const count=({L4:up?3:2,N3:up?5:4,A5:up?3:2,E1:r===3?2:1,M20:r===3?3:1,C20:up?3:2,D10:up?20:14,M18:up?5:3,M21:up?5:3,M24:[0,8,14,20][r],S21:up?4:3,O20:up?5:3,M11:6,D24:3,O21:3,O18:3,C18:2,C21:2})[id]||1;
+ const duration=id==='A5'?(up?6:4):id==='N3'?count-1:id==='M24'?[0,4,6,8][r]:id==='M11'?5:count>1?Math.min(2.4,.38*(count-1)):0;
  const magic=k===2;
  const mana=magic?Math.max(1,api.powerMana(s,d.action,d)-(rank(a,'M02')||0)):0;
  const vow=id==='C24'||id==='O24'?[0,18,24,32][r]:0;
  const baseSeconds=id==='S24'?[0,10,13,16][r]:vow?(id==='C24'?8:10)+2*(r-1):
-   id==='S06'||id==='S11'?(up?5:3):id==='S16'?(up?6:4):0;
+   id==='S06'||id==='S11'?(r===3?7:up?5:3):id==='S16'?(r===3?8:up?6:4):0;
  const seconds=baseSeconds*(api.buffDuration?.(a)??1);
- const repair=Math.round(heal*(1+.1*rank(a,'O09')));
+ const repair=Math.round(heal*(id==='O01'?1.5:1)*(1+.1*rank(a,'O09')));
  const cost=d.energy-(k===4?rank(a,'O07'):0)-(k===3&&s.village?.party?.length?rank(a,'S22'):0);
  const energy=Math.max(0,Math.round(cost*(k<2?(api.staminaCost?.(a)??1):1)));
- return {power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,...area,count,duration,attribute,weapon,bonus,energy,mana,cd:d.cd};
+ return {rank:r,power,mastery:k<=2?mastery:1,heal,repair,vow,seconds,...area,count,duration,attribute,weapon,bonus,energy,mana,cd:id==='M16'?[0,7,5,4][r]:d.cd};
 }
 function block(s,d,api){
  const a=s.adv,id=d.id;
  if(!rank(a,id)||a.dead)return 'Talento não aprendido.';
+ if(s.scene==='cave'&&rites.canRepeat(a,id)&&a.grimReady<=a.clock&&!a.pendingSpell&&!(a.rootUntil>a.clock)&&!(a.silenceUntil>a.clock))return '';
+ const reason=rites.block(a,d);if(reason)return reason;
  if(a.clock<a.cooldowns[aliases[d.action]]||a.clock<a.cooldowns[d.action]||a.grimReady>a.clock)return 'Em recarga.';
  if(a.pendingSpell||a.chargingSkill||a.silenceUntil>a.clock)return 'Ação interrompida.';
  if(s.scene!=='cave'&&!['O01','O05','O06','O10','O15','O24','M15','S05','S13'].includes(id))return 'Disponível na caverna.';
@@ -193,14 +265,16 @@ function block(s,d,api){
 const aiming=new WeakMap();
 const aimRange=d=>d.k===0?85:218;
 const steps={C01:38,C11:54,C13:62,C16:47,D11:-36,S11:56,M16:91};
-const forward={D05:'fan',D08:'line',D20:'fan',D21:'line',M08:'fan'};
+const forward={P1:'line',L2:'fan',E1:'fan',D05:'fan',D08:'line',D20:'fan',D21:'line',M08:'fan'};
 const forwardRange=238;
-const halfWidth=(id,distance,p)=>forward[id]==='line'?18:
+const halfWidth=(id,distance,p)=>id==='P1'?(p?.rank===3&&distance>42?distance*.43:13):
+ id==='E1'||id==='L2'?distance*(p?.rank>=2?1.2:.7)+8:id==='D20'&&p?.rank===3?forwardRange:forward[id]==='line'?(id==='D21'&&p?.rank>1?26:18):
+ ['D20','D05'].includes(id)&&p?.rank>1?distance*(p.rank===3?1.35:.85)+12:
  (distance*.53+12)*(id==='M08'?1+(p?.areaBonus||0)/100:1);
 function insideForward(q,e,api){
  const dx=(q.x-q.from.x)*api.w,dy=(q.y-q.from.y)*api.h,len=Math.hypot(dx,dy)||1;
  const x=(e.x-q.from.x)*api.w,y=(e.y-q.from.y)*api.h,u=(x*dx+y*dy)/len;
- return u>0&&u<forwardRange&&Math.abs(x*dy-y*dx)/len<halfWidth(q.id,u,q.p);
+ return u>0&&u<(['L2','P1','E1'].includes(q.id)?q.p.radius:forwardRange)&&Math.abs(x*dy-y*dx)/len<halfWidth(q.id,u,q.p);
 }
 function insideWall(q,e,api){
  const dx=(q.x-q.from.x)*api.w,dy=(q.y-q.from.y)*api.h,len=Math.hypot(dx,dy);
@@ -215,13 +289,16 @@ function withAim(s,d,point,dispatch){
 // Unidades de simulação em pixels de mundo, tempo em segundos do relógio de combate.
 function cast(s,d,api,ally=null,foe=null){
  const a=s.adv,id=d.id,r=ally?allyRank(s,ally.key,id):rank(a,id),up=r>=2,origin=ally||s;
- if(ally&&!r)return '';
+ if(ally&&(!r||rites.block(a,d,ally.key)))return '';
  if(!ally){const reason=block(s,d,api);if(reason)return reason;}
  const cursor=!ally&&s.scene==='cave'&&!self.has(id)&&aiming.get(s);
  const pick=cursor?.d===d?cursor.point:null;
+ if(!ally&&rites.canRepeat(a,id))return rites.repeat(s,d,api,pick);
  if(pick&&(!(pick.x>=0&&pick.x<=1&&pick.y>=0&&pick.y<=1)||api.distance(s,pick)>aimRange(d)+1e-6||!api.sight(s,s,pick)))return 'Mira fora do alcance ou obstruída.';
  const p=profile(s,d,r,api,ally),axis=api.direction(s);
- const departure=id==='M16'?{x:origin.x,y:origin.y}:null;
+ const startPoint={x:origin.x,y:origin.y};
+ const advanceTarget=!ally&&!pick&&s.scene==='cave'&&['C01','C11','C16'].includes(id)?api.aim(s,aimRange(d)):null;
+ const departure=id==='M16'||id==='S11'||id==='D11'?startPoint:null;
  const ammo=!ally&&d.k===1&&d.damage?api.arrow(s):null;
  const item=!ally&&supplies[id]&&api.chargeItem(s,supplies[id]);
  if(!ally){
@@ -230,54 +307,84 @@ function cast(s,d,api,ally=null,foe=null){
    a.cooldowns[d.action]=a.clock+p.cd;a.grimReady=a.clock+.48;
    s.energy-=p.energy;s.mana-=p.mana;
    if(s.scene==='cave'){
-     const step=steps[id];
-     if(step)api.dodgeOnFloor(s,{x:axis.x*Math.sign(step),y:axis.y*Math.sign(step)},Math.abs(step));
+     const step=steps[id]*(r>=2&&['C01','C16','D11'].includes(id)?1.2:1);
+     if(step){
+       const mark=pick||advanceTarget;
+       const distance=step>0&&mark?.id?Math.min(step,Math.max(0,api.distance(s,mark)-14)):Math.abs(step);
+       api.dodgeOnFloor(s,{x:axis.x*Math.sign(step),y:axis.y*Math.sign(step)},distance);
+     }
    }
  }
- const here=s.scene==='cave',target=here&&!self.has(id)?(foe||pick||api.aim(s,aimRange(d))):null;
+ const here=s.scene==='cave',target=here&&!self.has(id)?(foe||pick||(advanceTarget?.id&&advanceTarget)||api.aim(s,aimRange(d))):null;
  const aim=target||origin;
  const q={id,...(departure?{departure}:{}),from:{x:origin.x,y:origin.y},x:aim.x,y:aim.y,start:a.clock,run:a.run,floor:a.floor,
    ally:ally?.key||'',rank:r,ammo,step:0,p,target:target?.id||null,impacts:{}};
  if(!ally)api.effect(s,'grim',s,aim,{art:d.action,rank:r,areaBonus:p.areaBonus,radius:p.radius,...(departure?{departure}:{})});
  else api.visual(s,'grim',origin,aim,{art:d.action,ally:ally.key,rank:r,areaBonus:p.areaBonus,radius:p.radius});
+ combo.cast(s,q,api);
+ if(here){if(!ally)q.serial=a.riteSerial=(a.riteSerial||0)+1;rites.cast(s,q,api)}
+ const hp=s.hp,durability=a.durability[a.right],dot=a.dot;
  if(restore.has(id))api.healPlayer(s,p.heal*(a.linkUntil>a.clock?1.35:1),ally?'ally':'self');
- if(shield.has(id))api.grantBlessing(a,p.heal);
+ if(!ally&&['C24','O24','S24'].includes(id)&&here){
+   q.castNo=a.grimCastNo=(a.grimCastNo||0)+1;
+   const token={id,rank:r,castNo:q.castNo};
+   if(id==='S24')a.grimRescueUse=token;
+   else a.grimVow=token;
+ }
+ if(shield.has(id)&&(id!=='O24'||here)){
+   const before=a.barrier;
+   api.grantBlessing(a,p.heal);
+   if(a.barrier>before&&!ally)a.grimWard={id,serial:q.serial,rank:r,start:a.clock,castNo:q.castNo,...(id==='C23'&&q.duo?{duo:true}:{})};
+ }
  switch(id){
- case 'S01':case 'S15':a.revealUntil=a.clock+(up?14:9);break;
+ case 'S01':case 'S15':
+   a.revealUntil=a.clock+[0,9,14,20][r];
+   if(r===3&&id==='S01')a.threatUntil=a.revealUntil;
+   if(id==='S15'){
+     a.beaconUntil=a.revealUntil;a.beaconRank=r;
+     a.retreatUntil=Math.max(a.retreatUntil||0,a.revealUntil);
+   }
+   {
+     const floor=a.visited?.[a.run+'-'+a.floor];
+     if(floor?.trap||floor?.sites?.some(site=>api.distance(s,site)<576&&api.sight(s,s,site)))credit(a,q);
+   }
+   break;
  case 'S05':case 'S13':{
-   if(id==='S13')a.antidoteUntil=a.clock+(up?6:4);
+   if(id==='S13')a.antidoteUntil=a.clock+[0,4,6,8][r];
    if(a.dot){
      const active=[a.dot,...(a.dot.other||[])].filter(dot=>!(id==='S05'?/bleed/:/poison|toxic/).test(dot.status));
      a.dot=active.shift()||null;if(a.dot)a.dot.other=active;
    }break;
  }
- case 'S06':case 'S11':a.retreatUntil=a.clock+p.seconds;a.grace=Math.max(a.grace,a.clock+.6);break;
- case 'S10':a.camp={floor:a.floor,x:s.x,y:s.y,end:a.clock+(up?24:15),relief:.3};break;
+ case 'S06':case 'S11':a.retreatArt=id;a.retreatUntil=a.clock+p.seconds;a.grace=Math.max(a.grace,a.clock+.6);break;
+ case 'S10':a.camp={floor:a.floor,x:s.x,y:s.y,end:a.clock+[0,15,24,33][r],relief:.3};break;
  case 'M16':if(ally)a.grace=Math.max(a.grace,a.clock+.5);break;
  case 'S16':a.linkUntil=a.clock+p.seconds;break;
- case 'S18':if(!ally)a.grimBreath=a.run;s.energy=Math.min(api.limits(s).energy,s.energy+p.heal);a.chillUntil=0;break;
+ case 'S18':if(r===3)a.rootUntil=0;if(!ally)a.grimBreath=a.run;s.energy=Math.min(api.limits(s).energy,s.energy+p.heal);a.chillUntil=0;break;
  case 'S24':a.dot=null;a.grimRescue=a.run;a.rescueUntil=a.clock+p.seconds;a.retreatUntil=a.rescueUntil;break;
  case 'C24':a.vowUntil=a.clock+p.seconds;a.vowBonus=p.vow;break;
  case 'C18':a.cooldowns.weapon=a.clock;break;
- case 'C11':a.guard=a.clock+.75;break;
+ case 'C11':a.guard=a.clock+(up?.9:.75);break;
  case 'O01':case 'O06':case 'O10':
    if(a.right&&Number.isFinite(a.durability[a.right]))a.durability[a.right]=Math.min(api.durabilityMax(a,a.right),a.durability[a.right]+p.repair);break;
- case 'O05':if(s.scene==='farm')for(const b of s.village.plots.filter(b=>b.tilled&&!b.watered).slice(0,up?5:3))b.watered=true;break;
- case 'O15':a.efficiencyUntil=a.clock+(up?45:30);a.efficiency=up?.25:.15;break;
+ case 'O05':if(s.scene==='farm')for(const b of s.village.plots.filter(b=>b.tilled&&!b.watered).slice(0,[0,3,5,8][r])){b.watered=true;credit(a,q)};break;
+ case 'O15':a.efficiencyUntil=a.clock+[0,30,45,60][r];a.efficiency=[0,.15,.25,.35][r];a.grimWork={id,rank:r,ally:q.ally};break;
  case 'O24':a.grimForgeDay=s.day;if(!here){a.forge='quality';a.grimFinish=r;}else {a.vowUntil=a.clock+p.seconds;a.vowBonus=p.vow;}break;
  }
+ if(r===3&&id==='M15'&&/burn|poison|toxic/.test(a.dot?.status||''))a.dot=null;
+ if(s.hp>hp||a.durability[a.right]>durability||dot&&dot!==a.dot)credit(a,q);
+ if(a.grimWard?.id===id&&!ally&&q.credited)a.grimWard.credited=true;
  if(here){
+   if(['M16','S06','S11'].includes(id)&&api.foes(s).some(e=>api.distance(e,startPoint)<=160&&api.sight(s,startPoint,e))&&
+     (id==='S06'||api.distance(s,startPoint)>1))credit(a,q);
    (a.grimCasts??=[]).push(q);
-   if(ally){a.grimPair={key:ally.key,id,rank:r,run:a.run,floor:a.floor,until:a.clock+4};}
+   if(ally&&(book.summons.has(id)||shield.has(id)||['A1','A2','A3','A4','L1','N6','S06','S11','M16','S15','S01'].includes(id)))allyOpening(a,q);
  }
  return (ally?kits.get(ally.key).name+' · ':'')+d.name;
 }
 function assist(s,m,e,api){
- const a=s.adv,list=unlocked(s,m.key),skills=list.map(id=>catalog[id]).filter(d=>d.fx);
- if(!skills.length||m.techAt>a.clock)return '';
- const i=(m.techIndex||0)%skills.length;
- m.techAt=a.clock+Math.max(3.6,6-list.length*.2);m.techIndex=i+1;
- return cast(s,skills[i],api,m,e);
+ const tactics=globalThis.EscolasAliados||require('./escolas-aliados.js');
+ return tactics.assist(s,m,e,api,kits.get(m.key),unlocked(s,m.key),catalog,cast);
 }
 // Primeiro pulso no centro, os demais cobrem o círculo sem depender do FPS.
 function scatter(i){return i===0?0:i%4===0?.24:Math.sqrt((i*7%13+.7)/14)}
@@ -295,6 +402,11 @@ function impact(s,q,api,index){
  const d=catalog[q.id],id=q.id,p=q.p,a=s.adv,up=q.rank>=2;
  function refund(code,stat,value){
    const before=s[stat];
+   if(stat==='mana'){
+     value=Math.min(value,Math.floor(p.mana*.75)-(q.refunded||0));
+     if(value<=0)return;
+     q.refunded=(q.refunded||0)+value;
+   }
    s[stat]=Math.min(api.limits(s)[stat],before+value*(stat==='mana'?api.recoveryFactor(a):1));
    if(s[stat]>before)api.passive(s,code);
  }
@@ -302,12 +414,23 @@ function impact(s,q,api,index){
  const {x,y,radius}=pulsePoint(id,p,index,q,api.w,api.h);
  const point={x,y},dist=api.distance,spread=showers.has(id);
  if(spread&&!api.sight(s,q,point))return;
+ if(q.rank===3&&((id==='D10'&&index>=p.count-4)||(id==='O20'&&index===p.count-1))){
+   const candidates=units.filter(o=>dist(q,o)<=p.radius&&api.sight(s,q,o)&&!q.focused?.includes(o.id));
+   if(id==='O20')candidates.sort((a,b)=>(b.posture||0)-(a.posture||0));
+   const target=candidates[0];
+   if(target){point.x=target.x;point.y=target.y;(q.focused??=[]).push(target.id)}
+ }
  const focus=units.find(e=>e.id===q.target);
  if(focus&&['D24','M21','D18'].includes(id)&&dist(q.from,focus)<256)Object.assign(point,{x:focus.x,y:focus.y});
  const shape=id==='M08'?insideForward:id==='M23'&&p.areaBonus?insideWall:null;
  if(!q.ally&&d.damage&&index===0)api.breakByPower(s,q.from,point,d.radius||spread?radius:0,false,shape?e=>shape(q,e,api):null);
  let victims=units.filter(e=>dist(point,e)<=radius+.0001&&(id!=='M23'||!p.areaBonus||insideWall(q,e,api))&&api.sight(s,point,e)).sort((l,r)=>dist(l,point)-dist(r,point));
- if(['C01','C11','C16','C18','D01','D03','D06','D11','D13','D16','D18','D24','M01','M03','M21','S08','O08'].includes(id))victims=victims.slice(0,1);
+ if(id==='O18'&&q.rank===3&&index===p.count-1)victims=units.filter(e=>insideForward(q,e,api)&&dist(e,q.from)<=dist(point,q.from)+p.radius);
+ if(['L3','N1','N2','N3','N5','C01','C11','C16','C18','D01','D03','D06','D11','D13','D16','D18','D24','M01','M03','M21','S08','O08'].includes(id))victims=victims.slice(0,1);
+ if(book.summons.has(id)||['A1','A2','A3','A4','A5','L1','N6','N7'].includes(id))victims=[];
+ if(id==='L4')victims=units.filter(e=>dist(q.from,e)<=100).sort((l,r)=>(q.impacts[l.id]||0)-(q.impacts[r.id]||0)||dist(l,point)-dist(r,point)).slice(0,1);
+ if(id==='N1'&&victims.length&&dist(q.from,victims[0])>(up?60:40))victims=[];
+ if(q.rank===3&&['M21','D24'].includes(id)&&!focus&&!victims.length)victims=units.filter(e=>dist(e,q.from)<218).slice(0,1);
  const spark=id==='M01'&&up&&victims[0];
  if(spark){
    point.x=spark.x;point.y=spark.y;
@@ -315,66 +438,97 @@ function impact(s,q,api,index){
    victims.push(...nearby.sort((a,b)=>dist(spark,a)-dist(spark,b)).slice(0,2));
  }
  if(forward[id]){
-   victims=units.filter(e=>insideForward(q,e,api)).sort((l,r)=>dist(q.from,l)-dist(q.from,r)).slice(0,id==='D20'?5:3);
+   victims=units.filter(e=>insideForward(q,e,api)).sort((l,r)=>dist(q.from,l)-dist(q.from,r)).slice(0,id==='D08'?2+q.rank:id==='D20'?5:d.newSkill?8:3);
  }
  if(id==='M10'||id==='O23'||id==='D16'){
    let prev=point;victims=[];
-   for(let j=0;j<(id==='M10'?4:3);j++){
-     const near=units.filter(e=>!victims.includes(e)&&dist(e,prev)<(e.wetUntil>a.clock?125:86)&&api.sight(s,prev,e)).sort((x,y)=>dist(prev,x)-dist(prev,y))[0];
+   const jumps=id==='M10'?(up?5:4):up?4:3;
+   for(let j=0;j<jumps+(id==='M10'&&q.rank===3&&victims.some(e=>e.wetUntil>a.clock)?1:0);j++){
+     const near=units.filter(e=>!victims.includes(e)&&dist(e,prev)<(e.wetUntil>a.clock?125:86)&&api.sight(s,prev,e)).sort((x,y)=>(id==='D16'&&q.rank===3&&j===jumps-1?Number(y.markedUntil>a.clock)-Number(x.markedUntil>a.clock):0)||dist(prev,x)-dist(prev,y))[0];
      if(!near)break;victims.push(near);prev=near;
    }
  }
- if(id==='S21')api.healPlayer(s,Math.ceil(p.heal/p.count),q.ally?'ally':'self');
+ if(q.rank===3)rites.finish(s,q,api,index,units,point,victims);
+ if(id==='S21'||id==='A5')rites.areaHeal(s,q,api,index);
  const bound=['S08','O08'].includes(id)?victims[0]:null;
  api.visual(s,'grimPulse',q.from,bound||point,{...(q.departure?{departure:q.departure}:{}),art:d.action,code:id,areaBonus:p.areaBonus,radius,chained:id==='M10'&&victims.length>0,ally:q.ally,rank:q.rank,step:index});
+ const solar=combo.trigger(s,q,api,index,point,units,victims);
  let last=q.from;
  for(const e of victims){
    if(e.hp<=0)continue;
    const link=linkBonus(s,q);
+   rites.contact(s,q,api,e,index,units,point);
    const wet=e.wetUntil>a.clock,oil=e.pitchUntil>a.clock;
    const discharge=e.conductorUntil>a.clock&&elements[id]==='lightning';
-   if(discharge)e.conductorUntil=0;
+   if(discharge){
+     e.conductorUntil=0;
+     if(e.arc){
+       e.arc=false;
+       const next=units.find(o=>o!==e&&dist(e,o)<80&&api.sight(s,e,o));
+       if(next)rites.damage(s,api,q,next,p.power*.3,null,e);
+     }
+   }
    const reaction=discharge||wet&&['M10','M18','M03','M08','O23'].includes(id)||oil&&['M01','M05','M24','O03'].includes(id);
    const control=['M03','M08','M13','M23','S08','S20','O08','O11','D13'].includes(id);
    if(id==='M24'&&index===0&&!e.boss)e.distracted=a.clock+.85;
-   if(id==='D01'||id==='D18'){e.markedRank=q.rank;e.markedUntil=a.clock+8+rank(a,'D12');}
-   if(id==='O05'||id==='M03'||id==='M08')e.wetUntil=a.clock+4+rank(a,'M14');
-   if(id==='O13')e.conductorUntil=a.clock+8;
-   if(id==='O11')e.pitchUntil=a.clock+6;
+   if(['D01','P1','N3','E1'].includes(id)||id==='N2'&&e.distracted>a.clock)combo.prep(a,q,e);
+   if(id==='D06'&&q.rank===3&&!(e.fever?.until>a.clock))e.fever={x:e.x,y:e.y,until:a.clock+4,bleedOnly:true};
+   if(id==='D01'||id==='D18'){e.transferMark=id==='D01'&&q.rank===3;e.markedRank=q.rank;e.markedUntil=a.clock+8+rank(a,'D12');}
+   if(id==='O05'||id==='M03'||id==='M08')e.wetUntil=a.clock+(id==='O05'?3+q.rank:4)+rank(a,'M14');
+   if(id==='O13'){e.conductorUntil=a.clock+[0,8,10,13][q.rank];e.arc=q.rank===3}
+   if(id==='O11')e.pitchUntil=a.clock+[0,6,8,10][q.rank];
    if(id==='S01'||id==='S15')api.reveal(s,e);
-   if(id==='C08')e.provokedUntil=a.clock+2;
+   if(id==='C08'){e.provokedUntil=a.clock+q.rank+1;e.provokedRank=q.rank}
    if(control||['S03','D15','S23'].includes(id)){
      if(!api.resistStatus(s,e)){
-       e.slow=a.clock+(up?3:2);
-       if(!e.boss&&['S03','D15','S08','O08'].includes(id))e.distracted=a.clock+(up?2:1);
+       e.slow=a.clock+q.rank+1;
+       if(!d.damage)credit(a,q);
+       if(!e.boss&&['S03','D15','S08','O08'].includes(id))e.distracted=a.clock+q.rank;
      }
    }
    if(['C05','C13','S23','C21','M20'].includes(id)&&!D.massive(e)){
      const factor=(['M20','C21'].includes(id)?-1:1)*Math.min(.65,22/Math.max(1,dist(e,q.from)));
      const ref=id==='M20'?q:q.from;
+     const beforePull=dist(e,ref);
      api.moveOnFloor(s,e,e.x+(e.x-ref.x)*factor,e.y+(e.y-ref.y)*factor);
+     if(id==='M20'&&dist(e,ref)<beforePull)combo.prep(a,q,e);
    }
-   if(!d.damage)continue;
+   if(!d.damage||id==='E1'&&index>0||id==='M20'&&index>0){
+     if(['C08','D01','S01','S15','O05','O11','O13'].includes(id))credit(a,q);
+     continue;
+   }
    const repeat=q.impacts[e.id]||0;q.impacts[e.id]=repeat+1;
    const attenuation=spread&&repeat?Math.max(.2,(id==='M24'?.76:.60)**repeat):1;
    const bonus=link*(reaction?1.32:1)*(a.vowUntil>a.clock?1+(a.vowBonus||18)/100:1);
-   const raw=perHit(d,p)*attenuation*bonus*(spark&&spark!==e ? .4 : 1);
+   const crowd=!q.ally&&victims.indexOf(e)>=3?({crafting:.55,heavy:.72})[d.school]||1:1;
+   const raw=crowd*perHit(d,p)*(id==='M05'&&q.rank===3?.82:1)*attenuation*bonus*(spark&&spark!==e ? .4 : 1);
    if(reaction){
      if(oil&&['M01','M05','M24','O03'].includes(id))e.pitchUntil=0;
-     if(!q.ally&&rank(a,'M19'))refund('M19','mana',rank(a,'M19'));
+     if(!q.ally&&rank(a,'M19')&&!(q.reacted||=[]).includes(e.id)){
+       q.reacted.push(e.id);refund('M19','mana',rank(a,'M19'));
+     }
    }
-   if(['C10','C15','C16','M24','O18'].includes(id))api.hitPosture(a,e,Math.round(raw*.65));
+   if(['C10','C15','C16','M24','O18'].includes(id))api.hitPosture(a,e,Math.round(raw*.65*(a.clock-(a.rites?.still??a.clock)>=1?1+.08*rank(a,'PP1'):1)));
+
    if(id==='M10'||id==='O23')api.visual(s,'grimPulse',last,e,{art:d.action,code:'chain',radius:10,...(id==='M10'?{rank:q.rank,step:victims.indexOf(e)}:{})});
    if(id==='D16'&&last!==q.from)api.visual(s,'grimPulse',last,e,{art:d.action,code:'ricochet',step:victims.indexOf(e),rank:q.rank});
    last=e;
-   const status=id==='D06'?'bleed':id==='M11'?'poison':elements[id]==='fire'?'burn':null;
-   api.hit(s,e,raw,status,d.k===2,d.action,q.from,0,q.ammo,!q.ally,0,q.ally?false:null);
+   const status=id==='D06'||id==='C06'&&q.rank===3&&dist(e,point)<20?'bleed':id==='M11'||id==='N3'?'poison':elements[id]==='fire'?'burn':null;
+   const beforeHp=e.hp;
+   api.hit(s,e,raw,status,d.k===2,d.action,q.from,0,q.ammo,!q.ally,0,q.ally?false:null,'',null,false,solar!=null&&solar===e.id);
+   if(id==='D06'&&up&&e.periodic?.status_bleed)e.periodic.status_bleed.remaining++;
+   if(e.hp<beforeHp){
+     rites.onDamage(s,q,api,e);
+     credit(a,q);
+     if(!q.ally&&a.vowUntil>a.clock)credit(a,a.grimVow);
+   }
    if(link>1&&index===0)api.visual(s,'grimPulse',q.from,e,{code:'link',radius:18});
  }
  if(!q.ally&&victims.length&&d.damage&&d.k===1&&rank(a,'D19')&&!q.vigorBack){refund('D19','energy',rank(a,'D19'));q.vigorBack=true;}
  if(!q.ally&&victims.length>=3&&d.k===2&&rank(a,'M22')&&!q.manaBack){refund('M22','mana',rank(a,'M22')*3);q.manaBack=true;}
 }
 function advance(s,api){
+ combo.prune(s.adv);rites.tick(s,api);
  const a=s.adv;
  if(a.grimPair&&(a.dead||s.scene!=='cave'||a.grimPair.until<=a.clock||a.grimPair.floor!==a.floor||a.grimPair.key!==s.village?.party?.[0]))delete a.grimPair;
  if(!a.grimCasts)return;
@@ -387,6 +541,6 @@ function advance(s,api){
  });
  if(!a.grimCasts.length)delete a.grimCasts;
 }
-const grim={willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
+const grim={describe:book.describe,rites,schools,familySpent,duos:combo.duos,ready:combo.ready,pruneDuos:combo.prune,practice,threshold,divineRank,credit,absorb,willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
 globalThis.Grimorio=grim;if(typeof module!=='undefined')module.exports=grim;
 })();

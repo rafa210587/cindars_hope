@@ -54,6 +54,9 @@
   function pose(id){
     const d=globalThis.Grimorio?.actions[id];
     if(d){
+      if(d.id==='P1')return 'heavy';
+      if(d.id==='L1')return 'guard';
+      if(d.k===2&&d.i>24)return 'arcana/'+magic.bookGesture(({E1:8,J1:18,J2:6,J3:20,J4:18,N1:10,N2:3,N3:11,N4:20,N5:15,N6:11,N7:18,A1:6,A2:6,A3:6,A4:13,A5:15})[d.id]);
       if(d.k===0)return [10,13,15,16,20].includes(d.i)?'heavy':[3,23,24].includes(d.i)?'guard':'sword';
       if(d.k===1)return 'bow';
       if(d.k===2)return 'arcana/'+magic.bookGesture(d.i);
@@ -228,6 +231,7 @@
     return globalThis.Grimorio.windMs(d);
   }
   function drawTechnique(ctx,ev,age,W,H){
+    if(globalThis.EscolasEfeitos?.draw(ctx,ev,age,W,H))return true;
     const book=globalThis.Grimorio,d=book?.actions[ev.art];
     if(!d||ev.kind==='grimPassive'||ev.code&&ev.code!==d.id)return false;
     const launch=ev.kind==='grim',wind=windMs(d);
@@ -338,6 +342,7 @@
     return true;
   }
   function drawEvent(ctx,ev,age,W,H){
+    if(!globalThis.Grimorio?.actions[ev.art]?.newSkill)globalThis.Assinaturas?.draw(ctx,ev,age,W,H);
     if(!drawTechnique(ctx,ev,age,W,H))globalThis.GrimorioEfeitos?.draw(ctx,ev,age,W,H);
   }
   const api={profiles,draw,pose,drawTechnique,drawEvent,windMs};globalThis.PoderesVisuais=api;

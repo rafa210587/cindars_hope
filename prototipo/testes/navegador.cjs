@@ -512,6 +512,7 @@ async function main(){
   if(process.env.PROTO_POSTURA==='1')return require('./postura-npcs.cjs')({c,evaluate,until,errors,assert,fs,path,base});
   await load();
   if(process.env.PROTO_ENGINE==='1')return require('./engine-navegador.cjs')({c,evaluate,until,assert,errors,viewport,capture,base});
+  if(process.env.PROTO_RUN_ESCOLAS)return require('./run-escolas.cjs')({evaluate,until,assert,errors,press,click,sleep,fs,path,out,capture,load,viewport,stored,walk});
   if(process.env.PROTO_COMBOS_VAALARA)return require('./combos-navegador.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,fs,path,out,viewport,record});
   if(process.env.PROTO_MOBILIDADE==='1')return require('./mobilidade-navegador.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,fs,path,out});
   if(process.env.PROTO_PULO==='1')return require('./pulo-livre.cjs')({evaluate,until,assert,errors,press,walk,click,sleep});
@@ -549,6 +550,8 @@ async function main(){
   if(process.env.PROTO_MOVEIS)return require('./moveis-tres.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors});
   if(process.env.PROTO_COZINHA_CABANA)return require('./cozinha-cabana.cjs')({c,load,viewport,evaluate,sleep,until,assert,errors,out,fs,path});
   if(process.env.PROTO_CABANA)return require('./cabana-navegador.cjs')({c,load,viewport,evaluate,press,click,label,until,capture,errors,sleep,walk});
+  if(process.env.PROTO_ARTES9)return require('./artes9.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});
+  if(process.env.PROTO_APARICOES)return require('./aparicoes.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});
   if(process.env.PROTO_GRIMORIO)return require('./grimorio-navegador.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});
   if(process.env.PROTO_ELENCO)return require('./elenco.cjs')({load,walk,evaluate,out,viewport,capture,click,label,until,sleep,errors});
   if(process.env.PROTO_ARTE_VAALARA)return require('./arte-vaalara.cjs')({evaluate,base,c,viewport,capture,click,label,until,sleep,load,errors,assert});

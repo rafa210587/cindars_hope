@@ -14,6 +14,8 @@ function partida(n){
  a.right='weapon_bow_'+bow;a.left=null;a.durability[a.right]=80;
  a.worn=process.env.PROTO_SEM_ARMADURA==='1'?{}:{armor:'item_armor_'+armor};s.bag.item_ammo_arrow_wood=80;
  a.tree='ranged';
+ // A ficha de veterano já cumpriu os requisitos de prática das técnicas de arco.
+ a.grimPractice={D01:100,D03:100,D06:100,D05:100,D08:100};
  const ordem='steady_hand marked_prey long_sight charged_shot quick_nock steady_hand quick_nock long_sight marked_prey charged_shot steady_hand line_piercer bleeding_arrow multishot_fan quick_nock bleeding_arrow steady_hand marked_prey bleeding_arrow kiting_steps projectile_tuning long_sight steady_hand charged_shot multishot_fan projectile_tuning kiting_steps charged_shot multishot_fan projectile_tuning'.split(' ');
  for(const nome of ordem){
    if(!a.points)break;

@@ -164,6 +164,7 @@
     if(q.field||q.log!=null)return south().apply(s,q,addWood);
     if(q.wood)addWood(-q.wood);
     if(q.create){
+      village().practiceWork(s);
       v.index=v.plots.length;
       v.plots.push({...plot(),zone:'free',...(v.farmArea==='south'?{area:'south'}:{}),x,y,tilled:true,watered:['Chuva','Tempestade'].includes(v.weather)});
       return 'Terra preparada.';

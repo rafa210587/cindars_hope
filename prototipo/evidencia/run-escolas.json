@@ -1,0 +1,229 @@
+{
+  "setup": {
+    "floor": 26,
+    "seed": 1100355273,
+    "count": 70,
+    "hp": 100,
+    "mana": 100,
+    "energy": 100,
+    "actions": [
+      "skill_magic_grim_J1_art",
+      "skill_survival_grim_S20_art",
+      "skill_magic_grim_A1_light",
+      "skill_magic_grim_M05_fire"
+    ]
+  },
+  "first": {
+    "t": 0.192,
+    "x": 0.5,
+    "y": 0.6,
+    "hp": 100,
+    "energy": 100,
+    "mana": 100,
+    "floor": 26,
+    "team": [
+      "npc_pip"
+    ],
+    "mode": "pair",
+    "slots": [
+      "skill_magic_grim_J1_art",
+      "skill_survival_grim_S20_art",
+      "skill_magic_grim_A1_light",
+      "skill_magic_grim_M05_fire"
+    ],
+    "practice": {
+      "J1": 40,
+      "S20": 40,
+      "A1": 40,
+      "M05": 40
+    },
+    "dead": false,
+    "kills": [],
+    "near": [
+      [
+        "enemy_hollow_stagling",
+        80,
+        323,
+        -151
+      ],
+      [
+        "enemy_hollow_stagling",
+        80,
+        293,
+        -213
+      ],
+      [
+        "enemy_hollow_stagling",
+        80,
+        299,
+        -271
+      ]
+    ]
+  },
+  "record": {
+    "inputs": [
+      [
+        "av:slot:0",
+        "Lobo de Thandra"
+      ],
+      [
+        "av:slot:2",
+        "Selo de Kanthor"
+      ],
+      [
+        "av:slot:1",
+        "Bosque de Espinhos"
+      ],
+      [
+        "av:slot:3",
+        "Bola de Fogo"
+      ],
+      [
+        "av:light",
+        ""
+      ],
+      [
+        "av:light",
+        ""
+      ],
+      [
+        "av:light",
+        ""
+      ],
+      [
+        "av:light",
+        ""
+      ],
+      [
+        "av:light",
+        ""
+      ],
+      [
+        "av:slot:2",
+        "Selo de Kanthor"
+      ],
+      [
+        "av:light",
+        ""
+      ]
+    ],
+    "hero": [
+      "skill_magic_grim_J1_art",
+      "skill_magic_grim_A1_light",
+      "skill_survival_grim_S20_art",
+      "skill_magic_grim_M05_fire",
+      "skill_magic_grim_A1_light"
+    ],
+    "ally": [
+      "D13",
+      "D05"
+    ],
+    "wolf": 4,
+    "combo": true,
+    "effects": [
+      "J1",
+      "J1",
+      "A1",
+      "S20",
+      "J1",
+      "M05",
+      "J1",
+      "J1",
+      "A1"
+    ]
+  },
+  "battle": {
+    "t": 9.811500000000008,
+    "x": 0.506014251144067,
+    "y": 0.5722418917573419,
+    "hp": 40,
+    "energy": 77.8054000000805,
+    "mana": 82,
+    "floor": 26,
+    "team": [
+      "npc_pip"
+    ],
+    "mode": "pair",
+    "reason": "Pressão · Tiro Triplo",
+    "slots": [
+      "skill_magic_grim_J1_art",
+      "skill_survival_grim_S20_art",
+      "skill_magic_grim_A1_light",
+      "skill_magic_grim_M05_fire"
+    ],
+    "practice": {
+      "J1": 41,
+      "S20": 41,
+      "A1": 40,
+      "M05": 41
+    },
+    "dead": false,
+    "kills": [
+      "1-26-e24",
+      "1-26-e25",
+      "1-26-e27",
+      "1-26-e28"
+    ],
+    "near": [
+      [
+        "enemy_hollow_stagling",
+        28,
+        9,
+        14
+      ],
+      [
+        "enemy_thorn_archer",
+        78,
+        427,
+        -527
+      ]
+    ]
+  },
+  "resumed": {
+    "t": 9.950900000005968,
+    "x": 0.506014251144067,
+    "y": 0.5722418917573419,
+    "hp": 40,
+    "energy": 78.43270000010732,
+    "mana": 82,
+    "floor": 26,
+    "team": [
+      "npc_pip"
+    ],
+    "mode": "pair",
+    "reason": "Pressão · Tiro Triplo",
+    "slots": [
+      "skill_magic_grim_J1_art",
+      "skill_survival_grim_S20_art",
+      "skill_magic_grim_A1_light",
+      "skill_magic_grim_M05_fire"
+    ],
+    "practice": {
+      "J1": 41,
+      "S20": 41,
+      "A1": 40,
+      "M05": 41
+    },
+    "dead": false,
+    "kills": [
+      "1-26-e24",
+      "1-26-e25",
+      "1-26-e27",
+      "1-26-e28"
+    ],
+    "near": [
+      [
+        "enemy_hollow_stagling",
+        28,
+        9,
+        14
+      ],
+      [
+        "enemy_thorn_archer",
+        78,
+        427,
+        -527
+      ]
+    ]
+  }
+}

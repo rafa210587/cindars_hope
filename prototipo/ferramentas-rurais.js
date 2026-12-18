@@ -173,6 +173,7 @@
     const v=s.village;
     if(q.enchanted)v.lunar.used=s.day;
     s.energy-=q.energy;v.water-=q.water;
+    village().practiceWork(s);
     for(const {index,x,y} of q.targets){
       if(index>=0){
         v.index=index;

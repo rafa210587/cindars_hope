@@ -29,6 +29,8 @@ body.usando-pad :focus{outline:3px solid #ffcf77!important;outline-offset:-3px}
 .pad-skills kbd{position:absolute;right:-2px;bottom:-4px;font:bold 12px Georgia;color:#ffdc89;background:#251b1a;padding:1px 3px}
 .pad-skills>span:not([data-tempo=""]):after{content:attr(data-tempo);position:absolute;inset:0;display:grid;place-items:center;background:#17151ac9;color:#fff4c0}
 .pad-skills small{font-size:10px}
+#game #touchSkills button.dupla-pronta,.pad-skills>span.dupla-pronta{border-color:#fff3ab;outline:2px solid #ffe28d;box-shadow:0 0 12px 3px #ffb74ccc,inset 0 0 11px #facc54a0}
+#touchSkills .dupla-pronta:before,.pad-skills .dupla-pronta:before{content:"✦";position:absolute;top:-10px;left:-7px;font:bold 19px/1 Georgia;color:#fff4bb;text-shadow:0 0 4px #e68723,1px 1px 2px #231623;z-index:1}
 .pad-skills[hidden],.cinto[hidden],.roda-itens[hidden],.pad-hint[hidden]{display:none}
 @media(any-pointer:coarse){.pad-skills{display:none}}
 .preferencias-pad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:9px}

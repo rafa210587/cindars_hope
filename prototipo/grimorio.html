@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grimório de Vaalara</title><style>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grimório de Vaalara</title><link rel="icon" href="data:,"><style>
 *{box-sizing:border-box}body{margin:0;color:#ffedc3;background:#171620;font:16px/1.32 Georgia,serif;--a:#b7afff;--gold:#ffd887}body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#100f20a8,#17112087 38%,#100e19cf),url(arte/entrada-entardecer.webp) center 55%/cover;image-rendering:pixelated}
 button,select{cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:5px 9px}button:hover:not(:disabled),button:focus-visible,summary:hover{color:white;text-shadow:0 0 9px #ffc744}button:disabled{cursor:default;opacity:.65}h1,h2,p,h3{margin:0}main{max-width:1440px;padding:12px 3%;margin:auto}header,nav,.bar,.controls,.below{display:flex;align-items:center;justify-content:space-between;gap:6px}header{color:var(--gold);text-shadow:1px 2px #120e14;border-bottom:2px ridge #cca15e80;padding-bottom:7px}h1{font-size:clamp(22px,2.2vw,34px);font-weight:normal}#readout{color:#ffe8b5}#grid{display:grid;grid-template-columns:1fr min(34%,415px);gap:3%;margin:12px auto}nav{justify-content:center;gap:2%}nav button{display:flex;align-items:center;gap:6px;padding:5px 7px;border-bottom:2px solid transparent;font-weight:bold;text-shadow:1px 2px #110c19}nav button.on{border-color:var(--gold);color:var(--gold);background:linear-gradient(transparent,#d18b3a45)}
 canvas{image-rendering:pixelated}nav canvas{width:31px;height:31px}section{text-align:center}#title{font-size:24px;letter-spacing:1px;margin-top:7px;color:var(--a);text-shadow:2px 2px 1px #130e1b}#desc{font-style:italic;font-size:15px;text-shadow:1px 2px #161021}#map{position:relative;height:clamp(505px,69vh,745px);background:radial-gradient(ellipse,#120f20a1 0%,#160f2670 51%,transparent 72%)}.lines{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#aa987e;stroke-width:2;filter:drop-shadow(1px 2px #18131c)}.open{stroke:var(--a);stroke-width:3}.focus{stroke:var(--gold);stroke-width:3}.must{stroke-dasharray:4 6}.tier{position:absolute;left:0;transform:translateY(-50%);font-size:13px;color:#e8cd9e;text-shadow:1px 2px #160f14}
@@ -90,8 +90,48 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
 .campaign .nd.trainable:after{content:"+";position:absolute;right:-6px;top:-6px;color:#073d37;background:#92f5c6;border:2px solid #153933;border-radius:50%;width:15px;height:15px;font:bold 15px/14px system-ui}
 .campaign .nd kbd{position:absolute;top:-7px;left:-7px;background:#ffda89;color:#402233;border:2px solid #452634;font:700 13px/18px system-ui;width:20px;border-radius:4px}
 .campaign .nd.pass:after{transform:rotate(-45deg)}
+#practice{margin:8px 0;color:#502b23;font:700 13px/1.35 system-ui;text-align:center;font-variant-numeric:tabular-nums}
+#practiceBar:not([hidden]){display:block;width:100%;height:9px;accent-color:#226257;margin-top:3px}
+#seeDuos{color:#245442;text-decoration:underline;text-underline-offset:3px}
+#seeDuos:is(:hover,:focus-visible){color:#622c19}
+#duos button{display:block;width:100%;text-align:left;margin:8px 0;padding:9px 11px;background:#352334;color:#f6e7cc;font:13px/1.4 system-ui;border-left:4px solid #cc883b;border-radius:3px}
+#duos button:hover,#duos button:focus-visible{background:#563342}
+#duos strong,#duos span{display:block;color:#ffd686}
+#duos span{margin:2px 0 4px;color:white;font-weight:600}
+#duos button.paired{border-color:#69cfa4;background:#1e4642}
+#library,#groups,#matches button{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#library{border:1px solid #695545;background:#191728e6;padding:5px;border-radius:5px;margin:3px 0 9px}
+#groups{flex:1}
+#groups button{flex:1;border:1px solid transparent;min-height:36px;color:#f3d298}
+#groups [aria-pressed=true]{color:#2e1720;background:linear-gradient(#ffeab2,#d6a45e);border-color:#f8c975;border-radius:3px;font-weight:bold;text-shadow:0 1px #fff6}
+#searchBox{position:relative;width:42%;max-width:300px}
+#find{background:#0c0e1a;color:#fff2d7;border:1px solid #756043;font:14px Georgia;width:100%;padding:8px 10px;border-radius:3px;outline-color:#ffe49c}
+#find::placeholder{color:#c5b79c}
+#matches{position:absolute;top:100%;right:0;z-index:30;width:min(360px,88vw);padding:7px;max-height:310px;overflow:auto;box-shadow:0 8px 24px #000a;background:#20192a;border:1px solid #a28561}
+#matches button{width:100%;min-height:40px;border-bottom:1px solid #ffffff22;font-size:15px;text-align:left}
+#matches button:hover,#matches button:focus-visible{background:#52354a}
+#matches small{text-align:right;letter-spacing:0;text-transform:none}
+#mode{margin-left:10px}
+body:not(.campaign) :is(#undo,#reset){display:inline-block}
+#grid>section{min-width:0}
+#nav button.on{color:var(--a);border-color:var(--a)}
+#nav button{min-height:44px}
+#title{color:var(--a)}
+#effect{white-space:pre-line}
+#map{background:radial-gradient(ellipse at center,#100f26ba,#17131d42 70%,transparent)}
+@media(max-width:800px){
+ #library{flex-wrap:wrap}#groups{flex-basis:100%}#searchBox,#matches{width:100%;max-width:none}
+ #grid #nav{display:flex;flex-wrap:wrap;gap:3px}
+ #grid #nav button{width:auto;flex:1 0 42%;flex-direction:row;font-size:14px}
+ #grid #nav button:only-child,#grid #nav button:last-child:nth-child(3){flex-basis:100%}
+ #mode:not([hidden]){display:block;margin:9px 0}
+}
 </style><main><header><h1>✦ Grimório de Vaalara</h1><div class="bar"><span id="readout"></span><button id="undo">↶ Desfazer</button><button id="reset">Zerar</button></div><div hidden><span id="meter"></span></div></header>
-<div id="grid"><section><nav id="nav"></nav><h2 id="title"></h2><p id="desc"></p><div id="map"></div><div class="below"><span>● Ativa　◆ Passiva</span><b id="spent"></b><button id="demo">✧ Traçar rota à suprema</button></div></section>
+<div id="grid"><section><div id="library">
+<div id="groups" role="group" aria-label="Disciplinas"></div>
+<div id="searchBox"><input type="search" id="find" aria-label="Procurar nas nove árvores" placeholder="Buscar técnica, efeito ou deus…" autocomplete="off"><div id="matches" hidden></div></div>
+</div>
+<nav id="nav" aria-label="Árvores de habilidades"></nav><h2 id="title"></h2><p id="desc"></p><div id="map"></div><div class="below"><span>● Ativa　◆ Passiva</span><b id="spent"></b><button id="demo">✧ Traçar rota à suprema</button></div></section>
 <aside id="preview"><small id="kind"></small><h2 id="name"></h2><canvas id="film" width="320" height="224"></canvas><div class="controls"><button id="play"></button><button id="replay">↻ Repetir</button><input id="time" aria-label="Instante" type="range" min="0" max="3000" step="10"><button id="speed">1×</button></div>
 <div class="dir"><button id="prev" aria-label="Girar à esquerda">◀</button><span id="bearing">Sudeste</span><button id="next" aria-label="Girar à direita">▶</button></div><div class="rank">Simular patente <button id="rank1">I</button><button id="rank2">II</button><button id="rank3" hidden>III</button></div><label id="levelPicker" hidden>Nível do herói <select id="heroLevel" aria-label="Nível do herói na simulação"><option>1</option><option>10</option><option>20</option><option>30</option><option>40</option><option>50</option><option>60</option><option>70</option><option>80</option><option>90</option><option>100</option></select></label>
 <section id="willPanel" hidden aria-label="Amplitude da magia">
@@ -99,9 +139,12 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
  <div id="willReadout" aria-live="polite"></div>
  <div class="willBar" aria-hidden="true"><span id="willBase"></span><span id="willGain"></span></div>
  <label id="willSim">Simular Vontade investida <select id="willPoints"><option>0</option><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>35</option><option>40</option></select></label>
-</section><small id="category"></small><p id="effect"></p><div id="stats"></div><span id="motion"></span><hr><p id="req"></p><p id="why"></p><button id="buy"></button><div id="slots"></div><div id="report" role="status"></div><button id="mobile">↑ Voltar à árvore</button></aside></div>
-<details><summary>⚜ Companheiros de jornada</summary><select id="npc"></select><div id="comp"></div></details>
-<details><summary>Como ler o grimório</summary>Comece pela raiz embaixo. Os números à esquerda indicam o investimento mínimo na árvore. As cinco supremas têm três patentes e os demais talentos têm duas. A base considera nível 1, sem arma, atributos investidos ou bônus. Os valores por impacto são arredondados antes de defesa, reações e críticos. A área indica o raio de seleção ou dispersão. A linha tracejada indica um requisito adicional. A redistribuição é feita na Fonte. Clique na cena ou use as setas para apontar em oito direções. A prévia usa os efeitos e os intervalos dos golpes de combate. Os bonecos simulam os alvos. O dano exibido é bruto, antes das resistências e de reações. Compare patentes sem gastar pontos.</details>
+</section><small id="category"></small><p id="effect"></p>
+<div id="practice" hidden><span id="practiceLabel"></span><button type="button" id="seeDuos" hidden></button><progress id="practiceBar" aria-labelledby="practiceLabel"></progress></div>
+<div id="duos"></div><div id="stats"></div><span id="motion"></span><hr><p id="req"></p><p id="why"></p><button id="buy"></button><div id="slots"></div><div id="report" role="status"></div><button id="mobile">↑ Voltar à árvore</button></aside></div>
+<details><summary>⚜ Companheiros de jornada</summary><select id="npc" aria-label="Companheiro"></select>
+<label id="mode" hidden>Tática do grupo <select id="allyMode"><option value="protect">Proteger</option><option value="pair">Preparar dupla</option><option value="attack">Pressionar</option></select></label><div id="comp"></div></details>
+<details><summary>Como ler o grimório</summary>Comece pela raiz da árvore. Os números à esquerda indicam o investimento mínimo na árvore. Ativas têm três patentes e passivas têm duas. Cada patente custa um ponto. Para evoluir uma ativa, acerte inimigos, cure feridas, absorva dano ou use a técnica em sua finalidade. Conta uma vez por ação. A prática é acumulada e continua após a redistribuição. Equipe as duas técnicas da sinergia e siga a ordem indicada. A estrela no atalho indica que a segunda ação está pronta. A base considera nível 1, sem arma, atributos investidos ou bônus. Os valores por impacto são arredondados antes de defesa, reações e críticos. A área indica o raio de seleção ou dispersão. A linha tracejada indica um requisito adicional. A redistribuição é feita na Fonte. Clique na cena ou use as setas para apontar em oito direções. A prévia usa os efeitos e os intervalos dos golpes de combate. Os bonecos simulam os alvos. O dano exibido é bruto, antes das resistências e de reações. Compare patentes sem gastar pontos.</details>
 </main>
 <script src="personagem-quadros.js"></script>
 <script src="arcos-visuais.js"></script>
@@ -120,9 +163,9 @@ aside{align-self:start;position:relative;background:linear-gradient(90deg,#a7612
 <script src="gestos-equipados.js"></script>
 <script src="aventura-dados.js"></script>
 <script src="grimorio-dados.js"></script>
-<script src="grimorio.js?v=magia-unificada"></script>
+<script src="escolas-catalogo.js"></script><script src="escolas-ritos.js"></script><script src="escolas-aliados.js"></script><script src="grimorio-duplas.js"></script><script src="aparicoes-vaalara.js"></script><script src="grimorio.js?v=magia-unificada"></script>
 <script src="fonte-kanthor.js"></script>
-<script src="grimorio-efeitos.js?v=magia-unificada"></script>
+<script src="grimorio-efeitos.js?v=magia-unificada"></script><script src="escolas-efeitos.js"></script><script src="assinaturas.js"></script>
 <script src="grimorio-icones.js"></script><script src="grimorio-painel.js?v=magia-unificada"></script>
 <script src="foco-controle.js"></script>
 </html>

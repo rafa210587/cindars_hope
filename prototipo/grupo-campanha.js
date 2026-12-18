@@ -7,12 +7,15 @@ const pilots={
  npc_liora:['Liora','Musicista','wand_simple','robe_study1','ivory','cape_2','','nyx','storm',.95]
 };
 const sheetKey=key=>key;
+const kitFor=key=>(globalThis.Grimorio||(typeof require==='function'?require('./grimorio.js'):null))?.kits?.get(key);
 function create(key){
  const fullName=AldeiaDados.people[key]?.name||'Nymiriano';
  const suit=ElencoArticulado.cast[key.slice(4)][4];
  const [name,job,id,armor,dye,cape,shield,neck,element,pace]=pilots[key]||
    [fullName,'',suit==='robe'?'staff_oak':'sword_iron',suit==='robe'?'robe_study1':suit==='plate'?'heavy_steel':'light_leather',null,'','','','',.87];
  const defaults={id:'weapon_'+id,armor:'item_armor_'+armor,cape,shield,neck:neck?'item_acc_amulet_'+neck:'',element};
+ const kit=kitFor(key);
+ if(kit){defaults.id=kit.weapon;defaults.shield=kit.shield||'';}
  return {name,fullName,job,key,pace,dye,defaults,gear:{...defaults},trails:new Map()};
 }
 // Detalhes locais acompanham o quadril e ficam atrás do braço mais próximo.
@@ -72,7 +75,9 @@ function members(s){
    const choice=v.outfits?.[m.key];
    if(!m.gear||m.choice!==choice){
      m.choice=choice;
-     m.gear=choice||(typeof ElencoArticulado!=='undefined'?create(m.key).defaults:{id:'weapon_'+(pilots[m.key]?.[2]||'sword_iron'),shield:pilots[m.key]?.[6]||''});
+     const kit=kitFor(m.key);
+     m.gear=choice||(typeof ElencoArticulado!=='undefined'?create(m.key).defaults:{id:kit?.weapon||'weapon_sword_iron',shield:kit?.shield||''});
+     delete m.swapWeapon;
      m.attack=null;m.actor=null;m.lastCombat=-Infinity;
    }
  }
@@ -136,7 +141,9 @@ function advance(s,dt,scale,pass,battle){
    }
    const face=p=>{m.dir=(Math.round(Math.atan2((p.y-m.y)*h,(p.x-m.x)*w)*4/Math.PI)+8)%8;};
    const id=m.gear.id,ranged=/^weapon_(bow|crossbow|staff|wand)_/.test(id);
-   const range=ranged?155:id.includes('spear')?44:31;
+   const touch=m.key==='npc_maelor'&&!(s.adv.rites?.echoes?.[m.key]>0)&&globalThis.Grimorio?.allyRank?.(s,m.key,'N1');
+   const flank=m.key==='npc_yael'&&s.adv.slots?.includes(globalThis.Grimorio?.catalog?.C06?.action);
+   const range=touch?35:flank?72:ranged?155:id.includes('spear')?44:31;
    const command=orderState(s),active=command?.order,focus=active==='focus',protect=active==='protect';
    if(command?.stunned)m.attack=null;
    const role=specialty(m.gear),skill=training(s,m);
@@ -165,7 +172,7 @@ function advance(s,dt,scale,pass,battle){
    }
    if(target&&dist(m,s)<24){
      // Rodeia o alvo sem ficar sobre os pés do herói.
-     const radius=ranged?Math.min(120,Math.max(62,dist(m,target))):range-2;
+     const radius=ranged&&!touch?Math.min(120,range-2,Math.max(62,dist(m,target))):range-2;
      let best=null;
      for(let n=0;n<12;n++){
        const angle=n*Math.PI/6;
@@ -223,9 +230,10 @@ function draw(ctx,m,x,y,scale,img,time){
  const sheet=img('arte/habitantes/'+sheetKey(m.key)+'.png');
  if(!sheet?.naturalWidth)return;
  const a=m.actor??=create(m.key);
- a.gear=m.gear;a.views??=[];
+ const swapping=m.swapWeapon&&m.swapUntil>time;
+ a.gear=swapping?{...m.gear,id:m.swapWeapon,shield:''}:m.gear;a.views??=[];
  const dir=Piloto.dirs[m.dir],body=a.views[m.dir]??=ElencoArticulado.companion(m.key,dir,sheet);
- const action=m.attack?.action||(m.walk?'walk':'idle');
+ const action=swapping?(m.swapWeapon.includes('bow')?'shot':'light'):m.attack?.action||(m.walk?'walk':'idle');
  const phase=m.attack?Math.min(1,(time-m.attack.start)/(m.attack.end-m.attack.start)):m.walk?m.stride/38%1:time/1.8%1;
  if(!surface)surface=Object.assign(document.createElement('canvas'),{width:400,height:320});
  const c=surface.getContext('2d'),opt=equipped(c,a,dir,action,null);

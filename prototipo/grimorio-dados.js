@@ -52,7 +52,7 @@ globalThis.GrimorioDados={
     {
      "id": 8,
      "label": "Desafio de Kaand",
-     "effect": "Provoque inimigos ao redor por 2 s.",
+     "effect": "Provoque inimigos ao redor por {2|3|4} s.",
      "fx": true
     },
     {
@@ -142,7 +142,7 @@ globalThis.GrimorioDados={
     {
      "id": 23,
      "label": "Muralha de Kanthor",
-     "effect": "Crie uma barreira pessoal para absorver a próxima sequência de golpes.",
+     "effect": "Crie uma barreira pessoal para absorver golpes, evitar interrupção da conjuração e proteger o aliado próximo do atordoamento da investida meteórica.",
      "fx": true
     },
     {
@@ -234,7 +234,7 @@ globalThis.GrimorioDados={
     {
      "id": 13,
      "label": "Pino da Caçada",
-     "effect": "Acerte uma presa e reduza sua velocidade por {2|3} s se ela não resistir.",
+     "effect": "Acerte uma presa e reduza sua velocidade por {2|3|4} s se ela não resistir.",
      "fx": true
     },
     {
@@ -246,7 +246,7 @@ globalThis.GrimorioDados={
     {
      "id": 15,
      "label": "Flecha de Sino",
-     "effect": "Distraia inimigos comuns por {1|2} s e aplique lentidão por {2|3} s, sujeita a resistência.",
+     "effect": "Distraia inimigos comuns por {1|2|3} s e aplique lentidão por {2|3|4} s, sujeita a resistência.",
      "fx": true
     },
     {
@@ -326,7 +326,7 @@ globalThis.GrimorioDados={
     {
      "id": 3,
      "label": "Laço de Gelo",
-     "effect": "Molhe uma presa por 4 s e aplique lentidão por {2|3} s. Gelo e raio aproveitam o estado molhado.",
+     "effect": "Molhe uma presa por 4 s e aplique lentidão por {2|3|4} s. Gelo e raio aproveitam o estado molhado.",
      "fx": true
     },
     {
@@ -356,7 +356,7 @@ globalThis.GrimorioDados={
     {
      "id": 8,
      "label": "Rajada Gélida",
-     "effect": "Molhe até três inimigos à frente por 4 s e aplique lentidão por {2|3} s.",
+     "effect": "Molhe até três inimigos à frente por 4 s e aplique lentidão por {2|3|4} s.",
      "fx": true
     },
     {
@@ -386,7 +386,7 @@ globalThis.GrimorioDados={
     {
      "id": 13,
      "label": "Sigilos Lentificantes",
-     "effect": "Aplique lentidão por {2|3} s na área. Alvos resistentes podem escapar.",
+     "effect": "Aplique lentidão por {2|3|4} s na área. Alvos resistentes podem escapar.",
      "fx": true
     },
     {
@@ -422,7 +422,7 @@ globalThis.GrimorioDados={
     {
      "id": 19,
      "label": "Equilíbrio Térmico",
-     "effect": "Recupere {1|2} de mana por reação elemental ativada.",
+     "effect": "Recupere {1|2} de mana por alvo em reação, uma vez por conjuração. Com Condutor de Mana, a recuperação total se limita a 75% do custo.",
      "fx": false
     },
     {
@@ -440,13 +440,13 @@ globalThis.GrimorioDados={
     {
      "id": 22,
      "label": "Condutor de Mana",
-     "effect": "Recupere {3|6} de mana quando um pulso atingir três ou mais alvos, uma vez por magia.",
+     "effect": "Recupere {3|6} de mana quando um pulso atingir três ou mais alvos, uma vez por magia. Recuperação total com Equilíbrio Térmico limitada a 75% do custo.",
      "fx": false
     },
     {
      "id": 23,
      "label": "Muralha de Gelo",
-     "effect": "Erga gelo na área do alvo. Os estilhaços causam dano e lentidão por {2|3} s.",
+     "effect": "Erga gelo na área do alvo. Os estilhaços causam dano e lentidão por {2|3|4} s.",
      "fx": true
     },
     {
@@ -466,7 +466,7 @@ globalThis.GrimorioDados={
     {
      "id": 1,
      "label": "Instinto de Sobrevivência",
-     "effect": "Revele perigos e armadilhas próximos por {9|14} s.",
+     "effect": "Revele perigos e armadilhas próximos por {9|14|20} s.",
      "fx": true
     },
     {
@@ -478,7 +478,7 @@ globalThis.GrimorioDados={
     {
      "id": 3,
      "label": "Isca de Pólen",
-     "effect": "A isca distrai inimigos comuns por {1|2} s e causa lentidão por {2|3} s se não resistirem.",
+     "effect": "A isca distrai inimigos comuns por {1|2|3} s e causa lentidão por {2|3|4} s se não resistirem.",
      "fx": true
     },
     {
@@ -496,7 +496,7 @@ globalThis.GrimorioDados={
     {
      "id": 6,
      "label": "Sinal de Retirada",
-     "effect": "Ganhe 0,6 s de proteção e recue por {3|5} s. Esquivar-se ao se afastar custa 30% menos vigor.",
+     "effect": "Ganhe 0,6 s de proteção e recue por {3|5|7} s. Esquivar-se ao se afastar custa 30% menos vigor.",
      "fx": true
     },
     {
@@ -508,7 +508,7 @@ globalThis.GrimorioDados={
     {
      "id": 8,
      "label": "Raízes de Tandra",
-     "effect": "As raízes distraem uma presa comum por {1|2} s e aplicam lentidão por {2|3} s.",
+     "effect": "As raízes distraem uma presa comum por {1|2|3} s e aplicam lentidão por {2|3|4} s.",
      "fx": true
     },
     {
@@ -520,13 +520,13 @@ globalThis.GrimorioDados={
     {
      "id": 10,
      "label": "Campo Seguro",
-     "effect": "Monte um acampamento por {15|24} s. Receba uma barreira e reduza em 30% a fome e a fadiga no campo.",
+     "effect": "Monte um acampamento por {15|24|33} s. Receba uma barreira e reduza em 30% a fome e a fadiga no campo.",
      "fx": true
     },
     {
      "id": 11,
      "label": "Passo de Nyx",
-     "effect": "Avance por terreno livre, receba 0,6 s de proteção e ganhe retirada por {3|5} s.",
+     "effect": "Avance por terreno livre, receba 0,6 s de proteção e ganhe retirada por {3|5|7} s.",
      "fx": true
     },
     {
@@ -538,7 +538,7 @@ globalThis.GrimorioDados={
     {
      "id": 13,
      "label": "Unguento Antídoto",
-     "effect": "Remova veneno, recupere vida e evite nova intoxicação por {4|6} s.",
+     "effect": "Remova veneno, recupere vida e evite nova intoxicação por {4|6|8} s.",
      "fx": true
     },
     {
@@ -550,13 +550,13 @@ globalThis.GrimorioDados={
     {
      "id": 15,
      "label": "Facho de Resgate",
-     "effect": "Ilumine os arredores e revele perigos por {9|14} s.",
+     "effect": "Indique a saída, facilite a retirada e revele perigos por {9|14|20} s.",
      "fx": true
     },
     {
      "id": 16,
      "label": "Cordão de Vida",
-     "effect": "Recupere vida e amplifique em 35% as próximas curas diretas do grimório por {4|6} s.",
+     "effect": "Recupere vida e amplifique em 35% as próximas curas diretas do grimório por {4|6|8} s.",
      "fx": true
     },
     {
@@ -580,7 +580,7 @@ globalThis.GrimorioDados={
     {
      "id": 20,
      "label": "Bosque de Espinhos",
-     "effect": "Espinhos ferem a área e aplicam lentidão por {2|3} s a quem não resistir.",
+     "effect": "Espinhos ferem a área e aplicam lentidão por {2|3|4} s a quem não resistir.",
      "fx": true
     },
     {
@@ -598,7 +598,7 @@ globalThis.GrimorioDados={
     {
      "id": 23,
      "label": "Olho do Vendaval",
-     "effect": "Afaste inimigos comuns e aplique lentidão por {2|3} s na área.",
+     "effect": "Afaste inimigos comuns e aplique lentidão por {2|3|4} s na área.",
      "fx": true
     },
     {
@@ -642,7 +642,7 @@ globalThis.GrimorioDados={
     {
      "id": 5,
      "label": "Orvalho de Thandra",
-     "effect": "Na fazenda, regue até {3|5} canteiros preparados e secos. Na caverna, molhe os alvos por 4 s para preparar gelo ou raio.",
+     "effect": "Na fazenda, regue até {3|5|8} canteiros preparados e secos. Na caverna, molhe os alvos por {4|5|6} s para preparar gelo ou raio.",
      "fx": true
     },
     {
@@ -660,7 +660,7 @@ globalThis.GrimorioDados={
     {
      "id": 8,
      "label": "Grampo de Aço",
-     "effect": "Distraia uma presa comum por {1|2} s e aplique lentidão por {2|3} s se ela não resistir.",
+     "effect": "Distraia uma presa comum por {1|2|3} s e aplique lentidão por {2|3|4} s se ela não resistir.",
      "fx": true
     },
     {
@@ -678,7 +678,7 @@ globalThis.GrimorioDados={
     {
      "id": 11,
      "label": "Frasco de Breu",
-     "effect": "Cubra a área de breu por 6 s e cause lentidão por {2|3} s. Fogo ou bomba consome a camada para ampliar o dano.",
+     "effect": "Cubra a área de breu por {6|8|10} s e cause lentidão por {2|3|4} s. Fogo ou bomba consome a camada para ampliar o dano.",
      "fx": true
     },
     {
@@ -690,7 +690,7 @@ globalThis.GrimorioDados={
     {
      "id": 13,
      "label": "Estaca Condutora",
-     "effect": "Marque os atingidos como condutores por 8 s. A próxima descarga elétrica consome a marca e causa 32% mais dano.",
+     "effect": "Marque os atingidos como condutores por {8|10|13} s. A próxima descarga elétrica consome a marca e causa 32% mais dano.",
      "fx": true
     },
     {
@@ -702,7 +702,7 @@ globalThis.GrimorioDados={
     {
      "id": 15,
      "label": "Selo de Eficiência",
-     "effect": "Poupe {15|25}% de vigor nas tarefas de canteiro, bancada e produção de bolso por {30|45} s.",
+     "effect": "Poupe {15|25|35}% de vigor nas tarefas de canteiro, bancada e produção de bolso por {30|45|60} s.",
      "fx": true
     },
     {
@@ -900,24 +900,37 @@ globalThis.GrimorioDados={
    "ids": [
     "C03",
     "C02",
-    "C01",
+    "A1",
     "C08",
     "C14",
     "C10",
     "C05",
     "S19",
-    "C16"
+    "C16",
+    "C23",
+    "C15",
+    "C13",
+    "S06",
+    "S15",
+    "A4"
    ],
-   "combo": "Após Guarda de Travessia, use Martelo da Muralha em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "C03",
-   "finish": "C10"
+   "combo": "Após Selo de Kanthor, use Martelo da Muralha em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "A1",
+   "finish": "C10",
+   "previous": {
+    "start": "C03",
+    "finish": "C10"
+   },
+   "rule": "Aparar a primeira investida no portão. Evitar sobrepor duas guardas.",
+   "weapon": "weapon_sword_steel",
+   "shield": "item_shield_round_iron"
   },
   {
    "key": "brumdar",
    "name": "Brumdar Ferro-Quieto",
    "role": "Ferreiro de ruptura",
    "ids": [
-    "C01",
+    "P1",
     "O04",
     "O06",
     "C10",
@@ -925,11 +938,23 @@ globalThis.GrimorioDados={
     "O10",
     "C16",
     "O17",
-    "O18"
+    "O18",
+    "C05",
+    "C13",
+    "C15",
+    "O03",
+    "O13",
+    "O23"
    ],
-   "combo": "Após Martelo da Muralha, use Engenho de Cerco em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "C10",
-   "finish": "O18"
+   "combo": "Após Falha de Kaand, use Engenho de Cerco em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "P1",
+   "finish": "O18",
+   "previous": {
+    "start": "C10",
+    "finish": "O18"
+   },
+   "rule": "Abrir a linha de ruptura quando houver dois alvos alinhados.",
+   "weapon": "weapon_hammer_bromecian"
   },
   {
    "key": "corvus",
@@ -941,14 +966,26 @@ globalThis.GrimorioDados={
     "S05",
     "M06",
     "M17",
-    "M01",
+    "A2",
     "S16",
     "S19",
-    "M03"
+    "M03",
+    "A1",
+    "A3",
+    "A4",
+    "S13",
+    "S21",
+    "S10"
    ],
-   "combo": "Após Sopro de Anya, use Bola de Fogo em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "M15",
-   "finish": "M05"
+   "combo": "Após Véu da Fonte, use Corrente Relâmpago em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "A2",
+   "finish": "M10",
+   "previous": {
+    "start": "M15",
+    "finish": "M05"
+   },
+   "rule": "Apagar queimadura e criar uma janela de descarga no vapor.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "dagna",
@@ -958,16 +995,28 @@ globalThis.GrimorioDados={
     "S01",
     "O04",
     "O06",
-    "C10",
+    "P1",
     "S07",
     "O13",
     "O03",
     "O09",
-    "O18"
+    "O18",
+    "O08",
+    "O11",
+    "O23",
+    "J3",
+    "S15",
+    "O10"
    ],
-   "combo": "Após Instinto de Sobrevivência, use Martelo da Muralha em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "S01",
-   "finish": "C10"
+   "combo": "Após Falha de Kaand, use Bomba Improvisada em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "P1",
+   "finish": "O03",
+   "previous": {
+    "start": "S01",
+    "finish": "C10"
+   },
+   "rule": "Expor o corredor de pedra antes da detonação.",
+   "weapon": "weapon_hammer_steel"
   },
   {
    "key": "eiran",
@@ -977,19 +1026,32 @@ globalThis.GrimorioDados={
     "S03",
     "S07",
     "S06",
-    "D13",
+    "J1",
     "S09",
     "S08",
     "S15",
     "D12",
-    "S18"
+    "S18",
+    "J2",
+    "S01",
+    "S10",
+    "S23",
+    "S05",
+    "S20"
    ],
-   "combo": "Após Isca de Pólen, use Bosque de Espinhos em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "S03",
-   "finish": "S20"
+   "combo": "Após Lobo de Thandra, use Bosque de Espinhos em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "J1",
+   "finish": "S20",
+   "previous": {
+    "start": "S03",
+    "finish": "S20"
+   },
+   "rule": "Mandar o lobo cercar a presa longe do herói.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "gruta",
+   "healBelow": 0.85,
    "name": "Gruta Panela-Funda",
    "role": "Cozinheira de campanha",
    "ids": [
@@ -999,13 +1061,25 @@ globalThis.GrimorioDados={
     "S13",
     "O12",
     "S10",
-    "S01",
+    "A4",
     "S04",
-    "S18"
+    "S18",
+    "S06",
+    "S16",
+    "S21",
+    "O05",
+    "M15",
+    "M06"
    ],
-   "combo": "Após Campo Seguro, use Minas em Cadeia em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "S10",
-   "finish": "O21"
+   "combo": "Após Círculo da Trégua, use Ruptura de Kaand em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "A4",
+   "finish": "C20",
+   "previous": {
+    "start": "S10",
+    "finish": "O21"
+   },
+   "rule": "Montar o círculo quando a dupla estiver próxima e sob pressão.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "gurd",
@@ -1020,11 +1094,23 @@ globalThis.GrimorioDados={
     "C10",
     "C13",
     "C19",
-    "C18"
+    "J3",
+    "P1",
+    "C08",
+    "C16",
+    "C23",
+    "O08",
+    "O18"
    ],
-   "combo": "Após Salto Devastador, use Chuva da Lua Nova em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "C13",
-   "finish": "D10"
+   "combo": "Após Sentinela de Thoren, use Chuva da Lua Nova em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "J3",
+   "finish": "D10",
+   "previous": {
+    "start": "C13",
+    "finish": "D10"
+   },
+   "rule": "Segurar o gargalo antes da chuva de flechas.",
+   "weapon": "weapon_hammer_steel"
   },
   {
    "key": "hess",
@@ -1037,13 +1123,26 @@ globalThis.GrimorioDados={
     "O08",
     "O09",
     "O16",
-    "C01",
+    "A3",
     "O17",
-    "C16"
+    "C16",
+    "C08",
+    "C10",
+    "C23",
+    "A1",
+    "S05",
+    "S06"
    ],
-   "combo": "Após Tela de Cobre, use Disparo Carregado em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "O16",
-   "finish": "D03"
+   "combo": "Após Prisma de Alihana, use Disparo Carregado em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "A3",
+   "finish": "D03",
+   "previous": {
+    "start": "O16",
+    "finish": "D03"
+   },
+   "rule": "Interceptar o primeiro disparo durante o preparo do arqueiro.",
+   "weapon": "weapon_sword_steel",
+   "shield": "item_shield_round_iron"
   },
   {
    "key": "hund",
@@ -1055,14 +1154,27 @@ globalThis.GrimorioDados={
     "S01",
     "C08",
     "C14",
-    "C01",
+    "L1",
     "C15",
     "S02",
-    "C16"
+    "C16",
+    "C11",
+    "C23",
+    "S15",
+    "S06",
+    "L2",
+    "S23"
    ],
-   "combo": "Após Desafio de Kaand, use Linha Perfurante em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "C08",
-   "finish": "D08"
+   "combo": "Após Riposta de Alihana, use Sentença do Pomo em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "L1",
+   "finish": "C15",
+   "previous": {
+    "start": "C08",
+    "finish": "D08"
+   },
+   "rule": "Esperar o ataque comum e abrir o flanco com a riposta.",
+   "weapon": "weapon_sword_steel",
+   "shield": "item_shield_round_iron"
   },
   {
    "key": "liora",
@@ -1075,13 +1187,25 @@ globalThis.GrimorioDados={
     "M06",
     "M17",
     "S16",
-    "M01",
+    "A4",
     "S19",
-    "M03"
+    "M03",
+    "E1",
+    "J2",
+    "S21",
+    "M13",
+    "A3",
+    "S13"
    ],
-   "combo": "Após Cordão de Vida, use Mísseis Arcanos em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "S16",
-   "finish": "M21"
+   "combo": "Após Círculo da Trégua, use Mísseis Arcanos em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "A4",
+   "finish": "M21",
+   "previous": {
+    "start": "S16",
+    "finish": "M21"
+   },
+   "rule": "Sustentar o canal de disparos de dentro do círculo.",
+   "weapon": "weapon_wand_simple"
   },
   {
    "key": "maelor",
@@ -1093,14 +1217,26 @@ globalThis.GrimorioDados={
     "M13",
     "S15",
     "S02",
-    "M16",
-    "D15",
+    "N1",
+    "N4",
     "M17",
-    "M18"
+    "N6",
+    "N2",
+    "N3",
+    "N5",
+    "M11",
+    "M06",
+    "S06"
    ],
-   "combo": "Após Sigilos Lentificantes, use Chuva de Meteoros em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "M13",
-   "finish": "M24"
+   "combo": "Após Névoa Fúnebre, use Chuva de Meteoros em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "N6",
+   "finish": "M24",
+   "previous": {
+    "start": "M13",
+    "finish": "M24"
+   },
+   "rule": "Gerar ecos com Toque do Véu, gastar no servo e cobrir os arqueiros inimigos com névoa antes da chuva.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "mara",
@@ -1110,16 +1246,28 @@ globalThis.GrimorioDados={
     "S06",
     "O07",
     "D01",
-    "O15",
+    "D15",
     "O19",
     "S10",
     "O16",
     "S19",
-    "D11"
+    "D11",
+    "D03",
+    "D05",
+    "D08",
+    "D13",
+    "D23",
+    "S15"
    ],
-   "combo": "Após Presa de Tandra, use Tiro Triplo em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "D01",
-   "finish": "D05"
+   "combo": "Após Flecha de Sino, use Tiro Triplo em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "D15",
+   "finish": "D05",
+   "previous": {
+    "start": "D01",
+    "finish": "D05"
+   },
+   "rule": "Reunir patrulhas dispersas para o leque.",
+   "weapon": "weapon_bow_steel"
   },
   {
    "key": "mella",
@@ -1129,16 +1277,28 @@ globalThis.GrimorioDados={
     "S05",
     "S09",
     "M01",
-    "O01",
+    "A2",
     "O12",
     "S10",
     "S13",
     "S19",
-    "M15"
+    "M15",
+    "S16",
+    "S21",
+    "S06",
+    "O05",
+    "M06",
+    "A4"
    ],
-   "combo": "Após Bálsamo de Campo, use Avanço de Aço em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "S05",
-   "finish": "C01"
+   "combo": "Após Véu da Fonte, use Avanço de Aço em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "A2",
+   "finish": "C01",
+   "previous": {
+    "start": "S05",
+    "finish": "C01"
+   },
+   "rule": "Proteger a entrada contra fogo e curar só com vida faltando.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "mirela",
@@ -1153,11 +1313,19 @@ globalThis.GrimorioDados={
     "S16",
     "O16",
     "M17",
-    "M01"
+    "A3",
+    "A1",
+    "A2",
+    "A4",
+    "S21",
+    "M15",
+    "M13"
    ],
    "combo": "Após Guarda Elemental, use Tempestade de Senya em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "M06",
-   "finish": "M18"
+   "finish": "M18",
+   "rule": "Garantir a preparação da tempestade alternando barreira e prisma.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "nimble",
@@ -1169,14 +1337,22 @@ globalThis.GrimorioDados={
     "O08",
     "O06",
     "O07",
-    "O10",
+    "J3",
     "O13",
     "O17",
-    "O18"
+    "O18",
+    "O11",
+    "O16",
+    "O20",
+    "O21",
+    "O23",
+    "S01"
    ],
    "combo": "Após Estaca Condutora, use Corrente Relâmpago em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "O13",
-   "finish": "M10"
+   "finish": "M10",
+   "rule": "Usar o autômato para manter um grupo ao alcance da estaca.",
+   "weapon": "weapon_hammer_steel"
   },
   {
    "key": "orlan",
@@ -1188,21 +1364,29 @@ globalThis.GrimorioDados={
     "O11",
     "S05",
     "O12",
-    "O01",
+    "O05",
     "S10",
     "O02",
-    "S13"
+    "S13",
+    "O03",
+    "O08",
+    "O13",
+    "O21",
+    "S06",
+    "S15"
    ],
    "combo": "Após Frasco de Breu, use Fagulha Ígnea em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "O11",
-   "finish": "M01"
+   "finish": "M01",
+   "rule": "Escolher breu para fogo e irrigação para gelo ou raio.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "ozzra",
    "name": "Ozzra Fumacazul",
    "role": "Alquimista",
    "ids": [
-    "M01",
+    "N3",
     "M02",
     "O03",
     "M11",
@@ -1210,11 +1394,23 @@ globalThis.GrimorioDados={
     "S13",
     "O11",
     "M19",
-    "M18"
+    "M18",
+    "N6",
+    "M03",
+    "O05",
+    "O13",
+    "O23",
+    "S05"
    ],
-   "combo": "Após Frasco de Breu, use Bola de Fogo em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "O11",
-   "finish": "M05"
+   "combo": "Após Poça de Veneno, use Bola de Fogo em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "M11",
+   "finish": "M05",
+   "previous": {
+    "start": "O11",
+    "finish": "M05"
+   },
+   "rule": "Envenenar o grupo, reservar a poça para a combustão do herói.",
+   "weapon": "weapon_wand_simple"
   },
   {
    "key": "pip",
@@ -1227,13 +1423,21 @@ globalThis.GrimorioDados={
     "S06",
     "D12",
     "D13",
-    "S15",
+    "D15",
     "S02",
-    "D11"
+    "D11",
+    "D05",
+    "D08",
+    "D06",
+    "D16",
+    "D23",
+    "S01"
    ],
    "combo": "Após Presa de Tandra, use Disparo Carregado em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "D01",
-   "finish": "D03"
+   "finish": "D03",
+   "rule": "Distrair o grupo com o sino e marcar a presa distante.",
+   "weapon": "weapon_bow_steel"
   },
   {
    "key": "renko",
@@ -1243,16 +1447,25 @@ globalThis.GrimorioDados={
     "S03",
     "O07",
     "D15",
-    "O03",
+    "L2",
     "O19",
     "D11",
     "S01",
     "D04",
-    "D01"
+    "D01",
+    "D05",
+    "D13",
+    "D16",
+    "D23",
+    "L1",
+    "C11"
    ],
    "combo": "Após Flecha de Sino, use Bomba Improvisada em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "D15",
-   "finish": "O03"
+   "finish": "O03",
+   "rule": "Atrair para o sino e abrir espaço com vento se alguém se aproximar.",
+   "weapon": "weapon_bow_steel",
+   "secondary": "weapon_dagger_steel"
   },
   {
    "key": "sael",
@@ -1267,11 +1480,23 @@ globalThis.GrimorioDados={
     "O05",
     "D11",
     "S17",
-    "D18"
+    "E1",
+    "J2",
+    "D05",
+    "D16",
+    "D23",
+    "S08",
+    "S06"
    ],
-   "combo": "Após Orvalho de Thandra, use Tempestade de Senya em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "O05",
-   "finish": "M18"
+   "combo": "Após Maré da Fonte, use Tempestade de Senya em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "E1",
+   "finish": "M18",
+   "previous": {
+    "start": "O05",
+    "finish": "M18"
+   },
+   "rule": "Molhar a frente evitando empurrar inimigos para fora da tempestade.",
+   "weapon": "weapon_bow_steel"
   },
   {
    "key": "savra",
@@ -1286,14 +1511,28 @@ globalThis.GrimorioDados={
     "M01",
     "S13",
     "C19",
-    "C18"
+    "A1",
+    "C08",
+    "C10",
+    "C16",
+    "C23",
+    "S06",
+    "O16"
    ],
-   "combo": "Após Guarda Elemental, use Arrancada de Combate em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "M06",
-   "finish": "C11"
+   "combo": "Após Selo de Kanthor, use Arrancada de Combate em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "A1",
+   "finish": "C11",
+   "previous": {
+    "start": "M06",
+    "finish": "C11"
+   },
+   "rule": "Absorver a primeira pancada e sinalizar a entrada protegida.",
+   "weapon": "weapon_sword_steel",
+   "shield": "item_shield_round_iron"
   },
   {
    "key": "sylveth",
+   "setupInterval": 21,
    "name": "Sylveth",
    "role": "Cultivadora e arqueira",
    "ids": [
@@ -1305,11 +1544,19 @@ globalThis.GrimorioDados={
     "D10",
     "S01",
     "D17",
-    "D18"
+    "J1",
+    "D05",
+    "D06",
+    "D13",
+    "S20",
+    "O05",
+    "J2"
    ],
    "combo": "Após Raízes de Tandra, use Poça de Veneno em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "S08",
-   "finish": "M11"
+   "finish": "M11",
+   "rule": "Usar raízes para reter a presa, depois posicionar o lobo fora da poça.",
+   "weapon": "weapon_bow_steel"
   },
   {
    "key": "thalindra",
@@ -1318,17 +1565,29 @@ globalThis.GrimorioDados={
    "ids": [
     "M03",
     "M04",
-    "M05",
+    "M20",
     "M13",
     "M12",
     "M10",
     "M06",
     "M02",
-    "M18"
+    "M18",
+    "E1",
+    "M05",
+    "M08",
+    "M21",
+    "M23",
+    "M16"
    ],
-   "combo": "Após Laço de Gelo, use Corrente Relâmpago em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "M03",
-   "finish": "M10"
+   "combo": "Após Vórtice Arcano, use Tempestade de Senya em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "M20",
+   "finish": "M18",
+   "previous": {
+    "start": "M03",
+    "finish": "M10"
+   },
+   "rule": "Puxar presas dispersas antes do primeiro raio.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "tibbet",
@@ -1340,21 +1599,34 @@ globalThis.GrimorioDados={
     "S15",
     "M15",
     "S09",
-    "M03",
+    "A3",
     "S10",
     "M17",
-    "S18"
+    "S18",
+    "A2",
+    "A4",
+    "S21",
+    "M06",
+    "M13",
+    "M05"
    ],
-   "combo": "Após Facho de Resgate, use Ricochete Lunar em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "S15",
-   "finish": "D16"
+   "combo": "Após Prisma de Alihana, use Ricochete Lunar em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "A3",
+   "finish": "D16",
+   "previous": {
+    "start": "S15",
+    "finish": "D16"
+   },
+   "rule": "Aguardar disparo inimigo e expor o atirador ao ricochete.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "tovin",
+   "secondary": "weapon_bow_steel",
    "name": "Tovin Mãos-de-Selo",
    "role": "Intendente",
    "ids": [
-    "O15",
+    "O13",
     "O04",
     "O01",
     "D01",
@@ -1362,11 +1634,23 @@ globalThis.GrimorioDados={
     "O10",
     "O16",
     "O12",
-    "D11"
+    "D11",
+    "O03",
+    "O06",
+    "O18",
+    "O20",
+    "O21",
+    "O23"
    ],
-   "combo": "Após Tela de Cobre, use Bateria de Cerco em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "O16",
-   "finish": "O20"
+   "combo": "Após Estaca Condutora, use Bobina de Thoren em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "O13",
+   "finish": "O23",
+   "previous": {
+    "start": "O16",
+    "finish": "O20"
+   },
+   "rule": "Montar o condutor para uma descarga da bobina.",
+   "weapon": "weapon_hammer_steel"
   },
   {
    "key": "vaalara_wanderer_01",
@@ -1379,13 +1663,21 @@ globalThis.GrimorioDados={
     "S06",
     "S12",
     "S03",
-    "D11",
+    "J2",
     "S02",
-    "S05"
+    "S05",
+    "S08",
+    "S10",
+    "S13",
+    "S21",
+    "M16",
+    "J1"
    ],
    "combo": "Após Isca de Pólen, use Minas em Cadeia em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "S03",
-   "finish": "O21"
+   "finish": "O21",
+   "rule": "Atrair inimigos para as minas e reservar o vigia para a retirada.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "nymiriano",
@@ -1398,13 +1690,25 @@ globalThis.GrimorioDados={
     "M13",
     "M17",
     "S16",
-    "M01",
+    "E1",
     "M02",
-    "M06"
+    "M06",
+    "J2",
+    "A2",
+    "A4",
+    "S21",
+    "M08",
+    "M20"
    ],
-   "combo": "Após Sigilos Lentificantes, use Vórtice Arcano em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "M13",
-   "finish": "M20"
+   "combo": "Após Maré da Fonte, use Laço de Gelo em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "E1",
+   "finish": "M03",
+   "previous": {
+    "start": "M13",
+    "finish": "M20"
+   },
+   "rule": "Molhar o alvo prioritário antes do congelamento.",
+   "weapon": "weapon_staff_oak"
   },
   {
    "key": "velorin",
@@ -1419,11 +1723,19 @@ globalThis.GrimorioDados={
     "S10",
     "M15",
     "S19",
-    "M01"
+    "A4",
+    "D03",
+    "D08",
+    "D13",
+    "D15",
+    "D23",
+    "S15"
    ],
    "combo": "Após Presa de Tandra, use Mísseis Arcanos em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "D01",
-   "finish": "M21"
+   "finish": "M21",
+   "rule": "Marcar o inimigo perigoso e guardar o círculo para a resposta dele.",
+   "weapon": "weapon_bow_steel"
   },
   {
    "key": "yael",
@@ -1433,19 +1745,33 @@ globalThis.GrimorioDados={
     "D01",
     "D09",
     "D06",
-    "C11",
+    "L3",
     "S02",
     "D16",
     "D03",
     "D14",
-    "D18"
+    "D18",
+    "L1",
+    "L2",
+    "C01",
+    "C06",
+    "C11",
+    "S11"
    ],
-   "combo": "Após Flecha Sangrante, use Corte Giratório em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
-   "start": "D06",
-   "finish": "C05"
+   "combo": "Após Agulha de Nyx, use Corte Cruzado em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
+   "start": "L3",
+   "finish": "C06",
+   "previous": {
+    "start": "D06",
+    "finish": "C05"
+   },
+   "rule": "Flanquear um inimigo já ocupado pelo herói e voltar ao arco.",
+   "weapon": "weapon_bow_steel",
+   "secondary": "weapon_dagger_steel"
   },
   {
    "key": "zrix",
+   "setupInterval": 16,
    "name": "Zrix das Estradas",
    "role": "Batedora das estradas",
    "ids": [
@@ -1457,14 +1783,38 @@ globalThis.GrimorioDados={
     "D10",
     "S03",
     "D17",
-    "D18"
+    "D23",
+    "D03",
+    "D11",
+    "D13",
+    "D16",
+    "D20",
+    "S15"
    ],
    "combo": "Após Presa de Tandra, use Linha Perfurante em até 4 s para causar +35% de dano. As demais combinações dão +15%.",
    "start": "D01",
-   "finish": "D08"
+   "finish": "D08",
+   "rule": "Marcar a primeira presa da fileira e proteger o recuo com órbita.",
+   "weapon": "weapon_bow_steel"
   }
  ],
- "upgradeLevels": [5, 9, 13, 18, 25, 33, 44, 56, 70],
+ "upgradeLevels": [
+  5,
+  9,
+  13,
+  18,
+  25,
+  33,
+  44,
+  56,
+  70,
+  16,
+  28,
+  38,
+  50,
+  62,
+  80
+ ],
  "levels": [
   1,
   3,
@@ -1474,7 +1824,13 @@ globalThis.GrimorioDados={
   22,
   30,
   40,
-  55
+  55,
+  8,
+  18,
+  26,
+  36,
+  48,
+  65
  ],
  "gates": [
   0,
