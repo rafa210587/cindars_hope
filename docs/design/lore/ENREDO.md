@@ -879,6 +879,91 @@ Em **A Justiça Não Basta**, Alaric encontra cera preta na roldana do cesto de 
 
 Se Tibbet for padrinho, no próximo aniversário da criança ele chega sem as vestes do templo. Usa a lua da avó por cima da camisa. Trouxe duas mudas da roseira e uma pá pequena. A criança escolhe onde plantar a primeira. A outra vai para a casa de alguém que quase nunca recebe visitas.
 
+## A descida · Vel-Karaum, os guardiões e as três luas
+
+Proposta desta revisão. Recupera do tratamento anterior a cidade sob a cidade, os guardiões de cada fragmento, a misericórdia dos Thralls e o papel das luas. Nada muda em quem fez o quê na superfície. Cada marco da descida tem um guardião ligado a alguém da cidade, e o que o jogador faz lá embaixo altera alguma coisa lá em cima. A caverna continua difícil. Ela passa a ter motivo para ser atravessada.
+
+### Vel-Karaum · Onde a água conta quem chega
+
+Antes do acampamento de Cindar, os Nymirianos viviam ao redor da nascente numa cidade de cisternas e escadarias. Chamavam o lugar de Vel-Karaum. Na língua deles, o nome quer dizer “onde a água conta quem chega”. Cada degrau tinha uma bacia. Quem descia molhava a mão. Quem voltava molhava a outra.
+
+Depois do Cataclismo, os operadores de Bromécia instalaram o Arco nos salões de baixo. Queriam uma máquina capaz de fazer o que as bacias faziam sem precisar de gente na margem. O desabamento e a enchente afogaram a parte alta. A caverna que os mineiros escavam hoje é o telhado de Vel-Karaum. A praça de Cindar’s Hope fica sobre a escadaria principal.
+
+Cindar foi a última Nymiriana da cidade. Vel-Karaum não guarda sobreviventes. Guarda vigias, bacias secas e as coisas pequenas que Iria gostava de ler. Numa parede do andar 12 alguém riscou “a cisterna três está sempre fria e a culpa é do turno da noite”. No 40, uma criança desenhou uma tigela a mais na fila da sopa. Os riscos de maré de Maelor aparecem nas colunas desde o andar 5.
+
+| Andares | O que o jogador atravessa |
+|---|---|
+| 1 a 10 | Galerias de mineração e os ramais de Bento. As primeiras bacias aparecem quebradas sob o entulho. |
+| 10 a 30 | As cisternas. A água sobe e desce com a maré do lago. |
+| 30 a 60 | O bairro das escadarias, congelado desde a enchente. |
+| 60 a 75 | Os salões de Bromécia, onde a pedra começa a falar. |
+| 100 | O portão do santuário. |
+| 101 | O santuário e o Arco. |
+
+### Os guardiões dos fragmentos
+
+Os guardiões não foram postos ali para deter o jogador. Cada um continua cumprindo a última ordem que recebeu. O combate é a forma de mostrar a ele que a ordem acabou.
+
+| Andar | Guardião | Quem na cidade está ligado a ele | O que muda lá em cima |
+|---|---|---|---|
+| 10 | **A Comporta Viva** | Lina, Dário, as duas pancadas | Fragmento da Água. Corvus recupera parte da Litania. As pancadas sob a casa ficam mais nítidas. |
+| 30 | **O Guardião do Portão de Gelo** | Lina e o antigo fazendeiro, pelo livro de turnos | Fragmento da Memória. Mara ouve Lina mandar fechar a passagem. |
+| 60 | **O Guardião do Silêncio** | Maelor, Iria, Vaelrion | Ensina a reconhecer uma repetição. Libera a placa de socorro inteira. |
+| 75 | **A Enfermaria Afogada** | Iria e Savra | Fragmento da Vida. A gravação de Lina continua. |
+| 100 | **O Carcereiro** | Sethra, Yael, as pedras de Ilessa | Abre o santuário. As vozes presas nas pedras ficam soltas. |
+| 101 | **O Arquivista do Silêncio** | Todos | Fragmento da Esperança e o fim da disputa pela passagem. |
+
+**A Comporta Viva (10).** Uma sentinela de pedra e Água Viva que ainda segura a comporta que Lina fechou. Recua quando o lago baixa e avança quando sobe. A luta acompanha a maré, e quem leu a tábua de Sael sabe quando atacar. Quando cai, a sentinela abre a mão. Na palma de pedra há três riscos com os mesmos intervalos da caneca da fazenda. Alguém mediu a maré ali antes de fechar a comporta.
+
+**O Guardião do Portão de Gelo (30).** O livro de turnos ficou preso no gelo atrás do portão. O guardião repete as vozes da noite da enchente. Cada ataque é anunciado por uma frase gravada. O jogador aprende a se defender ouvindo. Na última frase, a voz de Lina diz o próprio nome antes de mandar fechar.
+
+**O Guardião do Silêncio (60).** Não é inimigo. É a vigia que Cindar deixou na margem para conferir quem chegava, feita das bacias de Vel-Karaum. Pergunta ao jogador quem o esperou quando voltou. Põe à frente dele três respostas com a mesma voz. Só uma respira entre as palavras. É aqui que o jogador aprende a diferença entre uma pessoa e uma gravação, e é por isso que depois consegue fazer a Dário a pergunta do feijão. A sala guarda a placa de socorro inteira.
+
+> Antes da descida, deem as mãos à água. Se um de vocês tombar, tragam à água a mão que ela já conhece.
+
+**A Enfermaria Afogada (75).** No ponto em que o acesso se divide, a galeria guarda uma maca com a roda emperrada. O guardião é feito da ordem que Vaelrion deu naquela manhã e sempre escolhe a direita. Seus ataques seguem o caminho mais curto. O jogador só alcança o fragmento pela esquerda, o caminho mais longo, carregando alguém. Se Savra já ensinou ao jogador o curativo de campo, a cena reconhece.
+
+**O Carcereiro (100).** A tranca de Bromécia que segura a Esperança. O culto a alimenta com as pedras retiradas dos enlutados. Cada pedra no corpo dele toca a mesma lembrança sem parar. Ele fica mais fraco a cada Thrall que o jogador libertou na descida. Quando cai, as vozes se calam ao mesmo tempo, e o jogador ouve pela primeira vez o barulho da água correndo sem ninguém por cima. Sethra começa a contar as pedras caídas e para no meio da conta. As do primeiro rito não estão ali. Estão no santuário.
+
+### A misericórdia dos Thralls
+
+Os Thralls são pessoas que desceram procurando alguém. Peregrinos da lista de Ilessa, famílias que Sethra recrutou, um hóspede de Orlan que ouviu uma voz conhecida no cano. A Pedra Negra corrompida do culto drenou deles a lembrança de quem procuravam e deixou o corpo andando atrás dela. Não estão mortos. Estão esvaziados.
+
+Matar um Thrall é rápido e dá saque. Libertar exige o gesto que Yael aprendeu na vigília: segurar a pedra presa ao peito até que a própria pessoa a solte. Custa vigor, tempo e exige ficar exposto no meio da luta. A dificuldade da caverna não muda. Muda o que o jogador leva de volta.
+
+Cada Thrall libertado acorda na margem da Fonte com uma lembrança que não é sua.
+
+- Uma peregrina traz o mapa de Ilessa com onze cidades riscadas. Sethra pede para ver e devolve sem dizer nada.
+- O barqueiro de Sael lembra do rangido de uma roda de maca.
+- Uma aprendiz de Brumdar sabe cantar a cantiga do feijão sem nunca ter ouvido.
+
+Quem foi libertado reconhece o jogador na rua. No andar 101, quando as vozes voltam uma a uma, essas pessoas estão entre as primeiras a responder. Quem matou todos ainda pode vencer. Vai ouvir menos gente.
+
+### As três luas na história
+
+Maelor ensina o jogador a contar as luas no céu e na água. A que falta lá em cima é Nyx. As outras duas também têm papel.
+
+**Nyx, a lua oculta.** Já está em toda a campanha. Disputa as almas, fala em sonho e quer a passagem.
+
+**Alihana, a lua branca.** Música, sonho, profecia e silêncio. É sob Alihana que Liora sonha as ruas da febre. Nas noites de Alihana cheia, a Água Viva mostra no reflexo quem está de fato na margem. É a primeira ferramenta do jogador para separar uma pessoa de uma gravação, antes de encontrar o Guardião do Silêncio. Nunca é Anya quem aparece. São pistas dela.
+
+**Senya, a lua escarlate.** Festa, paixão, caos e magia instável. Sob Senya, o Arco mistura o que grava. É numa noite de Senya que Thalindra junta os três ensaios de Liora para o professor, e é por isso que a tampa da panela de Gruta e o sino consertado aparecem na mesma gravação. Na caverna, os Thralls ficam mais agressivos e as vozes trocam de dono. Na cidade, as festas de Senya enchem a praça de música, e quem tenta ouvir os canos nessas noites ouve tudo misturado.
+
+### O que a caverna devolve à cidade
+
+- **Andar 5.** Duas pancadas respondem ao regador.
+- **Andar 10.** A Litania volta em parte, e a marca de maré da Comporta confere com os riscos da caneca.
+- **Andar 30.** Lina diz o próprio nome.
+- **Andar 45.** Um sobrevivente reconhece a cantiga do feijão.
+- **Andar 60.** O jogador aprende a fazer uma pergunta que nenhuma gravação responde.
+- **Andar 75.** A escritura de Lina ganha a continuação.
+- **Ao longo de toda a descida.** Cada Thrall libertado vira uma voz a mais no chamado final.
+
+**Pendências desta seção.**
+- Confirmar Vel-Karaum como as ruínas nymirianas sob a cidade. Isso resolve uma pendência da direção canônica.
+- Confirmar que o Guardião do Silêncio é uma vigia, e não um sobrevivente. Assim Cindar continua sendo a última Nymiriana.
+- Os nomes A Comporta Viva e A Enfermaria Afogada são propostas.
+
 ## Continuidade e referências
 
 - [Ficha de Tibbet](../gameplay/city/CITY_SELF_SUFFICIENCY_DIRECTION_v1.0.md#L136) e [diálogos do protótipo](../../../prototipo/aldeia-dados.js). A devoção secreta, o trabalho no altar e no cemitério, o afeto por Corvus e a vela apagada vêm dessas fontes. A avó, a roseira, a origem da amizade, o depoimento e a visita são propostas. A suspeita de Alaric sempre tem solução. Tibbet nunca forneceu nomes ao culto nem participou dos rituais de Corvus.
