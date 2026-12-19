@@ -38,16 +38,16 @@ module.exports=async function({load,evaluate,click,label,press,until,capture,ass
     await waitUntil(20);await visit();await giftToday();
     if(!(await state()).village.chainLog.sq_yael_1)await button('Pedido pessoal 1/3 · '+name);
     await button('Conversar com '+name);assert.equal((await state()).village.chainLog.sq_yael_1.n,0);
-    await waitUntil(0);await visit();await giftToday();await button('Concluir pedido 1/3');await note('Testemunho após meia-noite');
+    await waitUntil(0);await visit();await giftToday();await button('Não perguntar');await note('Testemunho após meia-noite');
   }
   if(!(await state()).village.chainLog.sq_yael_2?.done){
     await bond(30);await visit();if(!(await state()).village.chainLog.sq_yael_2)await button('Pedido pessoal 2/3 · '+name);
     await map('Fazenda');await map('Bosque');
     while(!((await state()).bag.item_quest_dark_stone_buyer_lead>=3))await button('Buscar · Pista do comprador de pedra escura');
-    await waitUntil(20);await visit();await giftToday();await button('Concluir pedido 2/3');await note('Três pistas entregues');
+    await waitUntil(20);await visit();await giftToday();await button('Deixar a pedra com Yael');await note('Três pistas entregues');
   }
   if(!(await state()).village.chainLog.sq_yael_3?.done){
-    await bond(60);await visit();await button('Pedido pessoal 3/3 · '+name);await button('Conversar com '+name);await button('Concluir pedido 3/3');await note('Insígnia recebida');
+    await bond(60);await waitUntil(20);await visit();await button('Pedido pessoal 3/3 · '+name);await button('Conversar com '+name);await button('Avisar as famílias em particular');await note('Insígnia recebida');
   }
   if(!rows.some(r=>r.action==='Tomo encomendado')){
     await load();await click('#start');await waitUntil(20);await visit();const before=await note('Insígnia após reabrir');

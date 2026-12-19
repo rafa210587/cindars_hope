@@ -265,11 +265,13 @@ test('Pip pode acompanhar na primeira expedição com um peixe, conversa e os do
  const run=cmd=>village.act(s,'v:'+cmd);
  run('residents:talk');run('residents:gift');assert.equal(v.friend[id],4);
  run('residents:request:sq_pip_1');run('services:objective:sq_pip_1');
- run('residents:deliver:sq_pip_1');assert.equal(v.friend[id],12);
+ // O pedido termina na cena; devolver a ficha lida não muda a amizade além da entrega.
+ run('residents:scene:sq_pip_1:ler');assert.equal(v.friend[id],12);
  act(s,'recruit:'+id);assert.equal(v.companions[id],-1);
  act(s,'follow:'+id);assert.deepEqual(v.party,[]);
- run('residents:request:sq_pip_2');run('residents:talk');
- run('residents:deliver:sq_pip_2');assert.equal(v.friend[id],20);
+ // A cena do jardim acontece no fim da tarde; procurar o som soma 3 à entrega.
+ run('residents:request:sq_pip_2');s.hour=19;
+ run('residents:scene:sq_pip_2:procurar');assert.equal(v.friend[id],23);
  act(s,'follow:'+id);assert.deepEqual(v.party,[id]);
  assert.equal(s.day,1);assert.ok(!village.actions(s,'residents').some(row=>row.id.endsWith(':confess')));
 });

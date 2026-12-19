@@ -3,9 +3,9 @@
 > Gerado por `tools/generate_spec_index.ps1`. NAO editar a mao -- rode o script.
 > Indice compacto para descoberta barata de specs (status por pasta + cabecalho).
 
-Total: **574** specs
+Total: **575** specs
 - Fila-FABLE: 5
-- Fila: 147
+- Fila: 148
 - Closeout-MVP: 12
 - Build-Validated: 12
 - Implementado: 309
@@ -29,6 +29,7 @@ Total: **574** specs
 | spec_cave_biome_art_profiles_runtime | Fila | A implementar | CAVE_VISUALS — camada de apresentação por bioma | Cave | .specs/a_implementar/spec_cave_biome_art_profiles_runtime.md |
 | spec_cave_decor_placement_runtime | Fila | A implementar | CAVE_VISUALS — art pass do decor | Cave | .specs/a_implementar/spec_cave_decor_placement_runtime.md |
 | spec_cave_visual_polish_runtime | Fila | A implementar | CAVE_VISUALS — polimento p/ aproximar da keyart | Cave | .specs/a_implementar/spec_cave_visual_polish_runtime.md |
+| spec_cenas_moradores | Fila | - | - | - | .specs/a_implementar/spec_cenas_moradores.md |
 | spec_cidade_vigias_nyx_web | Fila | - | - | - | .specs/a_implementar/spec_cidade_vigias_nyx_web.md |
 | spec_cinco_saves | Fila | - | - | - | .specs/a_implementar/spec_cinco_saves.md |
 | spec_city_artisan_stations | Fila | A implementar | WAVE VILLAGE ECONOMY — slice 1 (estações) | City | .specs/a_implementar/spec_city_artisan_stations.md |

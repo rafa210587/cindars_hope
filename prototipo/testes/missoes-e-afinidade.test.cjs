@@ -29,12 +29,12 @@ test('Gruta recebe o banquete da barraca da Colheita e preserva a entrega antiga
     const s=fresh();stage(s,caseId);
     s.bag.item_consumable_food_festival_cake=1;
     assert.ok(!V.actions(s,'services').some(action=>action.id==='v:services:objective:'+caseId));
-    V.act(s,'v:residents:deliver:'+caseId);
+    V.act(s,'v:residents:scene:'+caseId+':guardar');
     assert.ok(!s.village.chainLog[caseId].done);
     s.bag[item]=1;
-    V.act(s,'v:residents:deliver:'+caseId);assert.ok(s.village.flags.service_unlock_gruta_daily_dishes);
+    V.act(s,'v:residents:scene:'+caseId+':guardar');assert.ok(s.village.flags.service_unlock_gruta_daily_dishes);
     assert.equal(s.bag[item],undefined);assert.equal(s.bag.item_consumable_food_festival_cake,1);
-    const wallet=s.gold;V.act(s,'v:residents:deliver:'+caseId);assert.equal(s.gold,wallet);
+    const wallet=s.gold;V.act(s,'v:residents:scene:'+caseId+':guardar');assert.equal(s.gold,wallet);
   }
 });
 test('dois pratos com efeito podem ser retirados de Gruta por dia, inclusive após retomar',()=>{

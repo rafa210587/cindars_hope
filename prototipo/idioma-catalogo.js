@@ -1,6 +1,23 @@
 // Player-facing source text and its presentation in each language.
 globalThis.VaalaraLocales = {
  "en": {
+  "Ah. É você. As velas estão no altar, se precisar de alguma coisa do templo.": "Oh. It's you. The candles are on the altar, if you need anything from the temple.",
+  "Guardei uma vela torta pra você. Não conta pra ninguém que ela é a melhor.": "I saved a crooked candle for you. Don't tell anyone it's the best one.",
+  "Comecei a nona versão da carta. Essa já tem dois parágrafos.": "I started the ninth draft of the letter. This one already has two paragraphs.",
+  "Obrigado por me contar sobre o Tibbet. Algumas verdades a gente prefere ouvir de quem tem coragem.": "Thank you for telling me about Tibbet. Some truths are better heard from someone with courage.",
+  "O caldo tá no fogo. Hoje você se serve sozinho.": "The broth is on the fire. Today you serve yourself.",
+  "Seu prato agora chega antes do da Liora. Não comenta.": "Your plate comes before Liora's now. Don't mention it.",
+  "Conto um pedaço por dia pro menino. Ontem foi o casaco da Nela. Hoje vai ser a música.": "I tell the boy one piece a day. Yesterday it was Nela's coat. Today it's the song.",
+  "A Gruta me contou de novo hoje. Agora ela conta um pedaço por dia.": "Gruta told me again today. Now she tells a piece every day.",
+  "Você ficou do meu lado. Eu anotei. Tá no mapa, perto da estátua.": "You stood by me. I wrote it down. It's on my map, near the statue.",
+  "Ainda tô esperando a Gruta. Você disse pra esperar. Tô esperando.": "I'm still waiting for Gruta. You said to wait. I'm waiting.",
+  "A Mara tem meus recibos. Você fez o certo. Eu só não preciso gostar.": "Mara has my receipts. You did the right thing. I just don't have to like it.",
+  "O Hund deixou um troco na minha banca. Acho que é a primeira vez que me pagam pra eu continuar.": "Hund left change at my stall. I think it's the first time anyone has paid me to keep going.",
+  "Ela podia ter me contado antes. Você também. Leva o pão assim mesmo.": "She could have told me sooner. So could you. Take the bread anyway.",
+  "Ninguém me chamou de relíquia hoje. Obrigado por isso.": "Nobody called me a relic today. Thank you for that.",
+  "Agora me param na rua para perguntar de Cindar. Eu conto a parte da sopa.": "Now people stop me in the street to ask about Cindar. I tell them the part about the soup.",
+  "Já tem gente pescando aliança no rio. A gente devia cobrar ingresso.": "People are already fishing the river for rings. We should charge admission.",
+  "Ouvi dizer que a Gruta rasgou umas páginas do fiado. Péssimo negócio. Ótima taverna.": "I hear Gruta tore up some pages of her tab book. Terrible business. Great tavern.",
   "Meu marido inventava o segundo verso enquanto o pão crescia. Eu ainda canto o primeiro. O forno não reclama da falta.": "My husband made up the second verse while the bread rose. I still sing the first. The oven doesn't mind the gap.",
   "Assei a fornada duas vezes e jurava que tinha dormido a noite inteira. A Savra anotou o horário. Leva pão, tem para três dias.": "I baked the batch twice and swore I'd slept all night. Savra wrote down the hour. Take some bread, there's enough for three days.",
   "Afastaram as camas da parede e eu voltei a dormir. Pão sai melhor quando a padeira descansa.": "They moved the beds away from the wall and I sleep again. Bread comes out better when the baker rests.",

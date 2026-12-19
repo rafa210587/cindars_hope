@@ -352,6 +352,12 @@
       if(!beyondHook&&v.trackedQuest==null)v.trackedQuest='mq_act1_00';
     }
     v.chainLog??={};v.trees??=[0,0,0];land().migrate(v);forest().init(s,fresh);v.events??={};v.romance??={};
+    // Atitude duradoura deixada pelas escolhas: só moradores conhecidos e expressões válidas.
+    if(v.attitude!=null){
+      const clean={};
+      if(typeof v.attitude==='object')for(const [npc,mood] of Object.entries(v.attitude))if(D.people[npc]&&['happiness','love','disdain','hatred'].includes(mood))clean[npc]=mood;
+      v.attitude=clean;
+    }
     if(s.bag.item_quest_nymirian_engraving){
       add(s.bag,'item_key_nymirian_engraving',s.bag.item_quest_nymirian_engraving);
       delete s.bag.item_quest_nymirian_engraving;
@@ -759,7 +765,10 @@
       flag_main_post_act1:!!v.quests.mq_act1_05_fragmento_da_agua?.done,flag_main_post_act2:!!v.quests.mq_act2_05_fragment_of_memory?.done,
       flag_main_post_act3:!!v.quests.mq_act3_05_fragment_of_life?.done};
     const candidates=(D.contextLines[id]||[]).filter(([,needed,forbidden,festival,partner])=>(!needed||flags[needed])&&(!forbidden||!flags[forbidden])&&(!festival||calendar(s).festival)&&(!partner||v.romance[id]?.stage>=2));
-    if(candidates.length)return candidates[(s.day-1)%candidates.length][0];
+    // Falas que respondem a uma escolha do jogador têm prioridade sobre as falas da fase.
+    const choiceLines=candidates.filter(([,needed])=>needed&&!needed.startsWith('flag_main_')&&!needed.startsWith('service_'));
+    const pool=choiceLines.length?choiceLines:candidates;
+    if(pool.length)return pool[(s.day-1)%pool.length][0];
     const tree=D.dialogues[id];
     if(!tree||friendLevel(v,id)<1)return null;
     const familiar=[tree.node_greeting,tree.node_town,tree.node_advice,tree.node_rumor]
@@ -774,7 +783,8 @@
   // Feição do retrato: reação do dia (presente) tem prioridade; senão, laço e amizade.
   function feicao(s,id){
     const v=init(s),level=friendLevel(v,id),points=count(v.friend,id),mood=v.daily?.['mood'+id];
-    const key=mood||(v.romance?.[id]?.stage>=2||level>=4?'love':level>=1?'happiness':'neutral');
+    // A atitude deixada por uma escolha dura até outra escolha mudá-la.
+    const key=mood||v.attitude?.[id]||(v.romance?.[id]?.stage>=2||level>=4?'love':level>=1?'happiness':'neutral');
     const labels={neutral:['Neutro','Neutral'],happiness:['Contente','Happy'],love:['Afeto','Fond'],disdain:['Desdém','Disdain'],hatred:['Irritado','Angry']};
     const next=[10,30,60,100,150].find(min=>points<min);
     return {key,label:labels[key],level,points,next:next??null};
@@ -833,7 +843,17 @@
   };
   const personal=D.chains.concat(Object.entries(commissions).flatMap(([npc,rows])=>rows.map(([itemId,qty,hint],i)=>({
     npc,id:'trust_'+npc+'_'+(i+1),step:i+1,kind:'Deliver',itemId,qty,hint,friend:i?2:0,level:i?12:4,gold:i?35:15,xp:i?40:20
-  }))));
+  }))),[{npc:'npc_tibbet',id:'trust_npc_tibbet_3',step:3,kind:'Talk',target:'npc_tibbet_sacristy',qty:1,friend:2,level:16,gold:45,xp:60}]);
+  // Cenas com escolha nos pedidos pessoais (ENREDO). Conversa genérica não conclui um pedido com cena.
+  const cenas=globalThis.CenasMoradores||(typeof require==='function'?require('./cenas-moradores.js'):null);
+  const sceneFor=id=>cenas?.get(id)||null;
+  // Cena pronta para o morador: o balão mostra o texto e os botões mostram só as escolhas.
+  function sceneReady(s,id){
+    const v=s.village,q=personal.find(q=>q.npc===id&&!v.chainLog[q.id]?.done),st=q&&v.chainLog[q.id],scene=q&&sceneFor(q.id);
+    if(!st||!scene)return null;
+    const ready=q.kind==='Talk'?!scene.when?.(s):chainProgress(s,q,st)>=q.qty;
+    return ready?scene:null;
+  }
   const requestsFor=id=>personal.filter(q=>q.npc===id);
   function requirement(v,id,cave){
     const points=count(v.friend,id),minimum=id==='npc_pip'?(cave?20:10):(cave?60:30),missing=[];
@@ -866,6 +886,7 @@
     if(kind==='Plant'&&target==='item_seed_thandra_wheat')daily.thandra=(daily.thandra||0)+1;
     for(const q of personal){
       const st=s.village.chainLog[q.id];if(!st||st.done||q.kind!==kind)continue;
+      if(kind==='Talk'&&sceneFor(q.id))continue;
       const match=q.target==='any'||target.endsWith(q.target)||target===q.target||
         (kind==='Talk'&&(q.target.startsWith(target+'_')||q.target==='npc_charter_signatures'));
       if(match){
@@ -900,6 +921,8 @@
     temple_litany_fragment:'o fragmento da litania no templo',old_wall_investigation:'o muro antigo',statue_garden_night:'o jardim das estátuas à noite',
     cave_band_2_dream_echo:'o eco do sonho na segunda faixa',shadowless_guest_investigation:'o hóspede sem sombra'};
   function describeChain(q){
+    const sceneHint=sceneFor(q.id)?.hint?.pt;
+    if(sceneHint)return sceneHint;
     if(q.hint)return q.hint;
     if(q.id==='sq_renko_1')return 'Busque três pedidos atrasados em Serviços na cidade e entregue-os a Renko.';
     if(q.id==='sq_gruta_1')return 'Leve cinco uvas Brigandini dos canteiros a Gruta na estalagem.';
@@ -976,6 +999,18 @@
     service_unlock_savra_antidote_bench:['Bancada de antídotos','Antidote bench'],
     service_unlock_maelor_night_guide:['Guia noturno','Night guide']
   };
+  // Conclusão comum dos pedidos pessoais, com ou sem cena.
+  function finishChain(s,q,st,chosen,p){
+    const v=s.village;
+    if(['Collect','Deliver'].includes(q.kind))add(s.bag,deliveryItem(s,q),-q.qty);st.done=true;
+    const {gold,xp}=personalRewards(q);
+    s.gold+=gold;globalThis.Aventura?.rewardXp?.(s,xp);v.friend[chosen]=count(v.friend,chosen)+8;
+    if(q.service)v.flags[q.service]=true;if(q.id==='sq_maelor_3')v.flags.sq_maelor_secret=true;if(q.item)add(s.bag,q.item,1);
+    // O primeiro pedido de um mestre ensina a técnica de entrada dele, sem gastar ponto.
+    const G=globalThis.Grimorio,taught=q.step===1&&s.adv?.ranks&&G?G.teach(s.adv,G.masterEntry(chosen),'mestre'):'';
+    if(taught)globalThis.Aventura?.announceTechniques?.(s,[taught]);
+    return 'Pedido entregue · +'+gold+' ouro e +8 amizade.'+(taught?' '+p.name+' ensinou '+taught+'.':'');
+  }
   function personalRewards(q){
     const multiplier=1+.08*q.level;
     return {gold:Math.floor(q.gold*multiplier),xp:Math.floor(q.xp*multiplier),friend:8,item:q.item,service:q.service?questText(...questServices[q.service]):null};
@@ -1729,16 +1764,20 @@
           const n=chainProgress(s,q,st);
           const progress=desc+' · '+n+'/'+q.qty;
           const pending=q.kind==='Collect'||q.kind==='Deliver'?progress:'Objetivo pendente.';
-          opt(area+':deliver:'+q.id,'Concluir pedido '+q.step+'/'+requests.length,progress,blocked||(n<q.qty?pending:''),()=>{
-            if(['Collect','Deliver'].includes(q.kind))add(s.bag,deliveryItem(s,q),-q.qty);st.done=true;
-            const {gold,xp}=personalRewards(q);
-            s.gold+=gold;globalThis.Aventura?.rewardXp?.(s,xp);v.friend[chosen]=count(v.friend,chosen)+8;
-            if(q.service)v.flags[q.service]=true;if(q.id==='sq_maelor_3')v.flags.sq_maelor_secret=true;if(q.item)add(s.bag,q.item,1);
-            // O primeiro pedido de um mestre ensina a técnica de entrada dele, sem gastar ponto.
-            const G=globalThis.Grimorio,taught=q.step===1&&s.adv?.ranks&&G?G.teach(s.adv,G.masterEntry(chosen),'mestre'):'';
-            if(taught)globalThis.Aventura?.announceTechniques?.(s,[taught]);
-            return 'Pedido entregue · +'+gold+' ouro e +8 amizade.'+(taught?' '+p.name+' ensinou '+taught+'.':'');
-          });
+          const scene=sceneFor(q.id);
+          if(scene){
+            // A conversa acontece na cena; os outros pedidos chegam à cena ao cumprir o objetivo.
+            const wait=blocked||(q.kind==='Talk'?scene.when?.(s)||'':n<q.qty?pending:'');
+            for(const c of scene.choices)opt(area+':scene:'+q.id+':'+c.id,cenas.pt(c.label),'Escolha · pedido '+q.step+'/'+requests.length,wait,()=>{
+              const reward=finishChain(s,q,st,chosen,p);
+              st.choice=c.id;
+              for(const [npc,delta] of Object.entries(c.friend||{}))v.friend[npc]=Math.max(0,count(v.friend,npc)+delta);
+              for(const flag of c.flags||[])v.flags[flag]=true;
+              for(const [npc,mood] of Object.entries(c.attitude||{}))(v.attitude??={})[npc]=mood;
+              if(c.hours)advanceHours(s,c.hours);
+              return cenas.pt(c.result)+' '+reward;
+            });
+          }else opt(area+':deliver:'+q.id,'Concluir pedido '+q.step+'/'+requests.length,progress,blocked||(n<q.qty?pending:''),()=>finishChain(s,q,st,chosen,p));
         }
       }
       break;
@@ -1937,7 +1976,7 @@
         let id=area==='visitors'?visitante(s):v.chosen;
         if(area==='residents'&&s.scene==='interior'){const here=routines.peopleAt(s,s.house);if(!here.includes(id))id=here[0];}
         const person=D.people[id],relationship=v.romance[id],intent=routines.plan(s,id)?.intent;
-        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),(v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(routines.profiles[id]?[inviteHint(v,id)]:[]),...(relationship?[stages[relationship.stage]+(relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
+        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),(sceneReady(s,id)&&cenas.pt(sceneReady(s,id).text))||(v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(routines.profiles[id]?[inviteHint(v,id)]:[]),...(relationship?[stages[relationship.stage]+(relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
       }
       case 'services':return s.scene==='town'?['Consulte os endereços e caminhe até o atendimento.']:['Serviços de '+homeName(s.house)+'.'];
       case 'quests':return [...D.story,...quests].filter(q=>v.quests[q.id]).map(q=>q.name+' · '+(v.quests[q.id].done?'Concluída':q.requirements||q.desc)).concat(personal.filter(q=>v.chainLog[q.id]&&!v.chainLog[q.id].done).map(q=>D.people[q.npc].name+' · '+describeChain(q)));

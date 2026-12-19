@@ -75,7 +75,7 @@ module.exports=async function({load,evaluate,click,label,press,until,assert,erro
      assert.ok((await note('Colheita dos canteiros maduros')).grapes>=5);
    }
    const name=await meet('npc_gruta');if(!(await state()).village.chainLog.sq_gruta_1)await op('Pedido pessoal 1/3 · '+name);
-   await op('Concluir pedido 1/3');await note('Cinco uvas entregues à cozinheira');
+   await op('Contar a Liora uma coisa boa que aconteceu');await note('Cinco uvas entregues à cozinheira');
  }
  s=await state();
  while((s.village.friend.npc_gruta||0)<30){
@@ -119,17 +119,17 @@ module.exports=async function({load,evaluate,click,label,press,until,assert,erro
        if(!(await state()).bag[fish])await bed();
      }
    }
-   assert.ok((await state()).bag[fish]);await bed();await meet('npc_gruta');await op('Concluir pedido 2/3');await note('Peixe raro entregue pessoalmente');
+   assert.ok((await state()).bag[fish]);await bed();await meet('npc_gruta');await op('Cobrar com prazo');await note('Peixe raro entregue pessoalmente');
  }
  s=await state();
  if(!s.village.chainLog.sq_gruta_3?.done){
    const name=await meet('npc_gruta');if(!(await state()).village.chainLog.sq_gruta_3)await op('Pedido pessoal 3/3 · '+name);
    while(!(await state()).bag[feast])await bed();
    await meet('npc_gruta');await note('Gruta conferiu o banquete do Festival da Colheita');
-   if(!await evaluate(shown('Concluir pedido 3/3'))){
+   if(!await evaluate(shown('Guardar o segredo dela'))){
      await capture('pos-correcoes/campanha-45-r18/vale/gruta-recusa');throw Error('Gruta recusou o banquete trazido do Festival da Colheita');
    }
-   await op('Concluir pedido 3/3');await note('Banquete entregue e serviço da cozinha liberado');
+   await op('Guardar o segredo dela');await note('Banquete entregue e serviço da cozinha liberado');
  }
  await meet('npc_gruta');const before=await note('Antes do serviço de Gruta');await op('Buscar prato de Gruta');await note('Primeiro serviço do dia');
  await resume();await meet('npc_gruta');await op('Buscar prato de Gruta');assert.ok(!await evaluate(shown('Buscar prato de Gruta')));

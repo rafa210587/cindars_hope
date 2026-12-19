@@ -154,6 +154,17 @@
     "path": ".specs/a_implementar/spec_cave_visual_polish_runtime.md"
   },
   {
+    "id": "spec_cenas_moradores",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo — cenas e escolhas nos pedidos de Pip, Gruta, Yael, Maelor e Tibbet",
+    "path": ".specs/a_implementar/spec_cenas_moradores.md"
+  },
+  {
     "id": "spec_cidade_vigias_nyx_web",
     "bucket": "Fila",
     "status": "",
