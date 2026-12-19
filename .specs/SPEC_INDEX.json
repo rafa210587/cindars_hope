@@ -1419,6 +1419,17 @@
     "path": ".specs/a_implementar/spec_solid_inventory_save_refactor_v1.md"
   },
   {
+    "id": "spec_tecnicas_de_entrada",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo — técnicas de entrada por prática ou mestre",
+    "path": ".specs/a_implementar/spec_tecnicas_de_entrada.md"
+  },
+  {
     "id": "spec_town_components_doors_and_collision_v1",
     "bucket": "Fila",
     "status": "",

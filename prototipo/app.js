@@ -3183,7 +3183,8 @@
       $('panelTag').textContent='Vaalara';
       const currentPage=AtlasVaalara.local(s);
       if(![currentPage,'farm','town'].includes(atlasPage))atlasPage=currentPage;
-      const map=AtlasVaalara.show(body,s,atlasPage,world.mapSpots(),id=>{atlasPage=id;refresh();},persist);
+      const map=AtlasVaalara.show(body,s,atlasPage,world.mapSpots(),id=>{atlasPage=id;refresh();},persist,
+        target=>{if(world.walkTo(target))close();else toast(bagText('Sem passagem até o objetivo.','No path to the objective.'));});
       if(atlasPage==='town'||atlasPage==='farm'){
         const urbana=atlasPage==='town',db=urbana?CidadeComponentes:FazendaComponentes;
         const desenharMapa=urbana?Mundo.townMap:Mundo.farmMap;

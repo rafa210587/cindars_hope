@@ -348,6 +348,8 @@
     if(!v.quests.mq_act1_00){
       const beyondHook=D.story.some(q=>q.id!=='mq_act1_00'&&v.quests[q.id]);
       v.quests.mq_act1_00={done:beyondHook,spoken:beyondHook,kills:0};
+      // A carta da introdução já aponta para Corvus: a campanha nova acompanha esse capítulo.
+      if(!beyondHook&&v.trackedQuest==null)v.trackedQuest='mq_act1_00';
     }
     v.chainLog??={};v.trees??=[0,0,0];land().migrate(v);forest().init(s,fresh);v.events??={};v.romance??={};
     if(s.bag.item_quest_nymirian_engraving){
@@ -626,6 +628,10 @@
     return s.scene==='interior'&&place===s.house&&indoorShop(s,id);
   }
   const hours = id => nightNpc(id)?'20h–02h':'09h–22h';
+  // As bancas da praça abrem com a feira, às 8h, quando a campanha começa. Os balcões dos moradores seguem a rotina.
+  const stallDay=id=>publicStalls.has(id)&&!nightNpc(D.shops[id]?.npc);
+  const shopOpen=(s,id)=>stallDay(id)?s.hour>=8&&s.hour<22:open(s,D.shops[id]?.npc);
+  const shopHours=id=>stallDay(id)?'08h–22h':hours(D.shops[id]?.npc);
   const visitante = s => s.village?.visitor && s.hour>=6 && s.hour<20 && !open(s,s.village.visitor) ? s.village.visitor : null;
   function storyDepth(s){return Math.max(0,...Object.values(s.adv?.visited||{}).map(f=>f.depth||0),s.scene==='cave'?s.adv?.floor||1:0);}
   function kills(s){return Object.values(s.adv?.kills||{}).reduce((sum,n)=>sum+n,0);}
@@ -1556,12 +1562,12 @@
       }break;
     }
     case 'market': {
-      let shopId=v.shop,shop=D.shops[shopId]||D.shops.shop_renko;
+      let shopId=v.shop,shop=D.shops[shopId]||D.shops.shop_renko;const openId=D.shops[shopId]?shopId:'shop_renko';
       if(s.scene!=='interior'&&!v.activeCounter){
         if(v.marketTab==='shops'){
           const listed=new Set();
           for(const [id,store] of Object.entries(D.shops)){
-            if(shopLocal(s,id))opt('market:shop:'+id,publicStalls.get(id)||npcName(store.npc),hours(store.npc),'',()=>{v.shop=id;v.marketTab='buy';return publicStalls.get(id)||store.name;});
+            if(shopLocal(s,id))opt('market:shop:'+id,publicStalls.get(id)||npcName(store.npc),shopHours(id),'',()=>{v.shop=id;v.marketTab='buy';return publicStalls.get(id)||store.name;});
             else{
               const house=routines.plan(s,store.npc)?.place;
               if(!house?.startsWith('House_')||listed.has(house))continue;listed.add(house);
@@ -1575,7 +1581,7 @@
         opt('market:closed','Atendimento externo','O comerciante atende na rua.','Este endereço não oferece essa loja.',()=>{});
         break;
       }
-      const reason=!open(s,shop.npc)?'Loja fechada · '+hours(shop.npc)+'.':!shopLocal(s,shopId)?'Este comerciante atende em outro local.':'';
+      const reason=!shopOpen(s,openId)?'Loja fechada · '+shopHours(openId)+'.':!shopLocal(s,shopId)?'Este comerciante atende em outro local.':'';
       if(shop.npc==='npc_yael'){
         const blocked=reason||(lunar.event(s.day)!=='nyx'?'A banca lunar só surge no pico de Nyx (dia 21).':!v.flags.nyx?'Descubra o segredo de Maelor.':'');
         for(const seed of ['item_seed_alihana_tear','item_seed_shadowroot'])opt('market:lunar:'+seed,'Banca lunar · '+label(seed),'25 ouro',blocked||(s.gold<25?'Ouro insuficiente.':''),()=>{s.gold-=25;paidItem(s,seed,1,25);return 'Compra na banca de Nyx concluída.';},null,{item:seed,quantity:1,price:25});
@@ -1639,7 +1645,7 @@
             run:()=>{s.gold-=price;paidItem(s,id,qty,price);v.stock[key]=(v.stock[key]||0)+1;return 'Compra concluída · '+label(id)+'.';}});
         }
       }
-      opt('market:wait','Aguardar 1 hora','Horário de atendimento '+hours(shop.npc),'',()=>{advanceHours(s);return 'Agora são '+Math.floor(s.hour)+'h.';});
+      opt('market:wait','Aguardar 1 hora','Horário de atendimento '+shopHours(openId),'',()=>{advanceHours(s);return 'Agora são '+Math.floor(s.hour)+'h.';});
       break;
     }
     case 'doors':case 'interior': {
@@ -1821,7 +1827,13 @@
         if(!st)opt('quests:story:'+q.id,'Campanha · '+q.name,q.desc,'',()=>{v.quests[q.id]={done:false,spoken:false,kills:kills(s)};return 'Capítulo iniciado · '+q.name;});
         else{
           const needs=storyNeeds(s,q,st);
-          opt('quests:finish:'+q.id,'Concluir · '+q.name,needs.join(' · ')||q.desc,needs[0],()=>{if(q.cost)spend(s.bag,q.cost);s.gold+=q.gold;st.done=true;return q.name+' concluída · '+q.gold+' ouro.';});
+          opt('quests:finish:'+q.id,'Concluir · '+q.name,needs.join(' · ')||q.desc,needs[0],()=>{
+            if(q.cost)spend(s.bag,q.cost);s.gold+=q.gold;st.done=true;
+            // O capítulo seguinte começa e passa a ser acompanhado, como a própria história pede.
+            const next=D.story.find(x=>!v.quests[x.id]?.done);
+            if(next&&!v.quests[next.id]){v.quests[next.id]={done:false,spoken:false,kills:kills(s)};v.trackedQuest=next.id;}
+            return q.name+' concluída · '+q.gold+' ouro.'+(next?' Próximo capítulo · '+next.name+'.':'');
+          });
         }
       }
       for(const [i,q] of quests.entries()){
@@ -1918,7 +1930,7 @@
       case 'buildings':return [v.construction?(blueprint[v.construction.id]?.name||v.construction.name||'Reserva de feno')+' ficará pronta no dia '+farmDate(v.construction.ready)+'.':'Escolha uma obra para a fazenda. Você tem '+s.gold+' de ouro e '+count(s.bag,wood)+' madeiras.',v.homesBuilt.map(id=>blueprint[id]?.name||id).join(' · ')||'Fazenda inicial'];
       case 'pocket':return ['Fabricação de bolso'];
       case 'workshop':return [stationNames[v.station]+' · Oficina nível '+v.tier];
-      case 'market':return [(publicStalls.get(v.shop)||D.shops[v.shop]?.name||'Mercado')+' · '+(open(s,D.shops[v.shop]?.npc)&&shopLocal(s,v.shop)?'Aberto':'Fechado')+' · '+hours(D.shops[v.shop]?.npc)];
+      case 'market':return [(publicStalls.get(v.shop)||D.shops[v.shop]?.name||'Mercado')+' · '+(shopOpen(s,v.shop)&&shopLocal(s,v.shop)?'Aberto':'Fechado')+' · '+shopHours(v.shop)];
       case 'doors':return [districts[v.district][0]];
       case 'interior':return [homeName(s.house),v.room?roomName(v.room):'Entrada',home?.residents.map(id=>D.people[id]?.name).join(' · ')||'Edifício público'];
       case 'residents':case 'visitors':{

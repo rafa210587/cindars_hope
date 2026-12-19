@@ -20,7 +20,9 @@
     return tr('Local desconhecido','Unknown location');
   }
   function waymark(page,p,kind){
-    return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{page,x:p.x,y:p.y,label:p.label,kind}:null;
+    // O alvo permite caminhar até o objetivo pelo mesmo trajeto dos atalhos do mapa.
+    const target=typeof p?.area==='string'?p.area:p?.npc?'npc:'+p.npc:undefined;
+    return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{page,x:p.x,y:p.y,label:p.label,kind,target}:null;
   }
   function tracked(s,spots){
     const id=s.village?.trackedQuest;
@@ -97,7 +99,7 @@
     const p=s.mapDestination;
     return typeof p?.page==='string'&&[p.x,p.y].every(n=>Number.isFinite(n)&&n>=0&&n<=1)?p:null;
   }
-  function show(body,s,page,spots,changePage,persist){
+  function show(body,s,page,spots,changePage,persist,walk){
     const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;};
     const btn=(label,fn)=>{const b=el('button','',label);b.type='button';b.onclick=fn;return b;};
     const current=local(s),quest=tracked(s,spots);
@@ -139,6 +141,9 @@
       if(quest.pin){
         const type={area:tr('Área de busca','Search area'),route:tr('Acesso','Route'),entrance:tr('Entrada','Entrance'),exact:tr('Local','Location')}[quest.pin.kind];
         job.append(el('p','atlas-hint',type+' · '+t(quest.pin.label||name(quest.pin.page))));
+        if(walk&&quest.pin.target&&quest.pin.page===current){
+          const go=btn(tr('Caminhar até o objetivo','Walk to the objective'),()=>walk(quest.pin.target));go.id='atlas-walk-objective';job.append(go);
+        }
         if(quest.pin.page!==page)job.append(btn(tr('Ver no mapa','Show on map'),()=>changePage(quest.pin.page)));
       }else if(quest.region){
         job.append(el('p','atlas-hint',tr('Região conhecida','Known region')+' · '+name(quest.region)));

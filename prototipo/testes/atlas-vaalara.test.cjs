@@ -7,7 +7,9 @@ const atlas=require('../atlas-vaalara');
 function start(){const s=Estado.novo();Aventura.init(s);Aldeia.init(s);return s;}
 test('o mapa distingue coordenada pessoal, área de recursos e alvo conhecido',()=>{
   const s=start(),supplies='quest_first_supplies_for_cindar';
-  assert.equal(atlas.tracked(s,[]),null);
+  // A campanha nova já acompanha a carta de Corvus.
+  assert.equal(atlas.tracked(s,[]).entry.id,'mq_act1_00');
+  assert.equal(atlas.tracked(s,[]).pin.target,'door:House_Temple','o botão do mapa caminha até a porta do templo');
   Aldeia.act(s,'v:quests:accept:'+supplies);
   Aldeia.trackQuest(s,supplies);s.bag.item_material_wood=2;s.bag.item_material_stone=1;
   const target=atlas.tracked(s,[]);

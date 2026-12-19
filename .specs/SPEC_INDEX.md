@@ -3,9 +3,9 @@
 > Gerado por `tools/generate_spec_index.ps1`. NAO editar a mao -- rode o script.
 > Indice compacto para descoberta barata de specs (status por pasta + cabecalho).
 
-Total: **573** specs
+Total: **574** specs
 - Fila-FABLE: 5
-- Fila: 146
+- Fila: 147
 - Closeout-MVP: 12
 - Build-Validated: 12
 - Implementado: 309
@@ -144,6 +144,7 @@ Total: **573** specs
 | spec_solid_ai_harness_hardening_v1 | Fila | CODE_COMPLETE_WITH_GLOBAL_GATES_FAILING — execução autorizada pelo pedido humano desta conversa | SOLID_AI — Qualidade estrutural e ferramentas | Core / Save | .specs/a_implementar/spec_solid_ai_harness_hardening_v1.md |
 | spec_solid_class_context_v1 | Fila | CODE_COMPLETE_WITH_GLOBAL_GATES_FAILING | SOLID_AI | Architecture | .specs/a_implementar/spec_solid_class_context_v1.md |
 | spec_solid_inventory_save_refactor_v1 | Fila | CODE_COMPLETE_WITH_GLOBAL_GATES_FAILING — execução e evidência em docs/validation | SOLID_AI — manutenção autorizada pelo pedido humano desta sessão | Inventory / Save / Quest | .specs/a_implementar/spec_solid_inventory_save_refactor_v1.md |
+| spec_tecnicas_de_entrada | Fila | - | - | - | .specs/a_implementar/spec_tecnicas_de_entrada.md |
 | spec_town_components_doors_and_collision_v1 | Fila | - | - | - | .specs/a_implementar/spec_town_components_doors_and_collision_v1.md |
 | spec_town_integrated_acceptance_v1 | Fila | - | - | - | .specs/a_implementar/spec_town_integrated_acceptance_v1.md |
 | spec_town_interior_catalog_v1 | Fila | - | - | - | .specs/a_implementar/town_interiors_hybrid_v1/spec_town_interior_catalog_v1.md |

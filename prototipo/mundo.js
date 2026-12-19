@@ -2395,7 +2395,8 @@
         x=width>=r-l?(r+l-width)/2:clamp(x,l,r-width);
         const reveal=s.house==='House_Fishery'?clamp((s.y*H-g.frame.b+195)/92,0,1):0;
         const visibleTop=top+reveal*108;
-        y=height>=bottom-visibleTop?(bottom+visibleTop-height)/2:clamp(y,visibleTop,bottom-height);
+        // Moradores e balcões ficam acima do herói: ele aparece mais baixo no quadro para não cortar quem está atrás do balcão.
+        y=height>=bottom-visibleTop?(bottom+visibleTop-height)/2:clamp(cy*H-height*.68,visibleTop,bottom-height);
       }
       if(south.active(s)){
         const ww=1024*W/1500,hh=576*H/1000;
