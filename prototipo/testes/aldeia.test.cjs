@@ -143,8 +143,8 @@ test('23 cadeias pessoais e progressão de compromisso respeitam requisitos',()=
   assert.equal(D.chains.length,69);
   const s=fresh();s.hour=10;meet(s,'npc_nimble');
   act(s,'residents:request:sq_nimble_1');s.bag.item_material_wood=10;
-  act(s,'residents:deliver:sq_nimble_1');assert.equal(s.village.chainLog.sq_nimble_1.done,true);
-  assert.equal(s.bag.item_material_wood,undefined);assert.equal(s.village.friend.npc_nimble,8);
+  act(s,'residents:scene:sq_nimble_1:serrar');assert.equal(s.village.chainLog.sq_nimble_1.done,true);
+  assert.equal(s.bag.item_material_wood,undefined);assert.equal(s.village.friend.npc_nimble,11); // entrega +8 e serrar junto +3
   assert(A.actions(s,'residents').find(a=>a.id.endsWith('sq_nimble_2')).disabled);
   A.preset(s,'v-romance');act(s,'residents:confess');
   assert.equal(s.village.romance.npc_sylveth.stage,1);

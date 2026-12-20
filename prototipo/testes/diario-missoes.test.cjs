@@ -12,10 +12,10 @@ test('o diálogo e o diário nomeiam o material que falta para Ozzra e mostram a
   Object.assign(s.village,{chosen:'npc_ozzra',weather:'Sol'});
   s.village.chainLog.sq_ozzra_1={done:true};s.village.chainLog[id]={done:false,n:0};
   s.bag[item]=1;
-  const action=()=>Aldeia.actions(s,'residents').find(a=>a.id==='v:residents:deliver:'+id);
+  const action=()=>Aldeia.actions(s,'residents').find(a=>a.id==='v:residents:scene:'+id+':estudar'); // o pedido termina na escolha da cena
   assert.ok(entry(s,id).description.includes(entry(s,id).objectives[0].name));
   assert.match(action().disabled,/Essência de gelo.*1\/2/);
-  s.bag[item]=2;assert.ok(!action().disabled);assert.match(action().detail,/Essência de gelo.*2\/2/);
+  s.bag[item]=2;assert.ok(!action().disabled);assert.match(action().detail,/^Escolha · pedido 2\//);
 });
 
 test('inspeção, troca da missão acompanhada e entrega preservam os saldos reais',()=>{

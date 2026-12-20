@@ -70,9 +70,9 @@ test('Dagna recebe a pele do Glacier Maw depois da recarga e não oferece a cole
   let raw;const disk={getItem:()=>raw,setItem:(k,v)=>{raw=v;}};
   assert.ok(E.salvar(s,'teste',disk));const loaded=E.carregar('teste',disk);meet(loaded,'npc_dagna');
   assert.equal(V.label(id),'Pele glacial');
-  V.act(loaded,'v:residents:deliver:'+quest);assert.equal(loaded.bag[id],undefined);
+  V.act(loaded,'v:residents:scene:'+quest+':dagna');assert.equal(loaded.bag[id],undefined);
   assert.ok(loaded.village.flags.service_unlock_dagna_vein_map);
-  const gold=loaded.gold;V.act(loaded,'v:residents:deliver:'+quest);assert.equal(loaded.gold,gold);
+  const gold=loaded.gold;V.act(loaded,'v:residents:scene:'+quest+':dagna');assert.equal(loaded.gold,gold);
 });
 test('a gravura antiga entrega uma única vez e ativa a análise a metade do preço',()=>{
   const s=fresh();stage(s,'sq_thalindra_3');s.bag.item_quest_nymirian_engraving=1;

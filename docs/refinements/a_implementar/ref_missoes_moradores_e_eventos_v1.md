@@ -4,6 +4,10 @@ Avaliação de 2026-12-19. O ENREDO é a história válida. O jogo continua dif�
 
 Fontes: pedidos do protótipo (`prototipo/aldeia-dados.js`, 69 pedidos de 23 moradores), [ENREDO](../../design/lore/ENREDO.md) (seção "Segredos dos 28 moradores"), [A última mentira de Liora](../../design/lore/A_ULTIMA_MENTIRA_DE_LIORA.md) e [As chaves da casa de Pip](../../design/lore/AS_CHAVES_DA_CASA_DE_PIP.md).
 
+## Estado em 2026-12-19
+- **Feito:** pedidos com cena e escolha para 28 moradores (74 cenas em `prototipo/cenas-moradores.js`), escolha e atitude gravadas no save, falas que respondem às escolhas e rede de relações (`prototipo/relacoes-moradores.js`, mapa em `docs/design/lore/RELACOES_MORADORES.md`).
+- **Pendente:** encontros entre moradores (evento 1), eventos por época e momento (2 e 3), reações às ações fora das cenas (4), inimizade duradoura (5, exige spec de save) e romance com cenas (6). Tovin 2 e 3 e Nimble 3 continuam sem cena para não quebrar as mecânicas de testemunho, assinaturas e mudança de construção.
+
 ## Diagnóstico geral
 
 - **A forma não muda.** Quase todo pedido é "consiga N itens", "investigue um lugar", "derrote um chefe" ou "converse 1 vez". Os de conversa se concluem com qualquer papo.

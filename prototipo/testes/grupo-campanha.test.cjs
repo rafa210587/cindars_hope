@@ -231,13 +231,15 @@ test('Hess recebe materiais e só concede confiança ao concluir o segundo pedid
    village.act(s,'v:residents:request:'+q);
    assert.equal(v.chainLog[q].done,false);
    assert.ok(village.journal(s).some(entry=>entry.id===q));
-   s.bag[item]=qty-1;village.act(s,'v:residents:deliver:'+q);
+   s.bag[item]=qty-1;village.act(s,'v:residents:scene:'+q+':'+(n===1?'esperar':'curta'));
    assert.equal(v.chainLog[q].done,false);assert.equal(s.bag[item],qty-1);
-   s.bag[item]++;village.act(s,'v:residents:deliver:'+q);
+   s.bag[item]++;village.act(s,'v:residents:scene:'+q+':'+(n===1?'esperar':'curta'));
    assert.equal(v.chainLog[q].done,true);assert.equal(s.bag[item],undefined);
-   if(n===1){assert.equal(v.friend[id],30);act(s,'recruit:'+id);v.friend[id]=52;}
+   if(n===1){assert.equal(v.friend[id],33); // entrega +8 e esperar em silêncio +3
+act(s,'recruit:'+id);v.friend[id]=52;}
  }
- assert.equal(v.friend[id],60);act(s,'follow:'+id);assert.deepEqual(v.party,[id]);
+ assert.equal(v.friend[id],62); // entrega +8 e fivelas curtas +2
+ act(s,'follow:'+id);assert.deepEqual(v.party,[id]);
 });
 
 test('os sete moradores sem cadeia do catálogo têm dois pedidos acessíveis no diálogo e no diário',()=>{

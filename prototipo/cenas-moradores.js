@@ -245,7 +245,147 @@ const scenes={
    'Tovin checks the stamped forms. One of them, the Council\u2019s inspection notice, has a flaw on the edge of its seal.'),
   choices:[
    {id:'comparar',tags:['verdade_publica'],label:T('Pedir que ele compare com outros lacres','Ask him to compare it with other seals'),result:T('Tovin compara com três recibos. A falha bate com a cera vendida à sacristia. Ele não diz nada e guarda tudo numa pasta.','Tovin compares it with three receipts. The flaw matches the wax sold to the sacristy. He says nothing and files it all in a folder.'),friend:{npc_tovin:3},flags:['lacre_falso']},
-   {id:'arquivar',tags:['discricao'],label:T('Arquivar como está','File it as it is'),result:T('Tovin arquiva. Na margem, escreve uma pergunta a lápis.','Tovin files it. In the margin, he pencils a question.'),friend:{npc_tovin:1}}]}
+   {id:'arquivar',tags:['discricao'],label:T('Arquivar como está','File it as it is'),result:T('Tovin arquiva. Na margem, escreve uma pergunta a lápis.','Tovin files it. In the margin, he pencils a question.'),friend:{npc_tovin:1}}]},
+ sq_brumdar_1:{text:T('Brumdar pesa o minério e escolhe o martelo mais velho da parede. “Foi do meu mestre.” Ele não olha para o cabo.',
+   'Brumdar weighs the ore and picks the oldest hammer on the wall. “It was my master\u2019s.” He doesn\u2019t look at the handle.'),
+  choices:[
+   {id:'cabo',label:T('Perguntar pelo cabo novo','Ask about the new handle'),result:T('“Troquei. O antigo rachou.” Ele pendura o martelo virado para a parede.','“I replaced it. The old one cracked.” He hangs the hammer facing the wall.'),friend:{npc_brumdar:1},flags:['brumdar_cabo']},
+   {id:'forja',label:T('Pedir para ver ele trabalhar','Ask to watch him work'),result:T('Brumdar deixa você segurar o fole. Fala pouco e ensina bem.','Brumdar lets you work the bellows. He says little and teaches well.'),friend:{npc_brumdar:3}}]},
+ sq_brumdar_2:{text:T('Na bigorna da ruína rasa há um molde com duas iniciais que não são do mestre de Brumdar. Ele reconhece a letra e fica quieto.',
+   'On the anvil in the shallow ruin is a mold with two initials that aren\u2019t Brumdar\u2019s master\u2019s. He recognizes the hand and goes quiet.'),
+  choices:[
+   {id:'perguntar',tags:['verdade_publica'],label:T('Perguntar de quem são as iniciais','Ask whose initials they are'),result:T('“De uma aprendiz. Quem forjou o martelo foi ela. Eu pus o cabo por cima.”','“An apprentice\u2019s. She forged the hammer. I put the handle over it.”'),friend:{npc_brumdar:1},flags:['iniciais_aprendiz']},
+   {id:'deixar',tags:['discricao'],label:T('Deixar o molde onde está','Leave the mold where it is'),result:T('Brumdar volta à ruína à noite, sozinho. Na manhã seguinte, o molde não está mais lá.','Brumdar goes back to the ruin at night, alone. The next morning, the mold is gone.'),friend:{npc_brumdar:3}}]},
+ sq_brumdar_3:{text:T('Com o Tirano da Forja caído, Brumdar tira o cabo do martelo do mestre. Embaixo estão as duas iniciais. “Devo isso a ela há vinte anos.”',
+   'With the Forge Tyrant down, Brumdar pulls the handle off his master\u2019s hammer. Underneath are the two initials. “I\u2019ve owed her this for twenty years.”'),
+  choices:[
+   {id:'credito',tags:['verdade_publica','coragem'],label:T('Dizer que ele ainda pode devolver o crédito','Tell him he can still give her the credit'),result:T('Brumdar grava o nome da aprendiz no cabo novo e escreve para o endereço que ela deixou. Dagna lê a carta antes de ele lacrar.','Brumdar carves the apprentice\u2019s name into the new handle and writes to the address she left. Dagna reads the letter before he seals it.'),friend:{npc_brumdar:3,npc_dagna:2},flags:['credito_aprendiz']},
+   {id:'guardar',tags:['guardar_segredo'],label:T('Guardar o segredo dele','Keep his secret'),result:T('Brumdar devolve o cabo antigo ao lugar. “Um dia.”','Brumdar puts the old handle back. “Someday.”'),friend:{npc_brumdar:2}}]},
+ sq_dagna_1:{text:T('Dagna escolhe as pedras pelo som, como Gurd. “Foi ele que me ensinou. Ou eu ensinei ele. A gente discute.”',
+   'Dagna picks stones by their sound, like Gurd. “He taught me. Or I taught him. We argue about it.”'),
+  choices:[
+   {id:'som',label:T('Pedir que ela mostre','Ask her to show you'),result:T('Ela bate duas pedras. Uma responde curto. “Essa segura galeria.”','She knocks two stones together. One answers short. “That one holds a gallery.”'),friend:{npc_dagna:3,npc_gurd:1}},
+   {id:'entregar',label:T('Entregar e ir','Hand them over and go'),result:T('Dagna anota as pedras num caderno, ao lado da lista de quem desceu em cada turno.','Dagna notes the stones in a notebook, beside the list of who went down on each shift.'),friend:{npc_dagna:1}}]},
+ sq_dagna_2:{text:T('No veio cantante do andar 15, Dagna para diante de uma escora velha. “Era o turno do Bento. Eu troquei com ele naquela semana. Fiquei com uma colega ferida.”',
+   'At the singing vein on floor 15, Dagna stops before an old brace. “It was Bento\u2019s shift. I swapped with him that week. I stayed with an injured friend.”'),
+  choices:[
+   {id:'cuidou',tags:['misericordia'],label:T('Dizer que ela cuidou de quem precisava','Tell her she looked after someone who needed her'),result:T('Dagna passa a mão na escora. “Pago a manutenção desta galeria com o adicional daquele turno. Todo mês.”','Dagna runs her hand along the brace. “I pay for this gallery\u2019s upkeep with that shift\u2019s bonus. Every month.”'),friend:{npc_dagna:4},flags:['turno_bento']},
+   {id:'pip',label:T('Perguntar se Pip sabe','Ask whether Pip knows'),result:T('“Não. E não vai saber por mim.” Ela volta a minerar com mais força.','“No. And he won\u2019t hear it from me.” She goes back to mining, harder.'),friend:{npc_dagna:1},flags:['turno_bento']}]},
+ sq_dagna_3:{text:T('Com a pele glacial, Dagna veda a galeria que mantém há anos. Pede que você grave um nome na escora nova.',
+   'With the glacial hide, Dagna seals the gallery she has kept up for years. She asks you to carve a name on the new brace.'),
+  choices:[
+   {id:'bento',label:T('Gravar “Bento”','Carve “Bento”'),result:T('Dagna fica olhando o nome. Hund aparece na entrada da galeria e tira o chapéu.','Dagna stares at the name. Hund appears at the gallery entrance and takes off his hat.'),friend:{npc_dagna:3,npc_hund:2},flags:['escora_bento']},
+   {id:'dagna',label:T('Gravar o nome dela','Carve her name'),result:T('“Eu não morri.” “Mas também ficou.” Ela não discute.','“I didn\u2019t die.” “But you stayed too.” She doesn\u2019t argue.'),friend:{npc_dagna:4}}]},
+ sq_eiran_1:{text:T('Na entrada da caverna, Eiran segue um rastro até uma criatura pequena e ferida. “Não é praga. É filhote. Me ajuda a levar sem que o Alaric veja?”',
+   'At the cave entrance, Eiran follows a trail to a small, wounded creature. “It\u2019s not a pest. It\u2019s a pup. Help me carry it without Alaric seeing?”'),
+  choices:[
+   {id:'esconder',tags:['misericordia'],label:T('Ajudar a levar escondido','Help carry it in secret'),result:T('O filhote dorme no feno do estábulo. Eiran põe uma placa: “não abrir, cabra brava”.','The pup sleeps in the stable hay. Eiran hangs a sign: “do not open, angry goat”.'),friend:{npc_eiran:4,npc_alaric:-1},flags:['filhote_estabulo']},
+   {id:'alaric',tags:['verdade_publica'],label:T('Sugerir contar ao Alaric','Suggest telling Alaric'),result:T('Alaric olha o filhote, suspira e finge que não viu. Eiran passa a confiar mais nele.','Alaric looks at the pup, sighs and pretends he didn\u2019t see. Eiran starts trusting him more.'),friend:{npc_eiran:2,npc_alaric:2},flags:['filhote_estabulo']}]},
+ sq_eiran_2:{text:T('Depois das presas-sombrias, Eiran examina uma e acha uma pedra escura cravada no peito. “Elas não eram assim. Alguém mexeu nelas.”',
+   'After the grimfangs, Eiran examines one and finds a dark stone lodged in its chest. “They weren\u2019t like this. Someone tampered with them.”'),
+  choices:[
+   {id:'guardar',label:T('Guardar a pedra para estudar','Keep the stone to study'),result:T('Eiran embrulha a pedra em pano grosso. Os animais do estábulo se afastam do pacote.','Eiran wraps the stone in thick cloth. The stable animals shy away from the bundle.'),friend:{npc_eiran:2},flags:['pedra_presa']},
+   {id:'ozzra',label:T('Levar a pedra a Ozzra','Take the stone to Ozzra'),result:T('Ozzra pesa a pedra e fica pálido. “Isso absorve luz. Eu já vi um pedaço igual.”','Ozzra weighs the stone and goes pale. “This swallows light. I\u2019ve seen a piece like it.”'),friend:{npc_eiran:1,npc_ozzra:2},flags:['pedra_presa_ozzra']}]},
+ sq_eiran_3:{text:T('O filhote da caverna cresceu. Eiran pergunta o que fazer: soltá-lo no andar 10, de onde veio, ou mantê-lo no estábulo.',
+   'The cave pup has grown. Eiran asks what to do: release it on floor 10, where it came from, or keep it in the stable.'),
+  choices:[
+   {id:'soltar',label:T('Soltar no andar 10','Release it on floor 10'),result:T('Na descida seguinte, uma criatura parecida acompanha você por dois corredores e some.','On your next descent, a similar creature follows you for two corridors and vanishes.'),friend:{npc_eiran:2},flags:['filhote_solto']},
+   {id:'ficar',label:T('Mantê-lo no estábulo','Keep it in the stable'),result:T('Eiran dá a ele um nome que ninguém consegue pronunciar. As cabras aceitam o novo vizinho.','Eiran gives it a name nobody can pronounce. The goats accept their new neighbor.'),friend:{npc_eiran:3},flags:['filhote_ficou']}]},
+ sq_mirela_1:{text:T('Mirela fia as fibras e mostra o forro de uma roupa de festa. Há nomes bordados por dentro. “De quem ajudou a pagar. Ninguém vê, mas a roupa sabe.”',
+   'Mirela spins the fibers and shows you the lining of a festival outfit. There are names embroidered inside. “Of everyone who helped pay for it. Nobody sees, but the garment knows.”'),
+  choices:[
+   {id:'bordar',label:T('Pedir para bordar um nome','Ask to embroider a name'),result:T('Ela ensina o ponto. Você borda torto. Ela deixa assim.','She teaches you the stitch. Yours comes out crooked. She leaves it.'),friend:{npc_mirela:3}},
+   {id:'perguntar',label:T('Perguntar de quem é a roupa','Ask whose outfit it is'),result:T('“Do Pip. Vinte nomes na manga. Ele ainda não achou.”','“Pip\u2019s. Twenty names in the sleeve. He hasn\u2019t found them yet.”'),friend:{npc_mirela:2},flags:['manga_pip']}]},
+ sq_mirela_2:{text:T('Com o tecido do véu, Mirela costura uma correia para Liora. Hess quer encurtar, ela quer alongar.',
+   'With the veil cloth, Mirela sews a strap for Liora. Hess wants it shorter; she wants it longer.'),
+  choices:[
+   {id:'liora',label:T('Seguir o pedido da Liora','Do what Liora asked'),result:T('Mirela costura curta, como Liora pediu, e esconde duas fivelas de reserva no forro.','Mirela sews it short, as Liora asked, and hides two spare buckles in the lining.'),friend:{npc_mirela:1,npc_liora:2,npc_hess:1}},
+   {id:'mirela',label:T('Seguir a Mirela','Do it Mirela\u2019s way'),result:T('A correia fica longa. Liora canta em pé pela primeira vez sem reclamar das costas.','The strap comes out long. Liora sings standing for the first time without complaining about her back.'),friend:{npc_mirela:3,npc_hess:-1}}]},
+ sq_mirela_3:{text:T('Na prova do vestido da meia-noite, Pip encontra o próprio nome bordado na manga, junto de outros dezenove.',
+   'At the fitting of the midnight dress, Pip finds his own name embroidered in the sleeve, alongside nineteen others.'),
+  choices:[
+   {id:'contar',label:T('Contar a Pip o que os nomes significam','Tell Pip what the names mean'),result:T('Pip lê os vinte nomes em voz alta. No último, para. É o da mãe dele.','Pip reads the twenty names aloud. At the last one, he stops. It\u2019s his mother\u2019s.'),friend:{npc_mirela:2,npc_pip:3},flags:['pip_leu_nomes']},
+   {id:'deixar',tags:['discricao'],label:T('Deixar que ele descubra sozinho','Let him find out on his own'),result:T('Pip guarda a manga dobrada no bolso. Mirela sorri para você por cima dos óculos.','Pip tucks the folded sleeve into his pocket. Mirela smiles at you over her glasses.'),friend:{npc_mirela:3}}]},
+ sq_nimble_1:{text:T('Nimble mede a madeira duas vezes e reclama da terceira. Fala de uma tábua na casa do Pip que ele serra todo inverno. “Cresce de volta. Não sei explicar.”',
+   'Nimble measures the wood twice and complains about the third time. He talks about a board in Pip\u2019s house he saws every winter. “It grows back. I can\u2019t explain it.”'),
+  choices:[
+   {id:'ver',label:T('Pedir para ver a tábua','Ask to see the board'),result:T('A tábua tem um nó que pulsa de leve. Nimble finge que não viu você notar.','The board has a knot that pulses faintly. Nimble pretends he didn\u2019t see you notice.'),friend:{npc_nimble:2},flags:['tabua_pip']},
+   {id:'serrar',label:T('Oferecer ajuda para serrar','Offer to help saw'),result:T('Vocês serram juntos. Nimble cobra metade, depois desconta tudo.','You saw together. Nimble charges half, then waives it all.'),friend:{npc_nimble:3}}]},
+ sq_nimble_2:{text:T('A amostra de madeira que se refaz é igual à da tábua do Pip. Nimble usou a primeira amostra para consertar o assoalho dele, anos atrás.',
+   'The self-mending wood sample matches Pip\u2019s board. Nimble used the first sample to repair his floor, years ago.'),
+  choices:[
+   {id:'contar',tags:['verdade_publica'],label:T('Sugerir contar a Pip','Suggest telling Pip'),result:T('Pip acha a história a melhor do ano e pede uma tábua igual para a mochila.','Pip finds it the best story of the year and asks for a matching board for his bag.'),friend:{npc_nimble:2,npc_pip:2}},
+   {id:'guardar',tags:['guardar_segredo'],label:T('Guardar o segredo da tábua','Keep the board\u2019s secret'),result:T('Nimble passa a deixar uma serra afiada na sua porteira todo inverno.','Nimble starts leaving a sharpened saw at your gate every winter.'),friend:{npc_nimble:3}}]},
+ sq_ozzra_1:{text:T('Ozzra mistura os cogumelos e esconde depressa um cristal escuro debaixo de um pano. O pano escurece.',
+   'Ozzra mixes the mushrooms and quickly hides a dark crystal under a cloth. The cloth darkens.'),
+  choices:[
+   {id:'perguntar',label:T('Perguntar pelo cristal','Ask about the crystal'),result:T('“Amostra. Origem desconhecida.” Ele escreve isso numa etiqueta, devagar demais.','“A sample. Origin unknown.” He writes it on a label, far too slowly.'),friend:{npc_ozzra:1},flags:['cristal_ozzra']},
+   {id:'calar',tags:['discricao'],label:T('Não perguntar','Don\u2019t ask'),result:T('Ozzra agradece com um frasco de tinta que brilha no escuro.','Ozzra thanks you with a vial of ink that glows in the dark.'),friend:{npc_ozzra:3}}]},
+ sq_ozzra_2:{text:T('Com as essências de gelo, Ozzra resfria o cristal. Ele engole a luz da vela inteira. Ozzra confessa: tirou o cristal do incensário do templo, sem licença.',
+   'With the ice essences, Ozzra chills the crystal. It swallows the whole candle\u2019s light. Ozzra confesses: he took the crystal from the temple\u2019s censer without leave.'),
+  choices:[
+   {id:'devolver',tags:['verdade_publica'],label:T('Dizer que ele devolva ao padre','Tell him to return it to the priest'),result:T('Corvus recebe o cristal sem perguntar de onde veio. Ozzra percebe que o padre já sabia que estava faltando.','Corvus takes the crystal without asking where it came from. Ozzra realizes the priest already knew it was missing.'),friend:{npc_ozzra:1,npc_corvus:2},flags:['cristal_devolvido']},
+   {id:'estudar',tags:['guardar_segredo'],label:T('Ajudar a estudar o cristal','Help study the crystal'),result:T('Ozzra anota que o cristal grava sons fracos. Pede que você não conte a ninguém ainda.','Ozzra notes that the crystal records faint sounds. He asks you not to tell anyone yet.'),friend:{npc_ozzra:3},flags:['cristal_estudado']}]},
+ sq_ozzra_3:{text:T('As bruxas do Véu carregavam cristais iguais ao do incensário. Ozzra pergunta se deve levar a descoberta à Câmara.',
+   'The Veilkin witches carried crystals like the one from the censer. Ozzra asks whether he should take the discovery to the Council.'),
+  choices:[
+   {id:'camara',tags:['verdade_publica','coragem'],label:T('Levar à Câmara','Take it to the Council'),result:T('Velorin ouve, pede silêncio na sala e manda Alaric buscar o padre. Ozzra treme o caminho inteiro.','Velorin listens, calls for silence and sends Alaric to fetch the priest. Ozzra trembles the whole way.'),friend:{npc_ozzra:2,npc_velorin:2,npc_alaric:2,npc_corvus:-2},flags:['cristais_camara']},
+   {id:'yael',label:T('Levar primeiro a Yael','Take it to Yael first'),result:T('Yael reconhece a pedra. “Isso não é para guardar lembrança. É para tirar.”','Yael recognizes the stone. “This isn\u2019t for keeping memories. It\u2019s for taking them.”'),friend:{npc_ozzra:1,npc_yael:3},flags:['cristais_yael']}]},
+ sq_zrix_1:{text:T('Zrix confere as marcas da patrulha no mapa dele. Há um trecho apagado de propósito entre a ponte e a serra.',
+   'Zrix checks the patrol marks on his map. There\u2019s a stretch deliberately erased between the bridge and the mountains.'),
+  choices:[
+   {id:'perguntar',label:T('Perguntar pelo trecho apagado','Ask about the erased stretch'),result:T('“Erro de tinta.” Ele dobra o mapa antes que você olhe de novo.','“Ink smudge.” He folds the map before you can look again.'),friend:{npc_zrix:1},flags:['estrada_apagada']},
+   {id:'calar',tags:['discricao'],label:T('Não perguntar','Don\u2019t ask'),result:T('Zrix mostra a você um atalho para a caverna que não está em mapa nenhum.','Zrix shows you a shortcut to the cave that isn\u2019t on any map.'),friend:{npc_zrix:3}}]},
+ sq_zrix_2:{text:T('No baú da caverna, o equipamento da patrulha tem uma bota de criança. Zrix reconhece o tamanho e fica pálido.',
+   'In the cave chest, the patrol\u2019s gear includes a child\u2019s boot. Zrix recognizes the size and goes pale.'),
+  choices:[
+   {id:'perguntar',label:T('Perguntar o que ele sabe','Ask what he knows'),result:T('“Tem família que foge de dívida pela estrada que eu apaguei. Às vezes alguém se perde.”','“Some families flee debt by the road I erased. Sometimes someone gets lost.”'),friend:{npc_zrix:2},flags:['rota_fuga']},
+   {id:'levar',tags:['misericordia'],label:T('Levar a bota de volta em silêncio','Take the boot back in silence'),result:T('Zrix entrega a bota a uma família na estrada, sem dizer de onde veio.','Zrix gives the boot to a family on the road, without saying where it came from.'),friend:{npc_zrix:3},flags:['rota_fuga']}]},
+ sq_zrix_3:{text:T('No baú do andar 40, Zrix acha o resto da patrulha viva, escondida. Alaric quer registrar a rota de fuga para fechá-la.',
+   'In the floor 40 chest, Zrix finds the rest of the patrol alive, in hiding. Alaric wants to record the escape route so he can close it.'),
+  choices:[
+   {id:'proteger',tags:['guardar_segredo','misericordia'],label:T('Proteger a rota','Protect the route'),result:T('Zrix redesenha o mapa com a estrada ainda mais apagada. Alaric olha você por muito tempo e não pergunta nada.','Zrix redraws the map with the road even more erased. Alaric looks at you a long while and asks nothing.'),friend:{npc_zrix:4,npc_alaric:-2},flags:['rota_protegida']},
+   {id:'alaric',tags:['verdade_publica'],label:T('Contar ao Alaric','Tell Alaric'),result:T('Alaric registra a rota e manda patrulhar a ponte. Zrix passa a cobrar mais caro de você.','Alaric records the route and orders the bridge patrolled. Zrix starts charging you more.'),friend:{npc_zrix:-3,npc_alaric:3},flags:['rota_revelada'],attitude:{npc_zrix:'disdain'}}]},
+ trust_npc_mella_1:{text:T('Mella recebe o trigo e pede ajuda para nivelar a mó que trouxe por três províncias. “Era dele. Ainda range do lado esquerdo, como ele.”',
+   'Mella takes the wheat and asks for help leveling the millstone she carried across three provinces. “It was his. It still creaks on the left side, like him.”'),
+  choices:[
+   {id:'nivelar',label:T('Ajudar a nivelar a mó','Help level the millstone'),result:T('A mó para de ranger. Mella fica um tempo em silêncio e depois põe um calço para ela ranger de novo.','The millstone stops creaking. Mella is quiet a while, then wedges it so it creaks again.'),friend:{npc_mella:3}},
+   {id:'marido',label:T('Perguntar do marido','Ask about her husband'),result:T('Mella canta o primeiro verso da música deles. O segundo, deixa em branco.','Mella sings the first verse of their song. The second she leaves blank.'),friend:{npc_mella:2},flags:['mella_marido']}]},
+ trust_npc_mella_2:{text:T('Mella faz a sopa da colheita e conta que um freguês anônimo, “o miserável”, paga a fornada seguinte sempre que ela distribui pão.',
+   'Mella makes the harvest soup and says an anonymous customer, “the miser”, pays for the next batch whenever she gives bread away.'),
+  choices:[
+   {id:'renko',tags:['expor_segredo'],label:T('Contar que é o Renko','Tell her it\u2019s Renko'),result:T('Mella ri alto. No dia seguinte, deixa um pão na loja do Renko com um bilhete: “miserável”. Renko guarda o bilhete.','Mella laughs out loud. The next day she leaves a loaf at Renko\u2019s shop with a note: “miser”. Renko keeps the note.'),friend:{npc_mella:2,npc_renko:1},flags:['mella_sabe_renko']},
+   {id:'guardar',tags:['guardar_segredo'],label:T('Guardar o segredo do freguês','Keep the customer\u2019s secret'),result:T('Mella continua chamando o freguês de miserável, com carinho.','Mella keeps calling the customer a miser, fondly.'),friend:{npc_mella:2,npc_renko:2}}]},
+ trust_npc_sael_1:{text:T('Ao crepúsculo, Sael deixa um peixe numa pedra para o espírito do rio. Pede que você não toque nele.',
+   'At dusk, Sael leaves a fish on a stone for the river spirit. He asks you not to touch it.'),
+  choices:[
+   {id:'respeitar',tags:['discricao'],label:T('Ficar até escurecer sem tocar','Stay until dark without touching it'),result:T('Quando escurece, o peixe já não está lá. Sael não comenta, mas parece aliviado.','When it\u2019s dark, the fish is gone. Sael says nothing, but looks relieved.'),friend:{npc_sael:3},flags:['peixe_rio']},
+   {id:'perguntar',label:T('Perguntar de onde vem o costume','Ask where the custom comes from'),result:T('“De um lugar que eu não falo o nome.” Ele recolhe a rede.','“From a place whose name I don\u2019t say.” He hauls in the net.'),friend:{npc_sael:1}}]},
+ trust_npc_sael_2:{text:T('Com a barbatana-espelho, Sael abre uma caixa: cartas que voltaram fechadas pelos tubos de argila. Respostas para alguém do outro lado.',
+   'With the mirrorfin, Sael opens a box: letters that came back sealed through the clay tubes. Answers for someone on the other side.'),
+  choices:[
+   {id:'maelor',label:T('Levar a caixa a Maelor agora','Take the box to Maelor now'),result:T('Maelor segura a caixa como se ela pesasse um barco. Agradece a Sael com a cabeça e vai para casa sem dizer nada.','Maelor holds the box as if it weighed a boat. He nods his thanks to Sael and goes home without a word.'),friend:{npc_sael:2,npc_maelor:3},flags:['cartas_maelor']},
+   {id:'depois',label:T('Esperar o momento certo','Wait for the right moment'),result:T('Sael guarda a caixa de volta. “Quando ele parar de contar as luas, eu entrego.”','Sael puts the box away. “When he stops counting the moons, I\u2019ll hand it over.”'),friend:{npc_sael:2}}]},
+ trust_npc_hess_1:{text:T('Mirela pede que você espere na porta: Hess está terminando de falar com uma peça de couro. Quando você entra, ele agradece à pele antes de cortá-la.',
+   'Mirela asks you to wait at the door: Hess is finishing a conversation with a piece of leather. When you go in, he thanks the hide before cutting it.'),
+  choices:[
+   {id:'esperar',tags:['discricao'],label:T('Esperar ele terminar em silêncio','Wait in silence for him to finish'),result:T('Hess explica que a pele guarda a memória do bicho. Por isso agradece.','Hess explains that the hide keeps the animal\u2019s memory. That\u2019s why he thanks it.'),friend:{npc_hess:3}},
+   {id:'rir',label:T('Brincar com o costume','Joke about the custom'),result:T('Hess não ri. Corta a pele com cuidado e não fala mais com você naquela tarde.','Hess doesn\u2019t laugh. He cuts the hide carefully and says nothing more to you that afternoon.'),friend:{npc_hess:-1}}]},
+ trust_npc_hess_2:{text:T('Com o minério, Hess faz fivelas para a correia de Liora. Pede sua opinião: curta, como ela pediu, ou longa, como Mirela quer.',
+   'With the ore, Hess makes buckles for Liora\u2019s strap. He asks your opinion: short, as she asked, or long, as Mirela wants.'),
+  choices:[
+   {id:'curta',label:T('Curta','Short'),result:T('Hess faz curta e guarda duas fivelas extras no bolso, para quando Liora mudar de ideia.','Hess makes it short and keeps two spare buckles in his pocket for when Liora changes her mind.'),friend:{npc_hess:2,npc_liora:1}},
+   {id:'longa',label:T('Longa','Long'),result:T('Liora reclama, prova e não devolve.','Liora complains, tries it on and doesn\u2019t give it back.'),friend:{npc_hess:1,npc_mirela:2}}]},
+ trust_npc_velorin_1:{text:T('Velorin recebe as pedras para a praça e mostra uma ata antiga. Ele votou contra abrir o ramal sob a praça. Na página seguinte, assinou a autorização.',
+   'Velorin takes the stones for the square and shows you old minutes. He voted against opening the branch pipe under the square. On the next page, he signed the authorization.'),
+  choices:[
+   {id:'perguntar',tags:['verdade_publica'],label:T('Perguntar por que assinou','Ask why he signed'),result:T('“Porque perdi a votação e alguém precisava assinar. Assinar não é concordar.” Ele não parece acreditar no que diz.','“Because I lost the vote and someone had to sign. Signing isn\u2019t agreeing.” He doesn\u2019t seem to believe it.'),friend:{npc_velorin:1},flags:['ata_velorin']},
+   {id:'calar',tags:['discricao'],label:T('Não perguntar','Don\u2019t ask'),result:T('Velorin agradece a discrição com uma cadeira mais perto do fogo nas reuniões.','Velorin thanks you for your discretion with a seat closer to the fire at meetings.'),friend:{npc_velorin:3}}]},
+ trust_npc_velorin_2:{text:T('Com a madeira do abrigo, Velorin pede sua opinião sobre a pedra de alguém da cidade: o que a pessoa escolheu ser vai em cima, e o que fez pela cidade vai embaixo.',
+   'With the shelter wood, Velorin asks your opinion about someone\u2019s gravestone: what they chose to be goes on top, and what they did for the town goes underneath.'),
+  choices:[
+   {id:'escolheu',label:T('Defender o que a pessoa escolheu ser','Argue for what they chose to be'),result:T('Velorin assina a encomenda da pedra como você disse. Tibbet aprova com um aceno do cemitério.','Velorin signs the stone order as you said. Tibbet approves with a nod from the cemetery.'),friend:{npc_velorin:2,npc_tibbet:2}},
+   {id:'camara',label:T('Defender a homenagem da Câmara','Argue for the Council\u2019s tribute'),result:T('Velorin grava a homenagem em letras grandes. Tibbet acha tudo grande demais.','Velorin carves the tribute in large letters. Tibbet thinks it\u2019s all far too big.'),friend:{npc_velorin:2,npc_tibbet:-1}}]}
 };
 const get=id=>scenes[id]||null;
 const pt=t=>t?.pt||'';

@@ -16,7 +16,7 @@ function meet(s,id,hour){
 const residents=s=>V.actions(s,'residents');
 
 test('toda cena pertence a um pedido real e tem tradução',()=>{
-  const ids=new Set(D.chains.map(q=>q.id).concat(['trust_npc_tibbet_1','trust_npc_tibbet_2','trust_npc_tibbet_3']));
+  const ids=new Set(D.chains.map(q=>q.id).concat(['trust_npc_tibbet_3',...['tibbet','mella','sael','hess','velorin'].flatMap(n=>['trust_npc_'+n+'_1','trust_npc_'+n+'_2'])]));
   for(const id of C.ids){
     assert.ok(ids.has(id),id);
     const sc=C.get(id);assert.ok(en[sc.text.pt],id+' texto');

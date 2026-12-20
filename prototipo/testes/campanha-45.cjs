@@ -324,8 +324,8 @@ module.exports=async function({load,press,click,label:clickLabel,evaluate,sleep,
     if(s.scene!=='town')await map(s.scene==='cave'?'Fazenda':'Cindar’s Hope');
     else if(s.panel!=='companions')await nav('Companheiros');
     else{const op=opts.find(n=>n==='Convidar · '+target||n==='Lenha');if(op){await label(op);const after=await read();event('Trabalho comunitário de Dagna',{op,friend:s.dagna,before:s.dagnaJob??null,after:after.dagnaJob});explicit=true;}}
-   }else if(opts.includes('Concluir pedido 1/3')&&s.dagnaChain&&!s.dagnaChain.done){
-    await label('Concluir pedido 1/3');const after=await read();event('Entrega do pedido pessoal de Dagna',{goldBefore:s.gold,goldAfter:after.gold,xpBefore:s.xp,xpAfter:after.xp,friendBefore:s.dagna,friendAfter:after.dagna,stoneBefore:s.stone,stoneAfter:after.stone});explicit=true;
+   }else if(opts.includes('Pedir que ela mostre')&&s.dagnaChain&&!s.dagnaChain.done){
+    await label('Pedir que ela mostre');const after=await read();event('Entrega do pedido pessoal de Dagna',{goldBefore:s.gold,goldAfter:after.gold,xpBefore:s.xp,xpAfter:after.xp,friendBefore:s.dagna,friendAfter:after.dagna,stoneBefore:s.stone,stoneAfter:after.stone});explicit=true;
    }else if(opts.includes('Pedido pessoal 1/3 · '+target)){
     await label('Pedido pessoal 1/3 · '+target);event('Pedido pessoal aceito',{target,day:s.day});explicit=true;
    }else if(opts.includes('Conversar com '+target)){
@@ -425,8 +425,8 @@ module.exports=async function({load,press,click,label:clickLabel,evaluate,sleep,
    else if(s.scene==='cave')await map('Fazenda');
    else if(!dagnaMap&&opts.includes('Consultar mapa de veios')){
     const after=await trace('Consultar mapa de veios');if(after.oreHint){dagnaMap=true;await capture('pos-correcoes/'+name+'/mapa-de-veios-da-dagna');event('Mapa de veios de Dagna consultado',{run:s.run,day:s.day,floorHint:after.oreHint,feedback:after.feedback});}explicit=true;await close();
-   }else if(opts.some(n=>n==='Concluir pedido 2/3'||n==='Concluir pedido 3/3'||n==='Pedido pessoal 2/3 · '+target||n==='Pedido pessoal 3/3 · '+target)){
-    const op=opts.find(n=>n==='Concluir pedido 2/3'||n==='Concluir pedido 3/3'||n==='Pedido pessoal 2/3 · '+target||n==='Pedido pessoal 3/3 · '+target);await trace(op);explicit=true;
+   }else if(opts.some(n=>n==='Dizer que ela cuidou de quem precisava'||n==='Gravar “Bento”'||n==='Pedido pessoal 2/3 · '+target||n==='Pedido pessoal 3/3 · '+target)){
+    const op=opts.find(n=>n==='Dizer que ela cuidou de quem precisava'||n==='Gravar “Bento”'||n==='Pedido pessoal 2/3 · '+target||n==='Pedido pessoal 3/3 · '+target);await trace(op);explicit=true;
    }else if(opts.includes('Conversar com '+target)){
     const gift=opts.find(n=>/^Presentear · (Minério|Cristal|Ferro|Queijo de cabra)/.test(n))||opts.find(n=>n.startsWith('Presentear · '));
     const op=!s.dagnaTalk?'Conversar com '+target:!s.dagnaGift?gift:null;if(op){const after=await trace(op);if(round14&&(after.romanceDagna?.stage||0)>(s.romanceDagna?.stage||0)){event('Mudança no vínculo de Dagna',{day:s.day,op,friend:after.dagna,before:s.romanceDagna,after:after.romanceDagna});if(after.romanceDagna.stage===3)await capture('pos-correcoes/'+name+'/compromisso-com-dagna');}explicit=true;}
@@ -565,8 +565,8 @@ module.exports=async function({load,press,click,label:clickLabel,evaluate,sleep,
     }
    }else if(s.scene==='cave')await map('Fazenda');
    else if(s.scene==='farm')await map('Cindar’s Hope');
-   else if(s.panel==='residents'&&(!q&&opts.includes('Pedido pessoal 1/3 · '+target)||q&&q.n>=3&&opts.includes('Concluir pedido 1/3'))){
-    const op=q?'Concluir pedido 1/3':'Pedido pessoal 1/3 · '+target;await label(op);const after=await read();
+   else if(s.panel==='residents'&&(!q&&opts.includes('Pedido pessoal 1/3 · '+target)||q&&q.n>=3&&opts.includes('Não perguntar'))){
+    const op=q?'Não perguntar':'Pedido pessoal 1/3 · '+target;await label(op);const after=await read();
     event('Diário da patrulha de Zrix',{op,day:s.day,quest:after.survey?.done,progress:after.survey?.n,coinsBefore:s.gold,coinsAfter:after.gold,xpBefore:s.xp,xpAfter:after.xp,feedback:after.feedback});explicit=true;if(after.survey?.done)await capture('pos-correcoes/'+name+'/patrulha-de-zrix');await close();
    }else if(opts.some(n=>n.startsWith('Atravessar · ')||n.startsWith('Abrir · '))&&s.panel){await label(opts.find(n=>n.startsWith('Atravessar · ')||n.startsWith('Abrir · ')));socialWalk=performance.now();}
    else if(s.scene==='interior'&&performance.now()-socialWalk>5000){await close();await press('m','KeyM');if((await buttons()).includes(target))await label(target);else await map('Cindar’s Hope');socialWalk=performance.now();}
