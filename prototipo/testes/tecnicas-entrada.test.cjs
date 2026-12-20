@@ -78,7 +78,7 @@ test('Thalindra ensina Fagulha Ígnea ao concluir o primeiro pedido',()=>{
   const q=AD.chains.find(q=>q.id==='sq_thalindra_1');
   const item=q.itemId||Object.keys(D.items).find(id=>id.endsWith('_'+q.target))||'item_quest_'+q.target;
   s.bag[item]=3;
-  const msg=V.act(s,'v:residents:deliver:sq_thalindra_1');
+  const msg=V.act(s,'v:residents:scene:sq_thalindra_1:calar');
   assert.match(msg,/ensinou Fagulha Ígnea/);
   assert.equal(G.rank(s.adv,'M01'),1);assert.equal(s.adv.entryLearned.M01,'mestre');
 });

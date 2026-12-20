@@ -3,9 +3,9 @@
 > Gerado por `tools/generate_spec_index.ps1`. NAO editar a mao -- rode o script.
 > Indice compacto para descoberta barata de specs (status por pasta + cabecalho).
 
-Total: **575** specs
+Total: **576** specs
 - Fila-FABLE: 5
-- Fila: 148
+- Fila: 149
 - Closeout-MVP: 12
 - Build-Validated: 12
 - Implementado: 309
@@ -117,6 +117,7 @@ Total: **575** specs
 | spec_prototipo_sono_v1 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_sono_v1.md |
 | spec_prototipo_temporada_rebanho_v3 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_temporada_rebanho_v3.md |
 | spec_prototipo_terreno_livre_v4 | Fila | - | - | - | .specs/a_implementar/spec_prototipo_terreno_livre_v4.md |
+| spec_relacoes_moradores | Fila | - | - | - | .specs/a_implementar/spec_relacoes_moradores.md |
 | spec_rodas_combate | Fila | - | - | - | .specs/a_implementar/spec_rodas_combate.md |
 | spec_semantic_navigation_pilot_v1 | Fila | - | - | - | .specs/a_implementar/spec_semantic_navigation_pilot_v1.md |
 | spec_serena_unity_readonly_integration_v1 | Fila | CODE_COMPLETE — project-local MCP enabled; scoped integration checks PASS; no global acceptance. | - | - | .specs/a_implementar/spec_serena_unity_readonly_integration_v1.md |

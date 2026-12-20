@@ -1122,6 +1122,17 @@
     "path": ".specs/a_implementar/spec_prototipo_terreno_livre_v4.md"
   },
   {
+    "id": "spec_relacoes_moradores",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo — rede de relações entre moradores",
+    "path": ".specs/a_implementar/spec_relacoes_moradores.md"
+  },
+  {
     "id": "spec_rodas_combate",
     "bucket": "Fila",
     "status": "",

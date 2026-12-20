@@ -847,6 +847,7 @@
   // Cenas com escolha nos pedidos pessoais (ENREDO). Conversa genérica não conclui um pedido com cena.
   const cenas=globalThis.CenasMoradores||(typeof require==='function'?require('./cenas-moradores.js'):null);
   const sceneFor=id=>cenas?.get(id)||null;
+  const relacoes=globalThis.RelacoesMoradores||(typeof require==='function'?require('./relacoes-moradores.js'):null);
   // Cena pronta para o morador: o balão mostra o texto e os botões mostram só as escolhas.
   function sceneReady(s,id){
     const v=s.village,q=personal.find(q=>q.npc===id&&!v.chainLog[q.id]?.done),st=q&&v.chainLog[q.id],scene=q&&sceneFor(q.id);
@@ -1772,10 +1773,16 @@
               const reward=finishChain(s,q,st,chosen,p);
               st.choice=c.id;
               for(const [npc,delta] of Object.entries(c.friend||{}))v.friend[npc]=Math.max(0,count(v.friend,npc)+delta);
+              // A escolha reverbera pelos laços entre moradores e pelos valores de quem já conhece o jogador.
+              const echo=relacoes?relacoes.propagar(c.friend||{},c.tags||[],npc=>count(v.friend,npc)>0):{};
+              for(const [npc,delta] of Object.entries(echo))v.friend[npc]=Math.max(0,count(v.friend,npc)+delta);
+              const named=sign=>Object.entries(echo).filter(([,d])=>Math.sign(d)===sign).map(([npc])=>npcName(npc));
+              const liked=named(1),disliked=named(-1);
+              const reactions=(liked.length?' '+liked.join(', ')+(liked.length>1?' aprovaram.':' aprovou.'):'')+(disliked.length?' '+disliked.join(', ')+(disliked.length>1?' não gostaram.':' não gostou.'):'');
               for(const flag of c.flags||[])v.flags[flag]=true;
               for(const [npc,mood] of Object.entries(c.attitude||{}))(v.attitude??={})[npc]=mood;
               if(c.hours)advanceHours(s,c.hours);
-              return cenas.pt(c.result)+' '+reward;
+              return cenas.pt(c.result)+reactions+' '+reward;
             });
           }else opt(area+':deliver:'+q.id,'Concluir pedido '+q.step+'/'+requests.length,progress,blocked||(n<q.qty?pending:''),()=>finishChain(s,q,st,chosen,p));
         }

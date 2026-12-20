@@ -15,13 +15,16 @@ module.exports=async function({click,label,press,evaluate,load,until,sleep,asser
     await click('#start');await label('Continuar');await label('Pular introdução');await click('#dismiss');await sample('Campanha nova');
     await walk('Bosque');await button('Derrubar árvore');await button('Derrubar árvore');await button('Derrubar árvore');
     await walk('Cindar’s Hope');await visitPip();await button('Presentear · Madeira');await button('Pedido pessoal 1/3 · Pip Semente-Solta');await sample('Aceite da encomenda');
-    await walk('Serviços da cidade');await button('Buscar · Encomenda de sementes');await visitPip();await button('Concluir pedido 1/3');await sample('Primeira entrega');
+    await walk('Serviços da cidade');await button('Buscar · Encomenda de sementes');await visitPip();await button('Devolver sem ler');await sample('Primeira entrega');
     for(let n=0;n<5;n++){
       await walk('Fazenda');await walk('Descanso');await button('Dormir até amanhã');await walk('Cindar’s Hope');await visitPip();await button('Presentear · Madeira');
       if((await sample('Conversa e presente')).friend>=30)break;
     }
-    await button('Pedido pessoal 2/3 · Pip Semente-Solta');await button('Conversar com Pip Semente-Solta');await button('Concluir pedido 2/3');await button('Pedido pessoal 3/3 · Pip Semente-Solta');
-    await walk('Serviços da cidade');await button('Buscar · Carta trocada');await visitPip();await button('Concluir pedido 3/3');assert.ok((await sample('Carteiro liberado')).unlocked);
+    await button('Pedido pessoal 2/3 · Pip Semente-Solta');
+    // A cena do jardim acontece no fim da tarde.
+    await walk('Mercado');while(!await evaluate("(h=>h>=18&&h<23)(Estado.carregar('campanha').hour)"))await button('Aguardar 1 hora');
+    await visitPip();await button('Procurar a origem do som com ele');await button('Pedido pessoal 3/3 · Pip Semente-Solta');
+    await walk('Serviços da cidade');await button('Buscar · Carta trocada');await visitPip();await button('Propor que os três conversem juntos');assert.ok((await sample('Carteiro liberado')).unlocked);
     await walk('Fazenda');await walk('Caixa de remessas');await send({evaluate,label,until},'Madeira',3);await walk('Cindar’s Hope');await visitPip();
     const before=await sample('Remessa preparada');await button('Enviar remessa expressa');const settled=await sample('Remessa paga');assert.equal(settled.gold-before.gold,4);
     await load();await click('#start');const after=await sample('Após reabrir');assert.equal(after.gold,settled.gold);assert.ok(after.unlocked);assert.deepEqual(after.shipment,{});assert.deepEqual(errors,[]);

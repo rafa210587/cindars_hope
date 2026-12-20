@@ -77,8 +77,8 @@ test('Dagna recebe a pele do Glacier Maw depois da recarga e não oferece a cole
 test('a gravura antiga entrega uma única vez e ativa a análise a metade do preço',()=>{
   const s=fresh();stage(s,'sq_thalindra_3');s.bag.item_quest_nymirian_engraving=1;
   V.init(s);V.init(s);assert.equal(s.bag.item_key_nymirian_engraving,1);
-  const first=s.gold;V.act(s,'v:residents:deliver:sq_thalindra_3');assert.equal(s.bag.item_key_nymirian_engraving,undefined);
-  const reward=s.gold;assert.ok(reward>first);V.act(s,'v:residents:deliver:sq_thalindra_3');assert.equal(s.gold,reward);
+  const first=s.gold;V.act(s,'v:residents:scene:sq_thalindra_3:guardar');assert.equal(s.bag.item_key_nymirian_engraving,undefined);
+  const reward=s.gold;assert.ok(reward>first);V.act(s,'v:residents:scene:sq_thalindra_3:guardar');assert.equal(s.gold,reward);
   s.bag.item_material_rot_gland=1;V.act(s,'v:services:profession:service_thalindra_analysis');assert.equal(reward-s.gold,40);
 });
 test('cada caçada aceita só o grupo correto depois do aceite',()=>{
@@ -86,7 +86,8 @@ test('cada caçada aceita só o grupo correto depois do aceite',()=>{
     boss_packlord_ruvash:'enemy_packlord_ruvash',band_low_road_creature:'enemy_rot_beetle',band_2_miniboss:'enemy_packlord_ruvash',band_night_pest:'enemy_roost_cave_bat'};
   for(const q of D.chains.filter(x=>x.kind==='Defeat')){
     const s=fresh(),type=targets[q.target];s.adv.kills[type]=5;stage(s,q.id);s.adv.kills.enemy_draconic_elder=9;
-    const row=()=>V.actions(s,'residents').find(x=>x.id.endsWith('deliver:'+q.id));
+    // Pedidos com cena concluem pela escolha; os demais pela entrega.
+    const row=()=>V.actions(s,'residents').find(x=>x.id.endsWith('deliver:'+q.id)||x.id.includes(':scene:'+q.id+':'));
     assert.ok(row().disabled,q.id);s.adv.kills[type]+=q.qty;assert.ok(!row().disabled,q.id);
   }
 });
