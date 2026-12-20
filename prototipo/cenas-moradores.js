@@ -165,7 +165,87 @@ const scenes={
    'Mara wants to correct your uncle\u2019s departure in the town book to “whereabouts unknown”. Corvus asked her to wait. She asks what you think.'),
   choices:[
    {id:'publico',tags:['verdade_publica','coragem'],label:T('Apoiar a correção pública','Support the public correction'),result:T('Mara corrige a linha diante de Tovin, como testemunha. Alaric começa a procurar seu tio. Corvus passa a cumprimentar você com uma pausa a mais.','Mara corrects the line with Tovin as witness. Alaric starts looking for your uncle. Corvus begins greeting you with one pause too many.'),friend:{npc_mara:3,npc_tovin:2,npc_alaric:2,npc_corvus:-2},flags:['paradeiro_desconhecido']},
-   {id:'esperar',tags:['discricao'],label:T('Pedir que ela espere um pouco','Ask her to wait a little'),result:T('Mara deixa o livro aberto na página, sem corrigir. “Um pouco.”','Mara leaves the book open at the page, uncorrected. “A little.”'),friend:{npc_mara:-1,npc_corvus:2}}]}
+   {id:'esperar',tags:['discricao'],label:T('Pedir que ela espere um pouco','Ask her to wait a little'),result:T('Mara deixa o livro aberto na página, sem corrigir. “Um pouco.”','Mara leaves the book open at the page, uncorrected. “A little.”'),friend:{npc_mara:-1,npc_corvus:2}}]},
+ sq_alaric_1:{text:T('Depois das criaturas da estrada, Alaric limpa a espada e fala do soldo atrasado de um “mensageiro” que ele mesmo registrou. “Assinei um formulário que não era meu de assinar.”',
+   'After the road creatures, Alaric wipes his sword and talks about the back pay of a “messenger” he registered himself. “I signed a form that wasn\u2019t mine to sign.”'),
+  choices:[
+   {id:'regularizar',tags:['verdade_publica'],label:T('Ajudar a regularizar com Mara','Help him set it right with Mara'),result:T('Mara carimba a patente com cara feia e a data de hoje. Alaric paga o soldo atrasado do próprio bolso.','Mara stamps the commission with a frown and today\u2019s date. Alaric pays the back pay out of his own pocket.'),friend:{npc_alaric:2,npc_mara:1},flags:['patente_regular']},
+   {id:'guardar',tags:['guardar_segredo'],label:T('Deixar como está','Leave it as it is'),result:T('Alaric guarda o formulário no peito. “Ninguém perde nada se o menino continuar recebendo.”','Alaric tucks the form inside his coat. “Nobody loses anything if the boy keeps getting paid.”'),friend:{npc_alaric:3},flags:['patente_guardada']}]},
+ sq_alaric_2:{when:expediente,text:T('No relatório do incidente, Alaric anotou cera preta na roldana da despensa do templo. Não sabe se deve levar adiante.',
+   'In the incident report, Alaric noted black wax on the temple pantry pulley. He doesn\u2019t know whether to pursue it.'),
+  choices:[
+   {id:'investigar',tags:['coragem'],label:T('Dizer que vale investigar','Say it\u2019s worth investigating'),result:T('Alaric guarda uma amostra num lenço. “Se for o que eu acho, vou precisar de testemunha.”','Alaric keeps a sample in a handkerchief. “If it\u2019s what I think, I\u2019ll need a witness.”'),friend:{npc_alaric:3},flags:['cera_preta']},
+   {id:'esquecer',tags:['discricao'],label:T('Sugerir que ele deixe para lá','Suggest he let it go'),result:T('Alaric risca a linha devagar. Você sente que ele vai lembrar dela à noite.','Alaric slowly crosses out the line. You can tell he\u2019ll think of it at night.'),friend:{npc_alaric:-1,npc_corvus:1}}]},
+ sq_alaric_3:{text:T('Com o guardião da segunda faixa caído, Alaric oferece o escudo da patrulha e uma pergunta. “Se um dia eu precisar prender alguém que a cidade ama, você fica do meu lado?”',
+   'With the second band\u2019s guardian down, Alaric offers the patrol shield and a question. “If someday I have to arrest someone the town loves, will you stand with me?”'),
+  choices:[
+   {id:'sim',tags:['coragem'],label:T('Dizer que sim','Say yes'),result:T('Alaric aperta sua mão do jeito dos guardas, com o polegar por cima.','Alaric shakes your hand the way guards do, thumb on top.'),friend:{npc_alaric:4},flags:['alaric_aliado']},
+   {id:'depende',label:T('Dizer que depende de quem','Say it depends on who'),result:T('“Boa resposta. É a que eu queria ter dado.”','“Good answer. It\u2019s the one I wish I\u2019d given.”'),friend:{npc_alaric:2}}]},
+ sq_savra_1:{text:T('Savra separa as ervas e reclama de quem colhe com a raiz. Na mesa dela há uma pilha de horários anotados: febres na mesma rua, nas mesmas horas.',
+   'Savra sorts the herbs and grumbles about people who pick them by the root. On her table is a stack of noted times: fevers on the same street, at the same hours.'),
+  choices:[
+   {id:'horarios',tags:['verdade_publica'],label:T('Perguntar sobre os horários','Ask about the times'),result:T('“Ninguém pergunta. A febre sobe quando o lago baixa. Água não explica isso.”','“Nobody asks. The fever rises when the lake drops. Water doesn\u2019t explain that.”'),friend:{npc_savra:3},flags:['savra_horarios']},
+   {id:'ervas',label:T('Só entregar as ervas','Just hand over the herbs'),result:T('Savra agradece e esconde a pilha debaixo de um pano.','Savra thanks you and hides the stack under a cloth.'),friend:{npc_savra:1}}]},
+ sq_savra_2:{text:T('Com as pragas noturnas mortas, Savra examina uma delas e franze a testa. “Elas fogem das paredes quentes. Os bichos do Eiran também.”',
+   'With the night pests dead, Savra examines one and frowns. “They flee the warm walls. So do Eiran\u2019s animals.”'),
+  choices:[
+   {id:'paredes',tags:['coragem'],label:T('Sugerir afastar as camas das paredes','Suggest moving the beds away from the walls'),result:T('Savra anota a ideia como se fosse dela, depois risca e escreve o seu nome ao lado.','Savra writes the idea down as if it were hers, then crosses it out and writes your name beside it.'),friend:{npc_savra:3,npc_eiran:1},flags:['camas_afastadas']},
+   {id:'acaso',label:T('Dizer que deve ser acaso','Say it must be chance'),result:T('“Acaso tem horário?” Ela não espera resposta.','“Does chance keep hours?” She doesn\u2019t wait for an answer.'),friend:{npc_savra:-1}}]},
+ sq_savra_3:{text:T('Savra mostra uma folha manchada de chá: o diagnóstico original da febre, que o templo devolveu alterado. Ela guardou a cópia.',
+   'Savra shows you a tea-stained page: the original fever diagnosis, which the temple sent back altered. She kept the copy.'),
+  choices:[
+   {id:'mara',tags:['verdade_publica','coragem'],label:T('Levar a cópia a Mara','Take the copy to Mara'),result:T('Mara abre um envelope novo. Corvus aparece na enfermaria no dia seguinte, pela primeira vez em meses.','Mara opens a new envelope. Corvus shows up at the infirmary the next day, for the first time in months.'),friend:{npc_savra:3,npc_mara:2,npc_corvus:-2},flags:['relatorio_savra_mara']},
+   {id:'provas',tags:['discricao'],label:T('Esperar mais provas','Wait for more proof'),result:T('Savra guarda a folha de volta. “Mais uma rua e eu levo sozinha.”','Savra puts the page away. “One more street and I take it myself.”'),friend:{npc_savra:1}}]},
+ sq_renko_1:{text:T('Renko confere os pedidos atrasados e cobra a multa de cada cliente. Depois, sem olhar para você, separa uma moeda de cada multa num pote escrito “padaria”.',
+   'Renko checks the late orders and charges each customer a fine. Then, without looking at you, he drops one coin from each fine into a jar marked “bakery”.'),
+  choices:[
+   {id:'pote',label:T('Perguntar sobre o pote','Ask about the jar'),result:T('“Pote? Que pote?” Ele cobre o pote com um pano.','“Jar? What jar?” He covers the jar with a cloth.'),friend:{npc_renko:1},flags:['pote_renko']},
+   {id:'calar',tags:['discricao'],label:T('Fingir que não viu','Pretend you didn\u2019t see'),result:T('Renko arredonda a sua conta para baixo, resmungando que errou a soma.','Renko rounds your bill down, grumbling that he got the sum wrong.'),friend:{npc_renko:3}}]},
+ sq_renko_2:{when:expediente,text:T('Renko mostra uma prateleira de encomendas sem dono que a Yael deixou com ele. “Ela devolve o que vendeu. Eu guardo o que ninguém busca. Somos os dois péssimos comerciantes.”',
+   'Renko shows you a shelf of unclaimed parcels Yael left with him. “She returns what she sold. I keep what nobody collects. We\u2019re both terrible merchants.”'),
+  choices:[
+   {id:'donos',tags:['misericordia'],label:T('Oferecer ajuda para achar os donos','Offer to help find the owners'),result:T('Renko entrega uma lista com três endereços e uma caneta que ele “esqueceu” de cobrar.','Renko hands you a list of three addresses and a pen he “forgot” to charge for.'),friend:{npc_renko:3,npc_yael:1},flags:['prateleira_sem_dono']},
+   {id:'vender',tags:['cobranca'],label:T('Sugerir vender o que ninguém busca','Suggest selling what nobody collects'),result:T('“Também pensei nisso. É por isso que eu ainda não sou rico.” Ele fecha o armário.','“I thought of that too. That\u2019s why I\u2019m still not rich.” He closes the cabinet.'),friend:{npc_renko:1}}]},
+ sq_renko_3:{when:expediente,text:T('Renko conta que vendeu cera ao templo, a pedido do padre, no dia em que o seu tio sumiu. “Cobrei caro. Achei que era para velas. Agora não sei.”',
+   'Renko tells you he sold wax to the temple, at the priest\u2019s request, on the day your uncle vanished. “I charged plenty. I thought it was for candles. Now I don\u2019t know.”'),
+  choices:[
+   {id:'tovin',tags:['verdade_publica','coragem'],label:T('Pedir que ele conte a Tovin','Ask him to tell Tovin'),result:T('Renko fecha a loja mais cedo pela primeira vez em anos e vai ao cartório com o recibo.','Renko closes the shop early for the first time in years and goes to the registry with the receipt.'),friend:{npc_renko:2,npc_tovin:3,npc_corvus:-2},flags:['renko_cera_testemunho']},
+   {id:'recibo',tags:['guardar_segredo'],label:T('Guardar a informação por enquanto','Keep it to yourself for now'),result:T('Renko te dá o recibo. “Fica com você. Comigo ele some.”','Renko gives you the receipt. “Keep it. With me, it disappears.”'),friend:{npc_renko:3},flags:['recibo_cera']}]},
+ sq_orlan_1:{text:T('Orlan arruma os suprimentos e para no quarto seis. “Era o quarto do professor. Da última vez, ele pagou duas refeições e só uma pessoa comeu.”',
+   'Orlan stores the supplies and stops at room six. “That was the professor\u2019s room. Last time, he paid for two meals and only one person ate.”'),
+  choices:[
+   {id:'perguntar',label:T('Perguntar quem não comeu','Ask who didn\u2019t eat'),result:T('“A filha dele. Pediu sopa e não voltou para tomar.” Orlan muda de assunto.','“His daughter. She asked for soup and never came back for it.” Orlan changes the subject.'),friend:{npc_orlan:2},flags:['orlan_iria']},
+   {id:'calar',tags:['discricao'],label:T('Não perguntar','Don\u2019t ask'),result:T('Orlan agradece com um quarto mais quente na próxima tempestade.','Orlan thanks you with a warmer room in the next storm.'),friend:{npc_orlan:3}}]},
+ sq_orlan_2:{text:T('O hóspede sem sombra é um homem que voltou da caverna sem lembrar quem procurava. Orlan quer pô-lo na rua antes que assuste os outros.',
+   'The shadowless guest is a man who came back from the cave without remembering who he was looking for. Orlan wants him out before he frightens the others.'),
+  choices:[
+   {id:'abrigar',tags:['misericordia'],label:T('Pedir que ele fique até lembrar','Ask that he stay until he remembers'),result:T('Orlan põe o homem no quarto cinco, de graça. Na manhã seguinte, ele lembra o nome da irmã.','Orlan puts the man in room five, free of charge. The next morning, he remembers his sister\u2019s name.'),friend:{npc_orlan:2,npc_savra:1},flags:['hospede_abrigado']},
+   {id:'savra',label:T('Levar o homem a Savra','Take the man to Savra'),result:T('Savra o recebe na enfermaria. Orlan libera o quarto e pede que você não conte que ele quis expulsá-lo.','Savra takes him in at the infirmary. Orlan frees the room and asks you not to tell anyone he wanted the man out.'),friend:{npc_orlan:1,npc_savra:2}}]},
+ sq_orlan_3:{when:fimDeTarde,text:T('Orlan abre a caixa que o professor nunca buscou: provas de um livro, a conta de duas refeições e uma folha de rosto com o nome de Iria em primeiro lugar.',
+   'Orlan opens the box the professor never collected: book proofs, a bill for two meals and a title page with Iria\u2019s name first.'),
+  choices:[
+   {id:'guardar',tags:['guardar_segredo'],label:T('Pedir que ele guarde até o professor voltar','Ask him to keep it until the professor returns'),result:T('Orlan fecha a caixa e escreve “não abrir” na tampa, com a letra mais firme que você já viu nele.','Orlan closes the box and writes “do not open” on the lid, in the firmest hand you\u2019ve ever seen from him.'),friend:{npc_orlan:3},flags:['caixa_iria_guardada']},
+   {id:'thalindra',tags:['verdade_publica'],label:T('Levar a folha a Thalindra','Take the page to Thalindra'),result:T('Thalindra reconhece a letra do peixe de boca aberta. Fica com a folha em silêncio.','Thalindra recognizes the handwriting of the open-mouthed fish. She keeps the page in silence.'),friend:{npc_orlan:1,npc_thalindra:3},flags:['caixa_iria_thalindra']}]},
+ sq_sylveth_1:{text:T('Sylveth confere a colheita e para num feijão pintado. “Esse feijão é de um envelope que recebi de longe, anos atrás. Três colheitas vingaram. As outras seis voltaram com terra e um bilhete.”',
+   'Sylveth checks the harvest and stops at a speckled bean. “This bean came from an envelope I got from far away, years ago. Three harvests took. The other six came back with soil and a note.”'),
+  choices:[
+   {id:'envelopes',label:T('Dizer que foi você quem mandou os envelopes','Tell her you sent the envelopes'),result:T('Sylveth tira um envelope velho do avental. A letra é a sua. Ela ri até chorar.','Sylveth pulls an old envelope from her apron. The handwriting is yours. She laughs until she cries.'),friend:{npc_sylveth:4},flags:['nove_envelopes']},
+   {id:'ouvir',label:T('Só ouvir a história','Just listen to the story'),result:T('Ela promete guardar sementes do feijão para você na próxima estação.','She promises to save some of the bean seed for you next season.'),friend:{npc_sylveth:2}}]},
+ sq_sylveth_2:{text:T('Com a lágrima de Alihana na mão, Sylveth fala do concurso de flores. “O Tibbet planta rosa branca em vaso de carroça. Não é justo, mas é bonito.”',
+   'With the Alihana tear in hand, Sylveth talks about the flower contest. “Tibbet grows white roses in a cart-sized pot. It isn\u2019t fair, but it\u2019s beautiful.”'),
+  choices:[
+   {id:'ajudar',tags:['misericordia'],label:T('Sugerir que ela ajude o Tibbet com o vaso','Suggest she help Tibbet with the pot'),result:T('Sylveth resmunga e, no dia seguinte, aparece no cemitério com terra boa.','Sylveth grumbles and, the next day, shows up at the cemetery with good soil.'),friend:{npc_sylveth:2,npc_tibbet:2}},
+   {id:'competir',label:T('Dizer que ela pode ganhar dele','Say she can beat him'),result:T('“Posso. Mas aí ele fica triste, e eu fico triste por ele.”','“I can. But then he\u2019s sad, and I\u2019m sad for him.”'),friend:{npc_sylveth:3}}]},
+ sq_sylveth_3:{text:T('A raiz-sombria brota torta, procurando a parede do celeiro. Sylveth encosta a mão no chão. “Tem água correndo aqui embaixo. Muita. Não é chuva.”',
+   'The shadowroot sprouts crooked, reaching for the barn wall. Sylveth lays her hand on the ground. “There\u2019s water running down here. A lot. It isn\u2019t rain.”'),
+  choices:[
+   {id:'cavar',tags:['coragem'],label:T('Ajudar a cavar até achar o cano','Help dig until you find the pipe'),result:T('Vocês acham um tubo antigo com a marca da oficina de Bento. Sylveth anota o lugar.','You find an old pipe with the mark of Bento\u2019s workshop. Sylveth notes the spot.'),friend:{npc_sylveth:2,npc_hund:1},flags:['cano_bento_campo']},
+   {id:'replantar',label:T('Replantar longe da parede','Replant it away from the wall'),result:T('A raiz cresce reta. Sylveth não fica tranquila.','The root grows straight. Sylveth isn\u2019t reassured.'),friend:{npc_sylveth:1}}]},
+ sq_tovin_1:{text:T('Tovin confere os formulários carimbados. Um deles, o aviso de inspeção da Câmara, tem uma falha na borda do lacre.',
+   'Tovin checks the stamped forms. One of them, the Council\u2019s inspection notice, has a flaw on the edge of its seal.'),
+  choices:[
+   {id:'comparar',tags:['verdade_publica'],label:T('Pedir que ele compare com outros lacres','Ask him to compare it with other seals'),result:T('Tovin compara com três recibos. A falha bate com a cera vendida à sacristia. Ele não diz nada e guarda tudo numa pasta.','Tovin compares it with three receipts. The flaw matches the wax sold to the sacristy. He says nothing and files it all in a folder.'),friend:{npc_tovin:3},flags:['lacre_falso']},
+   {id:'arquivar',tags:['discricao'],label:T('Arquivar como está','File it as it is'),result:T('Tovin arquiva. Na margem, escreve uma pergunta a lápis.','Tovin files it. In the margin, he pencils a question.'),friend:{npc_tovin:1}}]}
 };
 const get=id=>scenes[id]||null;
 const pt=t=>t?.pt||'';

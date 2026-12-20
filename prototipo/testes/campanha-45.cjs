@@ -377,8 +377,8 @@ module.exports=async function({load,press,click,label:clickLabel,evaluate,sleep,
     }else await nav('Combate');
    }else if(s.scene==='cave')await map('Fazenda');
    else if(s.scene==='farm')await map('Cindar’s Hope');
-   else if(opts.includes('Concluir pedido 1/3')&&s.alaric&&s.alaricProgress>=6){
-    await label('Concluir pedido 1/3');const after=await read();event('Contrato de Alaric entregue',{day:s.day,run:s.run,progress:s.alaricProgress,beforeGold:s.gold,afterGold:after.gold,beforeXP:s.xp,afterXP:after.xp,beforeKills:s.kills,afterKills:after.kills,done:after.alaric?.done});explicit=true;await close();
+   else if(opts.includes('Ajudar a regularizar com Mara')&&s.alaric&&s.alaricProgress>=6){
+    await label('Ajudar a regularizar com Mara');const after=await read();event('Contrato de Alaric entregue',{day:s.day,run:s.run,progress:s.alaricProgress,beforeGold:s.gold,afterGold:after.gold,beforeXP:s.xp,afterXP:after.xp,beforeKills:s.kills,afterKills:after.kills,done:after.alaric?.done});explicit=true;await close();
    }else if(opts.includes('Pedido pessoal 1/3 · '+target)){
     await label('Pedido pessoal 1/3 · '+target);const after=await read();event('Contrato de caça de Alaric aceito',{day:s.day,run:s.run,beforeTotal:s.kills,progress:after.alaricProgress});explicit=true;await close();
    }else if(opts.some(n=>n.startsWith('Atravessar · ')||n.startsWith('Abrir · '))){await label(opts.find(n=>n.startsWith('Atravessar · ')||n.startsWith('Abrir · ')));socialWalk=performance.now();}
