@@ -129,7 +129,11 @@ namespace CindarsHope.Player.Movement
                 return;
             }
 
-            if (PlayerMovementActionInput.IsBlockHeld())
+            var keys = _playerController?.KeyReader;
+            bool held = keys != null && keys != InputRouting.UnityLegacyPlayerKeyReader.Instance
+                ? keys.GetKey(KeyCode.LeftShift)
+                : PlayerMovementActionInput.IsBlockHeld();
+            if (held)
             {
                 if (!_isBlocking) TryStartBlock();
                 else DrainStamina();

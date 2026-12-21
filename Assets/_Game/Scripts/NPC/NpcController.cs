@@ -340,6 +340,11 @@ namespace CindarsHope.NPC
         {
             _choiceMap.Clear();
             var uiChoices = new List<UiDialogueChoice>();
+            if (_currentNode != null && _currentNode.NodeId == _currentDialogueTree?.StartNodeId)
+            {
+                var main = NpcQuestInteractionPolicy.MainQuestChoice(NpcId, out _);
+                if (main != null) uiChoices.Add(main);
+            }
             for (var i = 0; i < choices.Count; i++)
             {
                 var source = choices[i];
@@ -366,6 +371,15 @@ namespace CindarsHope.NPC
 
         private void HandleChoiceSelected(UiDialogueChoice choice)
         {
+            const string prefix = "campaign:";
+            if (_isInteracting && choice?.ChoiceId?.StartsWith(prefix, System.StringComparison.Ordinal) == true)
+            {
+                var main = NpcQuestInteractionPolicy.MainQuestChoice(NpcId, out var mode);
+                DialoguePresenter?.Hide();
+                if (main?.ChoiceId == choice.ChoiceId)
+                    GameEventBus.Publish(new QuestGiverInteractedEvent(NpcId, choice.ChoiceId.Substring(prefix.Length), mode));
+                return;
+            }
             if (_isInteracting && choice != null && TryHandleDebugExpressionChoice(choice))
             {
                 return;

@@ -98,6 +98,9 @@ namespace CindarsHope.Quests.Runtime
 
         private void OnNpcInteractionStarted(NpcInteractionStartedEvent evt)
         {
+            // A quest offered on this floor can be accepted after the entrance event.
+            // Only recheck depth objectives, without replaying the level transition.
+            if (evt.CaveDepth > 0) _questService?.OnCaveLevelEntered(evt.CaveDepth);
             _questService?.OnNpcTalkedTo(evt.NpcId);
         }
 

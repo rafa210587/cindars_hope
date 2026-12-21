@@ -1,0 +1,222 @@
+Unity 6000.5.7f1, Windows, Direct3D 11, PlayMode · GameLabPlayerControlsTests.AcademyDrill
+Runner ./tools/unity/Invoke-GameLabAcademy.ps1 -Sessao <sessão> -Exercicio <exercício> -Acao <ação>
+Origem partida.json SHA256 E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Preparação preparada.json SHA256 D5DB8A56D645915241B872B5C3A27C26DB35F552BD887BC51DE8D273BD89D319
+Meta para expedicao: HP do jogador > 0, HP do chefe = 0, acertos da arma, um evento do portão correto e passagem aberta.
+Andar 15 montado pela academia depois da entrada na caverna. Não mede percurso de campanha.
+preparo01: diagnóstico. A viagem antes de cada combate variou o estado inicial e impediu a reprodução.
+preparo02: partida salva pelo menu após compra e recarregada antes de cada luta. Cura sem efeito observado.
+preparo03: cura só com distância segura. Origem da referência final. O replay chefe preserva a derrota anterior.
+expedicaoFinal: importação limpa com os dois saves. Os IDs abaixo são sessão-exercício-ação-identificador.
+Verificação adicional em preparo03 e expedicaoFinal: 2758 máscaras de teclas e estados iguais à referência em cada replay e treino.
+Os 1147 pontos somam eventos de dano, incluindo 45 que excederam os 1102 de vida inicial.
+
+preparo01-expedicao-gravar-18050b6ed04541bbbf1ff959a4e54a31  Failed
+GameLab controls=quote shop=shop_brumdar item=item_shop_armor_leather missing=1 stock=5 gold=110 unit=35
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=75
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-2 returned=True
+GameLab controls=prepared spell=spell_minor_heal
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-2 gold=75 food=-1
+Academia supplies gold=100->75 hp=100 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2//100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=record exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/017DA58D1ED2A58DD75E7913E54082094CB955C57F5E34E3A711039E6479844F/item_shop_armor_leather#inventory-2//100/spell_minor_heal
+Academia bossHit frame=2 hp=1091
+System.ArgumentNullException : Value cannot be null.
+Parameter name: key
+
+preparo01-expedicao-gravar-eb519ae143c14985829580cda3ef9f1f  Passed
+GameLab controls=quote shop=shop_brumdar item=item_shop_armor_leather missing=1 stock=5 gold=110 unit=35
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=75
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-2 returned=True
+GameLab controls=prepared spell=spell_minor_heal
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-2 gold=75 food=-1
+Academia supplies gold=100->75 hp=100 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=record exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/A32A2F66E711FE078E13A2D7643A044A5A2F7EB1BD7259C2686B47411218C2F3/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia bossHit frame=78 hp=1059
+Academia victory gate=boss_gate_level_15 defeats=1 open=True
+Academia bossResult hp=1102->0 hits=26 damage=1142 phase=-1 gateOpen=True
+Academia result mode=record exercise=expedicao outcome=success frames=2780 hp=100->13 damage=87 attacks=29 kills=4 nearby=3 distance=2,58 file=expedicao.json
+
+preparo01-expedicao-repetir-3321117684bf458d9734b7c3d6f162db  Failed
+GameLab controls=quote shop=shop_brumdar item=item_shop_armor_leather missing=1 stock=5 gold=110 unit=35
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=75
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-2 returned=True
+GameLab controls=prepared spell=spell_minor_heal
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-2 gold=75 food=-1
+Academia supplies gold=100->75 hp=100 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/B348FC5E2C620E29187DA08735773AE48ADC69229AE322DDE7E3F3DC5C54982F/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Estado inicial divergente
+  String lengths are both 199. Strings differ at index 78.
+  Expected: "...#inventory-1/100/0/0/0/2/None/A32A2F66E711FE078E13A2D7643A..."
+  But was:  "...#inventory-1/100/0/0/0/2/None/B348FC5E2C620E29187DA0873577..."
+
+preparo01-expedicao-treinar-7c27ba7c548049dcbeb7bb3078f6af55  Failed
+GameLab controls=quote shop=shop_brumdar item=item_shop_armor_leather missing=1 stock=5 gold=110 unit=35
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=75
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-2 returned=True
+GameLab controls=prepared spell=spell_minor_heal
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-2 gold=75 food=-1
+Academia supplies gold=100->75 hp=100 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=train exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/AE30077B4D48834FADB4E4BC7109F85FAA5BD6D45980FE5E4BB5AE81BB493C49/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Estado inicial divergente
+  String lengths are both 199. Strings differ at index 79.
+  Expected: "...inventory-1/100/0/0/0/2/None/A32A2F66E711FE078E13A2D7643A0..."
+  But was:  "...inventory-1/100/0/0/0/2/None/AE30077B4D48834FADB4E4BC7109F..."
+
+preparo02-expedicao-preparar-326f6f30c3c7477b811e515a204fe66e  Passed
+GameLab controls=quote shop=shop_brumdar item=item_shop_armor_leather missing=1 stock=5 gold=110 unit=35
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=75
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-2 returned=True
+GameLab controls=prepared spell=spell_minor_heal
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-2 gold=75 food=-1
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia supplies gold=100->75 purchased=True
+Academia capture seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=DFFFE2E4A8D986BC39EF573047C101648A222B9055C00F63A40E14E4F7753FB8
+
+preparo02-expedicao-gravar-fd761c4aeeb04f45b7e45f405160c10b  Passed
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=DFFFE2E4A8D986BC39EF573047C101648A222B9055C00F63A40E14E4F7753FB8
+Academia start mode=record exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/4555916CDE805797E54A5F2BC7712FE80FA33F0CF93931683DB460F8D9340AA5/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia bossHit frame=78 hp=1059
+Academia victory gate=boss_gate_level_15 defeats=1 open=True
+Academia bossResult hp=1102->0 hits=26 damage=1118 phase=-1 gateOpen=True
+Academia result mode=record exercise=expedicao outcome=success frames=2871 hp=100->28 damage=72 attacks=30 kills=5 nearby=3 distance=3,71 file=expedicao.json
+
+preparo02-expedicao-repetir-8d110a066f9e4eada2e45c9dfcd8260a  Passed
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=DFFFE2E4A8D986BC39EF573047C101648A222B9055C00F63A40E14E4F7753FB8
+Academia start mode=replay exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/4555916CDE805797E54A5F2BC7712FE80FA33F0CF93931683DB460F8D9340AA5/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia bossHit frame=78 hp=1059
+Academia victory gate=boss_gate_level_15 defeats=1 open=True
+Academia bossResult hp=1102->0 hits=26 damage=1118 phase=-1 gateOpen=True
+Academia result mode=replay exercise=expedicao outcome=success frames=2871 hp=100->28 damage=72 attacks=30 kills=5 nearby=3 distance=3,71 file=expedicao-replay-efe720e9686b4007ac948ed16a9fb3c2.json
+Academia replay matched frames=2871
+
+preparo02-expedicao-treinar-3f110cd395d04913a40f8fbb4fb11f33  Passed
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=DFFFE2E4A8D986BC39EF573047C101648A222B9055C00F63A40E14E4F7753FB8
+Academia start mode=train exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/4555916CDE805797E54A5F2BC7712FE80FA33F0CF93931683DB460F8D9340AA5/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia bossHit frame=78 hp=1059
+Academia victory gate=boss_gate_level_15 defeats=1 open=True
+Academia bossResult hp=1102->0 hits=26 damage=1118 phase=-1 gateOpen=True
+Academia result mode=train exercise=expedicao outcome=success frames=2871 hp=100->28 damage=72 attacks=30 kills=5 nearby=3 distance=3,71 file=expedicao-train-70b0121af3174293ab373023bc7236c7.json
+{"arquivo":"preparo02-expedicao-treinar-3f110cd395d04913a40f8fbb4fb11f33","exercicio":"expedicao","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":28,"vidaChefe":0,"acertos":26,"danoChefe":1118,"variacaoDanoChefe":0,"portaoAberto":true,"fasesAtivas":false}
+
+preparo03-expedicao-preparar-2ac64fc4e4ff4018ab3b9b77bb608760  Passed
+GameLab controls=quote shop=shop_brumdar item=item_shop_armor_leather missing=1 stock=5 gold=110 unit=35
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=75
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-2 returned=True
+GameLab controls=prepared spell=spell_minor_heal
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-2 gold=75 food=-1
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia supplies gold=100->75 purchased=True
+Academia capture seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=D5DB8A56D645915241B872B5C3A27C26DB35F552BD887BC51DE8D273BD89D319
+
+preparo03-expedicao-gravar-4bf5ebaecc1c429aaf6bd2e8fa3116b9  Passed
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=D5DB8A56D645915241B872B5C3A27C26DB35F552BD887BC51DE8D273BD89D319
+Academia start mode=record exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/4555916CDE805797E54A5F2BC7712FE80FA33F0CF93931683DB460F8D9340AA5/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia bossHit frame=78 hp=1059
+Academia victory gate=boss_gate_level_15 defeats=1 open=True
+Academia bossResult hp=1102->0 hits=25 damage=1147 phase=-1 gateOpen=True
+Academia result mode=record exercise=expedicao outcome=success frames=2758 hp=100->28 damage=72 attacks=30 kills=5 nearby=3 distance=3,71 file=expedicao.json
+
+preparo03-expedicao-repetir-d361f29b1d7d402ea87e38f1b7e02384  Passed
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=D5DB8A56D645915241B872B5C3A27C26DB35F552BD887BC51DE8D273BD89D319
+Academia start mode=replay exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/4555916CDE805797E54A5F2BC7712FE80FA33F0CF93931683DB460F8D9340AA5/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia bossHit frame=78 hp=1059
+Academia victory gate=boss_gate_level_15 defeats=1 open=True
+Academia bossResult hp=1102->0 hits=25 damage=1147 phase=-1 gateOpen=True
+Academia result mode=replay exercise=expedicao outcome=success frames=2758 hp=100->28 damage=72 attacks=30 kills=5 nearby=3 distance=3,71 file=expedicao-replay-c514ae0ca13a464791afcce3a4618f0a.json
+Academia replay matched frames=2758
+
+preparo03-expedicao-treinar-0688c212aeac4108b6106b1195d8ec80  Passed
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=D5DB8A56D645915241B872B5C3A27C26DB35F552BD887BC51DE8D273BD89D319
+Academia start mode=train exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/4555916CDE805797E54A5F2BC7712FE80FA33F0CF93931683DB460F8D9340AA5/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia bossHit frame=78 hp=1059
+Academia victory gate=boss_gate_level_15 defeats=1 open=True
+Academia bossResult hp=1102->0 hits=25 damage=1147 phase=-1 gateOpen=True
+Academia result mode=train exercise=expedicao outcome=success frames=2758 hp=100->28 damage=72 attacks=30 kills=5 nearby=3 distance=3,71 file=expedicao-train-f5a53f03860344ef931ba8e2e252e7aa.json
+{"arquivo":"preparo03-expedicao-treinar-0688c212aeac4108b6106b1195d8ec80","exercicio":"expedicao","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":28,"segundos":55.16,"vidaInicialChefe":1102,"vidaChefe":0,"acertos":25,"danoChefe":1147,"variacaoDanoChefe":0,"portaoAberto":true,"fasesAtivas":false}
+
+preparo03-chefe-repetir-8b54d10f818a420faa29ea4cdd9a98fb  Passed
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=chefe state=21000,20596/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/4555916CDE805797E54A5F2BC7712FE80FA33F0CF93931683DB460F8D9340AA5
+Academia bossHit frame=2 hp=1091
+Academia bossResult hp=1102->742 hits=32 damage=360 phase=-1 gateOpen=False
+Academia result mode=replay exercise=chefe outcome=defeat frames=1987 hp=100->0 damage=100 attacks=32 kills=1 nearby=2 distance=2,28 file=chefe-replay-1537fa9490b046ec8f08cc970e308627.json
+Academia replay matched frames=1987
+
+expedicaoFinal-expedicao-repetir-c9eafa19dd3b4d458daccbbf253f6e56  Passed
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=D5DB8A56D645915241B872B5C3A27C26DB35F552BD887BC51DE8D273BD89D319
+Academia start mode=replay exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/4555916CDE805797E54A5F2BC7712FE80FA33F0CF93931683DB460F8D9340AA5/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia bossHit frame=78 hp=1059
+Academia victory gate=boss_gate_level_15 defeats=1 open=True
+Academia bossResult hp=1102->0 hits=25 damage=1147 phase=-1 gateOpen=True
+Academia result mode=replay exercise=expedicao outcome=success frames=2758 hp=100->28 damage=72 attacks=30 kills=5 nearby=3 distance=3,71 file=expedicao-replay-e74619523e7943d0a8ad4ed200796606.json
+Academia replay matched frames=2758
+
+expedicaoFinal-expedicao-treinar-340a629b54274741be753339e61d4c0e  Passed
+Academia ready gold=75 hp=100 defense=6 hand=item_weapon_sword_iron#inventory-1 gear=/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=D5DB8A56D645915241B872B5C3A27C26DB35F552BD887BC51DE8D273BD89D319
+Academia start mode=train exercise=expedicao state=21000,20596/100/100/75/90/item_weapon_sword_iron#inventory-1/100/0/0/0/2/None/4555916CDE805797E54A5F2BC7712FE80FA33F0CF93931683DB460F8D9340AA5/item_shop_armor_leather#inventory-2/100/spell_minor_heal
+Academia bossHit frame=78 hp=1059
+Academia victory gate=boss_gate_level_15 defeats=1 open=True
+Academia bossResult hp=1102->0 hits=25 damage=1147 phase=-1 gateOpen=True
+Academia result mode=train exercise=expedicao outcome=success frames=2758 hp=100->28 damage=72 attacks=30 kills=5 nearby=3 distance=3,71 file=expedicao-train-4f2a143e55964c3ba8146e1e8e13a85a.json
+{"arquivo":"expedicaoFinal-expedicao-treinar-340a629b54274741be753339e61d4c0e","exercicio":"expedicao","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":28,"segundos":55.16,"vidaInicialChefe":1102,"vidaChefe":0,"acertos":25,"danoChefe":1147,"variacaoDanoChefe":0,"portaoAberto":true,"fasesAtivas":false}
+
+expedicaoFinal-cerco-repetir-076ebb1cd4c5401eb23c388415ac9100  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=cerco state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-replay-8534cbf90458401bbfaad6ca7d5a652a.json
+Academia replay matched frames=1156
+
+expedicaoFinal-grupo-repetir-2afca220f7234f37b773d917e60ea86b  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=grupo state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=grupo outcome=success frames=633 hp=100->75 damage=25 attacks=9 kills=2 nearby=2 distance=16,09 file=grupo-replay-990bdc112ee94aada043594e08094ed5.json
+Academia replay matched frames=633
+
+expedicaoFinal-combate-repetir-89b185ef7d1c4982bda0db97b7734e72  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=combate state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=combate outcome=success frames=1199 hp=100->100 damage=0 attacks=2 kills=1 nearby=1 distance=0,80 file=combate-replay-49ccdd09cb4341c09745b9feee2c5275.json
+Academia replay matched frames=1199
+
+expedicaoFinal-travessia-repetir-534453ee1d6f41d897a207fdc88fc59c  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=travessia state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=travessia outcome=success frames=193 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=10,05 file=travessia-replay-986579f85dbf480bbf2c02949cc36940.json
+Academia replay matched frames=193
+
+expedicaoFinal-retirada-repetir-84baf622d4c84330935fcd0aac0e40ba  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=retirada state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=retirada outcome=success frames=1194 hp=100->97 damage=3 attacks=0 kills=0 nearby=1 distance=0,00 file=retirada-replay-83dbced896514359913982687827c386.json
+Academia replay matched frames=1194
+
+expedicaoFinal-corredor-repetir-3998c481094a420eabbdd7c72910514a  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=corredor state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=corredor outcome=success frames=233 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=13,92 file=corredor-replay-fd419b5c110845b7bcbc64fe71a86bfa.json
+Academia replay matched frames=233

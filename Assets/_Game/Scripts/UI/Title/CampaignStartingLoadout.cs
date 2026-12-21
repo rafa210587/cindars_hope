@@ -25,7 +25,7 @@ namespace CindarsHope.UI.Title
             {
                 equipment.DurabilityTracker?.LoadFromSaveData(null);
                 equipment.RestoreFromSaveData(new EquipmentSaveData{EquippedToolId=data.InitialMiningToolId});
-                equipment.EquipItem(EquipmentSlot.RightHand,data.InitialRightHandItemId);
+                EquipStartingWeapon(bag, equipment, data.InitialRightHandItemId);
             }
             var book=PlayerSpellbook.Instance;
             if(book!=null)book.RestoreFromSaveData(new SpellbookSaveData{
@@ -34,6 +34,27 @@ namespace CindarsHope.UI.Title
             });
             if(game.SaveManager?.HotbarState is HotbarState bar)
                 for(int i=0;i<HotbarState.SlotCount;i++)bar.SetSlot(i,null);
+        }
+
+        private static void EquipStartingWeapon(InventoryManager bag, EquipmentManager equipment, string itemId)
+        {
+            if (string.IsNullOrWhiteSpace(itemId)) return;
+            // Recovery matches the equipment socket to its physical inventory unit by instance ID.
+            if (!bag.HasItem(itemId) && !bag.TryAddItem(itemId, 1).Success) return;
+
+            const EquipmentSlot hand = EquipmentSlot.RightHand;
+            foreach (var slot in bag.Slots)
+            {
+                if (slot.IsEmpty || slot.ItemId != itemId || slot.IsEquipped) continue;
+                if (!bag.MarkSlotEquipped(slot.SlotIndex, hand)) return;
+                if (!equipment.TryEquipSilently(hand, slot.EffectiveItemInstanceId))
+                {
+                    bag.ClearEquippedBindingAtSlot(slot.SlotIndex);
+                    return;
+                }
+                equipment.PublishCommittedEquip(hand, slot.EffectiveItemInstanceId);
+                return;
+            }
         }
     }
 }

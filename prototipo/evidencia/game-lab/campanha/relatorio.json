@@ -1,0 +1,938 @@
+{
+  "campanhas": [
+    {
+      "perfil": "autônomo",
+      "mundo": 192,
+      "final": "protect",
+      "derrotas": 0,
+      "recuos": 125,
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 71,
+          "nivel": 4,
+          "ouro": 2583,
+          "proxima": "mq_act1_04_guardiao_da_agua"
+        },
+        {
+          "andar": 10,
+          "dia": 74,
+          "nivel": 7,
+          "ouro": 2749,
+          "proxima": "mq_act1_05_fragmento_da_agua"
+        },
+        {
+          "andar": 15,
+          "dia": 79,
+          "nivel": 10,
+          "ouro": 2993,
+          "proxima": "mq_act1_05_fragmento_da_agua"
+        },
+        {
+          "andar": 19,
+          "dia": 90,
+          "nivel": 13,
+          "ouro": 2854,
+          "proxima": "mq_act1_05_fragmento_da_agua"
+        },
+        {
+          "andar": 20,
+          "dia": 92,
+          "nivel": 14,
+          "ouro": 2978,
+          "proxima": "mq_act2_01_records_of_silver"
+        },
+        {
+          "andar": 25,
+          "dia": 100,
+          "nivel": 18,
+          "ouro": 2852,
+          "proxima": "mq_act2_01_records_of_silver"
+        },
+        {
+          "andar": 30,
+          "dia": 110,
+          "nivel": 22,
+          "ouro": 3108,
+          "proxima": "mq_act2_03_song_below"
+        },
+        {
+          "andar": 35,
+          "dia": 119,
+          "nivel": 25,
+          "ouro": 3388,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 40,
+          "dia": 134,
+          "nivel": 29,
+          "ouro": 4702,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 45,
+          "dia": 144,
+          "nivel": 33,
+          "ouro": 4995,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 49,
+          "dia": 154,
+          "nivel": 36,
+          "ouro": 4968,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 50,
+          "dia": 162,
+          "nivel": 37,
+          "ouro": 3905,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 55,
+          "dia": 170,
+          "nivel": 40,
+          "ouro": 3932,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 60,
+          "dia": 188,
+          "nivel": 44,
+          "ouro": 3665,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 65,
+          "dia": 205,
+          "nivel": 48,
+          "ouro": 2527,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 70,
+          "dia": 253,
+          "nivel": 52,
+          "ouro": 1914,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 74,
+          "dia": 265,
+          "nivel": 55,
+          "ouro": 2766,
+          "proxima": "mq_act3_05_fragment_of_life"
+        },
+        {
+          "andar": 75,
+          "dia": 268,
+          "nivel": 55,
+          "ouro": 2110,
+          "proxima": "mq_act4_01_litany_complete"
+        },
+        {
+          "andar": 79,
+          "dia": 285,
+          "nivel": 58,
+          "ouro": 1597,
+          "proxima": "mq_act4_02_the_jailer"
+        },
+        {
+          "andar": 80,
+          "dia": 291,
+          "nivel": 59,
+          "ouro": 1504,
+          "proxima": "mq_act4_02_the_jailer"
+        },
+        {
+          "andar": 85,
+          "dia": 311,
+          "nivel": 63,
+          "ouro": 1428,
+          "proxima": "mq_act4_02_the_jailer"
+        },
+        {
+          "andar": 90,
+          "dia": 335,
+          "nivel": 67,
+          "ouro": 1622,
+          "proxima": "mq_act4_03_vel_karaum"
+        },
+        {
+          "andar": 94,
+          "dia": 360,
+          "nivel": 70,
+          "ouro": 607,
+          "proxima": "mq_act4_03_vel_karaum"
+        },
+        {
+          "andar": 95,
+          "dia": 360,
+          "nivel": 70,
+          "ouro": 787,
+          "proxima": "mq_act4_04_broken_remembrance"
+        },
+        {
+          "andar": 100,
+          "dia": 403,
+          "nivel": 74,
+          "ouro": 2634,
+          "proxima": "mq_act4_04_broken_remembrance"
+        },
+        {
+          "andar": 101,
+          "dia": 408,
+          "nivel": 76,
+          "ouro": 3813
+        }
+      ],
+      "vitoria": true,
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "prison",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 62
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 62
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 62
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 71
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 74
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 92
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 110
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 110
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 119
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 119
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 162
+          },
+          {
+            "nome": "O Livro-Razao da Pedra Negra",
+            "dia": 162
+          },
+          {
+            "nome": "A Misericordia do Servo",
+            "dia": 265
+          },
+          {
+            "nome": "O Sacerdote Silencioso",
+            "dia": 265
+          },
+          {
+            "nome": "O Guardião do Silêncio",
+            "dia": 265
+          },
+          {
+            "nome": "O Fragmento da Vida",
+            "dia": 268
+          },
+          {
+            "nome": "A Litania Completa",
+            "dia": 285
+          },
+          {
+            "nome": "O Carcereiro",
+            "dia": 335
+          },
+          {
+            "nome": "Vel-Karaum",
+            "dia": 360
+          },
+          {
+            "nome": "Lembranca Quebrada",
+            "dia": 408
+          },
+          {
+            "nome": "A Última Pergunta da Fonte",
+            "dia": 408
+          }
+        ]
+      },
+      "fim": "Fonte · protect",
+      "andar": 101,
+      "dia": 408,
+      "ouro": 3813,
+      "nivel": 76,
+      "arma": "weapon_sword_steel",
+      "abates": 599,
+      "fragmentos": [
+        "water",
+        "memory",
+        "life",
+        "hope"
+      ],
+      "missoes": 21,
+      "amizades": {
+        "npc_dagna": 10,
+        "npc_corvus": 7,
+        "npc_thalindra": 3,
+        "npc_maelor": 1,
+        "npc_liora": 1,
+        "npc_yael": 1,
+        "npc_tibbet": 1,
+        "npc_savra": 1
+      }
+    },
+    {
+      "perfil": "autônomo",
+      "mundo": 441,
+      "final": "seal",
+      "derrotas": 0,
+      "recuos": 121,
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 70,
+          "nivel": 4,
+          "ouro": 2755,
+          "proxima": "mq_act1_04_guardiao_da_agua"
+        },
+        {
+          "andar": 10,
+          "dia": 74,
+          "nivel": 7,
+          "ouro": 2812,
+          "proxima": "mq_act1_05_fragmento_da_agua"
+        },
+        {
+          "andar": 15,
+          "dia": 79,
+          "nivel": 10,
+          "ouro": 3003,
+          "proxima": "mq_act1_05_fragmento_da_agua"
+        },
+        {
+          "andar": 19,
+          "dia": 90,
+          "nivel": 13,
+          "ouro": 2793,
+          "proxima": "mq_act1_05_fragmento_da_agua"
+        },
+        {
+          "andar": 20,
+          "dia": 92,
+          "nivel": 14,
+          "ouro": 2930,
+          "proxima": "mq_act2_01_records_of_silver"
+        },
+        {
+          "andar": 25,
+          "dia": 100,
+          "nivel": 18,
+          "ouro": 3099,
+          "proxima": "mq_act2_01_records_of_silver"
+        },
+        {
+          "andar": 30,
+          "dia": 111,
+          "nivel": 22,
+          "ouro": 3841,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 35,
+          "dia": 117,
+          "nivel": 25,
+          "ouro": 3996,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 40,
+          "dia": 131,
+          "nivel": 29,
+          "ouro": 4892,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 45,
+          "dia": 142,
+          "nivel": 33,
+          "ouro": 4775,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 49,
+          "dia": 152,
+          "nivel": 36,
+          "ouro": 4466,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 50,
+          "dia": 158,
+          "nivel": 37,
+          "ouro": 3766,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 55,
+          "dia": 168,
+          "nivel": 40,
+          "ouro": 3830,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 60,
+          "dia": 184,
+          "nivel": 44,
+          "ouro": 3082,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 65,
+          "dia": 200,
+          "nivel": 48,
+          "ouro": 1705,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 70,
+          "dia": 250,
+          "nivel": 52,
+          "ouro": 1938,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 74,
+          "dia": 263,
+          "nivel": 55,
+          "ouro": 3862,
+          "proxima": "mq_act3_05_fragment_of_life"
+        },
+        {
+          "andar": 75,
+          "dia": 263,
+          "nivel": 55,
+          "ouro": 4091,
+          "proxima": "mq_act4_01_litany_complete"
+        },
+        {
+          "andar": 79,
+          "dia": 279,
+          "nivel": 58,
+          "ouro": 4497,
+          "proxima": "mq_act4_02_the_jailer"
+        },
+        {
+          "andar": 80,
+          "dia": 284,
+          "nivel": 59,
+          "ouro": 4565,
+          "proxima": "mq_act4_02_the_jailer"
+        },
+        {
+          "andar": 85,
+          "dia": 306,
+          "nivel": 63,
+          "ouro": 5206,
+          "proxima": "mq_act4_02_the_jailer"
+        },
+        {
+          "andar": 90,
+          "dia": 335,
+          "nivel": 67,
+          "ouro": 5441,
+          "proxima": "mq_act4_03_vel_karaum"
+        },
+        {
+          "andar": 94,
+          "dia": 359,
+          "nivel": 70,
+          "ouro": 4344,
+          "proxima": "mq_act4_03_vel_karaum"
+        },
+        {
+          "andar": 95,
+          "dia": 359,
+          "nivel": 70,
+          "ouro": 4524,
+          "proxima": "mq_act4_04_broken_remembrance"
+        },
+        {
+          "andar": 100,
+          "dia": 382,
+          "nivel": 74,
+          "ouro": 5851,
+          "proxima": "mq_act4_04_broken_remembrance"
+        },
+        {
+          "andar": 101,
+          "dia": 387,
+          "nivel": 76,
+          "ouro": 6759
+        }
+      ],
+      "vitoria": true,
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "prison",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 62
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 62
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 62
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 70
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 74
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 92
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 111
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 111
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 111
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 111
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 158
+          },
+          {
+            "nome": "O Livro-Razao da Pedra Negra",
+            "dia": 158
+          },
+          {
+            "nome": "A Misericordia do Servo",
+            "dia": 263
+          },
+          {
+            "nome": "O Sacerdote Silencioso",
+            "dia": 263
+          },
+          {
+            "nome": "O Guardião do Silêncio",
+            "dia": 263
+          },
+          {
+            "nome": "O Fragmento da Vida",
+            "dia": 263
+          },
+          {
+            "nome": "A Litania Completa",
+            "dia": 279
+          },
+          {
+            "nome": "O Carcereiro",
+            "dia": 335
+          },
+          {
+            "nome": "Vel-Karaum",
+            "dia": 359
+          },
+          {
+            "nome": "Lembranca Quebrada",
+            "dia": 387
+          },
+          {
+            "nome": "A Última Pergunta da Fonte",
+            "dia": 387
+          }
+        ]
+      },
+      "fim": "Fonte · seal",
+      "andar": 101,
+      "dia": 387,
+      "ouro": 6759,
+      "nivel": 76,
+      "arma": "weapon_sword_steel",
+      "abates": 602,
+      "fragmentos": [
+        "water",
+        "memory",
+        "life",
+        "hope"
+      ],
+      "missoes": 21,
+      "amizades": {
+        "npc_dagna": 10,
+        "npc_corvus": 6,
+        "npc_thalindra": 3,
+        "npc_maelor": 1,
+        "npc_liora": 1,
+        "npc_yael": 1,
+        "npc_tibbet": 1,
+        "npc_savra": 1
+      }
+    },
+    {
+      "perfil": "autônomo",
+      "mundo": 713,
+      "final": "use",
+      "derrotas": 0,
+      "recuos": 129,
+      "marcos": [
+        {
+          "andar": 5,
+          "dia": 71,
+          "nivel": 4,
+          "ouro": 2560,
+          "proxima": "mq_act1_04_guardiao_da_agua"
+        },
+        {
+          "andar": 10,
+          "dia": 76,
+          "nivel": 7,
+          "ouro": 2776,
+          "proxima": "mq_act1_05_fragmento_da_agua"
+        },
+        {
+          "andar": 15,
+          "dia": 83,
+          "nivel": 10,
+          "ouro": 2386,
+          "proxima": "mq_act1_05_fragmento_da_agua"
+        },
+        {
+          "andar": 19,
+          "dia": 90,
+          "nivel": 13,
+          "ouro": 2180,
+          "proxima": "mq_act1_05_fragmento_da_agua"
+        },
+        {
+          "andar": 20,
+          "dia": 91,
+          "nivel": 14,
+          "ouro": 2268,
+          "proxima": "mq_act2_01_records_of_silver"
+        },
+        {
+          "andar": 25,
+          "dia": 99,
+          "nivel": 18,
+          "ouro": 2526,
+          "proxima": "mq_act2_01_records_of_silver"
+        },
+        {
+          "andar": 30,
+          "dia": 111,
+          "nivel": 22,
+          "ouro": 3852,
+          "proxima": "mq_act2_03_song_below"
+        },
+        {
+          "andar": 35,
+          "dia": 120,
+          "nivel": 25,
+          "ouro": 3940,
+          "proxima": "mq_act2_03_song_below"
+        },
+        {
+          "andar": 40,
+          "dia": 132,
+          "nivel": 29,
+          "ouro": 5313,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 45,
+          "dia": 143,
+          "nivel": 33,
+          "ouro": 5838,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 49,
+          "dia": 154,
+          "nivel": 36,
+          "ouro": 5419,
+          "proxima": "mq_act2_05_fragment_of_memory"
+        },
+        {
+          "andar": 50,
+          "dia": 159,
+          "nivel": 37,
+          "ouro": 5208,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 55,
+          "dia": 168,
+          "nivel": 40,
+          "ouro": 5374,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 60,
+          "dia": 188,
+          "nivel": 44,
+          "ouro": 5061,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 65,
+          "dia": 208,
+          "nivel": 48,
+          "ouro": 2146,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 70,
+          "dia": 230,
+          "nivel": 52,
+          "ouro": 796,
+          "proxima": "mq_act3_02_thrall_mercy"
+        },
+        {
+          "andar": 74,
+          "dia": 243,
+          "nivel": 55,
+          "ouro": 2252,
+          "proxima": "mq_act3_05_fragment_of_life"
+        },
+        {
+          "andar": 75,
+          "dia": 243,
+          "nivel": 55,
+          "ouro": 2460,
+          "proxima": "mq_act4_01_litany_complete"
+        },
+        {
+          "andar": 79,
+          "dia": 256,
+          "nivel": 58,
+          "ouro": 3177,
+          "proxima": "mq_act4_02_the_jailer"
+        },
+        {
+          "andar": 80,
+          "dia": 265,
+          "nivel": 59,
+          "ouro": 2458,
+          "proxima": "mq_act4_02_the_jailer"
+        },
+        {
+          "andar": 85,
+          "dia": 285,
+          "nivel": 63,
+          "ouro": 1753,
+          "proxima": "mq_act4_02_the_jailer"
+        },
+        {
+          "andar": 90,
+          "dia": 309,
+          "nivel": 67,
+          "ouro": 2672,
+          "proxima": "mq_act4_03_vel_karaum"
+        },
+        {
+          "andar": 94,
+          "dia": 336,
+          "nivel": 70,
+          "ouro": 1908,
+          "proxima": "mq_act4_03_vel_karaum"
+        },
+        {
+          "andar": 95,
+          "dia": 336,
+          "nivel": 70,
+          "ouro": 2088,
+          "proxima": "mq_act4_04_broken_remembrance"
+        },
+        {
+          "andar": 100,
+          "dia": 360,
+          "nivel": 74,
+          "ouro": 3742,
+          "proxima": "mq_act4_04_broken_remembrance"
+        },
+        {
+          "andar": 101,
+          "dia": 369,
+          "nivel": 76,
+          "ouro": 3007
+        }
+      ],
+      "vitoria": true,
+      "persistencia": {
+        "andares": 101,
+        "guardioes": [
+          "boss_vel_karaum",
+          "boss_cindrathel",
+          "boss_archivist_of_silence"
+        ],
+        "servos": 3,
+        "veredito": "prison",
+        "entregas": [
+          {
+            "nome": "Cartas de Cindar’s Hope",
+            "dia": 62
+          },
+          {
+            "nome": "A Fonte Adormecida",
+            "dia": 62
+          },
+          {
+            "nome": "Registros Perdidos",
+            "dia": 62
+          },
+          {
+            "nome": "O Eco da Água",
+            "dia": 71
+          },
+          {
+            "nome": "O Guardião da Água",
+            "dia": 76
+          },
+          {
+            "nome": "O Fragmento da Água",
+            "dia": 91
+          },
+          {
+            "nome": "Registros de Prata",
+            "dia": 111
+          },
+          {
+            "nome": "O Visitante Velado",
+            "dia": 111
+          },
+          {
+            "nome": "A Canção Embaixo",
+            "dia": 132
+          },
+          {
+            "nome": "O Portao de Gelo",
+            "dia": 132
+          },
+          {
+            "nome": "O Fragmento da Memória",
+            "dia": 159
+          },
+          {
+            "nome": "O Livro-Razao da Pedra Negra",
+            "dia": 159
+          },
+          {
+            "nome": "A Misericordia do Servo",
+            "dia": 243
+          },
+          {
+            "nome": "O Sacerdote Silencioso",
+            "dia": 243
+          },
+          {
+            "nome": "O Guardião do Silêncio",
+            "dia": 243
+          },
+          {
+            "nome": "O Fragmento da Vida",
+            "dia": 243
+          },
+          {
+            "nome": "A Litania Completa",
+            "dia": 256
+          },
+          {
+            "nome": "O Carcereiro",
+            "dia": 309
+          },
+          {
+            "nome": "Vel-Karaum",
+            "dia": 336
+          },
+          {
+            "nome": "Lembranca Quebrada",
+            "dia": 369
+          },
+          {
+            "nome": "A Última Pergunta da Fonte",
+            "dia": 369
+          }
+        ]
+      },
+      "fim": "Fonte · use",
+      "andar": 101,
+      "dia": 369,
+      "ouro": 3007,
+      "nivel": 76,
+      "arma": "weapon_sword_steel",
+      "abates": 607,
+      "fragmentos": [
+        "water",
+        "memory",
+        "life",
+        "hope"
+      ],
+      "missoes": 21,
+      "amizades": {
+        "npc_dagna": 10,
+        "npc_corvus": 6,
+        "npc_thalindra": 3,
+        "npc_maelor": 1,
+        "npc_liora": 1,
+        "npc_yael": 1,
+        "npc_tibbet": 1,
+        "npc_savra": 1
+      }
+    }
+  ],
+  "alertas": []
+}

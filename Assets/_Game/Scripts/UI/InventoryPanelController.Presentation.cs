@@ -73,9 +73,9 @@ namespace CindarsHope.UI
                     float tabW=(w-24-rightInset-8)*.5f;
                     var frame=new Rect(24,116,2*tabW+8,52);
                     Fill(frame,Edge);Fill(new Rect(frame.x+1,frame.y+1,frame.width-2,frame.height-2),new Color32(23,37,30,255));
-                    if(Button(new Rect(28,120,tabW,44),T("Mochila","Backpack"),true,!_gearTab)){_gearTab=false;_quickbarPicker=false;}
-                    if(Button(new Rect(29+tabW,120,tabW-1,44),T("Equipamento e reparo","Equipment and repair"),true,_gearTab))
-                    {_gearTab=true;_gearChoicesOpen=false;_gearScroll=Vector2.zero;_quickbarPicker=false;}
+                    if(Button(new Rect(28,120,tabW,44),T("Mochila","Backpack"),true,!_gearTab)) SetGearTab(false);
+                    if(Button(new Rect(29+tabW,120,tabW-1,44),Narrow?T("Equipamento","Equipment"):T("Equipamento e reparo · Tab","Equipment and repair · Tab"),true,_gearTab))
+                        SetGearTab(true);
                     if(_gearTab){DrawBagGear(w,h);return;}
                 }
                 float gridTop=_mode==PanelMode.EquipmentSelection ? 109 : 195;

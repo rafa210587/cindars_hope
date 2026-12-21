@@ -680,6 +680,7 @@ namespace CindarsHope.Cave.Runtime
 
             // fable_78: elementos ambientais por bioma. Roda após o player spawn estar resolvido.
             MaterializeEnvironmentElements(generatedLevel);
+            CaveStoryNpc.Materialize(generatedLevel, _generatedRuntimeRoot.transform, _materializedObjects);
 
             CombatLog.Log(
                 $"CaveRuntimeMaterializer: Materialized level {generatedLevel.CaveLevel}. Floor: {_lastMaterializationResult.CreatedFloorTiles}, Walls: {_lastMaterializationResult.CreatedWallTiles}, Resources: {_lastMaterializationResult.CreatedResourceNodes}, Enemies: {_lastMaterializationResult.CreatedEnemies}. BackExit: {_lastMaterializationResult.BackExitPosition}, ForwardExit: {_lastMaterializationResult.ForwardExitPosition}. SpawnAnchor: {spawnAnchor}",

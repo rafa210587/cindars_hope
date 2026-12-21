@@ -54,12 +54,45 @@ namespace CindarsHope.Fonte
             SceneManager.sceneLoaded+=EnterEpilogueScene;
             GameEventBus.Subscribe<CaveBossDefeatedEvent>(AfterBoss);
             GameEventBus.Subscribe<CaveLevelEnteredEvent>(AfterFloor);
+            GameEventBus.Subscribe<EndgameEncounterChangedEvent>(OnFinalEncounter);
         }
         private void UnsubscribeEpilogue()
         {
             SceneManager.sceneLoaded-=EnterEpilogueScene;
             GameEventBus.Unsubscribe<CaveBossDefeatedEvent>(AfterBoss);
             GameEventBus.Unsubscribe<CaveLevelEnteredEvent>(AfterFloor);
+            GameEventBus.Unsubscribe<EndgameEncounterChangedEvent>(OnFinalEncounter);
+        }
+
+        // Corvus can grant Hope after the Archivist falls, including after a surface save/load.
+        internal void ResumeFinalQuestion()
+        {
+            if (_progression.FinalChoiceState != FinalChoiceStatus.Unavailable ||
+                _progression.Level101AccessState != Level101AccessStatus.Unlocked ||
+                !_progression.IsFragmentIntegrated(MainFragmentType.Hope)) return;
+
+            var victories = CaveRunStateCache.Cached?.BossDefeatStates;
+            if (victories == null) return;
+            bool Defeated(string id) => victories.TryGetValue(id, out var state) &&
+                state != null && state.IsDefeated && state.BossGateId == id &&
+                state.CaveLevel == (id == EndgameEncounterCatalog.ElderBossId ? 100 : FountainFloor);
+            if (!Defeated(EndgameEncounterCatalog.ElderBossId)) return;
+            for (int i = 0; i < EndgameEncounterCatalog.Count - 1; i++)
+                if (!Defeated(EndgameEncounterCatalog.At(i).BossId)) return;
+
+            new EndgameSequenceController().Resume(Defeated);
+        }
+
+        private void OnFinalEncounter(EndgameEncounterChangedEvent encounter)
+        {
+            if (encounter.BossId != EndgameEncounterCatalog.IthryndorBossId ||
+                EndgameEncounterCatalog.At(encounter.Index)?.BossId != encounter.BossId ||
+                _progression.FinalChoiceState != FinalChoiceStatus.Unavailable ||
+                _progression.Level101AccessState != Level101AccessStatus.Unlocked ||
+                !_progression.IsFragmentIntegrated(MainFragmentType.Hope)) return;
+
+            _progression.FinalChoiceState = FinalChoiceStatus.Available;
+            RefreshUnlocks();
         }
 
         public bool MeetIthryndor()

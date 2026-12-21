@@ -34,6 +34,7 @@ namespace CindarsHope.MainProgression.Runtime
     public static class EndgameEncounterCatalog
     {
         // Canonical boss ids (F33 dormant assets). Stable — never rename.
+        public const string ElderBossId = "enemy_draconic_elder";
         public const string VelKaraumBossId = "boss_vel_karaum";
         public const string CindrathelBossId = "boss_cindrathel";
         public const string ArchivistBossId = "boss_archivist_of_silence";

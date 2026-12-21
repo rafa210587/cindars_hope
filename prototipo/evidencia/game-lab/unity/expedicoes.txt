@@ -1,0 +1,314 @@
+Game Lab | Unity 6000.5.7f1 | PlayMode | 21/12/2026 BRT
+Comandos em prototipo/testes/SIMULACOES.md na seção Jogadores pelos controles na Unity. Um mundo novo por execução com variáveis indicadas. As tentativas têm revisões diferentes.
+Os IDs da jornada documentam a execução. Não fixam a geração de um mundo novo.
+
+[contato1] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend
+VAALARA_LAB_CONTACT=1, VAALARA_LAB_FLOOR=3. Verificar combate e chegada viva ao terceiro andar antes de mudar a preparação.
+Passed | 53.031630 s | 2026-12-21 03:01:11Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=floor depth=1 seed=run_20261221030113980_initial_df2743889418465490b58cd7ed97e595 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=floor depth=2 seed=run_20261221030113980_initial_df2743889418465490b58cd7ed97e595 hp=82 distance=144,70 attacks=18 kills=7
+GameLab controls=floor depth=3 seed=run_20261221030113980_initial_df2743889418465490b58cd7ed97e595 hp=82 distance=200,78 attacks=18 kills=7
+GameLab controls=stop floor=3 kills=7 attacks=18 keys=18 hp=82 distance=200,78 modal=None pos=(-19.00, 10.00, 0.00) failure=
+GameLab audio=restored volume=1
+Guarda iniciada 0 vez(es)
+
+[forja2] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.BuyReplacement
+Comprar reserva e armadura com dinheiro real da campanha, retornar à fazenda e vestir a armadura mantendo a espada inicial.
+Passed | 33.901445 s | 2026-12-21 03:04:37Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=buy shop=shop_brumdar item=item_shop_weapon_sword_iron bought=1 bag=1 gold=60
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=25
+GameLab controls=armory item=item_shop_weapon_sword_iron instance=item_shop_weapon_sword_iron#inventory-2 returned=True
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-3 returned=True
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab audio=restored volume=1
+Guarda iniciada 0 vez(es)
+
+[couro1] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend
+VAALARA_LAB_FLOOR=5. Observar guarda e retirada, alcançar o quinto andar. Versão anterior à separação dos contadores. Houve três retiradas, nenhuma derrota.
+Failed | 163.592616 s | 2026-12-21 03:06:31Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=75
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-2 returned=True
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-2 gold=75 food=-1
+GameLab controls=floor depth=1 seed=run_20261221030704552_initial_04d0671675ba43718cb8938f2835cb4a hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=1 hp=31 kills=6
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-2 gold=75 food=-1
+GameLab controls=floor depth=1 seed=run_20261221030704552_initial_04d0671675ba43718cb8938f2835cb4a hp=91 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=1 hp=33 kills=8
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-2 gold=75 food=-1
+GameLab controls=floor depth=1 seed=run_20261221030704552_initial_04d0671675ba43718cb8938f2835cb4a hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=floor depth=2 seed=run_20261221030704552_initial_04d0671675ba43718cb8938f2835cb4a hp=93 distance=91,75 attacks=26 kills=6
+EquipmentManager: auto-unequipped broken item item_weapon_sword_iron#inventory-1 from RightHand.
+GameLab controls=retreat floor=2 hp=30 kills=9
+GameLab audio=restored volume=1
+Guarda iniciada 31 vez(es)
+Três derrotas antes do andar 5
+at CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests+<FightAndDescend>d__31.MoveNext () [0x00161] in Assets\_Game\Tests\PlayMode\Composition\GameLabPlayerControlsTests.cs:459
+
+[reserva1] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.CacheReplacement
+Guardar reserva e recuperá-la após duas mortes. O teste esgotou o prazo antes da chegada ao baú.
+Failed | 48.177881 s | 2026-12-21 03:10:52Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=buy shop=shop_brumdar item=item_shop_weapon_sword_iron bought=1 bag=1 gold=60
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=25
+GameLab controls=armory item=item_shop_weapon_sword_iron instance=item_shop_weapon_sword_iron#inventory-2 returned=True
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-3 returned=True
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab audio=restored volume=1
+Guarda iniciada 0 vez(es)
+Não abriu o baú da fazenda
+  Expected: HouseChest
+  But was:  None
+at CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests+<TransferSpare>d__11.MoveNext () [0x000fe] in Assets\_Game\Tests\PlayMode\Composition\GameLabPlayerControlsTests.Reserve.cs:72
+
+[reserva2] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.CacheReplacement
+Verificar o depósito e o resgate. O botão Back estava oculto. A versão seguinte fecha com Escape.
+Failed | 39.233080 s | 2026-12-21 03:13:08Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=buy shop=shop_brumdar item=item_shop_weapon_sword_iron bought=1 bag=1 gold=60
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=25
+GameLab controls=armory item=item_shop_weapon_sword_iron instance=item_shop_weapon_sword_iron#inventory-2 returned=True
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-3 returned=True
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab audio=restored volume=1
+Guarda iniciada 0 vez(es)
+Back
+  Expected: True
+  But was:  False
+at CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests+<>c__DisplayClass11_0.<TransferSpare>g__Click|1 (System.String path) [0x00019] in Assets\_Game\Tests\PlayMode\Composition\GameLabPlayerControlsTests.Reserve.cs:82
+
+[reserva3] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.CacheReplacement
+Guardar arma no baú, sofrer duas mortes sem resgate e equipar a reserva com saldo zero.
+Passed | 76.395737 s | 2026-12-21 03:14:59Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=buy shop=shop_brumdar item=item_shop_weapon_sword_iron bought=1 bag=1 gold=60
+GameLab controls=armory item=item_shop_weapon_sword_iron instance=item_shop_weapon_sword_iron#inventory-2 returned=True
+GameLab controls=reserve from=Backpack instance=item_shop_weapon_sword_iron#inventory-2 inChest=True
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=reserve from=Chest instance=item_shop_weapon_sword_iron#inventory-2 inChest=False
+GameLab controls=loadout hand=item_shop_weapon_sword_iron#inventory-2 chest= gold=0 food=-1
+GameLab controls=replaced deaths=2 hand=item_shop_weapon_sword_iron#inventory-2 gold=0
+GameLab audio=restored volume=1
+Guarda iniciada 0 vez(es)
+
+[campanha8] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FollowMainStory
+VAALARA_LAB_STORY=1. Entregar todas as missões, resolver a Fonte e recarregar o epílogo.
+Failed | 308.834487 s | 2026-12-21 03:16:40Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=delivered quest=mq_act1_00
+GameLab controls=accepted quest=mq_act1_01_fonte_adormecida
+GameLab controls=delivered quest=mq_act1_01_fonte_adormecida
+GameLab controls=accepted quest=mq_act1_02_registros_perdidos
+GameLab controls=buy shop=shop_thalindra item=item_material_stone bought=5 bag=5 gold=95
+GameLab controls=delivered quest=mq_act1_02_registros_perdidos
+GameLab controls=accepted quest=mq_act1_03_eco_da_agua
+GameLab controls=buy shop=shop_brumdar item=item_shop_weapon_sword_iron bought=1 bag=1 gold=85
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=50
+GameLab controls=armory item=item_shop_weapon_sword_iron instance=item_shop_weapon_sword_iron#inventory-2 returned=True
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-3 returned=True
+GameLab controls=reserve from=Backpack instance=item_shop_weapon_sword_iron#inventory-2 inChest=True
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=50 food=-1
+GameLab controls=floor depth=1 seed=run_20261221031932088_initial_12680168cb1b4ed5b9b3e0b589e8cfdb hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=1 hp=33 kills=3
+GameLab controls=expedition depth=1 kills=3 deaths=0 retreats=1 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=50 food=-1
+GameLab controls=floor depth=1 seed=run_20261221031932088_initial_12680168cb1b4ed5b9b3e0b589e8cfdb hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=floor depth=2 seed=run_20261221031932088_initial_12680168cb1b4ed5b9b3e0b589e8cfdb hp=93 distance=64,33 attacks=0 kills=0
+GameLab controls=retreat floor=2 hp=31 kills=0
+GameLab controls=expedition depth=2 kills=3 deaths=0 retreats=2 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=50 food=-1
+GameLab controls=floor depth=2 seed=run_20261221031932088_initial_12680168cb1b4ed5b9b3e0b589e8cfdb hp=91 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=2 hp=33 kills=5
+GameLab controls=expedition depth=2 kills=8 deaths=0 retreats=3 stalled=1
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=50 food=-1
+GameLab controls=floor depth=2 seed=run_20261221031932088_initial_12680168cb1b4ed5b9b3e0b589e8cfdb hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=2 hp=30 kills=0
+GameLab controls=expedition depth=2 kills=8 deaths=0 retreats=4 stalled=2
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=50 food=-1
+GameLab controls=floor depth=2 seed=run_20261221031932088_initial_12680168cb1b4ed5b9b3e0b589e8cfdb hp=90 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=2 hp=28 kills=0
+GameLab controls=expedition depth=2 kills=8 deaths=0 retreats=5 stalled=3
+GameLab audio=restored volume=1
+Guarda iniciada 24 vez(es)
+Expedição interrompida em mq_act1_03_eco_da_agua. depth=2 kills=8 deaths=0 retreats=5 stalled=3
+at CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests+<Expedition>d__40.MoveNext () [0x00136] in Assets\_Game\Tests\PlayMode\Composition\GameLabPlayerControlsTests.cs:497
+
+[corrida1] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend
+VAALARA_LAB_FLOOR=5. Usar corrida em rota liberada na segunda tentativa e chegar vivo ao quinto andar.
+Failed | 300.547465 s | 2026-12-21 03:23:17Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=buy shop=shop_brumdar item=item_shop_weapon_sword_iron bought=1 bag=1 gold=60
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=25
+GameLab controls=armory item=item_shop_weapon_sword_iron instance=item_shop_weapon_sword_iron#inventory-2 returned=True
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-3 returned=True
+GameLab controls=reserve from=Backpack instance=item_shop_weapon_sword_iron#inventory-2 inChest=True
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=1 seed=run_20261221032357768_initial_b069edb62f9244a2860e69014c5dd3a2 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=1 hp=33 kills=6
+GameLab controls=expedition depth=1 kills=6 deaths=0 retreats=1 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=1 seed=run_20261221032357768_initial_b069edb62f9244a2860e69014c5dd3a2 hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=floor depth=2 seed=run_20261221032357768_initial_b069edb62f9244a2860e69014c5dd3a2 hp=76 distance=148,89 attacks=21 kills=3
+EquipmentManager: auto-unequipped broken item item_weapon_sword_iron#inventory-1 from RightHand.
+GameLab controls=stop floor=2 kills=5 attacks=33 keys=88 hp=90 distance=169,48 modal=None pos=(-22.89, -21.60, 0.00) failure=target (-26.39, -17.84), approach (-25.29, -19.20), first solid none, zone
+GameLab audio=restored volume=1
+Guarda iniciada 72 vez(es)
+GameLab controls=stop floor=2 kills=5 attacks=33 keys=88 hp=90 distance=169,48 modal=None pos=(-22.89, -21.60, 0.00) failure=target (-26.39, -17.84), approach (-25.29, -19.20), first solid none, zone
+  Expected: True
+  But was:  False
+at CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests+<Explore>d__50.MoveNext () [0x00c99] in Assets\_Game\Tests\PlayMode\Composition\GameLabPlayerControlsTests.cs:775
+
+[desvio1] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend
+VAALARA_LAB_FLOOR=5. Replanejar pelo teclado. A espada quebrou no quarto andar e o agente ainda contabilizou o item quebrado.
+Failed | 242.271314 s | 2026-12-21 03:29:48Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=buy shop=shop_brumdar item=item_shop_weapon_sword_iron bought=1 bag=1 gold=60
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=25
+GameLab controls=armory item=item_shop_weapon_sword_iron instance=item_shop_weapon_sword_iron#inventory-2 returned=True
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-3 returned=True
+GameLab controls=reserve from=Backpack instance=item_shop_weapon_sword_iron#inventory-2 inChest=True
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=1 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=1 hp=32 kills=1
+GameLab controls=expedition depth=1 kills=1 deaths=0 retreats=1 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=1 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=92 distance=0,00 attacks=0 kills=0
+GameLab controls=detour distance=7,05 exit=forward
+GameLab controls=retreat floor=1 hp=26 kills=2
+GameLab controls=expedition depth=1 kills=3 deaths=0 retreats=2 stalled=1
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=1 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=85 distance=0,00 attacks=0 kills=0
+GameLab controls=floor depth=2 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=81 distance=73,16 attacks=6 kills=1
+GameLab controls=retreat floor=2 hp=33 kills=4
+GameLab controls=expedition depth=2 kills=7 deaths=0 retreats=3 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=2 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=floor depth=3 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=91 distance=60,94 attacks=6 kills=1
+GameLab controls=floor depth=4 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=76 distance=108,35 attacks=6 kills=1
+GameLab controls=detour distance=5,63 exit=forward
+GameLab controls=retreat floor=4 hp=33 kills=3
+GameLab controls=expedition depth=4 kills=10 deaths=0 retreats=4 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=4 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=detour distance=5,92 exit=forward
+EquipmentManager: auto-unequipped broken item item_weapon_sword_iron#inventory-1 from RightHand.
+GameLab controls=retreat floor=4 hp=33 kills=0
+GameLab controls=expedition depth=4 kills=10 deaths=0 retreats=5 stalled=1
+GameLab controls=loadout hand= chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=4 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=detour distance=6,20 exit=forward
+GameLab controls=retreat floor=4 hp=31 kills=0
+GameLab controls=expedition depth=4 kills=10 deaths=0 retreats=6 stalled=2
+GameLab controls=loadout hand= chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=4 seed=run_20261221033031053_initial_af7c788927c34b00aacebf104fe5c05d hp=90 distance=0,00 attacks=0 kills=0
+GameLab controls=detour distance=6,20 exit=forward
+GameLab controls=retreat floor=4 hp=33 kills=0
+GameLab controls=expedition depth=4 kills=10 deaths=0 retreats=7 stalled=3
+GameLab audio=restored volume=1
+Guarda iniciada 25 vez(es)
+Limite de tentativas para o andar 5. depth=4 kills=10 deaths=0 retreats=7 stalled=3
+at CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests+<FightAndDescend>d__38.MoveNext () [0x00165] in Assets\_Game\Tests\PlayMode\Composition\GameLabPlayerControlsTests.cs:459
+
+[duracao1] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend
+VAALARA_LAB_FLOOR=5. Ignorar armas quebradas e chegar vivo ao quinto andar.
+Failed | 181.593300 s | 2026-12-21 03:34:59Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=buy shop=shop_brumdar item=item_shop_weapon_sword_iron bought=1 bag=1 gold=60
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=25
+GameLab controls=armory item=item_shop_weapon_sword_iron instance=item_shop_weapon_sword_iron#inventory-2 returned=True
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-3 returned=True
+GameLab controls=reserve from=Backpack instance=item_shop_weapon_sword_iron#inventory-2 inChest=True
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=1 seed=run_20261221033539686_initial_84f98db21c8745b8ad0c48e1b2e28b43 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=1 hp=30 kills=3 broken=False
+GameLab controls=expedition depth=1 kills=3 deaths=0 retreats=1 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=1 seed=run_20261221033539686_initial_84f98db21c8745b8ad0c48e1b2e28b43 hp=90 distance=0,00 attacks=0 kills=0
+GameLab controls=floor depth=2 seed=run_20261221033539686_initial_84f98db21c8745b8ad0c48e1b2e28b43 hp=60 distance=62,31 attacks=19 kills=3
+GameLab controls=retreat floor=2 hp=33 kills=3 broken=False
+GameLab controls=expedition depth=2 kills=6 deaths=0 retreats=2 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=2 seed=run_20261221033539686_initial_84f98db21c8745b8ad0c48e1b2e28b43 hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=2 hp=33 kills=4 broken=False
+GameLab controls=expedition depth=2 kills=10 deaths=0 retreats=3 stalled=1
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=2 seed=run_20261221033539686_initial_84f98db21c8745b8ad0c48e1b2e28b43 hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=floor depth=3 seed=run_20261221033539686_initial_84f98db21c8745b8ad0c48e1b2e28b43 hp=74 distance=89,06 attacks=14 kills=0
+EquipmentManager: auto-unequipped broken item item_weapon_sword_iron#inventory-1 from RightHand.
+GameLab controls=retreat floor=3 hp=64 kills=1 broken=True
+GameLab controls=expedition depth=3 kills=11 deaths=0 retreats=4 stalled=0
+GameLab audio=restored volume=1
+Guarda iniciada 13 vez(es)
+target (10.97, 9.90), approach (-19.66, 16.20), first solid WalkableTerrain, zone
+at CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests+<TransferSpare>d__11.MoveNext () [0x0008d] in Assets\_Game\Tests\PlayMode\Composition\GameLabPlayerControlsTests.Reserve.cs:70
+
+[duracao2] CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend
+VAALARA_LAB_FLOOR=5. Buscar reserva pela estrada da cidade se o acesso direto ao baú falhar e retomar a exploração.
+Failed | 329.308852 s | 2026-12-21 03:38:59Z
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=buy shop=shop_brumdar item=item_shop_weapon_sword_iron bought=1 bag=1 gold=60
+GameLab controls=buy shop=shop_brumdar item=item_shop_armor_leather bought=1 bag=1 gold=25
+GameLab controls=armory item=item_shop_weapon_sword_iron instance=item_shop_weapon_sword_iron#inventory-2 returned=True
+GameLab controls=armory item=item_shop_armor_leather instance=item_shop_armor_leather#inventory-3 returned=True
+GameLab controls=reserve from=Backpack instance=item_shop_weapon_sword_iron#inventory-2 inChest=True
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=1 seed=run_20261221033938774_initial_133c6d1eb0b8462aacb797860180aec6 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=retreat floor=1 hp=33 kills=7 broken=False
+GameLab controls=expedition depth=1 kills=7 deaths=0 retreats=1 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=1 seed=run_20261221033938774_initial_133c6d1eb0b8462aacb797860180aec6 hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=floor depth=2 seed=run_20261221033938774_initial_133c6d1eb0b8462aacb797860180aec6 hp=92 distance=77,52 attacks=0 kills=0
+GameLab controls=detour distance=5,56 exit=forward
+GameLab controls=detour distance=5,35 exit=forward
+GameLab controls=detour distance=5,50 exit=forward
+GameLab controls=retreat floor=2 hp=33 kills=10 broken=False
+GameLab controls=expedition depth=2 kills=17 deaths=0 retreats=2 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=2 seed=run_20261221033938774_initial_133c6d1eb0b8462aacb797860180aec6 hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=detour distance=5,63 exit=forward
+GameLab controls=floor depth=3 seed=run_20261221033938774_initial_133c6d1eb0b8462aacb797860180aec6 hp=91 distance=80,88 attacks=2 kills=1
+GameLab controls=detour distance=7,80 exit=forward
+GameLab controls=detour distance=6,20 exit=forward
+GameLab controls=detour distance=5,56 exit=forward
+GameLab controls=retreat floor=3 hp=33 kills=7 broken=False
+GameLab controls=expedition depth=3 kills=24 deaths=0 retreats=3 stalled=0
+GameLab controls=loadout hand=item_weapon_sword_iron#inventory-1 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=3 seed=run_20261221033938774_initial_133c6d1eb0b8462aacb797860180aec6 hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=detour distance=7,80 exit=forward
+GameLab controls=detour distance=5,50 exit=forward
+EquipmentManager: auto-unequipped broken item item_weapon_sword_iron#inventory-1 from RightHand.
+GameLab controls=retreat floor=3 hp=85 kills=1 broken=True
+GameLab controls=expedition depth=3 kills=25 deaths=0 retreats=4 stalled=1
+GameLab controls=chestViaTown failure=target (10.97, 9.90), approach (-19.66, 16.20), first solid WalkableTerrain, zone
+GameLab controls=reserve from=Chest instance=item_shop_weapon_sword_iron#inventory-2 inChest=False
+GameLab controls=loadout hand=item_shop_weapon_sword_iron#inventory-2 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=3 seed=run_20261221033938774_initial_133c6d1eb0b8462aacb797860180aec6 hp=85 distance=0,00 attacks=0 kills=0
+GameLab controls=detour distance=7,80 exit=forward
+GameLab controls=detour distance=6,20 exit=forward
+GameLab controls=detour distance=5,56 exit=forward
+GameLab controls=retreat floor=3 hp=33 kills=6 broken=False
+GameLab controls=expedition depth=3 kills=31 deaths=0 retreats=5 stalled=2
+GameLab controls=loadout hand=item_shop_weapon_sword_iron#inventory-2 chest=item_shop_armor_leather#inventory-3 gold=25 food=-1
+GameLab controls=floor depth=3 seed=run_20261221033938774_initial_133c6d1eb0b8462aacb797860180aec6 hp=93 distance=0,00 attacks=0 kills=0
+GameLab controls=detour distance=7,82 exit=forward
+GameLab controls=detour distance=5,53 exit=forward
+GameLab controls=retreat floor=3 hp=33 kills=1 broken=False
+GameLab controls=expedition depth=3 kills=32 deaths=0 retreats=6 stalled=3
+GameLab audio=restored volume=1
+Guarda iniciada 59 vez(es)
+Limite de tentativas para o andar 5. depth=3 kills=32 deaths=0 retreats=6 stalled=3
+at CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests+<FightAndDescend>d__38.MoveNext () [0x00165] in Assets\_Game\Tests\PlayMode\Composition\GameLabPlayerControlsTests.cs:459

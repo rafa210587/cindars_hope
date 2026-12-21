@@ -7,6 +7,7 @@ using CindarsHope.Inventory.Data;
 using CindarsHope.NPC;
 using CindarsHope.NPC.Services;
 using CindarsHope.Player;
+using CindarsHope.UI.Routing;
 using UnityEngine;
 using static CindarsHope.UI.VaalaraPanelStyle;
 
@@ -19,6 +20,55 @@ namespace CindarsHope.UI
         internal int LastGearCardCount { get; private set; }
         private readonly List<(int index, EquipmentSlot slot,string instance,string label)> _gearChoices=new();
         private readonly HashSet<string> _gearOwnership=new();
+        internal string FocusedRepair { get; private set; }
+        private int _repairPrice, _repairIntegrity;
+
+        private void SetGearTab(bool open)
+        {
+            _gearTab = open;
+            _gearChoicesOpen = _quickbarPicker = false;
+            _gearScroll = Vector2.zero;
+            FocusedRepair = null;
+        }
+
+        private void UpdateRepairFocus()
+        {
+            var keys = GameplayInputRouter.Keys;
+            bool choose = keys.GetKeyDown(KeyCode.R);
+            bool confirm = keys.GetKeyDown(KeyCode.Return) && FocusedRepair != null;
+            if (!choose && !confirm) return;
+            ResolveEquipmentManager();
+            if (!AtSmith() || _inventoryManager == null || _equipmentManager == null)
+            {
+                FocusedRepair = null;
+                return;
+            }
+            var options = new List<string>();
+            foreach (var slot in _inventoryManager.Slots)
+            {
+                if (slot == null || slot.IsEmpty ||
+                    !_inventoryManager.TryGetItemData(slot.ItemId, out var data) || string.IsNullOrEmpty(data.WeaponId)) continue;
+                var durability = _equipmentManager.GetItemDurability(slot.EffectiveItemInstanceId);
+                if (durability != null && durability.CurrentDurability < durability.MaxDurability)
+                    options.Add(slot.EffectiveItemInstanceId);
+            }
+            int index = options.IndexOf(FocusedRepair);
+            if (options.Count == 0 || (!choose && index < 0)) { FocusedRepair = null; return; }
+            string id = options[choose ? (index + 1) % options.Count : index];
+            if (!_inventoryManager.TryGetItemData(ItemInstanceIdUtility.GetItemId(id), out var item)) return;
+            if (choose)
+            {
+                var durability = _equipmentManager.GetItemDurability(id);
+                FocusedRepair = id;
+                _repairIntegrity = durability.CurrentDurability;
+                _repairPrice = SmithCost(item.BaseValue, durability);
+                _gearScroll = Vector2.zero;
+                return;
+            }
+            CommitSmithRepair(GameBootstrap.Instance?.PlayerManager as PlayerManager,
+                id, item.BaseValue, _repairIntegrity, _repairPrice);
+            FocusedRepair = null;
+        }
 
         private void DrawBagGear(float width,float height)
         {
@@ -65,12 +115,16 @@ namespace CindarsHope.UI
             {
                 Fill(new Rect(0,0,inside,108+choicesHeight),Edge);
                 Fill(new Rect(1,1,inside-2,106+choicesHeight),new Color32(26,40,32,255));
-                Text(new Rect(12,12,inside-24,29),T("Comparar equipamento","Compare equipment"),16,Amber,true);
+                string title = AtSmith() ? T("R · Selecionar reparo", "R · Select repair") : T("Comparar equipamento","Compare equipment");
+                if (FocusedRepair != null)
+                    title = ResolveDisplayName(ItemInstanceIdUtility.GetItemId(FocusedRepair)) + " · " + _repairPrice +
+                        T(" moedas · Enter para reparar", " coins · Enter to repair");
+                Text(new Rect(12,8,inside-24,36),title,FocusedRepair == null ? 16 : 13,Amber,true);
                 var select=new Rect(12,46,inside-24,44);
                 VaalaraChrome.DrawButton(select);
                 Text(new Rect(select.x+12,select.y,select.width-48,select.height),T("Escolher uma troca…","Choose a swap…"),14,Ink,true);
                 Text(new Rect(select.xMax-24,select.y,20,select.height),"▾",14,Ink);
-                if(GUI.Button(select,GUIContent.none,GUIStyle.none))_gearChoicesOpen=!_gearChoicesOpen;
+                if(GUI.Button(select,GUIContent.none,GUIStyle.none)){FocusedRepair=null;_gearChoicesOpen=!_gearChoicesOpen;}
                 float y=95;
                 if(_gearChoicesOpen)
                     foreach(var choice in _gearChoices)
@@ -115,7 +169,10 @@ namespace CindarsHope.UI
                     Text(new Rect(12,y,inside*.60f,30),ResolveDisplayName(item.Id)+" · "+durability.CurrentDurability+"/"+durability.MaxDurability,15,Ink,true);
                     Text(new Rect(12,y+27,inside*.60f,22),atSmith?cost+T(" moedas"," coins"):T("Visite o balcão da ferraria.","Visit the smith’s counter."),13,Muted);
                     if(Button(new Rect(inside*.63f,y+2,inside*.37f-12,43),T("Reparar","Repair"),atSmith && wallet!=null && wallet.CurrentGold>=cost))
+                    {
+                        FocusedRepair = null;
                         CommitSmithRepair(wallet,id,item.BaseValue,durability.CurrentDurability,cost);
+                    }
                     y+=62;
                 }
                 var notes=new Rect(0,y,inside,43);
@@ -130,7 +187,10 @@ namespace CindarsHope.UI
         private static bool AtSmith()
         {
             var player=PlayerController.ActiveInstance;
-            var merchant=player!=null?player.GetComponent<CindarsHope.Interaction.InteractionSystem>()?.GetCurrentInteractable() as NpcShopController:null;
+            var focus = player?.GetComponent<CindarsHope.Interaction.InteractionSystem>()?.GetCurrentInteractable();
+            var merchant = focus is SceneManagement.PrototypeTownCounter counter
+                ? NPC.Schedule.NpcScheduleService.Instance?.PresentedMerchant(counter.MerchantId)
+                : focus as NpcShopController;
             var npc=merchant?.NpcData?.NpcId;
             return (npc=="npc_brumdar" || npc=="npc_shop_weapons_armor") &&
                 CindarsHope.NPC.Schedule.NpcScheduleService.Instance?.IsAvailable(npc)==true;

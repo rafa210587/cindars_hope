@@ -1,0 +1,111 @@
+Unity 6000.5.7f1 PlayMode -force-d3d11 | templo2
+CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.MeetCorvus Failed
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=atlas target=WalkTo_bed
+GameLab controls=sleep day=1 pos=(7.93, 10.27, 0.00) modal=None hook=False
+GameLab controls=atlas target=WalkTo_bed
+PlayerConditionService: TimeManager ausente — day transition nao executada. Cena: qualquer | GameObject: PlayerConditionService | campo: _timeManager.
+GameLab controls=sleep day=1 pos=(7.13, 11.07, 0.00) modal=None hook=False
+GameLab controls=atlas target=WalkTo_bed
+PlayerConditionService: TimeManager ausente — day transition nao executada. Cena: qualquer | GameObject: PlayerConditionService | campo: _timeManager.
+GameLab controls=sleep day=1 pos=(7.13, 11.07, 0.00) modal=None hook=False
+GameLab controls=atlas target=WalkTo_bed
+PlayerConditionService: TimeManager ausente — day transition nao executada. Cena: qualquer | GameObject: PlayerConditionService | campo: _timeManager.
+GameLab controls=sleep day=1 pos=(7.13, 11.07, 0.00) modal=None hook=False
+Expected: 2
+  But was:  1
+
+Unity 6000.5.7f1 PlayMode -force-d3d11 | templo4
+CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.MeetCorvus Passed
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=atlas target=WalkTo_bed
+GameLab controls=sleep day=1 pos=(8.00, 10.20, 0.00) modal=None hook=False
+GameLab controls=atlas target=WalkTo_bed
+GameLab controls=sleep day=1 pos=(7.20, 11.00, 0.00) modal=None hook=False
+GameLab controls=atlas target=WalkTo_bed
+Day advanced to 2.
+GameLab controls=sleep day=2 pos=(7.20, 11.00, 0.00) modal=None hook=True
+GameLab controls=atlas target=RoadRoute
+GameLab controls=walk pos=(1.14, -22.99) door=(-28.80, 24.26, 0.00)
+GameLab controls=walk pos=(-0.04, -5.09) door=(-28.80, 24.26, 0.00)
+GameLab controls=walk pos=(-15.20, 2.43) door=(-28.80, 24.26, 0.00)
+GameLab controls=walk pos=(-19.14, 19.96) door=(-28.80, 24.26, 0.00)
+GameLab controls=walk pos=(-27.52, 23.14) door=(-28.80, 24.26, 0.00)
+GameLab controls=schedule hour=7 closed=True
+GameLab controls=atlas target=WalkTo_NPC_Corvus_Temple
+GameLab controls=talk hour=9 pos=(4114.00, 4105.60, 0.00) failure=
+GameLab controls=temple talked=True quest=5 modal=Dialogue
+GameLab audio=restored volume=1
+
+Unity 6000.5.7f1 PlayMode -force-d3d11 | controles5
+CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend Passed
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=attempt life=1 target=2
+GameLab mochila mão=item_weapon_sword_iron->item_weapon_sword_iron ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=atlas target=CaveRoute
+GameLab controls=floor depth=1 seed=run_20261221015620220_initial_b7cfa63141a443c1baad616dea5cd38e hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=kill id=enemy_stone_rat hp=88 floor=1
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=kill id=enemy_cave_mite hp=85 floor=1
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=kill id=enemy_cave_mite hp=48 floor=1
+GameLab controls=kill id=enemy_cracked_bone hp=48 floor=1
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=kill id=enemy_stone_rat hp=36 floor=1
+GameLab controls=kill id=enemy_goblin_grashnaar_scavenger hp=36 floor=1
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=floor depth=2 seed=run_20261221015620220_initial_b7cfa63141a443c1baad616dea5cd38e hp=36 distance=63,55 attacks=16 kills=6
+GameLab controls=stop floor=2 kills=6 attacks=16 keys=20 hp=36 distance=63,55 modal=None pos=(-20.00, -20.00, 0.00) failure=
+
+Unity 6000.5.7f1 PlayMode -force-d3d11 | cavernaSom
+CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend Failed
+GameLab audio=muted volume=0
+GameLab controls=new scene=FarmScene modal=None
+GameLab controls=attempt life=1 target=2
+GameLab mochila mão=item_weapon_sword_iron->item_weapon_sword_iron ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=atlas target=CaveRoute
+GameLab controls=floor depth=1 seed=run_20261221020009436_initial_8d89c3946ff0445ca0c4e0cfc44b9be3 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=kill id=enemy_cave_mite hp=94 floor=1
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=1 attacks=20 distance=26,51
+GameLab controls=attempt life=2 target=2
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=atlas target=CaveRoute
+GameLab controls=floor depth=1 seed=run_20261221020009436_initial_8d89c3946ff0445ca0c4e0cfc44b9be3 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=atlas target=WalkTo_corpse
+[DeathSystemBootstrap] Corpse 88094ad6e7db40ac915e59edde2b9132 fully recovered
+GameLab controls=recovered floor=1 hp=100
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=0 attacks=14 distance=30,35
+GameLab controls=attempt life=3 target=2
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=atlas target=CaveRoute
+GameLab controls=floor depth=1 seed=run_20261221020009436_initial_8d89c3946ff0445ca0c4e0cfc44b9be3 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=atlas target=WalkTo_corpse
+[DeathSystemBootstrap] Corpse f8bd5835bf624fd5b9cfdb280b918467 fully recovered
+GameLab controls=recovered floor=1 hp=100
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=atlas target=WalkTo_descent
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=0 attacks=17 distance=29,13
+GameLab audio=restored volume=1
+Três derrotas antes do andar 2
+
+Unity 6000.5.7f1 PlayMode -force-d3d11 | hibridoSom
+CindarsHope.Tests.PlayMode.Composition.VaalaraGameLabPlayModeTests.FarmAgentWalksFromSpawnAndOpensShippingManifest Passed
+CindarsHope.Tests.PlayMode.Composition.VaalaraGameLabPlayModeTests.CampaignAgent Passed
+GameLab audio=muted volume=0
+GameLab audio=restored volume=1
+GameLab audio=muted volume=0
+GameLab end=ending_protect reload=verified
+GameLab audio=restored volume=1

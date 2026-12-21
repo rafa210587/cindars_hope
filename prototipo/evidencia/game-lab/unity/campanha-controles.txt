@@ -1,0 +1,251 @@
+Vaalara Game Lab | Unity 6000.5.7f1 | partidas independentes em 20/12/2026 (BRT)
+Usar o comando PowerShell de prototipo/testes/SIMULACOES.md, seção Jogadores pelos controles na Unity, com o filtro e a plataforma de cada bloco.
+Variáveis de cenário apenas quando indicadas. Os mundos são gerados pelo jogo. O identificador da jornada não fixa a geração.
+Cada bloco resume o XML e linhas selecionadas do log. As revisões durante a investigação diferem entre tentativas.
+
+[corvus1] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.MeetCorvus
+Dormir, entregar a primeira missão a Corvus e aceitar a seguinte.
+Passed | passed=1 failed=0 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=journal completed=mq_act1_00 active=mq_act1_01_fonte_adormecida
+GameLab audio=restored volume=1
+
+[espada2] PlayMode CindarsHope.Tests.PlayMode.Composition.CampaignEntryParityPlayModeTests.NewCampaign_ReceivesVaalaraEquipmentAndRetainsSpentStacksAfterLoad
+Recarregar a espada única da campanha e preservar os itens consumidos.
+Passed | passed=1 failed=0 skipped=0
+
+[morte1] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.RecoverSword
+Morrer, renascer, recolher e equipar a mesma espada uma única vez.
+Passed | passed=1 failed=0 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=recovered sword=item_weapon_sword_iron#inventory-1 quantity=1 hp=100
+GameLab audio=restored volume=1
+
+[morador1] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.MeetOutdoorResident
+Alcançar Maelor em seu horário na cidade.
+Passed | passed=1 failed=0 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=resident npc=npc_maelor hour=8 available=True
+GameLab controls=resident npc=npc_maelor hour=8 talked=True
+GameLab audio=restored volume=1
+
+[mina1] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.MineAndReturn
+Minerar e retornar à fazenda com mais pedra.
+Passed | passed=1 failed=0 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=returned stones=1 initial=0
+GameLab audio=restored volume=1
+
+[recarga2] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.ReloadNewCampaign
+Salvar e carregar pelo menu de pausa.
+Passed | passed=1 failed=0 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=reload save=True load=True
+GameLab audio=restored volume=1
+
+[cura2] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend
+VAALARA_LAB_FLOOR=5. Chegar vivo ao andar 5 após vencer inimigos.
+Failed(Child) | passed=0 failed=1 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=prepared spell=spell_minor_heal
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221023421366_initial_65b015cc79d542ebb4eeafc7dccd4110 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=2 attacks=16 distance=37,12
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221023421366_initial_65b015cc79d542ebb4eeafc7dccd4110 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=recovered floor=1 hp=100
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=cast spell=spell_minor_heal hp=71->68
+GameLab controls=cast spell=spell_minor_heal hp=65->95
+GameLab controls=floor depth=2 seed=run_20261221023421366_initial_65b015cc79d542ebb4eeafc7dccd4110 hp=92 distance=63,37 attacks=11 kills=4
+GameLab controls=cast spell=spell_minor_heal hp=74->74
+GameLab controls=cast spell=spell_minor_heal hp=74->100
+GameLab controls=floor depth=3 seed=run_20261221023421366_initial_65b015cc79d542ebb4eeafc7dccd4110 hp=100 distance=137,66 attacks=22 kills=5
+GameLab controls=cast spell=spell_minor_heal hp=64->61
+GameLab controls=cast spell=spell_minor_heal hp=61->91
+GameLab controls=floor depth=4 seed=run_20261221023421366_initial_65b015cc79d542ebb4eeafc7dccd4110 hp=91 distance=208,31 attacks=33 kills=6
+GameLab controls=cast spell=spell_minor_heal hp=69->66
+GameLab controls=cast spell=spell_minor_heal hp=36->33
+GameLab controls=cast spell=spell_minor_heal hp=6->6
+GameLab controls=cast spell=spell_minor_heal hp=6->36
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=4 kills=9 attacks=63 distance=249,23
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=4 seed=run_20261221023421366_initial_65b015cc79d542ebb4eeafc7dccd4110 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=4 kills=0 attacks=17 distance=65,71
+GameLab audio=restored volume=1
+Três derrotas antes do andar 5
+
+[historia6] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FollowMainStory
+VAALARA_LAB_STORY=1. Entregar 21 missões, resolver a Fonte e recarregar.
+Failed(Child) | passed=0 failed=1 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=delivered quest=mq_act1_00
+GameLab controls=accepted quest=mq_act1_01_fonte_adormecida
+GameLab controls=delivered quest=mq_act1_01_fonte_adormecida
+GameLab controls=accepted quest=mq_act1_02_registros_perdidos
+GameLab controls=buy shop=shop_thalindra item=item_material_stone bought=5 bag=5 gold=95
+GameLab controls=resident npc=npc_maelor hour=11 available=True
+GameLab controls=resident npc=npc_maelor hour=12 talked=True
+GameLab controls=delivered quest=mq_act1_02_registros_perdidos
+GameLab controls=resident npc=npc_maelor hour=13 available=True
+GameLab controls=resident npc=npc_maelor hour=14 talked=True
+GameLab controls=accepted quest=mq_act1_03_eco_da_agua
+GameLab controls=prepared spell=spell_minor_heal
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221024252334_initial_0b67de46a0b745d386ccc475d8d24656 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=cast spell=spell_minor_heal hp=75->63
+GameLab controls=cast spell=spell_minor_heal hp=45->45
+GameLab controls=cast spell=spell_minor_heal hp=45->75
+GameLab controls=floor depth=2 seed=run_20261221024252334_initial_0b67de46a0b745d386ccc475d8d24656 hp=75 distance=68,68 attacks=14 kills=4
+GameLab controls=cast spell=spell_minor_heal hp=72->100
+GameLab controls=cast spell=spell_minor_heal hp=61->61
+GameLab controls=cast spell=spell_minor_heal hp=61->91
+GameLab controls=cast spell=spell_minor_heal hp=24->24
+GameLab controls=cast spell=spell_minor_heal hp=5->0
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=2 kills=12 attacks=46 distance=130,94
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=2 seed=run_20261221024252334_initial_0b67de46a0b745d386ccc475d8d24656 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=2 kills=0 attacks=16 distance=44,25
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=2 seed=run_20261221024252334_initial_0b67de46a0b745d386ccc475d8d24656 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=recovered floor=2 hp=97
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=2 kills=0 attacks=19 distance=40,55
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=2 seed=run_20261221024252334_initial_0b67de46a0b745d386ccc475d8d24656 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=2 kills=0 attacks=20 distance=43,80
+GameLab audio=restored volume=1
+Expedição interrompida após três tentativas sem avançar em mq_act1_03_eco_da_agua
+
+[endgate1] EditMode -disable-audio CindarsHope.Tests.EditMode.MainProgression
+EditMode complementar. Verificar as regras de progressão existentes.
+Passed | passed=80 failed=0 skipped=0
+
+[historia7] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FollowMainStory
+VAALARA_LAB_STORY=1. Repetir a campanha com esquiva e reposição diária.
+Failed(Child) | passed=0 failed=1 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=delivered quest=mq_act1_00
+GameLab controls=accepted quest=mq_act1_01_fonte_adormecida
+GameLab controls=delivered quest=mq_act1_01_fonte_adormecida
+GameLab controls=accepted quest=mq_act1_02_registros_perdidos
+GameLab controls=buy shop=shop_thalindra item=item_material_stone bought=5 bag=5 gold=95
+GameLab controls=resident npc=npc_maelor hour=11 available=True
+GameLab controls=resident npc=npc_maelor hour=12 talked=True
+GameLab controls=delivered quest=mq_act1_02_registros_perdidos
+GameLab controls=resident npc=npc_maelor hour=13 available=True
+GameLab controls=resident npc=npc_maelor hour=14 talked=True
+GameLab controls=accepted quest=mq_act1_03_eco_da_agua
+GameLab controls=prepared spell=spell_minor_heal
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221024834944_initial_a278e24c0357448db365c933d16fdf82 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=dodgeInput stamina=100 recovery=False
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=2 attacks=19 distance=16,76
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221024834944_initial_a278e24c0357448db365c933d16fdf82 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=dodgeInput stamina=100 recovery=True
+GameLab controls=recovered floor=1 hp=68
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=cast spell=spell_minor_heal hp=9->0
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=3 attacks=17 distance=16,62
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221024834944_initial_a278e24c0357448db365c933d16fdf82 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=recovered floor=1 hp=100
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=1 attacks=13 distance=13,65
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221024834944_initial_a278e24c0357448db365c933d16fdf82 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=dodgeInput stamina=100 recovery=True
+GameLab controls=recovered floor=1 hp=7
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=0 attacks=16 distance=12,14
+GameLab audio=restored volume=1
+Expedição interrompida após três tentativas sem avançar em mq_act1_03_eco_da_agua
+
+[recuo1] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend
+VAALARA_LAB_FLOOR=5. Recuar entre ataques e alcançar o andar 5 com vida.
+Failed(Child) | passed=0 failed=1 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=prepared spell=spell_minor_heal
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221025045918_initial_8a98eea9d32d460891f89a11d6f10246 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=5 attacks=18 distance=54,53
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221025045918_initial_8a98eea9d32d460891f89a11d6f10246 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=recovered floor=1 hp=93
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=2 seed=run_20261221025045918_initial_8a98eea9d32d460891f89a11d6f10246 hp=87 distance=78,97 attacks=0 kills=0
+GameLab controls=floor depth=3 seed=run_20261221025045918_initial_8a98eea9d32d460891f89a11d6f10246 hp=79 distance=143,79 attacks=4 kills=1
+GameLab controls=cast spell=spell_minor_heal hp=74->71
+GameLab controls=cast spell=spell_minor_heal hp=68->68
+GameLab controls=cast spell=spell_minor_heal hp=68->98
+GameLab controls=cast spell=spell_minor_heal hp=75->75
+GameLab controls=cast spell=spell_minor_heal hp=11->8
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=3 kills=5 attacks=24 distance=191,14
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=3 seed=run_20261221025045918_initial_8a98eea9d32d460891f89a11d6f10246 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=dodgeInput stamina=100 recovery=True
+GameLab controls=cast spell=spell_minor_heal hp=22->22
+GameLab controls=recovered floor=3 hp=22
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=cast spell=spell_minor_heal hp=22->52
+GameLab controls=cast spell=spell_minor_heal hp=52->82
+GameLab controls=floor depth=4 seed=run_20261221025045918_initial_8a98eea9d32d460891f89a11d6f10246 hp=82 distance=67,72 attacks=22 kills=0
+GameLab controls=cast spell=spell_minor_heal hp=65->48
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=4 kills=1 attacks=28 distance=78,53
+GameLab audio=restored volume=1
+Três derrotas antes do andar 5
+
+[hibridoFinal] PlayMode CindarsHope.Tests.PlayMode.Composition.VaalaraGameLabPlayModeTests
+Regressão híbrida e remessas. Concluir com serviços internos e validar a recarga. Excluída da contagem pelos controles.
+Passed | passed=2 failed=0 skipped=0
+GameLab audio=muted volume=0
+GameLab audio=restored volume=1
+GameLab audio=muted volume=0
+GameLab campaign=domain quests=21 depth=101 kills=329 attacks=34721 retreats=8447 recoveries=1991 tiles=9475
+GameLab end=ending_protect reload=verified
+GameLab audio=restored volume=1
+
+[recuo3] PlayMode CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.FightAndDescend
+VAALARA_LAB_FLOOR=5. Interromper a marcha antes de curar e chegar ao quinto andar.
+Failed(Child) | passed=0 failed=1 skipped=0
+GameLab audio=muted volume=0
+GameLab controls=prepared spell=spell_minor_heal
+GameLab mochila mão=item_weapon_sword_iron#inventory-1->item_weapon_sword_iron#inventory-1 ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221025620653_initial_4e6d90abbdca4ef185d01bcf2c171562 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=cast spell=spell_minor_heal hp=49->49
+GameLab controls=cast spell=spell_minor_heal hp=49->49
+GameLab controls=cast spell=spell_minor_heal hp=43->40
+GameLab controls=cast spell=spell_minor_heal hp=40->37
+GameLab controls=cast spell=spell_minor_heal hp=7->4
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=8 attacks=27 distance=46,59
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221025620653_initial_4e6d90abbdca4ef185d01bcf2c171562 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=dodgeInput stamina=100 recovery=True
+GameLab controls=dodgeInput stamina=50 recovery=True
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=0 attacks=20 distance=7,55
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=floor depth=1 seed=run_20261221025620653_initial_4e6d90abbdca4ef185d01bcf2c171562 hp=100 distance=0,00 attacks=0 kills=0
+GameLab controls=recovered floor=1 hp=100
+GameLab mochila mão=-> ferramenta=item_tool_pickaxe_basic alimento=-1
+GameLab controls=respawn hp=100 scene=FarmScene
+GameLab controls=defeat floor=1 kills=0 attacks=21 distance=11,03
+GameLab audio=restored volume=1
+Três derrotas antes do andar 5

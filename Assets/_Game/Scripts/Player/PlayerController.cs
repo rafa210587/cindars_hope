@@ -300,7 +300,7 @@ namespace CindarsHope.Player
 #endif
         }
 
-        private static Vector2 ReadKeyboardMoveInput(IPlayerKeyReader keyReader)
+        internal static Vector2 ReadKeyboardMoveInput(IPlayerKeyReader keyReader)
         {
             var x = 0f;
             var y = 0f;

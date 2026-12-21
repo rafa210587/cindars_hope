@@ -1,5 +1,9 @@
 # Cindar's Hope - Implementation Status
 
+## Vaalara Game Lab · etapa 1 encerrada
+
+Infraestrutura em uso conforme a [rotina de validação](../prototipo/testes/SIMULACOES.md#rotina-de-validação). [Evidência na Unity](../prototipo/evidencia/game-lab/unity/academia/mundos.txt) com vitórias isoladas em três mundos e nenhuma vitória em 37 percursos desde a fazenda. [Autonomia pelos controles](../.specs/a_implementar/spec_game_lab_controles_v1.md) pausada, sem promoção. Sem alteração de balanceamento.
+
 ## Fazenda keyart v4 — 2026-09-10
 
 IN_PROGRESS, promoção NO: o aceite visual anterior foi reaberto pelo humano. Stage12 integra porta animada,

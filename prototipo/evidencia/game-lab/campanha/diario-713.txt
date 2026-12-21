@@ -1,0 +1,265 @@
+62 · 1 · Cultivo e remessas · 61 dias · saldo 3626
+62 · 1 · residents:choose:npc_dagna · Dagna Rocha-Morna
+62 · 1 · residents:talk · Opa! Cuidado com o carrinho, ele desce sozinho às vezes.
+62 · 1 · enter:House_Temple · Você entrou em Templo de Kanthor.
+62 · 1 · residents:talk · Trouxe a carta? A água dorme sob sua fazenda. Esqueci um verso da Litania do Primeiro Retorno… Procure Thalindra no Arquivo.
+62 · 1 · quests:finish:mq_act1_00 · Cartas de Cindar’s Hope concluída · 0 ouro. Próximo capítulo · A Fonte Adormecida.
+62 · 1 · enter:House_Archive · Você entrou em Arquivo de Thalindra.
+62 · 1 · residents:talk · Não encoste! São os diários da fundação. Preciso de cinco pedras pra escorar a estante. E pergunte ao Maelor pelo canto da água.
+62 · 1 · quests:finish:mq_act1_01_fonte_adormecida · A Fonte Adormecida concluída · 0 ouro. Próximo capítulo · Registros Perdidos.
+62 · 1 · enter:House_Archive · Você entrou em Arquivo de Thalindra.
+62 · 1 · market:buy:item_material_stone · Compra concluída · Pedra.
+62 · 1 · market:buy:item_material_stone · Compra concluída · Pedra.
+62 · 1 · market:buy:item_material_stone · Compra concluída · Pedra.
+62 · 1 · market:buy:item_material_stone · Compra concluída · Pedra.
+62 · 1 · market:buy:item_material_stone · Compra concluída · Pedra.
+62 · 1 · residents:choose:npc_maelor · Maelor Cinza
+62 · 1 · residents:talk · No quinto andar da caverna, encosta o ouvido na pedra. É a água da sua fazenda. Depois conta as luas no céu e na Fonte.
+62 · 1 · quests:finish:mq_act1_02_registros_perdidos · Registros Perdidos concluída · 40 ouro. Próximo capítulo · O Eco da Água.
+63 · 1 · Espada de aço adquirida.
+63 · 1 · Espada de aço na mão principal.
+63 · 1 · Guarda solar equipado.
+67 · 1 · av:mine:1-1-n1 · Veio de Cobre · falta 1 golpe.
+67 · 1 · av:mine:1-1-n1 · Veio extraído · Minério de cobre
+67 · 1 · av:mine:1-1-n2 · Veio de Cobre · falta 1 golpe.
+67 · 1 · av:mine:1-1-n2 · Veio extraído · Minério de cobre
+70 · 2 · av:discover:3:mine · Carrinho de mineração · 2 minérios de ferro
+71 · 4 · av:discover:3:mine · Veio precioso · 3 minérios · 8 de vigor
+71 · 4 · av:discover:4:pick · Cristal de mana · Extrair cristal arcano
+71 · 5 · residents:choose:npc_dagna · Dagna Rocha-Morna
+71 · 5 · residents:talk · Cara nova na cidade! Toda casa daqui tem um pedaço da minha pedreira. A sua também vai ter. Bem-vindo ao alicerce!
+71 · 5 · quests:finish:mq_act1_03_eco_da_agua · O Eco da Água concluída · 60 ouro. Próximo capítulo · O Guardião da Água.
+71 · 5 · av:pick · Picareta grau 2.
+71 · 5 · av:pick · Picareta grau 3.
+76 · 10 · Vitória enemy_cave_mite_queen
+76 · 10 · residents:talk · Cara nova na cidade! Toda casa daqui tem um pedaço da minha pedreira. A sua também vai ter. Bem-vindo ao alicerce!
+76 · 10 · quests:finish:mq_act1_04_guardiao_da_agua · O Guardião da Água concluída · 80 ouro. Próximo capítulo · O Fragmento da Água.
+76 · 10 · enter:House_Temple · Você entrou em Templo de Kanthor.
+76 · 10 · residents:talk · Seu tio pediu umas semanas de sossego na estrada da serra. Se precisar de algo, o templo escuta.
+81 · 15 · Recuo enemy_meteor_ooze_king 276 -> 100 PV 36 vigor 0
+82 · 15 · Recuo enemy_meteor_ooze_king 100 -> 13 PV 29 vigor 0.613299489640562
+83 · 15 · Vitória enemy_meteor_ooze_king
+83 · 15 · residents:choose:npc_dagna · Dagna Rocha-Morna
+83 · 15 · residents:talk · Cara nova na cidade! Toda casa daqui tem um pedaço da minha pedreira. A sua também vai ter. Bem-vindo ao alicerce!
+85 · 17 · av:discover:4:pick · Cristal de mana · Extrair cristal arcano
+87 · 18 · Recuo enemy_mycelial_warden 75 -> 23 PV 44 vigor 0.613299489640562
+88 · 19 · residents:talk · Cara nova na cidade! Toda casa daqui tem um pedaço da minha pedreira. A sua também vai ter. Bem-vindo ao alicerce!
+91 · 20 · Vitória enemy_fungal_patriarch
+91 · 20 · Fragmento da Água integrado · +1 ponto de habilidade.
+91 · 20 · residents:talk · Cara nova na cidade! Toda casa daqui tem um pedaço da minha pedreira. A sua também vai ter. Bem-vindo ao alicerce!
+91 · 20 · quests:finish:mq_act1_05_fragmento_da_agua · O Fragmento da Água concluída · 150 ouro. Próximo capítulo · Registros de Prata.
+91 · 20 · enter:House_Archive · Você entrou em Arquivo de Thalindra.
+91 · 20 · residents:talk · Rosto novo. Esta cidade foi fundada ao redor da Fonte por gente que fugia de algo. Você chega no meio dessa história — talvez para terminá-la.
+99 · 25 · residents:choose:npc_dagna · Dagna Rocha-Morna
+99 · 25 · residents:talk · Cara nova na cidade! Toda casa daqui tem um pedaço da minha pedreira. A sua também vai ter. Bem-vindo ao alicerce!
+102 · 26 · av:discover:4:mine · Veio precioso · 3 minérios · 8 de vigor
+102 · 27 · av:mine:1-27-n1 · Veio de Prata · faltam 2 golpes.
+102 · 27 · av:mine:1-27-n1 · Veio de Prata · falta 1 golpe.
+102 · 27 · av:mine:1-27-n1 · Veio extraído · Minério de prata
+102 · 27 · av:dodge · Esquiva.
+111 · 30 · Vitória enemy_rimelock_colossus
+111 · 30 · residents:talk · Cara nova na cidade! Toda casa daqui tem um pedaço da minha pedreira. A sua também vai ter. Bem-vindo ao alicerce!
+111 · 30 · quests:finish:mq_act2_01_records_of_silver · Registros de Prata concluída · 90 ouro. Próximo capítulo · O Visitante Velado.
+111 · 25 · Andar 25 · Floresta Subterrânea
+111 · 25 · A conversa ficou registrada.
+111 · 30 · Andar 30 · Caverna de Gelo
+111 · 30 · quests:finish:mq_act2_02_the_veiled_visitor · O Visitante Velado concluída · 100 ouro. Próximo capítulo · A Canção Embaixo.
+111 · 30 · residents:choose:npc_liora · Liora Canta-Rio
+111 · 30 · residents:talk · Acordo com música na cabeça faz anos. Hoje perguntei à Savra quanto tempo eu dormi de verdade.
+111 · 30 · av:pick · Picareta grau 4.
+113 · 32 · av:discover:2:pick · Cristal de mana · Extrair cristal arcano
+115 · 33 · Recuo enemy_cultist_zealot 106 -> 34 PV 44 vigor 0
+118 · 34 · Recuo enemy_cultist_zealot 109 -> 64 PV 49 vigor 0
+120 · 35 · residents:choose:npc_dagna · Dagna Rocha-Morna
+120 · 35 · residents:talk · Depois daquilo, achei tijolo ANTIGO escavando fundação. Mais antigo que a cidade. Quem cavou aqui antes de nós? E por quê?
+123 · 36 · av:dodge · Esquiva.
+125 · 37 · av:dodge · Esquiva.
+130 · 40 · Recuo enemy_cold_cult_acolyte 97 -> 17 PV 51 vigor 5.960669039980947
+132 · 40 · Vitória enemy_glacier_maw
+132 · 40 · residents:talk · Depois daquilo, achei tijolo ANTIGO escavando fundação. Mais antigo que a cidade. Quem cavou aqui antes de nós? E por quê?
+132 · 40 · quests:finish:mq_act2_03_song_below · A Canção Embaixo concluída · 120 ouro. Próximo capítulo · O Portao de Gelo.
+132 · 40 · quests:finish:mq_act2_04_gate_of_frost · O Portao de Gelo concluída · 160 ouro. Próximo capítulo · O Fragmento da Memória.
+132 · 40 · enter:House_Temple · Você entrou em Templo de Kanthor.
+132 · 40 · residents:talk · Perdi a ordem das palavras da Litania. Toca o sino enquanto eu canto a parte que voltou?
+147 · 48 · Recuo enemy_orc_kaand_berserker 154 -> 60 PV 50 vigor 1.2621848298626142
+148 · 48 · Recuo enemy_orc_kaand_ashcaller 154 -> 100 PV 55 vigor 0
+158 · 50 · Recuo enemy_cindershard_wyrm 885 -> 376 PV 26 vigor 0.6374034054792836
+159 · 50 · Vitória enemy_cindershard_wyrm
+159 · 50 · Fragmento da Memória integrado · +1 ponto de habilidade.
+159 · 50 · quests:finish:mq_act2_05_fragment_of_memory · O Fragmento da Memória concluída · 220 ouro. Próximo capítulo · O Livro-Razao da Pedra Negra.
+159 · 50 · enter:House_Archive · Você entrou em Arquivo de Thalindra.
+159 · 50 · residents:talk · Rosto novo. Esta cidade foi fundada ao redor da Fonte por gente que fugia de algo. Você chega no meio dessa história — talvez para terminá-la.
+159 · 50 · enter:House_Archive · Você entrou em Arquivo de Thalindra.
+159 · 50 · interior:page · Página recuperada.
+159 · 50 · enter:House_Registry · Você entrou em Cartório.
+159 · 50 · interior:page · Página recuperada.
+159 · 50 · enter:House_MarketHall · Você entrou em Mercado coberto.
+159 · 50 · interior:page · Página recuperada.
+159 · 50 · quests:finish:mq_act3_01_blackstone_ledger · O Livro-Razao da Pedra Negra concluída · 180 ouro. Próximo capítulo · A Misericordia do Servo.
+166 · 54 · Recuo enemy_orc_kaand_berserker 214 -> 105 PV 62 vigor 0.6374034054792836
+171 · 56 · Recuo enemy_gnome_gem_madcap 178 -> 37 PV 19 vigor 0
+172 · 56 · Recuo enemy_gnomorin_rune_tinker 223 -> 63 PV 40 vigor 0.6374034054792836
+179 · 58 · Recuo enemy_clockwork_guard 185 -> 110 PV 55 vigor 18.457191337389347
+181 · 58 · Recuo enemy_mirror_adept 138 -> 9 PV 61 vigor 0
+184 · 60 · Recuo enemy_sealed_knight 146 -> 82 PV 61 vigor 0
+185 · 60 · Recuo enemy_oathless_shade 189 -> 100 PV 61 vigor 0.6422231639761833
+186 · 60 · Recuo enemy_gravedelver_runepriest 153 -> 112 PV 60 vigor 1.2814807643030455
+188 · 60 · Vitória enemy_gravedelver_artificer_lord
+195 · 62 · Recuo enemy_puzzle_golem 198 -> 88 PV 56 vigor 0.6422231639761833
+197 · 64 · Recuo enemy_gnome_gem_madcap 197 -> 134 PV 66 vigor 0
+198 · 64 · Recuo enemy_gnomorin_rune_tinker 197 -> 138 PV 50 vigor 1.2814807643030455
+199 · 64 · Recuo enemy_gnomorin_rune_tinker 247 -> 172 PV 59 vigor 0.6422231639761833
+200 · 64 · Recuo enemy_gnomorin_rune_tinker 143 -> 74 PV 65 vigor 0
+206 · 65 · Recuo enemy_gnomorin_rune_tinker 201 -> 138 PV 46 vigor 0
+207 · 65 · Recuo enemy_gnomorin_rune_tinker 138 -> 154 PV 63 vigor 1.2814807643030455
+208 · 66 · Recuo enemy_puzzle_golem 208 -> 183 PV 59 vigor 0.6422231639761833
+213 · 68 · Recuo enemy_gnome_gem_madcap 209 -> 164 PV 64 vigor 0
+214 · 68 · Recuo enemy_gnome_gem_madcap 157 -> 53 PV 33 vigor 0
+215 · 68 · Recuo enemy_gnomorin_rune_tinker 209 -> 16 PV 68 vigor 0
+216 · 68 · Recuo enemy_gnomorin_rune_tinker 262 -> 193 PV 63 vigor 17.992459636592805
+217 · 68 · Recuo enemy_gnomorin_rune_tinker 193 -> 40 PV 59 vigor 0
+218 · 68 · Recuo enemy_gnomorin_rune_tinker 262 -> 202 PV 67 vigor 0
+219 · 69 · Recuo enemy_undead_lich_acolyte 611 -> 45 PV 71 vigor 0
+220 · 69 · Recuo enemy_rune_shard 165 -> 48 PV 61 vigor 0
+221 · 69 · Recuo enemy_rune_shard 212 -> 149 PV 60 vigor 1.2911269050672955
+222 · 69 · Recuo enemy_puzzle_golem 218 -> 24 PV 70 vigor 0
+225 · 70 · Recuo enemy_gnome_gem_madcap 215 -> 89 PV 139 vigor 10.755145281914512
+229 · 70 · Recuo enemy_draconic_guardian 1271 -> 378 PV 139 vigor 18.119601445147733
+230 · 70 · Vitória enemy_draconic_guardian
+232 · 73 · O servo voltou para a cidade.
+233 · 73 · O servo voltou para a cidade.
+233 · 73 · O servo voltou para a cidade.
+235 · 73 · Recuo enemy_drow_shadowblade 283 -> 45 PV 59 vigor 0.6470426221026752
+236 · 73 · Recuo enemy_drow_shadowblade 226 -> 51 PV 71 vigor 21.518682912063355
+237 · 73 · Recuo enemy_drow_shadowblade 179 -> 76 PV 74 vigor 0.6470426221026752
+241 · 74 · Recuo enemy_ninrorin_echo_shade 229 -> 88 PV 74 vigor 0
+243 · 74 · quests:finish:mq_act3_02_thrall_mercy · A Misericordia do Servo concluída · 210 ouro. Próximo capítulo · O Sacerdote Silencioso.
+243 · 74 · enter:House_Temple · Você entrou em Templo de Kanthor.
+243 · 74 · residents:talk · O templo pede a todo sobrevivente um nome: quem você gostaria de encontrar ao acordar. É para avisar em caso de acidente.
+243 · 74 · residents:verdict:prison · Corvus registrou a decisão.
+243 · 74 · quests:finish:mq_act3_03_the_quiet_priest · O Sacerdote Silencioso concluída · 200 ouro. Próximo capítulo · O Guardião do Silêncio.
+243 · 60 · Andar 60 · Ruínas Antigas
+243 · 60 · A conversa ficou registrada.
+243 · 70 · Andar 70 · Ruínas Antigas
+243 · 71 · Andar 71 · Ruínas Antigas
+243 · 72 · Andar 72 · Ruínas Antigas
+243 · 73 · Andar 73 · Abismo Sombrio
+243 · 74 · Andar 74 · Abismo Sombrio
+243 · 74 · quests:finish:mq_act3_04_warden_of_silence · O Guardião do Silêncio concluída · 230 ouro. Próximo capítulo · O Fragmento da Vida.
+243 · 74 · enter:House_Temple · Você entrou em Templo de Kanthor.
+243 · 74 · residents:talk · O templo pede a todo sobrevivente um nome: quem você gostaria de encontrar ao acordar. É para avisar em caso de acidente.
+243 · 75 · Vitória enemy_meteor_ooze_king
+243 · 75 · Fragmento da Vida integrado · +1 ponto de habilidade.
+243 · 75 · quests:finish:mq_act3_05_fragment_of_life · O Fragmento da Vida concluída · 320 ouro. Próximo capítulo · A Litania Completa.
+243 · 75 · enter:House_Temple · Você entrou em Templo de Kanthor.
+243 · 75 · residents:talk · Nunca mandei polir a lança. Tem dentes de criança na madeira, da noite da enchente.
+243 · 76 · Verso recuperado.
+245 · 76 · Recuo enemy_void_spitter 234 -> 158 PV 72 vigor 0
+246 · 76 · Recuo enemy_drow_shadowblade 236 -> 128 PV 75 vigor 1.3007719106047637
+248 · 77 · Verso recuperado.
+252 · 78 · Verso recuperado.
+253 · 78 · Recuo enemy_shadow_sentinel 242 -> 119 PV 73 vigor 0
+255 · 78 · Recuo enemy_drow_shadow_warden 333 -> 273 PV 58 vigor 0
+256 · 79 · quests:finish:mq_act4_01_litany_complete · A Litania Completa concluída · 280 ouro. Próximo capítulo · O Carcereiro.
+257 · 80 · Recuo enemy_drow_shadow_warden 339 -> 278 PV 202 vigor 2.915732946018903
+263 · 80 · Recuo enemy_abyssal_gatekeeper 1452 -> 984 PV 68 vigor 0.6518617951187735
+264 · 80 · Recuo enemy_abyssal_gatekeeper 984 -> 371 PV 31 vigor 0
+265 · 80 · Vitória enemy_abyssal_gatekeeper
+265 · 81 · Recuo enemy_orc_warlord 829 -> 674 PV 74 vigor 7.766707897608401
+266 · 81 · Recuo enemy_orc_warlord 674 -> 403 PV 80 vigor 0
+267 · 81 · Recuo enemy_drow_shadowblade 249 -> 100 PV 70 vigor 0
+272 · 82 · Recuo enemy_drow_shadowblade 252 -> 86 PV 66 vigor 1.1647176708007159
+273 · 82 · Recuo enemy_drow_shadowblade 252 -> 82 PV 77 vigor 6.305430900344008
+274 · 84 · Recuo enemy_abyssal_void_reaver 259 -> 97 PV 77 vigor 0
+275 · 84 · Recuo enemy_abyssal_riftstalker 323 -> 323 PV 38 vigor 0
+276 · 84 · Recuo enemy_abyssal_riftstalker 172 -> 92 PV 74 vigor 0
+279 · 85 · Recuo enemy_goblin_warchief 829 -> 704 PV 72 vigor 0.6566806972680146
+282 · 85 · Recuo enemy_goblin_grashnaar_scavenger 138 -> 39 PV 79 vigor 0
+283 · 85 · Recuo enemy_drow_shadowblade 259 -> 190 PV 178 vigor 27.63891206503795
+284 · 85 · Recuo enemy_drow_shadowblade 259 -> 88 PV 194 vigor 19.92915894937167
+287 · 86 · Recuo enemy_ninrorin_void_knight 268 -> 125 PV 70 vigor 0
+288 · 86 · Recuo enemy_ninrorin_void_knight 81 -> 62 PV 55 vigor 0
+289 · 86 · Recuo enemy_ninrorin_void_acolyte 267 -> 105 PV 78 vigor 0
+290 · 86 · Recuo enemy_ninrorin_void_acolyte 267 -> 86 PV 72 vigor 0
+291 · 86 · Recuo enemy_ninrorin_void_sentinel 268 -> 136 PV 74 vigor 0
+294 · 88 · Recuo enemy_ninrorin_void_acolyte 207 -> 95 PV 68 vigor 0
+295 · 88 · Recuo enemy_corrupted_draconic_spawn 333 -> 279 PV 83 vigor 16.91029534383644
+300 · 89 · Recuo enemy_void_husk 250 -> 122 PV 77 vigor 0
+301 · 89 · Recuo enemy_corrupted_bone_knight 275 -> 180 PV 44 vigor 0
+302 · 89 · Recuo enemy_corrupted_bone_knight 230 -> 212 PV 69 vigor 0
+303 · 89 · Recuo enemy_corrupted_bone_knight 198 -> 65 PV 81 vigor 1.3104158375813544
+304 · 89 · Recuo enemy_corrupted_lich_shard 265 -> 47 PV 87 vigor 1.3104158375813544
+306 · 90 · Recuo enemy_void_herald 1632 -> 555 PV 78 vigor 0
+307 · 90 · Vitória enemy_void_herald
+309 · 90 · quests:finish:mq_act4_02_the_jailer · O Carcereiro concluída · 360 ouro. Próximo capítulo · Vel-Karaum.
+311 · 92 · Recuo enemy_corrupted_draconic_spawn 285 -> 63 PV 87 vigor 0
+314 · 92 · Recuo enemy_ninrorin_void_knight 240 -> 25 PV 86 vigor 0
+315 · 92 · Recuo enemy_ninrorin_void_knight 266 -> 133 PV 83 vigor 0
+316 · 92 · Recuo enemy_ninrorin_void_acolyte 356 -> 267 PV 86 vigor 0
+317 · 92 · Recuo enemy_ninrorin_void_acolyte 285 -> 111 PV 68 vigor 0
+318 · 93 · Recuo enemy_void_husk 308 -> 229 PV 85 vigor 0
+320 · 93 · Recuo enemy_dread_chorister 294 -> 23 PV 68 vigor 1.3181494952620234
+323 · 93 · Recuo enemy_corrupted_bone_knight 288 -> 218 PV 12 vigor 0
+324 · 93 · Recuo enemy_corrupted_bone_knight 288 -> 157 PV 90 vigor 0
+326 · 94 · Recuo enemy_void_husk 311 -> 71 PV 96 vigor 20.350125312736896
+327 · 94 · Recuo enemy_void_husk 320 -> 256 PV 81 vigor 16.58953369325589
+328 · 94 · Recuo enemy_void_husk 256 -> 207 PV 93 vigor 1.3181494952620234
+329 · 94 · Recuo enemy_void_husk 300 -> 231 PV 94 vigor 0
+330 · 94 · Recuo enemy_dread_chorister 210 -> 216 PV 90 vigor 1.3181494952620234
+331 · 94 · Recuo enemy_dread_chorister 297 -> 177 PV 76 vigor 0
+332 · 94 · Recuo enemy_dread_choir 300 -> 86 PV 94 vigor 0
+333 · 94 · Recuo enemy_corrupted_bone_knight 292 -> 95 PV 86 vigor 0
+334 · 94 · Recuo enemy_void_husk 267 -> 140 PV 75 vigor 1.3181494952620234
+335 · 94 · Recuo enemy_void_husk 303 -> 200 PV 33 vigor 0
+336 · 95 · A conversa ficou registrada.
+336 · 95 · quests:finish:mq_act4_03_vel_karaum · Vel-Karaum concluída · 400 ouro. Próximo capítulo · Lembranca Quebrada.
+336 · 95 · enter:House_Temple · Você entrou em Templo de Kanthor.
+336 · 95 · residents:talk · Nunca mandei polir a lança. Tem dentes de criança na madeira, da noite da enchente.
+336 · 96 · Recuo enemy_corrupted_draconic_spawn 299 -> 51 PV 77 vigor 0
+338 · 96 · Recuo enemy_corrupted_draconic_spawn 374 -> 109 PV 94 vigor 0
+339 · 96 · Recuo enemy_corrupted_lich_shard 252 -> 15 PV 94 vigor 0
+340 · 96 · Recuo enemy_ninrorin_void_knight 299 -> 86 PV 87 vigor 0
+341 · 96 · Recuo enemy_ninrorin_void_knight 299 -> 124 PV 90 vigor 0
+342 · 96 · Recuo enemy_ninrorin_void_knight 208 -> 85 PV 89 vigor 0
+343 · 96 · Recuo enemy_ninrorin_void_sentinel 299 -> 265 PV 78 vigor 0
+344 · 97 · Recuo enemy_gravelborn_twins 471 -> 459.0412000000006 PV 69 vigor 0
+345 · 97 · Recuo enemy_gravelborn_twins 459.0412000000006 -> 209.16960000000108 PV 78 vigor 0
+346 · 97 · Recuo enemy_gravelborn_twins 259.826 -> 112.82600000000002 PV 86 vigor 0
+347 · 97 · Recuo enemy_ninrorin_void_sentinel 302 -> 102 PV 81 vigor 0
+348 · 97 · Recuo enemy_ninrorin_void_knight 298 -> 74 PV 78 vigor 0
+350 · 97 · Recuo enemy_ninrorin_void_acolyte 302 -> 26 PV 84 vigor 0
+351 · 97 · Recuo enemy_corrupted_draconic_spawn 241 -> 49 PV 94 vigor 0
+352 · 98 · Recuo enemy_heralds_hand 939 -> 605 PV 101 vigor 25.53514149948857
+353 · 98 · Recuo enemy_corrupted_draconic_spawn 306 -> 252 PV 84 vigor 0
+354 · 98 · Recuo enemy_corrupted_draconic_spawn 206 -> 168 PV 101 vigor 17.24714272702885
+355 · 98 · Recuo enemy_corrupted_draconic_spawn 159 -> 5 PV 90 vigor 0
+357 · 98 · Recuo enemy_corrupted_bone_knight 306 -> 254 PV 80 vigor 0
+358 · 98 · Recuo enemy_corrupted_bone_knight 261 -> 162 PV 100 vigor 1.3181494952620234
+359 · 98 · Recuo enemy_corrupted_lich_shard 305 -> 244 PV 97 vigor 0.6605404614890612
+360 · 100 · Recuo enemy_draconic_elder_kin 314 -> 66 PV 92 vigor 0
+360 · 100 · Recuo enemy_corrupted_draconic_spawn 373 -> 88 PV 97 vigor 0
+360 · 100 · Recuo enemy_corrupted_draconic_spawn 185 -> 48 PV 82 vigor 0
+360 · 100 · Recuo enemy_corrupted_bone_knight 314 -> 56 PV 95 vigor 0
+360 · 100 · Recuo enemy_corrupted_bone_knight 310 -> 25 PV 94 vigor 17.255612159634534
+360 · 100 · Recuo enemy_corrupted_bone_knight 144 -> 101 PV 97 vigor 0
+360 · 100 · Recuo enemy_corrupted_lich_shard 305 -> 89 PV 100 vigor 0
+360 · 100 · Recuo enemy_draconic_elder 1814 -> 43 PV 252 vigor 4.2076685526659094
+360 · 100 · Vitória enemy_draconic_elder
+361 · 101 · Recuo enemy_draconic_ashspitter 293 -> 55 PV 98 vigor 0
+362 · 101 · Recuo enemy_corrupted_draconic_spawn 294 -> 169 PV 79 vigor 1.3258818474050926
+363 · 101 · Recuo enemy_corrupted_draconic_spawn 249 -> 147 PV 101 vigor 0.6643998978706137
+364 · 101 · Recuo enemy_corrupted_draconic_spawn 294 -> 170 PV 94 vigor 0
+365 · 101 · Recuo boss_vel_karaum 1848 -> 203 PV 245 vigor 13.129114437860059
+366 · 101 · Vitória boss_vel_karaum
+366 · 101 · Recuo boss_cindrathel 1932 -> 1392 PV 92 vigor 0.6643998978706137
+367 · 101 · Recuo boss_cindrathel 1392 -> 730 PV 62 vigor 0
+368 · 101 · Recuo boss_cindrathel 730 -> 133 PV 85 vigor 0
+369 · 101 · Vitória boss_cindrathel
+369 · 101 · Vitória boss_archivist_of_silence
+369 · 101 · Fragmento da Esperança integrado · +1 ponto de habilidade.
+369 · 101 · A tecnologia bromeciana permite explorar novas áreas. A corrupção pode retornar. Ithryndor desafia você em quatro fases.
+369 · 101 · A tecnologia bromeciana permite explorar novas áreas. A corrupção pode retornar. Ithryndor desafia você em quatro fases.
+369 · 101 · quests:finish:mq_act4_04_broken_remembrance · Lembranca Quebrada concluída · 500 ouro. Próximo capítulo · A Última Pergunta da Fonte.
+369 · 101 · enter:House_Temple · Você entrou em Templo de Kanthor.
+369 · 101 · residents:talk · Nunca mandei polir a lança. Tem dentes de criança na madeira, da noite da enchente.
+369 · 101 · quests:finish:mq_act4_05_final_choice · A Última Pergunta da Fonte concluída · 700 ouro.

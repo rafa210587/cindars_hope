@@ -315,10 +315,19 @@ namespace CindarsHope.NPC.Schedule
             return GetCurrentBlock(npcId, CurrentHour());
         }
 
-        /// <summary>
-        /// fable_11 (CA-4) — is the NPC available for shop/dialogue right now? An NPC at Home/Night is
-        /// unavailable; night-types invert (available only at night). Uses the live time source.
-        /// </summary>
+        /// <summary>Resolve a counter to its merchant only inside the occupied shop.</summary>
+        public NpcShopController PresentedMerchant(string npcId)
+        {
+            foreach (var shop in _shopControllers)
+            {
+                if (!shop || !shop.isActiveAndEnabled || shop.NpcData?.NpcId != npcId) continue;
+                var at = shop.GetComponent<NpcInteriorPresentationAdapter>();
+                if (at && at.IsPresented && at.CanInteractInCurrentSpace) return shop;
+            }
+            return null;
+        }
+
+        /// <summary>Availability for shop and dialogue at the current game hour.</summary>
         public bool IsAvailable(string npcId)
         {
             return IsAvailable(npcId, CurrentHour());

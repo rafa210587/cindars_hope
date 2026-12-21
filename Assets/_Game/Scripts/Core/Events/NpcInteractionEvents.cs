@@ -4,9 +4,14 @@ namespace CindarsHope.Core.Events
     {
         public readonly string NpcId;
 
-        public NpcInteractionStartedEvent(string npcId)
+        public readonly int CaveDepth;
+
+        public NpcInteractionStartedEvent(string npcId) : this(npcId, 0) { }
+
+        public NpcInteractionStartedEvent(string npcId, int caveDepth)
         {
             NpcId = npcId;
+            CaveDepth = caveDepth;
         }
     }
 

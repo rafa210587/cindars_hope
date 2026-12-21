@@ -2,7 +2,7 @@
 
 // A função também é enviada por valor ao navegador. Os trajetos são abreviados.
 // Seleção de canteiro, espera, estoque, vigor, custos e liquidação usam o dispatcher.
-module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar,antes,aposCampo,projetos,pasto,escolherEstufa,metaCeleiro=2,metaGalinheiro=2,prepararTrato}={}){
+module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar,antes,aposCampo,projetos,pasto,escolherEstufa,metaCeleiro=2,metaGalinheiro=2,prepararTrato,reservarTrato=false}={}){
   const planos={
     base:[],coop:['coop'],barn:['barn'],expansion:['expansion'],kitchen:['expansion','kitchen'],
     pantry:['expansion','kitchen','pantry'],cabras:['barn'],cheese:['barn','cheese'],
@@ -50,16 +50,17 @@ module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar
     return !!bag(item);
   }
   function field(){
+    const reserva=reservarTrato?herd().length*3:0;
     const cal=Aldeia.calendar(s),extra=v.homesBuilt.filter(id=>id==='greenhouse'||id==='expansion');
     for(let i=0;i<v.plots.length;i++){
       if(v.index!==i)throw Error('Canteiro inesperado '+v.index);
       const p=v.plots[i],inside=p.zone?p.zone==='greenhouse':i>=10&&extra[Math.floor((i-10)/4)]==='greenhouse';
-      if(p.seed&&p.age>=Aldeia.cropDays(p.seed)&&s.energy>=2&&(p.seed!=='item_seed_lunar_orchid'||p.bloom)){
+      if(p.seed&&p.age>=Aldeia.cropDays(p.seed)&&s.energy-reserva>=2&&(p.seed!=='item_seed_lunar_orchid'||p.bloom)){
         const item='item_crop_'+p.seed.slice('item_seed_'.length),before=bag(item);
         act('plots:harvest');
         row.colheita[item]=(row.colheita[item]||0)+bag(item)-before;
       }
-      if(!p.seed&&s.energy>=(p.tilled?4:7)){
+      if(!p.seed&&s.energy-reserva>=(p.tilled?4:7)){
         // Reservar seis canteiros para a vindima de Brasa e Véu.
         const kind=inside&&escolherEstufa?escolherEstufa(s,p,row,act):
           cal.season==='Semeio'?(bag('item_seed_carrot')?'carrot':bag('item_seed_wheat')?'wheat':semente):
@@ -72,7 +73,7 @@ module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar
           if(!p.seed)throw Error('Falha ao plantar '+kind);
         }
       }
-      if(p.seed&&!p.watered&&(inside||cal.season!=='Gelo')&&s.energy>=2&&!(p.seed==='item_seed_lunar_orchid'&&p.age>=6)){
+      if(p.seed&&!p.watered&&(inside||cal.season!=='Gelo')&&s.energy-reserva>=2&&!(p.seed==='item_seed_lunar_orchid'&&p.age>=6)){
         if(!v.water){
           const x=s.x,y=s.y,plot=globalThis.FazendaVisual?.location(i,s);
           s.x=.663;s.y=.646;
@@ -106,7 +107,7 @@ module.exports=function temporada({rota='mista',dias=28,semente='wheat',observar
       if(pasto?.(s,key))continue;
       if(bag(feed)<Pastagem.rations(key))act('animals:feedbag','racao');
       act('animals:feed:'+key);
-      if(v.herd[key].fed!==s.day)throw Error('Ração insuficiente '+key);
+      if(v.herd[key].fed!==s.day)throw Error('D'+s.day+' · '+key+' · '+(byId('animals:feed:'+key)?.disabled||'Falha no trato'));
     }
   }
   function build(){

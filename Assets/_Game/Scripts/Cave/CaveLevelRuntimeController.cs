@@ -6,6 +6,9 @@ using CindarsHope.Cave.Runtime;
 using CindarsHope.Core;
 using CindarsHope.Core.Events;
 using CindarsHope.Foundation;
+using CindarsHope.Fonte;
+using CindarsHope.MainProgression;
+using CindarsHope.MainProgression.Runtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -28,6 +31,8 @@ namespace CindarsHope.Cave
         private readonly CaveProceduralGenerator _generator = new CaveProceduralGenerator();
         private readonly CaveEnemySpawnPlanService _spawnPlanService = new CaveEnemySpawnPlanService();
         private readonly CaveSnapshotService _snapshotService = new CaveSnapshotService();
+        private readonly EndgameSequenceController _finale = new EndgameSequenceController();
+        private readonly FinalChoiceService _choice = new FinalChoiceService();
         // fable_44: estado puro do gate de save em boss fight (set no spawn; clear em derrota/morte/saída).
         private readonly Cave.Runtime.CaveBossFightSaveGate _bossFightSaveGate = new Cave.Runtime.CaveBossFightSaveGate();
         private CaveSpawnAnchor _currentSpawnAnchor = CaveSpawnAnchor.Entrance;
@@ -96,6 +101,7 @@ namespace CindarsHope.Cave
 
         private void OnDisable()
         {
+            _finale.Abort();
             if (ReferenceEquals(SkillWorldPlacementProvider.Source, this))
                 SkillWorldPlacementProvider.Source = null;
             GameEventBus.Unsubscribe<CaveRuntimeMaterializationCompleteEvent>(OnMaterializationComplete);
@@ -130,14 +136,65 @@ namespace CindarsHope.Cave
         }
 
         // fable_44: derrota do boss libera o save manual.
-        private void OnBossDefeated(CaveBossDefeatedEvent _)
+        private void OnBossDefeated(CaveBossDefeatedEvent boss)
         {
             _bossFightSaveGate.EndBossFight();
+            if (_runManager == null || boss.CaveLevel != _runManager.CurrentCaveLevel ||
+                !_runManager.IsBossDefeated(boss.BossGateId)) return;
+            if (boss.CaveLevel == 100 && boss.BossGateId == EndgameEncounterCatalog.ElderBossId)
+                CanEnterFinalFloor();
+            if (boss.CaveLevel != FonteRuntimeService.FountainFloor) return;
+            if (boss.BossGateId == FonteRuntimeService.IthryndorGateId)
+            {
+                if (_finale.CurrentEncounter?.BossId == EndgameEncounterCatalog.IthryndorBossId)
+                    _finale.DefeatCurrentEncounter();
+                return;
+            }
+            if (_finale.CurrentEncounter?.BossId != boss.BossGateId || !_finale.DefeatCurrentEncounter()) return;
+            if (boss.BossGateId == EndgameEncounterCatalog.ArchivistBossId)
+            {
+                _finale.AdvanceEncounter();
+                ShowFinalDestination();
+            }
+            else GameEventBus.Publish(new PlayerActionFeedbackEvent("Recupere-se e use a saída de avanço para enfrentar o próximo guardião.", 5f));
+        }
+
+        internal bool CanEnterFinalFloor()
+        {
+            var progression = FonteRuntimeService.Instance?.Progression;
+            return _runManager.IsBossDefeated(EndgameEncounterCatalog.ElderBossId) &&
+                   EndgameGate.TryUnlockLevel101OnElderDefeated(_choice, progression) &&
+                   EndgameGate.CanEnterLevel101(_choice, progression);
+        }
+
+        internal void ChallengeNextGuardian()
+        {
+            if (_bossSpawner == null || CurrentGeneratedLevel?.CaveLevel != FonteRuntimeService.FountainFloor) return;
+            if (_finale.AdvanceEncounter())
+            {
+                _bossSpawner.SpawnBossForLevel(CurrentGeneratedLevel, _materializer.GeneratedRuntimeRoot,
+                    _playerTransform, _finale.CurrentEncounter);
+                if (_bossSpawner.HasLiveBoss) _bossFightSaveGate.BeginBossFight(CurrentGeneratedLevel.CaveLevel);
+                return;
+            }
+            if (IsBossFightActive)
+                GameEventBus.Publish(new PlayerActionFeedbackEvent("Derrote o guardião deste andar.", 3f));
+            else ShowFinalDestination();
+        }
+
+        private static void ShowFinalDestination()
+        {
+            var progression = FonteRuntimeService.Instance?.Progression;
+            GameEventBus.Publish(new PlayerActionFeedbackEvent(
+                progression?.IsFragmentIntegrated(MainFragmentType.Hope) == true
+                    ? "Volte pelas escadas até a Fonte de Anya."
+                    : "Volte a Corvus, integre a Esperança e visite a Fonte de Anya.", 5f));
         }
 
         // fable_44: morte do player (KO/defeat na caverna) encerra a boss fight e libera o save.
         private void OnPlayerDefeated(CavePlayerDefeatedEvent _)
         {
+            _finale.Abort();
             _bossFightSaveGate.EndBossFight();
         }
 
@@ -177,7 +234,16 @@ namespace CindarsHope.Cave
 
             if (_bossSpawner != null)
             {
-                _bossSpawner.SpawnBossForLevel(e.GeneratedLevel, _materializer.GeneratedRuntimeRoot, _playerTransform);
+                _finale.Abort();
+                var fountain = FonteRuntimeService.Instance;
+                if (e.GeneratedLevel?.CaveLevel == FonteRuntimeService.FountainFloor && fountain != null &&
+                    EndgameGate.CanEnterLevel101(_choice, fountain.Progression) &&
+                    (fountain.Progression.FinalChoiceState == FinalChoiceStatus.Unavailable ||
+                     (fountain.EncounterRequested && !fountain.BranchDone)) &&
+                    _runManager.IsBossDefeated(EndgameEncounterCatalog.ElderBossId))
+                    _finale.Resume(_runManager.IsBossDefeated);
+                _bossSpawner.SpawnBossForLevel(e.GeneratedLevel, _materializer.GeneratedRuntimeRoot, _playerTransform,
+                    _finale.CurrentEncounter);
 
                 // fable_44: a boss fight fica ativa (save manual bloqueado) somente se um boss REAL
                 // spawnou neste nível. Sem gate, ou boss já derrotado → HasLiveBoss=false → save liberado.
@@ -422,7 +488,15 @@ namespace CindarsHope.Cave
             if (_runManager.State.VisitedLevelSnapshots.TryGetValue(CurrentGeneratedLevel.CaveLevel, out var snapshot)
                 && snapshot != null)
             {
-                snapshot.SetEnemyHpRecords(_materializer.CollectEnemyHpRecords());
+                var current = _materializer.CollectEnemyHpRecords();
+                // Revisited floors omit defeated enemies. Keep those records on later departures
+                // while giving the current state of any materialized instance precedence.
+                var seen = new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+                foreach (var entry in current) seen.Add(entry.EnemyInstanceId);
+                foreach (var previous in snapshot.EnemyHpRecords)
+                    if (previous != null && previous.CurrentHp <= 0 && seen.Add(previous.EnemyInstanceId))
+                        current.Add(previous);
+                snapshot.SetEnemyHpRecords(current);
             }
         }
 

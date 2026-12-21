@@ -1,3 +1,4 @@
+using CindarsHope.UI.Routing;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -135,11 +136,11 @@ namespace CindarsHope.UI
 
         private void UpdateEquipmentReview()
         {
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.LeftArrow) || global::UnityEngine.Input.GetKeyDown(KeyCode.A)) _confirmSwapFocused = false;
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.RightArrow) || global::UnityEngine.Input.GetKeyDown(KeyCode.D)) _confirmSwapFocused = true;
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.UpArrow) || global::UnityEngine.Input.GetKeyDown(KeyCode.W)) _reviewScroll.y -= 32;
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.DownArrow) || global::UnityEngine.Input.GetKeyDown(KeyCode.S)) _reviewScroll.y += 32;
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.E) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space))
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.LeftArrow) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.A)) _confirmSwapFocused = false;
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.RightArrow) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.D)) _confirmSwapFocused = true;
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.UpArrow) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.W)) _reviewScroll.y -= 32;
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.DownArrow) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.S)) _reviewScroll.y += 32;
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.Return) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.E) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.Space))
             {
                 if (_confirmSwapFocused) ConfirmEquipmentReview();
                 else CancelEquipmentReview();

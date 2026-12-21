@@ -128,11 +128,13 @@ namespace CindarsHope.Narrative
         {
             if (!_isOpen || _model == null) return;
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            var keys = Player.PlayerController.ActiveInstance?.KeyReader ??
+                Player.InputRouting.UnityLegacyPlayerKeyReader.Instance;
+            if (keys.GetKeyDown(KeyCode.Escape))
             {
                 _model.Skip();
             }
-            else if (Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
+            else if (keys.GetKeyDown(KeyCode.E) || keys.GetKeyDown(KeyCode.Return) || keys.GetKeyDown(KeyCode.KeypadEnter))
             {
                 _model.Advance();
             }

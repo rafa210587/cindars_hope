@@ -3,6 +3,7 @@ using CindarsHope.Cave.Data;
 using CindarsHope.Cave.Generation;
 using CindarsHope.Combat;
 using CindarsHope.Core.Data;
+using CindarsHope.Core.Physics;
 using CindarsHope.Enemy;
 using CindarsHope.Fonte;
 using CindarsHope.MainProgression.Runtime;
@@ -34,7 +35,8 @@ namespace CindarsHope.Cave.Runtime
         // false quando não há gate, o boss já foi derrotado, faltam dados, ou após CleanupBoss().
         public bool HasLiveBoss => _spawnedBoss != null;
 
-        public void SpawnBossForLevel(CaveGeneratedLevel generatedLevel, GameObject generatedRuntimeRoot, Transform playerTarget = null)
+        public void SpawnBossForLevel(CaveGeneratedLevel generatedLevel, GameObject generatedRuntimeRoot, Transform playerTarget = null,
+            EndgameEncounterDefinition encounter = null)
         {
             if (generatedLevel == null || _bossGateRegistry == null)
             {
@@ -49,24 +51,30 @@ namespace CindarsHope.Cave.Runtime
                 fountain != null && fountain.EncounterRequested && !fountain.BranchDone;
             bool ceremonial = finalDragon && fountain.Branch == IthryndorBranch.CeremonialPartial;
             if (finalDragon) bossGate = UnityEngine.Resources.Load<CaveBossGateDataSO>("FonteIthryndor");
-            if (bossGate == null)
+            var guardian = generatedLevel.CaveLevel == 100 ? EndgameEncounterCatalog.ElderBossId :
+                generatedLevel.CaveLevel == FonteRuntimeService.FountainFloor && !finalDragon &&
+                encounter != null && encounter.BossId != EndgameEncounterCatalog.IthryndorBossId ? encounter.BossId : null;
+            var gateId = guardian ?? bossGate?.Id;
+            var enemyId = guardian ?? bossGate?.BossEnemyId;
+            if (gateId == null)
             {
                 Debug.Log($"CaveBossSpawner: No boss gate for level {generatedLevel.CaveLevel}. Skipping boss spawn.", this);
                 return;
             }
 
-            if (_caveRunManager != null && _caveRunManager.IsBossDefeated(bossGate.Id))
+            if (_caveRunManager != null && _caveRunManager.IsBossDefeated(gateId))
             {
-                Debug.Log($"CaveBossSpawner: Boss gate '{bossGate.Id}' already defeated. Skipping boss spawn.", this);
+                Debug.Log($"CaveBossSpawner: Boss gate '{gateId}' already defeated. Skipping boss spawn.", this);
                 return;
             }
 
-            Debug.Log($"CaveBossSpawner: Boss gate found for level {generatedLevel.CaveLevel}: {bossGate.Id}.", this);
+            Debug.Log($"CaveBossSpawner: Boss gate found for level {generatedLevel.CaveLevel}: {gateId}.", this);
 
-            var bossEnemyData = GetBossEnemyData(bossGate.BossEnemyId);
-            if (bossEnemyData == null)
+            var bossEnemyData = GetBossEnemyData(enemyId);
+            bool finale = guardian != null || finalDragon;
+            if (bossEnemyData == null || (finale && bossEnemyData.enemyId != enemyId))
             {
-                Debug.LogWarning($"CaveBossSpawner: Boss enemy data not found for '{bossGate.BossEnemyId}'.", this);
+                Debug.LogWarning($"CaveBossSpawner: Boss enemy data not found for '{enemyId}'.", this);
                 return;
             }
 
@@ -77,6 +85,8 @@ namespace CindarsHope.Cave.Runtime
             var distanceToGate = Vector2Int.Distance(bossGridPos, generatedLevel.Exit);
 
             _spawnedBoss = new GameObject($"Boss_{bossEnemyData.DisplayName}");
+            // Only the body belongs in melee queries. Keep the contact trigger separate.
+            GameplayLayerNames.TryAssignRuntimeLayer(_spawnedBoss, GameplayLayerNames.Enemy);
             _spawnedBoss.transform.position = spawnPos;
             _spawnedBoss.transform.parent = generatedRuntimeRoot.transform;
 
@@ -91,9 +101,10 @@ namespace CindarsHope.Cave.Runtime
                 spriteRenderer.sprite = GetBuiltinSprite();
                 spriteRenderer.color = GetBossColor();
             }
-            if (finalDragon)
+            if (finale)
             {
-                var sprite = UnityEngine.Resources.Load<Sprite>("EnemySprites/boss_ithryndor");
+                var slug = enemyId.StartsWith("enemy_") ? enemyId.Substring(6) : enemyId;
+                var sprite = UnityEngine.Resources.Load<Sprite>("EnemySprites/" + slug);
                 if (sprite != null) { spriteRenderer.sprite = sprite; spriteRenderer.color = Color.white; }
             }
             spriteRenderer.sortingOrder = 0;
@@ -101,7 +112,7 @@ namespace CindarsHope.Cave.Runtime
             spriteRenderer.sortingLayerName = CaveWorldSortingLayers.World;
 
             var bossScale = GetBossScale(bossEnemyData);
-            if (finalDragon && spriteRenderer.sprite != null)
+            if (finale && spriteRenderer.sprite != null)
             {
                 var hero = playerTarget != null ? playerTarget.GetComponentInChildren<SpriteRenderer>() : null;
                 if (hero != null && hero.bounds.size.y > 0 && spriteRenderer.sprite.bounds.size.y > 0)
@@ -111,7 +122,7 @@ namespace CindarsHope.Cave.Runtime
 
             var collider = _spawnedBoss.AddComponent<CircleCollider2D>();
             // The source frames have a 14px footprint radius for a 63px tall guardian.
-            collider.radius = finalDragon && spriteRenderer.sprite != null ? spriteRenderer.sprite.bounds.size.y * (14f / 63f) : 0.4f * bossScale;
+            collider.radius = finale && spriteRenderer.sprite != null ? spriteRenderer.sprite.bounds.size.y * (14f / 63f) : 0.4f * bossScale;
 
             var rigidbody = _spawnedBoss.AddComponent<Rigidbody2D>();
             rigidbody.gravityScale = 0;
@@ -152,7 +163,7 @@ namespace CindarsHope.Cave.Runtime
             triggerChild.transform.localPosition = Vector3.zero;
 
             var triggerCollider = triggerChild.AddComponent<CircleCollider2D>();
-            triggerCollider.radius = finalDragon ? collider.radius * 1.15f : 0.5f * bossScale;
+            triggerCollider.radius = finale ? collider.radius * 1.15f : 0.5f * bossScale;
             triggerCollider.isTrigger = true;
 
             var contactDamage = triggerChild.AddComponent<EnemyContactDamage>();
@@ -164,10 +175,10 @@ namespace CindarsHope.Cave.Runtime
             var bossDeathReporter = _spawnedBoss.AddComponent<CaveBossDeathReporter>();
             bossDeathReporter.Configure(
                 _caveRunManager,
-                bossGate.Id,
+                gateId,
                 bossEnemyData.enemyId,
                 generatedLevel.CaveLevel,
-                bossGate.CheckpointUnlockedOnDefeat,
+                bossGate?.CheckpointUnlockedOnDefeat ?? 0,
                 spawnPos);
 
             // fable_05: attach data-driven phases when a profile exists for this boss. No profile =>
@@ -186,7 +197,7 @@ namespace CindarsHope.Cave.Runtime
                 this);
 
             Debug.Log(
-                $"CaveBossSpawner: Spawned boss {bossEnemyData.DisplayName} (enemyId={bossEnemyData.enemyId}, gate={bossGate.Id}, hp={bossEnemyData.maxHp}) at level {generatedLevel.CaveLevel} world ({spawnPos.x}, {spawnPos.y}).",
+                $"CaveBossSpawner: Spawned boss {bossEnemyData.DisplayName} (enemyId={bossEnemyData.enemyId}, gate={gateId}, hp={bossEnemyData.maxHp}) at level {generatedLevel.CaveLevel} world ({spawnPos.x}, {spawnPos.y}).",
                 this);
         }
 

@@ -111,8 +111,18 @@ namespace CindarsHope.Player.Conditions
             EnsureSystem();
         }
 
+        // The service can be installed before the campaign bootstrap has registered its clock.
+        private void BindClock(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+        {
+            var bootstrap = GameBootstrap.Instance;
+            if (bootstrap == null) return;
+            if (_timeManager == null) _timeManager = bootstrap.TimeManager;
+            if (_gameTimeManager == null) _gameTimeManager = bootstrap.GameTimeManager;
+        }
+
         private void OnEnable()
         {
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += BindClock;
             GameEventBus.Subscribe<GameTimeTickEvent>(OnGameTimeTick);
             GameEventBus.Subscribe<GamePhaseChangedEvent>(OnPhaseChanged);
             GameEventBus.Subscribe<StaminaChangedEvent>(OnStaminaChanged);
@@ -121,6 +131,7 @@ namespace CindarsHope.Player.Conditions
 
         private void OnDisable()
         {
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded -= BindClock;
             GameEventBus.Unsubscribe<GameTimeTickEvent>(OnGameTimeTick);
             GameEventBus.Unsubscribe<GamePhaseChangedEvent>(OnPhaseChanged);
             GameEventBus.Unsubscribe<StaminaChangedEvent>(OnStaminaChanged);

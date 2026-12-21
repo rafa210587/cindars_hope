@@ -2,6 +2,8 @@ using CindarsHope.Core;
 using CindarsHope.Core.Bootstrap;
 using CindarsHope.Core.Events;
 using CindarsHope.Foundation;
+using CindarsHope.Player;
+using CindarsHope.Player.InputRouting;
 using UnityEngine;
 
 namespace CindarsHope.UI.Routing
@@ -19,6 +21,9 @@ namespace CindarsHope.UI.Routing
 
         // When true, legacy OnGUI singleton panels should skip their own key handling.
         public static bool IsActive => Instance != null && Instance.enabled;
+
+        internal static IPlayerKeyReader Keys => PlayerController.ActiveInstance != null
+            ? PlayerController.ActiveInstance.KeyReader : UnityLegacyPlayerKeyReader.Instance;
 
         private IModalRuntime _modalManager;
 
@@ -51,10 +56,10 @@ namespace CindarsHope.UI.Routing
 
             var hasModal = _modalManager != null && _modalManager.HasActiveModal;
             var frame = new GameplayShortcutFrame(
-                Input.GetKeyDown(KeyCode.Escape),
-                Input.GetKeyDown(KeyCode.I),
-                Input.GetKeyDown(KeyCode.K),
-                Input.GetKeyDown(KeyCode.U));
+                Keys.GetKeyDown(KeyCode.Escape),
+                Keys.GetKeyDown(KeyCode.I),
+                Keys.GetKeyDown(KeyCode.K),
+                Keys.GetKeyDown(KeyCode.U));
 
             Publish(GameplayShortcutDecision.Resolve(frame, hasModal), _modalManager?.CurrentModal ?? ModalType.None);
         }

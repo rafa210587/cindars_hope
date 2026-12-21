@@ -194,7 +194,8 @@ namespace CindarsHope.UI.Runtime
         }
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.M) && !Input.GetKey(KeyCode.LeftShift) && !Input.GetKey(KeyCode.RightShift))
+            var keys = PlayerController.ActiveInstance?.KeyReader ?? Player.InputRouting.UnityLegacyPlayerKeyReader.Instance;
+            if (keys.GetKeyDown(KeyCode.M) && !Input.GetKey(KeyCode.LeftShift) && !Input.GetKey(KeyCode.RightShift))
             { if (IsOpen) Close(); else Open(); }
             else if (IsOpen && Input.GetKeyDown(KeyCode.Escape)) Close();
             else if (IsOpen && Placing && Input.GetKeyDown(KeyCode.LeftArrow)) MoveCursor(Vector2.left*.05f);

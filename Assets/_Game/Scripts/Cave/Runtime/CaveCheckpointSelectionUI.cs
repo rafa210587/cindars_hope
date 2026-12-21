@@ -58,11 +58,12 @@ namespace CindarsHope.Cave.Runtime
         private void Update()
         {
             if(!_isSelectionActive || _writing || Time.frameCount==_openFrame)return;
-            if(Input.GetKeyDown(KeyCode.Escape)){CancelSelection();return;}
+            var keys = Player.PlayerController.ActiveInstance?.KeyReader ?? Player.InputRouting.UnityLegacyPlayerKeyReader.Instance;
+            if(keys.GetKeyDown(KeyCode.Escape)){CancelSelection();return;}
             if(Count==0)return;
-            if(Input.GetKeyDown(KeyCode.UpArrow)||Input.GetKeyDown(KeyCode.W))_selectedIndex=(_selectedIndex+Count-1)%Count;
-            if(Input.GetKeyDown(KeyCode.DownArrow)||Input.GetKeyDown(KeyCode.S))_selectedIndex=(_selectedIndex+1)%Count;
-            if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.E))ConfirmSelection();
+            if(keys.GetKeyDown(KeyCode.UpArrow)||keys.GetKeyDown(KeyCode.W))_selectedIndex=(_selectedIndex+Count-1)%Count;
+            if(keys.GetKeyDown(KeyCode.DownArrow)||keys.GetKeyDown(KeyCode.S))_selectedIndex=(_selectedIndex+1)%Count;
+            if(keys.GetKeyDown(KeyCode.Return)||keys.GetKeyDown(KeyCode.E))ConfirmSelection();
         }
         private Vector2 _scroll;
         private void OnGUI()

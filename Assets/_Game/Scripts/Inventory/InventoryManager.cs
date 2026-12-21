@@ -65,6 +65,31 @@ namespace CindarsHope.Inventory
             _ownsRegistration = true;
         }
 
+        private void OnEnable()
+        {
+            if (_ownsRegistration) GameEventBus.Subscribe<ItemBrokenEvent>(OnItemBroken);
+        }
+
+        private void OnDisable()
+        {
+            if (_ownsRegistration) GameEventBus.Unsubscribe<ItemBrokenEvent>(OnItemBroken);
+        }
+
+        private void OnItemBroken(ItemBrokenEvent broken)
+        {
+            // The tracker reports the instance before EquipmentManager releases its slots.
+            if (string.IsNullOrWhiteSpace(broken?.ItemInstanceId)) return;
+            for (int i = 0; i < _slots.Count; i++)
+            {
+                var slot = _slots[i];
+                if (slot != null && slot.IsEquipped && slot.ItemInstanceId == broken.ItemInstanceId)
+                {
+                    ClearEquippedBindingAtSlot(i);
+                    return;
+                }
+            }
+        }
+
         private void OnDestroy()
         {
             if (!_ownsRegistration)

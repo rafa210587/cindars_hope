@@ -1,0 +1,161 @@
+Game Lab | Academia | Unity 6000.5.7f1 | PlayMode Windows D3D11 | áudio silenciado
+Comandos em prototipo/testes/SIMULACOES.md. Sessões a01 e a04 usam o mesmo save. A sessão validacao01 importa a referência entregue.
+Gravar e treinar exigem a meta. Repetir compara medidas por quadro e a saída da tentativa.
+falha01 usa -Quadros 10 na travessia. Esperado tempo esgotado e repetição fiel.
+divergencia01 altera apenas a primeira entrada da cópia de travessia, de 34 para 33. Esperada rejeição por divergência.
+
+academiaCap1 CaptureAcademy Passed 2026-12-21 12:38:43Z
+GameLab audio=muted volume=0
+Academia capture seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+GameLab audio=restored volume=1
+
+a04-combate-gravar-bad00e6fc505459d8f11d285c68230bd AcademyDrill Passed 2026-12-21 12:47:13Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=record exercise=combate state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=record exercise=combate outcome=success frames=1199 hp=100->100 damage=0 attacks=2 kills=1 nearby=1 distance=0,80 file=combate.json
+GameLab audio=restored volume=1
+
+a04-combate-repetir-60745d57dd9d4fd4ac9dc52c72c9ffc7 AcademyDrill Passed 2026-12-21 12:47:35Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=combate state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=combate outcome=success frames=1199 hp=100->100 damage=0 attacks=2 kills=1 nearby=1 distance=0,80 file=combate-replay-5577404aeaf84bc29db3a7cb4c182802.json
+Academia replay matched frames=1199
+GameLab audio=restored volume=1
+
+a04-travessia-gravar-c7d0fd8ee5f04c6bb93ae419fe30d990 AcademyDrill Passed 2026-12-21 12:47:55Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=record exercise=travessia state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=record exercise=travessia outcome=success frames=193 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=10,05 file=travessia.json
+GameLab audio=restored volume=1
+
+a04-travessia-repetir-f1be34431d7341a08b268126ffe7a5f6 AcademyDrill Passed 2026-12-21 12:48:18Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=travessia state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=travessia outcome=success frames=193 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=10,05 file=travessia-replay-95e283f2d4c149da93bea58c2e2ff387.json
+Academia replay matched frames=193
+GameLab audio=restored volume=1
+
+a04-retirada-gravar-f41e18a3428947ec9e9d1d1b53a3642e AcademyDrill Passed 2026-12-21 12:48:39Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=record exercise=retirada state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=record exercise=retirada outcome=success frames=1194 hp=100->97 damage=3 attacks=0 kills=0 nearby=1 distance=0,00 file=retirada.json
+GameLab audio=restored volume=1
+
+a04-retirada-repetir-3296736ba0cc418090c735f9e5aeeafd AcademyDrill Passed 2026-12-21 12:49:00Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=retirada state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=retirada outcome=success frames=1194 hp=100->97 damage=3 attacks=0 kills=0 nearby=1 distance=0,00 file=retirada-replay-05edd2642ec14ee2a4514c2788dae9d3.json
+Academia replay matched frames=1194
+GameLab audio=restored volume=1
+
+a04-grupo-gravar-560dda24e9da485d85a5da717fcd1ae9 AcademyDrill Passed 2026-12-21 12:49:21Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=record exercise=grupo state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=record exercise=grupo outcome=success frames=633 hp=100->75 damage=25 attacks=9 kills=2 nearby=2 distance=16,09 file=grupo.json
+GameLab audio=restored volume=1
+
+a04-grupo-repetir-9d0f6df8aa5e4c6a929d0381083e74eb AcademyDrill Passed 2026-12-21 12:49:41Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=grupo state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=grupo outcome=success frames=633 hp=100->75 damage=25 attacks=9 kills=2 nearby=2 distance=16,09 file=grupo-replay-85c0f142af574491a0c993934955b3d5.json
+Academia replay matched frames=633
+GameLab audio=restored volume=1
+
+validacao01-grupo-treinar-1f9318fc5f61457b8cbedefed39cb999 AcademyDrill Passed 2026-12-21 12:50:45Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=train exercise=grupo state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=train exercise=grupo outcome=success frames=633 hp=100->75 damage=25 attacks=9 kills=2 nearby=2 distance=16,09 file=grupo-train-8559912beeab418a8c6437518890d3c3.json
+GameLab audio=restored volume=1
+
+validacao01-combate-repetir-dd12596bd97a4bc89d70997be457881b AcademyDrill Passed 2026-12-21 12:51:13Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=combate state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=combate outcome=success frames=1199 hp=100->100 damage=0 attacks=2 kills=1 nearby=1 distance=0,80 file=combate-replay-50efb4a9d6a54de38f813aa3ea2fb338.json
+Academia replay matched frames=1199
+GameLab audio=restored volume=1
+
+validacao01-travessia-repetir-3c73869d8c80400096865d94eacdbc33 AcademyDrill Passed 2026-12-21 12:51:46Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=travessia state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=travessia outcome=success frames=193 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=10,05 file=travessia-replay-47df1e47c29649f987caf4f7b3ec9bee.json
+Academia replay matched frames=193
+GameLab audio=restored volume=1
+
+validacao01-retirada-repetir-a4353c2a4f0a46fc91b4a37bd28c6146 AcademyDrill Passed 2026-12-21 12:52:14Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=retirada state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=retirada outcome=success frames=1194 hp=100->97 damage=3 attacks=0 kills=0 nearby=1 distance=0,00 file=retirada-replay-bae36d6789ea40c484e8e7fcd1d85060.json
+Academia replay matched frames=1194
+GameLab audio=restored volume=1
+
+validacao01-grupo-repetir-8b5b7d880d534705b5a51a649d4361dd AcademyDrill Passed 2026-12-21 12:52:43Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=grupo state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=grupo outcome=success frames=633 hp=100->75 damage=25 attacks=9 kills=2 nearby=2 distance=16,09 file=grupo-replay-f0a4585770824c79bd48ed0f392cbe82.json
+Academia replay matched frames=633
+GameLab audio=restored volume=1
+
+falha01-travessia-capturar-22278ca4ba0d465183d6618f1bffea49 CaptureAcademy Passed 2026-12-21 12:53:12Z
+GameLab audio=muted volume=0
+Academia capture seed=run_20261221125314732_initial_c77e92b7dedb4cb895733f86b8978984 floor=1 layout=9ab0e110744dc179 save=61BA397C8722898A965ECD4E6DC7D7582C606A2AA46DAB3A8C270C4180E78A54
+GameLab audio=restored volume=1
+
+falha01-travessia-gravar-9859e69734da4dff92574cb04857f446 AcademyDrill Failed 2026-12-21 12:53:36Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221125314732_initial_c77e92b7dedb4cb895733f86b8978984 floor=1 layout=9ab0e110744dc179 save=61BA397C8722898A965ECD4E6DC7D7582C606A2AA46DAB3A8C270C4180E78A54
+Academia start mode=record exercise=travessia state=-24000,6000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/53D0EB3B4F39EB9A9970C5C8B92D786AD6B5DBE890A2B073E181E95D712ECB14
+Academia result mode=record exercise=travessia outcome=timeout frames=10 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=0,90 file=travessia.json
+GameLab audio=restored volume=1
+Objetivo do exercício não cumprido. Gravação preservada.
+  String lengths are both 7. Strings differ at index 0.
+  Expected: "success"
+  But was:  "timeout"
+
+falha01-travessia-repetir-e7512e500f6845619050df758fe52576 AcademyDrill Passed 2026-12-21 12:53:59Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221125314732_initial_c77e92b7dedb4cb895733f86b8978984 floor=1 layout=9ab0e110744dc179 save=61BA397C8722898A965ECD4E6DC7D7582C606A2AA46DAB3A8C270C4180E78A54
+Academia start mode=replay exercise=travessia state=-24000,6000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/53D0EB3B4F39EB9A9970C5C8B92D786AD6B5DBE890A2B073E181E95D712ECB14
+Academia result mode=replay exercise=travessia outcome=timeout frames=10 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=0,90 file=travessia-replay-fea21c226e584d5282861501f0d58391.json
+Academia replay matched frames=10
+GameLab audio=restored volume=1
+
+divergencia01-travessia-repetir-569b53d217074a99bb33b9db2cf5fa33 AcademyDrill Failed 2026-12-21 12:54:35Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=replay exercise=travessia state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=replay exercise=travessia outcome=success frames=193 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=10,05 file=travessia-replay-e545fea30ea242ed9395c6cc895baec8.json
+GameLab audio=restored volume=1
+Divergência no quadro 2
+  String lengths are both 145. Strings differ at index 8.
+  Expected: "-16000,17900/100/100/100/100/item_weapon_sword_iron#inventory..."
+  But was:  "-16000,18100/100/100/100/100/item_weapon_sword_iron#inventory..."
+
+validacao01-travessia-treinar-152dc077a64e4a768357f6d59e042433 AcademyDrill Passed 2026-12-21 12:55:23Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=train exercise=travessia state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=train exercise=travessia outcome=success frames=193 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=10,05 file=travessia-train-5ac8ddce778b4686a820675e24569a6e.json
+GameLab audio=restored volume=1
+
+validacao01-travessia-treinar-b9c3b07b6ace44c68e0ef8b70ac75574 AcademyDrill Passed 2026-12-21 12:55:50Z
+GameLab audio=muted volume=0
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia start mode=train exercise=travessia state=-16000,18000/100/100/100/100/item_weapon_sword_iron#inventory-1/100/0/0/0/0/None/447190C3B6A31F956255087EBA24AC33D659E4DDF4C72A69A2FCD8839D01CA30
+Academia result mode=train exercise=travessia outcome=success frames=193 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=10,05 file=travessia-train-f698eeed4d6b4693849c5c361efd368e.json
+GameLab audio=restored volume=1
+{"arquivo":"validacao01-grupo-treinar-1f9318fc5f61457b8cbedefed39cb999","exercicio":"grupo","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":75}
+{"arquivo":"validacao01-travessia-treinar-152dc077a64e4a768357f6d59e042433","exercicio":"travessia","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":100}
+{"arquivo":"validacao01-travessia-treinar-b9c3b07b6ace44c68e0ef8b70ac75574","exercicio":"travessia","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":100}

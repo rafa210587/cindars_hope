@@ -1,0 +1,2662 @@
+{
+  "partidas": [
+    {
+      "perfil": "granjeiro",
+      "mundo": 192,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Entregar galinheiro",
+      "sucesso": true,
+      "dias": 6,
+      "ouro": 22,
+      "acoes": 121,
+      "ms": 89,
+      "heapMB": 22,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 80,
+          "energia": 12,
+          "receita": 0,
+          "gasto": 20
+        },
+        {
+          "dia": 2,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 272,
+          "energia": 84,
+          "receita": 192,
+          "gasto": 0
+        },
+        {
+          "dia": 5,
+          "ouro": 22,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 250
+        },
+        {
+          "dia": 6,
+          "ouro": 22,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 94,
+        "water": 5,
+        "market": 4,
+        "forest": 3,
+        "bed": 6,
+        "shipping": 8,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_wheat": 4
+      },
+      "replay": "granjeiro-192-base.json"
+    },
+    {
+      "perfil": "granjeiro",
+      "mundo": 192,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Entregar galinheiro",
+      "sucesso": true,
+      "dias": 7,
+      "ouro": 26,
+      "acoes": 141,
+      "ms": 36,
+      "heapMB": 26,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 76,
+          "energia": 12,
+          "receita": 0,
+          "gasto": 24
+        },
+        {
+          "dia": 2,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 148,
+          "energia": 84,
+          "receita": 96,
+          "gasto": 24
+        },
+        {
+          "dia": 5,
+          "ouro": 276,
+          "energia": 92,
+          "receita": 128,
+          "gasto": 0
+        },
+        {
+          "dia": 6,
+          "ouro": 26,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 250
+        },
+        {
+          "dia": 7,
+          "ouro": 26,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 109,
+        "water": 5,
+        "market": 8,
+        "forest": 3,
+        "bed": 7,
+        "shipping": 8,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_carrot": 8
+      },
+      "replay": "granjeiro-192-experimento.json"
+    },
+    {
+      "perfil": "construtor",
+      "mundo": 192,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Entregar celeiro",
+      "sucesso": true,
+      "dias": 13,
+      "ouro": 8,
+      "acoes": 335,
+      "ms": 80,
+      "heapMB": 28,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 80,
+          "energia": 4,
+          "receita": 0,
+          "gasto": 20
+        },
+        {
+          "dia": 2,
+          "ouro": 80,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 80,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 232,
+          "energia": 68,
+          "receita": 192,
+          "gasto": 40
+        },
+        {
+          "dia": 5,
+          "ouro": 286,
+          "energia": 92,
+          "receita": 64,
+          "gasto": 10
+        },
+        {
+          "dia": 6,
+          "ouro": 286,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 476,
+          "energia": 70,
+          "receita": 240,
+          "gasto": 50
+        },
+        {
+          "dia": 8,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 9,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 658,
+          "energia": 84,
+          "receita": 182,
+          "gasto": 0
+        },
+        {
+          "dia": 11,
+          "ouro": 8,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 650
+        },
+        {
+          "dia": 12,
+          "ouro": 8,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 13,
+          "ouro": 8,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 244,
+        "water": 13,
+        "market": 27,
+        "forest": 9,
+        "bed": 13,
+        "shipping": 28,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_wheat": 24
+      },
+      "replay": "construtor-192-base.json"
+    },
+    {
+      "perfil": "construtor",
+      "mundo": 192,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Entregar celeiro",
+      "sucesso": true,
+      "dias": 14,
+      "ouro": 5,
+      "acoes": 355,
+      "ms": 74,
+      "heapMB": 36,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 76,
+          "energia": 4,
+          "receita": 0,
+          "gasto": 24
+        },
+        {
+          "dia": 2,
+          "ouro": 76,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 76,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 148,
+          "energia": 84,
+          "receita": 96,
+          "gasto": 24
+        },
+        {
+          "dia": 5,
+          "ouro": 304,
+          "energia": 76,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 6,
+          "ouro": 304,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 408,
+          "energia": 82,
+          "receita": 128,
+          "gasto": 24
+        },
+        {
+          "dia": 8,
+          "ouro": 564,
+          "energia": 56,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 9,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 11,
+          "ouro": 655,
+          "energia": 94,
+          "receita": 91,
+          "gasto": 0
+        },
+        {
+          "dia": 12,
+          "ouro": 5,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 650
+        },
+        {
+          "dia": 13,
+          "ouro": 5,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 14,
+          "ouro": 5,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 265,
+        "water": 15,
+        "market": 28,
+        "forest": 9,
+        "bed": 14,
+        "shipping": 23,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_carrot": 24
+      },
+      "replay": "construtor-192-experimento.json"
+    },
+    {
+      "perfil": "poupador",
+      "mundo": 192,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Acumular 800 de ouro",
+      "sucesso": true,
+      "dias": 13,
+      "ouro": 802,
+      "acoes": 411,
+      "ms": 56,
+      "heapMB": 38,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 80,
+          "energia": 30,
+          "receita": 0,
+          "gasto": 20
+        },
+        {
+          "dia": 2,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 232,
+          "energia": 68,
+          "receita": 192,
+          "gasto": 40
+        },
+        {
+          "dia": 5,
+          "ouro": 286,
+          "energia": 92,
+          "receita": 64,
+          "gasto": 10
+        },
+        {
+          "dia": 6,
+          "ouro": 286,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 476,
+          "energia": 70,
+          "receita": 240,
+          "gasto": 50
+        },
+        {
+          "dia": 8,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 9,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 654,
+          "energia": 40,
+          "receita": 228,
+          "gasto": 50
+        },
+        {
+          "dia": 11,
+          "ouro": 654,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 12,
+          "ouro": 654,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 13,
+          "ouro": 802,
+          "energia": 88,
+          "receita": 148,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 307,
+        "water": 17,
+        "market": 38,
+        "bed": 13,
+        "shipping": 36
+      },
+      "compras": {
+        "item_seed_wheat": 34
+      },
+      "replay": "poupador-192-base.json"
+    },
+    {
+      "perfil": "poupador",
+      "mundo": 192,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Acumular 800 de ouro",
+      "sucesso": true,
+      "dias": 12,
+      "ouro": 814,
+      "acoes": 379,
+      "ms": 55,
+      "heapMB": 39,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 76,
+          "energia": 30,
+          "receita": 0,
+          "gasto": 24
+        },
+        {
+          "dia": 2,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 148,
+          "energia": 84,
+          "receita": 96,
+          "gasto": 24
+        },
+        {
+          "dia": 5,
+          "ouro": 304,
+          "energia": 76,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 6,
+          "ouro": 304,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 408,
+          "energia": 82,
+          "receita": 128,
+          "gasto": 24
+        },
+        {
+          "dia": 8,
+          "ouro": 564,
+          "energia": 56,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 9,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 11,
+          "ouro": 662,
+          "energia": 84,
+          "receita": 122,
+          "gasto": 24
+        },
+        {
+          "dia": 12,
+          "ouro": 814,
+          "energia": 90,
+          "receita": 152,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 291,
+        "water": 15,
+        "market": 32,
+        "bed": 12,
+        "shipping": 29
+      },
+      "compras": {
+        "item_seed_carrot": 28
+      },
+      "replay": "poupador-192-experimento.json"
+    },
+    {
+      "perfil": "granjeiro",
+      "mundo": 441,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Entregar galinheiro",
+      "sucesso": true,
+      "dias": 6,
+      "ouro": 22,
+      "acoes": 121,
+      "ms": 20,
+      "heapMB": 32,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 80,
+          "energia": 12,
+          "receita": 0,
+          "gasto": 20
+        },
+        {
+          "dia": 2,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 272,
+          "energia": 84,
+          "receita": 192,
+          "gasto": 0
+        },
+        {
+          "dia": 5,
+          "ouro": 22,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 250
+        },
+        {
+          "dia": 6,
+          "ouro": 22,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 94,
+        "water": 5,
+        "market": 4,
+        "forest": 3,
+        "bed": 6,
+        "shipping": 8,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_wheat": 4
+      },
+      "replay": "granjeiro-441-base.json"
+    },
+    {
+      "perfil": "granjeiro",
+      "mundo": 441,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Entregar galinheiro",
+      "sucesso": true,
+      "dias": 7,
+      "ouro": 26,
+      "acoes": 141,
+      "ms": 26,
+      "heapMB": 36,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 76,
+          "energia": 12,
+          "receita": 0,
+          "gasto": 24
+        },
+        {
+          "dia": 2,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 148,
+          "energia": 84,
+          "receita": 96,
+          "gasto": 24
+        },
+        {
+          "dia": 5,
+          "ouro": 276,
+          "energia": 92,
+          "receita": 128,
+          "gasto": 0
+        },
+        {
+          "dia": 6,
+          "ouro": 26,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 250
+        },
+        {
+          "dia": 7,
+          "ouro": 26,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 109,
+        "water": 5,
+        "market": 8,
+        "forest": 3,
+        "bed": 7,
+        "shipping": 8,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_carrot": 8
+      },
+      "replay": "granjeiro-441-experimento.json"
+    },
+    {
+      "perfil": "construtor",
+      "mundo": 441,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Entregar celeiro",
+      "sucesso": true,
+      "dias": 13,
+      "ouro": 8,
+      "acoes": 335,
+      "ms": 54,
+      "heapMB": 33,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 80,
+          "energia": 4,
+          "receita": 0,
+          "gasto": 20
+        },
+        {
+          "dia": 2,
+          "ouro": 80,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 80,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 232,
+          "energia": 68,
+          "receita": 192,
+          "gasto": 40
+        },
+        {
+          "dia": 5,
+          "ouro": 286,
+          "energia": 92,
+          "receita": 64,
+          "gasto": 10
+        },
+        {
+          "dia": 6,
+          "ouro": 286,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 476,
+          "energia": 70,
+          "receita": 240,
+          "gasto": 50
+        },
+        {
+          "dia": 8,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 9,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 658,
+          "energia": 84,
+          "receita": 182,
+          "gasto": 0
+        },
+        {
+          "dia": 11,
+          "ouro": 8,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 650
+        },
+        {
+          "dia": 12,
+          "ouro": 8,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 13,
+          "ouro": 8,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 244,
+        "water": 13,
+        "market": 27,
+        "forest": 9,
+        "bed": 13,
+        "shipping": 28,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_wheat": 24
+      },
+      "replay": "construtor-441-base.json"
+    },
+    {
+      "perfil": "construtor",
+      "mundo": 441,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Entregar celeiro",
+      "sucesso": true,
+      "dias": 14,
+      "ouro": 5,
+      "acoes": 355,
+      "ms": 62,
+      "heapMB": 36,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 76,
+          "energia": 4,
+          "receita": 0,
+          "gasto": 24
+        },
+        {
+          "dia": 2,
+          "ouro": 76,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 76,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 148,
+          "energia": 84,
+          "receita": 96,
+          "gasto": 24
+        },
+        {
+          "dia": 5,
+          "ouro": 304,
+          "energia": 76,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 6,
+          "ouro": 304,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 408,
+          "energia": 82,
+          "receita": 128,
+          "gasto": 24
+        },
+        {
+          "dia": 8,
+          "ouro": 564,
+          "energia": 56,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 9,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 11,
+          "ouro": 655,
+          "energia": 94,
+          "receita": 91,
+          "gasto": 0
+        },
+        {
+          "dia": 12,
+          "ouro": 5,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 650
+        },
+        {
+          "dia": 13,
+          "ouro": 5,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 14,
+          "ouro": 5,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 265,
+        "water": 15,
+        "market": 28,
+        "forest": 9,
+        "bed": 14,
+        "shipping": 23,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_carrot": 24
+      },
+      "replay": "construtor-441-experimento.json"
+    },
+    {
+      "perfil": "poupador",
+      "mundo": 441,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Acumular 800 de ouro",
+      "sucesso": true,
+      "dias": 13,
+      "ouro": 802,
+      "acoes": 410,
+      "ms": 56,
+      "heapMB": 39,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 80,
+          "energia": 30,
+          "receita": 0,
+          "gasto": 20
+        },
+        {
+          "dia": 2,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 232,
+          "energia": 68,
+          "receita": 192,
+          "gasto": 40
+        },
+        {
+          "dia": 5,
+          "ouro": 286,
+          "energia": 92,
+          "receita": 64,
+          "gasto": 10
+        },
+        {
+          "dia": 6,
+          "ouro": 286,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 476,
+          "energia": 70,
+          "receita": 240,
+          "gasto": 50
+        },
+        {
+          "dia": 8,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 9,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 654,
+          "energia": 40,
+          "receita": 228,
+          "gasto": 50
+        },
+        {
+          "dia": 11,
+          "ouro": 654,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 12,
+          "ouro": 654,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 13,
+          "ouro": 802,
+          "energia": 88,
+          "receita": 148,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 307,
+        "water": 17,
+        "market": 37,
+        "bed": 13,
+        "shipping": 36
+      },
+      "compras": {
+        "item_seed_wheat": 34
+      },
+      "replay": "poupador-441-base.json"
+    },
+    {
+      "perfil": "poupador",
+      "mundo": 441,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Acumular 800 de ouro",
+      "sucesso": true,
+      "dias": 12,
+      "ouro": 814,
+      "acoes": 379,
+      "ms": 47,
+      "heapMB": 40,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 76,
+          "energia": 30,
+          "receita": 0,
+          "gasto": 24
+        },
+        {
+          "dia": 2,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 148,
+          "energia": 84,
+          "receita": 96,
+          "gasto": 24
+        },
+        {
+          "dia": 5,
+          "ouro": 304,
+          "energia": 76,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 6,
+          "ouro": 304,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 408,
+          "energia": 82,
+          "receita": 128,
+          "gasto": 24
+        },
+        {
+          "dia": 8,
+          "ouro": 564,
+          "energia": 56,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 9,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 11,
+          "ouro": 662,
+          "energia": 84,
+          "receita": 122,
+          "gasto": 24
+        },
+        {
+          "dia": 12,
+          "ouro": 814,
+          "energia": 90,
+          "receita": 152,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 291,
+        "water": 15,
+        "market": 32,
+        "bed": 12,
+        "shipping": 29
+      },
+      "compras": {
+        "item_seed_carrot": 28
+      },
+      "replay": "poupador-441-experimento.json"
+    },
+    {
+      "perfil": "granjeiro",
+      "mundo": 713,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Entregar galinheiro",
+      "sucesso": true,
+      "dias": 6,
+      "ouro": 22,
+      "acoes": 121,
+      "ms": 19,
+      "heapMB": 45,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 80,
+          "energia": 12,
+          "receita": 0,
+          "gasto": 20
+        },
+        {
+          "dia": 2,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 272,
+          "energia": 84,
+          "receita": 192,
+          "gasto": 0
+        },
+        {
+          "dia": 5,
+          "ouro": 22,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 250
+        },
+        {
+          "dia": 6,
+          "ouro": 22,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 94,
+        "water": 5,
+        "market": 4,
+        "forest": 3,
+        "bed": 6,
+        "shipping": 8,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_wheat": 4
+      },
+      "replay": "granjeiro-713-base.json"
+    },
+    {
+      "perfil": "granjeiro",
+      "mundo": 713,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Entregar galinheiro",
+      "sucesso": true,
+      "dias": 7,
+      "ouro": 26,
+      "acoes": 143,
+      "ms": 24,
+      "heapMB": 43,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 76,
+          "energia": 12,
+          "receita": 0,
+          "gasto": 24
+        },
+        {
+          "dia": 2,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 148,
+          "energia": 84,
+          "receita": 96,
+          "gasto": 24
+        },
+        {
+          "dia": 5,
+          "ouro": 276,
+          "energia": 92,
+          "receita": 128,
+          "gasto": 0
+        },
+        {
+          "dia": 6,
+          "ouro": 26,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 250
+        },
+        {
+          "dia": 7,
+          "ouro": 26,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 109,
+        "water": 5,
+        "market": 10,
+        "forest": 3,
+        "bed": 7,
+        "shipping": 8,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_carrot": 8
+      },
+      "replay": "granjeiro-713-experimento.json"
+    },
+    {
+      "perfil": "construtor",
+      "mundo": 713,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Entregar celeiro",
+      "sucesso": true,
+      "dias": 13,
+      "ouro": 8,
+      "acoes": 335,
+      "ms": 54,
+      "heapMB": 51,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 80,
+          "energia": 4,
+          "receita": 0,
+          "gasto": 20
+        },
+        {
+          "dia": 2,
+          "ouro": 80,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 80,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 232,
+          "energia": 68,
+          "receita": 192,
+          "gasto": 40
+        },
+        {
+          "dia": 5,
+          "ouro": 286,
+          "energia": 92,
+          "receita": 64,
+          "gasto": 10
+        },
+        {
+          "dia": 6,
+          "ouro": 286,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 476,
+          "energia": 70,
+          "receita": 240,
+          "gasto": 50
+        },
+        {
+          "dia": 8,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 9,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 658,
+          "energia": 84,
+          "receita": 182,
+          "gasto": 0
+        },
+        {
+          "dia": 11,
+          "ouro": 8,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 650
+        },
+        {
+          "dia": 12,
+          "ouro": 8,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 13,
+          "ouro": 8,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 244,
+        "water": 13,
+        "market": 27,
+        "forest": 9,
+        "bed": 13,
+        "shipping": 28,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_wheat": 24
+      },
+      "replay": "construtor-713-base.json"
+    },
+    {
+      "perfil": "construtor",
+      "mundo": 713,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Entregar celeiro",
+      "sucesso": true,
+      "dias": 14,
+      "ouro": 5,
+      "acoes": 354,
+      "ms": 53,
+      "heapMB": 57,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 76,
+          "energia": 4,
+          "receita": 0,
+          "gasto": 24
+        },
+        {
+          "dia": 2,
+          "ouro": 76,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 76,
+          "energia": 72,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 148,
+          "energia": 84,
+          "receita": 96,
+          "gasto": 24
+        },
+        {
+          "dia": 5,
+          "ouro": 304,
+          "energia": 76,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 6,
+          "ouro": 304,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 408,
+          "energia": 82,
+          "receita": 128,
+          "gasto": 24
+        },
+        {
+          "dia": 8,
+          "ouro": 564,
+          "energia": 56,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 9,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 11,
+          "ouro": 655,
+          "energia": 94,
+          "receita": 91,
+          "gasto": 0
+        },
+        {
+          "dia": 12,
+          "ouro": 5,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 650
+        },
+        {
+          "dia": 13,
+          "ouro": 5,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 14,
+          "ouro": 5,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 265,
+        "water": 15,
+        "market": 27,
+        "forest": 9,
+        "bed": 14,
+        "shipping": 23,
+        "buildings": 1
+      },
+      "compras": {
+        "item_seed_carrot": 24
+      },
+      "replay": "construtor-713-experimento.json"
+    },
+    {
+      "perfil": "poupador",
+      "mundo": 713,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Acumular 800 de ouro",
+      "sucesso": true,
+      "dias": 13,
+      "ouro": 802,
+      "acoes": 411,
+      "ms": 45,
+      "heapMB": 55,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 80,
+          "energia": 30,
+          "receita": 0,
+          "gasto": 20
+        },
+        {
+          "dia": 2,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 80,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 232,
+          "energia": 68,
+          "receita": 192,
+          "gasto": 40
+        },
+        {
+          "dia": 5,
+          "ouro": 286,
+          "energia": 92,
+          "receita": 64,
+          "gasto": 10
+        },
+        {
+          "dia": 6,
+          "ouro": 286,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 476,
+          "energia": 70,
+          "receita": 240,
+          "gasto": 50
+        },
+        {
+          "dia": 8,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 9,
+          "ouro": 476,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 654,
+          "energia": 40,
+          "receita": 228,
+          "gasto": 50
+        },
+        {
+          "dia": 11,
+          "ouro": 654,
+          "energia": 100,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 12,
+          "ouro": 654,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 13,
+          "ouro": 802,
+          "energia": 88,
+          "receita": 148,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 307,
+        "water": 17,
+        "market": 38,
+        "bed": 13,
+        "shipping": 36
+      },
+      "compras": {
+        "item_seed_wheat": 34
+      },
+      "replay": "poupador-713-base.json"
+    },
+    {
+      "perfil": "poupador",
+      "mundo": 713,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Acumular 800 de ouro",
+      "sucesso": true,
+      "dias": 12,
+      "ouro": 814,
+      "acoes": 380,
+      "ms": 41,
+      "heapMB": 58,
+      "diario": [
+        {
+          "dia": 1,
+          "ouro": 76,
+          "energia": 30,
+          "receita": 0,
+          "gasto": 24
+        },
+        {
+          "dia": 2,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 3,
+          "ouro": 76,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 4,
+          "ouro": 148,
+          "energia": 84,
+          "receita": 96,
+          "gasto": 24
+        },
+        {
+          "dia": 5,
+          "ouro": 304,
+          "energia": 76,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 6,
+          "ouro": 304,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 7,
+          "ouro": 408,
+          "energia": 82,
+          "receita": 128,
+          "gasto": 24
+        },
+        {
+          "dia": 8,
+          "ouro": 564,
+          "energia": 56,
+          "receita": 192,
+          "gasto": 36
+        },
+        {
+          "dia": 9,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 10,
+          "ouro": 564,
+          "energia": 80,
+          "receita": 0,
+          "gasto": 0
+        },
+        {
+          "dia": 11,
+          "ouro": 662,
+          "energia": 84,
+          "receita": 122,
+          "gasto": 24
+        },
+        {
+          "dia": 12,
+          "ouro": 814,
+          "energia": 90,
+          "receita": 152,
+          "gasto": 0
+        }
+      ],
+      "visitas": {
+        "plots": 291,
+        "water": 15,
+        "market": 33,
+        "bed": 12,
+        "shipping": 29
+      },
+      "compras": {
+        "item_seed_carrot": 28
+      },
+      "replay": "poupador-713-experimento.json"
+    }
+  ],
+  "campanhas": [
+    {
+      "perfil": "arqueiro",
+      "mundo": 192,
+      "andar": 2,
+      "nivel": 3,
+      "ouro": 11,
+      "vitoria": false,
+      "fim": "sem flechas",
+      "arma": "weapon_bow_basic",
+      "abates": 27,
+      "passos": 1289,
+      "reparos": 1,
+      "pocoes": 2,
+      "magias": {},
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "arqueiro",
+      "mundo": 441,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 3,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_bow_basic",
+      "abates": 14,
+      "passos": 318,
+      "reparos": 0,
+      "pocoes": 0,
+      "magias": {},
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "arqueiro",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 4,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_bow_basic",
+      "abates": 27,
+      "passos": 539,
+      "reparos": 0,
+      "pocoes": 0,
+      "magias": {},
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "explorador",
+      "mundo": 192,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 6,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 16,
+      "passos": 270,
+      "reparos": 0,
+      "pocoes": 4,
+      "magias": {
+        "C01": 8
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "explorador",
+      "mundo": 441,
+      "andar": 1,
+      "nivel": 3,
+      "ouro": 1,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 22,
+      "passos": 317,
+      "reparos": 0,
+      "pocoes": 5,
+      "magias": {
+        "C01": 8
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "explorador",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 10,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 23,
+      "passos": 456,
+      "reparos": 0,
+      "pocoes": 5,
+      "magias": {
+        "C01": 14
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "guerreiro",
+      "mundo": 192,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 21,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 14,
+      "passos": 305,
+      "reparos": 0,
+      "pocoes": 3,
+      "magias": {
+        "C01": 4
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "guerreiro",
+      "mundo": 441,
+      "andar": 3,
+      "nivel": 3,
+      "ouro": 34,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 37,
+      "passos": 805,
+      "reparos": 1,
+      "pocoes": 8,
+      "magias": {
+        "C01": 24
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "guerreiro",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 20,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 23,
+      "passos": 341,
+      "reparos": 0,
+      "pocoes": 4,
+      "magias": {
+        "C01": 9
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "iniciante",
+      "mundo": 192,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 15,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 11,
+      "passos": 313,
+      "reparos": 0,
+      "pocoes": 3,
+      "magias": {
+        "C01": 3
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "iniciante",
+      "mundo": 441,
+      "andar": 3,
+      "nivel": 3,
+      "ouro": 56,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 46,
+      "passos": 850,
+      "reparos": 1,
+      "pocoes": 9,
+      "magias": {
+        "C01": 26
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "iniciante",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 7,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 11,
+      "passos": 225,
+      "reparos": 0,
+      "pocoes": 3,
+      "magias": {
+        "C01": 6
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "mago",
+      "mundo": 192,
+      "andar": 19,
+      "nivel": 15,
+      "ouro": 593,
+      "vitoria": false,
+      "fim": "Conclua “O Guardião da Água” · Andar 20 · dia 29 · 8 dias restantes",
+      "arma": "weapon_staff_oak",
+      "abates": 464,
+      "passos": 15984,
+      "reparos": 0,
+      "pocoes": 78,
+      "magias": {
+        "arcane_projectile": 156,
+        "M01": 580,
+        "M06": 111,
+        "M05": 139,
+        "M15": 7
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ],
+        "10": [
+          8,
+          7294,
+          5
+        ]
+      }
+    },
+    {
+      "perfil": "mago",
+      "mundo": 441,
+      "andar": 2,
+      "nivel": 2,
+      "ouro": 40,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_staff_apprentice",
+      "abates": 11,
+      "passos": 595,
+      "reparos": 0,
+      "pocoes": 4,
+      "magias": {
+        "arcane_projectile": 37,
+        "M01": 13
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "mago",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 1,
+      "ouro": 38,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_staff_apprentice",
+      "abates": 6,
+      "passos": 382,
+      "reparos": 0,
+      "pocoes": 2,
+      "magias": {
+        "arcane_projectile": 31
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "otimizador",
+      "mundo": 192,
+      "andar": 5,
+      "nivel": 5,
+      "ouro": 164,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 98,
+      "passos": 1679,
+      "reparos": 2,
+      "pocoes": 21,
+      "magias": {
+        "C01": 51
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "otimizador",
+      "mundo": 441,
+      "andar": 7,
+      "nivel": 5,
+      "ouro": 40,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 112,
+      "passos": 2338,
+      "reparos": 3,
+      "pocoes": 29,
+      "magias": {
+        "C01": 73
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "otimizador",
+      "mundo": 713,
+      "andar": 2,
+      "nivel": 3,
+      "ouro": 174,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 43,
+      "passos": 670,
+      "reparos": 1,
+      "pocoes": 9,
+      "magias": {
+        "C01": 20
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "alertas": [],
+  "replays": 18,
+  "visual": {
+    "status": "PASS",
+    "largura": 960,
+    "altura": 600,
+    "limiteCanal": 32,
+    "limiteFracao": 0.03,
+    "cenas": [
+      {
+        "cena": "farm",
+        "imagem": "farm.png",
+        "intervalosMs": [
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.5,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7
+        ],
+        "medianaMs": 16.7,
+        "p95Ms": 16.7,
+        "diferenca": 0.003592013888888889,
+        "status": "PASS"
+      },
+      {
+        "cena": "town",
+        "imagem": "town.png",
+        "intervalosMs": [
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.5,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.5,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6
+        ],
+        "medianaMs": 16.7,
+        "p95Ms": 16.8,
+        "diferenca": 0.00359375,
+        "status": "PASS"
+      },
+      {
+        "cena": "interior",
+        "imagem": "interior.png",
+        "intervalosMs": [
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.5,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.8,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.6
+        ],
+        "medianaMs": 16.7,
+        "p95Ms": 16.7,
+        "diferenca": 0.0004652777777777778,
+        "status": "PASS"
+      }
+    ],
+    "erros": [],
+    "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "longevidade": [
+    {
+      "perfil": "longevo",
+      "mundo": 192,
+      "variante": "base",
+      "preco": 5,
+      "objetivo": "Completar horizonte com recargas diárias",
+      "sucesso": true,
+      "dias": 1120,
+      "ouro": 50136,
+      "acoes": 27728,
+      "ms": 3282,
+      "heapMB": 120,
+      "visitas": {
+        "plots": 20081,
+        "water": 1261,
+        "market": 2789,
+        "bed": 1120,
+        "shipping": 2477
+      },
+      "compras": {
+        "item_seed_wheat": 1794,
+        "item_seed_carrot": 680
+      }
+    },
+    {
+      "perfil": "longevo",
+      "mundo": 192,
+      "variante": "experimento",
+      "preco": 9,
+      "objetivo": "Completar horizonte com recargas diárias",
+      "sucesso": true,
+      "dias": 1120,
+      "ouro": 47758,
+      "acoes": 27147,
+      "ms": 2904,
+      "heapMB": 168,
+      "visitas": {
+        "plots": 19869,
+        "water": 1258,
+        "market": 2623,
+        "bed": 1120,
+        "shipping": 2277
+      },
+      "compras": {
+        "item_seed_carrot": 1356,
+        "item_seed_wheat": 918
+      }
+    }
+  ]
+}

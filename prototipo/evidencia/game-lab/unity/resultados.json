@@ -1,0 +1,18 @@
+[
+  {
+    "rodada": "campanha6",
+    "resultado": "Passed",
+    "casos": "2",
+    "resumo": "GameLab campaign=domain quests=21 depth=101 kills=329 attacks=34721 retreats=8447 recoveries=1991 tiles=9475",
+    "xmlSHA256": "DCDF8D7C410E737EF227FC51BD6B774B95AFC1A45F949502E3DB8FE919DEE5FF",
+    "logSHA256": "C6CD061EF4E41E9CD1432112BBAD997062B56F0B9DD165608F88212C347A21B7"
+  },
+  {
+    "rodada": "campanha7",
+    "resultado": "Passed",
+    "casos": "2",
+    "resumo": "GameLab campaign=domain quests=21 depth=101 kills=329 attacks=34721 retreats=8447 recoveries=1991 tiles=9475",
+    "xmlSHA256": "72C2E5D747CCCB69C04D98437F0060BEA3144DD26921E829346F0F19D7E0A527",
+    "logSHA256": "2FEEA590F61A39C07257F78FFD99BF81E2D99EFFA419F13BFC56C974446D1999"
+  }
+]

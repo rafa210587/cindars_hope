@@ -156,7 +156,10 @@ namespace CindarsHope.Player.Movement
             // arch: quebra do par mutuo Combat|Player (2026-07-16) — le via porta neutra em vez de
             // nomear CindarsHope.Combat.StatusEffect.PlayerStatusReceiver.
             var stunned = ActionBlockProvider.IsActionBlocked != null && ActionBlockProvider.IsActionBlocked();
-            var sprintHeld = PlayerMovementActionInput.IsSprintHeld();
+            var keys = _playerController?.KeyReader;
+            var sprintHeld = keys != null && keys != InputRouting.UnityLegacyPlayerKeyReader.Instance
+                ? keys.GetKey(KeyCode.LeftControl)
+                : PlayerMovementActionInput.IsSprintHeld();
             var hasStamina = _staminaManager == null || _staminaManager.CurrentStamina > 0;
 
             var shouldSprint = SprintRules.ShouldSprint(inCombat, sprintHeld, stunned, modalOpen, hasStamina);

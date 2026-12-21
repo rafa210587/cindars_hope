@@ -21,6 +21,8 @@ Choose by intended behavior and risk, not file count:
 | New feature or cohesive planned maintenance | Approved spec; use the short maintenance format when sufficient, then `spec-execution`. |
 | Save/IDs, cross-system, lifecycle or structural contract change | Review affected contracts and integration risks before editing; use the existing spec or amend/create the necessary scoped spec. A one-line diff can take this journey. |
 
+Always test game behavior through a simulator first. Follow [the mandatory simulation rule](AGENTS.md#regra-obrigatória-de-testes-por-simulador) in every session and delegated task. Expand simulator coverage for missing scenarios. Skip standalone unit test creation and runs by default. Keep mandatory checks and document any exception under that rule.
+
 Escalate when discovery changes the risk or intended contract; continue independent authorized
 work. A bugfix request does not authorize a new feature. Reuse existing tests/evidence and add
 only missing coverage. A reversible wording fix needs inspection, not a new test suite.

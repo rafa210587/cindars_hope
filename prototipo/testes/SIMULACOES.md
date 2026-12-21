@@ -1,0 +1,445 @@
+# Simulações do protótipo e da Unity
+
+## Rotina de validação
+
+Siga a [regra do projeto](../../AGENTS.md#regra-obrigatória-de-testes-por-simulador) sempre que testar comportamento. Comece pelo cenário mais curto que possa falhar se a regra estiver errada.
+
+| Momento | Cenário | O que conferir |
+|---|---|---|
+| Alteração no protótipo | Simulador específico desta página ou [perfil curto](#simulador-de-campanhas-e-temporadas) | Resultado esperado com perfil, semente e duração fixos |
+| Alteração na Unity | [Academia](#academia-e-reprodução-na-unity) ou [controles em PlayMode](#jogadores-pelos-controles-na-unity) | XML do cenário e estado final observado na Unity |
+| Integração | Fluxo completo entre os sistemas alterados | Por exemplo, comprar minério, fabricar, equipar e conferir a instância e o saldo |
+| Preparação de versão | Repetir os fluxos relevantes em várias sementes pareadas | Comparar com a referência e separar falha técnica, derrota e mudança de comportamento |
+
+Registre o comando, a versão, as entradas, o resultado esperado, o observado e o caminho da evidência. Se o cenário faltar, amplie o simulador. Se houver bloqueio técnico, documente a tentativa e mantenha a validação pendente. Preserve as referências originais. Use testes focados para riscos específicos e playtest humano para avaliar clareza, ritmo e diversão.
+
+A etapa 1 do Game Lab terminou. As campanhas completas e o aprendizado adaptativo continuam pausados. Use a academia e os cenários curtos na rotina. Consulte os [limites medidos](../evidencia/game-lab/unity/academia/mundos.txt) antes de interpretar uma vitória isolada como progresso na campanha.
+
+## Lembranças entre moradores
+
+Execute `node prototipo/testes/simular-memoria.cjs`. No dia 65, com Água e Memória integradas, o cenário seleciona cada dupla pela agenda real, simula presença e ausência do jogador e compara as três saídas. Nos três dias seguintes à cena, quem a testemunhou pode conversar com o primeiro morador. A partir do quarto dia, o reencontro segue a resposta salva ou a iniciativa da dupla. O segundo morador comenta o ocorrido na rotina de trabalho por três dias. A agenda e as interações usam o jogo. O dia, os itens e os marcos da campanha são entradas controladas.
+
+Passaram as 30 rotas de dez duplas, incluindo recarga, bloqueio com fragmento na mochila, presença, decisão anterior, confiança ou respeito, vestígio e vínculo descoberto. O Livro-Razão condiciona Tovin e Mara, Alaric e Velorin, Mara e Thalindra. Yael e Maelor se encontram à noite com tempo favorável. A Vida encerra as nove histórias dessa fase. Só após integrar a Vida e concluir a missão correspondente Thalindra pode conversar com Nymirian no arquivo.
+
+Na segunda rodada, as agendas sem intervenção das sementes 17, 108, 257, 512 e 863 produziram inicialmente 12, 11, 10, 11 e 12 cenas nos 28 dias. Com a mesma entrada, após aproveitar lacunas dos dias regulares, as cinco tiveram as 18 cenas possíveis. Nos 28 dias seguintes, a Vida foi ativada pelo cenário e a última dupla teve os dois encontros em todas as sementes. A agenda ter realizado a cena não garante que o jogador a tenha presenciado.
+
+Para repetir a conversa com Corvus ou Thalindra a 412 × 780, rode `node prototipo/testes/navegador.cjs --memoria-moradores --templo` ou `node prototipo/testes/navegador.cjs --memoria-moradores --arquivo`. Cada cenário prepara os marcos, caminha até o encontro, confirma a presença do jogador e verifica a resposta dada no dia seguinte. Capturas em `Library/memoria-templo.png` e `Library/memoria-arquivo.png`.
+
+Em `node prototipo/testes/navegador.cjs --memoria-moradores`, o personagem caminhou até Brumdar na ferraria, ouviu a conversa com Dagna e voltou no dia seguinte para sugerir que o nome dela fosse gravado. Captura em `Library/memoria-forja.png` a 412 × 780. O cenário `--encontros` também verificou proximidade, recarga e vestígio na banca.
+
+## Acordos da Água nos atos seguintes
+
+Execute `node prototipo/testes/simular-pedidos-agua.cjs`. A partir de cada uma das nove entregas do dia 33, a semente 17 e os marcos de missão fornecidos pelo cenário abriram a primeira rodada no dia 45 e a disputa no dia 74. Cada disputa seguiu quatro caminhos até a Litania, incluindo deixar a decisão anterior em vigor. As 36 sequências passaram. O cenário confere o dia da reposição, a duração de sete dias, o destino de cada lote, a integridade das escolhas ao recarregar e a ausência de pagamento na renegociação. Os atos são entradas controladas. A agenda, as lojas e as falas usam o jogo.
+
+Com as três entregas coexistindo, as sementes 17, 108, 257, 512 e 863 tiveram as três disputas em 28 dias desde o dia 66 mesmo sem a cena de Prata. Nenhuma rodada surgiu nos 28 dias simulados depois da escolha final. As ofertas valem por uma semana a partir da manhã seguinte ao encontro ou à assinatura. Uma nova rodada substitui a anterior, sem somar lotes. A margem direta da renegociação é zero. O desconto local continua limitado ao primeiro pão diário, sujeito ao teto de revenda.
+
+Em `node prototipo/testes/navegador.cjs --pedidos-agua`, Renko divide a primeira carga e o jogador escolhe priorizar Mella depois da disputa. Os dois destinos ficam registrados. Captura em `Library/agua-acordo.png` a 412 × 780. A suíte de encontros percorreu 183 variantes cadastradas, das quais 27 são destas rodadas. Cada dupla tem no máximo uma cena por rodada.
+
+## Pedidos e comércio da Água
+
+Execute `node prototipo/testes/simular-pedidos-agua.cjs` na raiz. Dia 33, semente 17, tempo aberto, primeiro com o fragmento na mochila e depois integrado. O cenário usa a agenda, os diálogos, as lojas e o diário do jogo. Os nove caminhos passaram. Foram verificados bloqueio antes da integração, limite da Memória, adiamento, custos, vínculo do solicitante, recarga, pagamento único, compra, limite de revenda, retorno pela outra pessoa, reposição e expiração. A entrada em cada loja é preparada pelo cenário. Em `node prototipo/testes/navegador.cjs --pedidos-agua` o herói caminha até Renko e divide a remessa em 412 × 780.
+
+Cada pedido consome 4 madeiras, 6 pedras ou 1 trigo conforme o solicitante. Cada conjunto vale 12 pelo preço-base. O frete segue a comissão de 12 da conta da farinha. Os lotes seguem as quantidades dos acordos da cidade.
+
+| Escolha | Ouro por pedido único | Custo adicional | Margem sobre valor-base | Efeito durante 7 dias a partir da entrega |
+|---|---:|---|---:|---|
+| Prioridade local | 12 | Compra opcional de pão | 0 | +2 unidades e redução de 10% no primeiro pão do dia no balcão indicado |
+| Frete | 24 | Nenhum | 12 | +2 unidades no balcão comercial |
+| Divisão | 12 | 2 águas da mochila | 0 antes da água | +1 unidade em cada balcão |
+
+Os três fretes juntos geram até 36 de margem única. O pão mantém o teto de revenda abaixo do preço pago. A comparação de 42 dias com `--perfis fazendeiro,comerciante,caotico --sementes 192` manteve os saldos de 1878, 3205 e 3157 sem adesão automática aos pedidos. A suíte ampliada teve 327 aprovações e a mesma falha anterior de navegação até a margem da caverna em `economia-vale.test.cjs`, com destino nulo em `mundo.js`.
+
+## Bairros de Brasa e volta da Água
+
+Rode `node prototipo/testes/simular-bairros-brasa.cjs`. Nos dias 30 e 38, o cenário procura horários permitidos para as três duplas, entra nos interiores e verifica presença, proximidade, escolhas, recarga e vestígios. Nos dias 24, 30 e 57 compara a Água carregada e integrada. A agenda de Brasa avança com as sementes 17, 108, 257, 512 e 863. A integração no dia 32 é uma entrada controlada. Nas cinco agendas ocorreram os seis encontros, com os festivais livres e sem antecipar a Água.
+
+Para comparar a economia, execute `node prototipo/testes/simular.cjs --perfis fazendeiro,comerciante,caotico --sementes 192 --dias 42` com `--saida Library/brasa-bairros-antes.json` antes da mudança e `--comparar Library/brasa-bairros-antes.json` depois. Os três perfis terminaram sem erros e conservaram os saldos de 1878, 3205 e 3157, respectivamente.
+
+Rode `node prototipo/testes/navegador.cjs --bairros-brasa` para obter as capturas em `Library/bairros-*.png`. Nove posições caminháveis verificadas a 900 × 610. Inspeção da câmera e dos mapas da cidade e da fazenda confirmou enfeites no eixo dos toldos e jatos apenas com Água integrada. Os interiores usam as prateleiras da parede frontal. A lembrança pessoal de Gruta tem prioridade sobre a jarra. As decorações usam as bases existentes, sem novas interações. O teste de posição não percorre todos os acessos por clique.
+
+## Companheiros em combate
+
+Para Sael e Gurd rode `node prototipo/testes/simular-movimentos-dupla.cjs` e `node prototipo/testes/simular-habilidades-dupla.cjs`. O primeiro percorre movimentos civis e equipados com Canvas simulado. O segundo confere efeitos, recargas e maestria nas oito direções. Veja os [encontros na câmera, entradas e limites](../evidencia/duelo-elenco/README.md).
+
+## Marcha dos personagens articulados
+
+Execute `node prototipo/testes/auditar-articulados.cjs` na raiz. O cenário determinístico percorre oito rumos e 20 fases de caminhada por perfil, incluindo a passagem 19 → 0. O protagonista aparece armado com broquel em `player` e de mãos livres com a espada inicial oculta em `civil`. Sael carrega a rede, Gurd usa a postura civil e Brumdar passa pela montagem do manequim. A camada traseira das mangas do protagonista, Sael e Gurd é conferida em todos os rumos. Veja os [vídeos dos ombros](../evidencia/ombros-elenco/README.md), a [câmera da ferraria](../evidencia/camera-articulados/README.md) e a [primeira comparação isolada](../evidencia/articulados/README.md).
+
+Para conferir os ofícios no posto real, rode também `node --test prototipo/testes/habitantes.test.cjs prototipo/testes/brumdar-oficio.test.cjs`. O primeiro percorre a agenda de Brumdar e a geometria da ferraria. O segundo verifica as pegas nos oito rumos. Verifique a câmera separadamente, inclusive quando o balcão encobre os braços.
+
+Cada resultado mostra o pior caso por métrica. `side` identifica o índice do membro na pose. Em `hand`, `elbow` e `foot`, `n` inicia o intervalo até o próximo quadro. `span` mede a diferença entre alcance máximo e mínimo do punho em relação ao ombro no mesmo rumo e lado. As unidades pertencem à grade de cada corpo. `sync` mede a correlação do deslocamento horizontal do punho relativo ao ombro com a posição do pé do mesmo lado, nos dois perfis, ao longo do ciclo. Valores próximos de −1 indicam contrabalanço. O cenário também verifica os dois segmentos de cada braço antes da projeção, as pistas dos pés nas diagonais e a correia do escudo.
+
+Compare as mesmas entradas nas duas revisões. A saída é JSON e o processo falha se exceder as margens locais. Ajuste as margens de outro corpo a partir da arte e do movimento aprovados. Confira o vídeo para avaliar oclusões e recortes. O teste isolado não mede deslizamento no mapa nem valida ataques.
+
+## Vaalara Game Lab
+
+### Infraestrutura de experimentos e regressão
+
+[Painel dos comportamentos](../evidencia/game-lab/infra/index.html) · [Busca de parâmetros](../evidencia/game-lab/infra/busca.json) · [Comparação de referência](../evidencia/game-lab/infra/regressao.json)
+
+Os jogadores são agentes programados com regras e sorteios reproduzíveis. A classe determina equipamento e táticas. A personalidade regula risco. O comportamento opcional acrescenta um hábito com uma sequência de sorteios separada. Nenhum modelo é treinado. Para repetir o ensaio, use diretórios de saída novos na raiz do projeto com Node 24.
+
+```powershell
+node prototipo/testes/lab/index.cjs --classes mago --sementes 192 --referencia prototipo/evidencia/game-lab/cinco-mundos/relatorio.json --saida Library/padrao
+foreach ($nome in 'iniciante','explorador','colecionador','improvisador') {
+  node prototipo/testes/lab/index.cjs --classes mago --sementes 192 --comportamento $nome --saida "Library/perfil-$nome"
+}
+node prototipo/testes/lab/consolidar.cjs Library/painel-habitos Library/padrao Library/perfil-iniciante Library/perfil-explorador Library/perfil-colecionador Library/perfil-improvisador
+node prototipo/testes/lab/busca.cjs prototipo/testes/lab/grade.json Library/ensaio-grade
+```
+
+| Hábito | Decisão | Medida no mundo 192 com mago equilibrado |
+|---|---|---|
+| Iniciante | Atrasar a defesa em 0,1 s em 15% das decisões sob ameaça | 1.081 atrasos |
+| Explorador | Buscar descobertas opcionais | 60 interações |
+| Colecionador | Continuar minerando além das metas | 77 golpes adicionais |
+| Improvisador | Variar a meta de estoque de poções em uma unidade | 183 aumentos e 201 reduções de meta |
+
+Explorador e colecionador tentam desvios em 70% das decisões de coleta na caverna. Tentativa, ganho de minério e compra efetiva são medidas diferentes. Os hábitos representam hipóteses. O nome de um perfil não garante que se comporte como um jogador humano. Em cada campanha, abra Jornada para conferir trechos entre marcos, dias, recuos e tempo de combate. O primeiro trecho inclui o preparo rural. Intervalos entre entregas podem incluir outras atividades.
+
+O comparador verifica mundo, final, classe, perfil, comportamento, variante de munição e parâmetros. A opção `--referencia` seleciona apenas os pares pedidos. Para exigir igualdade dos conjuntos, use `node prototipo/testes/lab/regressao.cjs base.json atual.json` com relatórios completos. Ausências, duplicatas e finais incompletos falham. Como limites iniciais de investigação, o processo também falha com qualquer morte adicional ou aumento superior a 10% em dias, segundos de combate ou recuos. O JSON registra ainda os deltas de ouro, cultivo, poções e flechas.
+
+Para um cenário isolado, acrescente `--ajustes '{"vida":105,"dano":95}'` a uma execução com `--classes`. O Lab permite de 80 a 120% em vida e dano de catálogo dos inimigos, experiência por inimigo (`xp`), ouro das missões (`premio`) e valor da semente de trigo (`trigo`). Os valores são arredondados antes das demais regras do jogo. Cada processo termina descartando os ajustes. O Lab recusa variações sem efeito após arredondamento.
+
+A busca usa um plano JSON com até 64 campanhas, um controle de 100% em cada eixo e final protect. A métrica pode ser dia, segundosCombate, recuos, ouro ou diasCultivo. Vence o menor erro absoluto médio em relação ao alvo sem aumentar mortes em nenhum mundo. O desempate favorece a menor mudança. Se faltar uma campanha, a seleção é anulada. Para analisar lotes já executados nas subpastas dos percentuais em ordem de eixos, use `--analisar` com o mesmo plano antes de existir busca.json. A demonstração usa o dia 236 da referência para conferir se o controle é recuperado. Nenhum resultado altera o jogo.
+
+### Academia e reprodução na Unity
+
+Campanhas completas pausadas. No workflow `vaalara-game-lab.yml`, a opção manual `academia` executa apenas os replays curtos em Windows com Unity 6000.5.7f1 e Direct3D 11. A opção `unity` executa remessas. A comparação de campanhas do protótipo fica condicionada à variável de repositório `VAALARA_CAMPANHAS` com valor `1`.
+
+Execute na raiz do projeto com o editor fechado. Importe a [partida de referência](../evidencia/game-lab/unity/academia/) uma vez por sessão. Cada rodada inicia um processo independente e usa uma cópia temporária do save.
+
+```powershell
+$lab = './tools/unity/Invoke-GameLabAcademy.ps1'
+& $lab -Sessao treino01 -Acao importar
+& $lab -Sessao treino01 -Acao repetir -Exercicio combate
+& $lab -Sessao treino01 -Acao repetir -Exercicio chefe
+& $lab -Sessao treino01 -Acao treinar -Exercicio cerco
+& $lab -Sessao treino01 -Acao treinar -Exercicio corredor
+& $lab -Sessao treino01 -Acao treinar -Exercicio combate -Vezes 2
+```
+
+- `repetir` lê a sequência de teclas e confere cada quadro. Um replay fiel de uma derrota ou de um tempo esgotado é válido como reprodução. O campo `outcome` registra se o jogador venceu o exercício.
+- `treinar` deixa o agente tomar novas decisões a partir do mesmo estado e exige que cumpra a meta. O resumo compara quadros, dano e abates com a referência. Compare tempos apenas entre tentativas que cumpriram a mesma meta. Não há atualização automática de regras.
+- `capturar` inicia uma partida temporária, visita o primeiro andar, volta à fazenda e salva pelo menu. `gravar` carrega esse save para criar a primeira sequência de cada exercício. Resultados de derrota e tempo esgotado permanecem disponíveis mesmo quando a meta falha.
+
+```powershell
+& $lab -Sessao mundo02 -Acao capturar
+& $lab -Sessao mundo02 -Acao gravar -Exercicio travessia
+& $lab -Sessao mundo02 -Acao repetir -Exercicio travessia
+```
+
+Para verificar a reprodução de uma falha, capture outra sessão e use `-Quadros 10` ao gravar a travessia. A gravação deve falhar por tempo esgotado e salvar a tentativa. A repetição deve passar se reproduzir os dez quadros e o mesmo limite. A opção só vale ao gravar. Os treinos da sessão herdam o orçamento do exercício.
+
+| Exercício | Meta dentro de 45 segundos simulados |
+| --- | --- |
+| `travessia` | Chegar vivo a pelo menos dez unidades da entrada usando a rota da saída |
+| `combate` | Registrar ataque efetivo e morte de inimigo com o jogador vivo |
+| `retirada` | Aguardar o primeiro dano, usar a saída do Atlas e chegar vivo à fazenda |
+| `grupo` | Ter dois inimigos simultaneamente a até três unidades e registrar dois abates e ao menos um ataque com o jogador vivo |
+| `cerco` | Detectar dois inimigos vivos a até três unidades, sem parede no caminho e separados por pelo menos 120° em relação ao jogador. Afastar-se pelo menos três unidades do ponto de cerco e permanecer vivo nessa distância sem ameaça próxima visível por meio segundo |
+| `corredor` | Entrar a partir de uma área larga, percorrer pelo menos quatro células longitudinais com largura de uma a três células e sair vivo pela outra ponta em área larga |
+| `chefe` | Acertar o chefe com a espada, sobreviver, zerar a vida dele e confirmar um único evento de derrota do chefe com o portão liberado |
+
+O cerco e o corredor usam a geometria e as ameaças do primeiro andar. Em outros mundos o percurso pode acabar sem encontrar a situação exigida. Nesse caso o exercício não pontua. O [relatório dos encontros](../evidencia/game-lab/unity/academia/encontros.txt) inclui as falhas de diagnóstico. A importação usa `cerco.json`. A gravação `cerco-anterior.json` foi preservada para investigar a diferença na assinatura dos inimigos anterior à sincronização por ticks.
+
+Para `chefe`, a academia carrega a cópia temporária e prepara o andar 15 perto do portão de saída. Essa montagem isolada não comprova a chegada ao andar pela campanha. O jogador usa as teclas normais, a arma do save e enfrenta também os inimigos próximos. A cena atual não associa o perfil de fases ao chefe. A referência mede os acertos da espada, o dano, a vida restante e o bloqueio do portão. O treino abaixo deve acusar derrota enquanto o jogador repetir o desempenho de referência. O replay dessa derrota pode passar.
+
+```powershell
+& $lab -Sessao treino01 -Acao treinar -Exercicio chefe
+```
+
+#### Expedição preparada
+
+O oitavo exercício, `expedicao`, usa o mesmo chefe e exige a mesma vitória. O limite é de 180 segundos simulados para permitir uma luta prolongada. Os sete exercícios anteriores continuam com 45 segundos. A importação padrão inclui a partida original, a cópia preparada na fazenda e a sequência vitoriosa.
+
+```powershell
+& $lab -Sessao treino01 -Acao repetir -Exercicio expedicao
+& $lab -Sessao treino01 -Acao treinar -Exercicio expedicao
+```
+
+Para refazer também a ida à loja, use outra sessão. A preparação passa pelo Atlas, atendimento de Brumdar, compra, volta à fazenda, inventário, livro de magias e salvamento pelo menu. O jogador usa a espada que já possui e busca proteção para o peito. O exercício verifica defesa, durabilidade, vida e magia preparada antes de salvar e após recarregar. O saldo e o estoque são conferidos no momento da transação.
+
+```powershell
+& $lab -Sessao compra01 -Acao importar -SemPreparo
+& $lab -Sessao compra01 -Acao preparar
+& $lab -Sessao compra01 -Acao gravar -Exercicio expedicao
+& $lab -Sessao compra01 -Acao repetir -Exercicio expedicao
+& $lab -Sessao compra01 -Acao treinar -Exercicio expedicao
+```
+
+O tempo de deslocamento e atendimento pode variar. A preparação produz `preparada.json` e sua assinatura sem substituir `partida.json`. O replay usa a mesma cópia preparada. A montagem isolada do andar 15 continua fora do percurso de campanha. Consulte os [resultados de expedição](../evidencia/game-lab/unity/academia/expedicao.txt).
+
+As sessões ficam em `Library/GameLab/Academia/<sessão>`. O runner preserva os originais. XML, logs e comparações ficam em `_logs`. As teclas são uma máscara com bits de 0 a 9 para W, S, A, D, Shift esquerdo, Ctrl esquerdo, X, Espaço, G e E. O replay mantém a duração da carga de E até a soltura. Os comandos do Atlas de entrada, aproximação de combate e retorno pertencem ao roteiro fixo. A comparação por quadro cobre o trecho jogável na caverna. O retorno da retirada confere a cena e a vida final.
+
+O save determina a semente e o mapa. Cada exercício sincroniza a fase da física antes de carregar a fazenda, fixa a fonte aleatória da Unity e restaura os parâmetros no fim. A comparação inclui vida, vigor, ouro, fome, arma, desgaste, ações, dano, modal e posições do jogador e dos inimigos vivos arredondadas a 0,001 unidade. Os inimigos são ordenados por instância e conferidos por assinatura com seus HP. Um desvio interrompe a aprovação e identifica o primeiro quadro diferente. Não há garantia de igualdade entre versões ou plataformas, nem de restauração de um quadro arbitrário de uma campanha antiga.
+
+#### Mundos, forja e percurso contínuo
+
+Para reproduzir o percurso de referência de `expedicaoFinal`, importe o pacote padrão em uma nova sessão. Os arquivos da fazenda inicial, da fazenda preparada e da gravação de expedição têm os mesmos hashes da sessão original.
+
+```powershell
+& $lab -Sessao referenciaPortao -Acao importar
+& $lab -Sessao referenciaPortao -Acao percurso -Estilo espada
+```
+
+Cada `capturar` cria um mundo. Guarde a sessão em `Library/GameLab/Academia` para repetir a mesma partida. A comparação entre mundos usa o mesmo plano de compras e a mesma política de combate. A comparação de estratégias usa o mesmo save em cada mundo.
+
+```powershell
+$lab = './tools/unity/Invoke-GameLabAcademy.ps1'
+& $lab -Sessao mundoA -Acao capturar
+& $lab -Sessao mundoA -Acao preparar
+& $lab -Sessao mundoA -Acao gravar -Exercicio expedicao
+& $lab -Sessao mundoA -Acao treinar -Exercicio expedicao
+& $lab -Sessao mundoA -Acao percurso
+```
+
+`percurso` começa na fazenda da cópia preparada, entra pelo Atlas e exige a sequência de andares 1 a 15 na mesma semente. Usa as escadas normais. A aprovação exige que o jogador sobreviva, acerte o chefe, confirme sua derrota e abra o portão. O limite de 9000 quadros de decisão por andar interrompe tentativas sem avanço. Os tempos de menus e ações auxiliares não entram nesse contador. Os logs indicam o último andar, vida e desgaste. A repetição de percurso é uma nova decisão autônoma, sem a comparação quadro a quadro da arena.
+
+```powershell
+& $lab -Sessao mundoA -Acao forjar
+& $lab -Sessao mundoA -Acao estilo -Estilo forjado
+& $lab -Sessao mundoA -Acao percurso -Estilo forjado
+& $lab -Sessao mundoA -Acao estilo -Estilo lanceiro
+& $lab -Sessao mundoA -Acao percurso -Estilo lanceiro
+```
+
+`forjar` verifica separadamente a compra de dois minérios no comércio de Ozzra, consumo na oficina, retirada da espada e preservação da arma equipada. Para levar a espada de reserva na expedição use `estilo` e depois `percurso` com `-Estilo forjado`. Use os mesmos comandos com `arqueiro`, `mago`, `adaga` ou `lanceiro`. Cada estilo prepara sua própria cópia uma vez por sessão. O jogador com arco carrega a espada inicial para quando as flechas acabarem.
+
+O estilo `forjado` equipa a espada fabricada durante uma pausa segura depois do desgaste inicial e conserva a primeira para o portão. Confira a instância em `Academia backup`. A fabricação repõe uma arma do mesmo material. O campo `wear` mostra a durabilidade restante da arma em uso.
+
+O estilo define equipamento e comandos. O título registrado em `class` vem dos pontos que o jogo reconhece na árvore de habilidades. O agente tenta investir os pontos disponíveis pela interface em momentos seguros. Colono continua sendo o título até que a distribuição alcance os critérios do jogo. Consulte as [tentativas por mundo](../evidencia/game-lab/unity/academia/mundos.txt).
+
+Os pacotes [mundos01](../evidencia/game-lab/unity/academia/mundos01.zip) e [mundos02](../evidencia/game-lab/unity/academia/mundos02.zip) preservam as duas sementes adicionais, as cópias da fazenda, os equipamentos preparados e as gravações iniciais de tempo esgotado na arena. Os dois incluem `forjado`. O primeiro inclui também os outros quatro estilos. Use um nome novo ao extrair. O comando de treino compara a estratégia atual com a tentativa original.
+
+```powershell
+$nova = 'revisao01'
+$pasta = "Library/GameLab/Academia/$nova"
+if (Test-Path $pasta) { throw 'Escolha outra sessão.' }
+Expand-Archive -LiteralPath prototipo/evidencia/game-lab/unity/academia/mundos01.zip -DestinationPath $pasta
+& $lab -Sessao $nova -Acao treinar -Exercicio expedicao
+& $lab -Sessao $nova -Acao percurso -Estilo arqueiro
+```
+
+### Jogadores pelos controles na Unity
+
+O Game Lab silencia o áudio durante cada simulação PlayMode e restaura o volume anterior no encerramento. Isso inclui a campanha híbrida. O volume do Windows e as preferências do jogo ficam intactos.
+
+Em Actions, marque `controles` para partidas curtas independentes. Para rodar localmente, escolha um cenário por processo no PowerShell.
+
+```powershell
+$caso = 'FollowMainStory'
+$env:VAALARA_LAB_STORY = '0' # limita FollowMainStory à compra de materiais do Ato 1
+$out = New-Item -ItemType Directory -Force Library/GameLab
+$xml = Join-Path $out.FullName "$caso.xml"
+$log = Join-Path $out.FullName "$caso.log"
+$filtro = "CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.$caso"
+& 'C:/Unity/6000.5.7f1/Editor/Unity.exe' -batchmode -force-d3d11 -projectPath $PWD.Path -runTests -testPlatform PlayMode -testFilter $filtro -testResults $xml -logFile $log | Out-Null
+Select-String -LiteralPath $log -Pattern '^GameLab ' | ForEach-Object Line
+$env:VAALARA_LAB_STORY = $null
+./tools/unity/ScanUnityLogs.ps1 -Context Tests -ResultsPath $xml -LogFile $log
+```
+
+Cada cenário começa uma partida nova em diretório temporário. O agente usa o comando do título, o leitor de teclas e botões ativos da interface. Consulta estado interno, colisões e rotas do Atlas para decidir. O relógio, o dano, a agenda dos NPCs e a perda de equipamento continuam ativos. O teste não verifica percepção visual, mira pelo mouse nem a posição dos botões na tela.
+
+- `FightAndDescend` exige deslocamento físico, ataque confirmado, inimigo derrotado e chegada com vida ao segundo andar. Para sondar mais andares, defina `$env:VAALARA_LAB_FLOOR = '5'`. Para registrar as distâncias das ameaças quando a vida diminui, use `$env:VAALARA_LAB_CONTACT = '1'`. Remova as variáveis depois. A geração normal varia entre partidas. O log registra o identificador da jornada, sem garantir reprodução do mesmo mapa.
+- `BuyReplacement` verifica compra de arma e armadura em Brumdar, saldo, estoque e equipamento de couro. `CacheReplacement` guarda a arma reserva no baú da fazenda e provoca duas derrotas sem resgate para testar a retirada e o equipamento da mesma unidade sem ouro.
+- `RevisitClearedPassage` derrota um inimigo no primeiro andar e volta duas vezes pela fazenda. Verifique o identificador da jornada, o andar, a ausência do inimigo e exatamente um registro da morte nas duas revisitas.
+- `RepairAtSmith` desgasta a espada usando X, visita Brumdar e abre o inventário com I. Tab abre a aba de equipamento. R percorre as armas danificadas no balcão e Enter confirma o preço. O cenário compara a instância, o ouro e a integridade antes e depois do reparo.
+- `RestoreBrokenWeapon` usa X até a quebra. Confira que a mão e o vínculo da mochila foram liberados, o ferreiro cobrou o preço indicado e a mesma instância voltou à mão com integridade máxima. O agente consulta o horário da porta, aguarda o comerciante e reserva tempo para chegar antes da mudança de turno.
+- Nas expedições, o jogador planeja movimentos WASD sobre as células do andar, penaliza pontos bloqueados e usa a saída pelo foco de interação ou pelo Atlas. Os registros `controls=path` e `controls=reroute` mostram os recálculos. A estratégia lê a geometria interna do mapa, sem testar reconhecimento visual.
+- O jogador usa a guarda com Shift, recua pelo Atlas se a arma quebra ou a vida cai até um terço antes do andar 100 e tenta se curar na fazenda. Se a espada estiver no corpo, deixa a mão livre para recuperá-la. Se ela se perder, busca a reserva. Antes de sair novamente, tenta reparar armas equipadas com até 40% de integridade se houver saldo. O log `controls=expedition` separa mortes, recuos e retornos sem avanço. Cada expedição para após três mortes ou três retornos seguidos sem superar a maior profundidade nem derrotar um inimigo novo.
+- `MeetCorvus` exige dormir, avançar um dia, aguardar o templo, entregar `mq_act1_00` e aceitar a próxima missão pelo diálogo. `MeetOutdoorResident` procura Maelor na cidade.
+- `RecoverSword` exige recuperar a mesma instância da espada depois de uma derrota. `MineAndReturn` exige minerar e voltar com pedra. `ReloadNewCampaign` usa o menu de pausa para salvar e carregar.
+- `FollowMainStory` começa pela rota de Corvus. Sem a variável ou com valor 0, verifica a compra de materiais. Com valor 1, tenta concluir as 21 missões, vencer os quatro guardiões finais, proteger a Fonte e confirmar o epílogo após recarregar. A exploração usa a mochila, a ficha de magia, Cura Menor, os marcos descobertos e a recuperação de pertences. Três tentativas seguidas sem avançar na expedição interrompem o cenário. Confira o resultado do XML e a linha `controls=ending` antes de contar uma vitória.
+
+Veja [as primeiras execuções](../evidencia/game-lab/unity/controles.txt), [as tentativas da campanha](../evidencia/game-lab/unity/campanha-controles.txt), [as expedições](../evidencia/game-lab/unity/expedicoes.txt) e [a navegação e as revisitas](../evidencia/game-lab/unity/navegacao.txt). Mantenha separados os avanços de partidas diferentes.
+
+### Campanha híbrida em Unity PlayMode (pausada)
+
+O filtro `CindarsHope.Tests.PlayMode.Composition.VaalaraGameLabPlayModeTests` executa a rota de remessas e a campanha até Proteger. Com o editor fechado, use o comando na raiz do projeto. O Atlas requer renderização. Evite `-nographics`.
+
+```powershell
+$out = New-Item -ItemType Directory -Force -Path Library/GameLab
+$xml = Join-Path $out.FullName 'campanha.xml'
+$log = Join-Path $out.FullName 'campanha.log'
+$filtro = 'CindarsHope.Tests.PlayMode.Composition.VaalaraGameLabPlayModeTests'
+& 'C:/Unity/6000.5.7f1/Editor/Unity.exe' -batchmode -force-d3d11 -projectPath $PWD.Path -runTests -testPlatform PlayMode -testFilter $filtro -testResults $xml -logFile $log | Out-Null
+if ($LASTEXITCODE) { throw "Falha no PlayMode. Consulte $log" }
+./tools/unity/ScanUnityLogs.ps1 -Context Tests -ResultsPath $xml -LogFile $log
+Select-String -LiteralPath $log -Pattern '^GameLab ' | ForEach-Object Line
+```
+
+O agente usa um diretório temporário exclusivo por cenário. A rota da cidade usa o botão do Atlas, a caminhada do personagem, a porta do templo e a interação com Corvus. O agente espera a liberação dos controles e a disponibilidade do NPC. Se a oferta inicial estiver ausente, ele aceita a missão pela API. A entrega usa QuestService após a conversa. A rota de remessas verifica a abertura do manifesto em uma execução separada.
+
+A partir da saída do templo, a simulação usa o diário, os pré-requisitos, o inventário, as recompensas, os fragmentos e a Fonte da Unity. O calendário de coleta e a amizade são locais. As demais conversas são decisões simuladas que chamam o serviço de missões, inclusive as de Vaelrion e Nymirian. Essa etapa não verifica a presença desses personagens nas cenas.
+
+O mundo da expedição é `cindars_world_seed_001`, com incursão `lab_001`. O agente percorre as células transitáveis do gerador com busca em largura. Os encontros usam o catálogo, alcance e custo de fôlego do arco de madeira, defesa, dano e recuo com espaço livre contra ataques de contato. O modelo simplifica IA, projéteis e fases, sem custo de munição ou desgaste. Os snapshots da expedição ficam em memória. O Lab chama a regra de acesso ao 101 após o duelo simulado do Ancião e conduz a sequência de guardiões. O personagem não percorre fisicamente esses mapas.
+
+O cenário exige 21 missões concluídas, os quatro fragmentos, a decisão Proteger e Ithryndor aliado. Confere o arquivo salvo e o estado pós-recarga. O [registro da execução](../evidencia/game-lab/unity/jornada.txt) distingue o trecho na cena dos objetivos de domínio. Os tempos e contadores de combate desta simulação não são comparáveis aos do protótipo.
+
+### Comparar classes e personalidades
+
+O [painel de cinco mundos](../evidencia/game-lab/cinco-mundos/index.html) amplia o [primeiro lote](../evidencia/game-lab/classes/index.html) para as nove combinações em cada mundo. Para reproduzir, escolha diretórios novos e execute na raiz com Node 24.
+
+```powershell
+node prototipo/testes/lab/index.cjs --classes todas --personalidades todas --sementes 192,441,713,987,1321 --final protect --saida Library/classes-base
+node prototipo/testes/lab/consolidar.cjs Library/classes-painel Library/classes-base
+```
+
+Para uma combinação específica, use por exemplo `--classes arqueiro --personalidades prudente`. Cada opção aceita uma lista separada por vírgulas ou `todas`. O padrão de `--autonomo` permanece guerreiro equilibrado. Os lotes rodam em sequência e salvam cada partida separadamente. O consolidador confere os saves finais antes de reunir os resultados e rejeita pares repetidos.
+
+| Classe | Equipamento e estratégia |
+|---|---|
+| Guerreiro | Espada de aço, aparo próximo, combo e técnicas de corpo a corpo |
+| Arqueiro | Arco de aço, compra de flechas, marcação, disparos à distância e reposicionamento |
+| Mago | Cajado de carvalho, guarda elemental, projéteis e magia de área conforme mana e recarga |
+
+Todos começam com o mesmo alvo de financiamento de 3.600 moedas, investem em proteção, recrutam habilidades da própria árvore e usam Cura Menor na superfície contra o Ancião. A verificação da arma ocorre a cada encontro. Sobrevivência, ofícios e escolas internas do grimório não são classes independentes nesta comparação.
+
+| Personalidade | Vida mínima para iniciar | Inicia poção abaixo de | Recua abaixo de |
+|---|---:|---:|---:|
+| Equilibrado | 66% | 66% | 38% |
+| Prudente | 82% | 78% | 50% |
+| Ousado | 52% | 52% | 26% |
+
+Vigor, durabilidade, estoque, bloqueios de cura e ameaças também interferem na decisão. A personalidade altera a tolerância ao risco. As classes diferem em arma, treinamento e tática. Compare primeiro o mesmo perfil nas mesmas sementes. A comparação de personalidades usa apenas mundos em comum para cada par. Uma vitória exige o final solicitado e as verificações da campanha principal. A duração de combate soma o tempo simulado nos encontros, sem percursos nem recuperações na superfície. A contagem de poções iniciadas inclui preparos interrompidos. Os dias de cultivo incluem espera de estação e colheita.
+
+### Experimentos de flechas
+
+O [estudo de munição](../evidencia/game-lab/cinco-mundos/LEITURA.md) usa arqueiro equilibrado com o mesmo plano de talentos e a mesma reserva de 90 flechas. Cada processo injeta uma única variante de teste. O controle usa a loja original. As opções de preço alteram só a oferta da ferraria por dez flechas de madeira, antes dos descontos. O agente mantém a margem de 20 moedas para tentar comprar. A opção de coleta mantém o preço original e devolve metade do gasto líquido por encontro vencido, arredondada para baixo. Recuos e mortes não dão coleta. Nenhuma variante altera os arquivos do jogo.
+
+```powershell
+foreach ($v in 'controle','preco15','preco10','recuperar') {
+  node prototipo/testes/lab/index.cjs --classes arqueiro --personalidades equilibrado --sementes 192,441,713 --flechas $v --saida "Library/ensaio-$v"
+  node prototipo/testes/lab/consolidar.cjs "Library/revisado-$v" "Library/ensaio-$v"
+}
+node prototipo/testes/lab/comparar-flechas.cjs Library/classes-painel Library/revisado-controle Library/revisado-preco15 Library/revisado-preco10 Library/revisado-recuperar
+```
+
+O comparador exige pares completos e confere o controle contra a campanha sem instrumentação. Em `flechas.json`, `disparadas` mede as unidades gastas durante lutas antes de retornos, `nativas` conta entradas de flechas durante o combate e `recolhidas` registra só o adicional experimental. Compras incluem reposição na última visita ao ferreiro. O ouro gasto soma débitos observados. Cada delta é a diferença em relação ao controle do mesmo mundo.
+
+### Campanha principal autônoma
+
+Abra o [painel de campanhas](../evidencia/game-lab/campanha/index.html). Para jogar desde uma partida nova, execute um dos comandos abaixo na raiz. Cada mundo recebe um estado próprio. A escolha padrão é proteger a Fonte.
+
+```powershell
+node prototipo/testes/lab/index.cjs --autonomo --sementes 192 --final protect
+node prototipo/testes/lab/index.cjs --autonomo --sementes 441 --final seal
+node prototipo/testes/lab/index.cjs --autonomo --sementes 713 --final use
+```
+
+O agente financia a expedição com cultivos, consulta os horários dos moradores, conversa com Dagna e acompanha as missões do diário. Escolhe prisão no julgamento. Usa espada, defesa, esquiva, habilidades e poções. Reavalia quando deve minerar, melhorar a picareta, lutar por experiência, poupar servos, voltar a um marco ou se recuperar. Contra o Ancião, tenta recuperar vigor na superfície e usar Cura Menor para preservar o dano da fase.
+
+A vitória exige recarregar o save e confirmar as 21 missões, quatro fragmentos, três guardiões do andar 101, amizades e decisão da Fonte. Falhas deixam a causa no relatório e encerram a execução com erro. Consulte `jornada-<semente>/diario.txt` para as decisões e `resultado.json` para os marcos. Os arquivos de save ficam na pasta de saída do laboratório. Para investigar só o trecho final, passe um marco gerado pelo próprio laboratório como quarto argumento, por exemplo
+
+```powershell
+node prototipo/testes/lab/campanha.cjs 192 protect Library/retomada Library/rodada/jornada-192/antes-do-dragao.json
+```
+
+Use o caminho da sua rodada. Retomar um marco só comprova o trecho reproduzido. Este é um simulador de domínio. Ele acessa o estado do jogo, abrevia os trajetos entre pontos de interesse e utiliza as regras de combate e ações do protótipo. Não mede navegação física, dificuldade humana ou tempo real de campanha. O objetivo termina na missão principal final. Epílogos, romances e todas as missões secundárias ficam fora do critério. O modo `--campanhas` continua disponível para comparar isoladamente os seis roteiros de combate.
+
+### Experimentos rurais e de combate
+
+Abra o [painel da rodada registrada](../evidencia/game-lab/index.html) ou rode na raiz com Node 24. Cada execução cria uma pasta nova em `Library/game-lab` com painel offline, JSON e replays. Para definir outro destino, use `--saida` com uma pasta inédita.
+
+```powershell
+node prototipo/testes/lab/index.cjs --sementes 192,441,713 --campanhas
+node prototipo/testes/lab/index.cjs --perfis construtor --preco 9 --dias 28
+node prototipo/testes/lab/index.cjs --replay prototipo/evidencia/game-lab/construtor-192-base.json
+node prototipo/testes/lab/index.cjs --perfis longevo --dias 1120
+node prototipo/testes/lab/index.cjs --visual prototipo/evidencia/game-lab/visual
+```
+
+Os agentes rurais escolhem uma ação por vez conforme disponibilidade, estoque, energia, preço e distância da meta. O granjeiro espera a entrega do galinheiro, o construtor espera o celeiro e o poupador busca 800 de ouro. O longevo trabalha até o limite de dias (1 a 1120). Combine perfis e sementes com vírgulas. Os deslocamentos são abreviados. O mapa de calor conta ações por local lógico. O módulo de campanhas chama os seis roteiros de combate descritos abaixo, sem automação das missões.
+
+Cada par usa o preço atual da semente de trigo e um preço experimental (9 por padrão) em memória. O agente pode trocar de cultura. Compare o tempo até a meta e o ouro no mesmo horizonte. O saldo final em dias diferentes pode incluir colheitas em estágios diferentes. Mudar o preço do trigo não altera os arquivos do jogo.
+
+O laboratório salva e recarrega em memória todo dia. Confere o caixa, os recursos e o estado rural, depois repete os comandos desde uma partida nova com as mesmas sementes. A assinatura cobre tempo, saldo, vigor, bolsa, canteiros, água, obras, remessas e dados de árvores. A primeira divergência informa o índice da ação a partir de zero. Use o mesmo código e dados para reproduzir. Um erro de execução deixa o rastro parcial. O processo termina com erro em caso de divergência, meta perdida ou falha de um módulo solicitado. Derrotas nas campanhas aparecem no painel sem invalidar uma execução técnica.
+
+O relatório mostra tempo de simulação e o maior uso de heap do processo Node observado ao fim dos dias, incluindo o próprio laboratório. Para a comparação visual, use Chrome ou Edge. A referência técnica de 960 × 600 cobre fazenda, cidade e armazém. Para capturar novas imagens para revisão, execute `node prototipo/testes/lab/visual.cjs Library/nova-referencia`. Avalie as imagens antes de substituir uma referência. A medição de frames sem GPU depende da máquina.
+
+O [workflow](../../.github/workflows/vaalara-game-lab.yml) roda os pares em pushes pertinentes e acrescenta campanhas e longevidade na execução manual e diária às 06h17 UTC. Requer o workflow e os arquivos do protótipo publicados no GitHub com Actions habilitado. O teste visual fica local.
+
+## Simulador de campanhas e temporadas
+
+Na raiz do projeto, com Node 24, compare a versão atual com os 27 casos da [referência](../evidencia/simulacoes/referencia.json) de 20/12/2026.
+
+```powershell
+node prototipo/testes/simular.cjs --sementes 192,441,713 --comparar prototipo/evidencia/simulacoes/referencia.json
+```
+
+Para investigar um caso ou acompanhar dois anos rurais, use por exemplo
+
+```powershell
+node prototipo/testes/simular.cjs --perfis mago --sementes 192
+node prototipo/testes/simular.cjs --perfis fazendeiro,comerciante,caotico --dias 224
+```
+
+Sem argumentos, roda todos os perfis com mundo 192 e 28 dias rurais. Use sementes inteiras positivas distintas até 2147483647. O horizonte rural aceita 1 a 224 dias. Cada combinação roda em processo separado por até 120 segundos. O comando imprime o caminho do JSON em `Library/simulacoes`. Para guardar uma nova referência, use `--saida caminho.json` com nome novo e revise os resultados antes de adotá-la. Compare sempre a mesma versão de formato, perfis, sementes e dias.
+
+## O que cada perfil faz
+
+| Perfil | Estratégia |
+|---|---|
+| guerreiro | Espada, compras e reação com atraso |
+| mago | Cajado e magia intercalada |
+| arqueiro | Arco com reposição de flechas |
+| explorador | Espada e busca de encontros também fora da trilha |
+| iniciante | Espada com reação mais lenta e mais erros |
+| otimizador | Aparo com informação privilegiada, vitalidade e forja quando disponível |
+| fazendeiro | Cultivo, animais, obras e processamento |
+| comerciante | Prioriza venda direta de cultivos com crystal berry em Semeio |
+| caotico | Varia coleta, água e seleção de canteiro antes da rotina com galinheiro |
+
+Os roteiros usam [combate](campanha-builds.cjs) e [agricultura](temporada-fazenda.cjs) com deslocamentos abreviados. A fazenda reserva três pontos de vigor por animal, confere o caixa diário e compara dia, ouro, bolsa, obras e IDs do rebanho após salvar e carregar em memória a cada 28 dias e no fim. O roteiro continua no estado original.
+
+## Como interpretar
+
+- **Saída 0** indica execução válida sem as quedas monitoradas. Recuo, KO, falta de munição e bloqueio de missão aparecem em `fim`. Uma vitória exige vencer a Fonte.
+- **Saída 1** indica erro técnico ou queda em relação à referência. Confira `erro`, `perdas` e os valores de `delta` (atual menos referência). São alertas de queda chegar a andar inferior, perder uma vitória ou terminar o período rural com menos ouro. Investigue se a mudança foi intencional antes de substituir a referência.
+- **Saída 2** indica entrada inválida, arquivo de destino existente ou referência incompatível.
+
+A amostra inicial teve 16 recuos por vida baixa, um arqueiro sem flechas e um mago parado no andar 19 pela missão O Guardião da Água. Nenhuma das 18 campanhas venceu. A automação de combate não resolve essa missão. Não use esses números para estimar a dificuldade para pessoas ou validar a campanha inteira. Teste controles, caminhos, legibilidade e diversão na interface.
+
+## Manutenção da cobertura
+
+Em `lotes-iso.test.cjs`, quatro testes deram lugar a uma verificação comum dos lotes 26, 27, 29 e 34. A pose de cada especial é calculada uma vez, preservando os contatos e índices por direção. A suíte passou de 47 para 44 casos, com 117 verificações repetidas a menos. Os três cenários de `temporada-fazenda.test.cjs` continuam cobrindo caixa, save, culturas e comparação anual.
+
+```powershell
+node --test prototipo/testes/lotes-iso.test.cjs prototipo/testes/temporada-fazenda.test.cjs
+```
+
+## Vida e crise familiar
+
+Execute `node prototipo/testes/simular-vida.cjs`. A entrada prepara o dia 113, a semente 17, o andar 95 e os requisitos da missão. Os encontros com as equipes usam posições preparadas e ações reais. A simulação compara duas rotas sem par e cinco para cada voluntário entre Liora, Alaric, Savra e Thalindra. A inclusão exige namoro ou compromisso, a Litania concluída e aceitação explícita.
+
+As 22 rotas passaram. Esperar 28 dias preservou os moradores. Antes do prazo e antes da integração, as opções correspondentes ficaram indisponíveis. Foi possível voltar antes da descarga, recarregar a revisão e concluir apenas uma vez. A válvula protegeu Pip, o arquivo protegeu a pessoa voluntária e as duas equipes juntas permitiram escolher onde ficar. A simulação conferiu ausências, visitas, companhia ou espaço, fechamento antecipado de Gruta e 12 dias de agenda após a decisão. A despedida narrada por Yael distingue a entrega anterior do embrulho.
+
+Execute `node prototipo/testes/navegador.cjs --vida` para repetir a revisão com Pip e Liora em risco. Em 412 × 780, o aviso apareceu junto dos botões. Voltar preservou os moradores e confirmar aplicou o desfecho. Captura local em `Library/vida-risco.png`.
+
+A suíte social e de campanha passou em 415 testes. O simulador da Memória manteve 18 cenas em 28 dias em cada uma das cinco sementes. Ainda falta medir a descoberta espontânea das equipes numa campanha contínua e acompanhar as consequências até os finais.
+
+## Vida em família
+
+Execute `node prototipo/testes/simular-familia.cjs`. A simulação começa com compromisso preparado, semente 17, dia 15 para os pares iniciais, dia 71 para Maelor e 86 para Nymirian. Usa as ações de conversa e descanso, avança o relógio e recarrega o save. A posição de encontro é preparada. A conquista anterior do compromisso e a descoberta sem ajuda ficam fora dessa simulação.
+
+As 12 rotas passaram. Namoro sozinho não abriu votos. O caderno lembrou uma escolha do casal no aniversário. Recusar ou cancelar a adoção preservou a casa sem filhos. A chegada exigiu nova confirmação após sete dias e a primeira história da criança ficou disponível após 28 dias. Pip recebeu o desenho pelo correio. Na rota de Liora, o simulador verificou a cantiga com bebê e com criança, dois irmãos, cartas distintas e ausência. Na de Alaric e Savra, o segundo casamento ficou indisponível até a conversa sobre dividir a casa. O protótipo usa adoção, até duas crianças por casa e duas etapas de crescimento. Os prazos são parâmetros de prototipagem.
+
+Execute `node prototipo/testes/navegador.cjs --familia`. No dia 35, ao meio-dia, com sol, o personagem caminhou até Savra. A conversa sobre a barraca usou a possibilidade de chuva e registrou a escolha de afastar a mesa. Captura em `Library/familia-savra.png` a 412 × 780. Regressão complementar de 415 testes e 22 rotas de Vida concluída. O foco desta rodada são diálogos e interações domésticas, sem sprites ou rotinas físicas novas para crianças.
+
+## Presença da família na fazenda
+
+Execute `node prototipo/testes/simular-presenca-familia.cjs`. Com semente 17, dia 215, casamento e adoções preparados, os 12 pares passaram pela agenda e pelo resolvedor de corpos. Em dias livres, os diurnos chegam às 7h e passeiam das 8h às 9h. Yael e Maelor ficam em casa das 11h às 12h e das 18h às 19h, com passeio das 17h às 18h. Sob chuva ficam dentro. A criança acompanha o adulto no passeio e o bebê permanece no berço. O sono segue a rotina descrita em [Noites na cabana](#noites-na-cabana).
+
+Cada trecho de circulação verifica 96 quadros de 0,1 segundo, apoio livre e separação. Os cenários incluem as quatro plantas padrão com Savra, turno, convite, festival, ausência, dois parceiros, irmãos e sono. Todos passaram. A simulação de convivência anterior, o auditor de articulados e 471 testes complementares também passaram. As posições de móveis personalizadas não foram esgotadas.
+
+Execute `node prototipo/testes/navegador.cjs --presenca-familia`. Na câmera de 730 × 510, a partida preparada no dia 103 permitiu conversar com Savra, interagir com a criança e sair da cabana. No dia 131, os irmãos apareceram no caminho com Savra. Foi possível entrar novamente e conferir o repouso às 21h. Capturas locais em `Library/presenca-casa.png`, `Library/presenca-quintal.png` e `Library/presenca-noite.png`. A arte infantil recebeu uma nova versão na rodada noturna. A troca entre a cidade e a fazenda segue o relógio, sem simular a caminhada entre mapas.
+
+## Noites na cabana
+
+Execute `node prototipo/testes/simular-presenca-familia.cjs` com os mesmos marcos preparados da rodada de presença. O cenário confirmou que os 12 pares casados dormem na cabana e que a remoção dos votos preserva o endereço da cidade. Os diurnos encerram o dia às 22h e acordam às 6h. Depois da noite da cópia, Thalindra descansa das 23h às 7h. Yael e Maelor mantêm o turno inclusive à 1h59 e descansam das 2h às 10h. O turno de festival e a ausência têm prioridade. Não há conversa comum durante o sono. A interação no leito usa um detalhe doméstico após o costume do casal. A simulação comparou as posições das crianças antes e depois de os adultos diurnos acordarem e verificou a ocupação com dois pares.
+
+Use `node prototipo/testes/navegador.cjs --presenca-familia`. Além do circuito da fazenda, a câmera de 730 × 510 registrou Savra às 22h do dia 131 e às 6h do dia 132. O jogador caminhou até o leito e viu a lembrança do livro de Savra. As primeiras imagens mostraram a crista escondida pela manta e uma criança encoberta no despertar. A revisão seguinte mostrou o perfil e os leitos infantis estáveis. Ver `Library/presenca-repouso.png` e `Library/presenca-acordar.png`.
+
+A arte das crianças usa peças próprias desenhadas no Canvas. O movimento de pernas e braços depende da distância real no piso. O bebê usa berço e os irmãos têm cores e penteados distintos. A passada desta versão usa vista frontal e espelhamento, sem as oito vistas completas dos adultos. O auditor de articulados continua cobrindo o elenco original. Restam a revisão visual dos demais parceiros, as plantas muito mobiliadas e a avaliação humana das animações.

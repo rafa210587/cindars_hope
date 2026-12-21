@@ -1,0 +1,670 @@
+{
+  "config": {
+    "versao": 1,
+    "perfis": [
+      "arqueiro",
+      "caotico",
+      "comerciante",
+      "explorador",
+      "fazendeiro",
+      "guerreiro",
+      "iniciante",
+      "mago",
+      "otimizador"
+    ],
+    "sementes": [
+      192,
+      441,
+      713
+    ],
+    "dias": 28
+  },
+  "resumo": [
+    {
+      "perfil": "arqueiro",
+      "validos": 3,
+      "erros": 0,
+      "ouroMedio": 6,
+      "andarMedio": 1.33,
+      "vitorias": 0,
+      "derrotasKO": 0
+    },
+    {
+      "perfil": "caotico",
+      "validos": 3,
+      "erros": 0,
+      "ouroMedio": 1763
+    },
+    {
+      "perfil": "comerciante",
+      "validos": 3,
+      "erros": 0,
+      "ouroMedio": 2936
+    },
+    {
+      "perfil": "explorador",
+      "validos": 3,
+      "erros": 0,
+      "ouroMedio": 5.67,
+      "andarMedio": 1,
+      "vitorias": 0,
+      "derrotasKO": 0
+    },
+    {
+      "perfil": "fazendeiro",
+      "validos": 3,
+      "erros": 0,
+      "ouroMedio": 380
+    },
+    {
+      "perfil": "guerreiro",
+      "validos": 3,
+      "erros": 0,
+      "ouroMedio": 25,
+      "andarMedio": 1.67,
+      "vitorias": 0,
+      "derrotasKO": 0
+    },
+    {
+      "perfil": "iniciante",
+      "validos": 3,
+      "erros": 0,
+      "ouroMedio": 26,
+      "andarMedio": 1.67,
+      "vitorias": 0,
+      "derrotasKO": 0
+    },
+    {
+      "perfil": "mago",
+      "validos": 3,
+      "erros": 0,
+      "ouroMedio": 223.67,
+      "andarMedio": 7.33,
+      "vitorias": 0,
+      "derrotasKO": 0
+    },
+    {
+      "perfil": "otimizador",
+      "validos": 3,
+      "erros": 0,
+      "ouroMedio": 126,
+      "andarMedio": 4.67,
+      "vitorias": 0,
+      "derrotasKO": 0
+    }
+  ],
+  "perdas": [],
+  "resultados": [
+    {
+      "perfil": "arqueiro",
+      "mundo": 192,
+      "andar": 2,
+      "nivel": 3,
+      "ouro": 11,
+      "vitoria": false,
+      "fim": "sem flechas",
+      "arma": "weapon_bow_basic",
+      "abates": 27,
+      "passos": 1289,
+      "reparos": 1,
+      "pocoes": 2,
+      "magias": {},
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "arqueiro",
+      "mundo": 441,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 3,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_bow_basic",
+      "abates": 14,
+      "passos": 318,
+      "reparos": 0,
+      "pocoes": 0,
+      "magias": {},
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "arqueiro",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 4,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_bow_basic",
+      "abates": 27,
+      "passos": 539,
+      "reparos": 0,
+      "pocoes": 0,
+      "magias": {},
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "caotico",
+      "mundo": 192,
+      "dias": 28,
+      "ouro": 1763,
+      "obras": [
+        "coop"
+      ],
+      "animais": 2,
+      "custos": 969,
+      "remessa": 2632,
+      "porEstacao": [
+        1763
+      ]
+    },
+    {
+      "perfil": "caotico",
+      "mundo": 441,
+      "dias": 28,
+      "ouro": 1763,
+      "obras": [
+        "coop"
+      ],
+      "animais": 2,
+      "custos": 969,
+      "remessa": 2632,
+      "porEstacao": [
+        1763
+      ]
+    },
+    {
+      "perfil": "caotico",
+      "mundo": 713,
+      "dias": 28,
+      "ouro": 1763,
+      "obras": [
+        "coop"
+      ],
+      "animais": 2,
+      "custos": 969,
+      "remessa": 2632,
+      "porEstacao": [
+        1763
+      ]
+    },
+    {
+      "perfil": "comerciante",
+      "mundo": 192,
+      "dias": 28,
+      "ouro": 2936,
+      "obras": [],
+      "animais": 0,
+      "custos": 180,
+      "remessa": 3016,
+      "porEstacao": [
+        2936
+      ]
+    },
+    {
+      "perfil": "comerciante",
+      "mundo": 441,
+      "dias": 28,
+      "ouro": 2936,
+      "obras": [],
+      "animais": 0,
+      "custos": 180,
+      "remessa": 3016,
+      "porEstacao": [
+        2936
+      ]
+    },
+    {
+      "perfil": "comerciante",
+      "mundo": 713,
+      "dias": 28,
+      "ouro": 2936,
+      "obras": [],
+      "animais": 0,
+      "custos": 180,
+      "remessa": 3016,
+      "porEstacao": [
+        2936
+      ]
+    },
+    {
+      "perfil": "explorador",
+      "mundo": 192,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 6,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 16,
+      "passos": 270,
+      "reparos": 0,
+      "pocoes": 4,
+      "magias": {
+        "C01": 8
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "explorador",
+      "mundo": 441,
+      "andar": 1,
+      "nivel": 3,
+      "ouro": 1,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 22,
+      "passos": 317,
+      "reparos": 0,
+      "pocoes": 5,
+      "magias": {
+        "C01": 8
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "explorador",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 10,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 23,
+      "passos": 456,
+      "reparos": 0,
+      "pocoes": 5,
+      "magias": {
+        "C01": 14
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "fazendeiro",
+      "mundo": 192,
+      "dias": 28,
+      "ouro": 380,
+      "obras": [
+        "coop",
+        "expansion",
+        "barn"
+      ],
+      "animais": 4,
+      "custos": 2480,
+      "remessa": 2760,
+      "porEstacao": [
+        380
+      ]
+    },
+    {
+      "perfil": "fazendeiro",
+      "mundo": 441,
+      "dias": 28,
+      "ouro": 380,
+      "obras": [
+        "coop",
+        "expansion",
+        "barn"
+      ],
+      "animais": 4,
+      "custos": 2480,
+      "remessa": 2760,
+      "porEstacao": [
+        380
+      ]
+    },
+    {
+      "perfil": "fazendeiro",
+      "mundo": 713,
+      "dias": 28,
+      "ouro": 380,
+      "obras": [
+        "coop",
+        "expansion",
+        "barn"
+      ],
+      "animais": 4,
+      "custos": 2480,
+      "remessa": 2760,
+      "porEstacao": [
+        380
+      ]
+    },
+    {
+      "perfil": "guerreiro",
+      "mundo": 192,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 21,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 14,
+      "passos": 305,
+      "reparos": 0,
+      "pocoes": 3,
+      "magias": {
+        "C01": 4
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "guerreiro",
+      "mundo": 441,
+      "andar": 3,
+      "nivel": 3,
+      "ouro": 34,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 37,
+      "passos": 805,
+      "reparos": 1,
+      "pocoes": 8,
+      "magias": {
+        "C01": 24
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "guerreiro",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 20,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 23,
+      "passos": 341,
+      "reparos": 0,
+      "pocoes": 4,
+      "magias": {
+        "C01": 9
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "iniciante",
+      "mundo": 192,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 15,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 11,
+      "passos": 313,
+      "reparos": 0,
+      "pocoes": 3,
+      "magias": {
+        "C01": 3
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "iniciante",
+      "mundo": 441,
+      "andar": 3,
+      "nivel": 3,
+      "ouro": 56,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 46,
+      "passos": 850,
+      "reparos": 1,
+      "pocoes": 9,
+      "magias": {
+        "C01": 26
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "iniciante",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 2,
+      "ouro": 7,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 11,
+      "passos": 225,
+      "reparos": 0,
+      "pocoes": 3,
+      "magias": {
+        "C01": 6
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "mago",
+      "mundo": 192,
+      "andar": 19,
+      "nivel": 15,
+      "ouro": 593,
+      "vitoria": false,
+      "fim": "Conclua “O Guardião da Água” · Andar 20 · dia 29 · 8 dias restantes",
+      "arma": "weapon_staff_oak",
+      "abates": 464,
+      "passos": 15984,
+      "reparos": 0,
+      "pocoes": 78,
+      "magias": {
+        "arcane_projectile": 156,
+        "M01": 580,
+        "M06": 111,
+        "M05": 139,
+        "M15": 7
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ],
+        "10": [
+          8,
+          7294,
+          5
+        ]
+      }
+    },
+    {
+      "perfil": "mago",
+      "mundo": 441,
+      "andar": 2,
+      "nivel": 2,
+      "ouro": 40,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_staff_apprentice",
+      "abates": 11,
+      "passos": 595,
+      "reparos": 0,
+      "pocoes": 4,
+      "magias": {
+        "arcane_projectile": 37,
+        "M01": 13
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "mago",
+      "mundo": 713,
+      "andar": 1,
+      "nivel": 1,
+      "ouro": 38,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_staff_apprentice",
+      "abates": 6,
+      "passos": 382,
+      "reparos": 0,
+      "pocoes": 2,
+      "magias": {
+        "arcane_projectile": 31
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "otimizador",
+      "mundo": 192,
+      "andar": 5,
+      "nivel": 5,
+      "ouro": 164,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 98,
+      "passos": 1679,
+      "reparos": 2,
+      "pocoes": 21,
+      "magias": {
+        "C01": 51
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "otimizador",
+      "mundo": 441,
+      "andar": 7,
+      "nivel": 5,
+      "ouro": 40,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 112,
+      "passos": 2338,
+      "reparos": 3,
+      "pocoes": 29,
+      "magias": {
+        "C01": 73
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "perfil": "otimizador",
+      "mundo": 713,
+      "andar": 2,
+      "nivel": 3,
+      "ouro": 174,
+      "vitoria": false,
+      "fim": "recuo por vida baixa",
+      "arma": "weapon_sword_iron",
+      "abates": 43,
+      "passos": 670,
+      "reparos": 1,
+      "pocoes": 9,
+      "magias": {
+        "C01": 20
+      },
+      "marcos": {
+        "1": [
+          1,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

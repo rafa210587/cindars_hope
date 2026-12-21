@@ -1,0 +1,63 @@
+GameLab FarmScene shipping start=(-2.00, -5.00) end=(17.60, 4.20) displacement=21,65 contact=0,42 attempts=1 modal=ShippingManifest fixedDelta=0,01999999 failure=
+GameLab goal=mq_act1_00 action=Atlas.RoadRoute scene=FarmScene
+GameLab atlas=RoadRoute available=True
+GameLab scene=TownScene hour=8 player=(0.79, -40.94, 0.00) goal=House_Temple hook= npc=NPC_Corvus_Temple
+GameLab domain=QuestService.AcceptQuest quest=mq_act1_00 reason=missing-on-entry accepted=True
+GameLab segment=1 from=(0.79, -40.94) to=(1.19, -22.94, 0.00) hour=8 walking=True arrived=False scale=3 failure=
+GameLab segment=2 from=(1.19, -22.94) to=(-2.61, -5.34, 0.00) hour=8 walking=True arrived=False scale=3 failure=
+GameLab segment=3 from=(-2.61, -5.34) to=(-15.41, 7.36, 0.00) hour=9 walking=True arrived=False scale=3 failure=
+GameLab segment=4 from=(-15.41, 7.36) to=(-25.76, 22.11, 0.00) hour=9 walking=True arrived=False scale=3 failure=
+GameLab segment=5 from=(-25.76, 22.11) to=(-27.36, 23.71, 0.00) hour=9 walking=False arrived=True scale=3 failure=
+GameLab action=WalkFromAtlas house=House_Temple start=(0.79, -40.94) end=(-27.36, 23.71) door=(-28.80, 24.26, 0.00) gap=0,23 arrived=True failure=
+GameLab action=seek npc=NPC_Corvus_Temple hour=9 player=(4096.00, 4096.00, 0.00) npcPosition=(4114.41, 4108.80, 0.00)
+GameLab atlas=WalkTo_NPC_Corvus_Temple available=True
+GameLab interior attempt=1 walking=True player=(4096.00, 4096.00, 0.00) failure=
+GameLab observed=NpcInteractionStartedEvent npc=npc_corvus player=(4114.00, 4105.60, 0.00) modal=Dialogue questState=5
+GameLab domain=QuestService.TurnIn quest=mq_act1_00 succeeded=True completed=True flags=flag_mq_act1_00_complete reason=
+GameLab goal=mq_act1_00 talked=True outcome=completed via QuestService.TurnIn
+GameLab step=mq_act1_01_fonte_adormecida objective=obj_mq1_talk_thalindra depth=0
+GameLab domain=delivery id=mq_act1_01_fonte_adormecida depth=0 kills=0
+GameLab step=mq_act1_02_registros_perdidos objective=obj_mq2_talk_maelor depth=0
+GameLab domain=delivery id=mq_act1_02_registros_perdidos depth=0 kills=0
+GameLab step=mq_act1_03_eco_da_agua objective=obj_mq3_reach_depth_5 depth=0
+GameLab domain=delivery id=mq_act1_03_eco_da_agua depth=5 kills=10
+GameLab step=mq_act1_04_guardiao_da_agua objective=obj_mq4_reach_depth_10 depth=5
+GameLab domain=delivery id=mq_act1_04_guardiao_da_agua depth=10 kills=30
+GameLab step=mq_act1_05_fragmento_da_agua objective=obj_mq5_talk_corvus depth=10
+GameLab domain=delivery id=mq_act1_05_fragmento_da_agua depth=10 kills=30
+GameLab step=mq_act2_01_records_of_silver objective=obj_mq2_01_talk_thalindra depth=10
+GameLab domain=delivery id=mq_act2_01_records_of_silver depth=10 kills=30
+GameLab step=mq_act2_02_the_veiled_visitor objective=obj_mq2_02_reach_depth_15 depth=10
+GameLab step=mq_act2_02_the_veiled_visitor objective=obj_mq2_02_talk_vaelrion depth=15
+GameLab domain=delivery id=mq_act2_02_the_veiled_visitor depth=15 kills=42
+GameLab step=mq_act2_03_song_below objective=obj_mq2_03_talk_liora depth=15
+GameLab domain=delivery id=mq_act2_03_song_below depth=15 kills=42
+GameLab step=mq_act2_04_gate_of_frost objective=obj_mq2_04_reach_depth_30 depth=15
+GameLab domain=delivery id=mq_act2_04_gate_of_frost depth=30 kills=90
+GameLab step=mq_act2_05_fragment_of_memory objective=obj_mq2_05_talk_corvus depth=30
+GameLab domain=delivery id=mq_act2_05_fragment_of_memory depth=30 kills=90
+GameLab step=mq_act3_01_blackstone_ledger objective=obj_mq3_01_talk_thalindra depth=30
+GameLab domain=delivery id=mq_act3_01_blackstone_ledger depth=30 kills=90
+GameLab step=mq_act3_02_thrall_mercy objective=obj_mq3_02_reach_depth_45 depth=30
+GameLab domain=delivery id=mq_act3_02_thrall_mercy depth=45 kills=149
+GameLab step=mq_act3_03_the_quiet_priest objective=obj_mq3_03_talk_corvus depth=45
+GameLab domain=delivery id=mq_act3_03_the_quiet_priest depth=45 kills=149
+GameLab step=mq_act3_04_warden_of_silence objective=obj_mq3_04_reach_depth_60 depth=45
+GameLab step=mq_act3_04_warden_of_silence objective=obj_mq3_04_talk_nymirian depth=60
+GameLab domain=delivery id=mq_act3_04_warden_of_silence depth=60 kills=207
+GameLab step=mq_act3_05_fragment_of_life objective=obj_mq3_05_reach_depth_75 depth=60
+GameLab step=mq_act3_05_fragment_of_life objective=obj_mq3_05_talk_corvus depth=75
+GameLab domain=delivery id=mq_act3_05_fragment_of_life depth=75 kills=252
+GameLab step=mq_act4_01_litany_complete objective=obj_mq4_01_talk_corvus depth=75
+GameLab domain=delivery id=mq_act4_01_litany_complete depth=75 kills=252
+GameLab step=mq_act4_02_the_jailer objective=obj_mq4_02_reach_depth_90 depth=75
+GameLab domain=delivery id=mq_act4_02_the_jailer depth=90 kills=292
+GameLab step=mq_act4_03_vel_karaum objective=obj_mq4_03_talk_nymirian depth=90
+GameLab domain=delivery id=mq_act4_03_vel_karaum depth=90 kills=292
+GameLab step=mq_act4_04_broken_remembrance objective=obj_mq4_04_talk_corvus depth=90
+GameLab domain=delivery id=mq_act4_04_broken_remembrance depth=90 kills=292
+GameLab step=mq_act4_05_final_choice objective=obj_mq4_05_reach_gate_100 depth=90
+GameLab step=mq_act4_05_final_choice objective=obj_mq4_05_talk_corvus depth=100
+GameLab domain=delivery id=mq_act4_05_final_choice depth=100 kills=325
+GameLab campaign=domain quests=21 depth=101 kills=329 attacks=34721 retreats=8447 recoveries=1991 tiles=9475
+GameLab end=ending_protect reload=verified

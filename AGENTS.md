@@ -62,6 +62,22 @@ Command attempted: <comando>
 Residual risk: Unity compile not validated locally
 ```
 
+## Regra obrigatória de testes por simulador
+
+O [Vaalara Game Lab](prototipo/testes/SIMULACOES.md#rotina-de-validação) é a ferramenta padrão do projeto. A primeira etapa de construção terminou. O uso dos simuladores continua obrigatório.
+
+Em todas as sessões, inclusive nas tarefas delegadas, não crie nem execute testes unitários avulsos por padrão. Direcione o esforço para os cenários do simulador. Só use um unitário complementar quando houver uma verificação obrigatória, pedido expresso ou risco específico que o cenário não consiga isolar. Registre o motivo. Preserve as suítes existentes e as verificações obrigatórias.
+
+- Em cada mudança de comportamento, rode o menor cenário relevante. Em correções, reproduza a falha e repita o cenário após a mudança com as mesmas entradas.
+- Ao integrar sistemas, exercite também o fluxo que os conecta. Na Unity, use os controles normais para validar o percurso do jogador. Uma vitória em arena só comprova a luta isolada.
+- Antes de uma versão, compare os fluxos afetados em mais de uma semente com a referência preservada. Informe regressões, amostras incompletas e o que ainda exige avaliação humana. Mantenha as campanhas completas pausadas até autorização para retomá-las.
+
+- Sempre que for testar qualquer comportamento do jogo, inclusive uma correção pontual, comece pelo simulador do ambiente afetado. Execute um cenário reproduzível que use as regras reais e confira explicitamente o resultado esperado. Se faltar cobertura, amplie o cenário existente ou crie o menor cenário que reproduza o caso.
+- No protótipo, consulte [Simulações](prototipo/testes/SIMULACOES.md) e use `node prototipo/testes/simular.cjs` com os perfis aplicáveis ou o simulador específico do fluxo. Na Unity, exercite o comportamento na própria Unity. Registre comando, cenário, entradas, resultado esperado e observado. Para comparar versões, mantenha os mesmos perfis e sementes.
+- Testes unitários, verificações de interface e playtest humano complementam a simulação. Preserve as validações obrigatórias. Se houver impedimento técnico para simular, registre o motivo, execute as verificações possíveis e mantenha a simulação pendente. Nunca declare o comportamento validado apenas por compilação ou testes unitários.
+- Antes de criar um unitário, revise a cobertura existente. Amplie um cenário se ele já exercita a regra. Acrescente um teste focado quando houver risco específico descoberto, como perda de save, IDs, duplicação de itens, limites de cálculo ou lifecycle. Evite um teste por método e asserções sobre o texto do código.
+- Ao tocar numa suíte, consolide ou retire casos redundantes. Identifique a verificação equivalente que permanece e execute a cobertura afetada antes e depois. Preserve casos de borda e reproduções de bugs. Uma simulação que apenas passa pelo fluxo não comprova a regra.
+
 ## Regras inviolaveis de codigo
 
 1. NUNCA usar `GameObject.Find()` ou `FindObjectOfType()`.

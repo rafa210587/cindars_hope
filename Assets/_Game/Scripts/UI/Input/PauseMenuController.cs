@@ -187,7 +187,16 @@ namespace CindarsHope.UI.Routing
             if(_photo==null)return;
             _preview.texture=null;_photo.Release();Destroy(_photo);_photo=null;
         }
-        private void Update(){if(IsOpen && (_page==Page.Load || _page==Page.Backup) && Input.GetKeyDown(KeyCode.Escape)){CancelLoad();return;}if(IsOpen && (_lastScreen.x!=Screen.width||_lastScreen.y!=Screen.height))Layout();}
+        private void Update()
+        {
+            if (!IsOpen) return;
+            if ((_page == Page.Load || _page == Page.Backup) && _modal.CurrentModal == ModalType.SystemConfirm)
+            {
+                if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.Escape)) { CancelLoad(); return; }
+                if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.Return)) { ConfirmLoad(); return; }
+            }
+            if (_lastScreen.x != Screen.width || _lastScreen.y != Screen.height) Layout();
+        }
         private void Layout()
         {
             bool compact=Screen.width<680 || Screen.width<Screen.height;

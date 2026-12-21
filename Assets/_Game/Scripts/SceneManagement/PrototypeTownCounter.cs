@@ -14,6 +14,7 @@ namespace CindarsHope.SceneManagement
     public sealed class PrototypeTownCounter : MonoBehaviour,IInteractable
     {
         [SerializeField] private string _npc;
+        public string MerchantId => _npc;
         public void Configure(string npc) => _npc=npc;
         public string InteractionPrompt => LocalizationService.Text("Balcão · ","Counter · ")+
             System.Globalization.CultureInfo.InvariantCulture.TextInfo.ToTitleCase(_npc.Substring(4));

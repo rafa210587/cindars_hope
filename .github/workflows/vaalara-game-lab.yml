@@ -1,0 +1,164 @@
+name: Vaalara Game Lab
+on:
+  workflow_dispatch:
+    inputs:
+      unity:
+        description: Executar PlayMode em runner Windows com Unity licenciada
+        type: boolean
+        default: false
+      controles:
+        description: Jogar pelo teclado e Atlas na Unity, com mundos novos e risco de derrota
+        type: boolean
+        default: false
+      academia:
+        description: Repetir exercícios curtos da Unity com a partida de referência
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'prototipo/**'
+      - '.github/workflows/vaalara-game-lab.yml'
+  schedule:
+    - cron: '17 6 * * *'
+permissions:
+  contents: read
+jobs:
+  jornadas:
+    if: vars.VAALARA_CAMPANHAS == '1' && !inputs.academia
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        classe: [mago, guerreiro, arqueiro]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Comparar campanha com os mesmos jogadores e mundo
+        run: >-
+          node prototipo/testes/lab/index.cjs --classes ${{ matrix.classe }} --sementes 192
+          --personalidades ${{ github.event_name == 'push' && 'equilibrado' || 'todas' }}
+          --referencia prototipo/evidencia/game-lab/cinco-mundos/relatorio.json
+          --saida Library/jornadas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jornada-${{ matrix.classe }}
+          path: |
+            Library/jornadas/*.json
+            Library/jornadas/index.html
+            Library/jornadas/*/diario.txt
+          retention-days: 7
+  academia-unity:
+    if: github.event_name == 'workflow_dispatch' && inputs.academia
+    runs-on: [self-hosted, Windows, unity-6000.5.7f1]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduzir as entradas e conferir cada quadro
+        shell: pwsh
+        run: |
+          $id = "ci-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          ./tools/unity/Invoke-GameLabAcademy.ps1 -Sessao $id -Acao importar
+          foreach ($exercise in 'combate','travessia','retirada','grupo','cerco','corredor','chefe','expedicao') {
+            ./tools/unity/Invoke-GameLabAcademy.ps1 -Sessao $id -Acao repetir -Exercicio $exercise
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: academia-unity
+          path: |
+            Library/GameLab/Academia/_logs/ci-${{ github.run_id }}-${{ github.run_attempt }}-*
+            Library/GameLab/Academia/ci-${{ github.run_id }}-${{ github.run_attempt }}/*-replay-*.json
+          retention-days: 7
+  controles-unity:
+    if: github.event_name == 'workflow_dispatch' && inputs.controles && !inputs.academia
+    runs-on: [self-hosted, Windows, unity-6000.5.7f1]
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Jogar pelos controles da Unity
+        shell: pwsh
+        env:
+          VAALARA_LAB_STORY: '0'
+        run: |
+          $out = New-Item -ItemType Directory -Path Library/GameLabControls -Force
+          $failed = @()
+          $cases = @(
+            'MeetCorvus','MeetOutdoorResident','FollowMainStory','RecoverSword','ReloadNewCampaign','MineAndReturn','BuyReplacement','CacheReplacement','RepairAtSmith','RestoreBrokenWeapon','RevisitClearedPassage','FightAndDescend'
+          )
+          foreach ($case in $cases) {
+            $xml = Join-Path $out.FullName "$case.xml"
+            $log = Join-Path $out.FullName "$case.log"
+            $filter = "CindarsHope.Tests.PlayMode.Composition.GameLabPlayerControlsTests.$case"
+            $argsUnity = @('-batchmode','-force-d3d11','-projectPath',("`"{0}`"" -f $PWD.Path),'-runTests','-testPlatform','PlayMode','-testFilter',$filter,'-testResults',("`"{0}`"" -f $xml),'-logFile',("`"{0}`"" -f $log))
+            $p = Start-Process -FilePath 'C:\Unity\6000.5.7f1\Editor\Unity.exe' -WindowStyle Hidden -ArgumentList $argsUnity -Wait -PassThru
+            if (Test-Path $log) {
+              Select-String -LiteralPath $log -Pattern '^GameLab ' | ForEach-Object Line | Set-Content (Join-Path $out.FullName "$case.txt")
+            }
+            if ($p.ExitCode -ne 0 -or !(Test-Path $xml)) { $failed += $case; continue }
+            [xml]$doc = Get-Content -Raw -LiteralPath $xml
+            if ($doc.'test-run'.result -ne 'Passed' -or !$doc.SelectSingleNode("//test-case[@name='$case' and @result='Passed']")) { $failed += $case }
+          }
+          if ($failed.Count) { throw "Metas não atingidas $failed" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controles-unity
+          path: Library/GameLabControls
+          retention-days: 7
+  fazenda-unity:
+    if: github.event_name == 'workflow_dispatch' && inputs.unity && !inputs.academia
+    runs-on: [self-hosted, Windows, unity-6000.5.7f1]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simular remessas na fazenda
+        shell: pwsh
+        run: |
+          $out = New-Item -ItemType Directory -Path Library/GameLabCI -Force
+          $xml = Join-Path $out.FullName 'resultado.xml'
+          $log = Join-Path $out.FullName 'unity.log'
+          $argsUnity = @('-batchmode','-force-d3d11','-projectPath',("`"{0}`"" -f $PWD.Path),'-runTests','-testPlatform','PlayMode','-testFilter','CindarsHope.Tests.PlayMode.Composition.VaalaraGameLabPlayModeTests.FarmAgentWalksFromSpawnAndOpensShippingManifest','-testResults',("`"{0}`"" -f $xml),'-logFile',("`"{0}`"" -f $log))
+          $p = Start-Process -FilePath 'C:\Unity\6000.5.7f1\Editor\Unity.exe' -WindowStyle Hidden -ArgumentList $argsUnity -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Unity falhou ($($p.ExitCode))" }
+          [xml]$doc = Get-Content -Raw -LiteralPath $xml
+          if ($doc.'test-run'.result -ne 'Passed') { throw 'PlayMode sem aprovação' }
+          foreach ($case in 'FarmAgentWalksFromSpawnAndOpensShippingManifest') {
+            if (!$doc.SelectSingleNode("//test-case[@name='$case' and @result='Passed']")) { throw "Cenário ausente ou falhou $case" }
+          }
+          Select-String -LiteralPath $log -Pattern '^GameLab ' | ForEach-Object Line | Set-Content (Join-Path $out.FullName 'jornada.txt')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fazenda-unity
+          path: Library/GameLabCI
+          retention-days: 7
+  simulacoes:
+    if: ${{ !inputs.academia }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Metas, economia e replays
+        run: node prototipo/testes/lab/index.cjs --sementes 192,441,713 --saida Library/rodada
+      - name: Campanhas e regressões contra a referência
+        if: github.event_name != 'push' && vars.VAALARA_CAMPANHAS == '1'
+        run: node prototipo/testes/simular.cjs --sementes 192,441,713 --comparar prototipo/evidencia/simulacoes/referencia.json --saida Library/campanhas.json
+      - name: Dez anos de fazenda com recarga diária
+        if: always() && github.event_name != 'push'
+        run: node prototipo/testes/lab/index.cjs --perfis longevo --dias 1120 --saida Library/longevidade
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vaalara-game-lab
+          path: |
+            Library/rodada
+            Library/campanhas.json
+            Library/longevidade
+          retention-days: 7

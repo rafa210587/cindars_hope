@@ -13,6 +13,12 @@
 - MVP extenso, mas aceitação humana final de gameplay pendente. Preservar edits concorrentes de farm,
   keyart, arte e cenas.
 
+## Vaalara Game Lab
+
+Etapa 1 encerrada por decisão do usuário. Para testar comportamento, seguir a [rotina de simulação](../../prototipo/testes/SIMULACOES.md#rotina-de-validação). Manter os cenários em uso e ampliar a cobertura junto com o jogo. Campanhas completas e aprendizado adaptativo permanecem pausados.
+
+Na Unity houve vitória isolada em três mundos. Em [37 percursos](../../prototipo/evidencia/game-lab/unity/academia/mundos.txt), cinco chegaram ao andar 15 e nenhum venceu desde a fazenda. A comparação entre classes na Unity continua pendente.
+
 ## Validação vigente (não reexecutada nesta edição)
 
 | Gate | Resultado registrado |

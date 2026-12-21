@@ -279,6 +279,18 @@ namespace CindarsHope.NPC
             return NpcSpecialIdentityPolicy.IsThalindra(_npcData);
         }
 
+        private bool HandleMainQuest(UiDialogueChoice choice)
+        {
+            const string prefix = "campaign:";
+            if (choice.ChoiceId?.StartsWith(prefix, System.StringComparison.Ordinal) != true) return false;
+            var current = NpcQuestInteractionPolicy.MainQuestChoice(_npcData?.NpcId, out var mode);
+            DialoguePresenter.Hide();
+            _interaction.MarkQuestOfferHandoff();
+            CloseInteraction();
+            if (current?.ChoiceId == choice.ChoiceId)
+                GameEventBus.Publish(new QuestGiverInteractedEvent(_npcData.NpcId, choice.ChoiceId.Substring(prefix.Length), mode));
+            return true;
+        }
         private void ShowThalindraQuestShopDialogue()
         {
             if (!_interaction.IsInteracting || _interaction.IsClosing || _dialogueModal == null) return;
@@ -298,6 +310,8 @@ namespace CindarsHope.NPC
                 UnityEngine.Debug.isDebugBuild));
             // fable_25: Análise de Criatura da Thalindra entra no MESMO menu (sem segundo fluxo).
 
+            var main = NpcQuestInteractionPolicy.MainQuestChoice(_npcData?.NpcId, out _);
+            if (main != null) choices.Insert(0, main);
             DialoguePresenter.ShowWithChoices("Como posso ajudar?", choices);
         }
 
@@ -311,6 +325,8 @@ namespace CindarsHope.NPC
                 DialoguePresenter.Hide();
                 return;
             }
+
+            if (HandleMainQuest(choice)) return;
 
             // fable_25: serviços únicos (ChoiceId "svc:<serviceId>") — mesmo handler do Conversar raiz.
             if (choice.ChoiceId != null && choice.ChoiceId.StartsWith(NpcShopDialogueChoicePolicy.NpcServiceChoicePrefix, System.StringComparison.Ordinal))
@@ -469,6 +485,8 @@ namespace CindarsHope.NPC
                 request.DisabledReason=started?L("Objetivo pendente.","Objective pending."):L("Veja os requisitos no diário.","Check the requirements in your journal.");
                 choices.Add(request);
             }
+            var main = NpcQuestInteractionPolicy.MainQuestChoice(_npcData?.NpcId, out _);
+            if (main != null) choices.Insert(0, main);
             DialoguePresenter.ShowWithChoices(_npcData.OpeningLine, choices);
         }
 
@@ -593,6 +611,8 @@ namespace CindarsHope.NPC
                 BeginCloseInteraction();
                 return;
             }
+
+            if (HandleMainQuest(choice)) return;
 
             // fable_25: serviços únicos (ChoiceId "svc:<serviceId>").
             if (choice.ChoiceId != null && choice.ChoiceId.StartsWith(NpcShopDialogueChoicePolicy.NpcServiceChoicePrefix, System.StringComparison.Ordinal))

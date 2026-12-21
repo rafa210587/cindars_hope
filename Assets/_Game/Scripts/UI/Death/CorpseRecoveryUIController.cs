@@ -109,6 +109,13 @@ namespace CindarsHope.UI.Death
             _modal = null;
         }
 
+        private void Update()
+        {
+            if (_preview == null || _takingNote || _modal?.CurrentModal != ModalType.CorpseRecovery) return;
+            var keys = Player.PlayerController.ActiveInstance?.KeyReader ?? Player.InputRouting.UnityLegacyPlayerKeyReader.Instance;
+            if (keys.GetKeyDown(KeyCode.Return) || keys.GetKeyDown(KeyCode.KeypadEnter)) ConfirmRecovery();
+        }
+
         private void OnGUI()
         {
             if (_preview == null || _takingNote || _modal?.CurrentModal != ModalType.CorpseRecovery) return;
@@ -133,7 +140,7 @@ namespace CindarsHope.UI.Death
             FieldDialog.Note(T("Uma nova derrota substitui estes pertences pelos da próxima queda.",
                 "Your next defeat will replace these belongings with the ones you drop then."));
             GUILayout.Space(9);
-            if (FieldDialog.ActionRow(T("Recolher pertences", "Recover belongings")+"\n"+
+            if (FieldDialog.ActionRow(T("Recolher pertences [Enter]", "Recover belongings [Enter]")+"\n"+
                 T("Corpo no andar ", "Body on floor ")+corpse.CaveLevel))
                 ConfirmRecovery();
             GUILayout.Space(8);

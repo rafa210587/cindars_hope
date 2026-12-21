@@ -132,7 +132,9 @@ namespace CindarsHope.Tests.PlayMode.Composition
         [UnityTest]
         public IEnumerator NewCampaign_ReceivesVaalaraEquipmentAndRetainsSpentStacksAfterLoad()
         {
-            yield return SceneManager.LoadSceneAsync(SceneNames.Farm);
+            // Load before the persistent death bootstrap reaches its 120-frame deadline.
+            SceneManager.LoadScene(SceneNames.Farm);
+            yield return null;
             yield return null;
             var game=GameBootstrap.Instance;
             var directory=Path.Combine(Application.temporaryCachePath,"town-interior-save-tests",Guid.NewGuid().ToString("N"));
@@ -155,13 +157,16 @@ namespace CindarsHope.Tests.PlayMode.Composition
                 menu.Close();
                 controller.StartNewGame();
                 yield return null;yield return null;
-                Assert.That(inv.Items.Count,Is.EqualTo(4));
+                Assert.That(inv.Items.Count,Is.EqualTo(5));
                 Assert.That(inv.GetAmount("item_seed_wheat"),Is.EqualTo(4));
                 Assert.That(inv.GetAmount("item_seed_carrot"),Is.EqualTo(2));
                 Assert.That(inv.GetAmount("fertilizer_simple"),Is.EqualTo(1));
                 Assert.That(inv.GetAmount("item_animal_feed"),Is.EqualTo(5));
                 Assert.That(wallet.CurrentGold,Is.EqualTo(100));
-                Assert.That(equipment.GetEquippedItem(EquipmentSlot.RightHand),Is.EqualTo("item_weapon_sword_iron"));
+                string sword = equipment.GetEquippedItem(EquipmentSlot.RightHand);
+                Assert.IsTrue(CindarsHope.Inventory.ItemInstanceIdUtility.IsForItem("item_weapon_sword_iron", sword));
+                Assert.AreNotEqual("item_weapon_sword_iron", sword);
+                Assert.IsTrue(inv.Slots.Single(s => s.ItemId == "item_weapon_sword_iron").IsEquipped);
                 Assert.That(equipment.GetEquippedItem(EquipmentSlot.LeftHand),Is.Null.Or.Empty);
                 Assert.That(equipment.EquippedToolType,Is.EqualTo(CindarsHope.Tools.ToolType.Pickaxe));
                 Assert.That(equipment.EquippedToolTier,Is.EqualTo(CindarsHope.Tools.ToolTier.Basic));
@@ -172,8 +177,9 @@ namespace CindarsHope.Tests.PlayMode.Composition
                 Assert.That(save.LoadGame(),Is.True);
                 yield return null;yield return null;
                 Assert.That(inv.GetAmount("item_seed_wheat"),Is.Zero);
-                Assert.That(inv.Items.Count,Is.EqualTo(3));
-                Assert.That(equipment.GetEquippedItem(EquipmentSlot.RightHand),Is.EqualTo("item_weapon_sword_iron"));
+                Assert.That(inv.Items.Count,Is.EqualTo(4));
+                Assert.AreEqual(sword, equipment.GetEquippedItem(EquipmentSlot.RightHand));
+                Assert.AreEqual(sword, inv.Slots.Single(s => s.ItemId == "item_weapon_sword_iron" && s.IsEquipped).ItemInstanceId);
             }
             finally
             {

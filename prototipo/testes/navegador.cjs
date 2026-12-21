@@ -509,6 +509,8 @@ async function main(){
   }
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);
+  if(process.argv.includes('--saves-longos'))return require('./lab/saves-longos.cjs')({load,evaluate,assert});
+  if(process.env.PROTO_LAB_VISUAL)return require('./lab/visual.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,viewport,load,preview,stored});
   if(process.env.PROTO_ESPECIALIZACOES)return require('./especializacoes-navegador.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});
   if(process.env.PROTO_POSTURA==='1')return require('./postura-npcs.cjs')({c,evaluate,until,errors,assert,fs,path,base});
   await load();

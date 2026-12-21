@@ -1,0 +1,299 @@
+Unity 6000.5.7f1 · PlayMode em Windows, D3D11 · GameLabPlayerControlsTests.AcademyDrill
+Runner em tools/unity/Invoke-GameLabAcademy.ps1 -Sessao <sessao> -Acao <acao> -Exercicio <exercicio>
+Sessões com a mesma partida importada. O nome de cada registro segue sessao-exercicio-acao-identificador.
+As sessões espacial01 e espacial02 começaram antes da inclusão dos novos exercícios na importação.
+espacial01 registra a investigação do chefe antes da correção da camada. espacial02 registra o combate corrigido e o novo cerco.
+encontros01 mostra as primeiras divergências após a importação. relogio01 inclui a investigação do relógio.
+Referências finais em relogio01 (combate, travessia, retirada), relogio02 (grupo) e academiaFinal (cerco, corredor, chefe).
+No cerco, as 1156 máscaras de teclas são iguais nas duas gravações. Em 20 quadros a assinatura dos inimigos difere.
+Um treino ou gravação exige vitória. A repetição exige igualdade por quadro, inclusive na derrota.
+
+espacial01-cerco-gravar-001190cb2f2b44688d90125bd7c0f383  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=record exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco.json
+
+espacial01-corredor-gravar-2cb47a9f5d784e3aa3e930d848ba1cd8  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia corridor entry=(14, 39) axis=(0, -1) width=3
+Academia corridor exit=(14, 31) width=3 length=8
+Academia result mode=record exercise=corredor outcome=success frames=233 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=13,92 file=corredor.json
+
+espacial01-cerco-repetir-7ff45901add84166b20f00752ce2cdbd  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=replay exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-replay-e829889c025343129247e6e2f01eef32.json
+Academia replay matched frames=1156
+
+espacial01-corredor-repetir-6e9dad15462541728108505febaac98c  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia corridor entry=(14, 39) axis=(0, -1) width=3
+Academia corridor exit=(14, 31) width=3 length=8
+Academia result mode=replay exercise=corredor outcome=success frames=233 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=13,92 file=corredor-replay-060e4f22b4f94d9bafb82843c0fbbd61.json
+Academia replay matched frames=233
+
+espacial01-chefe-gravar-fd765c5130bc4cc2b89d9e9e51331f2a  Failed
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Chefe sem perfil de fases
+  Expected: True
+  But was:  False
+
+espacial01-chefe-gravar-462da4d855d74bfeaef1f4be89427ae0  Failed
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossResult hp=1102->1102 phase=-1 gateOpen=False
+Academia result mode=record exercise=chefe outcome=defeat frames=1665 hp=100->0 damage=100 attacks=28 kills=1 nearby=2 distance=1,15 file=chefe.json
+Objetivo do exercício não cumprido. Gravação preservada.
+  Expected string length 7 but was 6. Strings differ at index 0.
+  Expected: "success"
+  But was:  "defeat"
+
+espacial01-chefe-repetir-b19c51907cb44a51b49ab6e6bdd1d750  Passed
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossResult hp=1102->1102 phase=-1 gateOpen=False
+Academia result mode=replay exercise=chefe outcome=defeat frames=1665 hp=100->0 damage=100 attacks=28 kills=1 nearby=2 distance=1,15 file=chefe-replay-0d218d4d73754a5ebd88b9375fdd5109.json
+Academia replay matched frames=1665
+
+espacial01-chefe-repetir-1c101a57bb82464fa43b45fb43fbfc7a  Failed
+Academia bossBody layer=Default id=enemy_meteor_ooze_king
+O filtro de ataque da espada não detecta o corpo do chefe
+  Expected: 9
+  But was:  0
+
+espacial02-chefe-gravar-dae7c852e3524696b277bc3aa6449f35  Failed
+Academia bossBody layer=Enemy id=enemy_meteor_ooze_king
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossHit frame=2 hp=1091
+Academia bossResult hp=1102->742 hits=32 damage=360 phase=-1 gateOpen=False
+Academia result mode=record exercise=chefe outcome=defeat frames=1987 hp=100->0 damage=100 attacks=32 kills=1 nearby=2 distance=2,28 file=chefe.json
+Objetivo do exercício não cumprido. Gravação preservada.
+  Expected string length 7 but was 6. Strings differ at index 0.
+  Expected: "success"
+  But was:  "defeat"
+
+espacial02-chefe-repetir-65f12bc6b93d440fa4b683196db07fb9  Passed
+Academia bossBody layer=Enemy id=enemy_meteor_ooze_king
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossHit frame=2 hp=1091
+Academia bossResult hp=1102->742 hits=32 damage=360 phase=-1 gateOpen=False
+Academia result mode=replay exercise=chefe outcome=defeat frames=1987 hp=100->0 damage=100 attacks=32 kills=1 nearby=2 distance=2,28 file=chefe-replay-24bca6d1a657497fbda3a0d0c4f89848.json
+Academia replay matched frames=1987
+
+encontros01-cerco-repetir-6c30fd7778bd4c348b240304fcf62929  Failed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=replay exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-replay-c7b42a069be6456caa13884b0699c4a6.json
+Divergência no quadro 622
+  String lengths are both 151. Strings differ at index 77.
+  Expected: "...#inventory-1/92/8/1/25/1/None/473071C6EB9160D3A2C80F4BD873..."
+  But was:  "...#inventory-1/92/8/1/25/1/None/1BF01B79D5298F60D8633F3D71EB..."
+
+encontros01-corredor-repetir-65070303c88044a7a32865ccb0bd5bd7  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia corridor entry=(14, 39) axis=(0, -1) width=3
+Academia corridor exit=(14, 31) width=3 length=8
+Academia result mode=replay exercise=corredor outcome=success frames=233 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=13,92 file=corredor-replay-0d9bd7a9223d4c9f88376bff3d04291e.json
+Academia replay matched frames=233
+
+encontros01-chefe-repetir-5f52b13c4df64397b7e1adae0b367cb0  Failed
+Academia bossBody layer=Enemy id=enemy_meteor_ooze_king
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossHit frame=2 hp=1091
+Academia bossResult hp=1102->742 hits=32 damage=360 phase=-1 gateOpen=False
+Academia result mode=replay exercise=chefe outcome=defeat frames=1987 hp=100->0 damage=100 attacks=32 kills=1 nearby=2 distance=2,28 file=chefe-replay-338dcdb8b2cf44f285b8dec72d1324d5.json
+Divergência no quadro 134
+  String lengths are both 161. Strings differ at index 78.
+  Expected: "...#inventory-1/92/8/0/10/1/None/861CA345A18D293E6A738317CA11..."
+  But was:  "...#inventory-1/92/8/0/10/1/None/D295286C4777B77EE75B50E19E31..."
+
+encontros01-cerco-treinar-2d16e434914e42508af8a52ec60a48a3  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=train exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-train-43c53a82f7c2410ea55e90a63b637fd8.json
+{"arquivo":"encontros01-cerco-treinar-2d16e434914e42508af8a52ec60a48a3","exercicio":"cerco","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":45,"inicioCerco":822,"anguloMaximo":179,"quadrosLivres":26}
+
+encontros01-corredor-treinar-433a664aa86a43e7942eb0a53495c896  Passed
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia corridor entry=(14, 39) axis=(0, -1) width=3
+Academia corridor exit=(14, 31) width=3 length=8
+Academia result mode=train exercise=corredor outcome=success frames=233 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=13,92 file=corredor-train-e1ea2b1bc2fb413a83dd8a9785d71272.json
+{"arquivo":"encontros01-corredor-treinar-433a664aa86a43e7942eb0a53495c896","exercicio":"corredor","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":100,"largura":3,"comprimento":8}
+
+encontros01-chefe-treinar-9df45e7367e34fa6b374556dcdd37e89  Failed
+Academia bossBody layer=Enemy id=enemy_meteor_ooze_king
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossHit frame=2 hp=1091
+Academia bossResult hp=1102->742 hits=32 damage=360 phase=-1 gateOpen=False
+Academia result mode=train exercise=chefe outcome=defeat frames=1987 hp=100->0 damage=100 attacks=32 kills=1 nearby=2 distance=2,28 file=chefe-train-156ff7df54cf4c2ea852bd56aaf5e13f.json
+Objetivo do exercício não cumprido. Gravação preservada.
+  Expected string length 7 but was 6. Strings differ at index 0.
+  Expected: "success"
+  But was:  "defeat"
+{"arquivo":"encontros01-chefe-treinar-9df45e7367e34fa6b374556dcdd37e89","exercicio":"chefe","referencia":"defeat","resultado":"defeat","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":0,"vidaChefe":742,"acertos":32,"danoChefe":360,"variacaoDanoChefe":0,"portaoAberto":false,"fasesAtivas":false}
+
+relogio01-cerco-repetir-a28bc9fafcb245a99c9fa3cd54172440  Failed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Expected: 2.0099999960511923d +/- 1.0000000000000001E-09d
+  But was:  2.0099999929138321d
+
+relogio01-chefe-repetir-203e4c127ccc44fcbd105e6cda8d8969  Failed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Expected: 2.0099999960511923d +/- 1.0000000000000001E-09d
+  But was:  2.0099999929138321d
+
+relogio01-grupo-repetir-168ff798f268406dbd9e91b5a782a12a  Failed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Expected: 2.0099999960511923d +/- 1.0000000000000001E-09d
+  But was:  2.0099999929138321d
+
+relogio01-combate-repetir-b9d6d6b3c6424526bcd054e81b31fa45  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia result mode=replay exercise=combate outcome=success frames=1199 hp=100->100 damage=0 attacks=2 kills=1 nearby=1 distance=0,80 file=combate-replay-5fd7d2b5499340ecbf62bb90a819f583.json
+Academia replay matched frames=1199
+
+relogio01-travessia-repetir-8d23533e0fc545d0b24fd4a6f376ab07  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia result mode=replay exercise=travessia outcome=success frames=193 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=10,05 file=travessia-replay-ca3f9005b9eb4d648ff4a2f9f30549d7.json
+Academia replay matched frames=193
+
+relogio01-retirada-repetir-da6e0fb4c7ff412ba16573616763a20b  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia result mode=replay exercise=retirada outcome=success frames=1194 hp=100->97 damage=3 attacks=0 kills=0 nearby=1 distance=0,00 file=retirada-replay-9a50720b4f3a47288627094d0f63ed06.json
+Academia replay matched frames=1194
+
+relogio01-corredor-repetir-344a39c7efaa41e49e3f819ba5b78771  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia corridor entry=(14, 39) axis=(0, -1) width=3
+Academia corridor exit=(14, 31) width=3 length=8
+Academia result mode=replay exercise=corredor outcome=success frames=233 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=13,92 file=corredor-replay-3b632c5e3504421f86d1c166e8edc3ed.json
+Academia replay matched frames=233
+
+relogio02-cerco-repetir-ad70446b7e2349ac8138d69d2d843b38  Failed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=replay exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-replay-33bf865ae933498b9de590efe6ff652c.json
+Divergência no quadro 622
+  String lengths are both 151. Strings differ at index 77.
+  Expected: "...#inventory-1/92/8/1/25/1/None/473071C6EB9160D3A2C80F4BD873..."
+  But was:  "...#inventory-1/92/8/1/25/1/None/1BF01B79D5298F60D8633F3D71EB..."
+
+relogio02-chefe-repetir-6003810321ce4f41bf9afdd8d3a9ccd8  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia bossBody layer=Enemy id=enemy_meteor_ooze_king
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossHit frame=2 hp=1091
+Academia bossResult hp=1102->742 hits=32 damage=360 phase=-1 gateOpen=False
+Academia result mode=replay exercise=chefe outcome=defeat frames=1987 hp=100->0 damage=100 attacks=32 kills=1 nearby=2 distance=2,28 file=chefe-replay-852193dae7a14cdabc79030548b7e299.json
+Academia replay matched frames=1987
+
+relogio02-grupo-repetir-c3bc6b62049d40eeb8dd2566d389562c  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia result mode=replay exercise=grupo outcome=success frames=633 hp=100->75 damage=25 attacks=9 kills=2 nearby=2 distance=16,09 file=grupo-replay-da1e306075734a8aa39696621f2fb152.json
+Academia replay matched frames=633
+
+relogio02-cerco-repetir-4b64d1fe56764d48b0990bcaad86fa83  Failed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=replay exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-replay-f72f567da4be490ab6431b7ba7a6140d.json
+Divergência no quadro 622
+  String lengths are both 151. Strings differ at index 77.
+  Expected: "...#inventory-1/92/8/1/25/1/None/473071C6EB9160D3A2C80F4BD873..."
+  But was:  "...#inventory-1/92/8/1/25/1/None/1BF01B79D5298F60D8633F3D71EB..."
+
+relogio02-chefe-repetir-3c0b60260ce74c299e452047da9a1ea3  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia bossBody layer=Enemy id=enemy_meteor_ooze_king
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossHit frame=2 hp=1091
+Academia bossResult hp=1102->742 hits=32 damage=360 phase=-1 gateOpen=False
+Academia result mode=replay exercise=chefe outcome=defeat frames=1987 hp=100->0 damage=100 attacks=32 kills=1 nearby=2 distance=2,28 file=chefe-replay-8699714d49494229b6ef3693a523bee7.json
+Academia replay matched frames=1987
+
+espacial02-cerco-gravar-af72c6502da34fe1a3dcb1ed59aa797a  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=record exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco.json
+
+espacial02-cerco-repetir-b7521a5a8f6d407abe38a6e3d8bdc113  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=replay exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-replay-6e88d62a705a46179f3bb42d5c735c50.json
+Academia replay matched frames=1156
+
+espacial02-cerco-repetir-b8644055226e4ce191d90c11a6e8eb32  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=replay exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-replay-ea7c5aa8861646248e52a2e95c42f636.json
+Academia replay matched frames=1156
+
+academiaFinal-cerco-repetir-e06a6a4a79714b96ae9aa13ac7ee545b  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=replay exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-replay-4abe108a674f4a339778c4fddacbc2db.json
+Academia replay matched frames=1156
+
+academiaFinal-chefe-repetir-d2a85f413e7e4648856078089e25c6a9  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia bossBody layer=Enemy id=enemy_meteor_ooze_king
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossHit frame=2 hp=1091
+Academia bossResult hp=1102->742 hits=32 damage=360 phase=-1 gateOpen=False
+Academia result mode=replay exercise=chefe outcome=defeat frames=1987 hp=100->0 damage=100 attacks=32 kills=1 nearby=2 distance=2,28 file=chefe-replay-0803e0a1ea7649eca43d79ae9f5b6ab0.json
+Academia replay matched frames=1987
+
+academiaFinal-corredor-repetir-e6c9cd4097cc40bd882bdcfdb3b422ba  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia corridor entry=(14, 39) axis=(0, -1) width=3
+Academia corridor exit=(14, 31) width=3 length=8
+Academia result mode=replay exercise=corredor outcome=success frames=233 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=13,92 file=corredor-replay-42447a9e83984c189d4d70ad86e23c24.json
+Academia replay matched frames=233
+
+academiaFinal-cerco-treinar-e6f34e1f682c4b6f9458630f5fe1ce24  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia surrounded frame=822 angle=126,9 pos=(-11.38, -12.59)
+Academia result mode=train exercise=cerco outcome=success frames=1156 hp=100->45 damage=55 attacks=12 kills=3 nearby=4 distance=43,01 file=cerco-train-2b0a4bfd92d7408ab689e8fc70ef1509.json
+{"arquivo":"academiaFinal-cerco-treinar-e6f34e1f682c4b6f9458630f5fe1ce24","exercicio":"cerco","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":45,"inicioCerco":822,"anguloMaximo":179,"quadrosLivres":26}
+
+academiaFinal-chefe-treinar-c6f3e6c7304e4073992fbb4ec95c07ed  Failed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia bossBody layer=Enemy id=enemy_meteor_ooze_king
+Academia arena isolated=True floor=15 gate=boss_gate_level_15 boss=enemy_meteor_ooze_king hp=1102 locked=True phases=False
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=15 layout=d4081ca120f8a59a save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia bossHit frame=2 hp=1091
+Academia bossResult hp=1102->742 hits=32 damage=360 phase=-1 gateOpen=False
+Academia result mode=train exercise=chefe outcome=defeat frames=1987 hp=100->0 damage=100 attacks=32 kills=1 nearby=2 distance=2,28 file=chefe-train-ebaa0ceb496241c382aaa84c0df42b97.json
+Objetivo do exercício não cumprido. Gravação preservada.
+  Expected string length 7 but was 6. Strings differ at index 0.
+  Expected: "success"
+  But was:  "defeat"
+{"arquivo":"academiaFinal-chefe-treinar-c6f3e6c7304e4073992fbb4ec95c07ed","exercicio":"chefe","referencia":"defeat","resultado":"defeat","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":0,"vidaChefe":742,"acertos":32,"danoChefe":360,"variacaoDanoChefe":0,"portaoAberto":false,"fasesAtivas":false}
+
+academiaFinal-corredor-treinar-3fee2363d32f482b96e45ef60570e3e5  Passed
+Academia clock time=2,0099999929138321 fixed=1,9999992913832199
+Academia restored seed=run_20261221123858162_initial_b8d493001de64b28ae2e5c5faf443cf3 floor=1 layout=b4b18870a5a66f0e save=E60F8B4B83766BCB1AED4983B55A60DF4F7F25F4BC16D80776FA763FF7056D8B
+Academia corridor entry=(14, 39) axis=(0, -1) width=3
+Academia corridor exit=(14, 31) width=3 length=8
+Academia result mode=train exercise=corredor outcome=success frames=233 hp=100->100 damage=0 attacks=0 kills=0 nearby=0 distance=13,92 file=corredor-train-76d2e46e44424416b11ebf21d6a37173.json
+{"arquivo":"academiaFinal-corredor-treinar-3fee2363d32f482b96e45ef60570e3e5","exercicio":"corredor","referencia":"success","resultado":"success","variacaoQuadros":0,"variacaoDano":0,"variacaoAbates":0,"vidaFinal":100,"largura":3,"comprimento":8}

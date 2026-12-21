@@ -28,6 +28,7 @@ namespace CindarsHope.Fonte
         private FinalChoiceType _pending;
         private bool _respec;
         private bool _writing;
+        private int _openFrame;
         private int _notebookClosedFrame=-1;
         private static GUIStyle _title,_detail,_blocked,_info;
         private static string T(string pt,string en)=>LocalizationService.Text(pt,en);
@@ -46,6 +47,42 @@ namespace CindarsHope.Fonte
             _modal=GameBootstrap.Instance?.ModalManager;
             if(_openMenu!=null || _modal==null || !_modal.PushModal(ModalType.AnyaFountain))return;
             _openMenu=this;_scroll=Vector2.zero;_pending=FinalChoiceType.None;_respec=false;
+            _openFrame=Time.frameCount;
+            FonteRuntimeService.Instance?.ResumeFinalQuestion();
+        }
+        private void Update()
+        {
+            if(_openMenu!=this || _writing || _respec || _modal.CurrentModal!=ModalType.AnyaFountain ||
+               Time.frameCount==_openFrame || Time.frameCount==_notebookClosedFrame)return;
+            var f=FonteRuntimeService.Instance;
+            if(f==null)return;
+            var keys=PlayerController.ActiveInstance?.KeyReader ?? Player.InputRouting.UnityLegacyPlayerKeyReader.Instance;
+            if(keys.GetKeyDown(KeyCode.Return))
+            {
+                if(_pending!=FinalChoiceType.None)ConfirmChoice(f);
+                else if(!f.BranchDone && f.Branch!=IthryndorBranch.None)MeetGuardian(f);
+                return;
+            }
+            if(f.Progression.FinalChoiceState!=FinalChoiceStatus.Available)return;
+            var choice=keys.GetKeyDown(KeyCode.Alpha1)?FinalChoiceType.Protect:
+                keys.GetKeyDown(KeyCode.Alpha2)?FinalChoiceType.Seal:
+                keys.GetKeyDown(KeyCode.Alpha3)?FinalChoiceType.Use:FinalChoiceType.None;
+            if(choice!=FinalChoiceType.None && _endings.Preview(f.Progression,f.Section,choice,f.CurrentDay).Success)
+            {_pending=choice;_scroll=Vector2.zero;}
+        }
+
+        private void ConfirmChoice(FonteRuntimeService f)
+        {
+            var result=_endings.Apply(f.Progression,f.Section,_pending,f.CurrentDay);
+            _pending=FinalChoiceType.None;
+            if(!result.Success)Notice(T("Escolha indisponível.","Choice unavailable."));
+        }
+
+        private void MeetGuardian(FonteRuntimeService f)
+        {
+            if(!f.MeetIthryndor())return;
+            if(f.Branch==IthryndorBranch.AllyNoFight)Notice(T("Ithryndor aceitou a aliança.","Ithryndor accepted the alliance."));
+            else Close();
         }
         private void Close()
         {
@@ -116,10 +153,8 @@ namespace CindarsHope.Fonte
                 }
                 _respec=false;
             }
-            if(_pending!=FinalChoiceType.None && Row(T("Confirmar · ","Confirm · ")+Choice(_pending),T("A escolha persiste nesta campanha","This decision persists in this campaign")))
-            {
-                _endings.Apply(p,f.Section,_pending,f.CurrentDay);_pending=FinalChoiceType.None;
-            }
+            if(_pending!=FinalChoiceType.None && Row("[Enter] "+T("Confirmar · ","Confirm · ")+Choice(_pending),T("A escolha persiste nesta campanha","This decision persists in this campaign")))
+                ConfirmChoice(f);
             var water=f.Section.LivingWater;
             string unavailable=!water.Unlocked?T("Requer o Fragmento da Água","Requires Water Fragment"):
                 f.LastGrantDay==f.CurrentDay||water.CurrentCharges<=0?T("Retorne amanhã","Return tomorrow"):null;
@@ -169,14 +204,8 @@ namespace CindarsHope.Fonte
             string meeting=ally?T("Propor uma aliança ao guardião.","Offer the guardian an alliance."):
                 seal?T("Duelo cerimonial no andar 101.","Ceremonial duel on floor 101."):
                 T("Confrontar as quatro fases do guardião no andar 101.","Face the guardian’s four phases on floor 101.");
-            if(!fountain.BranchDone && Row(T("Encontrar Ithryndor","Meet Ithryndor"),meeting))
-            {
-                if(fountain.MeetIthryndor())
-                {
-                    if(ally)Notice(T("Ithryndor aceitou a aliança.","Ithryndor accepted the alliance."));
-                    else Close();
-                }
-            }
+            if(!fountain.BranchDone && Row("[Enter] "+T("Encontrar Ithryndor","Meet Ithryndor"),meeting))
+                MeetGuardian(fountain);
             string action=ally?T("Zelar pela nascente","Tend the spring"):seal?T("Reforçar o selo","Reinforce the seal"):
                 T("Explorar o filão bromeciano","Mine the Bromecian vein");
             string result=ally?T("Recuperar toda a mana e colher água viva.","Refill mana and collect living water."):
@@ -194,7 +223,7 @@ namespace CindarsHope.Fonte
         private void Ending(FonteRuntimeService f,FinalChoiceType type,string description)
         {
             var preview=_endings.Preview(f.Progression,f.Section,type,f.CurrentDay);
-            if(Row(Choice(type)+T(" a Fonte"," the Fountain"),description,preview.Success?null:T("Requer Esperança integrada e acesso ao nível 101","Requires integrated Hope and access to level 101")))
+            if(Row($"[{(int)type}] "+Choice(type)+T(" a Fonte"," the Fountain"),description,preview.Success?null:T("Requer Esperança integrada e os três guardiões do andar 101 derrotados","Requires integrated Hope and victory over the three guardians on floor 101")))
             {_pending=type;_scroll=Vector2.zero;}
         }
         private static void Prayer(string id,string label,string detail,string reason)

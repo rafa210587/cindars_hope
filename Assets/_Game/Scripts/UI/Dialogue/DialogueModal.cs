@@ -187,13 +187,14 @@ namespace CindarsHope.UI.Dialogue
                 return;
 
             if (((RectTransform)transform).rect.size!=_panelSize) LayoutDialogue(_choiceCount);
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.Escape)) { Hide(); return; }
+            var keys = Player.PlayerController.ActiveInstance?.KeyReader ?? Player.InputRouting.UnityLegacyPlayerKeyReader.Instance;
+            if (keys.GetKeyDown(KeyCode.Escape)) { Hide(); return; }
             if (_speechScroll != null && global::UnityEngine.Input.GetKeyDown(KeyCode.PageDown))
                 _speechScroll.verticalNormalizedPosition = Mathf.Clamp01(_speechScroll.verticalNormalizedPosition - 0.25f);
             if (_speechScroll != null && global::UnityEngine.Input.GetKeyDown(KeyCode.PageUp))
                 _speechScroll.verticalNormalizedPosition = Mathf.Clamp01(_speechScroll.verticalNormalizedPosition + 0.25f);
 
-            var confirm = global::UnityEngine.Input.GetKeyDown(KeyCode.Return)
+            var confirm = keys.GetKeyDown(KeyCode.Return)
                 || global::UnityEngine.Input.GetKeyDown(KeyCode.Space)
                 || global::UnityEngine.Input.GetKeyDown(KeyCode.E);
 

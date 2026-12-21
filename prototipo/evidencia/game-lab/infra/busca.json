@@ -1,0 +1,91 @@
+{
+  "plano": {
+    "classe": "mago",
+    "perfil": "equilibrado",
+    "mundos": [
+      192
+    ],
+    "eixos": {
+      "xp": [
+        100,
+        105
+      ],
+      "premio": [
+        100,
+        105
+      ]
+    },
+    "metrica": "dia",
+    "alvo": 236
+  },
+  "resultados": [
+    {
+      "ajustes": {
+        "xp": 100,
+        "premio": 100
+      },
+      "amostras": [
+        {
+          "mundo": 192,
+          "valor": 236,
+          "derrotas": 0,
+          "ouro": 11628,
+          "segundos": 4602.6
+        }
+      ],
+      "erroMedio": 0
+    },
+    {
+      "ajustes": {
+        "xp": 100,
+        "premio": 105
+      },
+      "amostras": [
+        {
+          "mundo": 192,
+          "valor": 236,
+          "derrotas": 0,
+          "ouro": 11850,
+          "segundos": 4602.6
+        }
+      ],
+      "erroMedio": 0
+    },
+    {
+      "ajustes": {
+        "xp": 105,
+        "premio": 100
+      },
+      "amostras": [
+        {
+          "mundo": 192,
+          "valor": 233,
+          "derrotas": 0,
+          "ouro": 12202,
+          "segundos": 4513
+        }
+      ],
+      "erroMedio": 3
+    },
+    {
+      "ajustes": {
+        "xp": 105,
+        "premio": 105
+      },
+      "amostras": [
+        {
+          "mundo": 192,
+          "valor": 233,
+          "derrotas": 0,
+          "ouro": 12424,
+          "segundos": 4513
+        }
+      ],
+      "erroMedio": 3
+    }
+  ],
+  "melhor": {
+    "xp": 100,
+    "premio": 100
+  }
+}

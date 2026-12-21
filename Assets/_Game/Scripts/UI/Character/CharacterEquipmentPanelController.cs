@@ -127,7 +127,7 @@ namespace CindarsHope.UI.Character
             if(global::UnityEngine.Input.anyKeyDown || global::UnityEngine.Input.mouseScrollDelta.y!=0)
                 if(!global::UnityEngine.Input.GetKeyDown(KeyCode.K))_closeFocused=false;
 
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.C))
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.C))
             {
                 if (_showCombatStats) _showCombatStats = false;
                 else OpenCombatStats();
@@ -135,6 +135,7 @@ namespace CindarsHope.UI.Character
             }
             if (_showCombatStats)
             {
+                if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.Tab)) CycleSpell();
                 if (!GameplayInputRouter.IsActive && global::UnityEngine.Input.GetKeyDown(KeyCode.Escape)) _showCombatStats = false;
                 if (global::UnityEngine.Input.GetKeyDown(KeyCode.DownArrow)) _statsScroll.y += 40;
                 if (global::UnityEngine.Input.GetKeyDown(KeyCode.UpArrow)) _statsScroll.y -= 40;

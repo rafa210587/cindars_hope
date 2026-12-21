@@ -103,7 +103,8 @@ namespace CindarsHope.Interaction
 
             PublishPromptIfChanged();
 
-            if (!TouchGameplayInput.Pressed(TouchGameplayInput.Command.Interact) && !Input.GetKeyDown(_interactKey))
+            var keys = Player.PlayerController.ActiveInstance?.KeyReader ?? Player.InputRouting.UnityLegacyPlayerKeyReader.Instance;
+            if (!TouchGameplayInput.Pressed(TouchGameplayInput.Command.Interact) && !keys.GetKeyDown(_interactKey))
             {
                 return;
             }

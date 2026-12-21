@@ -184,6 +184,17 @@ namespace CindarsHope.Cave
             var currentLevel = _caveRunManager.CurrentCaveLevel;
             var nextLevel = currentLevel + 1;
 
+            if (currentLevel == Fonte.FonteRuntimeService.FountainFloor)
+            {
+                _levelController.ChallengeNextGuardian();
+                return;
+            }
+            if (currentLevel == 100 && !_levelController.CanEnterFinalFloor())
+            {
+                GameEventBus.Publish(new PlayerActionFeedbackEvent(MainProgression.Runtime.EndgameGate.Level101BlockedMessage, 5f));
+                return;
+            }
+
             if (!_caveRunManager.CanAdvanceToLevel(currentLevel, nextLevel))
             {
                 GameEventBus.Publish(new PlayerActionFeedbackEvent("Derrote o boss deste nível para avançar.", 3f));

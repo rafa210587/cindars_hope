@@ -224,6 +224,25 @@ namespace CindarsHope.UI.Character
         {
             if(_instance!=null)_instance.DrawPreparationControls(area);
         }
+        private void CycleSpell()
+        {
+            var book = CindarsHope.Magic.PlayerSpellbook.Instance;
+            var spells = GameBootstrap.Instance?.SpellDatabase;
+            if (book == null || spells == null) return;
+            string first = null, next = null;
+            bool found = false;
+            foreach (var entry in spells.All)
+            {
+                if (entry == null || !book.CanCast(entry.Id)) continue;
+                first ??= entry.Id;
+                if (found) { next = entry.Id; break; }
+                found = entry.Id == book.PreparedSpellId;
+            }
+            if (first == null || !book.TryPrepare(next ?? first)) return;
+            _slotPicker = -1;
+            _statsDirty = true;
+        }
+
         private void DrawPreparationControls(Rect area)
         {
             var boot=GameBootstrap.Instance;
@@ -234,7 +253,7 @@ namespace CindarsHope.UI.Character
             {
                 float sy=0;
                 Outline(new Rect(0,sy,available,315+dropdownH));
-                Text(new Rect(inset,sy+13,inner,32),T("Magia preparada","Prepared magic"),14,Amber);
+                Text(new Rect(inset,sy+13,inner,32),T("Magia preparada","Prepared magic") + (_showCombatStats ? " [Tab]" : ""),14,Amber);
                 var prepared=book?.PreparedSpellId;
                 var db=boot?.SpellDatabase;
                 CindarsHope.Combat.Magic.SpellDataSO spell=null;

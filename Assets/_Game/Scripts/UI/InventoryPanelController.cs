@@ -91,7 +91,7 @@ namespace CindarsHope.UI
             if(_gearNotebook)return;
             ResolveInventoryManager();
 
-            if (!GameplayInputRouter.IsActive && global::UnityEngine.Input.GetKeyDown(KeyCode.I))
+            if (!GameplayInputRouter.IsActive && GameplayInputRouter.Keys.GetKeyDown(KeyCode.I))
             {
                 Toggle();
             }
@@ -101,13 +101,22 @@ namespace CindarsHope.UI
                 return;
             }
 
-            if (!GameplayInputRouter.IsActive && global::UnityEngine.Input.GetKeyDown(KeyCode.Escape))
+            if (!GameplayInputRouter.IsActive && GameplayInputRouter.Keys.GetKeyDown(KeyCode.Escape))
             {
                 CloseOrBack();
                 return;
             }
 
-            if (_gearTab && _mode == PanelMode.Slots) return;
+            if (_mode == PanelMode.Slots && !_gearNotebook && GameplayInputRouter.Keys.GetKeyDown(KeyCode.Tab))
+            {
+                SetGearTab(!_gearTab);
+                return;
+            }
+            if (_gearTab && _mode == PanelMode.Slots)
+            {
+                if (!_gearNotebook) UpdateRepairFocus();
+                return;
+            }
             if ((_mode == PanelMode.EquipmentSelection || _mode == PanelMode.Actions || _mode == PanelMode.Slots) && TryFocusGridWithArrows()) return;
             switch (_mode)
             {
@@ -254,23 +263,23 @@ namespace CindarsHope.UI
                 return;
             }
 
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.A))
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.A))
             {
                 _selectedSlotIndex = NavigateVisibleSlots(-1);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.D))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.D))
             {
                 _selectedSlotIndex = NavigateVisibleSlots(1);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.W))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.W))
             {
                 _selectedSlotIndex = NavigateVisibleSlots(-GridColumns);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.S))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.S))
             {
                 _selectedSlotIndex = NavigateVisibleSlots(GridColumns);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.Return) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.Space) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.E))
             {
                 if (_liveRows != null && _liveIndex == _selectedSlotIndex)
                     ReviewEquipment(_liveIndex, _comparisonSlot);
@@ -281,15 +290,15 @@ namespace CindarsHope.UI
 
         private void UpdateActionNavigation()
         {
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.W))
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.W))
             {
                 MoveActionSelection(-1);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.S))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.S))
             {
                 MoveActionSelection(1);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.Return) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.Space) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.E))
             {
                 ExecuteSelectedAction();
             }
@@ -344,11 +353,11 @@ namespace CindarsHope.UI
 
         private void UpdateDestroyConfirmation()
         {
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.A) || global::UnityEngine.Input.GetKeyDown(KeyCode.LeftArrow))
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.A) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.LeftArrow))
                 _discardFocused = false;
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.D) || global::UnityEngine.Input.GetKeyDown(KeyCode.RightArrow))
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.D) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.RightArrow))
                 _discardFocused = true;
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.Return) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.Space) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.E))
             {
                 if (_discardFocused) ConfirmDiscard();
                 else CloseOrBack();
@@ -357,23 +366,23 @@ namespace CindarsHope.UI
         private void UpdateEquipmentSelectionNavigation()
         {
             int previousSlot = _selectedSlotIndex;
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.A))
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.A))
             {
                 MoveSelectionToCompatible(-1);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.D))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.D))
             {
                 MoveSelectionToCompatible(1);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.W))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.W))
             {
                 MoveSelectionToCompatible(-GridColumns);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.S))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.S))
             {
                 MoveSelectionToCompatible(GridColumns);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.Return) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.Space) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.E))
             {
                 SelectEquipmentSlot(_selectedSlotIndex);
                 return;
@@ -389,23 +398,23 @@ namespace CindarsHope.UI
                 return;
             }
 
-            if (global::UnityEngine.Input.GetKeyDown(KeyCode.A))
+            if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.A))
             {
                 _selectedSlotIndex = Mathf.Max(0, _selectedSlotIndex - 1);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.D))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.D))
             {
                 _selectedSlotIndex = Mathf.Min(capacity - 1, _selectedSlotIndex + 1);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.W))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.W))
             {
                 _selectedSlotIndex = Mathf.Max(0, _selectedSlotIndex - GridColumns);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.S))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.S))
             {
                 _selectedSlotIndex = Mathf.Min(capacity - 1, _selectedSlotIndex + GridColumns);
             }
-            else if (global::UnityEngine.Input.GetKeyDown(KeyCode.Return) || global::UnityEngine.Input.GetKeyDown(KeyCode.Space) || global::UnityEngine.Input.GetKeyDown(KeyCode.E))
+            else if (GameplayInputRouter.Keys.GetKeyDown(KeyCode.Return) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.Space) || GameplayInputRouter.Keys.GetKeyDown(KeyCode.E))
             {
                 ExecuteMoveMergeToSelectedSlot();
             }
@@ -677,7 +686,7 @@ namespace CindarsHope.UI
         private void ClosePanel()
         {
             _quickbarPicker = false;
-            _gearTab = false;
+            SetGearTab(false);
             _isOpen = false;
             _onEquipmentSelectionClosed = null;
             _targetEquipmentSlot = EquipmentSlot.None;

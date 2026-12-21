@@ -1,0 +1,8 @@
+{
+  "classe": "mago",
+  "perfil": "equilibrado",
+  "mundos": [192],
+  "eixos": {"xp": [100, 105], "premio": [100, 105]},
+  "metrica": "dia",
+  "alvo": 236
+}

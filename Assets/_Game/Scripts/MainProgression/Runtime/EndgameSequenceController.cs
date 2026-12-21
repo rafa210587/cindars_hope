@@ -40,6 +40,17 @@ namespace CindarsHope.MainProgression.Runtime
 
         public bool IsComplete => _phase == Phase.Complete;
 
+        // Rebuild from committed boss defeats without replaying events for previous kills.
+        public void Resume(System.Func<string, bool> isDefeated)
+        {
+            Abort();
+            _currentIndex = 0;
+            while (_currentIndex < EndgameEncounterCatalog.Count - 1 &&
+                   isDefeated(EndgameEncounterCatalog.At(_currentIndex).BossId))
+                _currentIndex++;
+            EnterEncounter();
+        }
+
         /// <summary>Starts the sequence at encounter 0 (Vel-Karaum). Idempotent while in progress.</summary>
         public void Begin()
         {

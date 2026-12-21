@@ -37,9 +37,11 @@ namespace CindarsHope.Player.Movement
         private void Update()
         {
             if (GameBootstrap.Instance?.ModalManager?.HasActiveModal == true) return;
-            if (!PlayerMovementActionInput.WasDashPressed()) return;
+            var keys = _playerController?.KeyReader;
+            bool custom = keys != null && keys != InputRouting.UnityLegacyPlayerKeyReader.Instance;
+            if (!(custom ? keys.GetKeyDown(KeyCode.Space) : PlayerMovementActionInput.WasDashPressed())) return;
 
-            var moveInput = PlayerMovementActionInput.GetMoveDirectionHeld();
+            var moveInput = custom ? PlayerController.ReadKeyboardMoveInput(keys) : PlayerMovementActionInput.GetMoveDirectionHeld();
             if (moveInput.sqrMagnitude <= 0.1f && _playerController != null)
                 moveInput = _playerController.LastFacingDirection;
 
