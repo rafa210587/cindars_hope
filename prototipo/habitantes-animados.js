@@ -47,7 +47,7 @@
   const alturas={
     npc_gruta:60,npc_hess:60,npc_savra:60,npc_zrix:60,
     npc_gurd:55,npc_hund:55,npc_brumdar:40,npc_dagna:40,
-    npc_pip:35,npc_nimble:35,npc_renko:35,npc_ozzra:35,npc_tibbet:35,npc_tovin:35,
+    npc_vaalara_wanderer_01:35,npc_pip:35,npc_nimble:35,npc_renko:35,npc_ozzra:35,npc_tibbet:35,npc_tovin:35,
     npc_alaric:54,npc_mirela:53,npc_orlan:53,npc_mella:52,npc_mara:51
   };
   function porte(id,scene){
@@ -55,7 +55,9 @@
   }
   function residentBody(id,pose,scene,t,plan){
     const actor=body(id,'npc',pose,porte(id,scene),t);
-    actor.activity=plan.activity;actor.intent=plan.intent;return actor;
+    actor.activity=plan.activity;actor.intent=plan.intent;
+    if(scene==='town'&&globalThis.PracaBrasa?.paths[plan.route])actor.squareRoute=plan.route;
+    return actor;
   }
   function worldRoute(points){return points.map(([x,y])=>[x*W,y*H]);}
   function build(points,speed,waits){
@@ -176,7 +178,7 @@
     }
     actors.push(...rebanho.field(s,t,body));
     const visitor=s.village?.visitor;
-    if(ids.has(visitor)&&occupancy(s,visitor)==='farm'){
+    if(ids.has(visitor)&&occupancy(s,visitor)==='farm'&&!routines.plan(s,visitor).family){
       const pose=percurso('visit',worldRoute([[.622,.34],[.605,.345],[.59,.34],[.608,.34]]),22,[4,2.8,1.6,2],t);
       actors.push(residentBody(visitor,pose,'farm',t,routines.plan(s,visitor)));
     }
@@ -196,15 +198,26 @@
   }
   function town(s,t){
     const actors=[];
+    const meeting=globalThis.EncontrosMoradores?.active(s);
+    if(meeting?.route){
+      // Os extremos do trecho já percorrido pelo anfitrião deixam os dois frente a frente.
+      const [a,b]=globalThis.PracaBrasa?.paths[meeting.route]||worldRoute(urban[meeting.route]);
+      meeting.present.forEach((id,i)=>{
+        const [x,y]=i?b:a,[tx,ty]=i?a:b;
+        actors.push(residentBody(id,{x,y,dx:tx-x,dy:ty-y,moving:false},'town',t,routines.plan(s,id)));
+      });
+    }
     Object.entries(urban).forEach(([id,coords],i)=>{
       const plan=routines.presence(s,id);if(plan.place!=='town')return;
+      if(plan.meeting)return;
       if(plan.route==='festival'){
         const pose={x:318/1250*W,y:380/833*H,dx:0,dy:1,moving:false,distance:0,sinceStop:t,untilMove:Infinity,leg:0};
         actors.push(residentBody(id,pose,'town',t,plan));return;
       }
       const alley=plan.route==='renko_fundos'&&globalThis.EnderecosCidade?.pathBehindRenko;
       const walkingWith=!!routines.profiles[plan.route]&&plan.route!==id,leader=walkingWith?routines.profiles[plan.route]:plan;
-      const path=route(alley?'renko_fundos':walkingWith?plan.route:id,worldRoute(alley||urban[plan.route]||coords),leader.speed/(globalThis.AvenidasCidade?.scale??1),alley?alley.map((_,i)=>i===Math.floor(alley.length/2)-1?1.6:0):[1,.85,1.3,1.1].map(n=>n*leader.pause));
+      const square=globalThis.PracaBrasa?.paths[plan.route];
+      const path=route(square?id+'/'+plan.route:alley?'renko_fundos':walkingWith?plan.route:id,square||worldRoute(alley||urban[plan.route]||coords),leader.speed/(globalThis.AvenidasCidade?.scale??1),alley?alley.map((_,i)=>i===Math.floor(alley.length/2)-1?1.6:0):[1,.85,1.3,1.1].map(n=>n*leader.pause));
       const local=globalThis.PercursoNoturno?.localTime(s,id,t)??t;
       const clock=alley?beforeOpening(s,t,path):local+(walkingWith?Object.keys(urban).indexOf(plan.route)*1.73-.85:i*1.73);
       actors.push(residentBody(id,travel(path,clock),'town',t,plan));
@@ -267,6 +280,25 @@
         actors.push(cat);
       }
     });
+    const meeting=globalThis.EncontrosMoradores?.active(s);
+    if(meeting?.place===s.house&&meeting.present.length>1){
+      const group=actors.filter(a=>a.kind==='npc'&&meeting.present.includes(a.key));
+      const host=group.find(a=>routines.plan(s,a.key).stage)||group[0];
+      const occupied=actors.filter(a=>!group.includes(a)||a===host);
+      for(const guest of group){
+        if(guest===host)continue;
+        for(const [dx,dy] of [[38,4],[-38,4],[30,30],[-30,30],[0,42],[38,-24],[-38,-24]]){
+          const x=host.x+dx,y=host.y+dy;
+          if(!allowed(x/W,y/H)||occupied.some(a=>Math.hypot(x-a.x,y-a.y)<28))continue;
+          Object.assign(guest,residentBody(guest.key,{x,y,dx:-dx,dy:-dy,moving:false},'interior',t,routines.plan(s,guest.key)));
+          occupied.push(guest);break;
+        }
+      }
+      if(host&&occupied.length>actors.length-group.length+1){
+        const other=occupied.at(-1);
+        Object.assign(host,residentBody(host.key,{x:host.x,y:host.y,dx:other.x-host.x,dy:other.y-host.y,moving:false},'interior',t,routines.plan(s,host.key)));
+      }
+    }
     return actors;
   }
   // Figurantes da ilustração urbana possuem só uma vista. Reutilizam a

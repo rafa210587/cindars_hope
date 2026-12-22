@@ -5,7 +5,7 @@ globalThis.bancoAlcance=(()=>{
   Aventura.view(s);
   const floor=a.visited['1-1'],e=floor.enemies.find(x=>x.type==='enemy_kobold_scout');
   if(!e)throw Error('Alvo ausente');
-  floor.enemies=[e];e.hp=e.maxHp=200;a.target=e.id;
+  const nativeHp=e.hp;floor.enemies=[e];e.hp=e.maxHp=200;a.target=e.id;
   let start;
   for(let j=21;j<=43&&!start;j++)for(let i=23;i<67&&!start;i++){
     const pt={x:(i+.5)/96,y:(j+.5)/64};
@@ -29,6 +29,7 @@ globalThis.bancoAlcance=(()=>{
     const m=layer.getContext('2d',{willReadFrequently:true});m.imageSmoothingEnabled=false;
     const render=api[key];
     api[key]=function(ctx,...rest){
+      if(globalThis.criarDuelo)return render.call(this,ctx,...rest);
       if(ctx.canvas!==canvas)return render.call(this,ctx,...rest);
       m.resetTransform();m.clearRect(0,0,180,80);
       const orig=ctx.drawImage;
@@ -252,5 +253,9 @@ globalThis.bancoAlcance=(()=>{
       return {png:sheet.toDataURL(),result:{pack,hero,mobs,escape,overlaps,touches,damage,attacks,hp:s.hp,enemy:unit.hp}};
     }finally{world.steer(0,0);Date.now=now;performance.now=perf}
   }
-  return {record,draw,live,contactSheet,skirmish};
+  function duel(){
+    return criarDuelo({s,a,e,nativeHp,floor,start,draw,canvas,world,now:()=>t,advance:ms=>{t+=ms},epoch});
+  }
+  function wardrobe(){return montarElenco({s,a,floor,world,canvas,draw,advance:ms=>{t+=ms}})}
+  return {record,draw,live,contactSheet,skirmish,duel,wardrobe};
 })();

@@ -196,6 +196,11 @@
         if(anterior&&dt>0){
           const dx=p.x-anterior.x,dy=p.y-anterior.y,desloc=Math.hypot(dx,dy);
           if(desloc>.001)movimentos.push({inicio:anterior,dx,dy});
+          if(ator.child&&!ator.baby&&!ator.asleep){
+            ator.passada=(anterior.passada||0)+desloc;
+            ator.moving=desloc>.001;
+            if(Math.abs(dx)>.001)ator.flip=dx<0;
+          }
           if(ator.kind==='npc')ator.passada=anterior.passada??0;
           if(ator.restAmount!=null)ator.moving=false;
           if(desloc<.001&&ator.moving){

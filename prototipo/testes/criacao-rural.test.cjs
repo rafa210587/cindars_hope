@@ -126,7 +126,7 @@ test('manutenção preserva quatro vagas familiares, escala e é cobrada só uma
   const before=s.gold;
   assert.match(sleep(s),/Manutenção.*60 ouro/);
   const next=reload(s);assert.equal(next.gold,before-60);
-  A.advanceHours(next,16);assert.equal(next.gold,before-120);
+  A.advanceHours(next,24-next.hour);assert.equal(next.gold,before-120);
 });
 test('a remessa paga a manutenção antes do teto de caixa, sem dívida ou cobrança no reload',()=>{
   const s=fixture();

@@ -1,6 +1,12 @@
 # Simulações do protótipo e da Unity
 
+## Campanhas longas e capacidade dos saves
+
+O [painel de maturidade](../evidencia/MATURIDADE.md) registra as entradas e os resultados por rodada. Com os checkpoints das sementes 192, 441 e 713 em `Library/maturidade-web`, execute `node prototipo/testes/lab/validar-saves.cjs` para conferir a migração dos nove saves, incluindo todos os andares. Depois use `node prototipo/testes/navegador.cjs --saves-longos` para reproduzir no Chrome a gravação de cinco campanhas do dia 408, a recusa por falta de espaço e a nova tentativa no mesmo perfil temporário.
+
 ## Rotina de validação
+
+Para [reproduzir a revisão dos 2.233 testes](../evidencia/simulacoes/revisao-suite.md), use os cenários de colisão, escolhas, memória e gestos. A suíte consolidada mantém a execução desses casos de colisão e gestos através dos mesmos simuladores.
 
 Siga a [regra do projeto](../../AGENTS.md#regra-obrigatória-de-testes-por-simulador) sempre que testar comportamento. Comece pelo cenário mais curto que possa falhar se a regra estiver errada.
 
@@ -59,11 +65,11 @@ Rode `node prototipo/testes/navegador.cjs --bairros-brasa` para obter as captura
 
 ## Companheiros em combate
 
-Para Sael e Gurd rode `node prototipo/testes/simular-movimentos-dupla.cjs` e `node prototipo/testes/simular-habilidades-dupla.cjs`. O primeiro percorre movimentos civis e equipados com Canvas simulado. O segundo confere efeitos, recargas e maestria nas oito direções. Veja os [encontros na câmera, entradas e limites](../evidencia/duelo-elenco/README.md).
+Para Sael e Gurd rode `node prototipo/testes/simular-movimentos-dupla.cjs` e `node prototipo/testes/simular-habilidades-dupla.cjs`. O primeiro percorre movimentos civis e equipados com Canvas simulado. O segundo confere efeitos, recargas e maestria nas oito direções. Veja os [encontros na câmera, entradas e limites](../historico/npcs/duelo-elenco/README.md).
 
 ## Marcha dos personagens articulados
 
-Execute `node prototipo/testes/auditar-articulados.cjs` na raiz. O cenário determinístico percorre oito rumos e 20 fases de caminhada por perfil, incluindo a passagem 19 → 0. O protagonista aparece armado com broquel em `player` e de mãos livres com a espada inicial oculta em `civil`. Sael carrega a rede, Gurd usa a postura civil e Brumdar passa pela montagem do manequim. A camada traseira das mangas do protagonista, Sael e Gurd é conferida em todos os rumos. Veja os [vídeos dos ombros](../evidencia/ombros-elenco/README.md), a [câmera da ferraria](../evidencia/camera-articulados/README.md) e a [primeira comparação isolada](../evidencia/articulados/README.md).
+Execute `node prototipo/testes/auditar-articulados.cjs` na raiz. O cenário determinístico percorre oito rumos e 20 fases de caminhada por perfil, incluindo a passagem 19 → 0. O protagonista aparece armado com broquel em `player` e de mãos livres com a espada inicial oculta em `civil`. Sael carrega a rede, Gurd usa a postura civil e Brumdar passa pela montagem do manequim. A camada traseira das mangas do protagonista, Sael e Gurd é conferida em todos os rumos. Veja os [vídeos dos ombros](../historico/npcs/ombros-elenco/README.md), a [câmera da ferraria](../evidencia/camera-articulados/README.md) e a [primeira comparação isolada](../evidencia/articulados/README.md).
 
 Para conferir os ofícios no posto real, rode também `node --test prototipo/testes/habitantes.test.cjs prototipo/testes/brumdar-oficio.test.cjs`. O primeiro percorre a agenda de Brumdar e a geometria da ferraria. O segundo verifica as pegas nos oito rumos. Verifique a câmera separadamente, inclusive quando o balcão encobre os braços.
 
@@ -319,6 +325,64 @@ node prototipo/testes/lab/comparar-flechas.cjs Library/classes-painel Library/re
 
 O comparador exige pares completos e confere o controle contra a campanha sem instrumentação. Em `flechas.json`, `disparadas` mede as unidades gastas durante lutas antes de retornos, `nativas` conta entradas de flechas durante o combate e `recolhidas` registra só o adicional experimental. Compras incluem reposição na última visita ao ferreiro. O ouro gasto soma débitos observados. Cada delta é a diferença em relação ao controle do mesmo mundo.
 
+### Fase 3C · cobrança de flecha na soltura
+
+[Comparação de custos e ritmo](../evidencia/game-lab/fase-3c/LEITURA.md). Use Node 24 e pastas de saída novas. O ensaio instala um gancho de carregamento de uma única utilização no processo da campanha. Ele move o débito de ataques comuns com arco para o primeiro quadro em que o projétil tem origem. A soltura manual imediata, as habilidades e a versão do navegador preservam suas regras. A variante falha se os trechos esperados de `aventura.js` mudarem.
+
+Antes de simular campanhas, confira em ambos os modos que o disparo em voo e o erro de mira gastam uma flecha. Bloquear ou esquivar antes do disparo deve gastar uma no controle e zero no ensaio. A arena também verifica a última flecha, ataques pesados, soltura manual, guarda e D03.
+
+```powershell
+node prototipo/testes/lab/arena-defesa.cjs
+if ($LASTEXITCODE) { throw 'Arena de controle' }
+node prototipo/testes/lab/arena-defesa.cjs --soltura
+if ($LASTEXITCODE) { throw 'Arena com soltura' }
+$raiz = 'Library/repeticao-3c'
+$painel = 'Library/painel-repeticao-3c'
+foreach ($v in 'controle','soltura','soltura-preco15','soltura-recuperar') {
+  $lotes = foreach ($n in 192,441,713,987,1321) {
+    $destino = "$raiz/$v-$n"
+    node prototipo/testes/lab/index.cjs --classes arqueiro --personalidades equilibrado --sementes $n --final protect --flechas $v --saida $destino | Out-Host
+    if ($LASTEXITCODE) { throw "$v $n" }
+    $destino
+  }
+  node prototipo/testes/lab/consolidar.cjs "$painel/$v" @lotes
+  if ($LASTEXITCODE) { throw $v }
+}
+node prototipo/testes/lab/comparar-soltura.cjs $painel
+```
+
+Em `comparacao.json`, `disparadas` conta débitos de munição em combate, inclusive ataques cancelados no controle. `cancelados` conta ataques leves interrompidos pela defesa. `vsControle` mede a diferença para a regra original e `vsSoltura` isola o benefício adicional de preço ou coleta no mesmo mundo.
+
+### Fase 3B · defesa, vigor e munição
+
+[Resultados e limites da comparação](../evidencia/game-lab/fase-3b/LEITURA.md). Na arena, duas flechas consecutivas devem exigir uma guarda contínua. Dois projéteis se afastando não devem provocar defesa. Nos 12 disparos de D03, só o grau 3 com postura quebrada ou recuperação ativa no impacto deve repor uma flecha.
+
+Para repetir os 19 percursos completos, use diretórios novos. O comparador recarrega os saves e confronta cada motivo de recuo com as contagens dos diários. Separe os resultados da versão anterior da defesa, mesmo com as mesmas sementes.
+
+```powershell
+node prototipo/testes/lab/arena-defesa.cjs
+if ($LASTEXITCODE) { throw 'Arena' }
+$raiz = 'Library/repeticao-3b'
+foreach ($n in 192,441,713,987,1321) {
+  foreach ($classe in 'arqueiro','guerreiro','mago') {
+    if ($classe -ne 'arqueiro' -and $n -ne 192) { continue }
+    foreach ($caso in 'padrao','iniciante','recuperar') {
+      $extra = @()
+      if ($caso -eq 'iniciante') { $extra += @('--comportamento','iniciante') }
+      if ($classe -eq 'arqueiro') {
+        $variante = if ($caso -eq 'recuperar') { 'recuperar' } else { 'controle' }
+        $extra += @('--flechas',$variante)
+      } elseif ($caso -eq 'recuperar') { continue }
+      node prototipo/testes/lab/index.cjs --classes $classe --personalidades equilibrado --sementes $n --final protect @extra --saida "$raiz/$classe-$caso-$n"
+      if ($LASTEXITCODE) { throw "$classe $caso $n" }
+    }
+  }
+}
+node prototipo/testes/lab/comparar-defesa.cjs $raiz Library/painel-repeticao-3b
+```
+
+Em `diagnostico.json`, cada passo dura 0,1 s. `passosSemVigor` conta as esperas em alcance com menos de 14 de vigor e fôlego em recarga. `zerado` agrupa as retiradas com vida e vigor zero pelo motivo da saída. `tempoComEspera` conta limites de tempo atingidos após pelo menos uma dessas esperas. `d03ComAbertura` observa o alvo na ativação, antes do impacto.
+
 ### Campanha principal autônoma
 
 Abra o [painel de campanhas](../evidencia/game-lab/campanha/index.html). Para jogar desde uma partida nova, execute um dos comandos abaixo na raiz. Cada mundo recebe um estado próprio. A escolha padrão é proteger a Fonte.
@@ -402,6 +466,47 @@ Os roteiros usam [combate](campanha-builds.cjs) e [agricultura](temporada-fazend
 
 A amostra inicial teve 16 recuos por vida baixa, um arqueiro sem flechas e um mago parado no andar 19 pela missão O Guardião da Água. Nenhuma das 18 campanhas venceu. A automação de combate não resolve essa missão. Não use esses números para estimar a dificuldade para pessoas ou validar a campanha inteira. Teste controles, caminhos, legibilidade e diversão na interface.
 
+## Combate de aliados
+
+Na raiz, comece pelo cenário de caverna para mudanças de IA, recarga, abertura de dupla ou ataque de companheiro.
+
+```sh
+node prototipo/testes/simular-tecnicas-caverna.cjs
+node prototipo/testes/simular-aliados.cjs
+node --test prototipo/testes/auras27.test.cjs prototipo/testes/escolas-aliados.test.cjs prototipo/testes/grimorio.test.cjs prototipo/testes/grupo-campanha.test.cjs prototipo/testes/pares-campanha.test.cjs
+```
+
+O primeiro simulador usa o mundo 713, andar 1, com encontros livres, decisões táticas e lançamentos nas oito direções. Os CSVs ficam em `prototipo/evidencia/tecnicas-elenco/`. O segundo usa uma arena controlada com os 30 aliados e 120.000 XP por aliado. Deve observar 360 ativações sem consumir recursos nem dar prática ao herói, 30 recargas preservadas após salvar e carregar e 30 escolhas de golpe pesado diante da postura quebrada.
+
+Para observar técnicas, `setup.stationary` usa uma pausa de 100 segundos no alvo de treino. Reservar `postureStun` para cenários de guarda aberta, pois afeta a decisão de carregar o ataque. Para comparar dano, acompanhar o impacto e verificar se a carga é equivalente.
+
+## Percursos urbanos e desvios
+
+Execute na raiz ao alterar a malha urbana, a colisão ou o movimento dos moradores.
+
+```sh
+node prototipo/testes/auditar-vias-cidade.cjs
+node prototipo/testes/simular-desvios.cjs
+node --test prototipo/testes/circulacao-ruas.test.cjs prototipo/testes/caminho-ruas.test.cjs prototipo/testes/desvios-cidade.test.cjs
+```
+
+A auditoria percorre cada par ordenado de destinos e exige piso livre e chegada exata. A regressão da taverna ao Arquivo também verifica os dois sentidos com oito amostras por pixel do mundo e exige que a quina original continue bloqueada.
+
+O simulador de desvios usa Renko e a escala da cidade em nove trechos nos dois sentidos. Cada atualização de 1/30 s exige piso livre e deslocamento de até 55/30 na escala física. Cada percurso tem até 800 atualizações para chegar a menos de uma unidade do destino. A busca de contorno divide o trabalho por tempo de CPU, portanto o total de quadros pode variar. O teste de espera por um destino ocupado continua separado.
+
+## Trajes e dormitórios dos moradores
+
+Execute na raiz do projeto ao mudar equipamento, desenho articulado, rotinas ou acesso aos quartos.
+
+```sh
+node prototipo/testes/simular-trajes.cjs
+node prototipo/testes/simular-quartos.cjs
+```
+
+O primeiro cenário percorre 30 moradores em oito direções e 20 fases de marcha com espada. Verifica mãos livres, pele, ausência de painel civil na armadura e comprimento projetado da lâmina. Mella e Gruta trocam de armadura e voltam ao traje original. Mella deve recuperar as mangas articuladas, sem trazer a tábua e o pão para a frente da arma. A simulação verifica comandos de desenho. A aprovação visual continua separada.
+
+O segundo cenário usa o dia 1 às 3h com `mq_act3_05_fragment_of_life` concluída. Segue os 30 moradores da soleira à cama e de volta, incluindo os trajetos dos postos de serviço. Confere a chave individual e tenta atravessar cada uma das 23 portas das 21 casas por rota pública nos dois sentidos. As tentativas públicas devem retornar caminhos vazios. O relatório de falha identifica o morador e a casa ou a porta.
+
 ## Manutenção da cobertura
 
 Em `lotes-iso.test.cjs`, quatro testes deram lugar a uma verificação comum dos lotes 26, 27, 29 e 34. A pose de cada especial é calculada uma vez, preservando os contatos e índices por direção. A suíte passou de 47 para 44 casos, com 117 verificações repetidas a menos. Os três cenários de `temporada-fazenda.test.cjs` continuam cobrindo caixa, save, culturas e comparação anual.
@@ -443,3 +548,67 @@ Execute `node prototipo/testes/simular-presenca-familia.cjs` com os mesmos marco
 Use `node prototipo/testes/navegador.cjs --presenca-familia`. Além do circuito da fazenda, a câmera de 730 × 510 registrou Savra às 22h do dia 131 e às 6h do dia 132. O jogador caminhou até o leito e viu a lembrança do livro de Savra. As primeiras imagens mostraram a crista escondida pela manta e uma criança encoberta no despertar. A revisão seguinte mostrou o perfil e os leitos infantis estáveis. Ver `Library/presenca-repouso.png` e `Library/presenca-acordar.png`.
 
 A arte das crianças usa peças próprias desenhadas no Canvas. O movimento de pernas e braços depende da distância real no piso. O bebê usa berço e os irmãos têm cores e penteados distintos. A passada desta versão usa vista frontal e espelhamento, sem as oito vistas completas dos adultos. O auditor de articulados continua cobrindo o elenco original. Restam a revisão visual dos demais parceiros, as plantas muito mobiliadas e a avaliação humana das animações.
+
+## Grade de campanha
+
+Na raiz, execute em sequência
+
+```sh
+node prototipo/testes/auditar-articulados.cjs
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --grade-campo
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual
+```
+
+A captura usa os kits do Grimório com articulados=1. A marcha passa por GrupoCampanha.draw e a prévia de ofício aplica o acabamento dos companheiros ao gesto de trabalho. A cidade mantém seu desenho civil. Para conferir apenas alguns atores, acrescente --npc=npc_gurd,npc_sael à segunda linha. Esse recorte fica em Library/GradeCampo sem publicar.
+
+Esperado e observado nesta revisão em evidencia/elenco-campo/captura.json — 30 NPCs × 2 ações × 8 rumos × 24 fases, uma pintura por fase, personagem e rumo correspondentes, dois lados com articulações finitas, variação de pose e margem positiva. A primeira captura cortava a vara de Sael para leste na fase 12. Com 224 px a menor margem foi 16 px antes do recorte da página. O navegador deve carregar 480 folhas por ação, personagem e direção combinados, filtrar Sael e abrir os vídeos de habilidades, equipamento e IA do primeiro cartão. Estes testes não aprovam anatomia nem revalidam o dano dos vídeos existentes.
+
+### Revisão de estatura da grade
+
+A revisão seguinte substituiu o recorte variável por uma janela de 184 px para todos. Com os comandos acima, o simulador gravou 11.520 quadros e margem mínima de 22 px antes do recorte de 20 px. A mediana frontal da faixa central na marcha foi de 54 px para o Peregrino, 76 para Sael, 92 para Zrix, 60 para Brumdar e 83 para Gurd. Os 26 companheiros comuns com folha HD usam WebP. Nymirian usa o PNG e os três atlas especiais seguem a seleção de rig-em-campo.js. Consulte fontes por ator em captura.json e assinaturas dos arquivos em fontes.json.
+
+Para testar a escala em combate no mundo 713, piso 1, execute
+
+```sh
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --npc=npc_brumdar,npc_gurd,npc_sael,npc_zrix,npc_vaalara_wanderer_01
+node prototipo/testes/dupla/montar-ia.cjs
+```
+
+Os 120 encontros com o batedor cobriram leve, pesado e habilidade em oito rumos para cada um. Após retirar a compensação vertical do martelo e ajustar a mira norte de Brumdar, os 32 ataques de martelo registraram contato no dano. Os demais vídeos de equipamentos e ciclos de habilidades desses cinco foram gravados antes do ajuste. As versões anteriores de IA estão em historico/npcs/ia-antes-porte.
+
+## Regravação de equipamentos e ciclos por porte
+
+Execute na raiz depois da Grade de campanha. Preserve os vídeos publicados em um histórico separado antes de substituí-los. A captura de equipamentos usa a câmera do mundo 713, piso 1-1, sem inimigo para a troca de roupa. Nos ciclos o batedor kobold começa com 200 PV. Só uma técnica é liberada por vez, com a preparação de eco para N2 e N4. A simulação avança 50 ms por passo. Amostras de 100 ms, ou 500 ms na cauda marcada 5×. A saída pode manter o efeito de barreiras sem prazo.
+
+```powershell
+node prototipo/testes/auditar-articulados.cjs
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig
+node prototipo/testes/dupla/montar-elenco.cjs
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --ciclos --porte --refazer
+node prototipo/testes/dupla/montar-ciclos.cjs --porte --publicar
+& ./prototipo/testes/dupla/rever-porte.ps1
+& ./prototipo/testes/dupla/rever-porte.ps1 -Efeitos
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --galeria --companhia --trajes-atuais
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --galeria --companhia --ciclos
+```
+
+A primeira captura desta revisão começou em Library/CiclosPorte vazia. Usamos --lote=0 até --lote=5 para dividir os NPCs por índice no Grimório. Para repetir só as técnicas alteradas use --refazer --ids=O03,O20 e --npc com os IDs completos separados por vírgula. Refaça a montagem e as pranchas depois de todos os lotes. A opção --pranchas --parcial permite inspecionar o material antes da publicação. A pasta Library/Ciclos30 pertence ao comparativo histórico.
+
+Esperado e observado nesta revisão — 30 × 1.024 casos de geometria, 150 conjuntos, 360 vídeos de 12 técnicas por NPC e 2.880 ciclos com o aliado, direção, inimigo, pulsos e dissipação conferidos. Os 390 vídeos diferem dos anteriores e são posteriores às capturas que lhes deram origem. O navegador validou os 150 atalhos de conjunto e os 2.880 saltos de direção. Os picos servem para triagem. Confira o [parecer individual](../evidencia/elenco-campo/revisao.md) e a [metodologia](../evidencia/ciclos-elenco/revisao.md).
+
+## A resposta dos vivos · N2 a N4
+
+Rode `node prototipo/testes/lab/continuidade.cjs` para os recortes com recarga e depois `node prototipo/testes/navegador.cjs --ritmo-fonte` para a interface. O primeiro usa pontos de controle e vitórias preparadas. O segundo usa perfil temporário do navegador. Consulte [o painel](../evidencia/MATURIDADE.md) para escopo e limites.
+
+## O dia seguinte · N5
+
+Use `node prototipo/testes/lab/continuidade.cjs --n5` e depois `node prototipo/testes/navegador.cjs --ritmo-fonte`. O primeiro compara três cópias de cada um de 16 estados e isola os encontros de Ithryndor com recursos ampliados. O segundo confirma os finais na interface e avança o relógio para conferir a manhã seguinte. São recortes, sem campanha completa. [Resultados e limites](../evidencia/MATURIDADE.md).
+
+### Trabalho dos companheiros na galeria
+
+1. Execute `node prototipo/testes/auditar-articulados.cjs` antes e depois. O relatório de marcha permaneceu idêntico nesta revisão.
+2. Execute `node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --grade-campo`. A grade usa o primeiro ofício de cada perfil, 8 direções, 24 fases e a escala de campanha. Esperado e observado nos 5.760 quadros de trabalho e 5.760 de marcha, com duas cadeias de membros por pose, coordenadas finitas, movimento por ciclo e margem maior que 20 px. A menor margem foi de 22 px. As 240 folhas de trabalho diferem dos arquivos em `historico/npcs/oficios-porte5`.
+3. Execute `node prototipo/testes/piloto-protagonista.cjs --elenco --oficios` para a prévia civil. O cenário terminou sem erros. Com as capturas de equipamento e efeitos em Library, execute `./prototipo/testes/dupla/rever-porte.ps1` e repita com `-Efeitos` para renovar as pranchas individuais.
+4. Execute `node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual`. A comparação carregou os 30 pares nas 8 direções e passou na verificação de arquivos, períodos, pausa, avanço de quadro, filtro e vídeos. Abra [a comparação](../elenco.html?oficios=1&comparar=1). O modo de comparação reaplica a mesma duração às duas versões para isolar o desenho e a pose.
+5. Inspeção visual por amostragem na grade frontal e nas poses 4 e 12 de perfis, diagonais e vistas axiais, com atenção aos cabos de Gurd, Brumdar e Nimble e à linha do Sael. A aprovação estética do elenco segue aberta. O cenário de grade não exercita combate ou a duração real de uma jornada.

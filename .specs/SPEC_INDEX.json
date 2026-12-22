@@ -110,6 +110,28 @@
     "path": ".specs/a_implementar/spec_abertura_vaalara_web.md"
   },
   {
+    "id": "spec_acordos_agua",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Repercussões dos pedidos da Água",
+    "path": ".specs/a_implementar/spec_acordos_agua.md"
+  },
+  {
+    "id": "spec_bairros_brasa_agua",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Bairros de Brasa e da Água",
+    "path": ".specs/a_implementar/spec_bairros_brasa_agua.md"
+  },
+  {
     "id": "spec_bau_pilhas_vaalara_v1",
     "bucket": "Fila",
     "status": "",
@@ -119,6 +141,28 @@
     "domain": "",
     "title": "Baú da casa de Vaalara",
     "path": ".specs/a_implementar/spec_bau_pilhas_vaalara_v1.md"
+  },
+  {
+    "id": "spec_calendario_social_convites",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Calendário social e convites espontâneos de Vaalara",
+    "path": ".specs/a_implementar/spec_calendario_social_convites.md"
+  },
+  {
+    "id": "spec_calendario_vinculos_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo — calendário de vínculos e moradores de Vaalara",
+    "path": ".specs/a_implementar/spec_calendario_vinculos_vaalara.md"
   },
   {
     "id": "spec_cave_biome_art_profiles_runtime",
@@ -231,6 +275,17 @@
     "path": ".specs/a_implementar/spec_codex_12_dead_code_removal_batch2.md"
   },
   {
+    "id": "spec_conclusao_cenas_moradores",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo — conclusão dos pedidos pessoais",
+    "path": ".specs/a_implementar/spec_conclusao_cenas_moradores.md"
+  },
+  {
     "id": "spec_conversa_proximidade_web",
     "bucket": "Fila",
     "status": "",
@@ -240,6 +295,17 @@
     "domain": "",
     "title": "Conversa por proximidade no protótipo web",
     "path": ".specs/a_implementar/spec_conversa_proximidade_web.md"
+  },
+  {
+    "id": "spec_cotidiano_semeio_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Cotidiano dos moradores e simulação de Semeio",
+    "path": ".specs/a_implementar/spec_cotidiano_semeio_vaalara.md"
   },
   {
     "id": "spec_descobertas_caverna",
@@ -264,6 +330,28 @@
     "path": ".specs/a_implementar/spec_diario_missoes_vaalara_v1.md"
   },
   {
+    "id": "spec_dimensoes_sociais_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo web — amizade, confiança, atração, respeito e ressentimento",
+    "path": ".specs/a_implementar/spec_dimensoes_sociais_vaalara.md"
+  },
+  {
+    "id": "spec_economia_agua",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Economia da Água no protótipo",
+    "path": ".specs/a_implementar/spec_economia_agua.md"
+  },
+  {
     "id": "spec_empunhadura_e_marcha",
     "bucket": "Fila",
     "status": "",
@@ -273,6 +361,17 @@
     "domain": "",
     "title": "Protótipo — empunhadura e marcha",
     "path": ".specs/a_implementar/spec_empunhadura_e_marcha.md"
+  },
+  {
+    "id": "spec_encontros_moradores",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo web — encontros entre moradores",
+    "path": ".specs/a_implementar/spec_encontros_moradores.md"
   },
   {
     "id": "spec_enemy_attack_kits_v1",
@@ -286,6 +385,28 @@
     "path": ".specs/a_implementar/spec_enemy_attack_kits_v1.md"
   },
   {
+    "id": "spec_escolhas_oficios_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo web · Escolhas de Brumdar, Eiran, Hess e Tovin",
+    "path": ".specs/a_implementar/spec_escolhas_oficios_vaalara.md"
+  },
+  {
+    "id": "spec_estacoes_e_retorno_fonte",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo web — ritmo da campanha e testemunhas na Fonte",
+    "path": ".specs/a_implementar/spec_estacoes_e_retorno_fonte.md"
+  },
+  {
     "id": "spec_estalagem_panela_funda_web",
     "bucket": "Fila",
     "status": "",
@@ -295,6 +416,17 @@
     "domain": "",
     "title": "Estalagem Panela-Funda no protótipo web",
     "path": ".specs/a_implementar/spec_estalagem_panela_funda_web.md"
+  },
+  {
+    "id": "spec_familia_moradores",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Vida familiar no protótipo web",
+    "path": ".specs/a_implementar/spec_familia_moradores.md"
   },
   {
     "id": "spec_farm_boat_chicken_motion_v18",
@@ -539,6 +671,72 @@
     "path": ".specs/a_implementar/spec_ficha_vaalara_v1.md"
   },
   {
+    "id": "spec_game_lab_campanha_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Campanha autônoma do Game Lab",
+    "path": ".specs/a_implementar/spec_game_lab_campanha_v1.md"
+  },
+  {
+    "id": "spec_game_lab_classes_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Game Lab · classes e personalidades",
+    "path": ".specs/a_implementar/spec_game_lab_classes_v1.md"
+  },
+  {
+    "id": "spec_game_lab_controles_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Game Lab · campanha pelos controles normais",
+    "path": ".specs/a_implementar/spec_game_lab_controles_v1.md"
+  },
+  {
+    "id": "spec_game_lab_flechas_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Game Lab · amostra pareada e flechas",
+    "path": ".specs/a_implementar/spec_game_lab_flechas_v1.md"
+  },
+  {
+    "id": "spec_game_lab_infra_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Vaalara Game Lab · infraestrutura",
+    "path": ".specs/a_implementar/spec_game_lab_infra_v1.md"
+  },
+  {
+    "id": "spec_game_lab_unity_campanha_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Game Lab · campanha Unity",
+    "path": ".specs/a_implementar/spec_game_lab_unity_campanha_v1.md"
+  },
+  {
     "id": "spec_habilidades_previa_vaalara_v1",
     "bucket": "Fila",
     "status": "",
@@ -616,6 +814,17 @@
     "path": ".specs/a_implementar/spec_marcas_vaalara_v1.md"
   },
   {
+    "id": "spec_memoria_moradores",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Integração da Memória e relações entre moradores",
+    "path": ".specs/a_implementar/spec_memoria_moradores.md"
+  },
+  {
     "id": "spec_mina_mira_e_rodas",
     "bucket": "Fila",
     "status": "",
@@ -636,6 +845,50 @@
     "domain": "",
     "title": "Mochila de Vaalara e idioma do jogo",
     "path": ".specs/a_implementar/spec_mochila_bilingue_vaalara_v1.md"
+  },
+  {
+    "id": "spec_n2_n3_n4_continuidade_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Continuidade jogável · N2 a N4",
+    "path": ".specs/a_implementar/spec_n2_n3_n4_continuidade_web.md"
+  },
+  {
+    "id": "spec_n5_pos_jogo_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "N5 · O dia seguinte",
+    "path": ".specs/a_implementar/spec_n5_pos_jogo_web.md"
+  },
+  {
+    "id": "spec_noite_familia",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Noites em família no protótipo",
+    "path": ".specs/a_implementar/spec_noite_familia.md"
+  },
+  {
+    "id": "spec_objetos_moradores_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Objetos e memória dos moradores",
+    "path": ".specs/a_implementar/spec_objetos_moradores_vaalara.md"
   },
   {
     "id": "spec_oficina_receitas_vaalara_v1",
@@ -779,6 +1032,39 @@
     "domain": "",
     "title": "SPEC — mundo: reveal da estufa e investigação visual do playtest",
     "path": ".specs/a_implementar/spec_playtest_world_readability_v1.md"
+  },
+  {
+    "id": "spec_praca_brasa_agua",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Praça em Brasa e retorno da Água",
+    "path": ".specs/a_implementar/spec_praca_brasa_agua.md"
+  },
+  {
+    "id": "spec_presenca_familia",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Presença da família na fazenda",
+    "path": ".specs/a_implementar/spec_presenca_familia.md"
+  },
+  {
+    "id": "spec_primeira_semana_refino_web",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Refinamento da primeira semana de Vaalara",
+    "path": ".specs/a_implementar/spec_primeira_semana_refino_web.md"
   },
   {
     "id": "spec_progressive_harness_visual_workflows_v1",
@@ -1122,6 +1408,28 @@
     "path": ".specs/a_implementar/spec_prototipo_terreno_livre_v4.md"
   },
   {
+    "id": "spec_quatro_moradores_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo web — Brumdar, Eiran, Hess e Tovin",
+    "path": ".specs/a_implementar/spec_quatro_moradores_vaalara.md"
+  },
+  {
+    "id": "spec_reacoes_moradores_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo web — reações espontâneas dos moradores",
+    "path": ".specs/a_implementar/spec_reacoes_moradores_vaalara.md"
+  },
+  {
     "id": "spec_relacoes_moradores",
     "bucket": "Fila",
     "status": "",
@@ -1131,6 +1439,17 @@
     "domain": "",
     "title": "Protótipo — rede de relações entre moradores",
     "path": ".specs/a_implementar/spec_relacoes_moradores.md"
+  },
+  {
+    "id": "spec_repercussoes_cidade_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Repercussões na cidade de Vaalara",
+    "path": ".specs/a_implementar/spec_repercussoes_cidade_vaalara.md"
   },
   {
     "id": "spec_rodas_combate",
@@ -1164,6 +1483,17 @@
     "domain": "",
     "title": "Serena Unity read-only integration",
     "path": ".specs/a_implementar/spec_serena_unity_readonly_integration_v1.md"
+  },
+  {
+    "id": "spec_simulacoes_prototipo_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Simulações de regressão do protótipo",
+    "path": ".specs/a_implementar/spec_simulacoes_prototipo_v1.md"
   },
   {
     "id": "spec_skills_01_avatar_execucao_v1",
@@ -1562,6 +1892,17 @@
     "path": ".specs/a_implementar/spec_town_spatial_expansion_and_access_v1.md"
   },
   {
+    "id": "spec_tres_historias_vaalara",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Protótipo web · Três histórias jogáveis",
+    "path": ".specs/a_implementar/spec_tres_historias_vaalara.md"
+  },
+  {
     "id": "spec_vaalara_autoria_v3",
     "bucket": "Fila",
     "status": "",
@@ -1604,6 +1945,17 @@
     "domain": "",
     "title": "Estúdio web 31–50",
     "path": ".specs/a_implementar/spec_vaalara_estudio_31_50.md"
+  },
+  {
+    "id": "spec_vaalara_game_lab_v1",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Vaalara Game Lab v1",
+    "path": ".specs/a_implementar/spec_vaalara_game_lab_v1.md"
   },
   {
     "id": "spec_vaalara_laboratorio_v2",
@@ -1683,6 +2035,17 @@
     "path": ".specs/a_implementar/spec_venda_pilhas_vaalara_v1.md"
   },
   {
+    "id": "spec_vida_moradores",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Vida e crise familiar no protótipo",
+    "path": ".specs/a_implementar/spec_vida_moradores.md"
+  },
+  {
     "id": "spec_village_orders_board",
     "bucket": "Fila",
     "status": "A implementar",
@@ -1692,6 +2055,17 @@
     "domain": "Quest",
     "title": "SPEC — Quadro de Encomendas da Vila (demanda: a vila pede, você fornece)",
     "path": ".specs/a_implementar/spec_village_orders_board.md"
+  },
+  {
+    "id": "spec_virada_semeio_brasa",
+    "bucket": "Fila",
+    "status": "",
+    "wave": "",
+    "priority": "",
+    "type": "",
+    "domain": "",
+    "title": "Virada de Semeio para Brasa no protótipo",
+    "path": ".specs/a_implementar/spec_virada_semeio_brasa.md"
   },
   {
     "id": "SPEC_18_BASELINE_VALIDATION_AND_SPEC_CLEANUP",

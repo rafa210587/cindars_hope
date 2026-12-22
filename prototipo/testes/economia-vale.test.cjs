@@ -117,7 +117,7 @@ test('o mapa conduz da escada à margem nos poços, lagos e santuário reais',()
   const world=require('../mundo.js'),adventure=require('../aventura.js');
   for(const floor of [5,10,26,35,40,75]){
     const s=fresh();Object.assign(s,{scene:'cave',level:1,xp:0,x:.17,y:.8});
-    adventure.init(s);s.adv.floor=floor;s.adv.world=713;
+    adventure.init(s);s.adv.floor=floor;s.adv.world=floor===26?717:713; // Lago glacial presente no 26.
     if(floor===75)while(marks.currentCaveMark(s)?.id!=='mark_nyx_pool')s.adv.world++;
     adventure.view(s);
     const terrain={nodes:s.adv.visited['1-'+floor].nodes},spot=A.fishingSpot(s);

@@ -1,6 +1,6 @@
 # Cindar’s Hope · Enredo
 
-Documento de trabalho para a revisão da história. Contém o desfecho. As cenas e explicações novas são propostas de autoria. A direção escolhida para Pip mantém a possibilidade de salvá-lo. A história do casal admite casamento e filhos antes da crise, sem exigir que o jogador forme uma família.
+**Versão narrativa N1 · contém o desfecho.** Este texto e as [decisões de continuidade](../../refinements/a_implementar/ref_n1_continuidade_cindars_hope.md) orientam a campanha. Quando um tratamento anterior divergir, prevalece N1. As cenas de padrinhos e a expansão da vida infantil continuam opcionais e adiadas. O [painel](../../../prototipo/evidencia/MATURIDADE.md) distingue o roteiro do conteúdo já jogável.
 
 ## A pergunta que atravessa a campanha
 
@@ -130,7 +130,7 @@ Hund nunca recebeu convocação. Corvus trancou a escada por fora e abriu o desv
 
 A casa de inspeção tinha sido abrigo de enchente. Há água potável, leitos e uma pequena horta numa abertura para a encosta. Toda semana desce um cesto pela roldana da despensa do templo. Corvus registra a comida como auxílio a uma família em isolamento. Precisa de Dário vivo porque só ele sabe aliviar a pressão quando a rede ameaça romper. Dário continua fazendo isso porque conhece o nome das famílias que moram em cima de cada saída.
 
-O conduto leva som em uma direção de cada vez. Quando a maré baixa, Dário ouve o sino e as conversas da sacristia. Quando sobe, ele bate. A primeira dupla de pancadas que o jogador ouve no nível 5 vem de uma pessoa viva. As pancadas no registro de Lina, no 30, têm vinte anos. No 60, o jogador pode fazer uma pergunta que nenhuma gravação saberia responder.
+O conduto leva som em uma direção de cada vez. Quando a maré baixa, Dário ouve o sino e as conversas da sacristia. Quando sobe, ele bate. A primeira dupla de pancadas que o jogador ouve no nível 5 vem de uma pessoa viva. As pancadas no registro de Lina, no 50, têm vinte anos. No 60, o jogador pode fazer uma pergunta que nenhuma gravação saberia responder.
 
 ## Sethra Veyl · A Vela Sem Chama
 
@@ -467,25 +467,31 @@ O jogador assume a fazenda, abre a água e encontra o pedido de entregar as seme
 
 Pip se oferece como guia. Sua primeira entrega leva o jogador a Sylveth. A mochila rasgada revela a ficha com o endereço do lote. Na taverna, Gruta serve caldo pela terceira apresentação seguida da mesma música. Liora pede ao recém-chegado uma história para ganhar o assado. Começa ali a brincadeira de inventar uma mentira boa para amanhã.
 
-### Ato I · Água, níveis 5 e 10
+### O tempo da cidade
 
-Em **Aberto Depois da Meia-Noite** (8), Yael manda o jogador buscar troco na loja da rival. Sethra entrega as moedas certas antes de saber a quantia. As duas ainda usam metades da mesma caderneta. No verso há um desenho de quatro pessoas à mesa. Uma cadeira está coberta de cera.
+A partir da entrega da carta a Corvus, cada trecho até os andares 20, 50, 75 e 95 precisa de pelo menos 28 dias. A contagem seguinte começa quando o jogador conclui a missão do marco. Se a carta for entregue no primeiro dia, os primeiros prazos possíveis são os dias 29, 57, 85 e 113. As estações podem passar à vontade. Nenhuma perda familiar acontece por esperar. O Ato IV ocupa os andares 100 e 101.
+
+Ao despertar na Fonte, o protagonista pode encontrar Pip, Savra, Hund ou Maelor. Os quatro reconhecem os mesmos indícios, cada um à sua maneira. Primeiro são os riscos da caneca, depois as vozes repetidas, os carimbos e as marés, por fim a pausa para a resposta na chamada. A testemunha chega depois da visão de mangas molhadas. A pergunta de Pip sobre a fila fica para a manhã seguinte.
+
+### Ato I · Água, até o nível 20
+
+Em **Aberto Depois da Meia-Noite** (8), Yael abre uma caderneta cortada ao meio. Conta que, quando faltava troco, bastava mandar alguém à loja de Sethra. A rival entregava as moedas certas antes de ouvir a quantia. No verso da meia página, quatro pessoas à mesa. Uma cadeira está coberta de cera. A loja ainda recebe encomendas pelo correio.
 
 Na primeira ronda, Maelor pede ao jogador que conte as luas no céu e depois na água. Falta uma no céu. Ele vira a caneca da fazenda para ver a base. Há três riscos do lado de dentro. Passa o dedo pelo mais baixo e diz que alguém lavou bem a peça. A marca de maré na galeria do nível 5 tem os mesmos intervalos.
 
 Depois do primeiro retorno, Corvus perde a ordem das palavras da Litania. Se o jogador já voltou em combate, a história aproveita esse episódio. A pergunta de Pip sobre a fila acontece na manhã seguinte. Na carta que envia à capital, Thalindra desenha a marca deixada pela caneca na pedra.
 
-No nível 5, duas pancadas respondem ao regador. No 10, o Fragmento da Água devolve a Corvus a parte da oração que o templo guardou. Ele percebe que passava a vida respirando no intervalo destinado à resposta de outra pessoa. Durante o ensaio, pede que o jogador toque o sino enquanto ele canta a parte recuperada. Naquela noite envia ao professor a impressão completa da pedra.
+No nível 5, duas pancadas respondem ao regador. No 10, a Comporta guarda as marcas da maré. No 20, o Fragmento da Água devolve a Corvus a parte da oração que o templo guardou. Ele percebe que passava a vida respirando no intervalo destinado à resposta de outra pessoa. Durante o ensaio, pede que o jogador toque o sino enquanto ele canta a parte recuperada. Naquela noite envia ao professor a impressão completa da pedra. Se o jogador ainda não passou pela Fonte, o refluxo o recolhe vivo logo depois das pancadas no 5. Se já voltou antes, ouve as pancadas sem nova passagem. Pip faz a pergunta uma única vez, na manhã seguinte ao primeiro retorno.
 
 Em **O Sino que Não Toca**, Brumdar descobre um segundo cabo no sino rachado. A ponta desce pela parede do templo. Corvus pede que o cortem para não atrapalhar o reparo. Se o jogador o preserva, ouve duas batidas quando o sino volta a tocar. Se o corta, Brumdar guarda o pedaço com a marca da oficina de Bento.
 
 Mella assa a fornada duas vezes. Savra anota os horários. Orlan começa a ferver a água. O hóspede que só bebe vinho também adoece. O primeiro a sugerir que afastem as camas da parede é Eiran, depois de ver onde os animais se recusam a dormir.
 
-### Ato II · Memória, níveis 15 a 30
+### Ato II · Memória, níveis 21 a 50
 
 Em **Comprador de Fragmentos** (26), Ozzra pesa duas encomendas de pedras escuras. As que entram na loja de Sethra chegam vazias. As que saem trazem uma etiqueta com um endereço e o tempo de queima de uma vela. Yael paga mais por uma pedra de poucos segundos do que por todo o restante da carga. Ao aproximá-la da água, o jogador ouve uma criança pedindo “áua”. Yael embrulha a pedra depressa. A primeira lembrança de Ilessa finalmente voltou à cidade.
 
-Em **Passos Onde Não Há Luz** (20), Maelor pede companhia até o jardim sem chamar a atenção da guarda. Atrás da estátua do Guerreiro há uma argola de amarração à altura de seu ombro. Ele dá uma volta de marinheiro nela com uma mão só. Na base, o jogador vê um risco de faca e duas iniciais. Maelor reconhece a que fez. Liora reconhece a cadência da cantiga que ele assobia enquanto desfaz o nó.
+Em **Passos Onde Não Há Luz** (25), Maelor pede companhia até o jardim sem chamar a atenção da guarda. Atrás da estátua do Guerreiro há uma argola de amarração à altura de seu ombro. Ele dá uma volta de marinheiro nela com uma mão só. Na base, o jogador vê um risco de faca e duas iniciais. Maelor reconhece a que fez. Liora reconhece a cadência da cantiga que ele assobia enquanto desfaz o nó.
 
 Em **Juramento Partido**, Tovin compara o selo de um contrato falsificado com os recibos de Renko. A mesma falha na borda aparece no aviso de inspeção registrado na portaria. Hund estava escoltando uma carroça naquela noite. Renko admite que forneceu cera à sacristia. Mara corrige a história da partida de Dário no livro da cidade para “paradeiro desconhecido”. Alaric começa a procurá-lo.
 
@@ -495,11 +501,13 @@ Orlan reconhece o hóspede. Quando o professor pede um quarto, Orlan já está e
 
 No Jardim das Estátuas, Pip ouve Nela imitando o prefeito. Na missão da carta errada, Hund reconhece a cobrança do ramal e abre o armário de Bento. O jogador encontra as duas válvulas no desenho e um peixe de boca aberta numa anotação a lápis. Pip fica com as cartas da mãe. Ao descobrir o carimbo da última noite, exige a verdade de Gruta. Durante alguns dias, ela precisa bater à porta da casa que ajudou a manter.
 
-No nível 30, o livro de turnos traz as assinaturas de Lina e do antigo fazendeiro. O Fragmento da Memória permite ouvir Lina mandar fechar a passagem. Duas pancadas encerram o trecho. Vaelrion o reproduz. Mara pede que toque outra vez. Ele entende o pedido antes que ela termine.
+No nível 30, o livro de turnos traz as assinaturas de Lina e do antigo fazendeiro. No nível 50, o Fragmento da Memória permite ouvir Lina mandar fechar a passagem. Duas pancadas encerram o trecho. Vaelrion o reproduz. Mara pede que toque outra vez. Ele entende o pedido antes que ela termine.
 
-### Ato III · Vida, níveis 35 a 75
+### Ato III · Vida, níveis 51 a 75
 
-Em **Preço do Silêncio** (45), Yael confessa a venda dos relatos de Mella, Gurd e Nela. O jogador pode acompanhá-la para avisar as famílias em particular ou entregar os recibos a Mara para investigação pública. Na primeira via, Hund empresta a carta da companhia para rastrear o colecionador. Na segunda, Tovin cruza as notas de compra com os registros dos ensaios do jardim. As duas rotas permitem encontrar a terceira cópia. O comprador de Pedra Negra que abastece o culto continua sendo uma investigação separada.
+Em **Preço do Silêncio** (55), Yael confessa a venda dos relatos de Mella, Gurd e Nela. O jogador pode acompanhá-la para avisar as famílias em particular ou entregar os recibos a Mara para investigação pública. Na primeira via, Hund empresta a carta da companhia para rastrear o colecionador. Na segunda, Tovin cruza as notas de compra com os registros dos ensaios do jardim. As duas rotas permitem encontrar a terceira cópia. O comprador de Pedra Negra que abastece o culto continua sendo uma investigação separada.
+
+Depois da integração da Memória, Sethra Veyl volta à cidade para reabrir o balcão. Yael manda o jogador buscar troco. A comerciante já tem as moedas na mão. Se ele nunca ouviu a história da caderneta, Sethra mostra a metade dela. Antes que se veja qualquer rito, as duas discutem quem ficou devendo a última refeição.
 
 **Revelação da liderança, pela campanha principal.** No primeiro encontro na cripta após o jogador identificar a rota das pedras, Sethra entra com uma bandeja de sopa. Por um instante parece que também ali veio cuidar de alguém. Então todos os presentes, inclusive os que guardavam a porta, apagam suas velas diante dela. Uma única chama vermelha permanece acesa. No livro sobre a mesa, o jogador lê o nome ritual completo. A cena ocorre mesmo sem as missões de Yael. Nesse caso, o registro de remessas, a etiqueta da primeira pedra e o depoimento que Ilessa ditou a Yael na terceira noite ficam na cripta. O jogador ouve de Sethra por que ela não devolveu a voz.
 
@@ -571,7 +579,7 @@ Corvus ainda está atendendo os doentes. No livro, o jogador encontra uma entrad
 
 Pip abre a mochila. A folha que usou para treinar a letra preserva as pausas da oração em marcas de respiração. Pip só copiou o primeiro verso e desenhou o resto em riscos compridos e curtos, antes do retorno. No verso está a lista das casas que Corvus mandou visitar para saber quem já estava sonhando com a cozinha de Lina. A data é da véspera da chegada do jogador.
 
-Mara pergunta se deve ler os nomes em praça pública. O jogador pode entregar o livro inteiro à Câmara ou pedir a Tovin que separe as provas dos relatos íntimos. No primeiro caso, antigas vítimas descobrem imediatamente quem mais foi atingido. No segundo, é preciso ouvir cada família em particular. Em ambos, Alaric recolhe as chaves do padre e Savra assume a enfermaria. A próxima decisão é o que fazer com a oração que já está gravada na pedra.
+Mara pergunta se deve ler os nomes em praça pública. O jogador pode entregar o livro inteiro à Câmara ou pedir a Tovin que separe as provas dos relatos íntimos. No primeiro caso, antigas vítimas descobrem imediatamente quem mais foi atingido. No segundo, é preciso ouvir cada família em particular. Em ambos, Alaric recolhe as chaves do padre e Savra assume a enfermaria. A próxima decisão é o que fazer com a oração que já está gravada na pedra. Tovin recolhe o depoimento de Tibbet, se ele quiser falar. Se preferir silêncio, a nota de Renko, o carimbo e a inspeção de Hund ainda sustentam a acusação. A partir dessa noite Mara recebe os versos e a vigia Nymirian orienta a integração. O jogador pode recusar a presença de Corvus na descida, seja qual for o destino do livro.
 
 ### O que Tibbet faz com a verdade
 
@@ -627,7 +635,9 @@ No 75, o Fragmento da Vida permite ouvir a continuação da gravação de Lina. 
 
 Na despedida simbólica de Lina, Sethra traz uma vela da loja. Yael estende a mão para segurá-la e deixa Mara escolher quando apagar. Se a pedra de Ilessa já foi recuperada, Yael coloca o embrulho ao lado da chave de Sethra. Pela primeira vez em anos, as duas ficam para lavar a louça. Ao sair, Sethra leva a pedra sem escutá-la.
 
-### A crise da família · Depois do 75, antes do 100
+### A crise da família · Do 76 ao 95
+
+O andar 95 marca a decisão sobre a descarga depois de uma estação de preparo. A subida até a cidade permanece livre. Entre os andares 96 e 99, a família e os vizinhos vivem as consequências da decisão antes de entrar no santuário.
 
 Bento morreu tentando conter a primeira epidemia. A febre levou Nela no inverno seguinte. A segunda alcança a mesma sala de triagem. Pip volta a perguntar se o jogador é o fazendeiro novo. A casa agora está cheia de mapas porque ele já não confia na própria memória para voltar das entregas.
 
@@ -713,6 +723,8 @@ As vozes voltam uma a uma. Pela água, o jogador sente a mão de alguém procura
 
 ## Depois do Arquivista
 
+Vaelrion sai vivo de entre as pedras. Ainda de joelhos, pede que Orlan guarde a página dos peixes no lugar em que Iria a deixou. Na Câmara ele repete a própria ordem sem pedir que a filha responda. Se o jogador não quiser ouvi-lo, Mara recebe o depoimento. A passagem já não reconhece a voz do professor como comando.
+
 ### Quinta-feira · A primeira visita
 
 Quando o protagonista volta, Tibbet pergunta o que viu na água. Maelor se oferece para ficar. Ao ouvir como Nyx fechou a mão em torno do pulso do guardião, o gnomo faz a mesma pergunta três vezes, cada vez mais baixo.
@@ -765,19 +777,19 @@ Mara abre os depoimentos sobre Corvus. Se ele ajudou no santuário, a mulher da 
 
 Dário volta a morar na fazenda se for convidado. Caso contrário, Orlan lhe aluga um quarto e o tio vem jantar nos dias de troca da guarda das comportas. Quando há filhos, ensina a medir o feijão com barbante. Na primeira primavera, o jogador pega o velho mostrando a uma criança como esconder o nó.
 
-O Fragmento da Esperança permite três decisões. Em todas elas, Iria, Nela, Bento e Lina continuam mortos. A Fonte conserva o retorno básico. A cidade carrega as consequências do que o jogador conseguiu salvar.
+O Fragmento da Esperança permite três decisões. Em todas elas, Iria, Nela, Bento e Lina continuam mortos. A Fonte conserva o retorno básico. A cidade carrega as consequências do que o jogador conseguiu salvar. Ithryndor desperta em resposta ao destino escolhido para a Fonte. Em nenhum dos três caminhos exige reabrir a história ou recuperar uma pessoa que morreu sem vínculo.
 
 | Escolha | O que acontece na próxima Vigília |
 |---|---|
-| Proteger | Mara abre a horta no lote do portão sul. Cada família leva sementes e conta de quem as recebeu. Orlan põe em circulação o livro de Iria com as lacunas e os peixes preservados. |
-| Selar | O Arco se cala. A Fonte fica limitada. Mara e Liora cantam a versão que aprenderam juntas. Se Liora morreu, Gruta assume o segundo verso. As cartas de Nela continuam legíveis. |
-| Usar | Parte do Arco purificado estabiliza a Fonte e permite escutas consentidas. Mara precisa decidir como tratar o primeiro pedido de alguém disposto a vender a infância. O livro de autorizações começa com a recusa escrita por Liora. |
+| Proteger | Ithryndor aceita a aliança. As casas revezam a guarda e a Água Viva volta a sustentar a praça. Mara abre a horta no lote do portão sul. Orlan faz circular o livro de Iria com as lacunas e os peixes preservados. A cidade prospera sem extrair liga do Arco. |
+| Selar | Ithryndor testa o selo em duelo cerimonial. A barreira protege a passagem, mas criaturas desalojadas ameaçam as cercas da fazenda. As cópias seladas ficam inacessíveis. As pessoas conservam as próprias lembranças. Mara e Liora cantam juntas, ou Gruta assume o segundo verso se Liora faltar. As cartas de Nela continuam legíveis. |
+| Usar | Ithryndor desafia o jogador em quatro fases. O Arco purificado estabiliza recursos já liberados. Extrair liga traz progresso e risco de corrupção. Mara abre um livro para escutas com autorização revogável. A primeira recusa é de Liora se ela a tiver registrado. Nenhum pagamento compra essa permissão. |
 
 Se Pip estiver vivo, o jogador pode encontrá-lo no mesmo ponto da Fonte onde ele perguntou se havia fila. Está ensinando outra pessoa a dobrar um barquinho de papel. É uma cópia de uma carta da mãe. O original está seco, em casa.
 
 — Dessa vez eu sei pra onde ele vai.
 
-O barco entra na água da bacia de baixo e sai no rego da horta de Mara.
+O barco entra na água da bacia de baixo e sai no rego do portão sul. Se Pip não voltou, é Gruta quem está na margem. Guarda a carta no avental antes de se sentar. O jogador pode ficar ali em silêncio com ela.
 
 ## O Nome que a Noite Não Levou · Amizade e romance tardio
 
@@ -881,7 +893,7 @@ Se Tibbet for padrinho, no próximo aniversário da criança ele chega sem as ve
 
 ## A descida · Vel-Karaum, os guardiões e as três luas
 
-Proposta desta revisão. Recupera do tratamento anterior a cidade sob a cidade, os guardiões de cada fragmento, a misericórdia dos Thralls e o papel das luas. Nada muda em quem fez o quê na superfície. Cada marco da descida tem um guardião ligado a alguém da cidade, e o que o jogador faz lá embaixo altera alguma coisa lá em cima. A caverna continua difícil. Ela passa a ter motivo para ser atravessada.
+Os nomes dos guardiões designam também os mecanismos e as salas que guardam. A [correspondência entre os encontros e o roteiro](../../refinements/a_implementar/ref_n1_continuidade_cindars_hope.md) preserva os combates existentes e identifica o que muda na cidade.
 
 ### Vel-Karaum · Onde a água conta quem chega
 
@@ -897,6 +909,8 @@ Cindar foi a última Nymiriana da cidade. Vel-Karaum não guarda sobreviventes. 
 | 10 a 30 | As cisternas. A água sobe e desce com a maré do lago. |
 | 30 a 60 | O bairro das escadarias, congelado desde a enchente. |
 | 60 a 75 | Os salões de Bromécia, onde a pedra começa a falar. |
+| 76 a 95 | Ramal da enfermaria, Arauto no 90 e válvula da descarga no 95. |
+| 96 a 99 | Retorno às casas e preparação das testemunhas antes do santuário. |
 | 100 | O portão do santuário. |
 | 101 | O santuário e o Arco. |
 
@@ -906,8 +920,10 @@ Os guardiões não foram postos ali para deter o jogador. Cada um continua cumpr
 
 | Andar | Guardião | Quem na cidade está ligado a ele | O que muda lá em cima |
 |---|---|---|---|
-| 10 | **A Comporta Viva** | Lina, Dário, as duas pancadas | Fragmento da Água. Corvus recupera parte da Litania. As pancadas sob a casa ficam mais nítidas. |
-| 30 | **O Guardião do Portão de Gelo** | Lina e o antigo fazendeiro, pelo livro de turnos | Fragmento da Memória. Mara ouve Lina mandar fechar a passagem. |
+| 10 | **A Comporta Viva** | Lina, Dário, as duas pancadas | A mão da sentinela confirma as marcas de maré. |
+| 20 | **Patriarca Fúngico** | Corvus, Maelor | Fragmento da Água. Corvus recupera parte da Litania. As pancadas sob a casa ficam mais nítidas. |
+| 30 | **O Guardião do Portão de Gelo** | Lina e o antigo fazendeiro, pelo livro de turnos | A assinatura de Lina reaparece. |
+| 50 | **Wyrm de Cinzas** | Mara e Vaelrion | Fragmento da Memória. Mara ouve Lina mandar fechar a passagem. |
 | 60 | **O Guardião do Silêncio** | Maelor, Iria, Vaelrion | Ensina a reconhecer uma repetição. Libera a placa de socorro inteira. |
 | 75 | **A Enfermaria Afogada** | Iria e Savra | Fragmento da Vida. A gravação de Lina continua. |
 | 100 | **O Carcereiro** | Sethra, Yael, as pedras de Ilessa | Abre o santuário. As vozes presas nas pedras ficam soltas. |
@@ -915,7 +931,7 @@ Os guardiões não foram postos ali para deter o jogador. Cada um continua cumpr
 
 **A Comporta Viva (10).** Uma sentinela de pedra e Água Viva que ainda segura a comporta que Lina fechou. Recua quando o lago baixa e avança quando sobe. A luta acompanha a maré, e quem leu a tábua de Sael sabe quando atacar. Quando cai, a sentinela abre a mão. Na palma de pedra há três riscos com os mesmos intervalos da caneca da fazenda. Alguém mediu a maré ali antes de fechar a comporta.
 
-**O Guardião do Portão de Gelo (30).** O livro de turnos ficou preso no gelo atrás do portão. O guardião repete as vozes da noite da enchente. Cada ataque é anunciado por uma frase gravada. O jogador aprende a se defender ouvindo. Na última frase, a voz de Lina diz o próprio nome antes de mandar fechar.
+**O Guardião do Portão de Gelo (30).** O livro de turnos ficou preso no gelo atrás do portão. O guardião repete as vozes da noite da enchente. Cada ataque é anunciado por uma frase gravada. O jogador aprende a se defender ouvindo. Na última frase, Lina diz o próprio nome. A ordem de fechar só será ouvida no andar 50.
 
 **O Guardião do Silêncio (60).** Não é inimigo. É a vigia que Cindar deixou na margem para conferir quem chegava, feita das bacias de Vel-Karaum. Pergunta ao jogador quem o esperou quando voltou. Põe à frente dele três respostas com a mesma voz. Só uma respira entre as palavras. É aqui que o jogador aprende a diferença entre uma pessoa e uma gravação, e é por isso que depois consegue fazer a Dário a pergunta do feijão. A sala guarda a placa de socorro inteira.
 
@@ -937,7 +953,7 @@ Cada Thrall libertado acorda na margem da Fonte com uma lembrança que não é s
 - O barqueiro de Sael lembra do rangido de uma roda de maca.
 - Uma aprendiz de Brumdar sabe cantar a cantiga do feijão sem nunca ter ouvido.
 
-Quem foi libertado reconhece o jogador na rua. No andar 101, quando as vozes voltam uma a uma, essas pessoas estão entre as primeiras a responder. Quem matou todos ainda pode vencer. Vai ouvir menos gente.
+Quem foi libertado reconhece o jogador na rua. No andar 101, quando as vozes voltam uma a uma, essas pessoas estão entre as primeiras a responder. Quem matou todos ainda pode vencer. Vai ouvir menos gente. Também se pode atravessar sem matar nem libertar. A saída registra o que ocorreu, mesmo com zero resgates. Quem prestar socorro mais tarde, antes da tranca do 100, ainda terá sua ajuda reconhecida. Sem essas vozes, a folha de Pip e a resposta das casas bastam.
 
 ### As três luas na história
 
@@ -952,19 +968,24 @@ Maelor ensina o jogador a contar as luas no céu e na água. A que falta lá em 
 ### O que a caverna devolve à cidade
 
 - **Andar 5.** Duas pancadas respondem ao regador.
-- **Andar 10.** A Litania volta em parte, e a marca de maré da Comporta confere com os riscos da caneca.
+- **Andar 10.** A marca de maré da Comporta confere com os riscos da caneca.
+- **Andar 20.** Parte da Litania volta a Corvus.
 - **Andar 30.** Lina diz o próprio nome.
 - **Andar 45.** Um sobrevivente reconhece a cantiga do feijão.
+- **Andar 50.** Mara escuta a ordem de fechar a passagem.
 - **Andar 60.** O jogador aprende a fazer uma pergunta que nenhuma gravação responde.
 - **Andar 75.** A escritura de Lina ganha a continuação.
+- **Andar 95.** A preparação da cidade determina quem pode ser salvo na descarga.
 - **Ao longo de toda a descida.** Cada Thrall libertado vira uma voz a mais no chamado final.
 
-**Pendências desta seção.**
-- Confirmar Vel-Karaum como as ruínas nymirianas sob a cidade. Isso resolve uma pendência da direção canônica.
-- Confirmar que o Guardião do Silêncio é uma vigia, e não um sobrevivente. Assim Cindar continua sendo a última Nymiriana.
-- Os nomes A Comporta Viva e A Enfermaria Afogada são propostas.
+**Continuidade fixada em N1.**
+- Vel-Karaum é a cidade das bacias. A sentinela da entrada no 101 leva seu nome.
+- Nymirian é a vigia de Cindar. Não houve outro sobrevivente da cidade antiga.
+- A Comporta Viva e a Enfermaria Afogada são os nomes dos encontros nos andares 10 e 75.
 
 ## Continuidade e referências
+
+As notas abaixo registram a origem das propostas antes da consolidação. A [versão N1](../../refinements/a_implementar/ref_n1_continuidade_cindars_hope.md) resolve as divergências para esta campanha.
 
 - [Ficha de Tibbet](../gameplay/city/CITY_SELF_SUFFICIENCY_DIRECTION_v1.0.md#L136) e [diálogos do protótipo](../../../prototipo/aldeia-dados.js). A devoção secreta, o trabalho no altar e no cemitério, o afeto por Corvus e a vela apagada vêm dessas fontes. A avó, a roseira, a origem da amizade, o depoimento e a visita são propostas. A suspeita de Alaric sempre tem solução. Tibbet nunca forneceu nomes ao culto nem participou dos rituais de Corvus.
 
@@ -976,11 +997,11 @@ Maelor ensina o jogador a contar as luas no céu e na água. A que falta lá em 
 
 - A [ficha de Maelor](../gameplay/city/CITY_NPC_ROSTER_SERVICES_DIRECTION_v1.1.md#L1250) e as [falas e missões do protótipo](../../../prototipo/aldeia-dados.js) já trazem a fé em Nyx, o marinheiro, a lua refletida, as cartas salgadas, as marés e o romance tardio. A travessia, a amizade com Cindar e o nome de bordo são propostas. No Festival dos Véus, Maelor já viu a lista e ainda teme o significado dela. Se a ordem já foi lida, ele conta o que sentiu quando viu a coluna pela primeira vez. O selo daquela travessia permanece fechado nos três finais.
 
-Este é o texto de leitura contínua. Ele substitui, nesta proposta, a morte obrigatória de Liora e mantém as cenas compatíveis dos tratamentos anteriores. O recado de Lina é um registro de voz. As cartas de Nela são de papel. A gravação de Iria prova o caminho escolhido pelo pai. Esses três testemunhos chegam ao jogador por caminhos diferentes.
+Este é o texto de leitura contínua. Ele substitui, nesta versão, a morte obrigatória de Liora e mantém as cenas compatíveis dos tratamentos anteriores. O recado de Lina é um registro de voz. As cartas de Nela são de papel. A gravação de Iria prova o caminho escolhido pelo pai. Esses três testemunhos chegam ao jogador por caminhos diferentes.
 
 - [A casa do portão sul](A_CASA_DO_PORTAO_SUL.md) reúne a enchente, o feijão, as cenas de amizade e o calendário de festivais.
 - [A última mentira de Liora](A_ULTIMA_MENTIRA_DE_LIORA.md) contém a traição de Thalindra, os ensaios, as conversas entre moradores e a despedida possível.
 - [As chaves da casa de Pip](AS_CHAVES_DA_CASA_DE_PIP.md) detalha a infância, as missões pessoais e o cotidiano com os filhos.
 - [Direção da campanha](../gameplay/quests/QUESTS_MAIN_LORE_DIRECTION.md) e [progressão](../gameplay/quests/QUESTS_MAIN_PROGRESSION_REFINEMENT_DIRECTION.md) sustentam Cindar, os quatro fragmentos, os antagonistas e os finais.
-- [Regras de companheiros, seção V3.6](../gameplay/companions/COMPANIONS_DIRECTION.md) preservam a ressurreição com custo progressivo. Ficam em aberto o destino físico de Vaelrion após a fusão e as cenas de cada parceiro ao retornar.
-- [Ficha de Corvus e missões do templo](../gameplay/city/CITY_NPC_ROSTER_SERVICES_DIRECTION_v1.1.md). A devoção secreta a Nyx e a autoria do plano mudariam a ficha atual, que estabelece a desconfiança de Corvus em relação a Nyx e seu conhecimento limitado de Anya. Aqui ele aprende a operar o sino sem compreender o alcance da Fonte. A mudança de fé, o parentesco de Dário e a sucessão continuam em discussão.
+- [Regras de companheiros, seção V3.6](../gameplay/companions/COMPANIONS_DIRECTION.md) preservam a ressurreição com custo progressivo. O destino de Vaelrion está em “Depois do Arquivista”. Os diálogos individuais de retorno ficam para as cenas de cada parceiro.
+- [Ficha de Corvus e missões do templo](../gameplay/city/CITY_NPC_ROSTER_SERVICES_DIRECTION_v1.1.md). N1 mantém o vínculo de Corvus com Kanthor. A oração secreta a Nyx começa durante a epidemia e sua primeira adulteração encobre a queixa. Ele sabe operar o desvio, conhece apenas parte do plano e responde por ter impedido o consentimento na sucessão de Dário, tio materno do protagonista.

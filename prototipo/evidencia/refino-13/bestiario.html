@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestiário · Cindar’s Hope</title><link rel="icon" href="../../referencias/icone.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11171e;color:#f4dfbc;font:16px system-ui}main{width:min(680px,96vw);margin:auto;padding:16px 0}h1{font:32px Georgia;margin:8px 0}
+select,button{font:inherit;background:#252f3d;color:inherit;border:1px solid #6b645a;border-radius:6px;padding:9px;max-width:100%}div{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;align-items:center}select{flex:1;min-width:150px}canvas{background:#202937;width:100%;image-rendering:pixelated;border-radius:8px}small{color:#b5bfc5}input{flex:1}
+</style>
+<script src="../../criaturas-fichas.js"></script><script src="../../redesenho-criaturas.js"></script>
+<script src="../../bestia-frente.js"></script>
+<script src="../../bestia-norte.js"></script>
+<script src="../../movimento-arcanos.js"></script>
+<script src="../../movimento-bipedes.js"></script>
+<script src="../../movimento-feras.js"></script>
+<script src="../../bestiario-b.js"></script>
+<script src="../../bipedes-13.js"></script><script src="../../feras-13.js"></script><script src="../../misticos-13.js"></script>
+<script src="../../chefes-animados.js"></script><script src="../../criaturas-lote-b.js"></script><script src="../../criaturas-lotes-iso.js"></script><script src="../../criaturas-isometricas.js"></script><script src="../../criaturas-animadas.js"></script>
+<main><small>CINDAR’S HOPE</small><h1>Bestiário em movimento</h1>
+<a href="previas/" style="color:#f4dfbc">Ver prévias estáticas e comparar com os originais</a>
+<div><button id="prev" aria-label="Anterior">‹</button><select id="species" aria-label="Criatura"></select><button id="next" aria-label="Próxima">›</button></div>
+<div><select id="action" aria-label="Movimento"></select><button id="pause">Pausar</button></div>
+<canvas width="480" height="480"></canvas>
+<div><input id="frame" type="range" min="0" max="15" aria-label="Quadro"><output></output></div>
+<small>Os oito sentidos aparecem ao redor da pose ampliada. Escolha uma direção tocando nela. O controle permite examinar os 16 quadros de cada sequência.</small></main>
+<script>
+const $=s=>document.querySelector(s),sel=$('#species'),act=$('#action'),cv=$('canvas'),ctx=cv.getContext('2d'),slider=$('input');
+ctx.imageSmoothingEnabled=false;
+const ids=Object.keys(FichasCriaturas).sort();
+ids.forEach((id,i)=>sel.add(new Option((i+1)+' / '+ids.length+' · '+id.replace(/^enemy_/,'').replaceAll('_',' '),id)));
+let playing=true,k=0,focus=0,last=0;
+function reset(){
+  act.replaceChildren();['Repouso','Deslocamento','Dano','Vulnerável'].forEach((s,i)=>act.add(new Option(s,i)));
+  for(const [id,row] of Object.entries(FichasCriaturas[sel.value][2]))act.add(new Option(id.replace('action_'+sel.value.replace(/^enemy_/,'')+'_','').replaceAll('_',' '),row));
+  act.value=1;k=0;paint();
+}
+function paint(){
+  ctx.clearRect(0,0,480,480);
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4,dx=Math.round(Math.cos(a)),dy=Math.round(Math.sin(a));
+    const {dir,facing}=CriaturasAnimadas.direction(dx,dy);
+    const action=Object.keys(FichasCriaturas[sel.value][2])[act.selectedIndex-4];
+    const tile=CriaturasAnimadas.texture(sel.value,[Number(act.value),k],dir,facing,action);
+    function draw(x,y,size){
+      ctx.save();ctx.translate(x,y);ctx.scale(facing,1);ctx.drawImage(tile,-size/2,-size/2,size,size);ctx.restore();
+    }
+    if(i===focus){ctx.fillStyle='#394456';ctx.fillRect(160+160*dx,160+160*dy,160,160);draw(240,240,240);}
+    draw(240+160*dx,240+160*dy,160);
+  }
+  slider.value=k;$('output').value=(k+1)+' / 16';
+}
+function pause(p){playing=!p;$('#pause').textContent=p?'Continuar':'Pausar'}
+$('#pause').onclick=()=>pause(playing);
+slider.oninput=()=>{pause(true);k=+slider.value;paint()};
+sel.onchange=reset;act.onchange=()=>{k=0;paint()};
+for(const [id,d] of [['prev',-1],['next',1]])$('#'+id).onclick=()=>{sel.selectedIndex=(sel.selectedIndex+d+ids.length)%ids.length;reset()};
+cv.onclick=e=>{const x=Math.floor(e.offsetX*3/cv.clientWidth)-1,y=Math.floor(e.offsetY*3/cv.clientHeight)-1;if(x||y)focus=(Math.round(Math.atan2(y,x)*4/Math.PI)+8)%8;paint()};
+sel.value=ids.includes(location.hash.slice(1))?location.hash.slice(1):'enemy_corrupted_orc_champion';reset();
+LoteB.ready.then(paint);ChefesAnimados.ready.then(paint);BestiarioB.ready.then(paint);
+function tick(t){if(playing&&t-last>=83){last=t;k=(k+1)%16;paint()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script></html>

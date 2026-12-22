@@ -1,0 +1,7 @@
+# Abertura da história principal
+
+Uma campanha vazia percorreu a abertura em **50 segundos** no Chromium. O personagem leu a carta dentro de casa e encontrou Pip na cidade. A conversa com Pip manteve pendente o objetivo “Converse com Padre Corvus”. No templo, o encontro com Corvus cumpriu o objetivo. Reabrir o jogo preservou esse encontro antes da entrega do capítulo.
+
+Concluí *Cartas de Cindar’s Hope*, aceitei *A Fonte Adormecida* pelo diário e conversei com Thalindra no arquivo. Concluí o segundo capítulo e reabri a campanha. Os dois capítulos continuavam concluídos, com as 100 moedas iniciais e zero XP. Ambos têm recompensa monetária zero no catálogo. O próximo capítulo, *Registros Perdidos*, ficou disponível para aceite. [Histórico de objetivos e saldos](historia-inicial-organica.json) · [Diário no Chromium](historia-inicial-diario.webp) · [Checkpoint após o segundo capítulo](checkpoint-historia-inicial.json)
+
+Antes da correção, um jogador que seguisse diretamente a carta podia conversar com Corvus e chegar ao diário ainda sem qualquer capítulo registrado. A abertura agora aceita a missão inicial uma única vez. Saves antigos que já começaram outro capítulo conservam sua posição. A carta ganhou um destino no mapa que conduz ao móvel dentro de casa. [Contrato de abertura](../../../.specs/implementados/spec_fable_63_new_game_intro_hook.md#L65) · [Implementação de referência](../../../Assets/_Game/Scripts/Narrative/MainQuestHookService.cs)

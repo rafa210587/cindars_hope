@@ -115,6 +115,7 @@
    }
    v.moveNotice=job.name+' concluída.';
    selected.delete(v);
+   return true;
  }
  function valid(v){
    if(v.layout!==undefined&&!object(v.layout)||v.facades!==undefined&&!object(v.facades))return false;

@@ -88,7 +88,7 @@ test('projeto, outro ID de mesmo prefixo, prévia e teste não compartilham part
 test('JSON nativo com andares compactados preserva os bytes e o inventário sem escrever no original', () => {
   const d = disco(), banco = S.criar(d, 'cidade');
   const raw = partida(31, 21);
-  assert.equal(JSON.parse(raw).adv.visited.codec, 'floor-tokens-1');
+  assert.equal(JSON.parse(raw).adv.visited.codec, 'floor-lz-1');
   d.setItem(key, raw);
   assert.equal(banco.ler('campanha'), null);
   assert.equal(banco.importar('campanha', banco.original('campanha'), null).dia, 31);

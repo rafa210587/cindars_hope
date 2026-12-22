@@ -1,0 +1,5428 @@
+{
+  "base": "6cceddfa739d475bb8097d53ebc227a35a74178bc8473e831e444cfd9effb819",
+  "resumo": {
+    "items": {
+      "assets": 317,
+      "comuns": 317,
+      "soUnity": [],
+      "soWeb": [
+        "item_weapon_crossbow_wood",
+        "item_weapon_crossbow_steel",
+        "item_weapon_crossbow_mithril",
+        "item_weapon_crossbow_meteoric",
+        "item_weapon_flail_iron",
+        "item_weapon_flail_steel",
+        "item_weapon_flail_blackstone",
+        "item_weapon_mace_copper",
+        "item_weapon_mace_steel",
+        "item_weapon_mace_bromecian",
+        "item_weapon_mace_meteoric",
+        "item_armor_light_study1",
+        "item_armor_light_study2",
+        "item_armor_medium_study1",
+        "item_armor_medium_study2",
+        "item_armor_heavy_study1",
+        "item_armor_heavy_study2",
+        "item_armor_robe_study1",
+        "item_armor_robe_study2",
+        "cape_0",
+        "cape_1",
+        "cape_2",
+        "cape_3",
+        "cape_4",
+        "cape_5",
+        "cape_6",
+        "cape_7",
+        "item_acc_amulet_maré",
+        "item_acc_amulet_aurora",
+        "merithus_seal",
+        "nimble_pocket_level",
+        "clan_work_glove",
+        "nightmarket_rarity",
+        "pip_patched_backpack",
+        "patrol_shield",
+        "renko_rare_stock_item",
+        "alihana_score",
+        "reserved_room_key",
+        "greenscale_vial",
+        "luandil_lens",
+        "item_quest_litany_verse",
+        "item_quest_ledger_page",
+        "item_quest_glacier_hide",
+        "item_tree_pinecone",
+        "item_tree_apple_seed",
+        "item_fruit_pear",
+        "item_fruit_amber_plum",
+        "item_fruit_apple",
+        "item_artisan_honey",
+        "item_artisan_honey_floral",
+        "item_seed_lunar_orchid",
+        "item_crop_lunar_orchid",
+        "item_crop_lunar_orchid_silver",
+        "item_crop_lunar_orchid_gold",
+        "item_seed_sunbell",
+        "item_crop_sunbell",
+        "item_crop_sunbell_silver",
+        "item_crop_sunbell_gold",
+        "item_seed_veil_iris",
+        "item_crop_veil_iris",
+        "item_crop_veil_iris_silver",
+        "item_crop_veil_iris_gold",
+        "item_seed_frost_turnip",
+        "item_crop_frost_turnip",
+        "item_crop_frost_turnip_silver",
+        "item_crop_frost_turnip_gold",
+        "item_seed_snow_radish",
+        "item_crop_snow_radish",
+        "item_crop_snow_radish_silver",
+        "item_crop_snow_radish_gold",
+        "item_seed_winter_leek",
+        "item_crop_winter_leek",
+        "item_crop_winter_leek_silver",
+        "item_crop_winter_leek_gold",
+        "item_seed_ember_berry",
+        "item_crop_ember_berry",
+        "item_crop_ember_berry_silver",
+        "item_crop_ember_berry_gold",
+        "item_crop_sunbell_senya1",
+        "item_crop_sunbell_senya2",
+        "item_crop_sunbell_senya3",
+        "item_crop_veil_iris_senya1",
+        "item_crop_veil_iris_senya2",
+        "item_crop_veil_iris_senya3",
+        "item_crop_frost_turnip_senya1",
+        "item_crop_frost_turnip_senya2",
+        "item_crop_frost_turnip_senya3",
+        "item_crop_wheat_senya1",
+        "item_crop_wheat_senya2",
+        "item_crop_wheat_senya3",
+        "item_crop_carrot_senya1",
+        "item_crop_carrot_senya2",
+        "item_crop_carrot_senya3",
+        "item_crop_moonbean_senya1",
+        "item_crop_moonbean_senya2",
+        "item_crop_moonbean_senya3",
+        "item_crop_sunpepper_senya1",
+        "item_crop_sunpepper_senya2",
+        "item_crop_sunpepper_senya3",
+        "item_crop_crystal_berry_senya1",
+        "item_crop_crystal_berry_senya2",
+        "item_crop_crystal_berry_senya3",
+        "item_crop_starroot_senya1",
+        "item_crop_starroot_senya2",
+        "item_crop_starroot_senya3",
+        "item_crop_alihana_tear_senya1",
+        "item_crop_alihana_tear_senya2",
+        "item_crop_alihana_tear_senya3",
+        "item_crop_senya_pepper_senya1",
+        "item_crop_senya_pepper_senya2",
+        "item_crop_senya_pepper_senya3",
+        "item_crop_shadowroot_senya1",
+        "item_crop_shadowroot_senya2",
+        "item_crop_shadowroot_senya3",
+        "item_crop_thandra_wheat_senya1",
+        "item_crop_thandra_wheat_senya2",
+        "item_crop_thandra_wheat_senya3",
+        "item_crop_vale_pumpkin_senya1",
+        "item_crop_vale_pumpkin_senya2",
+        "item_crop_vale_pumpkin_senya3",
+        "item_crop_brigandini_grape_senya1",
+        "item_crop_brigandini_grape_senya2",
+        "item_crop_brigandini_grape_senya3",
+        "item_crop_snow_radish_senya1",
+        "item_crop_snow_radish_senya2",
+        "item_crop_snow_radish_senya3",
+        "item_crop_winter_leek_senya1",
+        "item_crop_winter_leek_senya2",
+        "item_crop_winter_leek_senya3",
+        "item_crop_ember_berry_senya1",
+        "item_crop_ember_berry_senya2",
+        "item_crop_ember_berry_senya3",
+        "item_fruit_wild_grape",
+        "item_animal_egg_premium",
+        "item_animal_cow_milk_premium",
+        "item_animal_goat_milk_premium",
+        "item_animal_wool_premium",
+        "item_animal_duck_baby",
+        "item_animal_duck_egg",
+        "item_animal_duck_egg_premium",
+        "item_animal_rabbit_baby",
+        "item_animal_rabbit_fur",
+        "item_animal_rabbit_fur_premium",
+        "item_animal_pig_baby",
+        "item_animal_truffle",
+        "item_animal_truffle_premium",
+        "item_consumable_food_vale_wine_silver",
+        "item_consumable_food_vale_wine_gold"
+      ]
+    },
+    "recipes": {
+      "assets": 62,
+      "comuns": 58,
+      "soUnity": [
+        "workshop_cheese_press",
+        "workshop_compost",
+        "workshop_improved_compost",
+        "workshop_wine_barrel"
+      ],
+      "soWeb": [
+        "recipe_cooking_bread",
+        "recipe_forge_iron_sword",
+        "recipe_pocket_processed_wood",
+        "recipe_workbench_processed_wood"
+      ]
+    }
+  },
+  "registros": [
+    {
+      "grupo": "items",
+      "id": "fertilizer_improved",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "fertilizer_improved",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "fertilizer_simple",
+      "campo": "value",
+      "web": 25,
+      "unity": 25
+    },
+    {
+      "grupo": "items",
+      "id": "fertilizer_simple",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_amulet_anya",
+      "campo": "value",
+      "web": 600,
+      "unity": 600
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_amulet_anya",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_amulet_kanthor",
+      "campo": "value",
+      "web": 700,
+      "unity": 700
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_amulet_kanthor",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_amulet_nyx",
+      "campo": "value",
+      "web": 600,
+      "unity": 600
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_amulet_nyx",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_amulet_senya",
+      "campo": "value",
+      "web": 650,
+      "unity": 650
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_amulet_senya",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_charm_stoneheart",
+      "campo": "value",
+      "web": 350,
+      "unity": 350
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_charm_stoneheart",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_charm_thandra",
+      "campo": "value",
+      "web": 600,
+      "unity": 600
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_charm_thandra",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_alihana",
+      "campo": "value",
+      "web": 500,
+      "unity": 500
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_alihana",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_emberward",
+      "campo": "value",
+      "web": 450,
+      "unity": 450
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_emberward",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_finan",
+      "campo": "value",
+      "web": 600,
+      "unity": 600
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_finan",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_rootguard",
+      "campo": "value",
+      "web": 450,
+      "unity": 450
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_rootguard",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_swiftcurrent",
+      "campo": "value",
+      "web": 500,
+      "unity": 500
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_swiftcurrent",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_thoren",
+      "campo": "value",
+      "web": 400,
+      "unity": 400
+    },
+    {
+      "grupo": "items",
+      "id": "item_acc_ring_thoren",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_basic",
+      "campo": "value",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_basic",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_fire",
+      "campo": "value",
+      "web": 8,
+      "unity": 8
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_fire",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_frost",
+      "campo": "value",
+      "web": 8,
+      "unity": 8
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_frost",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_iron",
+      "campo": "value",
+      "web": 4,
+      "unity": 4
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_iron",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_silver",
+      "campo": "value",
+      "web": 12,
+      "unity": 12
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_silver",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_steel",
+      "campo": "value",
+      "web": 6,
+      "unity": 6
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_steel",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_wood",
+      "campo": "value",
+      "web": 2,
+      "unity": 2
+    },
+    {
+      "grupo": "items",
+      "id": "item_ammo_arrow_wood",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_chicken_chick",
+      "campo": "value",
+      "web": 80,
+      "unity": 80
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_chicken_chick",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_cow_calf",
+      "campo": "value",
+      "web": 260,
+      "unity": 260
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_cow_calf",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_cow_milk",
+      "campo": "value",
+      "web": 35,
+      "unity": 35
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_cow_milk",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_cow_milk_gold",
+      "campo": "value",
+      "web": 70,
+      "unity": 70
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_cow_milk_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_cow_milk_silver",
+      "campo": "value",
+      "web": 53,
+      "unity": 53
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_cow_milk_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_egg",
+      "campo": "value",
+      "web": 12,
+      "unity": 12
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_egg",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_egg_gold",
+      "campo": "value",
+      "web": 24,
+      "unity": 24
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_egg_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_egg_silver",
+      "campo": "value",
+      "web": 18,
+      "unity": 18
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_egg_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_feed",
+      "campo": "value",
+      "web": 8,
+      "unity": 8
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_feed",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_goat_kid",
+      "campo": "value",
+      "web": 180,
+      "unity": 180
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_goat_kid",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_goat_milk",
+      "campo": "value",
+      "web": 50,
+      "unity": 28
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_goat_milk",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_goat_milk_gold",
+      "campo": "value",
+      "web": 100,
+      "unity": 56
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_goat_milk_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_goat_milk_silver",
+      "campo": "value",
+      "web": 75,
+      "unity": 42
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_goat_milk_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_sheep_lamb",
+      "campo": "value",
+      "web": 180,
+      "unity": 180
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_sheep_lamb",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_wool",
+      "campo": "value",
+      "web": 75,
+      "unity": 40
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_wool",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_wool_gold",
+      "campo": "value",
+      "web": 150,
+      "unity": 80
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_wool_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_wool_silver",
+      "campo": "value",
+      "web": 113,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_animal_wool_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_heavy_blackstone",
+      "campo": "value",
+      "web": 1400,
+      "unity": 1400
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_heavy_blackstone",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_heavy_steel",
+      "campo": "value",
+      "web": 520,
+      "unity": 520
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_heavy_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_leather",
+      "campo": "value",
+      "web": 100,
+      "unity": 100
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_leather",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_mithril",
+      "campo": "value",
+      "web": 700,
+      "unity": 700
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_mithril",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_studded",
+      "campo": "value",
+      "web": 240,
+      "unity": 240
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_studded",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_bromecian",
+      "campo": "value",
+      "web": 820,
+      "unity": 820
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_bromecian",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_iron",
+      "campo": "value",
+      "web": 220,
+      "unity": 220
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_iron",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_steel",
+      "campo": "value",
+      "web": 420,
+      "unity": 420
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_robe_arcane",
+      "campo": "value",
+      "web": 180,
+      "unity": 180
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_robe_arcane",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_robe_meteoric",
+      "campo": "value",
+      "web": 1320,
+      "unity": 1320
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_robe_meteoric",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_blackstone_corrupted_shard",
+      "campo": "value",
+      "web": 180,
+      "unity": 180
+    },
+    {
+      "grupo": "items",
+      "id": "item_blackstone_corrupted_shard",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_fishing_rod_basic",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_fishing_rod_basic",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_agua_viva",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_agua_viva",
+      "campo": "stack",
+      "web": 3,
+      "unity": 3
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_fire",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_fire",
+      "campo": "stack",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_frost",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_frost",
+      "campo": "stack",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_physical",
+      "campo": "value",
+      "web": 36,
+      "unity": 36
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_physical",
+      "campo": "stack",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_shock",
+      "campo": "value",
+      "web": 105,
+      "unity": 105
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_shock",
+      "campo": "stack",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_toxic",
+      "campo": "value",
+      "web": 80,
+      "unity": 80
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_bomb_toxic",
+      "campo": "stack",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_camp_supply",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_camp_supply",
+      "campo": "stack",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_field_dressing",
+      "campo": "value",
+      "web": 45,
+      "unity": 45
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_field_dressing",
+      "campo": "stack",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread",
+      "campo": "value",
+      "web": 0,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_carrot_stew",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_carrot_stew",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_crystal_jam",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_crystal_jam",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_egg_breakfast",
+      "campo": "value",
+      "web": 45,
+      "unity": 45
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_egg_breakfast",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_festival_cake",
+      "campo": "value",
+      "web": 150,
+      "unity": 150
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_festival_cake",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_goat_cheese",
+      "campo": "value",
+      "web": 125,
+      "unity": 65
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_goat_cheese",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_grape_juice",
+      "campo": "value",
+      "web": 48,
+      "unity": 45
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_grape_juice",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_grilled_fish",
+      "campo": "value",
+      "web": 40,
+      "unity": 40
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_grilled_fish",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_hearty_omelette",
+      "campo": "value",
+      "web": 175,
+      "unity": 85
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_hearty_omelette",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_miners_ration",
+      "campo": "value",
+      "web": 55,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_miners_ration",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_mirrorfin_sashimi",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_mirrorfin_sashimi",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_moonbean_soup",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_moonbean_soup",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_pepper_feast",
+      "campo": "value",
+      "web": 160,
+      "unity": 130
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_pepper_feast",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_pumpkin_soup",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_pumpkin_soup",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_shadow_salad",
+      "campo": "value",
+      "web": 85,
+      "unity": 75
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_shadow_salad",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_spicy_sunpepper",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_spicy_sunpepper",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_starroot_pie",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_starroot_pie",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_tear_tonic",
+      "campo": "value",
+      "web": 110,
+      "unity": 110
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_tear_tonic",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_thandra_loaf",
+      "campo": "value",
+      "web": 85,
+      "unity": 95
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_thandra_loaf",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_vale_wine",
+      "campo": "value",
+      "web": 120,
+      "unity": 120
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_vale_wine",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_improvised_lure",
+      "campo": "value",
+      "web": 24,
+      "unity": 24
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_improvised_lure",
+      "campo": "stack",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_irrigator_charge",
+      "campo": "value",
+      "web": 12,
+      "unity": 12
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_irrigator_charge",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_oil_fire",
+      "campo": "value",
+      "web": 50,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_oil_fire",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_oil_frost",
+      "campo": "value",
+      "web": 50,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_oil_frost",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_oil_poison",
+      "campo": "value",
+      "web": 50,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_oil_poison",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_oil_shock",
+      "campo": "value",
+      "web": 50,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_oil_shock",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_antidote",
+      "campo": "value",
+      "web": 35,
+      "unity": 35
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_antidote",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_fire_resist",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_fire_resist",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_hp_medium",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_hp_medium",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_hp_small",
+      "campo": "value",
+      "web": 0,
+      "unity": 40
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_hp_small",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_ice_resist",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_ice_resist",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_mp_medium",
+      "campo": "value",
+      "web": 95,
+      "unity": 95
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_mp_medium",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_mp_small",
+      "campo": "value",
+      "web": 45,
+      "unity": 45
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_mp_small",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_stamina_draught",
+      "campo": "value",
+      "web": 70,
+      "unity": 70
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_potion_stamina_draught",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_repair_kit_basic",
+      "campo": "value",
+      "web": 25,
+      "unity": 25
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_repair_kit_basic",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_repair_kit_standard",
+      "campo": "value",
+      "web": 50,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_repair_kit_standard",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_repair_kit_superior",
+      "campo": "value",
+      "web": 100,
+      "unity": 100
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_repair_kit_superior",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_cast_barrier",
+      "campo": "value",
+      "web": 70,
+      "unity": 70
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_cast_barrier",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_cast_fireburst",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_cast_fireburst",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_identify",
+      "campo": "value",
+      "web": 140,
+      "unity": 140
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_identify",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_learn_fire_spark",
+      "campo": "value",
+      "web": 350,
+      "unity": 350
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_learn_fire_spark",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_learn_minor_heal",
+      "campo": "value",
+      "web": 400,
+      "unity": 400
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_scroll_learn_minor_heal",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_alihana_tear",
+      "campo": "value",
+      "web": 70,
+      "unity": 70
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_alihana_tear",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_alihana_tear_gold",
+      "campo": "value",
+      "web": 140,
+      "unity": 140
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_alihana_tear_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_alihana_tear_silver",
+      "campo": "value",
+      "web": 105,
+      "unity": 105
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_alihana_tear_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_brigandini_grape",
+      "campo": "value",
+      "web": 36,
+      "unity": 52
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_brigandini_grape",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_brigandini_grape_gold",
+      "campo": "value",
+      "web": 72,
+      "unity": 104
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_brigandini_grape_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_brigandini_grape_silver",
+      "campo": "value",
+      "web": 54,
+      "unity": 78
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_brigandini_grape_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_carrot",
+      "campo": "value",
+      "web": 16,
+      "unity": 14
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_carrot",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_carrot_gold",
+      "campo": "value",
+      "web": 32,
+      "unity": 28
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_carrot_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_carrot_silver",
+      "campo": "value",
+      "web": 24,
+      "unity": 21
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_carrot_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_crystal_berry",
+      "campo": "value",
+      "web": 48,
+      "unity": 48
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_crystal_berry",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_crystal_berry_gold",
+      "campo": "value",
+      "web": 96,
+      "unity": 96
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_crystal_berry_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_crystal_berry_silver",
+      "campo": "value",
+      "web": 72,
+      "unity": 72
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_crystal_berry_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_moonbean",
+      "campo": "value",
+      "web": 24,
+      "unity": 24
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_moonbean",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_moonbean_gold",
+      "campo": "value",
+      "web": 48,
+      "unity": 48
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_moonbean_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_moonbean_silver",
+      "campo": "value",
+      "web": 36,
+      "unity": 36
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_moonbean_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_senya_pepper",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_senya_pepper",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_senya_pepper_gold",
+      "campo": "value",
+      "web": 120,
+      "unity": 120
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_senya_pepper_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_senya_pepper_silver",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_senya_pepper_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_shadowroot",
+      "campo": "value",
+      "web": 55,
+      "unity": 55
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_shadowroot",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_shadowroot_gold",
+      "campo": "value",
+      "web": 110,
+      "unity": 110
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_shadowroot_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_shadowroot_silver",
+      "campo": "value",
+      "web": 82,
+      "unity": 82
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_shadowroot_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_starroot",
+      "campo": "value",
+      "web": 38,
+      "unity": 38
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_starroot",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_starroot_gold",
+      "campo": "value",
+      "web": 76,
+      "unity": 76
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_starroot_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_starroot_silver",
+      "campo": "value",
+      "web": 57,
+      "unity": 57
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_starroot_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_sunpepper",
+      "campo": "value",
+      "web": 21,
+      "unity": 30
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_sunpepper",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_sunpepper_gold",
+      "campo": "value",
+      "web": 42,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_sunpepper_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_sunpepper_silver",
+      "campo": "value",
+      "web": 31,
+      "unity": 45
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_sunpepper_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_thandra_wheat",
+      "campo": "value",
+      "web": 24,
+      "unity": 32
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_thandra_wheat",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_thandra_wheat_gold",
+      "campo": "value",
+      "web": 48,
+      "unity": 64
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_thandra_wheat_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_thandra_wheat_silver",
+      "campo": "value",
+      "web": 36,
+      "unity": 48
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_thandra_wheat_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_vale_pumpkin",
+      "campo": "value",
+      "web": 44,
+      "unity": 44
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_vale_pumpkin",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_vale_pumpkin_gold",
+      "campo": "value",
+      "web": 88,
+      "unity": 88
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_vale_pumpkin_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_vale_pumpkin_silver",
+      "campo": "value",
+      "web": 66,
+      "unity": 66
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_vale_pumpkin_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_wheat",
+      "campo": "value",
+      "web": 12,
+      "unity": 12
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_wheat",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_wheat_gold",
+      "campo": "value",
+      "web": 24,
+      "unity": 24
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_wheat_gold",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_wheat_silver",
+      "campo": "value",
+      "web": 18,
+      "unity": 18
+    },
+    {
+      "grupo": "items",
+      "id": "item_crop_wheat_silver",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_arcane",
+      "campo": "value",
+      "web": 75,
+      "unity": 75
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_arcane",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_fire",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_fire",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_ice",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_ice",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_lightning",
+      "campo": "value",
+      "web": 75,
+      "unity": 75
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_lightning",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_toxic",
+      "campo": "value",
+      "web": 45,
+      "unity": 45
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_toxic",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_void",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_essence_void",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_amber_trout",
+      "campo": "value",
+      "web": 30,
+      "unity": 30
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_amber_trout",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_cave_eel",
+      "campo": "value",
+      "web": 45,
+      "unity": 45
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_cave_eel",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_common",
+      "campo": "value",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_common",
+      "campo": "stack",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_emberfish",
+      "campo": "value",
+      "web": 70,
+      "unity": 70
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_emberfish",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_frostfin",
+      "campo": "value",
+      "web": 38,
+      "unity": 38
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_frostfin",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_mirrorfin",
+      "campo": "value",
+      "web": 55,
+      "unity": 55
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_mirrorfin",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_pale",
+      "campo": "value",
+      "web": 24,
+      "unity": 24
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_pale",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_river_perch",
+      "campo": "value",
+      "web": 14,
+      "unity": 14
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_river_perch",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_ruin_lamprey",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_ruin_lamprey",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_sun_bass",
+      "campo": "value",
+      "web": 22,
+      "unity": 22
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_sun_bass",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_void_angler",
+      "campo": "value",
+      "web": 160,
+      "unity": 160
+    },
+    {
+      "grupo": "items",
+      "id": "item_fish_void_angler",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_fruto_mana",
+      "campo": "value",
+      "web": 5000,
+      "unity": 5000
+    },
+    {
+      "grupo": "items",
+      "id": "item_fruto_mana",
+      "campo": "stack",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "item_goddess_tear",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_goddess_tear",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_contract_farm_registry",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_contract_farm_registry",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_lot_deed_east",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_lot_deed_east",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_lot_deed_north",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_lot_deed_north",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_lot_deed_west",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_lot_deed_west",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_market_license",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_market_license",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_nymirian_engraving",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_nymirian_engraving",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_orc_warbanner",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_orc_warbanner",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_warchief_crest",
+      "campo": "value",
+      "web": 0,
+      "unity": 0
+    },
+    {
+      "grupo": "items",
+      "id": "item_key_warchief_crest",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_bell_of_warding",
+      "campo": "value",
+      "web": 220,
+      "unity": 220
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_bell_of_warding",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_candle_of_the_depths",
+      "campo": "value",
+      "web": 350,
+      "unity": 350
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_candle_of_the_depths",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_hourglass_of_dawn",
+      "campo": "value",
+      "web": 300,
+      "unity": 300
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_hourglass_of_dawn",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_lantern_of_true_sight",
+      "campo": "value",
+      "web": 450,
+      "unity": 450
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_lantern_of_true_sight",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_mirror_of_return",
+      "campo": "value",
+      "web": 260,
+      "unity": 260
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_mirror_of_return",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_pendant_of_echoes",
+      "campo": "value",
+      "web": 400,
+      "unity": 400
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_pendant_of_echoes",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_pouch_of_holding",
+      "campo": "value",
+      "web": 600,
+      "unity": 600
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_pouch_of_holding",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_whetstone_eternal",
+      "campo": "value",
+      "web": 500,
+      "unity": 500
+    },
+    {
+      "grupo": "items",
+      "id": "item_magic_whetstone_eternal",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_abyssal_fang",
+      "campo": "value",
+      "web": 150,
+      "unity": 150
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_abyssal_fang",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_arcane_crystal",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_arcane_crystal",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_bromecian_alloy",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_bromecian_alloy",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_chitin",
+      "campo": "value",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_chitin",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_chitin_plate",
+      "campo": "value",
+      "web": 22,
+      "unity": 22
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_chitin_plate",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_cloth",
+      "campo": "value",
+      "web": 22,
+      "unity": 22
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_cloth",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_copper_ore",
+      "campo": "value",
+      "web": 0,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_copper_ore",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_ember_fang",
+      "campo": "value",
+      "web": 45,
+      "unity": 45
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_ember_fang",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_fiber",
+      "campo": "value",
+      "web": 3,
+      "unity": 6
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_fiber",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_frost_core",
+      "campo": "value",
+      "web": 45,
+      "unity": 45
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_frost_core",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_gears",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_gears",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_glowcap",
+      "campo": "value",
+      "web": 14,
+      "unity": 14
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_glowcap",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_grub_meat",
+      "campo": "value",
+      "web": 16,
+      "unity": 16
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_grub_meat",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_hide",
+      "campo": "value",
+      "web": 8,
+      "unity": 8
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_hide",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_iron_ore",
+      "campo": "value",
+      "web": 0,
+      "unity": 15
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_iron_ore",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_leather",
+      "campo": "value",
+      "web": 15,
+      "unity": 15
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_leather",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_lurker_eye",
+      "campo": "value",
+      "web": 150,
+      "unity": 150
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_lurker_eye",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_magma_chitin",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_magma_chitin",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_mithril_ore",
+      "campo": "value",
+      "web": 80,
+      "unity": 80
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_mithril_ore",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_mycel_heart",
+      "campo": "value",
+      "web": 70,
+      "unity": 70
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_mycel_heart",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_mycel_thread",
+      "campo": "value",
+      "web": 24,
+      "unity": 24
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_mycel_thread",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_night_essence",
+      "campo": "value",
+      "web": 130,
+      "unity": 130
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_night_essence",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_phantom_essence",
+      "campo": "value",
+      "web": 110,
+      "unity": 110
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_phantom_essence",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_rot_gland",
+      "campo": "value",
+      "web": 18,
+      "unity": 18
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_rot_gland",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_shade_ash",
+      "campo": "value",
+      "web": 50,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_shade_ash",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_silver_ore",
+      "campo": "value",
+      "web": 30,
+      "unity": 30
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_silver_ore",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_sinew",
+      "campo": "value",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_sinew",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_spark_dust",
+      "campo": "value",
+      "web": 40,
+      "unity": 40
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_spark_dust",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_spores",
+      "campo": "value",
+      "web": 12,
+      "unity": 12
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_spores",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_stabilized_blackstone",
+      "campo": "value",
+      "web": 200,
+      "unity": 200
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_stabilized_blackstone",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_star_iron",
+      "campo": "value",
+      "web": 120,
+      "unity": 120
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_star_iron",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_stone",
+      "campo": "value",
+      "web": 0,
+      "unity": 2
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_stone",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_turret_core",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_turret_core",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_void_ichor",
+      "campo": "value",
+      "web": 160,
+      "unity": 160
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_void_ichor",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_warden_core",
+      "campo": "value",
+      "web": 120,
+      "unity": 120
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_warden_core",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_water",
+      "campo": "value",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_water",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_white_pelt",
+      "campo": "value",
+      "web": 28,
+      "unity": 28
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_white_pelt",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_wood",
+      "campo": "value",
+      "web": 0,
+      "unity": 3
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_wood",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_wyrmling_scale",
+      "campo": "value",
+      "web": 140,
+      "unity": 140
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_wyrmling_scale",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "ore_copper",
+      "campo": "value",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "ore_copper",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_processed_wood",
+      "campo": "value",
+      "web": 6,
+      "unity": 6
+    },
+    {
+      "grupo": "items",
+      "id": "item_processed_wood",
+      "campo": "stack",
+      "web": 999,
+      "unity": 999
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_processed_wood",
+      "campo": "value",
+      "web": 15,
+      "unity": 15
+    },
+    {
+      "grupo": "items",
+      "id": "item_material_processed_wood",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_relic_alihana",
+      "campo": "value",
+      "web": 1500,
+      "unity": 1500
+    },
+    {
+      "grupo": "items",
+      "id": "item_relic_alihana",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_relic_anya",
+      "campo": "value",
+      "web": 1500,
+      "unity": 1500
+    },
+    {
+      "grupo": "items",
+      "id": "item_relic_anya",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_relic_kaand",
+      "campo": "value",
+      "web": 1500,
+      "unity": 1500
+    },
+    {
+      "grupo": "items",
+      "id": "item_relic_kaand",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_relic_kanthor",
+      "campo": "value",
+      "web": 1500,
+      "unity": 1500
+    },
+    {
+      "grupo": "items",
+      "id": "item_relic_kanthor",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_alihana_tear",
+      "campo": "value",
+      "web": 25,
+      "unity": 25
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_alihana_tear",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_brigandini_grape",
+      "campo": "value",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_brigandini_grape",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_carrot",
+      "campo": "value",
+      "web": 6,
+      "unity": 6
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_carrot",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_crystal_berry",
+      "campo": "value",
+      "web": 18,
+      "unity": 18
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_crystal_berry",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_moonbean",
+      "campo": "value",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_moonbean",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_senya_pepper",
+      "campo": "value",
+      "web": 22,
+      "unity": 22
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_senya_pepper",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_shadowroot",
+      "campo": "value",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_shadowroot",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_starroot",
+      "campo": "value",
+      "web": 15,
+      "unity": 15
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_starroot",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_sunpepper",
+      "campo": "value",
+      "web": 12,
+      "unity": 12
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_sunpepper",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_thandra_wheat",
+      "campo": "value",
+      "web": 14,
+      "unity": 14
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_thandra_wheat",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_vale_pumpkin",
+      "campo": "value",
+      "web": 16,
+      "unity": 16
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_vale_pumpkin",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_wheat",
+      "campo": "value",
+      "web": 5,
+      "unity": 5
+    },
+    {
+      "grupo": "items",
+      "id": "item_seed_wheat",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_bromecian_kite",
+      "campo": "value",
+      "web": 700,
+      "unity": 700
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_bromecian_kite",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_buckler",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_buckler",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_round_iron",
+      "campo": "value",
+      "web": 200,
+      "unity": 200
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_round_iron",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_tower_steel",
+      "campo": "value",
+      "web": 450,
+      "unity": 450
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_tower_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_armor_leather",
+      "campo": "value",
+      "web": 35,
+      "unity": 35
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_armor_leather",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_tool_hoe_basic",
+      "campo": "value",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_tool_hoe_basic",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_weapon_sword_iron",
+      "campo": "value",
+      "web": 50,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_weapon_sword_iron",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_tool_watering_can_basic",
+      "campo": "value",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_tool_watering_can_basic",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_spell_fireball_test",
+      "campo": "value",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "item_spell_fireball_test",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_bucket",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_bucket",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_lantern",
+      "campo": "value",
+      "web": 120,
+      "unity": 120
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_lantern",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_pickaxe_iron",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_pickaxe_iron",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_pickaxe_steel",
+      "campo": "value",
+      "web": 220,
+      "unity": 220
+    },
+    {
+      "grupo": "items",
+      "id": "item_tool_pickaxe_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_unidentified_trinket",
+      "campo": "value",
+      "web": 120,
+      "unity": 120
+    },
+    {
+      "grupo": "items",
+      "id": "item_unidentified_trinket",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_blackstone",
+      "campo": "value",
+      "web": 1240,
+      "unity": 1240
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_blackstone",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_iron",
+      "campo": "value",
+      "web": 130,
+      "unity": 130
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_iron",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_steel",
+      "campo": "value",
+      "web": 320,
+      "unity": 320
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_basic",
+      "campo": "value",
+      "web": 35,
+      "unity": 35
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_basic",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_meteoric",
+      "campo": "value",
+      "web": 1280,
+      "unity": 1280
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_meteoric",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_steel",
+      "campo": "value",
+      "web": 330,
+      "unity": 330
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_wood",
+      "campo": "value",
+      "web": 110,
+      "unity": 110
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_wood",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_copper",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_copper",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_mithril",
+      "campo": "value",
+      "web": 560,
+      "unity": 560
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_mithril",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_steel",
+      "campo": "value",
+      "web": 260,
+      "unity": 260
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_bromecian",
+      "campo": "value",
+      "web": 760,
+      "unity": 760
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_bromecian",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_iron",
+      "campo": "value",
+      "web": 140,
+      "unity": 140
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_iron",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_steel",
+      "campo": "value",
+      "web": 340,
+      "unity": 340
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_bromecian",
+      "campo": "value",
+      "web": 720,
+      "unity": 720
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_bromecian",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_iron",
+      "campo": "value",
+      "web": 125,
+      "unity": 125
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_iron",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_steel",
+      "campo": "value",
+      "web": 310,
+      "unity": 310
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_wood",
+      "campo": "value",
+      "web": 35,
+      "unity": 35
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_wood",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_apprentice",
+      "campo": "value",
+      "web": 150,
+      "unity": 150
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_apprentice",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_meteoric",
+      "campo": "value",
+      "web": 1350,
+      "unity": 1350
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_meteoric",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_oak",
+      "campo": "value",
+      "web": 360,
+      "unity": 360
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_oak",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_blackstone",
+      "campo": "value",
+      "web": 1200,
+      "unity": 1200
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_blackstone",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_iron",
+      "campo": "value",
+      "web": 120,
+      "unity": 120
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_iron",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_meteoric",
+      "campo": "value",
+      "web": 1300,
+      "unity": 1300
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_meteoric",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_mithril",
+      "campo": "value",
+      "web": 640,
+      "unity": 640
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_mithril",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_silver",
+      "campo": "value",
+      "web": 420,
+      "unity": 420
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_silver",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_steel",
+      "campo": "value",
+      "web": 300,
+      "unity": 300
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_steel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_tool_shovel",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_tool_shovel",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_wand_fire",
+      "campo": "value",
+      "web": 280,
+      "unity": 280
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_wand_fire",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_wand_frost",
+      "campo": "value",
+      "web": 280,
+      "unity": 280
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_wand_frost",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_wand_simple",
+      "campo": "value",
+      "web": 150,
+      "unity": 150
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_wand_simple",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_wood",
+      "campo": "value",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_wood",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_heavy_blackstone_living_forge_q1",
+      "campo": "value",
+      "web": 1400,
+      "unity": 1400
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_heavy_blackstone_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_heavy_blackstone_living_forge_q2",
+      "campo": "value",
+      "web": 1400,
+      "unity": 1400
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_heavy_blackstone_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_mithril_living_forge_q1",
+      "campo": "value",
+      "web": 700,
+      "unity": 700
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_mithril_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_mithril_living_forge_q2",
+      "campo": "value",
+      "web": 700,
+      "unity": 700
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_light_mithril_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_bromecian_living_forge_q1",
+      "campo": "value",
+      "web": 820,
+      "unity": 820
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_bromecian_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_bromecian_living_forge_q2",
+      "campo": "value",
+      "web": 820,
+      "unity": 820
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_medium_bromecian_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_robe_meteoric_living_forge_q1",
+      "campo": "value",
+      "web": 1320,
+      "unity": 1320
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_robe_meteoric_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_robe_meteoric_living_forge_q2",
+      "campo": "value",
+      "web": 1320,
+      "unity": 1320
+    },
+    {
+      "grupo": "items",
+      "id": "item_armor_robe_meteoric_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread_living_forge_potency",
+      "campo": "value",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread_living_forge_potency",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread_living_forge_q1",
+      "campo": "value",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread_living_forge_q1",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread_living_forge_q2",
+      "campo": "value",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread_living_forge_q2",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread_living_forge_q2_potency",
+      "campo": "value",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "item_consumable_food_bread_living_forge_q2_potency",
+      "campo": "stack",
+      "web": 99,
+      "unity": 99
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_bromecian_kite_living_forge_q1",
+      "campo": "value",
+      "web": 700,
+      "unity": 700
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_bromecian_kite_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_bromecian_kite_living_forge_q2",
+      "campo": "value",
+      "web": 700,
+      "unity": 700
+    },
+    {
+      "grupo": "items",
+      "id": "item_shield_bromecian_kite_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_weapon_sword_iron_living_forge_q1",
+      "campo": "value",
+      "web": 50,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_weapon_sword_iron_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_weapon_sword_iron_living_forge_q2",
+      "campo": "value",
+      "web": 50,
+      "unity": 50
+    },
+    {
+      "grupo": "items",
+      "id": "item_shop_weapon_sword_iron_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_blackstone_living_forge_q1",
+      "campo": "value",
+      "web": 1240,
+      "unity": 1240
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_blackstone_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_blackstone_living_forge_q2",
+      "campo": "value",
+      "web": 1240,
+      "unity": 1240
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_axe_blackstone_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_meteoric_living_forge_q1",
+      "campo": "value",
+      "web": 1280,
+      "unity": 1280
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_meteoric_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_meteoric_living_forge_q2",
+      "campo": "value",
+      "web": 1280,
+      "unity": 1280
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_bow_meteoric_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_mithril_living_forge_q1",
+      "campo": "value",
+      "web": 560,
+      "unity": 560
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_mithril_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_mithril_living_forge_q2",
+      "campo": "value",
+      "web": 560,
+      "unity": 560
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_dagger_mithril_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_bromecian_living_forge_q1",
+      "campo": "value",
+      "web": 760,
+      "unity": 760
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_bromecian_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_bromecian_living_forge_q2",
+      "campo": "value",
+      "web": 760,
+      "unity": 760
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_hammer_bromecian_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_bromecian_living_forge_q1",
+      "campo": "value",
+      "web": 720,
+      "unity": 720
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_bromecian_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_bromecian_living_forge_q2",
+      "campo": "value",
+      "web": 720,
+      "unity": 720
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_spear_bromecian_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_meteoric_living_forge_q1",
+      "campo": "value",
+      "web": 1350,
+      "unity": 1350
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_meteoric_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_meteoric_living_forge_q2",
+      "campo": "value",
+      "web": 1350,
+      "unity": 1350
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_staff_meteoric_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_blackstone_living_forge_q1",
+      "campo": "value",
+      "web": 1200,
+      "unity": 1200
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_blackstone_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_blackstone_living_forge_q2",
+      "campo": "value",
+      "web": 1200,
+      "unity": 1200
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_blackstone_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_meteoric_living_forge_q1",
+      "campo": "value",
+      "web": 1300,
+      "unity": 1300
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_meteoric_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_meteoric_living_forge_q2",
+      "campo": "value",
+      "web": 1300,
+      "unity": 1300
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_meteoric_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_mithril_living_forge_q1",
+      "campo": "value",
+      "web": 640,
+      "unity": 640
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_mithril_living_forge_q1",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_mithril_living_forge_q2",
+      "campo": "value",
+      "web": 640,
+      "unity": 640
+    },
+    {
+      "grupo": "items",
+      "id": "item_weapon_sword_mithril_living_forge_q2",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_cast_heal_minor",
+      "campo": "value",
+      "web": 40,
+      "unity": 40
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_cast_heal_minor",
+      "campo": "stack",
+      "web": 20,
+      "unity": 20
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_arcane_projectile",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_arcane_projectile",
+      "campo": "stack",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_fire_spark",
+      "campo": "value",
+      "web": 60,
+      "unity": 60
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_fire_spark",
+      "campo": "stack",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_spell_arcane_barrier",
+      "campo": "value",
+      "web": 100,
+      "unity": 100
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_spell_arcane_barrier",
+      "campo": "stack",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_spell_flame_cone",
+      "campo": "value",
+      "web": 130,
+      "unity": 130
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_spell_flame_cone",
+      "campo": "stack",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_spell_ice_nova",
+      "campo": "value",
+      "web": 120,
+      "unity": 120
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_spell_ice_nova",
+      "campo": "stack",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_spell_minor_heal",
+      "campo": "value",
+      "web": 80,
+      "unity": 80
+    },
+    {
+      "grupo": "items",
+      "id": "scroll_learn_spell_minor_heal",
+      "campo": "stack",
+      "web": 10,
+      "unity": 10
+    },
+    {
+      "grupo": "items",
+      "id": "tome_ice_studies",
+      "campo": "value",
+      "web": 120,
+      "unity": 120
+    },
+    {
+      "grupo": "items",
+      "id": "tome_ice_studies",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "items",
+      "id": "wand_spark",
+      "campo": "value",
+      "web": 90,
+      "unity": 90
+    },
+    {
+      "grupo": "items",
+      "id": "wand_spark",
+      "campo": "stack",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_arcane_robe",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_arcane_robe",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_fire",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_fire",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_frost",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_frost",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_physical",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_physical",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_shock",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_shock",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_toxic",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bomb_toxic",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bread",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_bread",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_carrot_stew",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_carrot_stew",
+      "campo": "tier",
+      "web": 2,
+      "unity": 2
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_cloth_from_fiber",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_cloth_from_fiber",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_cloth_from_wool",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_cloth_from_wool",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_crystal_jam",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_crystal_jam",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_egg_breakfast",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_egg_breakfast",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_festival_cake",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_festival_cake",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_blackstone_axe",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_blackstone_axe",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_blackstone_heavy_armor",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_blackstone_heavy_armor",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_blackstone_sword",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_blackstone_sword",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_bromecian_hammer",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_bromecian_hammer",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_bromecian_kite_shield",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_bromecian_kite_shield",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_bromecian_medium_armor",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_bromecian_medium_armor",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_bromecian_spear",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_bromecian_spear",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_meteoric_bow",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_meteoric_bow",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_meteoric_robe",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_meteoric_robe",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_meteoric_staff",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_meteoric_staff",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_meteoric_sword",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_meteoric_sword",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_mithril_dagger",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_mithril_dagger",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_mithril_light_armor",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_mithril_light_armor",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_mithril_sword",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_forge_mithril_sword",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_goat_cheese",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_goat_cheese",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_grape_juice",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_grape_juice",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_grilled_fish",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_grilled_fish",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_hearty_omelette",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_hearty_omelette",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_irrigator_charges",
+      "campo": "qty",
+      "web": 2,
+      "unity": 2
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_irrigator_charges",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_leather_armor",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_leather_armor",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_leather_from_hide",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_leather_from_hide",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_miners_ration",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_miners_ration",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_mirrorfin_sashimi",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_mirrorfin_sashimi",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_moonbean_soup",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_moonbean_soup",
+      "campo": "tier",
+      "web": 3,
+      "unity": 3
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_oil_fire",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_oil_fire",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_oil_frost",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_oil_frost",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_oil_poison",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_oil_poison",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_oil_shock",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_oil_shock",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_pepper_feast",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_pepper_feast",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_antidote",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_antidote",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_fire_resist",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_fire_resist",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_hp_medium",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_hp_medium",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_hp_small",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_hp_small",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_ice_resist",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_ice_resist",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_mp_medium",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_mp_medium",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_mp_small",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_mp_small",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_stamina_draught",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_potion_stamina_draught",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_processed_wood",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_processed_wood",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_pumpkin_soup",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_pumpkin_soup",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_shadow_salad",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_shadow_salad",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_spicy_sunpepper",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_spicy_sunpepper",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_starroot_pie",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_starroot_pie",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_tear_tonic",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_tear_tonic",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_thandra_loaf",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_thandra_loaf",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_vale_wine",
+      "campo": "qty",
+      "web": 1,
+      "unity": 1
+    },
+    {
+      "grupo": "recipes",
+      "id": "recipe_vale_wine",
+      "campo": "tier",
+      "web": 1,
+      "unity": 1
+    }
+  ]
+}

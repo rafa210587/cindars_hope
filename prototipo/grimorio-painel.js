@@ -82,7 +82,7 @@ function liveControls(){
  $('kind').textContent+=' · Patente '+current+'/'+max;
  if(!v.reason)$('buy').textContent=(current?'Melhorar':'Aprender')+' · 1 ponto  ('+live.balance+' → '+(live.balance-1)+')';
  else if(v.reason==='Invista mais pontos nesta árvore.'){
-   const missing=gates[tier(n)]-sum(points[t]);
+   const missing=gates[tier(n)]-investment(t);
    $('buy').textContent='Invista mais '+missing+(missing===1?' ponto':' pontos')+' nesta árvore';
  }else if(v.reason==='Pré-requisito pendente.'){
    const required=extra(n)&&!points[t][extra(n)]?[extra(n)]:needs[n];
@@ -103,7 +103,8 @@ $('specBox').open=innerWidth>1150;
 const ranks=()=>trees.map(t=>Array(t.nodes.length+1).fill(0)),sum=row=>row.reduce((a,b)=>a+b,0);
 let t=trees.findIndex(tree=>tree.ids.includes('M24')),n=trees[t].ids.indexOf('M24')+1,points=ranks(),past=[];
 let rows,gates,needs;
-const total=()=>points.reduce((a,p)=>a+sum(p),0),node=i=>trees[t].nodes[i-1],currentSkill=()=>node(n),
+const investment=i=>live?.investments?.[i]??sum(points[i]);
+const total=()=>points.reduce((a,p,i)=>a+investment(i),0),node=i=>trees[t].nodes[i-1],currentSkill=()=>node(n),
  tier=i=>rows.findIndex(r=>r.includes(i)),label=i=>node(i).label;
 const extra=i=>{
  const id=node(i).id,base=id[0];
@@ -274,7 +275,7 @@ function pathBox(kind,key){
  const selected=(live?live.choices[kind][key]:local[key])||'none',active=list.find(v=>v.id===selected);
  const lock=id=>live?.locks[kind][key]?.[id];
  const summary=box.querySelector('summary'),panel=box.querySelector('.pathList'),foot=box.querySelector('.pathFooter');
- const spent=sum(points[t]),title=document.createElement('span');
+ const spent=investment(t),title=document.createElement('span');
  const eligible=spec?spent>=15:points[t][n]===3;
  title.textContent=active?.name||(!live?'Comparar':eligible?'Escolher':spec?spent+'/15 pontos':'Requer III');
  summary.replaceChildren((spec?'✦ Especialização':'✧ Evolução III')+' · ',title);
@@ -324,9 +325,9 @@ function render(){
  document.body.style.setProperty('--a',tree.color);
  navigation();
  $('readout').textContent='Simulação · '+spent+' / 50 pontos';
- $('meter').innerHTML=trees.map((o,i)=>'<div style="width:'+sum(points[i])*2+'%;background:'+o.color+'"></div>').join('');
+ $('meter').innerHTML=trees.map((o,i)=>'<div style="width:'+investment(i)*2+'%;background:'+o.color+'"></div>').join('');
  $('title').textContent=tree.title;$('desc').textContent=tree.desc;
- $('spent').textContent=r.filter(Boolean).length+' / '+tree.nodes.length+' aprendidas · '+sum(r)+' pontos';
+ $('spent').textContent=r.filter(Boolean).length+' / '+tree.nodes.length+' aprendidas · '+investment(t)+' pontos';
  $('undo').disabled=!past.length;
  graph();
  $('kind').textContent=currentSkill().id+'  ·  '+(a.fx?'Ativa':'Passiva')+'  ·  Camada '+(tier(n)+1);

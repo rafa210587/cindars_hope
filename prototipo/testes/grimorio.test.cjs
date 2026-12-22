@@ -97,8 +97,7 @@ test('efeitos agendados não atravessam a saída da caverna',()=>{
 });
 test('30 companheiros escolhem técnicas aprendidas adequadas e abrem janela de dupla',()=>{
  for(const [key,kit] of g.kits){
-   const {s,p,e}=setup();s.village.party=[key];s.village.companionXp={[key]:35000};
-   e.postureStun=100;
+   const {s,p,e}=setup.stationary();s.village.party=[key];s.village.companionXp={[key]:35000};
    const techniques=new Set();
    for(let i=0;i<420;i++){
      av.tick(s,.1);
@@ -228,7 +227,7 @@ test('reação da passiva é automática e o aviso não consome outro atalho',()
 });
 test('30 aberturas reais e respostas do herói em cada patente causam impacto com sinergia',()=>{
  for(const [key,kit] of g.kits)for(let r=1;r<=g.catalog[kit.finish].maxRank;r++){
-   const {s,p,e,d}=setup(kit.finish,r);e.postureStun=100;
+   const {s,p,e,d}=setup.stationary(kit.finish,r);
    s.village.party=[key];s.village.companionXp={[key]:35000};
    for(let j=0;j<420&&p.grimPair?.id!==kit.start;j++)av.tick(s,.1);
    assert.equal(p.grimPair?.id,kit.start,key);

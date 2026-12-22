@@ -426,7 +426,7 @@
         if(!stands.has(id))stands.set(id,BancasVaalara.build(p));
         actor.bancaModular=true;
         actor.draw=g=>paint(g,t,b=>{
-          for(const stand of stands.get(id))stand.draw(b,allParts);
+          for(const stand of stands.get(id))stand.draw(b,allParts,s);
           if(id==='banca-azul')ModulosCenario.barrel(b,305,393,9);
           if(id==='banca-vermelha'){
             b.shade(274,440,19,5);b.wood(266,431,14,11);

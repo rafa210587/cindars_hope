@@ -17,8 +17,9 @@ module.exports=function conclusao(s,fim){
   const guardioes=['boss_vel_karaum','boss_cindrathel','boss_archivist_of_silence'];
   for(const k of guardioes)assert.ok(a.kills[k]>0,'Guardião pendente '+k);
   for(const q of story)assert.ok(v.quests[q.id]?.done,'Missão pendente '+q.name);
-  const servos=v.quests.mq_act3_02_thrall_mercy.freed;
-  assert.ok(servos>=3,'Missão de misericórdia incompleta');
+  const setor=v.quests.mq_act3_02_thrall_mercy,servos=setor.freed||0;
+  assert.ok(setor.crossed&&v.continuity?.helpers===servos,'Travessia ou contrapeso ausente');
+  assert.ok(v.continuity.voices&&v.continuity.hope,'Chamado incompleto');
   assert.ok(v.friend.npc_dagna>0&&v.friend.npc_corvus>0,'Afinidades ausentes');
   return {andares:visitados.size,guardioes,servos,veredito:v.quests.mq_act3_03_the_quiet_priest.verdict,
     entregas:story.map(q=>({nome:q.name,dia:v.quests[q.id].finishedDay}))};

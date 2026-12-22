@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dornécia · 30 interiores</title><link rel="icon" href="../../referencias/icone.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191725;color:#fff5dd;font:16px system-ui}main{max-width:1600px;width:96%;margin:20px auto}h1{font:700 clamp(23px,4vw,36px) Georgia;margin:12px 0}small,a{color:#edc987}nav,header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}select,button{color:inherit;background:#332a41;border:1px solid #786180;border-radius:6px;font:inherit;padding:10px;min-height:45px}button{min-width:45px;cursor:pointer}select{flex:1;max-width:420px;min-width:125px}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}figure{margin:15px 0 0}figcaption{font:22px Georgia;margin-bottom:10px}img{width:100%;border:1px solid #605568;display:block}p{line-height:1.4;color:#cabed7}a{display:inline-block;padding:6px 0}nav a{margin-left:14px} @media(max-width:860px){section{grid-template-columns:1fr}nav a{margin-left:0}main{margin:12px auto}}
+</style><main><header><small>VAALARA &nbsp; / &nbsp; DORNÉCIA</small><a href="../../propostas-13.html">Propostas de interface</a></header>
+<h1></h1><nav><button aria-label="Anterior">‹</button><select aria-label="Construção"></select><button aria-label="Próximo">›</button><small></small></nav>
+<section><figure><figcaption>Antes</figcaption><a><img alt="Interior anterior"></a></figure><figure><figcaption>Depois</figcaption><a><img alt="Interior atual"></a></figure></section>
+<p>Toque em uma captura para ver em tamanho original. Na cidade, o ponto de partida é a soleira. Na fazenda, as duas versões usam a mesma posição dentro de cada construção.</p>
+<nav><a href="FisheryChuva.webp">Sael atendendo na chuva</a><a href="dialogo-412.webp">Conversa com Renko</a><a href="criaturas.gif">Criaturas em movimento</a><a href="bestiario.html">Bestiário em oito direções</a></nav></main>
+<script src="locais.js"></script><script>
+const select=document.querySelector('select'),[prev,next]=document.querySelectorAll('button');
+locais.forEach(([name],i)=>select.add(new Option((i<24?'Cidade':'Fazenda')+' · '+name,i)));
+function update(i){
+ i=(i+locais.length)%locais.length;select.value=i;const data=locais[i];
+ document.querySelector('h1').textContent=data[0];document.querySelector('nav small').textContent=(i+1)+' / '+locais.length;
+ document.querySelectorAll('figure a').forEach((a,j)=>{a.href=data[j+1];a.firstChild.src=data[j+1]});
+}
+prev.onclick=()=>update(+select.value-1);next.onclick=()=>update(+select.value+1);select.onchange=()=>update(+select.value);
+update(locais.findIndex(([name])=>name==='Peixaria'));
+</script></html>

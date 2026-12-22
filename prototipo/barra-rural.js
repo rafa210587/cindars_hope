@@ -17,6 +17,11 @@
     const toggle=root.firstChild,box=root.lastChild,row=box.firstChild,
       label=box.querySelector('strong'),hint=box.querySelector('span'),select=box.querySelector('select');
     GestosRurais.icon(toggle.firstChild.getContext('2d'),'hoe');
+    const seeds=document.createElement('div');
+    seeds.className='seed-packets';seeds.hidden=true;
+    seeds.setAttribute('role','group');seeds.setAttribute('aria-label','Sementes');
+    label.after(seeds);
+    let seed='';
     let tool='hoe',pointed=null,current=null,anim=null,options='',prev='',player=null,cacheKey='';
     const size=root.querySelector('.rural-size'),gauge=root.querySelector('.rural-charge'),
       meter=gauge.querySelector('meter'),caption=gauge.querySelector('small');
@@ -73,6 +78,26 @@
       if(key===options)return;
       options=key;
       const last=select.value;
+      if(tool==='seed'){
+        if(!ids.includes(seed))seed=ids[0]||'';
+        seeds.hidden=false;
+        seeds.replaceChildren(...ids.map(id=>{
+          const b=document.createElement('button');
+          b.type='button';b.dataset.seed=id;
+          b.setAttribute('aria-pressed',String(seed===id));
+          const name=Aldeia.label(id);
+          b.setAttribute('aria-label',name+' ×'+s.bag[id]);
+          if(api.bagIcon)b.append(api.bagIcon(id));
+          b.append(name.replace(/^Semente de /i,'')+' ×'+s.bag[id]);
+          b.onclick=()=>{
+            seed=id;cacheKey='';current=null;
+            for(const other of seeds.children)other.setAttribute('aria-pressed',String(other===b));
+            canvas.focus({preventScroll:true});
+          };
+          return b;
+        }));
+        cacheKey='';return;
+      }
       select.replaceChildren(...ids.map(id=>new Option(Aldeia.label(id)+' ×'+s.bag[id],id)));
       if(ids.includes(last))select.value=last;
       select.hidden=!ids.length;
@@ -83,7 +108,7 @@
       sizeOptions(api.state());
       label.textContent=TerrenoLivre.tools[tool];
       for(const b of row.children)b.setAttribute('aria-pressed',String(b.dataset.tool===tool));
-      select.hidden=true;
+      select.hidden=seeds.hidden=true;
       if(tool==='seed'||tool==='fert'||tool==='sapling'){options='';inputs(api.state());}
       canvas.focus({preventScroll:true});
     }
@@ -127,7 +152,7 @@
     function inspect(s,dir,force=false){
       const dx=dir.includes('left')?-1:dir.includes('right')?1:0,dy=dir.includes('up')?-1:dir.includes('down')?1:0;
       const {x,y}=held||pointed||{x:s.x*1500+dx*28,y:s.y*1000+dy*23};
-      const item=select.hidden?'':select.value;
+      const item=tool==='seed'?seed:select.hidden?'':select.value;
       const level=shape(s);
       const stamp=[tool,item,Math.round(x),Math.round(y),s.day,s.village.water,s.energy|0,s.gold,level].join('/');
       if(!force&&stamp===cacheKey&&current)return current;

@@ -24,10 +24,10 @@
     const target=typeof p?.area==='string'?p.area:p?.npc?'npc:'+p.npc:undefined;
     return p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{page,x:p.x,y:p.y,label:p.label,kind,target}:null;
   }
-  function tracked(s,spots){
-    const id=s.village?.trackedQuest;
+  function tracked(s,spots,selected){
+    const id=selected||s.village?.trackedQuest;
     const entry=id&&Aldeia.journal(s,id)[0];
-    if(!entry?.tracked)return null;
+    if(!entry||entry.state!=='active')return null;
     const step=entry.objectives.find(o=>o.current<o.goal);
     const area=local(s);
     let region=null;
@@ -99,10 +99,10 @@
     const p=s.mapDestination;
     return typeof p?.page==='string'&&[p.x,p.y].every(n=>Number.isFinite(n)&&n>=0&&n<=1)?p:null;
   }
-  function show(body,s,page,spots,changePage,persist,walk){
+  function show(body,s,page,spots,changePage,persist,walk,selected){
     const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;};
     const btn=(label,fn)=>{const b=el('button','',label);b.type='button';b.onclick=fn;return b;};
-    const current=local(s),quest=tracked(s,spots);
+    const current=local(s),quest=tracked(s,spots,selected);
     const book=el('section','atlas-book'),chart=el('section','atlas-chart'),rail=el('aside','atlas-key');
     const head=el('header','atlas-head'),region=el('h3','',name(page)),tabs=el('nav','atlas-tabs');
     tabs.setAttribute('aria-label',tr('Regiões do mapa','Map regions'));
@@ -134,10 +134,11 @@
     }
     const player=card('player',tr('Você está aqui','You are here'));
     player.append(el('strong','',name(current)+' · '+cell(s.x,s.y)));
-    const job=card('objective',tr('Missão acompanhada','Tracked quest'));job.id='atlas-objective';
+    const job=card('objective',selected&&!quest?.entry.tracked?tr('Missão selecionada','Selected quest'):tr('Missão acompanhada','Tracked quest'));job.id='atlas-objective';
     if(quest){
       job.append(el('strong','',t(quest.entry.name)));
-      job.append(el('p','',quest.step?t(quest.step.name)+' · '+quest.step.current+'/'+quest.step.goal:tr('Pronta para entregar','Ready to turn in')));
+      const step=quest.step;
+      job.append(el('p','',step?t(step.name)+(step.goal>1?' · '+step.current+'/'+step.goal:''):tr('Pronta para entregar','Ready to turn in')));
       if(quest.pin){
         const type={area:tr('Área de busca','Search area'),route:tr('Acesso','Route'),entrance:tr('Entrada','Entrance'),exact:tr('Local','Location')}[quest.pin.kind];
         job.append(el('p','atlas-hint',type+' · '+t(quest.pin.label||name(quest.pin.page))));

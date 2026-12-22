@@ -33,11 +33,12 @@ module.exports=function tovinCampaign(trace){
   else if(id==='npc_yael'&&s.hour>=5&&s.hour<20||id!=='npc_yael'&&(s.hour<9||s.hour>=17))await normal();
   else if(s.panel==='residents'&&a.chosen===id&&opts.includes('Conversar com '+target)){
    let op;
-   if(q&&(i===0&&a.form||i===1&&q.n>=1||i===2&&q.n>=5))op='Concluir pedido '+(i+1)+'/3';
+   const choices=['Pedir que ele compare com outros lacres','Aceitar o testemunho de Tovin','Riscar as linhas com Tovin'];
+   if(q&&(i===0&&a.form||i===1&&q.n>=1||i===2&&q.n>=5))op=choices[i];
    else if(!q&&(i===0||a.friend>=30))op='Pedido pessoal '+(i+1)+'/3 · '+target;
    else if(id!=='npc_tovin'||!a.talk||q&&i===2)op='Conversar com '+target;
    else if(!a.gift)op=opts.find(n=>/^Presentear · (Minério|Pão|Peixe comum|Fibra)/.test(n))||opts.find(n=>n.startsWith('Presentear · '));
-   if(op&&opts.includes(op)){await use(op);if(op.startsWith('Pedido pessoal')||op.startsWith('Concluir pedido')||i===2&&op.startsWith('Conversar')){await close();lastWalk=-1e6;}}
+   if(op&&opts.includes(op)){await use(op);if(op.startsWith('Pedido pessoal')||op===choices[i]||i===2&&op.startsWith('Conversar')){await close();lastWalk=-1e6;}}
   }else if(s.panel==='residents'&&opts.some(n=>n.startsWith('Conversar com '))){await close();lastWalk=-1e6;await nav('Moradores');}
   else if(s.panel==='residents'&&opts.includes(target)){await label(target);lastWalk=performance.now();}
   else if(!s.panel&&s.scene==='town'&&await evaluate("(()=>{const b=document.querySelector('#interact');return !!b&&!b.hidden&&/Entrar ·/.test(b.textContent||'')})()")&&(performance.now()-lastWalk<60000||id==='npc_renko'&&await evaluate("/Armazém de Renko/.test(document.querySelector('#interact')?.textContent||'')"))){await press('e','KeyE');explicit=true;lastWalk=performance.now();}

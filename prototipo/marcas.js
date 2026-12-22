@@ -101,7 +101,7 @@
         row('memory:interpreted','Interpretar o Arco da Memória','Vaelrion relaciona os indícios de Cindar e Elyndor.');
       }
       if((a.chapter||1)>=3&&m.samples.living&&!m.memories.includes('blackstone')){
-        row('memory:blackstone','Investigar a Pedra Negra','Sethra e o culto usam a pedra para drenar a Água Viva.');
+        row('memory:blackstone','Investigar a Pedra Negra','Compare as remessas de pedra com os turnos da Fonte.');
       }
     }
     return out;
@@ -121,7 +121,9 @@
       if(d.god==='Anya')return 'As Três Águas guardam a memória de Anya. Você permanece um instante em silêncio.';
       const previous=m.prayers[key];
       m.prayers[key]={day:s.day,activeDay:s.day+future(d),previousActiveDay:previous?.activeDay??0};
-      if(d.god==='Alihana'&&!m.memories.includes('dream'))m.memories.push('dream');
+      if(d.god==='Alihana'&&!m.memories.includes('dream')){
+        m.memories.push('dream');m.dreamPending=true;
+      }
       return d.name+' · '+d.label+' +'+Math.round(d.value*100)+'%.';
     }
     const matches=threatActions(s,s.scene==='cave'?'mine':'shrine').find(r=>r.id===id);
@@ -142,7 +144,7 @@
         if(modifier(s,d.effect)>0)out.push(d.name+' · '+d.label+' +'+Math.round(100*d.value)+'% hoje.');
         else if(m.prayers[d.id]?.activeDay===s.day+1)out.push(d.name+' · a oferenda fará efeito amanhã.');
       }
-      if(m.memories.includes('dream'))out.push('Sonho de Alihana · ao acordar, você se lembra de sementes entre as raízes do bosque.');
+      if(!m.dreamPending&&m.memories.includes('dream'))out.push('Sonho de Alihana · ao acordar, você se lembra de sementes entre as raízes do bosque.');
     }
     if(area==='shrine')for(const d of exposures)if(m.samples[d.id]){
       out.push(d.label+' · andar '+m.samples[d.id].floor+' · '+({purified:'purificada',contained:'contida',protect:'protegida',seal:'selada',use:'usada'}[m.samples[d.id].result]||'em investigação'));

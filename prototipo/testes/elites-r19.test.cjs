@@ -11,7 +11,7 @@ function arena(type=orc,affix=null){
   const s=E.novo(),a=s.adv;
   Object.assign(s,{scene:'cave',x:.4,y:.45,hp:100,energy:100,mana:100});
   Object.assign(a,{floor:80,run:1,world:41,clock:3,grace:0,barrier:0,heading:'right',worn:{},conflict:null});
-  const e={id:'1-80-e3',type,level:80,x:s.x+36/3072,y:s.y,hp:1000,maxHp:1000,phase:1,next:0};
+  const e={id:'1-80-e3',type,level:80,x:s.x+36/require('../piso-caverna').width,y:s.y,hp:1000,maxHp:1000,phase:1,next:0};
   if(affix)e.eliteAffix=affix;
   a.visited[runKey]={depth:80,enemies:[e],nodes:[],sites:[],trap:false,terrain:{formations:[],mine:{rows:Array(64).fill('.'.repeat(96)),cell:16,encounter:{}}}};
   a.target=e.id;
@@ -38,12 +38,12 @@ test('elites das vagas usam hash canônico, um afixo e +25% PV, apenas na primei
       for(let i=0;i<input.length;i++)hash=Math.imul(hash^input.charCodeAt(i),16777619);
       hash=hash===-2147483648?0:hash>>>0;
       const entry=D.enemies[e.type],common=12+Math.sqrt(entry.hp||60)*2;
-      const baseHp=Math.round(Math.max(common,entry.elite?entry.hp:0)+(depth-1)*(.9+.006*(depth-1)));
-      eligible++;
+      const baseHp=Math.round(Math.round(Math.max(common,entry.elite?entry.hp:0)+(depth-1)*(.9+.006*(depth-1)))*D.commonPacks.hp);
+      const scaled=hp=>Math.round(hp*require('../pressao-escolas').factors(e,depth).hp);eligible++;
       if(hash%10000<800){
         const expected=['Frenzied','Armored','Vampiric','Volatile','Warded'][Math.floor(hash/10000)%5];
-        assert.equal(e.eliteAffix,expected);assert.equal(e.maxHp,Math.round(baseHp*1.25));appeared.add(expected);rolled++;
-      }else{assert.equal(e.eliteAffix,undefined);assert.equal(e.maxHp,baseHp);}
+        assert.equal(e.eliteAffix,expected);assert.equal(e.maxHp,scaled(Math.round(baseHp*1.25)));appeared.add(expected);rolled++;
+      }else{assert.equal(e.eliteAffix,undefined);assert.equal(e.maxHp,scaled(baseHp));}
     }
   }
   assert.equal(appeared.size,5);assert.ok(rolled/eligible>.06&&rolled/eligible<.10);
@@ -67,7 +67,7 @@ test('Frenético reduz preparação e intervalo em 1,30; Vampírico recupera 25%
 
 test('Blindado tem 50% de postura adicional e defesa calculada a partir da ficha da criatura',()=>{
   const normal=arena(),armor=arena(orc,'Armored');
-  for(const q of [normal,armor]){ateImpacto(q.s,'av:light');assert.ok(q.e.hp<1000);}
+  for(const q of [normal,armor]){ateImpacto(q.s,'av:heavy');assert.ok(q.e.hp<1000);}
   assert.ok(armor.e.hp>normal.e.hp);assert.equal(armor.e.posture-normal.e.posture,60);
 });
 
@@ -90,7 +90,7 @@ test('Volátil telegrafa 0,8 s após morrer; detona uma vez, conserva o prazo no
   advance(q.s,.3);const s=reload(q.s);assert.equal(s.hp,100);
   advance(s,.475);assert.equal(s.hp,100);advance(s,.05);assert.ok(s.hp<100&&s.hp>=75);
   const remaining=s.hp;advance(s,1);assert.equal(s.hp,remaining);assert.deepEqual(A.view(s).blasts,[]);
-  q.s.x-=120/3072;advance(q.s,.55);assert.equal(q.s.hp,100);
+  q.s.x-=120/require('../piso-caverna').width;advance(q.s,.55);assert.equal(q.s.hp,100);
 });
 
 test('o flanco do assassino fixa a posição ao anunciar; golpe pelas costas silencia durante dois segundos',()=>{

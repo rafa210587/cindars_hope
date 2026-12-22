@@ -26,7 +26,7 @@
   const bagText=(pt,en)=>globalThis.Idioma?.escolher(pt,en)??pt;
   let shippingItem='';
   let journalSelection='',journalArchive=false;
-  let atlasPage='';
+  let atlasPage='',atlasQuest='';
   const lastSlot=E.lerExtra('ultimaCampanha','campanha');
   let campaign=E.campanhas.includes(lastSlot)?lastSlot:'campanha';
   const storageMode=()=>mode==='teste'?'teste':campaign;
@@ -114,6 +114,12 @@
     updateQuestTracker();
     $('place').textContent=s.adv?.festivalMatch?(s.adv.festivalMatch.escort?'Estrada da caravana':'Arena do portão'):s.scene==='cave'?Aventura.biomeName(s.adv.floor,s.adv)+' · '+s.adv.floor:s.scene==='interior'?Aldeia.homeName(s.house):AnexosFazenda.dentro(s)?.nome||currentScene();
     $('date').textContent='Dia '+((s.day-1)%28+1)+Idioma.escolher(' de ',' of ')+season[Math.floor((s.day-1)/28)%4];
+    const letter=ConvitesMoradores.active(s),calendarButton=$('date').parentElement;
+    const badge=letter&&!letter.late?(letter.r.state==='pending'?bagText('✉ Convite','✉ Invitation'):
+      letter.due?bagText('✦ Hoje ','✦ Today ')+letter.start+'h':bagText('✓ Marcado','✓ Booked')):'';
+    const occasion=badge||(Aldeia.calendar(s).festival?'✦ Festival':'');
+    if(occasion)calendarButton.dataset.invite=occasion;
+    else delete calendarButton.dataset.invite;
     const moon=$('moonHud'),lunarText=CicloLunar.hud(s);
     const alert=$('nyxAlert');
     if(alert){
@@ -228,7 +234,7 @@
     s=state; mode=kind;playing=true;nearLabel='';storageWarned=false;lastTick=performance.now();close(false);
     $('game').hidden=false;$('title').hidden=true;document.body.classList.toggle('compact',layout==='lateral');
     document.querySelector('.top').hidden=false;
-    updateHud();persist();if(s.adv?.dead)open('corpse');else if(kind==='campanha'&&Number.isInteger(s.intro)&&s.intro>=0)open('intro');else $('world').focus({preventScroll:true});
+    updateHud();persist();if(s.adv?.dead)open('corpse');else if(s.village?.fountainVisit)open('fountainVisit');else if(kind==='campanha'&&Number.isInteger(s.intro)&&s.intro>=0)open('intro');else $('world').focus({preventScroll:true});
     toast(Aventura.healingBlock(s),7500);
   }
   function travel(scene){
@@ -328,7 +334,13 @@
     const talking=/^v:(residents|visitors):(talk$|say:)/.test(id);
     const spoken=talking&&Aldeia.info(s,area)[1]===msg;
     s.tutorial=false;updateHud();persist();
-    if(spoken||msg==='Golpe no ar.'||id.startsWith('av:ending:')&&s.adv.confirm===id.slice(3))$('toast').hidden=true;
+    if(!s.adv.dead&&!s.village.fountainVisit&&/^(v:ascent:audience:|v:interior:page|v:quests:finish:|v:residents:talk|av:integrate:)/.test(id)&&Continuidade.current(s)){
+      $('toast').hidden=true;physicalStation=null;open('continuity');return;
+    }
+    if(id==='av:respawn'&&s.village.fountainVisit){
+      $('toast').hidden=true;physicalStation=null;open('fountainVisit');return;
+    }
+    if(spoken||id.startsWith('v:quests:vida:')||msg==='Golpe no ar.'||id.startsWith('av:ending:')&&s.adv.confirm===id.slice(3))$('toast').hidden=true;
     else if(!browsing){
       const combat=s.scene==='cave'&&!area&&/^av:(dodge|dash|block|charge|release|breathe|light|heavy|slot|magic)\b/.test(id);
       const warning=Aventura.healingBlock(s);
@@ -341,15 +353,17 @@
     else if(id==='v:residents:selectshop'&&s.village.activeCounter===s.village.chosen)open('market','residents');
     else if(area){
       refresh();
-      const bond=$('panelBody').querySelector('.talk-bond'),gain=(s.village?.friend?.[friendId]||0)-bondBefore;
-      if(bond&&gain&&/^v:(residents|visitors):(talk|say|gift)/.test(id)){
-        const change=node('strong',(gain>0?'+':'')+gain+bagText(' de amizade',' friendship'),'bond-gain');
+      const bond=$('panelBody').querySelector('.talk-title'),gain=(s.village?.friend?.[friendId]||0)-bondBefore;
+      if(bond&&gain&&/^v:(residents|visitors):(talk|say|gift|moment)/.test(id)){
+        const change=node('strong','♥ '+(gain>0?'+':'')+gain,'bond-gain');
+        change.setAttribute('aria-label',gain+bagText(' de amizade',' friendship'));
         change.setAttribute('role','status');bond.append(change);
       }
       if(spoken||id.startsWith('av:ending:')||id==='av:respec')$('panelBody').scrollTop=0;
     }
   }
   function close(focus=true){
+    if(area==='fountainVisit'&&s?.village?.fountainVisit){delete s.village.fountainVisit;persist();}
     MoveisVale.panel(s,'');
     if(area==='decor'||area==='move')GestaoFazenda.get(area).cancel?.(s);
     if(bagDiscard){Mochila.cancelDiscard(s);bagDiscard=null;}
@@ -384,7 +398,11 @@
     }
     if(id==='shipping')shippingItem='';
     if(id==='quests'){journalSelection=s.village.trackedQuest||'';journalArchive=false;}
-    if(id==='travel')atlasPage=AtlasVaalara.local(s);
+    if(id==='travel'){
+      atlasQuest=origin==='quests'?journalSelection:'';
+      const target=atlasQuest&&AtlasVaalara.tracked(s,world.mapSpots(),atlasQuest);
+      atlasPage=target?.pin?.page||target?.region||AtlasVaalara.local(s);
+    }
     if(!area)lastFocus=document.activeElement;
     if(origin&&origin===area){
       const field=[...$('panelBody').querySelectorAll(modalFields)].indexOf(document.activeElement);
@@ -587,7 +605,7 @@
         locks[kind][key]=Object.fromEntries([...list,{id:'none'}].map(({id})=>[id,Grimorio.choiceBlock(s,kind,key,id)]));
       }
     }
-    bookFrame.contentWindow.postMessage({bookState:{choices,locks,points:Grimorio.points(a),balance:a.points,level:s.level,party:s.village?.party?.[0],allyMode:a.allyMode,allyReason:a.allyReason,echoes:a.rites?.echoes?.hero,skills,slots,levels,report}},'*');
+    bookFrame.contentWindow.postMessage({bookState:{choices,locks,points:Grimorio.points(a),investments:Grimorio.schools.map(tree=>Grimorio.spent(a,tree)),balance:a.points,level:s.level,party:s.village?.party?.[0],allyMode:a.allyMode,allyReason:a.allyReason,echoes:a.rites?.echoes?.hero,skills,slots,levels,report}},'*');
   }
   window.addEventListener('message',ev=>{
     if(area!=='skills'||!bookFrame?.isConnected||ev.source!==bookFrame.contentWindow||!ev.data?.book)return;
@@ -623,7 +641,7 @@
     const legacy=node('details'),summary=node('summary',bagText('Treinos anteriores e especializações','Previous training and specializations'));
     legacy.append(summary);
     bookFrame=node('iframe');bookFrame.title='Grimório de Vaalara';
-    bookFrame.id='grimorio';bookFrame.src='grimorio.html?empunhadura=1';
+    bookFrame.id='grimorio';bookFrame.src='grimorio.html?empunhadura=1&pedidos=2';
     bookFrame.style.cssText='display:block;width:100%;height:clamp(560px,75vh,920px);border:0';
     legacy.id='treinos-anteriores';
     if(touchDevice.matches)body.append(legacy,bookFrame);
@@ -893,8 +911,9 @@
     const entry=id&&Aldeia.journal(s,id)[0];
     hud.hidden=!entry?.tracked;
     if(hud.hidden)return;
-    const goal=entry.objectives.find(row=>row.current<row.goal);
-    const progress=goal?Idioma.texto(goal.name)+' · '+goal.current+'/'+goal.goal:bagText('Pronta para entregar','Ready to turn in');
+    const materials=id==='mq_act1_02_registros_perdidos'&&entry.objectives.find(row=>row.item&&row.current<row.goal);
+    const goal=materials||entry.objectives.find(row=>row.current<row.goal);
+    const progress=goal?Idioma.texto(goal.name)+(goal.goal>1?' · '+goal.current+'/'+goal.goal:''):bagText('Pronta para entregar','Ready to turn in');
     const title=Idioma.texto(entry.name);
     if(hud.firstElementChild.textContent!==title)hud.firstElementChild.textContent=title;
     if(hud.lastElementChild.textContent!==progress)hud.lastElementChild.textContent=progress;
@@ -915,21 +934,23 @@
       tab.onclick=()=>{journalArchive=archived;journalSelection='';refresh();$('panelBody').querySelector('[data-quest-archive="'+archived+'"]')?.focus();};tabs.append(tab);
     }
     nav.append(tabs);
-    const picker=node('select');picker.id='quest-picker';picker.setAttribute('aria-label',tr('Escolher missão','Choose quest'));
     const roster=node('div',null,'quest-roster');
-    function select(id,selector){journalSelection=id;refresh();$('panelBody').querySelector(selector)?.focus({preventScroll:true});}
+    function select(id,selector){journalSelection=id;refresh();$('panelBody').querySelector(selector)?.focus();}
     for(const q of shown){
       const row=node('button',null,'quest-row');row.dataset.questId=q.id;row.setAttribute('aria-pressed',String(q.id===journalSelection));
       const mark=node('i',q.tracked?'◆':q.state==='done'?'✓':'◇');mark.setAttribute('aria-hidden','true');
       const names=node('span');names.append(node('small',questGroup(q)),node('strong',Idioma.texto(q.name)),node('em',questStatus(q)));
       row.append(mark,names);row.onclick=()=>select(q.id,'[data-quest-id="'+q.id+'"]');roster.append(row);
-      picker.append(new Option(Idioma.texto(q.name),q.id));
     }
-    picker.value=journalSelection;picker.onchange=()=>select(picker.value,'#quest-picker');picker.hidden=!shown.length;nav.append(picker,roster);
+    nav.append(roster);
     book.append(nav,page);body.append(book);
     if(!entry){page.append(node('h3',tr('Nenhuma missão concluída','No completed quests')));return;}
     const hero=node('header',null,'quest-hero'),heading=node('div');
     heading.append(node('small',questGroup(entry)+' · '+questStatus(entry)),node('h3',Idioma.texto(entry.name)));
+    const etapa=RitmoCampanha.phase(s),marco=RitmoCampanha.stages[etapa];
+    if(entry.group==='story'&&entry.state==='active'&&marco?.[4]===entry.id&&RitmoCampanha.wait(s,etapa)){
+      heading.append(node('p',tr('O caminho se abre no dia ','The path opens on day ')+RitmoCampanha.due(s,etapa)+'.','campaign-pace'));
+    }
     const who=AldeiaDados.people[entry.npc]?.name;
     if(who){
       const plan=entry.state==='active'&&RotinasCidade.profiles[entry.npc]&&RotinasCidade.plan(s,entry.npc);
@@ -940,21 +961,42 @@
     }
     hero.append(heading);
     if(entry.npc){
-      const short=entry.npc.replace('npc_','').split('_')[0],alias={alaric:'ser_alaric',velorin:'anciao_velorin'};
-      const image=Retratos.find(file=>file.startsWith((alias[short]||short)+'_'));
-      if(image){const img=node('img');img.src='retratos/'+image;img.alt='';RetratosFeicoes.aplicar(img,img.src);hero.append(img);}
+      const image=residentFace(entry.npc,'quest-face');
+      if(image){image.alt='';hero.append(image);}
     }
     page.append(hero);
     if(entry.description&&!(entry.objectives.length===1&&entry.description===entry.objectives[0].name))page.append(node('p',Idioma.texto(entry.description),'quest-description'));
+    const life=globalThis.VidaMoradores;
+    let rescueControls;
+    if(life?.active(s)&&entry.group==='story'&&(entry.id===life.crisis||entry.state==='active'&&entry.id.startsWith('mq_act4_'))){
+      const status=life.progress(s);
+      if(status){
+        page.append(node('h4',tr('Cuidados da cidade','Town care')));
+        for(const line of status.split('\n'))page.append(node('p',line,'quest-description'));
+      }
+      if(entry.id===life.crisis&&entry.state==='active'){
+        const warning=life.warning(s);
+        if(warning)page.append(node('strong',warning,'quest-description'));
+        const choices=actions.filter(a=>a.id.startsWith('v:quests:vida:'));
+        if(choices.length){
+          rescueControls=node('div',null,'quest-controls');
+          for(const choice of choices)rescueControls.append(button(choice.label,()=>run(choice.id),null,choice.disabled));
+          page.append(rescueControls);
+        }
+      }
+    }
     const objectiveTitle=node('div',null,'quest-section-title'),completed=entry.objectives.filter(r=>r.current>=r.goal).length;
-    objectiveTitle.append(node('h4',tr('Objetivos','Objectives')),node('span',completed+' / '+entry.objectives.length));page.append(objectiveTitle);
+    objectiveTitle.append(node('h4',tr('Objetivos','Objectives')));
+    if(entry.objectives.length>1)objectiveTitle.append(node('span',completed+' / '+entry.objectives.length));
+    page.append(objectiveTitle);
     const list=node('ul',null,'quest-goals');
     for(const goal of entry.objectives){
       const done=goal.current>=goal.goal,row=node('li');row.dataset.complete=String(done);
       const mark=node('span',done?'✓':'◇','quest-check');mark.setAttribute('aria-label',done?tr('Concluído','Complete'):tr('Pendente','Pending'));
       const label=node('span',Idioma.texto(goal.name));
       const count=node('span',null,'quest-goal-count'),remaining=goal.goal-goal.current;
-      count.append(node('strong',goal.current+' / '+goal.goal),node('small',done?tr('Feito','Done'):tr((remaining===1?'Falta ':'Faltam ')+remaining,remaining+' left')));
+      if(entry.objectives.length>1)count.append(node('strong',goal.current+' / '+goal.goal),node('small',done?tr('Feito','Done'):tr((remaining===1?'Falta ':'Faltam ')+remaining,remaining+' left')));
+      else if(goal.goal>1)count.append(node('strong',goal.current+' / '+goal.goal));
       row.append(mark);if(goal.item)row.append(bagIcon(goal.item));row.append(label,count);list.append(row);
     }
     page.append(list);
@@ -976,7 +1018,7 @@
     if(action){
       const submit=button(action.label,()=>run(action.id),null,action.disabled);submit.id='quest-action';submit.disabled=!!action.disabled;
       if(action.disabled&&entry.state==='active')submit.textContent=action.label;
-      controls.append(submit);
+      if(!rescueControls||!submit.disabled)(rescueControls||controls).append(submit);
     }else if(entry.group==='personal'&&entry.state==='active')controls.append(node('small',tr('Entregue a ','Turn in to ')+Idioma.texto(who)));
     else if(entry.group==='festival'&&entry.state==='active')controls.append(node('small',tr('Entregue na barraca do festival.','Turn in at the festival stall.')));
     else if(entry.id.startsWith('zrix_hunt_')&&entry.state==='active')controls.append(node('small',tr('Entregue nos serviços da cidade.','Turn in at town services.')));
@@ -1012,9 +1054,9 @@
     const endings=acts.filter(a=>a.id.startsWith('av:ending:'));
     if(!endings.length)return acts;
     const selected=endings.find(a=>a.id==='av:'+s.adv.confirm);
-    const section=node('details',null,'source-choice');
-    section.open=!!selected;
-    section.append(node('summary',bagText('Destino da Fonte','Fate of the Fountain')));
+    if(endings.every(a=>a.disabled))return acts.filter(a=>!endings.includes(a));
+    const section=node('section',null,'source-choice');
+    section.append(node('h3',bagText('Destino da Fonte','Fate of the Fountain')));
     const confirm=acts.find(a=>a.id==='av:confirmEnding');
     if(selected&&confirm){
       section.append(node('h3',selected.label),node('p',selected.detail),
@@ -1087,6 +1129,7 @@
     const host=node('div',null,'cabana-painel '+modo);
     body.append(host);
     if(modo==='edit'){
+      if(!s.village.cabana?.bancada)host.append(node('p','Nimble · Com madeira do bosque, monte a bancada em Produção de bolso. Também vendo móveis na oficina.','info'));
       const canvas=node('canvas');canvas.width=416;canvas.height=352;
       canvas.style.cssText='display:block;width:auto;max-width:100%;height:auto;max-height:30vh;margin:0 auto 8px;image-rendering:pixelated;cursor:pointer';
       canvas.setAttribute('aria-label','Planta da casa. Escolha uma posição ou use as setas abaixo.');
@@ -1149,6 +1192,57 @@
     const cancel=button('Cancelar',back);cancel.id='cab-cancel';
     body.append(confirm,cancel);
   }
+  // A conversa corre ao passar perto. A transcrição continua acessível no painel.
+  let overheard=null;
+  function overhear(q,now){
+    const box=$('overheard');
+    if(!q){if(overheard){box.hidden=true;overheard=null;}return;}
+    if(overheard?.q!==q)overheard={q,index:0,until:0};
+    if(now<overheard.until)return;
+    const line=EncontrosMoradores.lines(s,q)[overheard.index++];
+    if(!line){box.hidden=true;overheard.until=Infinity;return;}
+    if(DimensoesSociais.witness(s,q))persist();
+    const [id,pt,en]=line,text=bagText(pt,en);
+    box.replaceChildren(node('strong',AldeiaDados.people[id].name),node('span',text));
+    box.hidden=false;
+    overheard.until=now+Math.max(3200,1300+text.length*54);
+  }
+  function meetingPanel(body,npc){
+    const place=s.scene==='interior'?s.house:s.scene,q=EncontrosMoradores.active(s);
+    if(q&&q.place===place&&(!npc||q.present.includes(npc))){
+      if(DimensoesSociais.witness(s,q))persist();
+      const card=node('section',null,'resident-meeting');
+      card.append(node('h3',bagText(...q.where)));
+      for(const [id,pt,en] of EncontrosMoradores.lines(s,q)){
+        const line=node('p');
+        line.append(node('strong',AldeiaDados.people[id].name+' '),node('span',bagText(pt,en)));
+        card.append(line);
+      }
+      for(const [a,b] of q.pairs){
+        const names=[a,b].map(id=>AldeiaDados.people[id].name).join(' · ');
+        const tie=q.memory?.tie;
+        card.append(node('small',names+' · '+(tie?bagText(...tie):bagText('Amizade +','Friendship +')+EncontrosMoradores.bond(s,a,b))));
+      }
+      body.append(card);
+    }
+    const traces=EncontrosMoradores.traces(s,place,npc);
+    if(!traces.length)return;
+    const detail=node('section',null,'resident-meeting meeting-memory'),line=node('p');
+    const heading=node('h3',bagText('O que mudou por aqui','What changed here'));
+    let index=0;
+    function move(step){
+      index=(index+step+traces.length)%traces.length;
+      const trace=traces[index];
+      line.replaceChildren(node('strong',bagText(...trace.where)+' '),node('span',bagText(...trace.note)));
+    }
+    detail.append(heading,line);move(0);
+    if(traces.length>1){
+      const nav=node('div',null,'talk-tabs');
+      nav.append(button(bagText('‹ Anterior','‹ Previous'),()=>move(-1)),button(bagText('Próxima ›','Next ›'),()=>move(1)));
+      detail.append(nav);
+    }
+    body.append(detail);
+  }
   function actionPanel(body){
     if(area==='cabPlan'){projectPanel(body);return;}
     const modo={cabEdit:'edit',cabBuy:'buy',cabCraft:'craft',cabWardrobe:'wardrobe'}[area];
@@ -1160,8 +1254,6 @@
       body.append(button('Marcenaria de Nimble',()=>open('cabBuy','workshop'),'Comprar móveis para a fazenda.'));
     if(area==='workshop'&&physicalStation?.posto==='bancada')
       body.append(button('Fabricar móveis',()=>open('cabCraft','workshop'),'Usar materiais da mochila.'));
-    if(area==='farmLetter'&&cabana&&!cabana.legacy)
-      body.append(node('p','Um recado de Nimble · Depois de colher madeira no bosque, abra Produção de bolso para montar a bancada de graça. Pode fabricar seus móveis ali ou comprá-los na minha oficina na cidade. Para instalá-los, vá até a cama e escolha Mobiliar a casa.','info'));
     if(area==='shipping'&&cabana&&!cabana.legacy){
       const post=node('div',null,'action-list');
       if(!MobiliaCabana.hasChest(s))post.append(button('Guardar ou retirar itens',()=>open('chest','shipping'),'Estoque da casa · sem venda'));
@@ -1170,7 +1262,14 @@
       }));
       body.append(post);
     }
-    if(area==='calendar')lunarAlmanac(body);
+    if(area==='calendar'){
+      lunarAlmanac(body);
+      AlmanaqueVaalara.mount(body,s,{respond:run,icon:bagIcon,onSelect:id=>{$('panelTitle').textContent=id?bagText('Moradores','Residents'):bagText('Calendário','Calendar');},walk:(id,place)=>{
+        const here=s.scene==='interior'?s.house:s.scene;
+        if(world.walkTo(place===here?'npc:'+id:'door:'+place))close();
+        else toast(bagText('Sem passagem até este destino.','No path to this destination.'));
+      }});
+    }
     if(area==='plots'&&s.scene==='farm'){
       const v=s.village;
       const dry=v.plots.map((p,i)=>({p,i})).filter(({p,i})=>p.seed&&!p.watered&&
@@ -1213,6 +1312,12 @@
     }
     if(area==='residents'&&(physicalStation?.id==='agenda'||mode!=='teste'&&!physicalStation)){
       const here=s.scene==='interior'?s.house:s.scene;
+      const meeting=EncontrosMoradores.active(s);
+      if(meeting&&meeting.place!==here&&s.scene==='town')
+        body.append(button(bagText('Conversa em andamento','Conversation in progress'),()=>{
+          if(world.walkTo('door:'+meeting.place))close();
+        },bagText(...meeting.where)+' · '+meeting.present.map(id=>AldeiaDados.people[id].name).join(', ')));
+      meetingPanel(body);
       const list=node('div',null,'action-list');
       for(const id of Object.keys(RotinasCidade.profiles)){
         const plan=RotinasCidade.plan(s,id),local=plan.place===here,house=plan.place?.startsWith('House_');
@@ -1226,7 +1331,8 @@
       }
       body.append(list);return;
     }
-    if(area==='interior'&&s.scene==='interior')floorplan(body);
+    if(area==='interior'&&s.scene==='interior'){meetingPanel(body);floorplan(body);}
+    if(area==='residents')meetingPanel(body,s.village.chosen);
     if(area==='corpse'&&s.adv.dead&&s.adv.corpse?.gear){
       const canvas=node('canvas');
       canvas.width=192;canvas.height=108;canvas.style.cssText='display:block;margin:auto;image-rendering:pixelated';
@@ -1271,6 +1377,12 @@
     }
     if(['market','companions'].includes(area))portrait(body);
     if(area==='character'&&s.adv.dead)body.append(node('p','Saciedade · '+Math.round(s.hunger??100)+' / 100   ·   Fadiga · '+Math.round(s.fatigue||0)+' / 100','info'));
+    if(area==='market'&&!s.adv.dead&&Aventura.actions(s,'characterEquipment').some(a=>a.id.startsWith('av:repairSet:'))){
+      body.append(button(bagText('Equipamento e reparo','Equipment and repair'),()=>{
+        open('inventory','market');
+        if(!s.adv.equipMode)run('av:equipMode');
+      },bagText('Conferir desgaste e orçamento','Check wear and repair costs')));
+    }
     const marketOffers=[],marketSales=[];let selling=false;
     for(const g of all()){
       let info=g.info(s,area)||[];
@@ -1355,7 +1467,15 @@
           acts.sort((a,b)=>order.indexOf(groupFor(a))-order.indexOf(groupFor(b)));
         }
         if(area==='residents'||area==='visitors'){
-          const priority=a=>a.id.includes(':say:')?0:a.id.endsWith(':talk')?1:a.id.endsWith(':selectshop')?2:3;
+          // Cada resposta mantém seu ID para o comando, mas só há um objetivo pendente.
+          const pending=new Set();
+          acts=acts.filter(a=>{
+            if(!a.disabled||!a.id.includes(':scene:'))return true;
+            const quest=a.id.slice(0,a.id.lastIndexOf(':'));
+            if(pending.has(quest))return false;
+            pending.add(quest);return true;
+          });
+          const priority=a=>a.id.includes(':invitation:')?-2:a.id.includes(':moment:')?-1:a.id.includes(':say:')?0:a.id.endsWith(':talk')?1:a.id.endsWith(':selectshop')?2:3;
           acts.sort((a,b)=>priority(a)-priority(b));
         }
         const dialogue=g===Aldeia&&['residents','visitors'].includes(area)&&body.querySelector('.talk-stage');
@@ -1378,7 +1498,8 @@
                 confirm.replaceWith(control);cancel.remove();control.focus();
               });
               control.replaceWith(confirm,cancel);cancel.focus();
-            },reply||shop||talk?'':a.detail,a.disabled);
+            },reply||shop||talk||/:gift(:|$)/.test(a.id)?'':a.detail,a.disabled);
+            if(a.id.includes(':moment:')||a.id.includes(':invitation:'))control.classList.add('av-choice','talk-wide');
             if(!cabana?.legacy&&/^v:buildings:(expansion|kitchen|pantry)$/.test(a.id)){
               const mini=node('canvas');mini.width=240;mini.height=196;
               const ctx=mini.getContext('2d');ctx.translate(-886,-130);
@@ -1399,6 +1520,7 @@
             if(a.id.startsWith('v:industry:install:')&&globalThis.ArteIndustria?.preview)control.prepend(ArteIndustria.preview(a.id.split(':').at(-1)));
             if(dialogue){
               if(reply)control.classList.add('talk-reply');
+              if(a.disabled&&a.id.includes(':scene:'))control.classList.add('talk-pending');
               const gift=/:gift(:|$)/.test(a.id);
               const short=shop?bagText('Ver mercadorias','Browse goods'):talk?bagText('Conversar','Talk'):
                 gift&&a.disabled?bagText('Dar presente','Give a gift'):
@@ -1409,12 +1531,13 @@
                 control.firstChild.replaceWith(full,caption);
               }
               if(!short&&a.label.length>36)control.classList.add('talk-wide');
-              if(/:gift(:|$)/.test(a.id)&&!a.disabled){
-                if(!presents){
-                  presents=node('details',null,'talk-gifts');
-                  presents.append(node('summary',bagText('Dar presente','Give a gift')));
-                  list.append(presents);
+              if(gift){
+                if(a.giftItem&&!a.disabled){
+                  control.classList.add('talk-gift');
+                  control.replaceChildren(bagIcon(a.giftItem),node('span',Mochila.nome(a.giftItem)),
+                    node('small','×'+s.bag[a.giftItem]));
                 }
+                presents??=node('div',null,'action-list talk-options talk-gifts');
                 presents.append(control);continue;
               }
             }
@@ -1428,20 +1551,39 @@
           const bye=button(bagText('Até mais','Goodbye'),()=>close());
           bye.classList.add('talk-bye');list.append(bye);
         }
-        if(dialogue&&list.querySelector('.talk-reply')){
-          const extra=node('details',null,'talk-more');
-          extra.append(node('summary',bagText('Outras ações','Other actions')));
-          const secondary=node('div',null,'talk-options');
-          for(const child of [...list.children])if(!child.classList.contains('talk-reply'))secondary.append(child);
-          if(secondary.childElementCount){extra.append(secondary);list.append(extra);}
-        }
-        if(list.childElementCount)body.append(list);
-        if(dialogue&&conversation()&&info.length>2){
-          const notes=node('details',null,'talk-notes');
-          notes.append(node('summary',bagText('Rotina e amizade','Schedule and friendship')));
-          for(const line of info.slice(2))notes.append(node('p',line,'talk-extra'));
-          body.append(notes);
-        }
+        if(dialogue){
+          const sections=[],nav=node('nav',null,'talk-tabs');
+          nav.setAttribute('aria-label',bagText('Conversa','Conversation'));
+          const addPage=(key,label,page)=>{
+            if(!page?.childElementCount)return;
+            const tab=button(label,()=>selectPage(key));
+            tab.dataset.page=key;nav.append(tab);sections.push({key,tab,page});
+          };
+          function selectPage(key){
+            for(const entry of sections){
+              entry.page.hidden=entry.key!==key;
+              entry.tab.setAttribute('aria-pressed',String(entry.key===key));
+            }
+          }
+          const replies=node('div',null,'action-list talk-options');
+          for(const child of [...list.children])if(child.classList.contains('talk-reply'))replies.append(child);
+          addPage('replies',bagText('Respostas','Replies'),replies);
+          const activeScene=body.querySelector('.resident-meeting:not(.meeting-memory)');
+          if(activeScene)list.prepend(activeScene);
+          addPage('actions',bagText('Ações','Actions'),list);
+          addPage('gifts',bagText('Presentes','Gifts'),presents);
+          if(body.querySelector('.talk-bond')){
+            const notes=node('div',null,'talk-notes');
+            notes.append(body.querySelector('.talk-bond'),body.querySelector('.talk-mood'));
+            for(const line of info.slice(2))notes.append(node('p',line,'talk-extra'));
+            const memory=body.querySelector('.meeting-memory');
+            if(memory)notes.append(memory);
+            addPage('schedule',bagText('Vínculo','Bond'),notes);
+          }
+          if(sections.length>1)body.append(nav);
+          for(const entry of sections)body.append(entry.page);
+          selectPage(sections[0]?.key);
+        }else if(list.childElementCount)body.append(list);
       }
     }
     if(area==='shrine')sourceBook(body);
@@ -1480,6 +1622,7 @@
       select.value=shippingItem;
       const caption=node('label','Mercadoria');caption.htmlFor=select.id;
       form.append(caption,select);
+      choiceTiles(select,bagIcon);
       quantity.type='number';quantity.inputMode='numeric';quantity.min='1';quantity.step='1';quantity.value='1';quantity.id='manifest-quantity';
       const qtyLabel=node('label','Quantidade a enviar');qtyLabel.htmlFor=quantity.id;
       const controls=node('div',null,'manifest-quantity');
@@ -1513,14 +1656,18 @@
       const commands=node('div',null,'manifest-commands');
       submit.type=cancel.type='button';submit.className='manifest-send';
       cancel.onclick=back;commands.append(cancel,submit);form.append(commands);
-      select.onchange=()=>{shippingItem=select.value;quantity.value='1';update();};
+      select.onchange=()=>{
+        shippingItem=select.value;quantity.value='1';update();
+        select.nextElementSibling.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+        commands.scrollIntoView({block:'nearest',behavior:'instant'});
+      };
       quantity.oninput=update;maximum.onclick=()=>{quantity.value=quantity.max;update();};
       submit.onclick=()=>{
         if(!quote||!submit.isConnected)return;
         const row=offers.find(a=>a.shipmentItem===select.value);
         const command=[row.id,quantity.valueAsNumber,quote.token].join(':');
         quote=null;submit.disabled=true;shippingItem='';
-        run(command);document.getElementById('manifest-item')?.focus({preventScroll:true});
+        run(command);focusChoice(document.getElementById('manifest-item'));
       };
     }
     update();
@@ -1752,9 +1899,8 @@
     if(!id||!head.includes(' · Amizade'))return false;
     const mood=Aldeia.feicao(s,id),stage=node('section',null,'talk-stage');
     stage.dataset.mood=mood.key;stage.style.setProperty('--talk-bg','url("'+RetratosFeicoes.fundo(id)+'")');
-    const face=RetratosFeicoes.rosto(id,mood.key);
-    const sprite=face?null:RetratosFeicoes.corpo(id);
-    if(face||sprite){const img=node('img',null,'talk-face'+(sprite?' talk-sprite':''));img.src=face||sprite;img.alt=name;RetratosFeicoes.aplicar(img,img.src);stage.append(img);}
+    const face=residentFace(id,'talk-face',mood.key);
+    if(face)stage.append(face);
     else stage.classList.add('talk-faceless');
     const card=node('div',null,'talk-card'),title=node('div',null,'talk-title');
     title.append(node('h3',name),node('span',bagText(mood.label[0],mood.label[1]),'talk-mood'));
@@ -1764,10 +1910,13 @@
     meter.setAttribute('aria-label',bagText('Amizade','Friendship'));
     bond.append(node('small',bagText('Amizade nível ','Friendship level ')+mood.level),meter,
       node('small',mood.next?mood.points+' / '+mood.next:bagText('Máximo','Max')));
-    card.append(title,bond);
+    if(area==='continuity'||area==='fountainVisit'){
+      title.querySelector('.talk-mood').remove();
+      card.append(title);
+    }else card.append(title,bond);
     if(head.includes('Aniversário'))card.append(node('p',bagText('Aniversário hoje','Birthday today'),'talk-birthday'));
     if(info[1])card.append(node('blockquote',info[1],'talk-line'));
-    if(!conversation())for(const line of info.slice(2))card.append(node('p',line,'talk-extra'));
+    stage.classList.toggle('talk-long',(info[1]||'').length>115);
     stage.append(card);body.append(stage);return true;
   }
   function partySpecialty(gear){
@@ -1857,12 +2006,13 @@
     if(!id)return;
     const face=residentFace(id,'portrait');if(face)body.append(face);
   }
-  function residentFace(id,cls){
-    const aliases={anciao:'anciao_velorin',velorin:'anciao_velorin',alaric:'ser_alaric_veyr'};
-    const first=id.replace('npc_','').split('_')[0];
-    const key=aliases[first]||first;
-    const path=Retratos.find(file=>file.startsWith(key+'_'));
-    if(path){const img=node('img',null,cls);img.alt=AldeiaDados.people[id]?.name||id;img.src='retratos/'+path;RetratosFeicoes.aplicar(img,img.src);return img;}
+  function residentFace(id,cls,mood='neutral'){
+    const path=RetratosFeicoes.rosto(id,mood);
+    if(!path)return;
+    const img=node('img',null,cls);
+    img.alt=AldeiaDados.people[id]?.name||id;img.src=path;
+    RetratosFeicoes.aplicar(img,img.src);
+    return img;
   }
   const statFormats={en:new Intl.NumberFormat('en',{maximumFractionDigits:2}),'pt-BR':new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2})};
   const formatStatNumber={format:value=>statFormats[Idioma.atual()].format(value)};
@@ -2320,7 +2470,8 @@
     let selection=null,pair;const allEntries=[];
     const kind=id=>AventuraDados.weapons[id]||AventuraDados.items[id]?.weapon?'weapon':AventuraDados.items[id]?Aventura.wearSlot(id):null;
     const names=gearSlots(),relevant=new Set(offers.map(a=>kind(a.offer.item)).filter(Boolean));
-    const sorted=offers.slice().sort((a,b)=>Number(!!b.offer.arsenal)-Number(!!a.offer.arsenal)||Number(!!kind(b.offer.item))-Number(!!kind(a.offer.item)));
+    const hasLot=entry=>Number(!!entry.offer.extra&&entry.offer.stock>0);
+    const sorted=offers.slice().sort((a,b)=>hasLot(b)-hasLot(a)||Number(!!b.offer.arsenal)-Number(!!a.offer.arsenal)||Number(!!kind(b.offer.item))-Number(!!kind(a.offer.item)));
     for(const action of sorted){
       const offer=action.offer,id=offer.item,inspect=node('button',null,'shop-gear-card char-pair-item');
       inspect.type='button';inspect.append(bagIcon(id),node('strong',Mochila.nome(id)),node('small',coins(offer.price),'shop-gear-price'));
@@ -2328,6 +2479,7 @@
       shelf.append(inspect);
       const entry={id,button:inspect,source:'shop',offer,action};allEntries.push(entry);
       if(questHint(id)?.ok)inspect.append(node('span',bagText('Missão','Quest'),'market-quest-tag'));
+      else if(hasLot(entry))inspect.querySelector('.shop-gear-price').append(bagText(' · Lote',' · Batch'));
       if(kind(id))entries.push(entry);
       else{inspect.dataset.pairItem=id;inspect.dataset.pairSource='shop';inspect.onclick=()=>select(entry);}
     }
@@ -2948,6 +3100,34 @@
     $('shade').classList.toggle('near-talk',!!conversation());
     $('shade').dataset.patron=area==='marks'&&s.scene==='cave'?Marcas.currentCaveMark(s)?.god||'':'';
     $('shade').querySelector('.dialog').toggleAttribute('data-vale',!['intro','character','skills','inventory'].includes(area));
+    if(area==='continuity'){
+      const page=Continuidade.current(s);
+      if(!page){close();return;}
+      $('panelTitle').textContent=page.title;
+      $('panelTag').textContent='Cindar’s Hope';
+      const name=AldeiaDados.people['npc_'+page.who]?.name;
+      if(!name||!talkStage(body,[name+' · Amizade',page.line]))body.append(node('p',page.line,'info'));
+      const actions=node('div',null,'action-list talk-options');
+      for(const [key,label] of page.options)actions.append(button(label,()=>{
+        if(!Continuidade.answer(s,page.id,key))return;
+        Mochila.sync(s);persist();refresh();
+        if(area==='continuity')body.querySelector('button:not(:disabled)')?.focus();
+      },'',key==='fence'&&!(s.bag.item_material_wood>=2)?'Faltam duas madeiras.':''));
+      body.append(actions);return;
+    }
+    if(area==='fountainVisit'){
+      const visit=RetornoFonte.read(s);
+      if(!visit){close();return;}
+      $('panelTitle').textContent=bagText('À margem da Fonte','At the Fountain');
+      $('panelTag').textContent=s.scene==='cave'?bagText('Eco do ramal','Branch echo'):bagText('De volta à fazenda','Back on the farm');
+      talkStage(body,[AldeiaDados.people[visit.id].name+' · Amizade',visit.reply||visit.line]);
+      const buttons=node('div',null,'action-list talk-options');
+      if(visit.reply)buttons.append(button(s.scene==='cave'?bagText('Retomar a descida','Resume descent'):bagText('Voltar à fazenda','Return to the farm'),()=>close()));
+      else visit.choices.forEach((text,i)=>buttons.append(button(text,()=>{
+        RetornoFonte.answer(s,i);persist();refresh();body.querySelector('.talk-options button')?.focus();
+      })));
+      body.append(buttons);return;
+    }
     if(area.startsWith('discovery:')){
       const site=Aventura.view(s).sites.find(p=>p.kind==='discovery'&&p.id===Number(area.slice(10)));
       $('panelTitle').textContent=site?.label||'Descoberta';
@@ -3166,9 +3346,9 @@
       review.append(node('summary','Ferramentas de revisão'));
       addGroup(review,'Playtest',[button('Comparar com o jogo',()=>open('reference','menu')),button(labels.powers,()=>open('powers','menu')),button('Anotações',showNotes)]);
       body.append(review);
-      addGroup(body,'Partida',[button('Nova campanha',()=>saved?open('reset','menu'):play(latestCampaign(),'campanha')),button('Voltar ao título',()=>title())]);
+      addGroup(body,'Partida',[button('Nova campanha',()=>(pendingCampaign||saved)?open('reset','menu'):play(latestCampaign(),'campanha')),button('Voltar ao título',()=>title())]);
     }else if(area==='reset'){
-      const previous=saved,id=campaign,n=E.campanhas.indexOf(id)+1;
+      const previous=pendingCampaign||saved,id=campaign,n=E.campanhas.indexOf(id)+1;
       body.append(node('p',bagText('Substituir a campanha '+n+'? As outras campanhas e as anotações ficam guardadas.','Replace campaign '+n+'? Other campaigns and notes will be kept.'),'info'),
         button('Começar do primeiro dia',()=>{if(id===campaign)play(E.reiniciar(id,previous),'campanha');}),button('Cancelar',back));
     }
@@ -3184,7 +3364,7 @@
       const currentPage=AtlasVaalara.local(s);
       if(![currentPage,'farm','town'].includes(atlasPage))atlasPage=currentPage;
       const map=AtlasVaalara.show(body,s,atlasPage,world.mapSpots(),id=>{atlasPage=id;refresh();},persist,
-        target=>{if(world.walkTo(target))close();else toast(bagText('Sem passagem até o objetivo.','No path to the objective.'));});
+        target=>{if(world.walkTo(target))close();else toast(bagText('Sem passagem até o objetivo.','No path to the objective.'));},atlasQuest);
       if(atlasPage==='town'||atlasPage==='farm'){
         const urbana=atlasPage==='town',db=urbana?CidadeComponentes:FazendaComponentes;
         const desenharMapa=urbana?Mundo.townMap:Mundo.farmMap;
@@ -3311,12 +3491,16 @@
         drawLocal();
       }
       const farmExit=s.scene==='cave'&&!s.adv?.festivalMatch;
-      addGroup(body,'Rotas', (s.scene==='farm'?['town','cave']:s.scene==='interior'?['town']:['farm']).map(dest=>{
-        if(!farmExit)return button(E.locais[dest],()=>travel(dest),s.scene==='interior'?bagText('Sair pela porta','Leave through the door'):bagText('Viajar agora','Travel now'));
-        return button(E.locais.farm,()=>{
+      const shortcuts=node('nav',null,'atlas-routes');
+      shortcuts.setAttribute('aria-label',bagText('Rotas','Routes'));
+      for(const dest of s.scene==='farm'?['town','cave']:s.scene==='interior'?['town']:['farm']){
+        const label=s.scene==='interior'?bagText('Sair pela porta','Leave through the door'):bagText('Ir para ','Go to ')+E.locais[dest];
+        if(!farmExit)shortcuts.append(button(label,()=>travel(dest)));
+        else shortcuts.append(button(bagText('Escada de saída','Exit stairs'),()=>{
           close();if(!world.walkTo('ascent'))toast('Sem passagem até a escada de saída.');
-        },'Caminhar até a escada para retornar à superfície.');
-      }));
+        }));
+      }
+      body.prepend(shortcuts);
       const destinos=routes[s.scene].filter(id=>s.scene!=='farm'||
         (id!=='workshop'||s.village.cabana?.bancada)&&(id!=='visitors'||Aldeia.visitante(s))).map(id=>button(id==='shrine'&&s.scene==='town'?bagText('Santuário','Sanctuary'):id==='greenhouse'&&s.village.inGreenhouse?bagText('Sair da estufa','Leave greenhouse'):id==='greenhouse'&&!s.village.homesBuilt.includes(id)?bagText('Estufa · obras','Greenhouse · construction'):labels[id],()=>{close();world.walkTo(id);},id==='battle'?'Seguir criatura hostil alcançável. Na ausência dela, ir ao ponto de preparo.':''));
       if(s.scene==='interior'){
@@ -3381,7 +3565,17 @@
           if(world.walkTo(road))close();else toast('Sem passagem até a estrada.');
         },'Seguir a pé e atravessar o portão.'));
       }
-      addGroup(body,'Caminhar até',destinos);
+      if(destinos.length){
+        const heading=node('h3',bagText('Caminhar até','Walk to'));
+        heading.tabIndex=-1;
+        const grid=node('div',null,'linkset');
+        grid.append(...destinos);
+        body.append(heading,grid);
+        shortcuts.append(button(bagText('Caminhar até ↓','Walk to ↓'),()=>{
+          heading.focus({preventScroll:true});
+          heading.scrollIntoView({block:'start'});
+        }));
+      }
       if(s.scene==='cave'){
         const view=Aventura.view(s),sites=view.sites.filter(p=>p.kind!=='discovery'&&!p.broken&&!p.opened&&(p.kind!=='breakable'||p.ashwingNest));
         const interesses=sites.map(p=>{
@@ -3432,9 +3626,9 @@
     b.onclick=()=>{if(narrowDock.matches){dockMenus.open=false;dockMenus.querySelector('summary').focus();}open(id);};
     $('tools').append(b);
   }
-  world=globalThis.Mundo.mount($('world'),{state:()=>s,blocked:()=>!playing||!!area||!!controls?.blocked(),
+  world=globalThis.Mundo.mount($('world'),{bagIcon,state:()=>s,blocked:()=>!playing||!!area||!!controls?.blocked(),
     conversation,endConversation:()=>close(),
-    open:id=>open(id),travel,save:()=>{persist();updateHud();},atStation:enterStation,notice:toast,near:t=>{nearLabel=t||'';$('near').textContent=nearLabel||'Interagir';},action:run});
+    open:id=>open(id),travel,save:()=>{persist();updateHud();},atStation:enterStation,notice:toast,overhear,near:t=>{nearLabel=t||'';$('near').textContent=nearLabel||'Interagir';},action:run});
   const stick=$('moveStick'),touchDevice=matchMedia('(any-pointer: coarse)');
   let stickPointer=null;
   function resetStick(){
@@ -3469,10 +3663,12 @@
     resetStick();placeToast();
     if(touchDevice.matches)$('touchActions').prepend($('interact'));
     else document.querySelector('.world-foot').append($('interact'));
-    $('tutorial').querySelector('p').textContent=touchDevice.matches?
-      'Toque no chão ou arraste o direcional para andar. Use Interagir para cultivar e dois dedos no mapa para ajustar o zoom.':
-      'Use WASD ou as setas para caminhar. Aproxime-se dos canteiros e pressione E para cultivar.';
+    $('tutorial').querySelector('p').textContent=touchDevice.matches||narrowFarm.matches?
+      bagText('Toque no canteiro. Abra Ferramentas e use a enxada. Depois plante e regue.','Tap the plot. Open Tools and use the hoe. Then plant and water.'):
+      bagText('Vá ao canteiro com WASD. Abra Ferramentas (T) e use a enxada (E). Depois plante e regue.','Walk to the plot with WASD. Open Tools (T) and use the hoe (E). Then plant and water.');
   }
+  const narrowFarm=matchMedia('(max-width: 680px)');
+  narrowFarm.addEventListener('change',adaptTouch);
   touchDevice.addEventListener('change',adaptTouch);adaptTouch();
   function touchCombat(ev){
     const button=ev.target.closest('[data-touch-action]'),cmd=button?.dataset.touchAction;
@@ -3667,6 +3863,10 @@
     const interfaceDelta=Math.min(.5,(now-lastInterfaceTick)/1000);
     const refreshInterface=now-lastInterfaceTick>=140;
     if(refreshInterface)lastInterfaceTick=now;
+    if((!area||area==='battle')&&!s.adv.dead){
+      if(s.village.fountainVisit){open('fountainVisit');return;}
+      if(Continuidade.current(s)){open('continuity');return;}
+    }
     if(!area||area==='water'&&s.village?.lure?.end>Date.now()){saveTimer+=dt;
       NoitesNyx.tick(s,dt);
       const report=E.relogio(s,dt,relaxedClock);

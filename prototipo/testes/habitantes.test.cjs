@@ -159,8 +159,21 @@ test('passada usa quinze fases e corrige o perfil individual nas oito direções
   assert.equal(H.gait('npc_dagna',7,1).flip,false);
 });
 test('o trabalho continua enquanto o morador permanece no posto',()=>{
-  const sample=sinceStop=>H.workPose({kind:'npc',activity:'craft',sinceStop});
-  assert.ok(new Set(Array.from({length:40},(_,i)=>sample(8+i*.05).contact)).size>6);
+  const s={...state(10),scene:'interior',house:'House_Blacksmith'};
+  const geo=interiorGeo(s);
+  const at=t=>H.interior(s,t,geo,(x,y)=>collision('interior:'+s.house,x,y))
+    .find(a=>a.key==='npc_brumdar');
+  const poses=Array.from({length:40},(_,i)=>at(8+i*.05));
+  assert.ok(poses.every(a=>a.activity==='craft'&&!a.moving));
+  assert.ok(new Set(poses.map(a=>H.workPose(a).contact)).size>6);
+  s.hour=15.01;
+  const moving=at(10);
+  assert.ok(moving.moving);
+  assert.equal(H.workPose(moving),null);
+  for(let i=1;i<=50;i++)at(10+i*.5);
+  const first=at(35),next=at(35.5);
+  assert.ok(!first.moving&&first.activity==='examine');
+  assert.notEqual(H.workPose(first).contact,H.workPose(next).contact);
 });
 
 test('moradores mantêm o porte relativo ao jogador ao trocar de cenário',()=>{

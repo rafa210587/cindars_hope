@@ -4,9 +4,13 @@ Avaliação de 2026-12-19. O ENREDO é a história válida. O jogo continua dif�
 
 Fontes: pedidos do protótipo (`prototipo/aldeia-dados.js`, 69 pedidos de 23 moradores), [ENREDO](../../design/lore/ENREDO.md) (seção "Segredos dos 28 moradores"), [A última mentira de Liora](../../design/lore/A_ULTIMA_MENTIRA_DE_LIORA.md) e [As chaves da casa de Pip](../../design/lore/AS_CHAVES_DA_CASA_DE_PIP.md).
 
-## Estado em 2026-12-19
-- **Feito:** pedidos com cena e escolha para 28 moradores (74 cenas em `prototipo/cenas-moradores.js`), escolha e atitude gravadas no save, falas que respondem às escolhas e rede de relações (`prototipo/relacoes-moradores.js`, mapa em `docs/design/lore/RELACOES_MORADORES.md`).
-- **Pendente:** encontros entre moradores (evento 1), eventos por época e momento (2 e 3), reações às ações fora das cenas (4), inimizade duradoura (5, exige spec de save) e romance com cenas (6). Tovin 2 e 3 e Nimble 3 continuam sem cena para não quebrar as mecânicas de testemunho, assinaturas e mudança de construção.
+## Estado do protótipo
+- **Feito:** pedidos com cena e escolha para 28 moradores (80 cenas e 162 escolhas em `prototipo/cenas-moradores.js`), escolha e atitude gravadas no save, falas que respondem às escolhas e rede de relações (`prototipo/relacoes-moradores.js`, mapa em `docs/design/lore/RELACOES_MORADORES.md`).
+- **Pedidos concluídos na revisão** — Corvus tem cenas para as velas, a conversa sobre fé e o fragmento da litania. Tovin exige o testemunho de Yael e cinco assinaturas distintas. Nimble aguarda uma mudança de construção concluída.
+- **Encontros entre moradores (evento 1)** — 16 conversas distribuídas em três fases, quatro consequências de pedidos com duas versões cada e duas cenas de luto reservadas para uma rota de perda confirmada. A campanha atual ainda não grava essa perda. O jogador pode ler a conversa por proximidade ou no painel e encontrar o resultado mais tarde. A amizade entre os participantes vem dos encontros registrados na partida.
+- **Calendário e eventos de vínculo (2 e 3)** — 28 aniversários, oito festivais, quatro momentos de estação, oito lunares, dois de chuva e um de madrugada. O [mapa interativo de autoria](../../../prototipo/moradores.html) apresenta as fichas e os vínculos. Os guias de [Semeio e Brasa](../../design/lore/SEGREDOS_SEMEIO_BRASA.md) e [Véu e Gelo](../../design/lore/SEGREDOS_VEU_GELO.md) registram a origem dos segredos e quando revelá-los. A data da morte do marido de Mella continua em aberto.
+- **Reações na conversa (evento 4)** — 28 comentários de conhecidos sobre presentes, 28 aniversários esquecidos e 22 respostas a atitudes e acontecimentos. Amizade próxima começa no nível 3. Comentários sobre presentes expiram após sete dias. O primeiro retorno, a ajuda de trigo, a venda com demanda abaixo do normal a Renko, as escolhas em disputas e o destino dos servos usam os registros da partida. A pessoa libertada agradece por intermédio de Savra. Sethra e o encontro de rua com a pessoa resgatada ainda aguardam personagens em cena. Ver [recapitulação com spoilers](../../design/lore/RECAPITULACAO_ENREDO.md).
+- **Pendentes** — inimizade duradoura (5, exige spec de save) e romance com cenas (6).
 
 ## Diagnóstico geral
 

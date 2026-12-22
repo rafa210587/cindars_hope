@@ -105,6 +105,14 @@ Nos interiores, use a leitura espacial de Stardew Valley como referência de câ
 3. Confira cada prédio com seu terreno, caminho, soleira e interior. Preserve as proporções, o formato e a orientação da construção, inclusive alas e anexos. A porta visível deve corresponder ao ponto de travessia e ao retorno. Planeje móveis e corredores pelo espaço ocupado no chão.
 4. Valide uma peça integrada na câmera de jogo antes de repetir a solução em lote. Confira cada composição alterada com o personagem à frente, atrás e nos acessos aplicáveis. Verifique profundidade, oclusão, sombra única, colisão na base, clique e alcance da interação. Separe evidência visual de testes de circulação. Sem comparação visual, registre a perspectiva como pendente.
 
+## Personagens articulados 2D
+
+Para reproduzir o estilo do herói e do Gurd em outro NPC, siga [articulação civil e de combate](.claude/skills/companion-combat-rig/SKILL.md). Identifique a aparência em uso antes de editar. Diferencie o estudo opcional da dupla, a cena jogável e a validação de habilidades pela IA.
+
+Reaproveite movimentos por anatomia e ação. Preserve silhueta, proporções e equipamento de cada personagem. Confira uma pose extrema e um ciclo completo na escala do jogo antes de estender a mudança ao elenco. O deslocamento e o instante do impacto pertencem à simulação.
+
+Para marcha no protótipo, comece por `node prototipo/testes/auditar-articulados.cjs`. Siga [movimento isométrico](.claude/skills/isometric-character-motion/SKILL.md) para criar poses e [revisão de animação](.claude/skills/animation-readability-audit/SKILL.md) para verificá-las. Registre separadamente as medições, as imagens inspecionadas e a aprovação humana.
+
 ## Git
 
 Permitido ao agente:

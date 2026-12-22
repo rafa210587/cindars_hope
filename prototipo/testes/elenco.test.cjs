@@ -96,20 +96,7 @@ test('a anatomia separa estatura, cintura e força dos ombros',()=>{
   assert.ok(build('brumdar').span>build('maelor').span);
 });
 test('a troca de roupa libera as duas mãos e conserva a leitura da espada na marcha',()=>{
-  for(const key of Object.keys(profiles))for(const dir of ['down','downright','downleft']){
-    const {native,opt}=env.ElencoArticulado.companion(key,dir,'sheet');
-    assert.ok(opt.stance.equipped&&opt.stance.hands.every(h=>h===null),key);
-    assert.equal(opt.costume.panel,null);
-    assert.equal(native.skin,opt.costume.skin);
-    if(key==='npc_mella'||key==='npc_gruta'){
-      assert.equal(native.panel,null);
-      assert.equal(native.armArt,null);
-    }
-    for(let frame=0;frame<20;frame++){
-      const p=env.Piloto.pose({...opt,dir,id:'weapon_sword_iron',action:'walk',carry:'hand',inHand:true},frame);
-      assert.ok(Math.hypot(p.blade[0],p.blade[1])>=.71,key+' '+dir);
-    }
-  }
+  assert.deepEqual(require('./simular-trajes.cjs')(),{moradores:30,poses:4800,trocasComRetorno:16});
 });
 test('o pé mantém a fase durante uma pausa e só avança pela distância aceita na curva',()=>{
   const sim=require('../corpos-mundo').criar();
@@ -298,7 +285,7 @@ test('o perfil preserva a ponta do nariz e os focinhos nos dois sentidos',()=>{
   }
 });
 
-test('a capa é tecido independente e o cajado usa somente o ornamento da folha',()=>{
+test('a capa é independente e só Corvus leva o cajado com esmeralda',()=>{
   for(const key of ['npc_corvus','npc_velorin','npc_thalindra','npc_liora']){
     for(let i=0;i<8;i++){
       const a=actor(key,i,3);
@@ -311,7 +298,7 @@ test('a capa é tecido independente e o cajado usa somente o ornamento da folha'
       if(['npc_corvus','npc_velorin'].includes(key)){
         H.draw(env.paint,a,url=>url);
         const tops=env.draws.filter(([,x,y,w,h])=>x===62&&y===10&&w===15&&h===35);
-        assert.equal(tops.length,1,key+' cajado '+i);
+        assert.equal(tops.length,key==='npc_corvus'?1:0,key+' cajado '+i);
         assert.ok(Math.abs(p.limbs[0].hand[0]-p.head[0])>=9,key+' rosto '+i);
       }
     }

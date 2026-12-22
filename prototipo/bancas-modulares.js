@@ -12,7 +12,7 @@
   function build(p){
     return layouts[p.id.slice(6)].map(([label,x,y,width,rise,depth,side,height,kind])=>{
       const parts=['Estrutura','Caixas','Mercadoria','Toldo'].map(n=>label+' · '+n);
-      return {ids:[p.id],parts,density:4,animated:true,draw({g,pose},disabled){
+      return {ids:[p.id],parts,density:4,animated:true,draw({g,pose},disabled,s){
         const on=i=>!disabled.has(parts[i]);
         g.save();g.translate(x,y);g.scale(Math.sign(width),1);
         const W=Math.abs(width),D=depth,H=height;
@@ -136,6 +136,26 @@
             line('#ffefbf73',.49,...lip.slice(0,7));
           }
           line('#362615',1.1,cloth(-.075,1),cloth(1.075,1));
+          const district=globalThis.BairrosBrasa;
+          if(s&&district?.summer(s)){
+            const vine=Array.from({length:13},(_,i)=>cloth(i/12,0,3+3*Math.sin(Math.PI*i/12)));
+            line('#394821',1.4,...vine);
+            for(const i of [1,3,5,7,9,11]){
+              const [a,b]=vine[i];
+              oval('#93b638',a-1,b+1,1.7,1);
+              if(i%4===1){
+                oval('#873a13',a,b,2.4,2.4);oval('#ffce37',a,b-.4,2,2);oval('#743719',a,b-.4,.9,.9);
+              }
+            }
+          }
+          if(s&&district?.wet(s)){
+            const [a,b]=cloth(.95,0);
+            line('#55331b',.8,[a,b+3],[a,b+8]);
+            oval('#172f39',a,b+11,3.3,4);
+            oval('#218599',a,b+11,2.6,3.4);
+            oval('#b5fafa',a-1,b+10,.8,1.4);
+            line('#f5bb5b',1.4,[a-1.6,b+7.5],[a+1.6,b+7.5]);
+          }
           for(const t of [-.075,1.075])line('#352514',.9,...Array.from({length:9},(_,i)=>cloth(t,i/8)));
         }
         g.restore();

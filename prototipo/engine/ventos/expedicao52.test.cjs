@@ -45,7 +45,7 @@ test('52 · planta editável, caminhos, revisão de alvos e andares frontais det
    const f=require('./materiais51/Andares/andar-'+String(i).padStart(3,'0')+'.json'),q=G.livro(p,i);
    assert.deepEqual(q.original,f);criaturas+=q.inimigos.length;chefes+=q.inimigos.filter(e=>e.chefe).length;
  }
- assert.equal(criaturas,8585);assert.equal(chefes,15);
+ assert.equal(criaturas,12328);assert.equal(chefes,15);
  assert.deepEqual(G.revisar(p),[]);
  assert.equal(G.criar(p,1,g.planta,g.dados).piso,v.adv.visited['1-1'].terrain.mine.rows.join(''));
  assert.throws(()=>G.criar(p,1,'.....\n.....\n#####\n.....\n.....','entrada\t1\t1\nsaida\t5\t5'),/caminho/);

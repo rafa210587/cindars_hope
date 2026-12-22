@@ -1,0 +1,25 @@
+{
+  "versao": 10,
+  "id": "cindar-06bbedac-82dc-4a73-a74a-3928e15c2ed9",
+  "base": "6cceddfa739d475bb8097d53ebc227a35a74178bc8473e831e444cfd9effb819",
+  "titulo": "Cindar’s Hope",
+  "dados": {},
+  "mundo": {
+    "pecas": {
+      "town": {
+        "poste-1": {
+          "x": 106,
+          "y": 191,
+          "removida": false
+        }
+      }
+    },
+    "construcoes": {
+      "coop": {
+        "nivel": 1,
+        "cor": "jade",
+        "lote": null
+      }
+    }
+  }
+}

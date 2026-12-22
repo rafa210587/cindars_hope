@@ -44,8 +44,15 @@ test('100 mil layouts com rolagens independentes, sem altar repetido nem piso m�
 });
 test('descobertas e atalhos nascem em solo livre e persistem sem recomposição',()=>{
   let walls=0;
-  for(const depth of [1,11,26,41,56,71,73,86,100,101])for(const world of [45,713]){
+  // No andar 11 deste mundo a primeira base da parede cortaria o corredor.
+  const narrow=249778665;
+  for(const depth of [1,11,26,41,56,71,73,86,100,101])for(const world of depth===11?[45,713,narrow]:[45,713]){
     const {s,f}=generate(depth,world);
+    if(world===narrow){
+      const wall=f.discoveries.find(p=>p.type==='wall');
+      assert.ok(wall,'atalho ausente no corredor estreito');
+      assert.deepEqual([wall.x*1536,wall.y*1024],[1284,552],'a parede deve usar a posição alternativa');
+    }
     const expected=depth>=100||f.enemies.some(e=>e.boss)?[]:rolls.discoveries(f.layout,f.terrain.mine.theme);
     assert.deepEqual(f.discoveries.map(({type})=>type),expected.map(p=>p.type));
     for(const p of f.discoveries){

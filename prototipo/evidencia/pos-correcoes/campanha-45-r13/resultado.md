@@ -1,0 +1,18 @@
+# Rodada 13 · Selar a Fonte
+
+Retomamos uma cópia anterior à decisão da R12. O jogador selou a Fonte, reforçou a barreira em 30 e entrou no 101 para o duelo cerimonial. A entrada neutralizou uma armadilha armada. Ithryndor começou com 32 PV, passou a 17 e caiu no segundo impacto. O prêmio de 12.000 XP é o do catálogo desse chefe. A campanha Proteger segue no save da rodada anterior. [Confirmação](confirmar-selar.webp) · [Duelo](duelo-cerimonial.webp) · [Ramo Selar](ramo-selar.json)
+
+Em 45min00,154s ativos, sem somar as bancadas paralelas ou os trajetos repetitivos identificados, o personagem passou do nível 60 ao 63, com 341 abates e zero derrotas. Usou espada, machado, arco e magia, gastou 77 flechas e registrou 28 tentativas na medição de magia, 26 delas com gasto de mana observado. Em 243 duelos comparáveis, a mediana do primeiro dano à queda foi 1,501 s e o percentil 90 foi 6,303 s. A recarga final retomou a fazenda no dia 624, com o 89 como último andar. [Progressão](resumo-jogabilidade.json) · [Duelos](resumo-confrontos.json) · [Save final](partida-final.json)
+
+No pós-jogo, o jogador entregou o livro-razão, libertou três servos, reuniu os versos em três andares e concluiu a história até A Última Pergunta da Fonte. Dagna trabalhou na fazenda e liberou seu mapa de veios. Também houve pesca, coleta de ovo e produção de queijo. Os 56 lançamentos explicam o saldo de 425 para 5.433 moedas. Das 6.048 recebidas, 4.400 vieram de 19 pagamentos únicos da história. As despesas somaram 1.040. [Caixa por dia](caixa-diario.md) · [Festival das Luas e relação com Liora em cópias dos dois finais](../festival-das-luas-r13.md)
+
+**Correções reproduzidas**
+
+- O selo perdia a carga mesmo ao entrar em um andar onde a armadilha já estava desarmada. Agora a carga persiste até a primeira neutralização efetiva. [Controle com revisitas](selar-controle.json)
+- Interagir fisicamente com um veio escondia a investigação de vestígios. Após corrigir o menu e o diário, o jogador examinou as duas ameaças no andar 100. O ritual registrou a Drenagem da Alma como contida e a decisão final registrou a Convergência como selada. Também recuperamos as anotações antigas com o resultado trocado. [Tela da Fonte](ritual-e-convergencia.webp) · [Recarga na cópia Proteger](vestigio-chromium.json)
+- A mochila cheia exigia mais de 150 acionamentos para guardar um único tipo de item. No mesmo save, em tela de 390 px, o jogador passou a escolher uma quantidade ou tocar em Tudo. A transferência preservou os 186 olhos ao somar mochila e baú, inclusive após recarga. [Controle por toque](bau-quantidade-390.webp) · [Recibos](bau-quantidade-mobile.json)
+- Na campanha, Dagna aceitou uma pele glacial coletada indevidamente no bosque. O bestiário atribui a pele ao Glacier Maw. Corrigimos a origem e os textos das três missões. Em controle separado, a derrota do minichefe concedeu uma pele, a recarga preservou o item e Dagna o aceitou uma vez. A coleta anterior no bosque continua identificada como o comportamento anterior. [Regressões do protótipo](regressoes.txt)
+
+O final Usar ainda precisa de um percurso orgânico. Nos controles simulados dos quatro guardiões, com a mesma configuração de combate e sem retirada, o intervalo entre primeiro dano e morte variou de 1,35 a 2,5 s. Com a janela real de liberação entre chefes, Cindrathel caiu em 1,5 s antes de sinalizar um golpe. Resta verificar em jogo com outras configurações se o jogador consegue perceber suas fases. [Matriz dos encontros](guardioes-tempo-controle.json)
+
+O Fable recomendou repetir o mesmo duelo ao menos dez vezes, com a mesma semente, alternando apenas a abertura. A rodada passou nos 360 testes do protótipo. [Parecer](fable-final.json)

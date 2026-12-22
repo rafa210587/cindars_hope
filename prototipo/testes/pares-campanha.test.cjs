@@ -8,7 +8,7 @@ test('27 duplas atuam com equipamento do catálogo e aberturas compatíveis com 
  let count=0,linked=0;
  for(const [school,specs] of Object.entries(G.specialties))for(const spec of specs){
    const id=spec.id,skills=(custom[id]||schools[school][3]).split(' ');
-   const {s,p,e}=setup('C01',1,0,50);
+   const {s,p,e}=setup.stationary('C01',1,0,50);
    prepare(s,school,skills,spec,'a');
    s.scene='cave';p.slots=skills.map(skill=>G.catalog[skill].action);
    delete s.village;
@@ -20,7 +20,7 @@ test('27 duplas atuam com equipamento do catálogo e aberturas compatíveis com 
    if(school!=='abjuration'&&id!=='duelist'){
      assert(combo,id);linked++;
    }
-   e.postureStun=100;e.hp=e.maxHp=100000;
+   e.hp=e.maxHp=100000;
    for(let i=0;i<120;i++)A.tick(s,.2);
    const used=Object.keys(p.allyTactics?.[key]?.last||{});
    assert(used.length>0,id+' '+key+' '+p.allyReason);

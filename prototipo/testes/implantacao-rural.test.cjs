@@ -46,8 +46,10 @@ test('moveWine · pagamento, reserva, malha de origem e destino, retorno à sede
 });
 test('moveInterrupted · conflito detectado ao amanhecer sem reembolso repetido',()=>{
   const s=campaign(),v=s.village;
+  v.chainLog.sq_nimble_3={n:0,done:false};
   move(s,'wine');v.plots.push({...V.point(2,18),area:'south',zone:'free',tilled:true});
   E.dispatch(s,'v:bed:sleep');assert.deepEqual(v.layout,{});
+  assert.equal(v.chainLog.sq_nimble_3.n,0);
   assert.equal(s.gold,100);assert.equal(s.bag[wood],8);
   E.dispatch(s,'v:move:refund');assert.equal(s.gold,100);assert.equal(s.bag[wood],8);
 });

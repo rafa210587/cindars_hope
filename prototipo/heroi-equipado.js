@@ -96,13 +96,32 @@ globalThis.HeroiEquipado=(()=>{
       }
     }
     const frame=motion(opt,input);if(frame==null)return false;
+    const scale=height/66;
+    if(input.contactTarget&&opt.contactPhase){
+      const e=input.contactTarget;
+      opt.contactPoint=[(e.x*1536-x)/scale,((e.y*1024-y)-EscalaCriaturas.altura(e.type)*.43/PisoCaverna.escala)/scale];
+    }
+    if(input.world&&globalThis.RigEmCampo&&!a.left){
+      opt.unitX=opt.unitY=scale;opt.sparkTime=input.time;
+      const start=input.action==='released'?.44:0;
+      const phase=input.charge?frame/(Piloto.frames(opt.action,opt.id)-1):Math.min(1,start+input.age/input.recovery*(1-start));
+      if(RigEmCampo(ctx,base,x,y,height,opt,frame,null,Number.isFinite(phase)?phase:0,!!a.worn?.armor))return true;
+    }
+    const pixels=input.world?scale*(ctx.getTransform?.().a??1):1;
+    // Com zoom, componha as peças antes de reduzir para a grade da câmera.
+    // O tamanho no mundo e os pontos de contato continuam em unidades da pose.
+    const detail=pixels>1.25?2:1;
     let entry=poses.get(ctx);
     if(!entry){
-      const buffer=document.createElement('canvas');buffer.width=160;buffer.height=144;
+      const buffer=document.createElement('canvas');
       entry={buffer};poses.set(ctx,entry);
     }
     const {buffer}=entry;
-    const scale=height/66;
+    if(entry.detail!==detail){
+      buffer.width=160*detail;buffer.height=144*detail;
+      if(detail>1)buffer.getContext('2d').scale(detail,detail);
+      entry.detail=detail;entry.stamp=null;
+    }
     const [stepX,stepY]=Piloto.rootStep(opt,frame);
     x+=stepX*scale;y+=stepY*scale;
     // Efeitos contínuos, gestos e poses com equipamento secundário sempre repintam.
@@ -112,18 +131,24 @@ globalThis.HeroiEquipado=(()=>{
     if(!stable||entry.stamp!==stamp||entry.base!==base){
       if(!trails.has(ctx))trails.set(ctx,new Map());
       Object.assign(opt,{sparkTime:input.time??0,trails:trails.get(ctx),worldX:x/scale,worldY:y/scale});
-      const c=buffer.getContext('2d');c.clearRect(0,0,160,144);
-      const side=a.left&&Mostruario.slots.weapons[a.left];
-      if(side&&!opt.form?.cross&&!side.two&&!Mostruario.slots.weapons[opt.id]?.two&&!opt.shield){
-        const second=look(a,{...input,id:a.left});
-        Oficina.paint(c,base,{...opt,...second,action:'idle'},0,'secundaria');
+      try{
+        const c=buffer.getContext('2d');c.clearRect(0,0,160,144);
+        const side=a.left&&Mostruario.slots.weapons[a.left];
+        if(side&&!opt.form?.cross&&!side.two&&!Mostruario.slots.weapons[opt.id]?.two&&!opt.shield){
+          const second=look(a,{...input,id:a.left});
+          Oficina.paint(c,base,{...opt,...second,action:'idle'},0,'secundaria');
+        }
+        Oficina.paint(c,base,opt,frame);
+        entry.stamp=stamp;entry.base=base;
+      }catch(error){
+        // Uma pintura interrompida pode invalidar tanto os pixels quanto a transformação.
+        poses.delete(ctx);
+        throw error;
       }
-      Oficina.paint(c,base,opt,frame);
-      entry.stamp=stamp;entry.base=base;
     }
     const tip=opt.gesture?.tip;
     if(tip&&input.tool)input.onTip?.(input.tool,x+tip[0]*scale,y+tip[1]*scale);
-    ctx.save();if(!input.world)ctx.imageSmoothingEnabled=false;
+    ctx.save();ctx.imageSmoothingEnabled=!!input.world&&pixels<detail;
     ctx.drawImage(buffer,x-80*scale,y-(104+(opt.lift||0))*scale,160*scale,144*scale);
     ctx.restore();return true;
   }

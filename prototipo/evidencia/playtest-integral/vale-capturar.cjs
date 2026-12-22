@@ -1,0 +1,23 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+const base=path.resolve(__dirname,'../..'),template=path.join(base,'testes/navegador.cjs');
+let runner=fs.readFileSync(template,'utf8');
+const entry=async function(){
+  await viewport(412,820);await preview('Pesca no píer');
+  for(let i=0;i<10;i++)await label('Encher o regador');
+  const pond=await stored('teste');if(pond.bag.item_material_water!==10||pond.energy!==100)throw Error('Água divergente');
+  await press('Escape','Escape');await press('i','KeyI');
+  await click("#bag-next");
+  const bagWater=await evaluate("Array.from(document.querySelectorAll('.pack button')).find(x=>x.textContent.match(/Água|Water/i))?.dataset.slot");
+  if(bagWater==null)throw Error('Pilha de água fora da página');await click('.pack button[data-slot="'+bagWater+'"]');
+  await capture('playtest-integral/fazenda-agua-celular');
+  await click('#brand');await preview('Confissão e compromisso');await label('Confessar sentimentos');
+  const talk=await evaluate("Array.from(document.querySelectorAll('#panelBody button')).find(x=>x.firstChild.textContent.startsWith('Conversar com ')).firstChild.textContent");
+  for(let i=0;i<3;i++)await label(talk);
+  const gift=await evaluate("Array.from(document.querySelectorAll('#panelBody button')).find(x=>x.firstChild.textContent.startsWith('Presentear ·')).firstChild.textContent");await label(gift);
+  const a=await stored('teste');if(a.village.romance.npc_sylveth.stage!==2)throw Error('Etapa divergente');
+  await evaluate("document.querySelector('#panelBody').scrollTop=0");await capture('playtest-integral/moradores-namoro-dia1');
+  if(errors.length)throw Error(errors.join('\n'));console.log('Chromium 412 × 820: água '+pond.bag.item_material_water+', vigor '+pond.energy+'; Sylveth no estágio '+a.village.romance.npc_sylveth.stage+' no dia '+a.day);
+};
+runner=runner.replace("  if(process.env.PROTO_FLUIDEZ", '  await ('+entry.toString()+')();return;\n  if(process.env.PROTO_FLUIDEZ');
+const mod=new Module(template,module);mod.filename=template;mod.paths=Module._nodeModulePaths(path.dirname(template));mod._compile(runner,template);

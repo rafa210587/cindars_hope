@@ -1,12 +1,21 @@
 /* Campanha local: cada interação abaixo valida e efetiva a mesma transação no mapa ou no ponto de teste. */
 (() => {
   'use strict';
+  const plotline=globalThis.Continuidade||require('./continuidade');
   const lunar=globalThis.CicloLunar||require('./ciclo-lunar.js');
   const rural=()=>globalThis.GestaoFazenda||require("./gestao-fazenda.js");
   const land=()=>globalThis.TerrenoLivre||require('./terreno-livre.js');
   const forest=()=>globalThis.ArvoresRurais||require('./arvores-rurais.js');
   const grazing=()=>globalThis.Pastagem||require('./pastagem.js');
   const D = globalThis.AldeiaDados || require('./aldeia-dados.js');
+  const pace=globalThis.RitmoCampanha||require('./ritmo-campanha.js');
+  const orders=globalThis.PedidosAgua||(typeof require==='function'?require('./pedidos-agua.js'):null);
+  const social=globalThis.DimensoesSociais||require('./dimensoes-sociais.js');
+  const hints=globalThis.PistasMoradores||require('./pistas-moradores.js');
+  const invites=globalThis.ConvitesMoradores||require('./convites-moradores.js');
+  const remarks=globalThis.ReacoesMoradores||require('./reacoes-moradores.js');
+  const meetings=globalThis.EncontrosMoradores||(typeof require==='function'?require('./encontros-moradores.js'):null);
+  const occasions=globalThis.CalendarioVinculos||(typeof require==='function'?require('./calendario-vinculos.js'):null);
   const provenance=globalThis.Procedencia||require('./procedencia.js');
   const chestPlan=globalThis.BauPilhas||require('./bau-pilhas.js');
   const caveMerchant=globalThis.MercadorCaverna||require('./mercador-caverna.js');
@@ -29,8 +38,9 @@
   const moons = ['Nova','Crescente','Quarto crescente','Gibosa crescente','Cheia','Gibosa minguante','Quarto minguante','Minguante'];
   const festivals = D.festivals;
   const farmNeighbors=Object.keys(D.birthdays);
-  function scheduledVisitor(day){
-    return festivals[yearDay({day})]?null:farmNeighbors[(day*9)%farmNeighbors.length];
+  function scheduledVisitor(day,v){
+    const id=meetings?.life?.visit(v,day,festivals)||farmNeighbors[(day*9)%farmNeighbors.length];
+    return festivals[yearDay({day})]||social.absent(v,id)?null:id;
   }
   const wood = 'item_material_wood', stone = 'item_material_stone', water = 'item_material_water', feed = 'item_animal_feed';
   const wheat = 'item_seed_wheat', carrot = 'item_seed_carrot', compost = 'fertilizer_simple';
@@ -322,11 +332,12 @@
       s.bag ||= {};
       for(const [id,n] of Object.entries({[wheat]:4,[carrot]:2,[compost]:1,[feed]:5})) add(s.bag,id,n);
       s.village={plots:Array.from({length:10},plot),index:0,chest:{},shipment:{},lastReceipt:0,stock:{},
-        farmVersion:1,cabana:{version:1},homesBuilt:[],construction:null,herd:{},daily:{},friend:{},companions:{},jobs:[],process:{},quests:{},flags:{},sales:0,
+        farmVersion:1,legacyDepth:0,cabana:{version:1},homesBuilt:[],construction:null,herd:{},daily:{},friend:{},companions:{},jobs:[],process:{},quests:{},flags:{},sales:0,
         hourAtStart:s.hour,weather:climate(s.day),water:5,chosen:'npc_renko',node:null,shop:'shop_general_store',marketTab:'buy',
         district:'central_plaza',door:null,station:1,tier:1,unlocks:{},lure:null,lastDay:s.day,resourceUses:0,visits:0,room:null};
     }
     const v=s.village;
+    v.continuity??={};
     // Uma campanha anterior já tinha acesso às duas estações e ao térreo antigo.
     v.cabana??={version:1,legacy:true,bancada:true,forno:true};
     if(v.farmVersion==null){
@@ -338,13 +349,21 @@
     rural().init(s,fresh);rural().get('lunar').check(s);
     v.party??=[];
     // Saves do piloto permitiam três viajantes. Só o primeiro mantém a vaga.
+    if(v.party.some(id=>social.absent(v,id)))v.party=v.party.filter(id=>!social.absent(v,id));
     if(v.party.length>1)v.party=v.party.slice(0,1);
+    // Preservar afinidade, equipamentos e histórico ao liberar compromissos antigos.
+    if(social.absent(v,v.focus))v.focus=null;
+    if(social.absent(v,v.activeCounter))v.activeCounter=null;
+    if(social.absent(v,v.visitor))v.visitor=null;
+    if(social.absent(v,v.fountainVisit?.id))delete v.fountainVisit;
+    if(social.absent(v,s.adv?.partyOrder?.key))delete s.adv.partyOrder;
     if(v.daily?.rested){v.restedUntilSleep=true;delete v.daily.rested;}
     if(s.adv&&(v.merchantLists||v.flags?.scq_merchant_list_1)&&v.merchantLists?.run!==s.adv.run){
       const done=v.merchantLists?0:[1,2,3].filter(n=>v.flags['scq_merchant_list_'+n]).length;
       v.merchantLists={run:s.adv.run,done};
     }
     v.quests??={};
+    pace.migrate(s);
     if(!v.quests.mq_act1_00){
       const beyondHook=D.story.some(q=>q.id!=='mq_act1_00'&&v.quests[q.id]);
       v.quests.mq_act1_00={done:beyondHook,spoken:beyondHook,kills:0};
@@ -427,6 +446,7 @@
       else{s.pack[row.index]=null;s.origin.slots[row.index]=null;}
       add(s.bag,row.id,-row.quantity);
       demand.record(s.village,s.day,row.id,row.quantity);
+      if(request.channel==='sell'&&D.shops[s.village.shop]?.npc==='npc_renko'&&demand.quote(s,row.id).rate<1)remarks.cheapSale(s);
       if(row.id.startsWith('item_crop_'))s.village.sales+=row.quantity;
     }
     s.gold=quote.after;s.village.saleRevision=(s.village.saleRevision||0)+1;
@@ -507,7 +527,7 @@
     return true;
   }
   function farmWorkers(v){
-    return Object.keys(v?.companions||{}).filter(id=>v.companions[id]>=0&&v.companions[id]<roles.length&&id!==v.party?.[0]).slice(0,3);
+    return Object.keys(v?.companions||{}).filter(id=>!social.absent(v,id)&&v.companions[id]>=0&&v.companions[id]<roles.length&&id!==v.party?.[0]).slice(0,3);
   }
   function assignment(v,id){
     const role=roles[v.companions[id]];
@@ -520,6 +540,7 @@
     const value=shipmentValue(s,nextShipmentBonus(s));
     rural().get('lunar').check(s,true);
     rural().get('crops').closing(s);
+    remarks.closing(s,(v,id)=>friendLevel(v,id)>=3);
     s.day++;rural().get('orchard').closeFlowers(s); v.lastDay=s.day; v.stock={}; v.daily={}; v.resourceUses=0; v.lure=null;
     const payout=Math.round(value);v.lastReceipt=settleShipment(s,payout,s.day-1)?payout:0;
     v.archive.best=Math.max(v.archive.best,v.lastReceipt);
@@ -538,7 +559,9 @@
     });
     if(v.construction && v.construction.ready<=s.day) {
       const job=v.construction,id=job.id;v.construction=null;
-      if(job.move)rural().get('move').finish(s,job);
+      if(job.move){
+        if(rural().get('move').finish(s,job))track(s,'Move','npc_nimble_first_structure_move');
+      }
       else if(job.target)rural().get('projects').finish(s,job);
       else if(id==='hay60'||id==='hay120')v.hay.capacity=Number(id.slice(3));
       else if(!v.homesBuilt.includes(id)){
@@ -578,16 +601,24 @@
       if(job===7&&count(s.bag,stone)&&(count(v.chest,stone)||Object.keys(v.chest).length<chestPlan.capacity(s))){provenance.move(s,'bag','chest',stone,1);add(s.bag,stone,-1);add(v.chest,stone,1);}
       if(job===8)add(s.bag,stone,2);
     }
-    v.visitor=scheduledVisitor(s.day);
+    v.visitor=scheduledVisitor(s.day,v);
+    invites.dawn(s);
+    if(v.epilogue)globalThis.Epilogo.dawn(s);
     return upkeep;
   }
   function advanceHours(s,n=1){
     init(s);
     if(!Number.isFinite(n)||n<0)return;
+    let from=s.hour;
     if(s.adv)s.adv.awakeHours=(s.adv.awakeHours||0)+n;
     s.hour+=n;
     if(Math.abs(s.hour-Math.round(s.hour))<1e-8)s.hour=Math.round(s.hour);
-    while(s.hour>=24-1e-8){s.hour=Math.max(0,s.hour-24);dawn(s);}rural().get('lunar').check(s);
+    while(s.hour>=24-1e-8){
+      meetings?.advance(s,from,24,routines);
+      s.hour=Math.max(0,s.hour-24);dawn(s);from=0;
+    }
+    meetings?.advance(s,from,s.hour,routines);
+    rural().get('lunar').check(s);
     globalThis.Mochila?.updateMeals?.(s);
     if(s.adv&&globalThis.Aventura)s.energy=Math.min(s.energy,vitalLimits(s).energy);
   }
@@ -597,9 +628,11 @@
     const project=s.village.construction;
     const hours=8+Math.floor(Math.random()*3),start=!now&&earlyBed(s)?22:s.hour;
     const overnight=start+hours>=24-1e-8;
+    meetings?.advance(s,s.hour,overnight?24:start+hours,routines);
     s.hour=overnight?Math.max(0,start+hours-24):start+hours;
     if(s.adv)s.adv.awakeHours=0;
     const maintenance=overnight?dawn(s):0;
+    if(overnight)meetings?.advance(s,0,s.hour,routines);
     s.village.lastWake=s.day*24+s.hour;
     s.sleepQuality=1-(start>=22||start<6?.3:0)-(s.hunger<20?.2:0);
     s.fatigue=Math.max(0,(s.fatigue||0)-70*s.sleepQuality);
@@ -613,7 +646,9 @@
     globalThis.Mochila?.updateMeals?.(s);Object.assign(s,vitalLimits(s));
     const minutes=Math.round(s.hour*60)%1440;
     const wake='Dia '+s.day+' · Você dormiu '+hours+' horas e acordou às '+Math.floor(minutes/60)+'h'+String(minutes%60).padStart(2,'0')+'.';
-    return wake+news+' '+(overnight&&rural().get('nyx')?.report(s)||'')+' '+rural().get('care').warning(s.village)+(overnight&&s.village.lastReceipt?' A remessa rendeu '+s.village.lastReceipt+' ouro.':'')+(maintenance?' Manutenção da fazenda · −'+maintenance+' ouro.':'');
+    const dream=overnight&&s.marks?.dreamPending;
+    if(dream)delete s.marks.dreamPending;
+    return wake+(dream?' Sonhei com sementes entre as raízes do bosque.':'')+news+' '+(overnight&&rural().get('nyx')?.report(s)||'')+' '+rural().get('care').warning(s.village)+(overnight&&s.village.lastReceipt?' A remessa rendeu '+s.village.lastReceipt+' ouro.':'')+(maintenance?' Manutenção da fazenda · −'+maintenance+' ouro.':'');
   }
   const routines=globalThis.RotinasCidade||require('./rotinas-cidade.js');
   const nightNpc=routines.night;
@@ -638,8 +673,8 @@
   const stallDay=id=>publicStalls.has(id)&&!nightNpc(D.shops[id]?.npc);
   const shopOpen=(s,id)=>stallDay(id)?s.hour>=8&&s.hour<22:open(s,D.shops[id]?.npc);
   const shopHours=id=>stallDay(id)?'08h–22h':hours(D.shops[id]?.npc);
-  const visitante = s => s.village?.visitor && s.hour>=6 && s.hour<20 && !open(s,s.village.visitor) ? s.village.visitor : null;
-  function storyDepth(s){return Math.max(0,...Object.values(s.adv?.visited||{}).map(f=>f.depth||0),s.scene==='cave'?s.adv?.floor||1:0);}
+  const visitante = s => s.village?.visitor && !social.absent(s.village,s.village.visitor) && s.hour>=6 && s.hour<20 && !open(s,s.village.visitor) && !routines.plan(s,s.village.visitor)?.family ? s.village.visitor : null;
+  function storyDepth(s){return Math.max(0,s.adv?.deepestXpFloor||0,...Object.values(s.adv?.visited||{}).map(f=>f.depth||0),s.scene==='cave'?s.adv?.floor||1:0);}
   function kills(s){return Object.values(s.adv?.kills||{}).reduce((sum,n)=>sum+n,0);}
   function caveClue(s,area){
     if(s.scene!=='cave')return false;
@@ -649,20 +684,33 @@
       area==='mine'?f?.nodes:terrain&&['ascent','descent'].includes(area)?[terrain.patamar(area)]:[];
     return points?.some(p=>Math.hypot((p.x-s.x)*globalThis.PisoCaverna.width,(p.y-s.y)*globalThis.PisoCaverna.height)<95&&(!f?.terrain?.mine||globalThis.Aventura?.sight(s,s,p)));
   }
-  const npcName=id=>D.people[id]?.name||id;
+  const npcName=id=>D.people[id==='npc_nymirian'?'npc_nymiriano':id]?.name||id;
   function storyObjectives(s,q,st){
     const a=s.adv||{},wins=a.kills||{},parts=a.fragments||[],total=type=>wins[type]||0;
     const required={mq_act1_04_guardiao_da_agua:[total('enemy_cave_mite_queen'),'Vença a Rainha dos Ácaros no andar 10.'],
       mq_act1_05_fragmento_da_agua:[parts.includes('water'),'Integre o fragmento da Água na Fonte.'],
       mq_act2_04_gate_of_frost:[total('enemy_rimelock_colossus'),'Vença o Colosso de Gelo no andar 30.'],
       mq_act2_05_fragment_of_memory:[parts.includes('memory'),'Integre o fragmento da Memória.'],
-      mq_act3_02_thrall_mercy:[st.freed||0,'Poupe três servos corrompidos',3],
-      mq_act3_03_the_quiet_priest:[!!st.verdict,'Escolha o destino do sacerdote com Corvus.'],
+      mq_act3_02_thrall_mercy:[st.crossed||st.done,'Atravesse a enfermaria · '+(st.freed||0)+' resgate(s) · '+(total('enemy_blackstone_thrall')+total('enemy_mindbound_thrall'))+' baixas'],
+      mq_act3_03_the_quiet_priest:[!!st.verdict,'Decida como apresentar as provas contra Corvus.'],
       mq_act3_05_fragment_of_life:[parts.includes('life'),'Integre o fragmento da Vida.'],
       mq_act4_02_the_jailer:[total('enemy_void_herald'),'Vença o Arauto do Vazio no andar 90.'],
       mq_act4_04_broken_remembrance:[(a.carried||[]).includes('hope')||parts.includes('hope'),'Recupere o fragmento da Esperança.'],
       mq_act4_05_final_choice:[parts.includes('hope')&&!!a.ending,'Integre a Esperança e decida o futuro da Fonte.']}[q.id];
     const rows=[];
+    const requiredScene={
+      mq_act1_03_eco_da_agua:['margin','Recorde a primeira passagem.'],
+      mq_act1_04_guardiao_da_agua:['gate','Abra a Comporta Viva.'],
+      mq_act3_01_blackstone_ledger:['proof','Examine o depoimento da cripta.'],
+      mq_act3_04_warden_of_silence:['rescue','Reconheça a resposta de Dário.'],
+      mq_act3_02_thrall_mercy:['mother','Ouça a fita completa.'],
+      mq_act3_03_the_quiet_priest:['custody','Entregue o livro à Câmara.'],
+      mq_act4_04_broken_remembrance:['hope','Responda ao chamado.']
+    }[q.id];
+    if(requiredScene&&!st.done)rows.push(objective(requiredScene[1],!!s.village.continuity?.[requiredScene[0]]));
+    const stage=pace.stages.findIndex(row=>row[4]===q.id);
+    if(stage>=0&&!st.done&&pace.wait(s,stage))
+      rows.push(objective(pace.wait(s,stage),s.day-pace.due(s,stage)+28,28));
     if(q.talk)rows.push(objective('Converse com '+npcName(q.talk),st.spoken));
     for(const [item,n] of Object.entries(q.cost||{}))rows.push(objective(label(item),count(s.bag,item),n,item));
     if(q.depth)rows.push(objective('Alcance o andar '+q.depth,storyDepth(s),q.depth));
@@ -673,6 +721,11 @@
   function storyNeeds(s,q,st){return storyObjectives(s,q,st).filter(r=>r.current<r.goal).map(r=>r.name+(r.goal>1?' · '+r.current+'/'+r.goal:''));}
   function chapterOpportunity(s,area,opt){
     const v=s.village,a=s.adv,q=D.story.find(q=>v.quests[q.id]&&!v.quests[q.id].done);
+    if(area==='interior'&&s.scene==='interior'&&s.house==='House_MarketHall'&&a?.fragments.includes('memory')&&!v.continuity.rite&&!v.daily.sethra)
+      opt('interior:sethra','Sethra · trocar uma pedra','Receba duas madeiras. Uma troca por dia.',!s.bag.item_material_stone?'Falta uma pedra.':globalThis.Mochila?.roomFor(s,'item_material_wood')<2?'Abra espaço na mochila.':'',()=>{
+        spend(s.bag,{item_material_stone:1});add(s.bag,'item_material_wood',2);v.daily.sethra=true;
+        return 'Sethra já deixou o troco separado. “Diga a Yael que dessa vez conferi.”';
+      });
     if(!q||!a)return;
     const st=v.quests[q.id],cave=s.scene==='cave',floor=a.visited?.[a.run+'-'+a.floor];
     if(q.talk==='npc_vaelrion'||q.talk==='npc_nymirian'){
@@ -683,14 +736,12 @@
     }
     if(q.id==='mq_act4_01_litany_complete'&&area==='caveChest'&&caveClue(s,area)&&a.floor>=75&&!st.found?.[a.floor])
       opt(area+':verse','Decifrar o verso na câmara','Procure três versos em andares diferentes a partir do 75.','',()=>{(st.found||={})[a.floor]=true;add(s.bag,'item_quest_litany_verse',1);return 'Verso recuperado.';});
-    if(q.id==='mq_act3_03_the_quiet_priest'&&area==='residents'&&v.chosen==='npc_corvus'&&s.house==='House_Temple'&&st.spoken&&!st.verdict){
-      for(const [choice,label] of [['prison','Prender'],['exile','Exilar']])
-        opt(area+':verdict:'+choice,label+' o sacerdote','Corvus registrará a decisão.','',()=>{st.verdict=choice;return 'Corvus registrou a decisão.';});
-    }
-    if(q.id==='mq_act3_02_thrall_mercy'&&cave&&area==='battle'&&(st.freed||0)<3){
-      const foe=floor?.enemies.find(e=>e.type.endsWith('_thrall')&&e.hp>0&&!e.freed&&
-        Math.hypot((e.x-s.x)*globalThis.PisoCaverna.width,(e.y-s.y)*globalThis.PisoCaverna.height)<110&&globalThis.Aventura?.sight(s,s,e));
-      if(foe)opt(area+':mercy','Libertar o servo','Enfraqueça-o até a metade dos PV.',foe.hp>foe.maxHp*.5?'O servo ainda resiste.':'',()=>{foe.hp=0;foe.freed=true;foe.pending=null;st.freed=(st.freed||0)+1;return 'O servo voltou para a cidade.';});
+    const sector=v.quests[plotline.mercy];
+    if(sector&&cave&&area==='battle'&&a.floor>=71&&a.floor<=80&&v.continuity.helpers===undefined){
+      const foe=floor?.enemies.filter(e=>e.type.endsWith('_thrall')&&e.hp>0&&!e.freed&&
+        Math.hypot((e.x-s.x)*globalThis.PisoCaverna.width,(e.y-s.y)*globalThis.PisoCaverna.height)<110&&globalThis.Aventura?.sight(s,s,e)).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp)[0];
+      if(foe)opt(area+':mercy','Libertar o servo','Enfraqueça-o até a metade dos PV.',foe.hp>foe.maxHp*.5?'O servo ainda resiste.':'',()=>{foe.hp=0;foe.freed=true;foe.pending=null;sector.freed=(sector.freed||0)+1;remarks.thrall(s,true);
+        return ['Reconheço você. A maca prendia na curva à esquerda.','Você voltou por mim. O sino tocou fora do turno.','Lembro da sua mão. A voz vinha de trás do lacre.'][sector.freed-1]||'Eu também vou segurar o cabo.';});
     }
   }
   function recordTalk(v,who){
@@ -759,24 +810,61 @@
       case 'service_unlock_maelor_night_guide':daily('Seguir Maelor ao encontro de Nyx','Use a lente de Luandil na noite de Nyx (dia 21)',0,()=>{v.flags.nyx=true;},v.flags.nyx?'Caminho já descoberto.':lunar.event(s.day)!=='nyx'||s.hour<20?'Volte na noite do dia 21, a partir das 20h.':!s.bag.luandil_lens?'Traga a lente de Luandil.':'');break;
     }
   }
-  function greeting(s,id){
-    if(lunar.town(s.day)&&['npc_yael','npc_maelor','npc_sylveth','npc_renko'].includes(id))return lunar.town(s.day);
-    const v=s.village,flags={...v.flags,flag_main_arrival:!!v.quests.mq_act1_01_fonte_adormecida?.done,
-      flag_main_post_act1:!!v.quests.mq_act1_05_fragmento_da_agua?.done,flag_main_post_act2:!!v.quests.mq_act2_05_fragment_of_memory?.done,
-      flag_main_post_act3:!!v.quests.mq_act3_05_fragment_of_life?.done};
-    const candidates=(D.contextLines[id]||[]).filter(([,needed,forbidden,festival,partner])=>(!needed||flags[needed])&&(!forbidden||!flags[forbidden])&&(!festival||calendar(s).festival)&&(!partner||v.romance[id]?.stage>=2));
-    // Falas que respondem a uma escolha do jogador têm prioridade sobre as falas da fase.
-    const choiceLines=candidates.filter(([,needed])=>needed&&!needed.startsWith('flag_main_')&&!needed.startsWith('service_'));
-    const pool=choiceLines.length?choiceLines:candidates;
-    if(pool.length)return pool[(s.day-1)%pool.length][0];
-    const tree=D.dialogues[id];
-    if(!tree||friendLevel(v,id)<1)return null;
-    const familiar=[tree.node_greeting,tree.node_town,tree.node_advice,tree.node_rumor]
-      .map(node=>node?.text).filter(Boolean);
-    if(id==='npc_dagna'&&flags.service_unlock_dagna_vein_map){
-      familiar.push('Trouxe o mapa? Estende ele aqui no carrinho. Te mostro onde ainda tem minério.');
+  const arrivalLines={
+    npc_corvus:['mq_act1_00','Trouxe a carta? A água dorme sob sua fazenda. Esqueci um verso da Litania do Primeiro Retorno… Procure Thalindra no Arquivo.',
+      'E meu tio?','Dário tomou a estrada da serra. Pediu umas semanas de sossego. De botas velhas, veja só.'],
+    npc_thalindra:['mq_act1_01_fonte_adormecida','Não encoste! São os diários da fundação. Preciso de cinco pedras pra escorar a estante. E pergunte ao Maelor pelo canto da água.',
+      'E a Litania?','Aqui, na margem, alguém anotou “Litania do Primeiro Retorno”. Logo abaixo tem um verso… e uma mancha de água.'],
+    npc_maelor:['mq_act1_02_registros_perdidos','No quinto andar da caverna, encosta o ouvido na pedra. É a água da sua fazenda. Depois conta as luas no céu e na Fonte.',
+      'Por que contar as luas?','Conta as luas no céu. Agora na água da Fonte. Falta uma lá em cima, não falta?']
+  };
+  function arrivalLine(v,id){
+    const line=arrivalLines[id],quest=line&&v.quests[line[0]];
+    if(quest&&!quest.done)return line;
+  }
+  const dailyTalk=globalThis.Cotidiano||(typeof require==='function'?require('./cotidiano.js'):null);
+  function firstClue(v,id){
+    const clue=arrivalLine(v,id);
+    return clue&&(!v.quests[clue[0]].spoken||v.daily['clue'+id]===clue[0])?clue:null;
+  }
+  function arrivalReply(s,id){
+    if(!s.village.node||s.village.node==='node_greeting'||s.village.node==='turn_'+id){
+      const turn=dailyTalk?.milestone(s,id);
+      if(turn)return turn;
     }
-    return familiar[(s.day-1)%familiar.length]||null;
+    const v=s.village;
+    if(id==='npc_pip'&&v.node==='pip_receipt'){
+      const choice=v.chainLog.sq_pip_1?.choice;
+      return cenas.pt(sceneFor('sq_pip_1')?.choices.find(c=>c.id===choice)?.result);
+    }
+    const clue=arrivalLine(v,id);
+    if(!clue)return;
+    if(v.node==='arrival_'+id)return clue[3];
+    if(v.node==='mission_'+id)return clue[1];
+    if(v.node==='node_greeting'&&firstClue(v,id))return occasions?.birthday(s,id)||clue[1];
+  }
+  function greeting(s,id,talking=false){
+    const birthday=occasions?.birthday(s,id);
+    if(birthday)return birthday;
+    const clue=firstClue(s.village,id);
+    if(clue)return clue[1];
+    const v=s.village;
+    if(!v.daily['vida_'+id]||(!talking&&v.node==='vida_echo')){
+      const line=meetings?.life?.line(s,id);
+      if(line){
+        if(talking){v.daily['vida_'+id]=true;v.node='vida_echo';}
+        return line;
+      }
+    }
+    const answer=talking?remarks.talk(s,id):remarks.current(s,id);
+    if(answer)return answer;
+    const anniversary=stories.anniversary(s,id);
+    if(anniversary)return anniversary;
+    const memory=invites.recall(s,id,talking);
+    if(memory)return memory;
+    const moon=dailyTalk?.lunarLine(id,lunar.event(s.day));
+    if(moon)return moon;
+    return dailyTalk?.pick(s,id,talking,D,calendar(s).festival,social);
   }
   const stages=['Sem vínculo','Interesse','Namoro','Compromisso'];
   function friendLevel(v,id){return [10,30,60,100,150].filter(min=>count(v.friend,id)>=min).length;}
@@ -784,16 +872,18 @@
   function feicao(s,id){
     const v=init(s),level=friendLevel(v,id),points=count(v.friend,id),mood=v.daily?.['mood'+id];
     // A atitude deixada por uma escolha dura até outra escolha mudá-la.
-    const key=mood||v.attitude?.[id]||(v.romance?.[id]?.stage>=2||level>=4?'love':level>=1?'happiness':'neutral');
+    const key=(social.strained(v,id)?(v.attitude?.[id]==='hatred'?'hatred':'disdain'):mood)||v.attitude?.[id]||(v.romance?.[id]?.stage>=2||level>=4?'love':level>=1?'happiness':'neutral');
     const labels={neutral:['Neutro','Neutral'],happiness:['Contente','Happy'],love:['Afeto','Fond'],disdain:['Desdém','Disdain'],hatred:['Irritado','Angry']};
     const next=[10,30,60,100,150].find(min=>points<min);
     return {key,label:labels[key],level,points,next:next??null};
   }
-  function partners(v){return Object.values(v.romance).filter(r=>r.stage>=2).length;}
+  function partners(v){return Object.entries(v.romance).filter(([id,r])=>r.stage>=2&&!social.absent(v,id)).length;}
+  const stories=globalThis.HistoriasVaalara||require('./historias-vaalara.js');
   function deepen(v,id,kind){
-    const bond=v.romance[id];if(!bond||bond.stage>=3)return;
+    if(id==='npc_liora')return;
+    const bond=v.romance[id];if(!bond||bond.stage>=3||social.strained(v,id))return;
     bond[kind]++;
-    if(bond.talk>=3&&bond.gift>=1&&(bond.stage!==1||partners(v)<2)){bond.stage++;bond.talk=0;bond.gift=0;}
+    if(bond.talk>=3&&bond.gift>=1&&social.ready(v,id)&&(bond.stage!==1||partners(v)<2)){bond.stage++;bond.talk=0;bond.gift=0;}
   }
   const forgeGuardians={recipe_unlock_mithril_work:60,recipe_unlock_bromecian_work:75,recipe_unlock_blackstone_work:90,recipe_unlock_meteoric_work:100};
   function learned(s,slug){
@@ -804,6 +894,8 @@
   function doorReason(s,id){
     const h=D.homes[id];if(!h)return 'Endereço desconhecido.';
     if(h.lobby)return '';
+    // Visita antes da abertura. O caixa continua sujeito ao próprio expediente.
+    if(meetings?.active(s)?.place===id)return '';
     if(h.commercial&&!open(s,h.inside[0]||h.owner))return 'Atendimento das '+hours(h.inside[0]||h.owner)+'.';
     if(!h.commercial&&(s.hour<6||s.hour>=22))return 'Visitas entre 06h e 22h.';
     return '';
@@ -847,13 +939,17 @@
   // Cenas com escolha nos pedidos pessoais (ENREDO). Conversa genérica não conclui um pedido com cena.
   const cenas=globalThis.CenasMoradores||(typeof require==='function'?require('./cenas-moradores.js'):null);
   const sceneFor=id=>cenas?.get(id)||null;
+  const dialogueOnly=(q,scene)=>q.kind==='Talk'&&scene&&!scene.requiresObjective;
+  function sceneWait(s,q,scene,n){
+    if(dialogueOnly(q,scene))return scene.when?.(s)||'';
+    return n>=q.qty?'':describeChain(q)+' · '+n+'/'+q.qty;
+  }
   const relacoes=globalThis.RelacoesMoradores||(typeof require==='function'?require('./relacoes-moradores.js'):null);
   // Cena pronta para o morador: o balão mostra o texto e os botões mostram só as escolhas.
   function sceneReady(s,id){
     const v=s.village,q=personal.find(q=>q.npc===id&&!v.chainLog[q.id]?.done),st=q&&v.chainLog[q.id],scene=q&&sceneFor(q.id);
     if(!st||!scene)return null;
-    const ready=q.kind==='Talk'?!scene.when?.(s):chainProgress(s,q,st)>=q.qty;
-    return ready?scene:null;
+    return sceneWait(s,q,scene,chainProgress(s,q,st))?null:scene;
   }
   const requestsFor=id=>personal.filter(q=>q.npc===id);
   function requirement(v,id,cave){
@@ -887,7 +983,7 @@
     if(kind==='Plant'&&target==='item_seed_thandra_wheat')daily.thandra=(daily.thandra||0)+1;
     for(const q of personal){
       const st=s.village.chainLog[q.id];if(!st||st.done||q.kind!==kind)continue;
-      if(kind==='Talk'&&sceneFor(q.id))continue;
+      if(dialogueOnly(q,sceneFor(q.id)))continue;
       const match=q.target==='any'||target.endsWith(q.target)||target===q.target||
         (kind==='Talk'&&(q.target.startsWith(target+'_')||q.target==='npc_charter_signatures'));
       if(match){
@@ -937,13 +1033,10 @@
     if(q.id==='sq_yael_3')return 'Encontre Yael durante o expediente noturno e converse sobre o preço do silêncio.';
     if(q.id==='sq_nimble_1')return 'Leve dez madeiras do bosque da fazenda a Nimble.';
     if(q.id==='sq_nimble_2')return 'Procure no bosque da fazenda a amostra de madeira regenerativa e leve-a a Nimble.';
-    if(q.id==='sq_nimble_3')return 'Converse com Nimble sobre a mudança da primeira construção.';
     if(q.id==='sq_pip_1')return 'Busque a encomenda de sementes nos Serviços da cidade e entregue a Pip.';
     if(q.id==='sq_pip_2')return 'Converse com Pip sobre o fantasma do jardim.';
     if(q.id==='sq_pip_3')return 'Busque a carta trocada nos Serviços da cidade e devolva a Pip.';
     if(q.id==='sq_tovin_1')return 'Busque o formulário carimbado nos Serviços da cidade e entregue a Tovin.';
-    if(q.id==='sq_tovin_2')return 'Procure Yael na cidade durante o expediente noturno e traga seu testemunho a Tovin.';
-    if(q.id==='sq_tovin_3')return 'Converse com cinco moradores diferentes para reunir as assinaturas da carta comercial.';
     if(q.kind==='Collect'||q.kind==='Deliver'){
       const item=targetItem(q);
       if(D.items[item]){
@@ -1003,6 +1096,7 @@
   // Conclusão comum dos pedidos pessoais, com ou sem cena.
   function finishChain(s,q,st,chosen,p){
     const v=s.village;
+    social.act(v,chosen,'request');
     if(['Collect','Deliver'].includes(q.kind))add(s.bag,deliveryItem(s,q),-q.qty);st.done=true;
     const {gold,xp}=personalRewards(q);
     s.gold+=gold;globalThis.Aventura?.rewardXp?.(s,xp);v.friend[chosen]=count(v.friend,chosen)+8;
@@ -1040,6 +1134,7 @@
       const name=person+' · '+q.step+'/'+requestsFor(q.npc).length;
       addEntry({...q,name},st,'personal',q.npc,desc,[objective(item?label(item):desc,chainProgress(s,q,st),q.qty,item)],personalRewards(q));
     }
+    orders?.journal(s,matches,addEntry,objective,label,basePrice);
     for(const [day,event] of Object.entries(festivals)){
       const [id,title,goal,gold,xp]=festivalMissions[event.id];
       for(const [key,st] of Object.entries(v.events)){
@@ -1064,7 +1159,7 @@
     const v=s.village;
     for(const q of personal){
       const st=v.chainLog[q.id];if(!st||st.done||chainProgress(s,q,st)>=q.qty)continue;
-      const payload=targetItem(q),target=q.targetLabel||(q.target==='cave_singing_vein_15'?'veio cantante do andar 15':labels[payload]||q.target.replaceAll('_',' '));
+      const payload=targetItem(q),target=q.targetLabel||({candle:'Vela da vigília',temple_litany_fragment:'Fragmento da litania',cave_singing_vein_15:'veio cantante do andar 15'})[q.target]||labels[payload]||q.target.replaceAll('_',' ');
       if((q.kind==='Collect'||q.kind==='Deliver') && q.target!=='festival_feast' && !D.items[payload] && area===(q.kind==='Collect'?'forest':'services')){
         work(area+':objective:'+q.id,'Buscar · '+target,'Pedido de '+D.people[q.npc].name,2,'',()=>{add(s.bag,payload,1);return 'Obtido · '+target;});
       }
@@ -1292,7 +1387,8 @@
   function list(s,area,contact) {
     const v=init(s),out=[];
     if(Object.hasOwn(rural().modules,area))return rural().actions(s,area);
-    function opt(id,title,detail,blocked,run,documento,offer){out.push({id:'v:'+id,label:title,detail:detail||'',disabled:blocked||'',run,...(documento&&{documento}),...(offer&&{offer})});}
+    function opt(id,title,detail,blocked,run,documento,offer,giftItem){out.push({id:'v:'+id,label:title,detail:detail||'',disabled:blocked||'',run,...(documento&&{documento}),...(offer&&{offer}),...(giftItem&&{giftItem})});}
+    if(area==='shrine'&&v.epilogue)globalThis.Epilogo.shrine(s,(id,...args)=>opt('shrine:'+id,...args),add);
     function work(id,title,detail,energy,blocked,run){
       if(id.startsWith('plots:')&&energy>0&&lunar.event(s.day)==='alihana'){
         energy=Math.max(1,energy-1);detail=detail.replace(/\d+ energia/,'').trim()+' · Alihana · '+energy+' vigor';
@@ -1314,6 +1410,7 @@
     const person=D.people[v.chosen]||D.people.npc_renko;
 
     switch(area){
+    case 'invites':invites.responses(s,opt);break;
     case 'plots': {
       const p=v.plots[v.index],c=crops[p.seed];
       opt('plots:prev','Canteiro anterior','',null,()=>{v.index=(v.index+v.plots.length-1)%v.plots.length;return 'Canteiro '+(v.index+1);});
@@ -1349,6 +1446,12 @@
     case 'water': {
       const well=area==='well';
       if(well?!atWell(s):v.inGreenhouse)break;
+      if(well&&s.scene==='farm'&&v.epilogue?.dario==='farm'&&s.hour>=6&&s.hour<12)
+        opt('well:dario','Conversar com Dário','Junto à bica','',()=>[
+          '“Apertei só a porca de fora. A outra eu queria te mostrar antes.”',
+          '“Guardei uns feijões pra semente. Se sobrar um, desta vez você escolhe onde dar o nó.”',
+          '“Sua mãe achava que eu não sabia fazer café. Ainda bem que ela não provou o de hoje.”'
+        ][s.day%3]);
       const spot=fishingSpot(s),season=calendar(s).season;
       if(s.scene==='farm'){
         const max=rural().capacity(v);
@@ -1481,6 +1584,7 @@
         if(early)opt(area+':sleepNow','Dormir agora',price+'8 a 10 horas de sono'+warning,blocked,()=>{s.gold-=cost;return rest(s,true);});
         opt(area+':sleep',early?'Dormir até amanhã':'Dormir agora',price+(early?'Deitar às 22h e acordar entre 6h e 8h':'8 a 10 horas de sono')+warning,blocked,()=>{s.gold-=cost;return rest(s);});
       }
+      if(area==='bed')stories.bedtime(s,opt);
       if(area!=='festival')opt(area+':wait','Aguardar 1 hora','O horário altera o atendimento da cidade.','',()=>{advanceHours(s);return 'Agora são '+Math.floor(s.hour)+'h.';});
       const event=festivals[yearDay(s)];
       if(area==='festival'&&event){
@@ -1492,7 +1596,8 @@
           return combat.startFestival(s,checkpoint.key,checkpoint.stage,checkpoint.escort);
         });
         if(!near(booth.spot))break;
-        opt(area+':festival','Receber o prato e o presente',event.name,once('festival'),()=>{v.daily.festival=true;add(s.bag,event.dish,1);add(s.bag,event.gift,1);return 'Você recebeu o prato e o presente de '+event.name+'.';});
+        occasions?.offer(s,area,eventoNaPraca(s).hosts[0],opt);
+        opt(area+':festival','Receber o prato e o presente',event.name,v.daily.festival?'Já recebeu o prato e o presente.':'',()=>{v.daily.festival=true;add(s.bag,event.dish,1);add(s.bag,event.gift,1);return 'Você recebeu o prato e o presente de '+event.name+'.';});
         if(area==='festival'&&event.id==='festival_veus')offerVeil('');
         const [id,title,goal,gold,xp]=festivalMissions[event.id],key=id+'_y'+calendar(s).year,st=v.events[key];
         if(!st)opt(area+':enroll','Participar · '+event.name,title,'',()=>{
@@ -1500,7 +1605,7 @@
         });
         else if(!st.done){
           const n=festivalProgress(s,id,st);
-          opt(area+':festival-finish','Entregar · '+event.name,title+' · '+Math.min(n,goal)+'/'+goal,n<goal?'Objetivo pendente.':'',()=>{
+          opt(area+':festival-finish','Entregar · '+event.name,title+' · '+Math.min(n,goal)+'/'+goal,n<goal?title+' · '+n+'/'+goal:'',()=>{
             st.done=true;if(id==='fq_colheita')add(s.bag,Object.keys(s.bag).find(k=>k.startsWith('item_crop_')&&k.endsWith('_gold')),-1);
             s.gold+=gold;globalThis.Aventura?.rewardXp?.(s,xp);return 'Festival concluído · '+gold+' ouro.';
           });
@@ -1511,7 +1616,7 @@
     case 'shrine':{
       const id=festivals[yearDay(s)]?.id,night=s.hour>=18||s.hour<6;
       if(id==='festival_vigilia')opt('shrine:vigil','Velar junto à Fonte','Festival da Vigília',!night?'Volte à noite.':once('vigil'),()=>{v.daily.vigil=true;return 'A chama da vigília foi acesa.';});
-      if(id==='festival_luas')for(const moon of ['Alihana','Senya','Nyx'])opt('shrine:echo:'+moon,'Ouvir eco de '+moon,'Festival das Luas',!night?'Volte à noite.':once('echo/'+moon),()=>{v.daily['echo/'+moon]=true;return 'O eco de '+moon+' respondeu.';});
+      if(id==='festival_luas'&&s.adv?.ending!=='seal')for(const moon of ['Alihana','Senya','Nyx'])opt('shrine:echo:'+moon,'Ouvir eco de '+moon,'Festival das Luas',!night?'Volte à noite.':once('echo/'+moon),()=>{v.daily['echo/'+moon]=true;return 'O eco de '+moon+' respondeu.';});
       break;
     }
     case 'buildings': {
@@ -1639,6 +1744,7 @@
               if(!Number.isSafeInteger(s.gold+actual.total))return 'Saldo máximo atingido.';
               provenance.take(s,'bag',id,quantity);
               add(s.bag,id,-quantity);demand.record(v,s.day,id,quantity);s.gold+=actual.total;v.saleRevision=(v.saleRevision||0)+1;if(id.startsWith('item_crop_'))v.sales+=quantity;
+              if(!stall&&shop.npc==='npc_renko'&&demand.quote(s,id).rate<1)remarks.cheapSale(s);
               return (stall?'Venda na barraca concluída':'Venda concluída')+' · +'+actual.total+' ouro.';
             }});
         }
@@ -1673,11 +1779,16 @@
         if(['npc_zrix','npc_shop_general_store','npc_renko'].includes(shop.npc)){
           for(const kind of ['improvised_lure','field_dressing','camp_supply','irrigator_charge'])supplies['item_consumable_'+kind]=[6,1,0,''];
         }
+        const lot=meetings?.city?.lot(s,shop.npc);
         for(const [id,[limit,finite,override,tag]] of Object.entries({...supplies,...shop.stock})){
           const qty=id.startsWith('item_ammo_arrow_')?10:1;
-          const key=shopId+'/'+id,stock=limit-(v.stock[key]||0),price=Math.max(1,Math.round((id===feed?rural().get('hay').prices[1]:override||qty*basePrice(id)*shop.buy)*(1-bonus(s,'ShopBuyReductionPercent'))));
+          const delivery=finite&&orders?.lot(s,shopId,id);
+          const extra=(finite&&lot?.item===id?lot.extra:0)+(delivery?.extra||0);
+          const note=[crops[id]?seasonText(crops[id]):'',delivery?.discount?(globalThis.Idioma?.atual()==='en'?'First loaf −10%':'Primeiro pão −10%'):'',...[lot?.item===id&&finite&&lot,delivery].filter(Boolean).map(row=>globalThis.Idioma?.atual()==='en'?row.where[1]+' · +'+row.extra+' in stock':row.where[0]+' · +'+row.extra+' no estoque')].filter(Boolean).join(' · ');
+          const key=shopId+'/'+id,stock=limit+extra-(v.stock[key]||0),regular=Math.max(1,Math.round((id===feed?rural().get('hay').prices[1]:override||qty*basePrice(id)*shop.buy)*(1-bonus(s,'ShopBuyReductionPercent'))));
+          const price=delivery?.discount?Math.max(1,Math.round(regular*.9)):regular;
           const blocked=reason||(tag&&!v.flags[tag]?'Requer '+tag+'.':finite&&stock<=0?'Estoque esgotado.':s.gold<price?'Ouro insuficiente.':'');
-          out.push({id:'v:market:buy:'+id,label:'Comprar · '+label(id)+(qty>1?' ×'+qty:''),detail:price+' ouro'+(finite?' · estoque '+stock:'')+(crops[id]?' · '+seasonText(crops[id]):''),disabled:blocked,offer:{item:id,quantity:qty,price,stock:finite?stock:null,note:crops[id]?seasonText(crops[id]):''},
+          out.push({id:'v:market:buy:'+id,label:'Comprar · '+label(id)+(qty>1?' ×'+qty:''),detail:price+' ouro'+(finite?' · estoque '+stock:'')+(note?' · '+note:''),disabled:blocked,offer:{item:id,quantity:qty,price,stock:finite?stock:null,note,...(extra?{extra}:{})},
             run:()=>{s.gold-=price;paidItem(s,id,qty,price);v.stock[key]=(v.stock[key]||0)+1;return 'Compra concluída · '+label(id)+'.';}});
         }
       }
@@ -1723,14 +1834,54 @@
       const addr=Object.entries(D.homes).find(([,h])=>h.residents.includes(chosen))?.[0];
       const plan=routines.plan(s,chosen),awakeHere=plan&&plan.activity!=='sleep'&&plan.place===(s.scene==='interior'?s.house:s.scene);
       const blocked=!visitor&&plan&&!awakeHere?'Está descansando.':'';
+      if(awakeHere&&v.epilogue)globalThis.Epilogo.residents(s,area,chosen,opt);
+      if(awakeHere&&!sceneReady(s,chosen)){
+        const eligible=chosen==='npc_liora'&&friendLevel(v,chosen)>=5&&v.chainLog.sq_liora_3?.done&&
+          !social.block(v,chosen)&&partners(v)<2;
+        globalThis.FamiliaVaalara?.offerPartner?.(s,area,chosen,opt);
+        meetings?.life?.offer(s,area,chosen,opt);
+        if(meetings?.memories.offer(s,area,chosen,opt,social))break;
+        if(orders?.offer(s,area,chosen,opt,{price:basePrice,label,add,social}))break;
+        if(stories.offer(s,area,chosen,opt,eligible))break;
+      }
+      if(awakeHere){invites.offer(s,area,chosen,opt);occasions?.offer(s,area,chosen,opt);social.offer(s,area,chosen,opt);}
       if(!visitor&&!blocked)affinityService(s,chosen,opt);
-      opt(area+':talk','Conversar com '+p.name,addr?homeName(addr):'Viajante',blocked,()=>{
+      function converse(){
         v.chosen=chosen;v.node=tree.node_greeting?'node_greeting':Object.keys(tree)[0]||null;
-        recordTalk(v,chosen);track(s,'Talk',chosen);
-        if(!v.daily['talk'+chosen]){deepen(v,chosen,'talk');v.friend[chosen]=count(v.friend,chosen)+1;v.daily['talk'+chosen]=true;}
-        return greeting(s,chosen)||tree[v.node]?.text||p.hello;
+        if(!arrivalLine(v,chosen)||!occasions?.birthday(s,chosen)){
+          const first=firstClue(v,chosen);
+          if(first)v.daily['clue'+chosen]=first[0];
+          if(chosen!=='npc_corvus'||!v.quests[plotline.trial]||s.house==='House_Temple')recordTalk(v,chosen);
+        }
+        track(s,'Talk',chosen);
+        if(!v.daily['talk'+chosen]){social.act(v,chosen,'talk');deepen(v,chosen,'talk');v.friend[chosen]=count(v.friend,chosen)+1;v.daily['talk'+chosen]=true;}
+        return dailyTalk?.milestone(s,chosen,true)||greeting(s,chosen,!sceneReady(s,chosen))||tree[v.node]?.text||p.hello;
+      }
+      opt(area+':talk','Conversar com '+p.name,addr?homeName(addr):'Viajante',blocked,converse);
+      const clue=arrivalLine(v,chosen);
+      if(clue&&v.node==='node_greeting'&&(occasions?.birthday(s,chosen)||!firstClue(v,chosen))){
+        opt(area+':say:mission',D.story.find(q=>q.id===clue[0]).name,p.name,blocked,()=>{
+          v.node='mission_'+chosen;recordTalk(v,chosen);return clue[1];
+        });
+      }else if(clue&&(v.node==='node_greeting'||v.node==='mission_'+chosen))opt(area+':say:arrival',clue[2],p.name,blocked,()=>{
+        v.node='arrival_'+chosen;return clue[3];
       });
-      if(node)for(const [word,next] of node.choices)if(tree[next])opt(area+':say:'+next,word,p.name,blocked,()=>{v.node=next;return tree[next].text;});
+      const inScene=sceneReady(s,chosen);
+      const resume=inScene&&(!v.node||v.node==='node_greeting'||v.node==='turn_'+chosen)&&dailyTalk?.milestone(s,chosen);
+      if(resume){
+        opt(area+':say:resume',globalThis.Idioma?.atual()==='en'?'And your request?':'E o seu pedido?',p.name,blocked,()=>{
+          if(v.node!=='turn_'+chosen)converse();
+          v.node=null;
+          return cenas.pt(inScene.text);
+        });
+      }
+      if(awakeHere&&!inScene&&!remarks.current(s,chosen)){
+        if(!social.followUp(s,area,chosen,plan,opt))hints.offer(s,area,chosen,plan,opt);
+      }
+      if(!resume&&(v.node==='turn_'+chosen||v.node==='mission_'+chosen||v.node==='arrival_'+chosen||v.node?.startsWith?.('heard_'+chosen+'_')||hints.reply(s,chosen))&&tree.node_hub){
+        opt(area+':say:node_hub','Voltar.',p.name,blocked,()=>{v.node='node_hub';return tree.node_hub.text;});
+      }
+      if(!resume&&node)for(const [word,next] of node.choices)if(tree[next])opt(area+':say:'+next,word,p.name,blocked,()=>{v.node=next;if(next==='node_role'&&!inScene)social.introduce(v,chosen);return tree[next].text;});
       const gifts=Object.keys(s.bag).filter(id=>count(s.bag,id)>0&&(D.giftItems[id]||/crop_|food_|fish_|^item_gift_/.test(id)));
       const birthday=D.birthdays[chosen]===yearDay(s);
       const multiplier=(v.romance[chosen]?.stage>=2?1.5:1)*(birthday?2:1);
@@ -1738,14 +1889,16 @@
         const points=gift?Math.round(giftPoints(chosen,gift)*multiplier):0;
         const detail=gift?'Amizade '+(points>0?'+':'')+points+' · um presente por dia':'Um presente por dia';
         opt(area+':gift'+(i?':'+gift:''),'Presentear · '+(gift?label(gift):p.name),detail,blocked||once('gift'+chosen)||(!gift?'Leve um presente na mochila.':''),()=>{
-          add(s.bag,gift,-1);v.friend[chosen]=Math.max(0,count(v.friend,chosen)+points);v.daily['gift'+chosen]=true;v.daily['mood'+chosen]=points<=-5?'hatred':points<0?'disdain':points>=4?'love':points>0?'happiness':undefined;if(points>0)deepen(v,chosen,'gift');
-          return p.name+' · '+(birthday?'aniversário · ':'')+'amizade '+(points>=0?'+':'')+points+'.';
-        });
+          const preference=social.gift(v,chosen,gift);add(s.bag,gift,-1);v.friend[chosen]=Math.max(0,count(v.friend,chosen)+points);v.daily['gift'+chosen]=true;v.daily['mood'+chosen]=points<=-5?'hatred':points<0?'disdain':points>=4?'love':points>0?'happiness':undefined;if(points>0){deepen(v,chosen,'gift');remarks.gift(s,chosen);}else if(points<0)social.act(v,chosen,'offend');
+          if(preference){hints.confirm(v,chosen,gift,preference);v.node='gift_'+chosen;}
+          const reaction=preference&&sceneReady(s,chosen)?social.reply(s,chosen)+' ':'';
+          return reaction+p.name+' · '+(birthday?'aniversário · ':'')+'amizade '+(points>=0?'+':'')+points+'.';
+        },null,null,gift);
       }
-      if(D.romanceable.includes(chosen)&&!v.romance[chosen]){
+      if(chosen!=='npc_liora'&&D.romanceable.includes(chosen)&&!v.romance[chosen]){
         const end=D.chains.find(q=>q.npc===chosen&&q.step===3);
-        opt(area+':confess','Confessar sentimentos',p.name,blocked||(friendLevel(v,chosen)<5?'Requer nível 5 de amizade.':end&&!v.chainLog[end.id]?.done?'Conclua a cadeia pessoal deste morador.':partners(v)>=2?'Você já tem dois parceiros.':''),()=>{
-          v.romance[chosen]={stage:1,gift:0,talk:0,day:s.day};return p.name+' correspondeu aos seus sentimentos.';
+        opt(area+':confess','Confessar sentimentos',p.name,blocked||(friendLevel(v,chosen)<5?'Requer nível 5 de amizade.':end&&!v.chainLog[end.id]?.done?'Conclua a cadeia pessoal deste morador.':social.block(v,chosen)||(partners(v)>=2?'Você já tem dois parceiros.':'')),()=>{
+          v.romance[chosen]={stage:1,gift:0,talk:0,day:s.day};social.act(v,chosen,'confess');return p.name+' correspondeu aos seus sentimentos.';
         });
       }
       if(p.shop&&D.shops[p.shop]&&shopLocal(s,p.shop))opt(area+':selectshop','Consultar o comércio de '+p.name,'Ver as mercadorias deste atendente',blocked||(!open(s,chosen)?'Loja fechada · '+hours(chosen):''),()=>{v.activeCounter=chosen;v.shop=p.shop;v.marketTab='buy';return 'Mercado selecionado · '+p.name;});
@@ -1768,18 +1921,20 @@
           const scene=sceneFor(q.id);
           if(scene){
             // A conversa acontece na cena; os outros pedidos chegam à cena ao cumprir o objetivo.
-            const wait=blocked||(q.kind==='Talk'?scene.when?.(s)||'':n<q.qty?pending:'');
-            for(const c of scene.choices)opt(area+':scene:'+q.id+':'+c.id,cenas.pt(c.label),'Escolha · pedido '+q.step+'/'+requests.length,wait,()=>{
+            const wait=blocked||sceneWait(s,q,scene,n);
+            if(!resume)for(const c of scene.choices)opt(area+':scene:'+q.id+':'+c.id,wait?'Pedido pessoal '+q.step+'/'+requests.length:cenas.pt(c.label),wait?'':'Escolha · pedido '+q.step+'/'+requests.length,wait,()=>{
               const reward=finishChain(s,q,st,chosen,p);
-              st.choice=c.id;
+              st.choice=c.id;social.choice(s,chosen,c);
+              if(q.id==='sq_pip_1')v.node='pip_receipt';
               for(const [npc,delta] of Object.entries(c.friend||{}))v.friend[npc]=Math.max(0,count(v.friend,npc)+delta);
               // A escolha reverbera pelos laços entre moradores e pelos valores de quem já conhece o jogador.
-              const echo=relacoes?relacoes.propagar(c.friend||{},c.tags||[],npc=>count(v.friend,npc)>0):{};
+              const echo=relacoes&&!social.privateChoice(c)?relacoes.propagar(c.friend||{},c.tags||[],npc=>count(v.friend,npc)>0):{};
               for(const [npc,delta] of Object.entries(echo))v.friend[npc]=Math.max(0,count(v.friend,npc)+delta);
               const named=sign=>Object.entries(echo).filter(([,d])=>Math.sign(d)===sign).map(([npc])=>npcName(npc));
               const liked=named(1),disliked=named(-1);
               const reactions=(liked.length?' '+liked.join(', ')+(liked.length>1?' aprovaram.':' aprovou.'):'')+(disliked.length?' '+disliked.join(', ')+(disliked.length>1?' não gostaram.':' não gostou.'):'');
               for(const flag of c.flags||[])v.flags[flag]=true;
+              remarks.choice(s,c.flags||[]);
               for(const [npc,mood] of Object.entries(c.attitude||{}))(v.attitude??={})[npc]=mood;
               if(c.hours)advanceHours(s,c.hours);
               return cenas.pt(c.result)+reactions+' '+reward;
@@ -1873,8 +2028,13 @@
         if(!st)opt('quests:story:'+q.id,'Campanha · '+q.name,q.desc,'',()=>{v.quests[q.id]={done:false,spoken:false,kills:kills(s)};return 'Capítulo iniciado · '+q.name;});
         else{
           const needs=storyNeeds(s,q,st);
-          opt('quests:finish:'+q.id,'Concluir · '+q.name,needs.join(' · ')||q.desc,needs[0],()=>{
-            if(q.cost)spend(s.bag,q.cost);s.gold+=q.gold;st.done=true;
+          const rescue=q.id===meetings?.life?.crisis&&meetings.life.active(s);
+          if(rescue&&!needs.length)meetings.life.review(s,opt);
+          if(rescue&&!v.rescue?.plan)needs.push('Reveja o resgate antes de autorizar a descarga.');
+          const submit=rescue?(globalThis.Idioma?.atual()==='en'?'Confirm discharge':'Confirmar descarga'):'Concluir · '+q.name;
+          opt('quests:finish:'+q.id,submit,needs.join(' · ')||q.desc,needs[0],()=>{
+            if(q.cost)spend(s.bag,q.cost);s.gold+=q.gold;st.done=true;st.finishedDay=s.day;
+            if(rescue){meetings.life.resolve(s);init(s);}
             // O capítulo seguinte começa e passa a ser acompanhado, como a própria história pede.
             const next=D.story.find(x=>!v.quests[x.id]?.done);
             if(next&&!v.quests[next.id]){v.quests[next.id]={done:false,spoken:false,kills:kills(s)};v.trackedQuest=next.id;}
@@ -1892,7 +2052,7 @@
       }break;
     }
     case 'companions':{
-      const ids=Object.keys(routines.profiles).filter(id=>friendLevel(v,id)>=1||Object.hasOwn(v.companions,id));
+      const ids=Object.keys(routines.profiles).filter(id=>!social.absent(v,id)&&(friendLevel(v,id)>=1||Object.hasOwn(v.companions,id)));
       const selected=v.focus,workers=farmWorkers(v);
       if(selected&&Object.hasOwn(v.companions,selected)){
         const active=v.party.includes(selected);
@@ -1947,11 +2107,18 @@
     const v=init(s),p=v.plots[v.index],crop=crops[p.seed],c=calendar(s),home=D.homes[s.house];
     const plotLine='Canteiro '+(v.index+1)+' de '+v.plots.length+' · '+(crop?label(crop.output+(lunar.suffix[p.mutation]||''))+' · '+(p.seed===orchid&&p.age>=6&&!p.bloom?'botão · pico D'+rural().get('lunar').nextBloom(s.day,p.age,p.zone==='greenhouse')+' às 18h':p.age>=crop.days?'maduro':(p.age+(p.progress||0)/100).toFixed(2).replace(/\.00$/,'').replace('.',',')+'/'+crop.days+' dias-base')+' · '+(p.watered?'regado':'seco'):(p.tilled?'terra preparada':'terra firme'));
     switch(area){
+      case 'shrine':{
+        if(v.epilogue)return globalThis.Epilogo.status(s);
+        const records=v.quests.mq_act1_02_registros_perdidos;
+        return s.scene==='farm'&&(records?.spoken||records?.done)&&!v.quests.mq_act1_03_eco_da_agua?.done
+          ?['Como Maelor pediu, você conta os reflexos. Um deles continua ali mesmo quando sua mão cobre o céu.']:[];
+      }
       case 'festival':{
         const event=eventoNaPraca(s);
         if(!event)return ['A festa terminou.'];
-        const [id,title]=festivalMissions[event.id],mission=v.events[id+'_y'+c.year];
-        return [event.name,...event.hosts.map(id=>D.people[id].name+' · '+routines.plan(s,id).intent),mission?.done?'Objetivo concluído neste ano.':title];
+        const [id,title,goal]=festivalMissions[event.id],mission=v.events[id+'_y'+c.year];
+        const progress=mission&&!mission.done?' · '+Math.min(goal,festivalProgress(s,id,mission))+'/'+goal:'';
+        return [event.name,...event.hosts.map(id=>D.people[id].name+' · '+routines.plan(s,id).intent),mission?.done?'Objetivo concluído neste ano.':title+progress];
       }
       case 'plots':{
         const wait=Math.ceil((s.adv?.surfaceVigorReady||0)-(s.adv?.clock||0));
@@ -1969,7 +2136,7 @@
         return [n+(n===1?' animal':' animais')+' · '+r+(r===1?' ração':' rações')+' na mochila.',...rural().get('hay').budget(s)];
       }
       case 'bed':{
-        const tomorrow=s.day+1,visitor=scheduledVisitor(tomorrow);
+        const tomorrow=s.day+1,visitor=scheduledVisitor(tomorrow,v);
         return ['Próxima manhã · '+climate(tomorrow)+(visitor?' · Visita de '+D.people[visitor].name:''),lunar.name(tomorrow)&&lunar.forecast(tomorrow)[0],rural().get('nyx')?.forecast(s),rural().get('hay').upkeep(v)&&rural().get('hay').maintenance(v)].filter(Boolean);
       }
       case 'tavern':return ['Estalagem Panela-Funda · o salão público abre 24 horas.'];
@@ -1982,18 +2149,19 @@
       case 'residents':case 'visitors':{
         let id=area==='visitors'?visitante(s):v.chosen;
         if(area==='residents'&&s.scene==='interior'){const here=routines.peopleAt(s,s.house);if(!here.includes(id))id=here[0];}
+        if(social.absent(v,id))return ['Ninguém por aqui neste horário.'];
         const person=D.people[id],relationship=v.romance[id],intent=routines.plan(s,id)?.intent;
-        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),(sceneReady(s,id)&&cenas.pt(sceneReady(s,id).text))||(v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(routines.profiles[id]?[inviteHint(v,id)]:[]),...(relationship?[stages[relationship.stage]+(relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
+        return person?[person.name+' · Amizade nível '+friendLevel(v,id)+' ('+count(v.friend,id)+' pontos)'+(yearDay(s)===D.birthdays[id]?' · Aniversário hoje':''),arrivalReply(s,id)||(sceneReady(s,id)&&cenas.pt(sceneReady(s,id).text))||meetings?.life?.reply(s,id)||(v.node==='vida_echo'&&meetings?.life?.line(s,id))||meetings?.memories.reply(s,id)||orders?.reply(s,id)||globalThis.FamiliaVaalara?.partnerReply?.(s,id)||stories.reply(s,id)||hints.reply(s,id)||social.reply(s,id)||(!v.node||v.node==='node_greeting'?greeting(s,id):null)||D.dialogues[id]?.[v.node]?.text||person.hello,...(intent?[intent]:[]),...(routines.profiles[id]?[inviteHint(v,id)]:[]),...(relationship?[(stories.married(v,id)?'Casamento':stages[relationship.stage])+(id!=='npc_liora'&&relationship.stage<3?' · '+relationship.talk+'/3 interações · '+relationship.gift+'/1 presente':'')]:[])]:['Ninguém por aqui neste horário.'];
       }
       case 'services':return s.scene==='town'?['Consulte os endereços e caminhe até o atendimento.']:['Serviços de '+homeName(s.house)+'.'];
       case 'quests':return [...D.story,...quests].filter(q=>v.quests[q.id]).map(q=>q.name+' · '+(v.quests[q.id].done?'Concluída':q.requirements||q.desc)).concat(personal.filter(q=>v.chainLog[q.id]&&!v.chainLog[q.id].done).map(q=>D.people[q.npc].name+' · '+describeChain(q)));
       case 'companions':return [
         'Caverna '+v.party.length+'/1 · '+(v.party.map(npcName).join('')||'Sem acompanhante'),
         'Fazenda '+farmWorkers(v).length+'/3 · '+(farmWorkers(v).map(id=>npcName(id)+' ('+roles[v.companions[id]]+')').join(' · ')||'Escolha um morador e atribua um trabalho ao amanhecer.'),
-        'Primeiro aliado · Pip Semente-Solta aceita o convite com 10 pontos e o primeiro pedido. Para a caverna, faça o segundo e alcance 20 pontos. Ele gosta de peixe comum (+3).',
+        ...(social.absent(v,'npc_pip')?[]:['Primeiro aliado · Pip Semente-Solta aceita o convite com 10 pontos e o primeiro pedido. Para a caverna, faça o segundo e alcance 20 pontos.']),
         'Outros moradores · 30 pontos e primeiro pedido para convidar. Caverna · 60 pontos e segundo pedido como prova de confiança.',
         'Por dia · conversa +1 e um presente. Favorito +4, apreciado +2, neutro 0, indesejado −2 ou detestado −6. Aniversário dobra o efeito. Pedido concluído +8.',
-        ...Object.keys(routines.profiles).filter(id=>v.friend[id]>0&&v.friend[id]<10&&!Object.hasOwn(v.companions,id)).map(id=>npcName(id)+' · '+inviteHint(v,id))
+        ...Object.keys(routines.profiles).filter(id=>!social.absent(v,id)&&v.friend[id]>0&&v.friend[id]<10&&!Object.hasOwn(v.companions,id)).map(id=>npcName(id)+' · '+inviteHint(v,id))
       ];
       default:return [];
     }
@@ -2142,7 +2310,7 @@
     if(group==='homes'&&D.homes[id]){s.scene='town';if(doorReason(s,id))s.hour=21;enter(s,id);return 'interior';}
     return null;
   }
-  const api={farmDate,workshopPlan,orderCraft,rest,projectPrice,init,actions,act,info,journal,trackQuest,reviewCraft,chestStacks:chestPlan.chestStacks,reviewChest:chestPlan.reviewChest,reviewSale,stackSaleQuote,preset,preview,fishingSpot,shipmentQuote,pendingShipment:s=>Math.round(shipmentValue(s,nextShipmentBonus(s))),presets:Object.entries(scenarios).map(([id,[name]])=>[id,name]),presetArea:id=>scenarios[id]?.[1],
+  const api={climate,farmDate,workshopPlan,orderCraft,rest,projectPrice,init,actions,act,info,journal,trackQuest,reviewCraft,chestStacks:chestPlan.chestStacks,reviewChest:chestPlan.reviewChest,reviewSale,stackSaleQuote,preset,preview,fishingSpot,shipmentQuote,pendingShipment:s=>Math.round(shipmentValue(s,nextShipmentBonus(s))),presets:Object.entries(scenarios).map(([id,[name]])=>[id,name]),presetArea:id=>scenarios[id]?.[1],
     animalCycles,growingDays,shelterFor,plotEnergy:workEnergy,practiceWork,
     plotChoice(s,index,id){
       const v=s.village,old=v.index;

@@ -240,8 +240,14 @@ const Oficina = (() => {
       for(const s of [-1,1])line(gold,dot(chest,dx*4+s*5,0),pin);
       gem(pin,opt.pendant.color);
     }
+    const axialWalk=!costume&&A(dx)<.1&&(p.walk||p.idle)&&!g;
     function arm({shoulder,elbow,hand,s}){
       if(costume?.armArt)return costume.armArt(ctx,{shoulder,elbow,hand,s},p,{part,dot,between});
+      // Volume da manga visto por trás, sem mudar a pega nem a costura do rig.
+      if(axialWalk&&p.back&&farmShirt){
+        shoulder=dot(shoulder,2*s,0);
+        elbow=dot(elbow,s,0);
+      }
       const upper=between(shoulder,elbow,.68);
       part(shoulder,elbow,costume?.arm??5*(fit?.arms??1),costume?.forearm??4*(fit?.arms??1),costume?.sleeve||(bare&&!opt.farmer?hide:fabric));
       if(bare&&!opt.farmer){
@@ -365,8 +371,11 @@ const Oficina = (() => {
       ctx.restore();
     }
     function sword(h,v,sheathed=false,offhand=false){
-      const [x,y]=v,len=Piloto.weaponLength(model),mag=Math.max(.25,Math.hypot(x,y)),nx=-y/mag,ny=x/mag;
-      const at=(d,k=0)=>dot(h,x*d+nx*k,y*d+ny*k);
+      const [x,y]=v,len=Piloto.weaponLength(model)+(opt.stance?.shaftExtra||0),mag=Math.max(.25,Math.hypot(x,y)),nx=-y/mag,ny=x/mag;
+      // A mão dominante segura perto do pomo. Deslocar a peça inteira,
+      // preservando o comprimento e o segundo ponto de apoio.
+      const grip=p.joined&&p.cut&&!sheathed&&!offhand?(opt.stance?.gripEnd||0):0;
+      const at=(d,k=0)=>dot(h,x*(d+grip)+nx*k,y*(d+grip)+ny*k);
       line(ink,at(-7),at(6),5);line(hide[1],at(-7),at(5),3);
       for(let j=-5;j<3;j+=3)line(gold,at(j,-1),at(j,1));
       gem(at(-8),accent);
@@ -385,12 +394,20 @@ const Oficina = (() => {
           line(silver[4],at(shaft),end);
           line(gold,at(shaft-3,-3),at(shaft-3,3),2);
         }else if(family==='hammer'||family==='axe'){
-          const axe=family==='axe',sign=dx<-.1?-1:1;
+          // Visto pelas costas, o machado desce pelo ombro esquerdo. O fio lidera a descida.
+          const axe=family==='axe',sign=dx<-.1||(axe&&dy<-.99&&!sheathed)?-1:1;
           for(const outline of [true,false])for(let j=axe?-10:-6;j<=(axe?7:6);j++){
             const width=axe?13-R((j+1)*(j+1)*.067):9-(A(j)>4?2:0);
             const base=axe?(j<-4?-R(6*Math.sqrt((-4-j)/6)):j>5?0:4):width;
             const edge=at(reach+j,width*sign),heel=at(reach+j,-base*sign);
             if(outline){line(ink,heel,edge,3);continue;}
+            if(!axe&&j===0&&!sheathed)opt.contactSample?.(end,at(0),
+              Array.from({length:13},(_,i)=>{
+                const r=Math.abs(i-6)>4?7:9;
+                return [at(reach+i-6,r),at(reach+i-6,-r),at(reach+i-6)];
+              }).flat());
+            if(axe&&j===-1)opt.contactSample?.(edge,heel,
+              Array.from({length:18},(_,i)=>at(reach+i-10,(13-R((i-9)*(i-9)*.067))*sign)));
             line(silver[j===5?4:j>1?3:j===-5?2:1],heel,edge);
             line(silver[4],edge,at(reach+j,(width-1)*sign),2);
             if(!axe)line(silver[2],heel,at(reach+j,(-base+1)*sign),2);
@@ -437,7 +454,7 @@ const Oficina = (() => {
           gem(end,accent);
         }
         if(family!=='flail')sparks(at(10),end,0,({axe:10,hammer:10,spear:5,wand:5})[family]||7);
-        if(p.cut&&(family==='staff'||family==='wand')){
+        if(layer!=='pegada'&&p.cut&&(family==='staff'||family==='wand')){
           const staff=family==='staff',release=staff?(p.heavy?.69:.53):(p.heavy?.67:.45);
           const key=fx?opt.element:model.mat==='fire'?'fire':staff?'storm':'frost';
           const aura=fx||Encanto.make(ctx,key,frame);
@@ -453,6 +470,11 @@ const Oficina = (() => {
         return;
       }
       const guard=p.great&&!sheathed?12:3;
+      if((p.great||family==='sword')&&!sheathed&&!offhand)opt.contactSample?.(at(len),at(guard),
+        Array.from({length:len-guard},(_,i)=>{
+          const r=Math.min(p.great?4:metal===ice?3:2,R((len-guard-i-1)*.5));
+          return [at(guard+i+1,r),at(guard+i+1,-r)];
+        }).flat());
       if(guard>3){
         line(ink,at(-5),at(guard),6);line(boot[2],at(-5),at(guard),4);
         for(let k=-4;k<guard;k+=3)line(gold,at(k,-1),at(k,1));
@@ -565,6 +587,7 @@ const Oficina = (() => {
     function accessory(){
       if(!g)return;
       const {kind,t,p:old,pulse}=g,h=right.hand;
+      if(opt.oficioRevisto&&globalThis.FerramentasOficio?.special(g,h,dx,dy,{line,rect,dot,oval,gem,between}))return;
       if(old.oficio||old.survival){
         const unit=QuadrosPersonagem[old.key].height/66;
         const draw=old.oficio?OficioVisual.tool:SobrevivenciaVisual.held;
@@ -578,7 +601,7 @@ const Oficina = (() => {
           }
         }
       }else if(['pick','axe','hoe','shovel'].includes(kind)){
-        const u=cos(g.pitch)*dx+(dx<0?-.31:.31)*Math.abs(dy);
+        const u=cos(g.pitch)*dx+(g.arcSide??(dx<0?-1:1))*.31*Math.abs(dy);
         const v=cos(g.pitch)*dy*.34-sin(g.pitch);
         const at=(d,k=0)=>dot(h,u*d-v*k,v*d+u*k);
         const length=kind==='axe'?20:kind==='pick'?22:27,end=at(length);
@@ -727,6 +750,19 @@ const Oficina = (() => {
       sword(left.hand,p.secondBlade,false,true);
       part(left.hand,left.hand,3,3,costume?.skin||(leather?boot:skin));
     }
+    if(layer==='retrato'){
+      face();
+      ctx.restore();return;
+    }
+    if(layer==='pegada'){
+      held();
+      if(p.dual&&!onBack)offhand();
+      for(const {hand,elbow} of limbs){
+        const cuff=between(elbow,hand,.65);
+        part(cuff,hand,3,4,skin);
+      }
+      ctx.restore();return;
+    }
     if(layer==='secundaria'){
       const s=p.back?-1:1;
       sword(dot(hip,s*12,-4),[s*.48,.57],true,true);
@@ -739,13 +775,29 @@ const Oficina = (() => {
       adorn('costas');
       if(onBack&&!p.back&&!opt.hideStarter)carry();
       if(rear)held();
+      if(rear&&p.bow&&opt.stance?.bowArm&&p.raised>.45){
+        // Dedos sobre a empunhadura, atrás da cabeça e da roupa.
+        const palm=costume?.skin||skin;
+        part(left.hand,left.hand,3,3,palm);
+        line(palm[3],dot(left.hand,-1,-1),dot(left.hand,1,-1),1);
+      }
       if(p.back||g?.pitch>1)accessory();
       if(dualFar)offhand();
       if(mount?.behind)shield(mount);
     });
     const legs=limbs.slice().sort((a,b)=>p.walk&&A(dx)>.1?(a.s-b.s)*dx:a.foot[2]-b.foot[2]);
     group('pernas',()=>legs.forEach(leg));
-    const inFront=l=>costume&&!costume.equipped&&A(dx)<.1?dy>0:l.near;
+    // No eixo vertical, a torção da passada não troca a camada das mangas.
+    const fixedSeam=(opt.stance?.seam||opt.stance?.depth)&&(p.walk||p.idle)&&!g;
+    const axialSleeves=axialWalk||costume&&(!costume.equipped||fixedSeam)&&A(dx)<.1;
+    const inFront=l=>{
+      if((opt.foregroundGrip||opt.stance?.twoHandFront)&&p.joined)return true;
+      if(opt.stance?.bowArm){
+        if(l.s<0)return !p.back||l.near;
+        return !p.back;
+      }
+      return opt.stance?.rearGrip?false:axialSleeves?dy>0:l.near;
+    };
     group('bracos',()=>limbs.filter(l=>!inFront(l)).forEach(arm));
     group('roupa',()=>{
       torso();
@@ -791,10 +843,37 @@ const Oficina = (() => {
       if(p.bow&&!p.back&&(p.bolt||p.raised>.45))part(right.hand,right.hand,3,3,costume?.skin||(leather?boot:skin));
       adorn('maos');
       face();
+      // Na elevação frontal o braço de apoio cruza diante da barba.
+      if(opt.stance?.twoHandFront&&p.cut&&p.joined&&right.hand[1]<chest[1]+3){
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(chest[0]-17,head[1]+7,34,28);
+        ctx.rect(chest[0]+10,head[1]-5,16,20);
+        ctx.clip();
+        arm(right);
+        ctx.restore();
+      }
       adorn('frente');
 
     });
     ctx.restore();
+    if(layer==='all'&&opt.gripMask){
+      const mask=opt.gripMask;
+      mask.setTransform(1,0,0,1,0,0);
+      mask.clearRect(0,0,mask.canvas.width,mask.canvas.height);
+      const transform=ctx.getTransform();
+      mask.setTransform(transform);
+      if(opt.deferPortrait)opt.deferPortrait(()=>{
+        mask.save();mask.setTransform(transform);
+        paint(mask,base,opt,frame,'retrato',pose);
+        mask.restore();
+      });
+      paint(mask,base,{...opt,contactSample:null,element:null,runes:null},frame,'pegada',pose);
+      mask.resetTransform();
+      mask.globalCompositeOperation='source-in';
+      mask.drawImage(ctx.canvas,0,0);
+      mask.globalCompositeOperation='source-over';
+    }
   }
   return {paint};
 })();

@@ -1,6 +1,9 @@
 // Rotinas do elenco. Os horários vêm do relógio da campanha e as visitas nunca substituem um plantão no balcão.
 (() => {
   'use strict';
+  // O catálogo de animações também carrega as rotinas sem o módulo de encontros.
+  const meetings=globalThis.EncontrosMoradores||(typeof require==='function'?require('./encontros-moradores.js'):null);
+  const absent=(v,id)=>(meetings||globalThis.EncontrosMoradores)?.absent(v,id);
   const profiles={};
   function resident(id,street,speed,pause,work,after){
     profiles['npc_'+id]={street,speed,pause,work,after};
@@ -63,7 +66,8 @@
       geom.furniture.push({room,name,sprite:'bed',x:bounds.l+x,y:bounds.t+y,height:76,support:null,supplemental:true});
     }
   }
-  const open=(s,id)=>night(id)?s.hour>=20||s.hour<2:s.hour>=9&&s.hour<22;
+  const vigil=(s,id)=>id==='npc_gruta'&&s.village?.rescue?.lost==='npc_liora'&&s.day===s.village.rescue.resolved+1&&s.hour>=18;
+  const open=(s,id)=>!absent(s.village,id)&&!vigil(s,id)&&(night(id)?s.hour>=20||s.hour<2:s.hour>=9&&s.hour<22);
   // A cozinha da estalagem fica na outra ponta do salão. Gruta leva mais tempo na reposição.
   const stockEnd=id=>id==='npc_gruta'?17:16;
   const festivalHosts={
@@ -78,17 +82,21 @@
   };
   function hostOnDuty(s){
     const host=festivalHosts[data.festivals[(s.day-1)%112+1]?.id];
-    return host&&s.hour>=host[1]&&s.hour<host[2]?host:null;
+    return host&&!absent(s.village,host[0])&&s.hour>=host[1]&&s.hour<host[2]?host:null;
   }
-  function plan(s,id){
+  function basePlan(s,id){
     const profile=profiles[id];if(!profile)return null;
     const {home,counter}=addresses[id]||{},hour=s.hour,working=open(s,id),v=s.village;
+    if(absent(v,id))
+      return {place:undefined,activity:'listen',intent:'',route:id,speed:profile.speed,pause:profile.pause};
+    if(vigil(s,id))return {place:undefined,activity:'sleep',intent:'',route:id,speed:profile.speed,pause:profile.pause};
     const rain=v?.weather==='Chuva'||v?.weather==='Tempestade';
     let place=home,action=profile.after,route=id,stage;
     const host=hostOnDuty(s);
     // O turno dos dois comerciantes noturnos acaba às 2h, inclusive em
     // dias com encomendas depois da meia-noite. Mantêm oito horas de sono.
-    const resting=night(id)?hour>=2&&hour<10:hour>=22||hour<6;
+    const late=id==='npc_thalindra'&&v?.encounters?.copia;
+    const resting=night(id)?hour>=2&&hour<10:hour>=(late===s.day?23:22)||hour<(late===s.day-1?7:6);
     const bedroom=home||lodgings[id]?.[0];
     if(bedroom&&resting&&host?.[0]!==id&&
       (id!=='npc_nymiriano'||v?.quests?.mq_act3_05_fragment_of_life?.done)){
@@ -97,7 +105,9 @@
     if(id==='npc_nymiriano'){
       const unlocked=!!v?.quests?.mq_act3_05_fragment_of_life?.done;
       place=unlocked?(hour>=8&&hour<14?'House_Temple':'House_Archive'):undefined;
-      return {place,activity:hour<14?'listen':'read',intent:(hour<14?profile.work:profile.after)[1],route,speed:profile.speed,pause:profile.pause};
+      const plan={place,activity:hour<14?'listen':'read',intent:(hour<14?profile.work:profile.after)[1],route,speed:profile.speed,pause:profile.pause};
+      const shifted=unlocked&&!data.festivals[(s.day-1)%112+1]&&meetings?.memories?meetings.memories.shift(s,id,plan):plan;
+      return shifted===plan?plan:{...shifted,reserved:true};
     }
     if(counter&&working){
       place=counter;
@@ -124,17 +134,36 @@
     else if(profile.street&&(night(id)?working:hour>=6&&hour<22)){
       place='town';action=hour<18||night(id)?profile.work:profile.after;
       if(id==='npc_renko'&&hour>=8&&hour<9){route='renko_fundos';action=['examine','Confere o acesso aos fundos do armazém antes de abrir.'];}
-      if(id==='npc_hund'&&hour>=14&&hour<16){route='npc_pip';action=['guard','Acompanha de perto o trajeto de entregas de Pip.'];}
+      if(id==='npc_hund'&&!absent(v,'npc_pip')&&hour>=14&&hour<16){route='npc_pip';action=['guard','Acompanha de perto o trajeto de entregas de Pip.'];}
     }
-    return {place,activity:action[0],intent:action[1],anchor:action[2],stage,route,speed:profile.speed,pause:profile.pause};
+    const p={place,activity:action[0],intent:action[1],anchor:action[2],stage,route,speed:profile.speed,pause:profile.pause};
+    if(host||!v||!meetings?.city)return p;
+    const visit=meetings.city.visit(s,id,p);
+    if(visit!==p)return {...visit,reserved:true};
+    if(data.festivals[(s.day-1)%112+1])return p;
+    const seasonal=meetings.districts.shift(s,id,meetings.square.visit(s,id,p));
+    const shifted=meetings.memories.shift(s,id,seasonal);
+    return shifted===seasonal?seasonal:{...shifted,reserved:true};
+  }
+  function plan(s,id){
+    const p=basePlan(s,id);
+    if(!p||!s.village)return p;
+    const q=globalThis.EncontrosMoradores?.active(s);
+    if(!q?.present.includes(id)){
+      const base=!q&&meetings?.square?meetings.square.approach(s,id,p,api,meetings):p;
+      if(base!==p||base.reserved||!s.village.stories||p.activity!=='sleep'&&data.festivals[(s.day-1)%112+1])return base;
+      return globalThis.FamiliaVaalara?.shift(s,id,p,night(id))||p;
+    }
+    return {...p,place:q.place,route:q.route||id,activity:'listen',meeting:q.id,
+      anchor:p.place===q.place?p.anchor:undefined,intent:q.where[globalThis.Idioma?.atual()==='en'?1:0]};
   }
   // O expediente controla a loja. Fora dele os dois plantonistas ainda
   // percorrem a rua, sem oferecer atendimento.
   function presence(s,id){
     const p=plan(s,id);
-    return night(id)&&!p.place?{...p,place:'town',activity:'listen',intent:'Fora de serviço.'}:p;
+    return night(id)&&!p.place&&!absent(s.village,id)?{...p,place:'town',activity:'listen',intent:'Fora de serviço.'}:p;
   }
   function peopleAt(s,space){return Object.keys(profiles).filter(id=>plan(s,id).place===space);}
-  const api={plan,presence,peopleAt,profiles,open,night,stockEnd,hostOnDuty,addLodgings};globalThis.RotinasCidade=api;
+  const api={plan,basePlan,presence,peopleAt,profiles,open,night,stockEnd,hostOnDuty,addLodgings};globalThis.RotinasCidade=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

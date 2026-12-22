@@ -90,8 +90,18 @@
       }
     }
   }
-  function alberca({oval,dot,line}){
+  function alberca({oval,dot,line},wet){
     oval(0,224,52,26,'#412d23');
+    if(!wet){
+      oval(0,225,49,24,'#363238');
+      oval(0,228,46,20,'#605651');
+      oval(0,231,42,16,'#877663');
+      for(const x of [-32,-15,15,32])line(x,222,x+Math.sign(x)*5,239,'#594b42');
+      for(const [x,y] of [[-23,235],[29,230],[11,241],[-32,229]]){
+        oval(x,y+1,4,2,'#594331');dot(x-2,y-1,'#d58b36',5,2);dot(x,y-2,'#f3bf61',2);
+      }
+      return;
+    }
     oval(0,225,49,24,'#063845');
     oval(0,227,47,22,'#106277');
     oval(0,229,43,19,'#16889f');
@@ -189,7 +199,23 @@
     oval(0,61,4,5,bronze);oval(-1,60,2,3,shine);
   }
   let ultimaEstacao;
-  function build(period){
+  function sunflowers({line,oval,dot}){
+    for(const side of [-1,1])for(const [u,v,h] of [[68,236,26],[78,247,20],[60,264,23],[47,277,14]]){
+      const x=u*side,y=v-h;
+      line(x,v,x,y,'#263b1e',3);line(x,v-2,x,y,'#879332');
+      for(const a of [-1,1]){
+        oval(x+a*4,y+10+a,5,3,'#354b18');dot(x+a*5-2,y+9+a,'#98ac37',4,2);
+      }
+      oval(x,y,9,9,'#663515');
+      for(let j=0;j<8;j++){
+        const dx=Math.round(6*Math.cos(j*Math.PI/4)),dy=Math.round(6*Math.sin(j*Math.PI/4));
+        oval(x+dx,y+dy,3,3,dy>0?'#e58b15':'#ffcf27');
+        dot(x+dx-1,y+dy-2,'#fff189',2,2);
+      }
+      oval(x,y,5,5,'#ab5514');oval(x,y,4,4,'#522817');dot(x-2,y-2,'#d2832b',2,2);
+    }
+  }
+  function build(period,wet){
     const cv=document.createElement('canvas');cv.width=204;cv.height=320;
     const g=cv.getContext('2d');g.translate(104,0);
     const p=tools(g),{oval,dot}=p;
@@ -198,9 +224,10 @@
     oval(0,246,86,50,'#413221');
     canteiro(p,74,44,244,false,period);
     cantaria(p,226,61,33,14,9);
-    alberca(p);
+    alberca(p,wet);
     // Contorno da bacia com hera baixa, sem obstruir o jato central.
     canteiro(p,65,36,234,true,period);
+    if(period===1)sunflowers(p);
     oval(0,213,30,12,ink);
     dot(-27,185,deep,55,28);
     for(let j=-2;j<=2;j++){
@@ -214,7 +241,7 @@
     oval(-2,168,33,6,deep);
     for(const x of [-19,0,19]){
       oval(x,x?207:201,6,5,ink);
-      oval(x,x?208:202,4,3,'#3395a5');
+      oval(x,x?208:202,4,3,wet?'#3395a5':'#403533');
     }
     guardian(p);
     lunarInlay(p);
@@ -232,7 +259,8 @@
   }
   function draw(g,p,t,hero,day=hero?.day){
     const period=globalThis.AtmosferaRural?.season?.(day||1)||0;
-    if(!relief||period!==ultimaEstacao){relief=build(period);ultimaEstacao=period;}
+    const wet=!!hero?.adv?.fragments?.includes('water'),key=period*2+Number(wet);
+    if(!relief||key!==ultimaEstacao){relief=build(period,wet);ultimaEstacao=key;}
     g.save();g.scale(1536/1250,1024/833);g.translate(p.x,p.y);g.scale(.5,.5);
     g.imageSmoothingEnabled=false;
     g.drawImage(relief,0,0);
@@ -249,6 +277,8 @@
         g.fillRect(u+sparkle,v-9,2,6);
       }
     }
+    if(!wet){g.restore();return;}
+    if(motion?.matches)t=0;
     for(const [x,y,h,w] of [[0,202,34,5],[-19,208,20,3],[19,208,20,3]]){
       for(let i=0;i<h;i++){
         const u=x+Math.round(Math.sin(i*.34-t*6)),k=(i-Math.floor(t*42))%11;

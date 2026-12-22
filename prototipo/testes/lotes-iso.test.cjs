@@ -75,154 +75,49 @@ test('Arte integrada usa fichas, dimensões, ciclos e contatos válidos',()=>{
    assert.ok(poses.size>=(extended?40:20),id+' '+poses.size);
  }
 });
-test('Lote 42 separa glóbulo, salva simultânea, drenagem e grito nas quatro diagonais',()=>{
+const simulateBatch=require('./simular-gestos-lotes.cjs');
+test('Lote 42 separa glóbulo, salva simultânea, drenagem e grito nas quatro diagonais',()=>simulateBatch(42));
+test('Lote 41 distingue lança e estocada do Arauto, fases, invocação e pulso',()=>simulateBatch(41));
+test('Lote 39 mantém quatro contatos da rajada e distingue os dois aparos',()=>simulateBatch(39));
+for(const batch of [36,37,38,40])test(`Lote ${batch} separa contatos e conserva ritmo nas quatro diagonais`,()=>simulateBatch(batch));
+test('Lote 35 preserva a marcha e separa negociação, facas, investida e magia',()=>simulateBatch(35));
+test('Lotes 26, 27, 29 e 34 preservam marcha, poses e contatos nas quatro diagonais',()=>{
+ for(const [batch,counts] of [
+   [34,[50,100,60,60]], [29,[70,100,50,60]],
+   [27,[50,100,100,50]], [26,[140,50,50,50]]
+ ]){
+   try { conferirLote(batch,counts); }
+   catch(err){ err.message='Lote '+batch+' · '+err.message; throw err; }
+ }
+});
+function conferirLote(batch,counts){
  const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[41].entries()){
+ for(const [i,card] of batches[batch-1].entries()){
    const seen=new Set();
    assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
+   const actions=[{row:0},{row:1},{row:2},...card.acoes].map(({id:act,row})=>{
+     if(row<4)return {act,row};
+     const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
+     assert.deepEqual(pose,[row,8],card.id+' '+act);
+     return {act,row,pose};
+   });
    for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
      const contacts=new Set();
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
+     for(const {act,row,pose} of actions){
        const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing}));
        assert.equal(new Set(seq).size,5);
        if(row>=4){
-         assert.deepEqual(player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)}),[row,8]);
-         assert.notEqual(seq[7],seq[8]);
-         contacts.add(seq[8]);
-       }
-       seq.forEach(n=>seen.add(n));
-     }
-     assert.equal(contacts.size,card.acoes.length);
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:[70,50,60,60][i]},(_,j)=>j)));
- }
-});
-test('Lote 41 distingue lança e estocada do Arauto, fases, invocação e pulso',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[40].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     const contacts=new Set();
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       for(const stage of i===2&&row===0?[1,2,3]:[1]){
-         const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing,stage}));
-         assert.equal(new Set(seq).size,5);
-         if(row>=4){
-           assert.deepEqual(player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)}),[row,8]);
-           assert.notEqual(seq[7],seq[8]);
-           contacts.add(seq[8]);
-         }
-         seq.forEach(n=>seen.add(n));
-       }
-     }
-     assert.equal(contacts.size,i===2?5:2);
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:i===2?200:50},(_,j)=>j)));
- }
-});
-test('Lote 39 mantém quatro contatos da rajada e distingue os dois aparos',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[38].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     const contacts=new Set();
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       for(const step of i===1&&row===5?[0,1,2,3]:[0]){
-         const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing,step}));
-         assert.equal(new Set(seq).size,5);
-         if(row>=4){
-           const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-           assert.deepEqual(pose,[row,8]);
-           assert.notEqual(seq[7],seq[8]);
-           contacts.add(seq[8]);
-         }
-         seq.forEach(n=>seen.add(n));
-       }
-     }
-     assert.equal(contacts.size,[2,7,2,3][i]);
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:[50,200,100,120][i]},(_,j)=>j)));
- }
-});
-for(const batch of [36,37,38,40])test(`Lote ${batch} separa contatos e conserva ritmo nas quatro diagonais`,()=>{
- const player=require('../criaturas-animadas.js');
- for(const card of batches[batch-1]){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     const contacts=new Set();
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing}));
-       assert.equal(new Set(seq).size,5);
-       if(row>=4){
-         const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-         assert.deepEqual(pose,[row,8]);
-         assert.notEqual(seq[7],seq[8]);
-         contacts.add(seq[8]);
-       }
-       seq.forEach(n=>seen.add(n));
-     }
-     assert.equal(contacts.size,new Set(card.acoes.map(a=>a.row)).size);
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:({
-     enemy_undead_lich_acolyte:120,enemy_silence_warden:100,enemy_starfall_remnant:60,
-     enemy_sulfur_wyrmling:60,enemy_veilkin_witch:120,enemy_veilkin_voidassassin:100,enemy_veilkin_pyromancer:60
-   })[card.id]||50},(_,j)=>j)));
- }
-});
-test('Lote 35 preserva a marcha e separa negociação, facas, investida e magia',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[34].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     const contacts=new Set();
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       for(const step of i===2&&row===5?[0,1,2]:[0]){
-         const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing,step}));
-         assert.equal(new Set(seq).size,5);
-         if(row>=4){
-           const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-           assert.deepEqual(pose,[row,8]);
-           assert.equal(lots.index(card.id,pose,dir,act,{facing,step,progress:0}),seq[8]);
-           assert.notEqual(seq[7],seq[8]);
-           contacts.add(seq[8]);
-         }
-         seq.forEach(n=>seen.add(n));
-       }
-     }
-     if(i===2)for(let k=0;k<16;k++)seen.add(lots.index(card.id,[0,k],dir,'',{facing,seated:true}));
-     assert.equal(contacts.size,[2,3,4,2][i]);
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:[50,120,145,100][i]},(_,j)=>j)));
- }
-});
-test('Lote 34 separa especiais dos disparos da mesma linha e conserva o ritmo',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[33].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     const contacts=new Set();
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing}));
-       assert.equal(new Set(seq).size,5);
-       if(row>=4){
-         const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-         assert.deepEqual(pose,[row,8]);
          assert.equal(lots.index(card.id,pose,dir,act,{facing,progress:0}),seq[8]);
          assert.notEqual(seq[7],seq[8]);
          contacts.add(seq[8]);
        }
        seq.forEach(n=>seen.add(n));
      }
-     assert.equal(contacts.size,card.acoes.length);
+     if(batch===34||batch===29)assert.equal(contacts.size,card.acoes.length);
    }
-   assert.deepEqual(seen,new Set(Array.from({length:[50,100,60,60][i]},(_,j)=>j)));
+   assert.deepEqual(seen,new Set(Array.from({length:counts[i]},(_,j)=>j)),card.id);
  }
-});
+}
 test('Lote 33 separa as faixas de vida do colosso e conserva o ritmo das quatro criaturas',()=>{
  const player=require('../criaturas-animadas.js');
  for(const [i,card] of batches[32].entries()){
@@ -249,32 +144,7 @@ test('Lote 33 separa as faixas de vida do colosso e conserva o ritmo das quatro 
    assert.deepEqual(seen,new Set(Array.from({length:i===0?100:50},(_,j)=>j)));
  }
 });
-test('Lote 32 conserva a marcha e distingue as três solturas do núcleo',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[31].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight']){
-     const contacts=new Set();
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       for(const step of i===1&&row===5?[0,1,2]:[0]){
-         const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{step}));
-         assert.equal(new Set(seq).size,5);
-         if(row>=4){
-           const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-           assert.deepEqual(pose,[row,8]);
-           assert.equal(lots.index(card.id,pose,dir,act,{step,progress:0}),seq[8]);
-           assert.notEqual(seq[7],seq[8]);
-           contacts.add(seq[8]);
-         }
-         seq.forEach(n=>seen.add(n));
-       }
-     }
-     assert.equal(contacts.size,i===1?4:2);
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:i===1?70:50},(_,j)=>j)));
- }
-});
+test('Lote 32 conserva a marcha e distingue as três solturas do núcleo',()=>simulateBatch(32));
 test('Lote 31 separa os contatos de Kaand, execução, recuperação e frenesi',()=>{
  const player=require('../criaturas-animadas.js');
  for(const [i,card] of batches[30].entries()){
@@ -304,121 +174,8 @@ test('Lote 31 separa os contatos de Kaand, execução, recuperação e frenesi',
    assert.deepEqual(seen,new Set(Array.from({length:[140,100,140,120][i]},(_,j)=>j)));
  }
 });
-test('Lote 30 separa dreno, três cortes e os sinais de frenesi sem mudar o ritmo',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[29].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     const contacts=new Set();
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       for(const step of i===1&&row===5?[0,1,2]:[0]){
-         const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing,step}));
-         assert.equal(new Set(seq).size,5);
-         if(row>=4){
-           const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-           assert.deepEqual(pose,[row,8]);
-           assert.equal(lots.index(card.id,pose,dir,act,{facing,step,progress:0}),seq[8]);
-           assert.notEqual(seq[7],seq[8]);
-           contacts.add(seq[8]);
-         }
-         seq.forEach(n=>seen.add(n));
-       }
-     }
-     assert.equal(contacts.size,i===1?4:3);
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:[120,140,60,60][i]},(_,j)=>j)));
- }
-});
-test('Lote 29 preserva o ritmo e separa os feitiços e o agarrão dos ataques herdados',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[28].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     const contacts=new Set();
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing}));
-       assert.equal(new Set(seq).size,5);
-       if(row>=4){
-         const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-         assert.deepEqual(pose,[row,8]);
-         assert.equal(lots.index(card.id,pose,dir,act,{facing,progress:0}),seq[8]);
-         assert.notEqual(seq[7],seq[8]);
-         contacts.add(seq[8]);
-       }
-       seq.forEach(n=>seen.add(n));
-     }
-     assert.equal(contacts.size,card.acoes.length);
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:[70,100,50,60][i]},(_,j)=>j)));
- }
-});
-test('Lote 28 separa fichas, poderes ativos e os três contatos espectrais',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[27].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       for(const step of i===1&&row===5?[0,1,2]:[0]){
-         const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing,step}));
-         assert.equal(new Set(seq).size,5);
-         if(row>=4){
-           const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-           assert.deepEqual(pose,[row,8]);
-           assert.equal(lots.index(card.id,pose,dir,act,{facing,step,progress:0}),seq[8]);
-           assert.notEqual(seq[7],seq[8]);
-         }
-         seq.forEach(n=>seen.add(n));
-       }
-     }
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:[70,140,50,70][i]},(_,j)=>j)));
- }
-});
-test('Lote 27 separa ataques e preserva os quatro ângulos das raízes e do escudo',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[26].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing}));
-       assert.equal(new Set(seq).size,5);
-       if(row>=4){
-         const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-         assert.deepEqual(pose,[row,8]);
-         assert.equal(lots.index(card.id,pose,dir,act,{facing,progress:0}),seq[8]);
-         assert.notEqual(seq[7],seq[8]);
-       }
-       seq.forEach(n=>seen.add(n));
-     }
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:i===1||i===2?100:50},(_,j)=>j)));
- }
-});
-test('Lote 26 mantém a marcha e separa estilhaço, imagens e golpes herdados',()=>{
- const player=require('../criaturas-animadas.js');
- for(const [i,card] of batches[25].entries()){
-   const seen=new Set();
-   assert.equal(player.pace(card.id,data[card.id]),card.fatorDeMarcha);
-   for(const dir of ['upRight','downRight'])for(const facing of [-1,1]){
-     for(const {id:act,row} of [{row:0},{row:1},{row:2},...card.acoes]){
-       const seq=Array.from({length:16},(_,k)=>lots.index(card.id,[row,k],dir,act,{facing}));
-       assert.equal(new Set(seq).size,5);
-       if(row>=4){
-         const pose=player.sequence(card.id,{release:{art:act,at:0},now:0,duration:lots.duration(card.id,act)});
-         assert.deepEqual(pose,[row,8]);
-         assert.equal(lots.index(card.id,pose,dir,act,{facing,progress:0}),seq[8]);
-         assert.notEqual(seq[7],seq[8]);
-       }
-       seq.forEach(n=>seen.add(n));
-     }
-   }
-   assert.deepEqual(seen,new Set(Array.from({length:i===0?140:50},(_,j)=>j)));
- }
-});
+test('Lote 30 separa dreno, três cortes e os sinais de frenesi sem mudar o ritmo',()=>simulateBatch(30));
+test('Lote 28 separa fichas, poderes ativos e os três contatos espectrais',()=>simulateBatch(28));
 test('Lote 25 cobre os cinco ataques herdados, transições do rei e três golpes do fantoche',()=>{
  const player=require('../criaturas-animadas.js');
  for(const [i,card] of batches[24].entries()){

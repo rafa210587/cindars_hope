@@ -48,7 +48,7 @@ module.exports=async function({click,label,press,evaluate,load,until,sleep,asser
     let s=await state(),v=s.village;
     if(!v.chainLog.sq_tovin_1?.done){
       if(!s.bag.item_quest_stamped_forms){await walk('Serviços da cidade');await button('Buscar · Formulário carimbado');}
-      await meet('npc_tovin');await button('Concluir pedido 1/3');await record('Formulário entregue');
+      await meet('npc_tovin');await button('Pedir que ele compare com outros lacres');await record('Formulário entregue');
     }
     if(!(await state()).village.chainLog.sq_tovin_2?.done){
       while((await state()).village.friend.npc_tovin<30){await morning();await meet('npc_tovin');await button('Presentear · Madeira');await record('Visita da manhã');}
@@ -58,14 +58,14 @@ module.exports=async function({click,label,press,evaluate,load,until,sleep,asser
         await walk('Mercado');while((await state()).hour<20)await button('Aguardar 1 hora');
         await meet('npc_yael');await record('Testemunho noturno de Yael');
       }
-      await morning();await meet('npc_tovin');await button('Concluir pedido 2/3');await record('Testemunho entregue');
+      await morning();await meet('npc_tovin');await button('Aceitar o testemunho de Tovin');await record('Testemunho entregue');
     }
     if(!(await state()).village.chainLog.sq_tovin_3?.done){
       if(!(await state()).village.chainLog.sq_tovin_3){await meet('npc_tovin');await button('Pedido pessoal 3/3 · Tovin Mãos-de-Selo');}
       for(const id of ['npc_pip','npc_sylveth','npc_eiran','npc_dagna','npc_alaric']){
         if(!(await state()).village.chainLog.sq_tovin_3.contacts?.[id]){await meet(id);await record('Assinatura de '+id);}
       }
-      await meet('npc_tovin');await button('Concluir pedido 3/3');await record('Carta comercial obtida');
+      await meet('npc_tovin');await button('Riscar as linhas com Tovin');await record('Carta comercial obtida');
     }
     await load();await click('#start');s=await record('Carta após recarregar');assert.ok(s.village.flags.service_unlock_tovin_farm_charters);
     if(s.village.flags.license){assert.deepEqual(errors,[]);return;}

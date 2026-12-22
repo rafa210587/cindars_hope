@@ -747,8 +747,9 @@
     return !(Math.abs(m.x/(W/SW)-1010)<48&&Math.abs(m.y/(H/SH)-306)<6||
       id==='greenhouse'&&Math.abs(m.x/(W/SW)-1156)<30&&Math.abs(m.y/(H/SH)-307)<5);
   }
-  const letter='Bem-vindo a Cindar’s Hope. Se lê isto, a terra agora é sua. Procure Corvus, no templo da cidade. Ele guarda o que eu não pude contar.';
-  const api={init(){},presets:[],preset(){},actions(){return [];},info(s,area){return area==='farmLetter'?[letter]:[];},
+  const letter=['Deixei dois pratos cobertos na cozinha. Guarde o meu. Ainda quero provar o seu feijão.',
+    'A fazenda é sua. Procure Corvus, no templo da cidade. Ele guarda o que eu não pude contar.','Seu tio, Dário'];
+  const api={init(){},presets:[],preset(){},actions(){return [];},info(s,area){return area==='farmLetter'?letter.slice():[];},
     spring,sheaf,act(s,id){if(id!=='farm:letter')return null;s.village.flags.letter_read=true;return 'Carta da fazenda lida.';},residents,animalClear,watchDoor,clipExterior,outdoorMask,room,reveal,spots,innerTarget,entries,isOpen,openHouse,current,location,nearestPlot,stage,clearance,overlay,drawSoil,render,species};
   api.layoutFor=layoutFor;
   Object.assign(api,{glassWingFor:glass.wingFor,enterGlass:glass.enter,leaveGlass:glass.leave});

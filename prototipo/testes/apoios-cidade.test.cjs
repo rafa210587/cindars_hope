@@ -22,20 +22,8 @@ test('a rua contorna os apoios e chega até a guarda da mina',()=>{
   for(const [x,y] of [[631,76],[957,414.826],[1013,413]])assert.ok(livre(x,y),x+','+y);
 });
 
-const matriz=require('./matriz-colisoes-cidade.cjs');
-for(const item of matriz.filter(p=>p.tipo==='animal'||p.tipo==='figurante')){
-  test(item.id+' · '+item.motivo,()=>{
-    assert.equal(item.estado,'AMOSTRADO',JSON.stringify(item));
-    assert.equal(item.n,item.tipo==='figurante'?4:/^animal-[123]$/.test(item.id)?32:3);
-    if(item.id==='figura-11'){
-      assert.ok(Math.abs(item.amostras[0].x-1099)<.001);
-      assert.ok(Math.abs(item.amostras[0].y-637)<.001);
-    }
-  });
-}
 test('a matriz inclui os 16 atores e verifica os pontos de apoio do catálogo',()=>{
-  assert.equal(matriz.filter(p=>p.tipo==='animal'||p.tipo==='figurante').length,16);
-  assert.deepEqual(matriz.filter(p=>p.estado==='REVISAR'),[]);
+  require('./matriz-colisoes-cidade.cjs');
 });
 
 test('a viela entre alquimia e oficina permanece livre',()=>assert.ok(livre(939,349)));

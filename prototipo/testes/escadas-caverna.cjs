@@ -15,16 +15,59 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
     s.x=e.x;s.y=e.y+42/PisoCaverna.height;
     const f=s.adv.visited['1-1'];f.sites[0].seen=true;
     Estado.salvar(s,'teste');
-    const draw=HeroiEquipado.draw;
+    const draw=HeroiEquipado.draw,world=document.querySelector('#world'),screen=world.getContext('2d');
+    const blit=screen.drawImage;
+    let layer,feet,painted,drawingHero=false;
+    window.amostra=[];
+    screen.drawImage=function(source,l,top,...args){
+      if(source===layer){
+        const r=world.getBoundingClientRect();
+        window.pesNaTela={x:r.left+(l+feet.x)*r.width/world.width,y:r.top+(top+feet.y)*r.height/world.height};
+        if(window.medir&&amostra.length<4&&painted)amostra.push(painted);
+        painted=null;
+      }
+      return blit.call(this,source,l,top,...args);
+    };
+    const basic=PersonagemAnimado.draw;
+    const paint=Oficina.paint;
+    Oficina.paint=function(ctx,...args){
+      if(drawingHero&&window.falhaInterna){
+        ctx.translate(5000,5000);
+        throw new ReferenceError('opt is not defined (pintura simulada)');
+      }
+      return paint.call(this,ctx,...args);
+    };
+    PersonagemAnimado.draw=function(ctx,...args){
+      const result=basic.call(this,ctx,...args);
+      if(ctx.canvas===layer)painted='base';
+      return result;
+    };
     HeroiEquipado.draw=(ctx,img,x,y,...rest)=>{
-      const cv=ctx.canvas,r=cv.getBoundingClientRect(),p=new DOMPoint(x,y).matrixTransform(ctx.getTransform());
-      window.pesNaTela={x:r.left+p.x*r.width/cv.width,y:r.top+p.y*r.height/cv.height};
-      return draw(ctx,img,x,y,...rest);
+      layer=ctx.canvas;feet=new DOMPoint(x,y).matrixTransform(ctx.getTransform());
+      if(window.falhar){
+        window.falhar=false;
+        ctx.translate(5000,5000);
+        throw new ReferenceError('opt is not defined (simulação)');
+      }
+      drawingHero=true;
+      try{
+        if(draw(ctx,img,x,y,...rest)){painted='equipado';return true;}
+        return false;
+      }finally{drawingHero=false;}
     };
     return f.terrain;
   })()`);
   await click('#secondary');await label('Retomar a última cópia de teste');
   await until('window.pesNaTela&&document.querySelector("#shade").hidden');
+  await evaluate('window.medir=true');
+  await until('amostra.length===4');
+  const normal=await evaluate('amostra.slice()');
+  await evaluate('amostra.length=0;window.falhar=true');
+  await until('amostra.length===4');
+  const recovery=await evaluate('amostra.slice()');
+  console.log('Camadas exibidas',normal,recovery);
+  assert.deepEqual(normal,Array(4).fill('equipado'));
+  assert.deepEqual(recovery,['base','equipado','equipado','equipado']);
   async function position(area){
     return evaluate(`(()=>{const s=partida(),e=PisoCaverna.escadas.find(p=>p.area==='${area}'),f=s.adv.visited[s.adv.run+'-'+s.adv.floor];
       return {x:(s.x-e.x)*PisoCaverna.width,y:(s.y-e.y)*PisoCaverna.height,free:PisoCaverna.clear(s.x,s.y,f.nodes)};
@@ -81,6 +124,12 @@ module.exports=async function({c,load,viewport,evaluate,press,click,label,until,
     return cv.toDataURL('image/webp',.95).split(',')[1];
   })()`);
   fs.mkdirSync(path.join(out,'biomas'),{recursive:true});
+  await evaluate('amostra.length=0;window.falhaInterna=true');
+  await walk('s',150);
+  await until("amostra.includes('base')");
+  fs.writeFileSync(path.join(out,'biomas','heroi-pose-reserva.png'),Buffer.from(await photo(),'base64'));
+  await evaluate('window.falhaInterna=false;amostra.length=0');
+  await until("amostra.length===4&&amostra.every(p=>p==='equipado')");
   fs.writeFileSync(path.join(out,'biomas','escadas-subida-descida.webp'),Buffer.from(sheet,'base64'));
   assert.deepEqual(errors,[]);console.log('PASS · contato frontal, E, descida, subida, retorno seguro e estado restaurado em 412 px.');
 };

@@ -92,7 +92,7 @@
     }
     cache.set(season,canvas);return canvas;
   }
-  function objeto(g,p,season){
+  function objeto(g,p,season,flowing=true){
     const r=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);};
     const oval=(c,x,y,a,b)=>{for(let i=-b;i<=b;i++){const dx=Math.round(a*Math.sqrt(1-(i/(b+.25))**2));r(c,x-dx,y+i,2*dx+1,1);}};
     const caixa=(x,y,w,h,c='#945224',l='#e39a4c')=>{
@@ -149,23 +149,33 @@
       for(const y of [28,23,16,9,2])pedra(y===28?0:3,y,y===28?18:12,8);
       oval('#c5b17b',9,3,7,3);oval('#857354',9,3,5,2);
     }else if(p.tipo==='fonte'){
-      for(const [c,y,a,b] of [['#342c20',83,44,22],['#736952',80,43,21],['#b5af88',74,43,20],['#413e34',74,38,16],['#126774',74,36,14],['#229da3',71,34,12],['#52dad7',69,28,9]])oval(c,46,y,a,b);
+      for(const [c,y,a,b] of [['#342c20',83,44,22],['#736952',80,43,21],['#b5af88',74,43,20],['#413e34',74,38,16],...flowing?[['#126774',74,36,14],['#229da3',71,34,12],['#52dad7',69,28,9]]:[['#655d50',74,36,14],['#8c8068',76,32,11]]])oval(c,46,y,a,b);
       for(let i=0;i<20;i++){
         const t=i*Math.PI/10,x=46+40*Math.cos(t),y=74+18*Math.sin(t);
         if(i<=10)pedra(x-5,y-1,12,10);
         oval('#635744',x,y,6,3);oval('#bda982',x,y-1,5,3);oval('#e4d3ad',x-2,y-2,3,1);
       }
-      for(let i=0;i<45;i++){
+      if(flowing)for(let i=0;i<45;i++){
         const t=i*2.39,d=10+noise(i,10)*20;
         r(i%2?'#4ec9c9':'#1f8593',46+d*Math.cos(t),72+d*.37*Math.sin(t),3+i%4,1);
       }
       for(const x of [24,46,68]){
+        if(!flowing){
+          oval('#493c30',x,74,9,4);oval('#cbb797',x,71,8,4);oval('#42372a',x,70,5,2);
+          continue;
+        }
         const y=x===46?11:34;
         oval('#10526a',x,72,9,4);oval('#78f4ef',x,71,8,3);oval('#186079',x,70,6,2);
         r('#145e82',x-3,y,7,71-y);r('#2bb4cc',x-2,y+2,4,66-y);r('#8bf8ed',x,y,2,68-y);
         for(let j=0;j<7;j++)r('#d4fffd',x-3+(j*5%6),y+3+j*4,1,2);
         oval('#3bc5e133',x,y,10,9);
         oval('#196074',x,y,6,5);oval('#3bcfdf',x,y,5,4);oval('#b1ffff',x-1,y-1,2,2);
+      }
+      if(season===1)for(const x of [8,84]){
+        r('#485826',x-1,53,2,18);
+        oval('#71862d',x-3,63,4,2);oval('#91a536',x+3,59,4,2);
+        oval('#a85216',x,53,6,6);oval('#ffb833',x,52,6,5);
+        oval('#fada54',x,51,4,6);oval('#6b351a',x,52,3,3);
       }
     }else if(p.tipo==='poco'){
       // O eixo do balde é (27,50). Reservar a última linha para transparência.

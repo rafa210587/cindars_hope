@@ -13,4 +13,10 @@ Comece pela identidade do ator. Abra a arte aprovada em escala nativa, um quadro
 4. Modele a pose local e depois projete. Preserve o rosto e a silhueta próprios do NPC. Encaminhe acessórios a `layered-character-equipment`. Use `companion-visual-integration` se o ator divide a cena com o herói.
 5. Compare antes e depois na mesma escala, em velocidade normal e quadro a quadro. Registre falhas por direção. Aprove o piloto visualmente antes de propagar o ajuste. Uma imagem parada só comprova a pose.
 
+## Reusing a motion
+
+Choose an existing 2D pose by limb reach, stance and occupied hands. Reuse its timing and adapt the joints to the actor. Try maximum reach and the opposite stride with the actual costume. Keep cloth, skin and metal distinct at game zoom. Preserve overlap under sleeves and inspect the newly exposed pixels when the arm swings back. Check the silhouette without relying on color or labels.
+
+Drive steps from simulated travel and match the contact pose to the simulation's hit window. Playing the pose must never apply a second displacement or hit. For prototype gait, run the [motion checks](../animation-readability-audit/references/poses.md) before and after the change. Inspect the loop seam and transitions into idle and action in the game.
+
 Exemplo de pedido para outra sessão — “Use $isometric-character-motion para corrigir a caminhada da comerciante com cesto e mostrar a virada do norte para nordeste sem alterar seu rosto.”

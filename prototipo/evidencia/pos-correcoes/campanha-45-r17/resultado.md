@@ -1,0 +1,29 @@
+# Rodada 17 · Progressão, combate e controles de toque
+
+**45 minutos de jogo ativo sequencial no Chromium.** A sessão automatizada levou cerca de 76 minutos de relógio, incluindo retomadas e diagnóstico do roteiro. A campanha retomou o save final da R16, avançou fisicamente de 95 a 98 na mesma incursão e terminou na fazenda no dia 840. O nível permaneceu em 63. O saldo de XP no nível passou de 70 para 8.084, com 168 abates e 14 derrotas. A carteira passou de 39.474 para 57.072 moedas. O save final foi reaberto. O tempo dos controles paralelos está fora dos 45 minutos. [Campanha](resumo-jogabilidade.json) · [Caixa diário](caixa-diario.md) · [Partida final](partida-final.json)
+
+## Dificuldade
+
+Na campanha principal, o intervalo mediano entre o primeiro dano e a queda dos 153 inimigos comparáveis foi de 0,749 s. O percentil 90 foi 5,698 s. A amostra mistura andares, equipamento e estilos. Parte das derrotas com espada ocorreu enquanto o controlador tentava encontrar a poção pelo nome antigo. Depois de corrigir o seletor, o jogador conservou a mesma incursão durante uma retirada para reparar a espada de aço e voltou ao 52. A derrota agora informa quanto XP do nível foi perdido. Na queda observada no 98, foram 4.165 XP, e o nível 63 foi preservado. [Distribuição dos duelos](resumo-confrontos.json) · [Painel da derrota](derrota-xp.webp)
+
+Uma expedição independente retomou um checkpoint obtido em jogo no 100, anterior à primeira vitória nos guardiões do 101. O Elder caiu em 17,97 s, Vel’Karaum em 86,39 s e Cindrathel em 13,93 s do primeiro dano à queda. Em outra entrada, Vel’Karaum levou 232,84 s sob pressão do bando, com troca de arma após desgaste. O Arquivista venceu duas tentativas imediatas. Após a retirada física, descanso, compra de poções e reparo do arco, caiu em 8,24 s. As diferenças de equipamento, recursos e execução impedem atribuir as durações somente à arma. A prioridade de balanceamento que esses dados sustentam é o tempo para cada chefe executar seus ataques quando o jogador chega abastecido. Os bandos já punem a aproximação e a falta de vigor. [Percurso do 100 ao 101](selecao-e-guardioes.md) · [Arquivista e acesso às três escolhas](arquivista-e-fonte.md)
+
+## Correções com repetição do cenário
+
+- O toque num inimigo visível passou a respeitar o alcance da arma. Antes, um alvo a 261 px não era selecionado com um arco que alcançava 645 px. O Disparo Carregado segue o rumo da soltura e acerta a primeira criatura na trajetória. No controle de teclado, a criatura à frente perdeu 22 PV e a que estava fixada atrás permaneceu ilesa. Restauramos também o alcance, o custo de 5 de vigor e a recarga de 0,4 s do punho usado quando a arma quebra. [Alvo em bando](selecao/alvo-no-bando.webp) · [Disparo no Chromium](disparo-chromium.json)
+- Queimadura, veneno e sangramento possuem contadores independentes. Reaplicar o mesmo efeito renova sua duração. Na campanha, a Flecha Sangrante e o Cone de Chamas aplicaram os dois efeitos à mesma criatura. O formato de save anterior conserva os pulsos restantes ao retomar. [Efeitos simultâneos](sangramento-e-chama.webp)
+- As quatro habilidades equipadas estão acessíveis na barra de toque. O arqueiro continuou andando 20,2 px depois de soltar apenas o dedo da habilidade. Os avisos passaram a ter espaço próprio para deixar livres controles e vitais. No Arquivista reposicionamos o número de dano que cobria sua silhueta durante a Litania. As verificações móveis usaram multitoque emulado no Chromium, em retrato e paisagem. [Captura em retrato](skills-toque-412.webp) · [Captura em paisagem](skills-toque-850.webp) · [Telegraph da Litania](arquivista-legibilidade/impacto-na-litania.webp)
+
+## Fazenda, cidade e economia
+
+Dagna entregou duas pedras como mineradora. Zrix consumiu uma ração e alimentou a ovelha no mesmo amanhecer. A fazenda produziu duas lãs, fabricou um pano na alfaiataria e o vendeu na remessa do dia seguinte. Zrix recebeu o equipamento perdido da patrulha e a pista do resgate no andar 40. A campanha comprovou o novo preço de Anya ao recuperar 57.618 moedas por uma taxa de 30. Os três pedidos de Zrix ganharam indicações em português. Tovin recebeu cinco assinaturas distintas e liberou o serviço da carta comercial. Também foram concluídas a Caravana, com duas emboscadas, e a missão do torneio. [Recibos de produção, quests e combate](companhia-e-expedicao.json)
+
+No controle de Orlan, colher uvas, preparar e oferecer suco, entregar suprimentos e conversar elevaram a amizade até liberar o prato do dia. A cozinha entregava sempre pão comum. Agora a refeição depende da data e da semente. A sopa obtida na bancada concedeu 25% de resistência ao frio durante 24 horas do jogo, inclusive após recarga e retorno à fazenda. [Percurso de Orlan](orlan/resultado.md)
+
+## Ferramentas e cobertura restante
+
+O piloto do Graphify gerou mapas separados para o JavaScript do protótipo e o C# do Unity. A consulta sobre o punho encontrou os consumidores do alcance e o fallback de referência no Unity. Os mapas interativos abrem localmente. Os catálogos de dados e o conteúdo serializado de cenas e prefabs ainda requerem verificação nos arquivos de origem. [Mapas, alcance do índice e comandos para atualizar](mapa-codigo.md)
+
+As três escolhas finais ficaram disponíveis e persistiram após a reabertura de outro Chromium. Nesta rodada a decisão ficou para o jogador. Continuam pendentes a experiência em aparelho Android físico e a comparação estatística dos chefes com builds do mesmo nível, integridade e orçamento de consumíveis. O Fable devolveu HTTP 429 por falta de créditos após receber as métricas agregadas autorizadas. [Suíte de regressão](regressoes.txt) · [Resultado da consulta](fable-indisponivel.json)
+
+A conferência final reconciliou os 189 lançamentos da carteira. A suíte passou nos 419 testes.

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Companheiros de Vaalara · Cindar’s Hope</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#1c3332,transparent 60%),#0c171b;color:#fff3db;font:15px/1.4 "Segoe UI",sans-serif;min-height:100vh}main{max-width:1450px;margin:auto;padding:30px 4vw}header,nav,.line{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}small{color:#e5b76d;letter-spacing:.2em;font-size:11px;font-weight:700}h1,h2{font:normal clamp(29px,4vw,49px)/1.15 Georgia,serif;margin:6px 0 8px}h2{font-size:26px}p{margin:0;color:#bbcec7}button,input,select,a{color:#d7e5dd;border:1px solid #415756;border-radius:7px;background:#17272b;padding:9px 13px;font:600 14px "Segoe UI",sans-serif;cursor:pointer;text-decoration:none}input{cursor:text;width:225px}input::placeholder{color:#9eb7b3}button:hover,a:hover,select:hover{border-color:#eac380;color:#ffe6ac}button[aria-pressed=true]{background:#f4cb85;color:#2b2519;border-color:#f4cb85}nav{margin:23px 0 15px;border-block:1px solid #354a48;padding:13px 0;gap:10px}.group{display:flex;gap:4px;flex-wrap:wrap}#dirs button{padding:9px 10px;min-width:38px}#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.card{padding:0;border-radius:10px;overflow:hidden;background:#15272a;border-color:#354b49;display:block;box-shadow:0 4px 14px #0002}.card:hover{transform:translateY(-2px);border-color:#f3c77a}.scene{display:grid;place-items:center;background:#45584b;position:relative}.scene:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#122b2200 46%,#10272255 100%);pointer-events:none}.scene span{position:absolute;left:10px;top:8px;font:12px monospace;color:#dcebd6aa;z-index:1}canvas{width:100%;max-width:220px;image-rendering:pixelated}.card strong{display:block;font:600 15px "Segoe UI";padding:11px 4px 4px}.card em{font:13px "Segoe UI";color:#a3cabb;display:block;padding:0 0 12px}.card[hidden], [hidden]{display:none!important}dialog{background:#101f24;border:1px solid #697867;color:#fff1d6;border-radius:14px;padding:18px;width:min(890px,96vw)}dialog::backdrop{background:#050d10db}video{display:block;background:#122025;width:100%;max-height:60vh;margin:14px auto;image-rendering:pixelated}dialog nav{margin:6px 0}select{max-width:100%}footer{margin-top:22px;color:#aec4bf}#empty{padding-block:32px}#count{color:#9ecdbb}.line{justify-content:flex-start}#close{font-size:19px;padding:4px 11px}#pause{min-width:100px}
+@media(max-width:1180px){#grid{grid-template-columns:repeat(5,1fr)}}@media(max-width:960px){#grid{grid-template-columns:repeat(4,1fr)}}@media(max-width:740px){#grid{grid-template-columns:repeat(3,1fr)}main{padding:18px 12px}#dirs button{padding:9px 6px;min-width:32px}}@media(max-width:540px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card strong{font-size:13px}.card em{font-size:12px}#search{width:100%}}
+#atlasSheet{max-width:100%;height:auto;image-rendering:pixelated}#grid.comparing{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}.comparing canvas{max-width:440px}.pair{display:none}.comparing .pair{display:flex;justify-content:space-around;background:#253a35;color:#dfede5;padding:5px 0;font-size:13px}.pair b{color:#ffcf75}#compare[hidden]{display:none}
+</style>
+<main>
+<header><div><small>CINDAR’S HOPE &nbsp; / &nbsp; VAALARA</small><h1>Os companheiros</h1><a id="collection" href="?atlas27=1&comparar=1">Avaliar 27 novos conjuntos de sprites ↗</a><p>Articulação de campanha · Escolha um personagem para ver as lutas, as 12 habilidades e as trocas de equipamento.</p></div>
+<div class="line"><span id="count"></span><input type="search" id="search" placeholder="Buscar nome, arma ou ofício" aria-label="Buscar nome, arma ou ofício"></div></header>
+<nav><div class="group"><button id="walk">Andando</button><button id="work">Trabalhando</button><button hidden id="compare">Antes e depois</button></div><div id="dirs" class="group" aria-label="Direção"></div><div class="group"><button id="pause"></button><button id="step" title="Avançar um quadro" aria-label="Avançar um quadro">+1 quadro</button></div></nav>
+<div id="grid"></div><p id="empty" hidden>Nenhum companheiro encontrado. Tente outro nome, arma ou ofício.</p>
+<footer>Marcha de campanha e prévia de ofícios com a articulação dos companheiros em oito direções · 24 quadros por ciclo · Ritmo próprio de cada ofício · <a href="evidencia/elenco-campo/revisao.md" download>Relatório individual ↓</a> · <a href="personagens.html">Galeria de auditoria ↗</a></footer>
+</main>
+<dialog id="detail"><header><div><small id="occupation"></small><h2 id="name"></h2></div><button id="close" aria-label="Fechar">×</button></header>
+<nav><div class="group"><button hidden id="poses">Sprites</button><button id="combat">Habilidades</button><button id="ai">Combate da IA</button><button id="gear">Equipamentos</button></div><select id="tech" aria-label="Habilidade"></select></nav>
+<img id="atlasSheet" hidden alt="Oito direções em pares, original à esquerda e proposta à direita"><video id="movie" muted controls playsinline loop></video><p id="note"></p>
+<nav><div class="group"><button id="prev">← Anterior</button><button id="next">Próximo →</button></div><a id="sheet" target="_blank" rel="noopener">Prancha das 8 direções ↗</a><a id="more">Ver auditoria completa ↗</a></nav></dialog>
+<script src="evidencia/elenco-rig/elenco.js?v=porte5"></script><script src="evidencia/elenco-campo/oficios.js?v=oficios7"></script><script src="evidencia/ciclos-elenco/videos.js?v=porte5"></script>
+<script>
+const $=id=>document.getElementById(id),pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
+const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const params=new URLSearchParams(location.search),atlas=params.has('atlas27');
+if(atlas){
+ $('poses').hidden=false;
+ document.querySelector('footer a').href='evidencia/atlas27/revisao.md';
+ document.querySelector('h1').textContent='27 companheiros em avaliação';
+ document.querySelector('header p').textContent='Marcha e ofício · Mesma escala e mesmo instante. Os vídeos de combate ainda mostram a versão anterior.';
+ $('collection').textContent='Voltar ao elenco de 30 ↗';$('collection').href='?oficios=1';
+}
+const actors=elencoEquipado.filter(a=>!atlas||!['npc_gurd','npc_sael','npc_brumdar'].includes(a.key)),dialog=$('detail'),movie=$('movie');
+let elapsed=0,steps=0;
+let dir=6,mode='andar',paused=matchMedia('(prefers-reduced-motion: reduce)').matches,frame=0,last=0,current,tab='combat';
+let compare=params.has('comparar');
+const cards=actors.map((a,i)=>{
+ const b=document.createElement('button'),pic=new Image(),prev=new Image(),weapon=a.labels[0].split('/')[0].trim(),job=oficios[a.key];
+ b.className='card';b.innerHTML='<div class="scene"><span>'+String(i+1).padStart(2,'0')+'</span><canvas width="184" height="184"></canvas></div><div class="pair"><span>Antes</span><b>Depois</b></div><strong></strong><em></em>';
+ b.querySelector('strong').textContent=a.name;b.querySelector('em').textContent=job+' · '+weapon;
+ b.onclick=()=>openActor(a);$('grid').append(b);
+ const ctx=b.querySelector('canvas').getContext('2d');
+ for(const image of [prev,pic])bind(image);
+ function bind(pic){
+ let retries=0;
+ pic.onload=()=>{retries=0;b.querySelector('em').textContent=job+' · '+weapon;render()};
+ pic.onerror=()=>{
+   const src=pic.src;
+   if(retries>=3){b.querySelector('em').textContent='Falha ao carregar imagem';return}
+   setTimeout(()=>{if(pic.src===src)pic.src=src.split('&retry=')[0]+'&retry='+retries},(++retries*200)+i*45);
+ };
+ }
+ function render(){
+   if(!pic.complete||!pic.naturalWidth||b.hidden)return;
+   const pad=20;
+   ctx.imageSmoothingEnabled=false;
+   const pair=(atlas||mode==='oficio')&&compare;
+   if(pair&&(!prev.complete||!prev.naturalWidth))return;
+   const period=globalThis.periodosOficio?.[a.key];
+   const pose=mode==='oficio'&&period?(Math.floor(elapsed*24/(1000*period))+steps)%24:frame;
+   const paint=(image,x)=>ctx.drawImage(image,pose%12*224+pad,Math.floor(pose/12)*224+pad,184,184,x,0,184,184);
+   if(pair)paint(prev,0);
+   paint(pic,pair?184:0);
+ }
+ return {a,b,pic,prev,ctx,render,query:clean([a.name,weapon,job].join(' '))};
+});
+function update(){cards.forEach(c=>c.render());pressed($('walk'),mode==='andar');pressed($('work'),mode==='oficio');[...$('dirs').children].forEach((b,i)=>pressed(b,i===dir));$('pause').textContent=paused?'Reproduzir':'Pausar'}
+function load(action){
+ mode=action;frame=elapsed=steps=0;last=performance.now();
+ const pair=(atlas||mode==='oficio')&&compare;
+ $('compare').hidden=!atlas&&mode!=='oficio';pressed($('compare'),pair);
+ $('grid').classList.toggle('comparing',pair);
+ cards.forEach(c=>{
+   c.ctx.canvas.width=pair?368:184;
+   const file=c.a.key+'-'+mode+'-'+dir+'.png';
+   if(pair)c.prev.src=(atlas?'evidencia/elenco-campo/':'historico/npcs/oficios-porte5/')+file+'?v=7';
+   c.pic.src=(atlas?'evidencia/atlas27/':'evidencia/elenco-campo/')+file+'?v=atlas9';
+ });
+ update();
+}
+$('compare').onclick=()=>{
+ const state={frame,elapsed,steps};compare=!compare;load(mode);
+ ({frame,elapsed,steps}=state);update();
+};
+function filter(){const q=clean($('search').value.trim());let count=0;cards.forEach(c=>{c.b.hidden=!c.query.includes(q);if(!c.b.hidden)count++});$('count').textContent=count+' de '+cards.length;$('empty').hidden=!!count;update()}
+$('search').oninput=filter;
+['L','NE','N','NO','O','SO','S','SE'].forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{dir=i;load(mode)};$('dirs').append(b)});
+$('walk').onclick=()=>load('andar');$('work').onclick=()=>load('oficio');
+$('pause').onclick=()=>{paused=!paused;update()};$('step').onclick=()=>{paused=true;steps++;frame=(frame+1)%24;update()};
+function tick(t){if(!paused&&!dialog.open&&t-last>=30){elapsed+=t-last;last=t;frame=(Math.floor(elapsed/60)+steps)%24;cards.forEach(c=>c.render())}else if(paused||dialog.open)last=t;requestAnimationFrame(tick)}
+function showVideo(id){
+ tab=id;for(const item of ['combat','ai','gear'])pressed($(item),item===id);
+ $('atlasSheet').hidden=id!=='poses';movie.hidden=id==='poses';movie.style.display=id==='poses'?'none':'';
+ pressed($('poses'),id==='poses');
+ $('tech').hidden=id!=='combat';const key=current.key,code=$('tech').value;
+ if(id==='poses'){
+   movie.pause();
+   $('atlasSheet').src=$('sheet').href='evidencia/atlas27/revisao/'+key+'.png?v=atlas9';
+   $('more').href='personagens.html';
+   $('note').textContent='Em cada par, a versão anterior fica à esquerda. Abra a prancha para ampliar. A primeira linha mostra a marcha e as duas seguintes mostram o trabalho.';
+   return;
+ }
+ movie.src='evidencia/'+(id==='combat'?'ciclos-elenco/'+key+'-'+code:id==='gear'?'elenco-rig/'+key:'ia-elenco/'+key)+'.mp4'+(id==='ai'?'?v=porte3':'?v=porte5');
+ $('sheet').href=(atlas?'evidencia/atlas27/revisao/':'evidencia/elenco-campo/revisao/')+key+'.png?v=atlas8';
+ $('more').href='personagens.html?ciclo='+key+'&tecnica='+code;
+ $('note').textContent=id==='combat'?'Mesmo porte nos dois lados. Efeitos anteriores à esquerda e revisados à direita. Os trechos acelerados estão marcados com 5×.':id==='gear'?'Cinco conjuntos de equipamento nas oito direções.':'Golpe leve, golpe pesado e técnica escolhida pela IA.';
+
+ if(atlas)$('note').textContent='Vídeo da versão anterior · '+$('note').textContent;
+ movie.play().catch(()=>{});
+}
+function openActor(a){
+ current=a;$('name').textContent=a.name;$('occupation').textContent=oficios[a.key].toUpperCase();
+ $('tech').replaceChildren(...ciclosFilmados[a.key].map(r=>new Option(r.id+' · '+r.name,r.id)));
+ if(!dialog.open){dialog.showModal();if(atlas)tab='poses'}showVideo(tab);
+}
+for(const id of ['poses','combat','ai','gear'])$(id).onclick=()=>showVideo(id);
+$('tech').onchange=()=>showVideo('combat');
+function change(d){const list=cards.filter(c=>!c.b.hidden).map(c=>c.a);openActor(list[(list.indexOf(current)+d+list.length)%list.length])}
+$('prev').onclick=()=>change(-1);$('next').onclick=()=>change(1);
+$('close').onclick=()=>dialog.close();dialog.onclose=()=>{movie.pause();movie.removeAttribute('src');movie.load()};
+load(params.has('oficios')||compare&&!atlas?'oficio':'andar');filter();requestAnimationFrame(tick);
+</script></html>

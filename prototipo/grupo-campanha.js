@@ -7,7 +7,7 @@ const pilots={
  npc_liora:['Liora','Musicista','wand_simple','robe_study1','ivory','cape_2','','nyx','storm',.95]
 };
 const sheetKey=key=>key;
-const kitFor=key=>(globalThis.Grimorio||(typeof require==='function'?require('./grimorio.js'):null))?.kits?.get(key);
+const kitFor=key=>globalThis.GrimorioDados&&!globalThis.Grimorio?GrimorioDados.kits.find(k=>'npc_'+k.key===key):(globalThis.Grimorio||(typeof require==='function'?require('./grimorio.js'):null))?.kits?.get(key);
 function create(key){
  const fullName=AldeiaDados.people[key]?.name||'Nymiriano';
  const suit=ElencoArticulado.cast[key.slice(4)][4];
@@ -19,15 +19,21 @@ function create(key){
  return {name,fullName,job,key,pace,dye,defaults,gear:{...defaults},trails:new Map()};
 }
 // Detalhes locais acompanham o quadril e ficam atrás do braço mais próximo.
-function wardrobe(c,a,p){
- const back=p.back,side=Math.abs(p.dx)>.95;
+function wardrobe(c,p,hem,motion){
+ if(p.back)return;
  const mark=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)};
  const [x,y]=p.hip;
- if(a.key==='npc_liora'&&!back){
-  for(let j=0;j<15;j++){
-    const cx=x+p.dx*4+j*p.step*.2;
-    mark(cx-4,y+j,9,1,'#745129');mark(cx-3,y+j,7,1,'#355494');mark(cx-2,y+j,3,1,'#6592cc');
-  }
+ // A faixa de Liora abre a partir da fivela e termina no debrum da túnica.
+ const length=hem-Math.round(8*p.ev+2*p.hit+11*(motion?.knees||0));
+ const sway=Math.round(p.step*3-p.ev*(p.shift[0]*.23+p.dx*3)+Math.sin(p.phase)*1.5);
+ for(let j=5;j<length;j++){
+   const cx=x+p.dx*5+Math.round(sway*j/17),cy=y+j-2;
+   const r=Math.min(4,2+Math.floor((j-5)/6));
+   mark(cx-r-1,cy,2*r+3,1,'#745129');mark(cx-r,cy,2*r+1,1,'#355494');
+   mark(cx-r+1,cy,r-1,1,'#6592cc');
+   for(const s of [-1,1])mark(cx+s*r,cy,1,1,j%4===0?'#fff2bd':'#e6b367');
+   if(j===length-3)mark(cx-1,cy,3,1,'#e6b367');
+   if(Math.abs(j-length+3)===1)mark(cx,cy,1,1,'#fff2bd');
  }
 }
 function equipped(c,a,dir,action,motion){
@@ -40,7 +46,7 @@ function equipped(c,a,dir,action,motion){
  const costume=own&&(!pilots[a.key]||a.key==='npc_brumdar')?body.native:body.opt.costume;
  return {...body.opt,costume,id:g.id,dir,action:motion?'idle':action,gesture:motion,metalPalette:own&&a.key==='npc_alaric'?['#121e29','#1b2d40','#34495d','#566e83','#a3baca']:null,
   livery:own&&!a.dye?body.opt.livery:own&&a.key==='npc_sylveth'?['#1f2815','#354817','#4c6920','#769a30','#baca53']:null,
-  insignia:own&&a.key==='npc_liora'?(_,p)=>wardrobe(c,a,p):null,shield:!!g.shield&&!model.two,shieldType:g.shield.includes('tower')?'tower':'round',
+  insignia:own?(a.key==='npc_liora'?(ctx,p)=>wardrobe(ctx,p,costume.hem,motion):body.insignia):null,shield:!!g.shield&&!model.two,shieldType:g.shield.includes('tower')?'tower':'round',
   suit:armor.style,armorVariant:armor.variant,dye:g.armor===a.defaults.armor?a.dye:null,
   cloakLength:a.key==='npc_liora'?37:26,cloak:slots.cape[g.cape],pendant:slots.neck[g.neck],element:g.element,level:g.element?4:0,
   carry:motion?'back':'hand',inHand:!motion,trails:a.trails};
@@ -79,6 +85,7 @@ function members(s){
      m.gear=choice||(typeof ElencoArticulado!=='undefined'?create(m.key).defaults:{id:kit?.weapon||'weapon_sword_iron',shield:kit?.shield||''});
      delete m.swapWeapon;
      m.attack=null;m.actor=null;m.lastCombat=-Infinity;
+     delete m.quickTarget;delete m.quickUntil;
    }
  }
  return state.list;
@@ -158,12 +165,17 @@ function advance(s,dt,scale,pass,battle){
    m.walk=false;
    if(m.attack){
      const a=m.attack,foe=battle?.foes.find(e=>e.id===a.id&&e.hp>0);
-     if(foe){a.x=foe.x;a.y=foe.y;}
+     if(foe&&(!a.done||a.ranged)){a.x=foe.x;a.y=foe.y;a.type=foe.type;}
      if(clock>=a.impact&&!a.done){
        a.done=true;
        if(foe&&dist(m,foe)<=range+8&&dist(s,foe)<195&&battle.visible(m,foe)){
          const focused=focus&&target?.id===foe.id;
+         const before=foe.hp;
          const msg=battle.hit(m,foe,id,focused?{role,skill}:null);
+         if(foe.hp<before&&!a.ranged)a.contactAt=clock;
+         if(a.intent==='light'&&foe.hp<before){
+           m.quickTarget=foe.id;m.quickUntil=clock+2;
+         }
          if(msg)report=msg;
        }
      }
@@ -189,10 +201,15 @@ function advance(s,dt,scale,pass,battle){
    if(target&&dist(m,target)<=range){
      face(target);
      if(clock>=m.next){
-       const duration=ranged?.86:.66;
-       m.attack={id:target.id,x:target.x,y:target.y,ranged,start:clock,impact:clock+duration*(ranged?.84:.48),end:clock+duration,
-         action:/^weapon_(bow|crossbow)_/.test(id)?'shot':'light'};
-       m.next=clock+(ranged?1.65:1.28)*(1-.1*skill);
+       const bow=/^weapon_(bow|crossbow)_/.test(id);
+       const charge=bow?1.05:ranged?.96:id.includes('hammer')?.92:.78;
+       const intent=battle.intent?.(m,target,charge)||'light',heavy=intent==='heavy';
+       delete m.quickTarget;delete m.quickUntil;
+       const duration=heavy?charge+(ranged?.32:.43):ranged?.86:.66;
+       const delay=heavy?charge:duration*(ranged?.84:.48);
+       m.attack={id:target.id,x:target.x,y:target.y,ranged,intent,start:clock,impact:clock+delay,end:clock+duration,
+         action:bow?'shot':heavy?'heavy':'light'};
+       m.next=clock+((ranged?1.65:1.28)+(heavy?.45:0))*(1-.1*skill);
      }
      continue;
    }
@@ -226,7 +243,7 @@ function advance(s,dt,scale,pass,battle){
  return report;
 }
 let surface;
-function draw(ctx,m,x,y,scale,img,time){
+function draw(ctx,m,x,y,scale,img,time,protectPortrait=false){
  const sheet=img('arte/habitantes/'+sheetKey(m.key)+'.png');
  if(!sheet?.naturalWidth)return;
  const a=m.actor??=create(m.key);
@@ -234,28 +251,58 @@ function draw(ctx,m,x,y,scale,img,time){
  a.gear=swapping?{...m.gear,id:m.swapWeapon,shield:''}:m.gear;a.views??=[];
  const dir=Piloto.dirs[m.dir],body=a.views[m.dir]??=ElencoArticulado.companion(m.key,dir,sheet);
  const action=swapping?(m.swapWeapon.includes('bow')?'shot':'light'):m.attack?.action||(m.walk?'walk':'idle');
- const phase=m.attack?Math.min(1,(time-m.attack.start)/(m.attack.end-m.attack.start)):m.walk?m.stride/38%1:time/1.8%1;
+ const shot=m.attack;
+ const contact=shot?.type&&(globalThis.RigEmCampo?['axe','great','hammer','sword']:['axe','great']).includes(Tecnica.family(a.gear.id))&&!swapping;
+ const elapsed=contact&&shot.contactAt!=null?CombateAnimado.contactAge({contactHold:.04,delaySeconds:shot.impact-shot.start,recovery:shot.end-shot.start},time-shot.start):shot?time-shot.start:0;
+ let phase=m.attack?Math.min(1,elapsed/(m.attack.end-m.attack.start)):m.walk?m.stride/38%1:time/1.8%1;
+ // Segura a corda na tensão máxima antes de lançar o projétil.
+ if(shot?.intent==='heavy'&&action==='shot'&&!swapping){
+   const release=shot.impact-shot.start-.18,wind=Piloto.profile(a.gear.id).wind;
+   phase=elapsed<release?Math.min(elapsed/.46,1)*(wind-.02):
+     wind+(1-wind)*(elapsed-release)/(shot.end-shot.start-release);
+ }
  if(!surface)surface=Object.assign(document.createElement('canvas'),{width:400,height:320});
  const c=surface.getContext('2d'),opt=equipped(c,a,dir,action,null);
  if(!m.attack)opt.readiness=GestosEquipados.readiness(m.lastCombat+GestosEquipados.storeAfter-time);
  const frames=Piloto.frames(action,opt.id),frame=Math.max(0,Math.min(frames-1,Math.floor(phase*frames)));
  const z=body.height*scale/66*HabitantesAnimados.porte(m.key,'cave')/49,k=z*body.width;
+ if(contact&&(!shot.done||shot.contactAt!=null)){
+   opt.contactPhase=(shot.impact-shot.start)/(shot.end-shot.start);
+   opt.contactPoint=[(shot.x-m.x)*1536/k,((shot.y-m.y)*1024-EscalaCriaturas.altura(shot.type)*.43/PisoCaverna.escala)/z];
+ }
  Object.assign(opt,{sparkTime:time,worldX:x/k,worldY:y/z});
  c.setTransform(2,0,0,2,40,16);c.clearRect(-20,-8,200,160);
- Oficina.paint(c,img('arte/personagem.png'),opt,frame);
+ opt.unitX=k;opt.unitY=z;
+ const preview=!!globalThis.RigEmCampo;
+ let grip;
+ const behindHead=protectPortrait&&(m.key!=='npc_hess'||dir==='upleft');
+ if(preview&&(shot||swapping||behindHead||time-m.lastCombat<1.5)){
+   if(behindHead)opt.deferPortrait=paint=>{grip.addPortrait=paint};
+   opt.protectGrip=(mask,x,y,w,h)=>{
+     grip={mask,x,y,w,h,target:contact||Tecnica.family(opt.id)==='staff'?shot?.id:null};
+   };
+ }
+ if(!preview)Oficina.paint(c,img('arte/personagem.png'),opt,frame);
  ctx.save();ctx.imageSmoothingEnabled=false;
  ctx.fillStyle='#0b12174d';ctx.beginPath();ctx.ellipse(x,y,12*scale,4*scale,0,0,Math.PI*2);ctx.fill();
- ctx.drawImage(surface,x-100*k,y-112*z,200*k,160*z);
- const shot=m.attack;
+ if(!preview||!RigEmCampo(ctx,img('arte/personagem.png'),x,y,42*scale,opt,frame,a,phase,a.gear.armor!==a.defaults.armor)){
+   if(preview)Oficina.paint(c,img('arte/personagem.png'),opt,frame);
+   ctx.drawImage(surface,x-100*k,y-112*z,200*k,160*z);
+ }
  if(shot?.ranged&&time>=shot.impact-.18&&time<shot.impact){
    const t=1-(shot.impact-time)/.18;
-   ctx.translate(x+(shot.x-m.x)*1536*t,y+(shot.y-m.y)*1024*t-scale*19);
-   ctx.rotate(Math.atan2((shot.y-m.y)*1024,(shot.x-m.x)*1536));
+   // Ao sul, sair pela lateral da mão. A cauda vertical nascia sobre o rosto.
+   const dx=(shot.x-m.x)*1536,dy=(shot.y-m.y)*1024;
+   const south=dir==='down'&&shot.intent==='skill';
+   const startX=south?-15*scale:0,startY=south?9*scale:0;
+   ctx.translate(x+startX*(1-t)+dx*t,y+startY*(1-t)+dy*t-scale*19);
+   ctx.rotate(Math.atan2(dy-startY,dx-startX));
    ctx.fillStyle=shot.action==='shot'?'#f1d397':'#87cffa';
    ctx.fillRect(-10*scale,-scale,10*scale,2*scale);
    ctx.fillStyle='#fff8de';ctx.fillRect(-3*scale,-2*scale,4*scale,4*scale);
  }
  ctx.restore();
+ return grip;
 }
 const workCache=new Map();
 function drawWorker(ctx,actor,x,y,scale,img,time){
@@ -276,7 +323,7 @@ function drawWorker(ctx,actor,x,y,scale,img,time){
  ctx.drawImage(entry.canvas,x-82*ratio,y-137*ratio,192*ratio,192*ratio);
  ctx.restore();
 }
-const api={pilots,create,sheetKey,equipped,equip,valid,members,advance,draw,drawWorker,specialty,order,orderState,intercept};
+const api={active:s=>sessions.get(s)?.list[0],pilots,create,sheetKey,equipped,equip,valid,members,advance,draw,drawWorker,specialty,order,orderState,intercept};
 globalThis.GrupoCampanha=api;
 if(typeof module!=='undefined')module.exports=api;
 })();

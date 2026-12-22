@@ -128,7 +128,9 @@
       // Às 2h a campanha salta direto para 6h. Reservar as duas últimas horas
       // para a volta dos plantonistas antes do corte (48 s desde a meia-noite).
       const closing=R.night(id)&&s.hour<2;
-      plans.set(id,closing?R.plan({...s,hour:2},id):R.presence(s,id));
+      const destination=closing&&R.plan({...s,hour:2},id);
+      // A volta à fazenda não percorre os corredores da hospedaria.
+      plans.set(id,destination&&!destination.family?destination:R.presence(s,id));
     }
     return {state:copy(s),time:clock(s),plans};
   }
@@ -188,6 +190,10 @@
       }
       for(const [id,after] of now.plans){
         const before=old.plans.get(id);
+        if(before.family||after.family){
+          active.delete(id);waiting.delete(id);early.delete(id);observed.delete(id);
+          continue;
+        }
         if(!before.place||!after.place)continue;
         // Liora, Tibbet, Gurd e Hund entram no salão antes da hora de deitar.
         const publicOnly=jump>0&&jump<=1&&s.hour>=18&&before.place==='town'&&!sleep(after)

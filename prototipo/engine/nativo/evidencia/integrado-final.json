@@ -1,0 +1,39 @@
+{
+  "versao": 10,
+  "id": "cindar-06bbedac-82dc-4a73-a74a-3928e15c2ed9",
+  "base": "6cceddfa739d475bb8097d53ebc227a35a74178bc8473e831e444cfd9effb819",
+  "titulo": "Vale dos Ventos",
+  "dados": {
+    "items": {
+      "item_autor_cedro": {
+        "origem": "item_material_wood",
+        "name": "Cedro de Vaalara",
+        "value": 0,
+        "stack": 99,
+        "food": 0,
+        "energy": 0
+      },
+      "fertilizer_improved": {
+        "name": "Adubo do vale"
+      }
+    }
+  },
+  "mundo": {
+    "pecas": {
+      "town": {
+        "poste-1": {
+          "x": 106,
+          "y": 191,
+          "removida": false
+        }
+      }
+    },
+    "construcoes": {
+      "coop": {
+        "nivel": 1,
+        "cor": "jade",
+        "lote": null
+      }
+    }
+  }
+}

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elenco de Vaalara · Cindar’s Hope</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1380px;background:#0e191c;color:#eceadb;font:16px system-ui}small,a{color:#f8c580}small{letter-spacing:.19em;font-weight:bold}h1{font:42px Georgia;margin:8px 0 26px}h2{margin:0 0 12px;font:28px Georgia}main{display:grid;grid-template-columns:218px 1fr;gap:24px}section{min-width:0}button,select,input{font:inherit;color:inherit;background:#203234;border:1px solid #35484a;padding:9px 14px;border-radius:6px;cursor:pointer}button:hover,select:hover{border-color:#fdc586}button[aria-pressed=true]{color:#182021;background:#f6c77f;font-weight:600}nav,footer{display:flex;gap:7px;flex-wrap:wrap;align-items:center}aside nav{display:grid;grid-template-columns:1fr}aside button{text-align:left}video{width:100%;display:block;max-height:60vh;background:#081112;margin:16px 0;border-radius:8px}p,details{color:#adc3bd;line-height:1.6}details{margin-top:22px;font-size:14px}summary{cursor:pointer}footer{margin-top:15px}footer a{margin-left:auto}#dirs button{padding:6px 12px;font-size:14px}#erro{color:salmon}a{padding:4px}img{width:100%;max-width:620px} [hidden]{display:none!important}@media(max-width:780px){main{display:flex;flex-direction:column-reverse;gap:10px}aside nav{display:flex}h1{font-size:32px}button{font-size:14px}aside details{margin:6px 0}aside{order:1}}
+#pesos button[aria-pressed=true]{background:#ffcc78;color:#171f23}#golpes{width:100%}
+</style>
+<small>CINDAR’S HOPE &nbsp; / &nbsp; VAALARA</small><h1>Elenco em movimento</h1>
+<section id="vestuario">
+<h2>Companheiros · armas e armaduras</h2>
+<nav><a href="elenco.html?v=porte5">Ver os 30 companheiros juntos ↗</a></nav>
+<nav><select id="membro" aria-label="Companheiro"></select>
+<a id="vestir" target="_blank">Experimentar equipamento ↗</a>
+<a href="index.html?articulados=1" target="_blank">Prévia jogável ↗</a></nav>
+<h3>Movimento e combate · 30 companheiros</h3>
+<nav><button id="verCiclos">Ciclo completo · 12 habilidades</button><button id="verEfeitos">Habilidades · antes e depois</button><button id="verCortes">Cabeça e corpo · antes e depois</button><button id="verOclusao">Oclusões no combate</button><button id="verIA">Decisão da IA</button><button id="verTecnicas">Ensaio dirigido</button><button id="verBasico">Básico da IA</button></nav>
+<section id="painelCiclo" hidden>
+<nav><label>Habilidade <select id="escolherCiclo" aria-label="Habilidade do aliado"></select></label>
+<button id="destaqueCiclo">Maior diferença nos rostos</button><button id="pulsoCiclo">Último pulso</button>
+<a id="linkCiclo">Link deste ciclo</a><a href="evidencia/ciclos-elenco/ciclos.csv" download>2.880 ciclos ↓</a>
+<a href="evidencia/ciclos-elenco/revisao.md" download>Auditoria ↓</a></nav>
+<p id="faseCiclo"></p></section>
+<nav id="linksEfeitos"><a id="pranchaEfeitos" target="_blank">Ver 12 técnicas × 8 direções ↗</a><a href="?efeitos=npc_mella">Mella · fogo</a><a href="?efeitos=npc_nimble">Nimble · defesa</a><a href="?efeitos=npc_sael">Sael · arco</a><a href="?efeitos=npc_thalindra">Thalindra · espiral</a><a href="evidencia/efeitos-elenco/revisao.md" download>Revisão ↓</a><a href="evidencia/efeitos-elenco/amostras.csv" download>2.784 amostras ↓</a><a href="evidencia/efeitos-elenco/ia.csv" download>232 duelos ↓</a></nav>
+<nav id="linksCortes"><a href="?cortes=npc_hess">Hess · Prisma em NO</a><a href="evidencia/cortes-elenco/prisma/comparacao.png" target="_blank">Sprites do Hess ↗</a><a href="evidencia/cortes-elenco/prisma/revisao.md" download>Revisão do Prisma ↓</a><a href="evidencia/cortes-elenco/flexao/comparacao.png" target="_blank">Hess e Mella · detalhes ↗</a><a href="evidencia/cortes-elenco/flexao/revisao.md" download>Revisão dos dois ↓</a><a href="evidencia/cortes-elenco/flexao/chifres.csv" download>Estabilidade dos chifres ↓</a><a href="evidencia/cortes-elenco/acabamento/comparacao.png" target="_blank">Rodada anterior · três exemplos ↗</a><a href="evidencia/cortes-elenco/comparacao.png" target="_blank">Rodada anterior · seis exemplos ↗</a><a href="?cortes=npc_orlan">Orlan · mangas</a><a href="?cortes=npc_mella">Mella · mangas</a><a href="evidencia/cortes-elenco/acabamento/auditoria.csv" download>Dados dos três ↓</a><a href="evidencia/cortes-elenco/acabamento/revisao.md" download>Revisão dos três ↓</a><a href="?cortes=npc_sylveth">Sylveth · trança</a><a href="?cortes=npc_renko">Renko · casaco</a><a href="?cortes=npc_zrix">Zrix · bico</a><a href="evidencia/cortes-elenco/auditoria.csv" download>Dados ↓</a><a href="evidencia/cortes-elenco/revisao.md" download>Revisão ↓</a></nav>
+<p id="contextoLuta"></p>
+<nav aria-label="Rever momentos de combate">
+<a href="?oclusao=npc_vaalara_wanderer_01">Peregrino · rosto</a>
+<a href="?oclusao=npc_nimble">Nimble · martelo</a>
+<a href="?oclusao=npc_savra">Savra · espada</a>
+<a href="?oclusao=npc_thalindra">Thalindra · espiral</a>
+</nav>
+<details id="limitesComparacao" hidden><summary>Como conferir as correções</summary>
+<p>Observe a cabeça do martelo de Nimble em S e SE, a ponta da espada de Savra em L e SO e as mãos de Thalindra dentro da espiral em NO. Para ver o rosto do Peregrino, compare S, SE e SO. O arco em N aparece de perfil. O recorte pode cortar números nas bordas. O cabeçalho repete a perda de PV no leve e no pesado e marca a ativação da técnica.</p></details>
+<nav id="rumosLuta" aria-label="Direção do ataque"></nav>
+<video id="luta" controls playsinline muted loop preload="auto" aria-label="Companheiro contra o kobold"></video>
+<footer><button id="voltarLuta">−1 quadro</button><button id="avancarLuta">+1 quadro</button>
+<select id="ritmoLuta" aria-label="Velocidade da luta"><option value="1">Normal</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select>
+<a id="abrirLuta" target="_blank">Vídeo ↗</a><a href="evidencia/combate-elenco/auditoria.csv" download>Básicos ↓</a></footer>
+<p id="parecer"></p>
+<figure id="cabecaPeregrino" hidden style="margin:12px 0">
+<figcaption>Peregrino de Vaalara · capuz, orelhas e mandíbula nas oito direções</figcaption>
+<a href="evidencia/oclusao-elenco/peregrino-cabeca.png" target="_blank">
+<img style="max-width:100%;image-rendering:pixelated" alt="Recortes da câmera antes e depois da reconstrução da cabeça" src="evidencia/oclusao-elenco/peregrino-cabeca.png"></a>
+</figure>
+<nav><a href="evidencia/tecnicas-elenco/livre.csv" download>Combates livres ↓</a>
+<a href="evidencia/ia-elenco/videos.csv" download>720 decisões filmadas ↓</a>
+<a href="evidencia/oclusao-elenco/auditoria.csv" download>Comparar 720 encontros ↓</a>
+<a href="evidencia/oclusao-elenco/revisao.md" download>Revisão visual ↓</a>
+<a href="evidencia/tecnicas-elenco/decisoes.csv" download>Cenários de decisão ↓</a></nav>
+<details><summary>Habilidades testadas nas oito direções</summary>
+<p id="kitTestado"></p>
+<p>No teste individual de habilidades, a IA recebeu uma técnica disponível por vez. Para conferir os pulsos, o batedor recebeu 200 PV e esperou 10 s para atacar. Nos vídeos ele reage normalmente. A ficha inclui habilidades sem vídeo próprio.</p>
+<a href="evidencia/tecnicas-elenco/caverna.csv" download>Alvos e pulsos ↓</a>
+<a href="evidencia/tecnicas-elenco/efeitos.csv" download>Efeitos e passivas ↓</a>
+<a href="evidencia/tecnicas-elenco/videos.csv" download>Registros dos vídeos ↓</a></details>
+<h3>Troca de equipamento · poses dirigidas</h3>
+<video id="trajes" controls playsinline muted loop preload="auto" aria-label="Troca de equipamento em oito direções"></video>
+<nav id="conjuntos"></nav>
+<footer><button id="menos">−1 quadro</button><button id="mais">+1 quadro</button>
+<select id="ritmo" aria-label="Velocidade do equipamento"><option value="1">Normal</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select>
+<a id="abrirTraje" target="_blank">Abrir vídeo ↗</a><a href="evidencia/elenco-rig/equipamentos.csv">Conjuntos · CSV</a></footer>
+<p id="pecas"></p>
+<p>Prévia de equipamento na câmera da caverna. As oito vistas repetem a mesma pose. As trocas e os ataques são controlados, sem alvo ou dano. Ao mudar de companheiro, o vídeo mantém o instante escolhido.</p>
+</section>
+<details id="duelos" style="margin:0 0 24px">
+<summary style="font-size:20px;color:#ffcc78">Combate articulado · machado e espadão contra kobold</summary>
+<p>Leve à esquerda e pesado à direita. A faixa amarela marca o primeiro quadro com a perda de vida. Selecione um personagem para comparar o mesmo instante.</p>
+<nav id="lutadores"></nav>
+<video id="duelo" controls playsinline muted preload="metadata" aria-label="Golpes contra kobold"></video>
+<nav id="armasDuelo"></nav><nav id="direcoesDuelo" style="margin:10px 0"></nav>
+<footer><select aria-label="Velocidade do duelo" id="ritmoDuelo"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option></select>
+<button id="voltarDuelo">−1 quadro</button><button id="avancarDuelo">+1 quadro</button><a id="mp4Duelo" target="_blank">Abrir MP4 ↗</a><a href="evidencia/dupla/duelos.csv">Auditoria CSV</a></footer>
+<p id="condicaoDuelo"></p>
+<p>O jogo calcula o dano por alcance e direção. A auditoria verifica o contato projetado do fio ou da ponta no instante da perda de vida, com tolerância de 1 pixel. Sobreposição durante a preparação não causa dano. A preparação usa a articulação da galeria. O ângulo final acompanha o alvo da partida. <a href="index.html?articulados=1" target="_blank">Jogar com essa articulação ↗</a></p></details>
+<main><aside><nav id="elenco"></nav><details><summary id="pendentes"></summary><p id="fila"></p></details></aside>
+<section><h2 id="titulo"></h2><nav id="acoes"></nav>
+<nav id="versoes" style="margin-top:12px" hidden></nav>
+<video id="filme" controls playsinline muted loop preload="auto"></video><div id="erro" hidden>Não foi possível carregar o vídeo. Abra o MP4 abaixo ou confira a pasta evidencia/dupla.</div>
+<nav id="dirs"></nav><footer><select aria-label="Velocidade" id="vel"><option value=".25">0,25×</option><option value=".5">0,5×</option><option selected value="1">1×</option><option value="1.5">1,5×</option></select><button id="prev">−1 quadro</button><button id="next">+1 quadro</button><a id="original" target="_blank">Abrir MP4 ↗</a></footer>
+<p id="nota"></p><p><a href="evidencia/dupla/pesos.mp4" target="_blank">Leve e pesado · 10 famílias de armas ↗</a> · <a href="evidencia/dupla/tempos.csv">Tempos e trajetórias dos 32 modelos · CSV</a></p><a id="csv">Baixar auditoria CSV</a>
+<a href="evidencia/dupla/golpes.csv">Auditoria das oito famílias · CSV</a>
+<p><a href="evidencia/dupla/fio.mp4" target="_blank">Machado e espadão · antes e depois em câmera lenta ↗</a> · <a href="evidencia/dupla/fio.csv">Orientação do golpe · CSV</a></p><details id="pesos"><summary>Comparar ataques por arma · 8 direções</summary>
+<p>O leve e o pesado começam juntos. A barra de cada coluna indica a duração da ação. Herói e Gurd nas oito famílias novas. Brumdar e Gurd no martelo e no machado.</p>
+<nav id="familias"></nav>
+<video id="golpes" controls muted playsinline loop preload="none"></video>
+<nav id="rumos"></nav><a id="abrirGolpe" target="_blank">Abrir vídeo desta arma ↗</a>
+</details>
+<span id="swing" hidden><a href="evidencia/dupla/alto.mp4" target="_blank">Frente e norte · câmera lenta ↗</a> · <a href="evidencia/dupla/golpe-se.mp4" target="_blank">Sudeste em câmera lenta ↗</a> · <a id="ciclos" target="_blank">Comparar os golpes nas oito direções ↗</a> · <a href="evidencia/dupla/trajetorias.csv">Trajetórias · CSV</a></span>
+<span id="contato" hidden><a href="evidencia/dupla/contato.mp4" target="_blank">Rever os três ajustes em câmera lenta ↗</a> · <a href="evidencia/dupla/impactos.csv">Impactos e cotovelos · CSV</a></span>
+<a id="giro" href="evidencia/dupla/amplitude.csv">Amplitude dos golpes · CSV</a>
+<a id="arco" href="evidencia/dupla/arco.csv">Visibilidade dos braços · CSV</a>
+<a id="fiel" href="evidencia/dupla/fidelidade.csv" hidden>Fidelidade por camada</a><details id="atlas" hidden><summary>Comparar os corpos · PNG sem perdas</summary><p>Sael antes e depois à esquerda. Brumdar antes e depois à direita.</p><nav id="vistas"></nav><a id="ver" target="_blank"><img style="max-width:none;image-rendering:pixelated" id="quadro" alt="Comparação das proporções e do traje"></a></details>
+<details id="braco"><summary>Detalhe do braço livre · sudoeste</summary><img src="evidencia/dupla/braco.png" alt="Punho livre antes e depois"></details></section></main>
+<script src="evidencia/elenco-rig/elenco.js?v=porte5"></script>
+<script src="evidencia/combate-elenco/revisao.js"></script>
+<script src="evidencia/tecnicas-elenco/videos.js"></script>
+<script src="evidencia/ia-elenco/videos.js"></script>
+<script src="evidencia/ciclos-elenco/videos.js?v=porte5"></script>
+<script>
+const $=id=>document.getElementById(id),video=$('filme'),base='evidencia/dupla/';
+{
+ const clip=$('golpes');
+ const outfits=$('trajes'),member=$('membro');
+ const actors=elencoEquipado.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+ for(const a of actors)member.add(new Option(a.name,a.key));
+ const refresh=()=>{
+   const i=Math.min(4,Math.floor(outfits.currentTime/1.6));
+   const a=actors[member.selectedIndex];
+   $('pecas').textContent=a.labels[i];
+   [...$('conjuntos').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ };
+ const fight=$('luta'),rumos=$('rumosLuta');
+ const paramsCiclo=new URLSearchParams(location.search),catalogoCiclos=globalThis.ciclosFilmados;
+ const selecao=$('escolherCiclo');
+ let ciclo=null,comparison=catalogoCiclos?'cycles':'fx',seconds=1.44,framesPerDir=24;
+ for(const [i,dir] of ['L','NE','N','NO','O','SO','S','SE'].entries()){
+   const b=document.createElement('button');b.textContent=dir;
+   b.onclick=()=>{fight.currentTime=(ciclo?ciclo.starts[i]/10:i*seconds)+.001};
+   rumos.append(b);
+ }
+ function rumoAtual(){
+   return ciclo?Math.max(0,ciclo.starts.findLastIndex(frame=>frame<=fight.currentTime*10+.0001)):Math.min(7,Math.floor(fight.currentTime/seconds));
+ }
+ fight.ontimeupdate=()=>{
+   const dir=rumoAtual();
+   [...rumos.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(dir===i)));
+   if(!ciclo)return;
+   const [at,last,pulsos,tail]=ciclo.cuts[dir],t=Math.round(fight.currentTime*1000)-ciclo.starts[dir]*100;
+   const phase=tail!=null&&t>=tail?'Efeito persistente · 5×':t<at?'Preparação':t<=last?'Ativação e pulsos':'Efeito e recuperação';
+   $('faseCiclo').textContent=phase+'   ·   '+pulsos+(pulsos===1?' pulso':' pulsos')+'   ·   ativação em '+at+' ms   ·   último pulso em '+last+' ms';
+ };
+ $('destaqueCiclo').onclick=()=>{fight.pause();fight.currentTime=ciclo.focus/10+.001};
+ $('pulsoCiclo').onclick=()=>{
+   fight.pause();const i=rumoAtual();
+   fight.currentTime=(ciclo.starts[i]+Math.ceil(ciclo.cuts[i][1]/100))/10+.001;
+ };
+ selecao.onchange=()=>loadFight('cycles',selecao.value);
+ $('verCiclos').onclick=()=>loadFight('cycles');
+ $('verCiclos').hidden=!catalogoCiclos;
+ $('ritmoLuta').onchange=()=>fight.playbackRate=Number($('ritmoLuta').value);
+ for(const [id,d] of [['voltarLuta',-1],['avancarLuta',1]])$(id).onclick=()=>{
+   fight.pause();
+   if(ciclo){
+     const frame=Math.floor(fight.currentTime*10+.001)+d;
+     fight.currentTime=Math.max(0,Math.min(frame,ciclo.frames-1))/10+.001;return;
+   }
+   const frame=Math.floor(fight.currentTime*framesPerDir/seconds+.001)+d;
+   fight.currentTime=Math.min(framesPerDir*8-1,Math.max(0,frame)+.001)*seconds/framesPerDir;
+ };
+ const comparacoes={
+  "npc_alaric": "Em S e SO, observe o contorno da espada sobre o kobold e o punho junto ao escudo.",
+  "npc_brumdar": "Em S e SE, o martelo mantém a cabeça visível sobre o alvo. Em N, confira a distância da trança.",
+  "npc_corvus": "Compare a gema e a haste durante a conjuração em NO.",
+  "npc_dagna": "Confira a pega do martelo em S e o alcance da descida em N.",
+  "npc_eiran": "Em NE, confira o cajado à frente do halo e a invocação atrás do corpo.",
+  "npc_gruta": "Em N e NO, a luz dourada foi afastada da mão do cajado.",
+  "npc_gurd": "Em S, o martelo aparece sobre o alvo. Em NE e NO, os escudos azuis abrem espaço ao lado dos punhos.",
+  "npc_hess": "Observe a guarda e a lâmina em SO durante o brilho da técnica.",
+  "npc_hund": "Compare a ponta da espada em L, S e SO no instante em que o alvo pisca.",
+  "npc_liora": "Acompanhe a ponta da varinha entre a carga e o lançamento.",
+  "npc_maelor": "Em SO, S e SE, o cajado passa sobre o alvo. A espada do herói ainda pode coincidir com a gema na projeção.",
+  "npc_mara": "Em NE, acompanhe a curva do arco na recuperação. Em N, a perspectiva encurta a curva.",
+  "npc_mella": "Em SO pesado, a gema passa perto da espada do herói.",
+  "npc_mirela": "Compare a continuidade da haste em NO durante o efeito azul e a proximidade da espada do herói em SO.",
+  "npc_nimble": "Em S e SE, compare a cabeça do martelo sobre o alvo no impacto.",
+  "npc_orlan": "Confira a ponta do cajado no pesado em SO, junto à espada do herói.",
+  "npc_ozzra": "Acompanhe o punho e a ponta da varinha durante o lançamento.",
+  "npc_pip": "Compare o braço de apoio em NE com a curva encurtada em N.",
+  "npc_renko": "Em S, o brilho turquesa sai da frente do rosto e das duas lâminas.",
+  "npc_sael": "Em NE, o arco atravessa o efeito azul sem perder a curva. Em N, parte do arco fica atrás do corpo.",
+  "npc_savra": "Em SO, compare o fio da espada sobre o alvo. Em NE, observe o brilho dourado junto à guarda.",
+  "npc_sylveth": "Confira o braço de apoio na recuperação em NE e o arco em perfil no norte.",
+  "npc_thalindra": "Em NO, a ponta do cajado reaparece à frente da espiral roxa.",
+  "npc_tibbet": "Em S, o fogo passa junto à empunhadura. Confira a haste durante o lançamento.",
+  "npc_tovin": "Confira a cabeça do martelo em L e SO e a haste ao lado do cabelo em N.",
+  "npc_vaalara_wanderer_01": "Em L e O, confira a linha que fecha o queixo até a gola. Em N, observe as duas orelhas. Em NE e NO, acompanhe a borda do capuz junto à bochecha.",
+  "npc_nymiriano": "Em N e NO, confira a haste sob o efeito azul.",
+  "npc_velorin": "Observe a mão do arco em NE e a curva encurtada em N.",
+  "npc_yael": "Compare o arco dos ataques básicos com as lâminas da técnica.",
+  "npc_zrix": "Em NE e NO, confira o contorno do arco contra o manto."
+};
+ const notasCortes={
+  "npc_alaric": "Elmo e barba no giro, ombreira junto ao escudo.",
+  "npc_brumdar": "Topo do cabelo e junção entre barba, mãos e cabo do machado.",
+  "npc_corvus": "Cabelo branco de perfil e ponta da barba acima do cajado.",
+  "npc_dagna": "Cachos sobre os ombros e dedos na inspeção.",
+  "npc_eiran": "Ajuste no contorno do queixo junto à gola em SO e SE.",
+  "npc_gruta": "Mechas atrás do ombro e mãos na panela.",
+  "npc_gurd": "Removida a faixa branca junto ao braço em N. Confira a crista e os punhos na carga.",
+  "npc_hess": "Confira o comprimento dos chifres em NE, NO, SO e SE. Em NO, observe a passagem do arco branco e dos cristais sobre a cabeça na linha superior.",
+  "npc_hund": "Mandíbula, ombreira e correia nas costas.",
+  "npc_liora": "Capuz e punhos. Os pontos claros que sobem são notas musicais.",
+  "npc_maelor": "Franja, orelhas e gola escura nas diagonais.",
+  "npc_mara": "Coque e encontro do pulso com o casaco de perfil.",
+  "npc_mella": "Observe a dobra da manga no cotovelo ao erguer a bandeja e ao estender o braço para atacar.",
+  "npc_mirela": "Barra colorida sem a segunda saia sobre os pés. Confira a linha de costura na mão.",
+  "npc_nimble": "Contorno da franja e pés na passada frontal.",
+  "npc_nymiriano": "Adorno branco sobre a testa, gola e barras da túnica.",
+  "npc_orlan": "Compare as mangas dobradas em SO e SE e a mão que segura o livro. A manga distante passa atrás do colete.",
+  "npc_ozzra": "Crista, orelhas e cauda na volta para o norte.",
+  "npc_pip": "Cabelo, pés e rolo da mochila durante a entrega.",
+  "npc_renko": "Casaco vermelho recuperado e bolsa atrás do punho. Confira a moeda em NO.",
+  "npc_sael": "Cabelo entre os chifres, ponta da cauda e linha de pesca.",
+  "npc_savra": "Chifres, manga e cauda na passada de perfil.",
+  "npc_sylveth": "Trança mais visível atrás do ombro nos perfis e diagonais.",
+  "npc_thalindra": "Orelha sob o cabelo e bordado da barra em movimento.",
+  "npc_tibbet": "Vela afastada da barba em L e O.",
+  "npc_tovin": "Mãos redesenhadas sobre a bolsa e o livro.",
+  "npc_vaalara_wanderer_01": "Controle com o capuz reconstruído na rodada anterior. Compare a copa e as orelhas.",
+  "npc_velorin": "Barba, ombro e mão da bengala nos perfis.",
+  "npc_yael": "Punho à frente do objeto nas trocas de perfil. A moeda se desprende durante o gesto.",
+  "npc_zrix": "Retirado o pedaço de pergaminho antigo sob o bico em SE. Observe a lupa."
+};
+ function loadFight(compare,chosen){
+   const a=actors[member.selectedIndex],info=tecnicasFilmadas[a.key];
+   const fraction=ciclo?rumoAtual():fight.currentTime/seconds,active=!fight.paused;
+   const full=compare==='cycles',list=catalogoCiclos?.[a.key];
+   $('verCiclos').setAttribute('aria-pressed',String(full));
+   $('painelCiclo').hidden=!full;
+   ciclo=null;
+   if(full){
+     const selected=chosen||selecao.value||paramsCiclo.get('tecnica')||(a.key==='npc_thalindra'?'M20':'');
+     ciclo=list.find(r=>r.id===selected)||list[0];
+     selecao.replaceChildren(...list.map(r=>new Option(r.id+' · '+r.name,r.id)));
+     selecao.value=ciclo.id;
+     $('linkCiclo').href='?ciclo='+a.key+'&tecnica='+ciclo.id;
+   }
+   const fx=compare==='fx'&&a.key!=='npc_hess';
+   const cuts=compare==='cuts'||compare==='fx'&&!fx,pair=compare==='pair',ai=fx||cuts||pair||compare==='ai',record=decisoesFilmadas[a.key];
+   $('parecer').textContent=a.name+' · '+(fx?record.skills.join(' · '):cuts?notasCortes[a.key]:ai?comparacoes[a.key]:'Ensaio anterior · '+revisaoCombate[a.key]);
+   comparison=compare;seconds=ai?1.44:compare?1.92:1.28;
+   framesPerDir=ai?24:32;
+   $('limitesComparacao').hidden=!pair;
+   $('cabecaPeregrino').hidden=!pair||a.key!=='npc_vaalara_wanderer_01';
+   $('linksEfeitos').hidden=!fx;
+   $('pranchaEfeitos').href='evidencia/efeitos-elenco/'+a.key+'.png';
+   $('verEfeitos').setAttribute('aria-pressed',String(fx));
+   $('linksCortes').hidden=!cuts;
+   $('verCortes').setAttribute('aria-pressed',String(cuts));
+   $('verOclusao').setAttribute('aria-pressed',String(pair));
+   $('verIA').setAttribute('aria-pressed',String(compare==='ai'));
+   const at=full?ciclo.starts[Math.min(7,Math.floor(fraction))]/10:fraction*seconds;
+   $('verTecnicas').setAttribute('aria-pressed',String(compare===true));
+   $('verBasico').setAttribute('aria-pressed',String(!compare));
+   $('contextoLuta').textContent=fx?'Antes à esquerda e depois à direita. A IA escolhe a técnica contra o mesmo kobold. A prancha mostra cada habilidade isolada 200 ms após a ativação. Alguns ângulos permanecem iguais.':cuts&&a.key==='npc_hess'?
+     'Antes em cima e depois embaixo. Marcha e fabricação no catálogo. À direita, Prisma de Alihana contra o kobold na câmera da caverna.':cuts?
+     'Antes em cima e depois embaixo. Marcha e atividade da cidade no catálogo, com um ciclo por direção. À direita, ataque pesado contra o kobold na câmera do jogo. Os trechos iguais servem de controle.':pair?
+     'Antes em cima, depois embaixo. Mesma luta e mesmo instante em cada coluna. '+record.weapon+' · '+record.skills.join(' ou ')+'. Use 0,25× ou avance quadro a quadro. Poses sem mudanças servem de controle.':ai?
+     record.weapon+' · Três encontros com o mesmo batedor de 200 PV. Da esquerda para a direita, recuperação curta (0,50 s), longa (1,42 s) e sem abertura. A IA escolheu '+record.skills.join(' ou ')+(record.secondary?' com a arma secundária do kit ('+record.secondary+')':'')+'. O tempo marca o dano nos golpes e a ativação na técnica.':
+     compare?
+     'Esquerda · '+info.weapon+(info.swap?' equipada para este teste. ':'. ')+
+     'A carga é dirigida e o dano segue a regra básica do aliado. Direita · '+info.skill+' com a arma original. O kobold tem 26 PV à esquerda e 200 à direita.':
+     'Um ataque básico por direção com o equipamento original e as técnicas em recarga.';
+   $('kitTestado').textContent=info.list.join('  ·  ');
+   if(full){
+     $('parecer').textContent=a.name+' · '+ciclo.name+' · '+ciclo.id;
+     $('contextoLuta').textContent='Mesma escala e instante nos dois lados. À esquerda, efeitos anteriores. À direita, efeitos revisados. O kobold tem 200 PV. A técnica é isolada pela recarga das outras habilidades. O tempo inclui a preparação, os pulsos e a dissipação. Trechos persistentes acelerados aparecem com 5×.';
+     $('kitTestado').textContent='Arma original · '+record.weapon+' · Câmera da caverna · 10 quadros por segundo';
+   }
+   fight.onloadedmetadata=()=>{
+     fight.currentTime=at;fight.playbackRate=Number($('ritmoLuta').value);
+     if(active)fight.play().catch(()=>{});
+   };
+   const folder={npc_hess:'prisma',npc_mella:'flexao',npc_orlan:'acabamento'}[a.key];
+   const cutFolder='cortes-elenco'+(folder?'/'+folder:'');
+   fight.src=$('abrirLuta').href=full?'evidencia/ciclos-elenco/'+a.key+'-'+ciclo.id+'.mp4?v=porte5':'evidencia/'+(fx?'efeitos-elenco':cuts?cutFolder:pair?'oclusao-elenco':ai?'ia-elenco':compare?'tecnicas-elenco':'combate-elenco')+'/'+a.key+'.mp4';
+ }
+ $('verEfeitos').onclick=()=>loadFight('fx');
+ $('verCortes').onclick=()=>loadFight('cuts');
+ $('verOclusao').onclick=()=>loadFight('pair');
+ $('verIA').onclick=()=>loadFight('ai');
+ $('verTecnicas').onclick=()=>loadFight(true);
+ $('verBasico').onclick=()=>loadFight(false);
+ member.onchange=()=>{
+   const a=actors[member.selectedIndex],t=outfits.currentTime,playing=!outfits.paused;
+   loadFight(comparison);
+   $('vestir').href='companheiros.html?articulados=1&npc='+a.key;
+   outfits.onloadedmetadata=()=>{
+     outfits.currentTime=t;outfits.playbackRate=Number($('ritmo').value);
+     if(playing)outfits.play().catch(()=>{});
+   };
+   outfits.src=$('abrirTraje').href='evidencia/elenco-rig/'+a.key+'.mp4?v=porte5';
+   refresh();
+ };
+ for(const [i,label] of ['Original','Espada e escudo','Espadão','Arco ou besta','Túnica arcana'].entries()){
+   const b=document.createElement('button');b.textContent=label;
+   b.onclick=()=>{outfits.currentTime=i*1.6+.001;refresh()};
+   $('conjuntos').append(b);
+ }
+ outfits.ontimeupdate=refresh;
+ $('ritmo').onchange=()=>outfits.playbackRate=Number($('ritmo').value);
+ for(const [id,d] of [['menos',-1],['mais',1]])$(id).onclick=()=>{
+   outfits.pause();outfits.currentTime=Math.max(0,(Math.floor(outfits.currentTime*20+.001)+d+.01)/20);
+ };
+ const review=new URLSearchParams(location.search).get('oclusao');
+ if(actors.some(a=>a.key===review))comparison='pair';
+ const cutsKey=new URLSearchParams(location.search).get('cortes');
+ if(actors.some(a=>a.key===cutsKey))comparison='cuts';
+ const fxKey=new URLSearchParams(location.search).get('efeitos');
+ if(actors.some(a=>a.key===fxKey))comparison='fx';
+ const cycleKey=paramsCiclo.get('ciclo');
+ member.value=comparison==='cycles'?(actors.some(a=>a.key===cycleKey)?cycleKey:'npc_thalindra'):comparison==='fx'?(actors.some(a=>a.key===fxKey)?fxKey:'npc_dagna'):comparison==='cuts'?(actors.some(a=>a.key===cutsKey)?cutsKey:'npc_hess'):comparison==='pair'?review:'npc_brumdar';member.onchange();
+ if(ciclo&&cycleKey)fight.addEventListener('loadedmetadata',()=>{
+   fight.currentTime=ciclo.focus/10+.001;fight.scrollIntoView({block:'center'});
+ },{once:true});
+ if(comparison==='fx'&&fxKey)fight.addEventListener('loadedmetadata',()=>{
+   const frame=({npc_thalindra:88,npc_sael:88,npc_mella:159,npc_tibbet:159,npc_nimble:10,npc_dagna:79,npc_gurd:83})[fxKey]??81;
+   fight.currentTime=frame*.06+.001;fight.scrollIntoView({block:'center'});
+ },{once:true});
+ if(comparison==='cuts'&&cutsKey)fight.addEventListener('loadedmetadata',()=>{
+   const dir=({npc_hess:3,npc_mella:0,npc_orlan:5,npc_renko:3,npc_zrix:7,npc_eiran:5})[cutsKey]??0;
+   fight.currentTime=dir*1.44+(cutsKey==='npc_hess'?.781:.301);fight.scrollIntoView({block:'center'});
+ },{once:true});
+ if(comparison==='pair')fight.addEventListener('loadedmetadata',()=>{
+   const [dir,frame]=({npc_vaalara_wanderer_01:[6,6],npc_nimble:[6,6],npc_savra:[5,6],npc_thalindra:[3,16]})[review]||[2,0];
+   fight.currentTime=dir*1.44+frame*.06+.001;
+   fight.scrollIntoView({block:'center'});
+ },{once:true});
+ for(const item of document.querySelectorAll('video'))item.addEventListener('play',()=>{
+   for(const other of document.querySelectorAll('video'))if(item!==other)other.pause();
+ });
+ const buttons=(id,items,choose)=>Object.entries(items).forEach(([key,text])=>{
+   const b=document.createElement('button');
+   b.textContent=text;
+   b.onclick=()=>{
+     for(const el of $(id).children)el.setAttribute('aria-pressed',String(el===b));
+     choose(key);
+   };
+   $(id).append(b);
+ });
+ const duel=$('duelo'),rate=$('ritmoDuelo'),step=48/25;
+ const source={livre:'Protagonista',gurd:'Gurd',brumdar:'Brumdar',controle:'Protagonista · controle'};
+ buttons('lutadores',source,key=>{
+   const t=duel.currentTime,playing=!duel.paused;
+   $('condicaoDuelo').textContent=key==='controle'?'Kobold com 200 PV e contra-ataque adiado.':key==='livre'?'Kobold com IA ativa e 26 PV.':'O aliado enfrenta o kobold de 26 PV. O protagonista fica parado. A IA inicia o ataque e o simulador seleciona o pesado com o mesmo poder básico do leve. Técnicas em recarga.';
+   duel.onloadedmetadata=()=>{
+     duel.currentTime=t;duel.playbackRate=Number(rate.value);
+     if(playing)duel.play().catch(()=>{});
+   };
+   duel.src=$('mp4Duelo').href=base+'duelo-rig-'+key+'.mp4';
+ });
+ const go=i=>{duel.currentTime=i*step+.001};
+ buttons('armasDuelo',['Machado','Espadão'],k=>go(Number(k)*8+Math.floor(duel.currentTime/step)%8));
+ buttons('direcoesDuelo',['L','NE','N','NO','O','SO','S','SE'],k=>go((duel.currentTime>=8*step?8:0)+Number(k)));
+ duel.ontimeupdate=()=>{
+   const i=Math.min(15,Math.floor(duel.currentTime/step));
+   for(const [id,pos] of [['armasDuelo',i>>3],['direcoesDuelo',i%8]])
+     [...$(id).children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===pos)));
+ };
+ for(const [id,d] of [['voltarDuelo',-1],['avancarDuelo',1]])$(id).onclick=()=>{
+   duel.pause();duel.currentTime=Math.max(0,(Math.floor(duel.currentTime*25+.001)+d+.01)/25);
+ };
+ rate.onchange=()=>duel.playbackRate=Number(rate.value);
+ $('duelos').ontoggle=()=>{if(!$('duelos').open)duel.pause()};
+ duel.onplay=()=>{clip.pause();video.pause()};
+ for(const v of [clip,video])v.addEventListener('play',()=>duel.pause());
+ $('lutadores').firstElementChild.click();
+ buttons('familias',{sword:'Espada',great:'Espadão',dagger:'Adagas',spear:'Lança',mace:'Maça',flail:'Mangual',staff:'Cajado',wand:'Varinha',hammer:'Martelo',axe:'Machado'},family=>{
+   video.pause();
+   clip.src=$('abrirGolpe').href=base+'pesos-'+family+'.mp4';
+   clip.play().catch(()=>{});
+ });
+ buttons('rumos',['L','NE','N','NO','O','SO','S','SE'],d=>{
+   if(Number.isFinite(clip.duration))clip.currentTime=clip.duration*Number(d)/8;
+ });
+ clip.ontimeupdate=()=>{
+   const dir=Math.floor(8*clip.currentTime/clip.duration);
+   [...$('rumos').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(dir===i)));
+ };
+ $('pesos').ontoggle=()=>{
+   if(!$('pesos').open)clip.pause();
+   else if(!clip.src)$('familias').children[1].click();
+ };
+ video.addEventListener('play',()=>clip.pause());
+ clip.addEventListener('play',()=>video.pause());
+}
+const nomes={andar:'Andar',trabalho:'Trabalhar',luta:'Lutar',guarda:'Repouso',machado:'Machado',equipar:'Troca de equipamento',armas:'Armas',protecao:'Proteções',habilidades:'Habilidades'};
+const lista={Protagonista:{andar:'heroi-andar',trabalho:'heroi-trabalho',luta:'braco-luta'},Gurd:{andar:'gurd-andar',trabalho:'gurd-trabalho',luta:'gurd-maos'},
+...Object.fromEntries(['Sael','Brumdar'].map(n=>[n,Object.fromEntries(['andar','trabalho','luta','guarda'].map(a=>[a,'novo-'+n.toLowerCase()+'-'+a]))])),
+'Dupla original':Object.fromEntries(Object.keys(nomes).map(k=>[k,k]))};
+const fila='Sael Brumdar Alaric Corvus Dagna Eiran Gruta Hess Hund Liora Maelor Mara Mella Mirela Nimble Nymiriano Orlan Ozzra Pip Renko Savra Sylveth Thalindra Tibbet Tovin Viajante Velorin Yael Zrix'.split(' ').filter(k=>!lista[k]);
+$('fila').textContent=fila.join(' · ');$('pendentes').textContent=fila.length+' sem comparação civil individual';
+let [ator,acao]=decodeURIComponent(location.hash.slice(1)).split('/'),fps=30;
+function nav(id,keys,on,run,labels={}){
+ $(id).replaceChildren(...keys.map(key=>{const b=document.createElement('button');b.textContent=labels[key]||key;b.setAttribute('aria-pressed',key===on);b.onclick=()=>run(key);return b}))
+}
+let desenhoNovo=true;
+function escolher(a,k,retomar=null){
+ ator=Object.hasOwn(lista,a)?a:'Protagonista';const clips=lista[ator];acao=Object.hasOwn(clips,k)?k:'andar';
+ location.replace('#'+encodeURIComponent(ator)+'/'+acao);
+ nav('elenco',Object.keys(lista),ator,n=>escolher(n,acao));
+ nav('acoes',Object.keys(clips),acao,n=>escolher(ator,n),nomes);
+ $('titulo').textContent=ator+' · '+nomes[acao];$('erro').hidden=true;
+ const npc=['Sael','Brumdar'].includes(ator);
+ $('contato').hidden=acao!=='luta'||!(ator==='Gurd'||npc&&desenhoNovo);
+ $('giro').hidden=acao!=='luta'||!(ator==='Gurd'||ator==='Brumdar'&&desenhoNovo);
+ $('swing').hidden=$('giro').hidden;
+ if(!$('swing').hidden)$('ciclos').href=base+'golpe-'+ator.toLowerCase()+'.mp4';
+ $('arco').hidden=ator!=='Sael'||acao!=='luta'||!desenhoNovo;
+ $('versoes').hidden=!npc;
+ if(npc)nav('versoes',['Novo desenho','Revisão anterior'],desenhoNovo?'Novo desenho':'Revisão anterior',v=>{
+   const tempo=video.currentTime,pausado=video.paused;
+   desenhoNovo=v==='Novo desenho';escolher(ator,acao,{tempo,pausado});
+ });
+ const file=npc&&!desenhoNovo?clips[acao].replace(/^novo-/,''):clips[acao],mix=['armas','protecao','habilidades'].includes(acao);
+ fps=['machado','luta'].includes(acao)?30:20;
+ $('fiel').hidden=!npc;
+ $('fiel').href=base+(desenhoNovo?'camadas':'fidelidade')+'.csv';
+ $('fiel').textContent=desenhoNovo?'Comparar camadas · CSV':'Fidelidade por camada';$('atlas').hidden=$('fiel').hidden;
+ function vista(n){
+   const ordem=['S','SE','L','NE','N','NO','O','SO'];
+   nav('vistas',ordem,n,vista);
+   $('quadro').src=$('ver').href=base+(desenhoNovo?'estilo-':'guarda-')+ordem.indexOf(n)+'.png';
+ }
+ if(!$('atlas').hidden)vista('S');
+ $('braco').hidden=ator!=='Protagonista';$('csv').href=base+(['Sael','Brumdar'].includes(ator)?(desenhoNovo?'estilo':'npcs'):'auditoria')+'.csv';
+ $('nota').textContent=(mix?'A direção varia por grupo. A auditoria cobre as oito direções.':ator==='Dupla original'?'As duas versões em estudo ficam no centro.':'Antes à esquerda e depois à direita. Selecione uma direção para rever o movimento.')+' Estudo na câmera do protótipo com poses controladas.';
+ if(npc)$('nota').textContent='Original à esquerda · '+(desenhoNovo?'novo desenho articulado':'arte original com ajustes de pose')+' à direita. Selecione a direção ou pause para trocar de versão no mesmo quadro.';
+ if(ator==='Gurd'&&acao==='luta')$('nota').textContent+=' Confira a elevação e a descida de frente e de costas. A coluna esquerda mostra a revisão anterior.';
+ if(acao==='trabalho'&&['Brumdar','Sael'].includes(ator))$('nota').textContent+=ator==='Sael'?' Gesto de pesca.':' Gesto de reparo com martelo.';
+ $('dirs').replaceChildren();video.src=$('original').href=base+file+'.mp4';
+ video.onloadedmetadata=()=>{if(retomar)video.currentTime=retomar.tempo;video.playbackRate=Number($('vel').value);if(!mix){const dirs=['S','SE','L','NE','N','NO','O','SO'];nav('dirs',dirs,'',d=>{video.currentTime=dirs.indexOf(d)*video.duration/8+.001})}};
+ if(!retomar?.pausado&&location.hash)video.play().catch(()=>{});
+}
+video.onerror=()=>$('erro').hidden=false;
+video.ontimeupdate=()=>[...$('dirs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===Math.floor(video.currentTime*8/video.duration)));
+$('vel').onchange=()=>video.playbackRate=Number($('vel').value);
+for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{video.pause();video.currentTime=Math.max(0,Math.min(video.duration,(Math.floor(video.currentTime*fps+.001)+d+.01)/fps))};
+window.addEventListener('hashchange',()=>{
+ const [a,k]=decodeURIComponent(location.hash.slice(1)).split('/');
+ if(a!==ator||k!==acao)escolher(a,k);
+});
+escolher(ator,acao);
+</script></html>

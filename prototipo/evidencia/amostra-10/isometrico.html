@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Combate na caverna · Cindar’s Hope</title><link rel="icon" href="../../referencias/icone.png">
+<style>
+*{box-sizing:border-box}body{background:#101820;color:#f5e4c1;font:16px system-ui;margin:0}main{max-width:850px;padding:16px;margin:auto}h1{font:700 28px Georgia;margin:12px 0}canvas{width:100%;border-radius:10px;display:block}button,select{color:inherit;font:inherit;background:#233344;border:1px solid #556471;border-radius:7px;padding:9px}nav{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}select:first-child{flex:1}input{width:100%;accent-color:#f1cf93}p,output,small{color:#b8c9d5;line-height:1.5}a{color:inherit}#status{margin-left:auto}
+</style>
+<main><small>CINDAR’S HOPE &nbsp; / &nbsp; PRÉVIA DE ANIMAÇÃO</small><h1>Encontros na caverna</h1>
+<nav><select id="who" aria-label="Criatura"></select><button id="pause">Pausar</button><select id="rate" aria-label="Velocidade"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></nav>
+<canvas id="stage" width="544" height="372"></canvas>
+<nav><input id="seek" aria-label="Quadro da sequência" type="range" min="0"><button id="prev">Anterior</button><button id="next">Próxima</button><output id="status"></output></nav>
+<p>A câmera acompanha o porte da criatura. O herói mede 42 px no mundo e serve de referência. Arraste a barra para ver o apoio dos pés e o instante de cada ataque.</p>
+<a id="compare" href="./">Comparar com o estudo de perfil</a></main>
+<script src="../../mundo-dados.js"></script><script src="../../personagem-quadros.js"></script>
+<script src="../../aventura-dados.js"></script><script src="../../escala-criaturas.js"></script>
+<script>window.poses=[];window.isometric=true</script>
+<script src="mapa0.js"></script>
+<script src="mapa1.js"></script>
+<script src="mapa2.js"></script>
+<script src="mapa3.js"></script>
+<script src="mapa4.js"></script>
+<script src="mapa5.js"></script>
+<script src="mapa6.js"></script>
+<script src="mapa7.js"></script>
+<script src="mapa8.js"></script>
+<script src="mapa9.js"></script>
+<script src="mapa10.js"></script>
+<script src="mapa11.js"></script>
+<script src="amostra.js"></script><script src="isometrico.js"></script></html>

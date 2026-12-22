@@ -1,4 +1,4 @@
-/* Estudo isolado. Coordenadas locais em pixels, origem entre as solas.
+/* Pose compartilhada pelo jogo e pelo ateliê. Coordenadas locais em pixels, origem entre as solas.
    A profundidade é projetada só após resolver cada articulação. */
 const Piloto = (() => {
   const dirs=['right','downright','down','downleft','left','upleft','up','upright'];
@@ -79,7 +79,7 @@ const Piloto = (() => {
     staff:{bend:1,advance:1,pitch:.84},
     wand:{bend:1,advance:2,pitch:.94}
   };
-  function pose({dir,action,id,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,posture,stepWidth=0,neckHeight=0,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase,walkPhase,walkDir,form},frame){
+  function pose({rigKey,dir,action,id,trajectory,gripCurve,shield,carry='hand',gesture:g,inHand=false,drive=0,offhand=false,relaxedArm=false,posture,stepWidth=0,neckHeight=0,stance,sprint=false,readiness=0,air=0,crouch=0,brace=0,turn=0,sentado=false,comboStep,finisher,contactPhase,contactPoint,walkPhase,walkDir,form},frame){
     const i=dirs.indexOf(dir),a=i*tau/8,dx=cos(a),dy=sin(a);
     const n=frames(action,id), cycle=['walk','idle','aim'].includes(action);
     const t=frame/(cycle?n:n-1),phase=t*tau,walk=action==='walk',idle=action==='idle';
@@ -165,6 +165,16 @@ const Piloto = (() => {
     push+=style.advance*combat+air*2+brace*2;
     twist+=(bow?.48:.28)*combat+.52*turn-.23*brace;
     if(stance){push+=stance.forward;sink+=stance.bend;twist+=stance.turn;}
+    // Transferência de peso antes da projeção e da solução das duas mãos.
+    // Não muda a trajetória no mapa nem o instante do dano.
+    if(stance?.load&&cut&&family==='hammer'){
+      push+=stance.load*(hit-anticipation);
+      sink+=stance.load*(hit-.5*anticipation);
+    }
+    if(stance?.drawWeight&&bow&&(aim||shot)){
+      push-=stance.drawWeight*pull*(1-release);
+      sink+=stance.drawWeight*raised;
+    }
     if(g){push=g.push;sink=g.sink;twist=g.twist;}
     if(form){
       sink+=form.sink;push+=form.push;twist+=form.twist;
@@ -181,6 +191,12 @@ const Piloto = (() => {
     const chest=point(push,step*.25+sway*.75,38-sink);
     const profileView=abs(dx)>.99&&(walk||idle)&&!g;
     const head=point(push+lean-(profileView?1:0),step*.18+sway*(walk?.48:1.42),53+neckHeight*(1-(g?.fold||0))-sink-ev*2-(g?.bowHead||0));
+    const companion=rigKey?.startsWith('npc_');
+    // Contrapeso do tronco durante a descida, sem mover os pés ou o alvo.
+    if(companion&&family==='hammer'&&cut&&dy<-.5){
+      const shift=round((dx<-.5?4:7)*hit);
+      chest[0]+=shift;head[0]+=shift;
+    }
     const span=stance?.span??8;
     const anchored=posture&&(walk||idle)&&!g&&!sentado&&!air&&!crouch&&!brace&&!turn&&
       !drive&&!shield&&!inHand&&!offhand&&!stance?.equipped&&!readiness&&!sprint;
@@ -189,7 +205,10 @@ const Piloto = (() => {
       chest[0]+=lead;
       head[0]=chest[0]+(walk?Math.sign(lead):0);
     }
-    const sockets=[-1,1].map(s=>[push-s*span*sin(twist)-(profileView?2:0),s*span*cos(twist)+sway,38-sink+step*s*.8+(profileView?1:0)]);
+    const seamOffset=(s,depth)=>[-round(s*span*dy+dx*depth*.24),
+      round(s*span*dx*(posture?.shoulderSlope??(stance ? .25 : .55)))-(stance?2:0)];
+    const sockets=[-1,1].map(s=>[push-s*span*sin(twist)-(profileView?2:0),s*span*cos(twist)+sway,38-(stance?.shoulderDrop||0)-sink+step*s*.8+(profileView?1:0)]);
+
     const joined=two&&!dual&&!bow&&(readyCarry||cut||guard||(change&&draw>.29));
     const extension=family==='spear'&&cut?thrust(heavy,t):0;
     // O alcance no plano do mapa é circular. Abra a projeção da haste
@@ -204,6 +223,9 @@ const Piloto = (() => {
       [mix(-4,4,ready),mix(9,5,ready),mix(41,27,ready)];
     if(form&&joined){
       anchor[0]+=form.reach;anchor[1]+=form.side;anchor[2]+=form.height;
+    }
+    if(companion&&family==='staff'&&dx<-.5&&dy<-.5&&joined&&!cut){
+      anchor[0]+=9;anchor[1]-=12;
     }
     const trigger=track([[0,9],[.21,13],[.42,13],[.56,1],[.74,14],[.85,6],[1,9]],t);
     // Translade o apoio antes de resolver os cotovelos para manter a distância das mãos.
@@ -221,6 +243,8 @@ const Piloto = (() => {
       axis[1]-=correction*dy;
       const length=Math.hypot(...axis);
       for(let k=0;k<3;k++)axis[k]/=length;
+      // Ajustes de porte entram antes da solução dos dois braços e do cabo.
+      if(cut||idle)(gripCurve||stance?.adjustGrip)?.({axis,anchor,dx,dy,push,sink,family,t,heavy,idle,sockets});
     }
     const stockCarry=cross&&handCarry&&inHand&&!g;
     const stockGap=stockCarry?10:aim?13:trigger;
@@ -234,10 +258,21 @@ const Piloto = (() => {
     const strafe=walk&&walkDir&&walkDir!==dir;
     const movingAttack=walkPhase!=null&&(strafe||cut||shot||aim||guard||g)&&!dodge&&!air&&!sentado;
     const travelAngle=movingAttack?(dirs.indexOf(walkDir||dir)-i)*tau/8:0;
+    const marching=walk&&!stance&&!movingAttack&&!g&&!air&&!sentado&&!crouch&&!sprint;
+    const freeArms=marching&&!inHand&&!shield&&!handCarry;
+    const customSwing=trajectory?.({dx,dy,heavy,t,cut,g,action,family});
+    if(customSwing?.turn){
+      // A clavícula acompanha o recuo antes da solução do cotovelo.
+      const socket=sockets[1],side=Math.sign(customSwing.turn);
+      const x=(socket[0]-push)*dx-socket[1]*dy;
+      const slide=customSwing.turn*Math.max(0,4-side*x);
+      socket[0]+=slide*dx;
+      socket[1]-=slide*dy;
+    }
     const limbs=[-1,1].map(s=>{
       // Meio ciclo em apoio a velocidade constante. O calcanhar sobe antes dos dedos.
       const gait=((movingAttack?walkPhase:t)+(s<0?.5:0))%1,swing=clamp((gait-.5)*2);
-      const stride=walk||movingAttack?(gait<=.5?8-32*gait:mix(-8,8,ease(swing))):0;
+      const stride=walk||movingAttack?(gait<=.5?8-32*gait:mix(-8,8,ease(swing)))*(freeArms?1.32:1):0;
       const lift=walk||movingAttack?track([[0,0],[.22,3],[.44,4.5],[.76,2],[1,0]],swing):0;
       const roll=walk||movingAttack?track([[0,-1],[.12,0],[.43,0],[.58,2],[.74,1],[.94,-1],[1,-1]],gait):0;
       const lead=lateral?s===lateral:s===-forward;
@@ -253,7 +288,17 @@ const Piloto = (() => {
       const foot=point(footF*(1-.6*air)-s*air*6,spread*s+lateralStep,2+up+air*(s<0?8:4));
       if(stance?.equipped)foot[1]+=stance.hip-25;
       if(stance?.compact&&walk)foot[1]-=round(foot[2]*.16);
-      const knee=point((g?.knees||0)*(s<0?7:2)+(footF+push*.42)*.48+3+up*.78+ev*3+(walk?1.6*sin(Math.PI*swing):0)+air*(s<0?6:2),spread*s+sway*.42+lateralStep*.52,13-sink*.43+up*.65+air*(s<0?6:3)-(s>0?3:0)*(g?.knees||0));
+      let knee;
+      if(marching){
+        // No plano da passada, dobre o joelho para a frente entre o quadril
+        // e o tornozelo. Com a bota no ar a canela recolhe sob a coxa.
+        const run=footF-push*.42,drop=22-sink-up;
+        const reach=Math.hypot(run,drop);
+        const bend=Math.sqrt(Math.max(0,13*13-reach*reach/4))/reach;
+        knee=point(push*.42+run/2+drop*bend,spread*s+sway*.42,24-sink-drop/2+run*bend);
+      }else{
+        knee=point((g?.knees||0)*(s<0?7:2)+(footF+push*.42)*.48+3+up*.78+ev*3+(walk?1.6*sin(Math.PI*swing):0)+air*(s<0?6:2),spread*s+sway*.42+lateralStep*.52,13-sink*.43+up*.65+air*(s<0?6:3)-(s>0?3:0)*(g?.knees||0));
+      }
       if(stance?.equipped)knee[1]+=round((stance.hip-25)*.5);
       const thigh=point(push*.42,4*s+step*.45+sway*.8,24-sink);
       // Na diagonal a passada em profundidade pode esconder uma canela inteira.
@@ -261,7 +306,8 @@ const Piloto = (() => {
       if(walk&&!strafe&&Math.abs(dx)>.5&&Math.abs(dy)>.5&&!g&&!air){
         const lane=-s*Math.sign(dy),width=6.6+(stance?.spread??0)*.65;
         foot[0]=round(lane*width+footF*dx*.43);
-        knee[0]=round(lane*(width-1)+footF*dx*.24+dx*(2+up*.5));
+        knee[0]=marching?round(lane*(width-1)+(knee[0]+s*spread*dy)*.56):
+          round(lane*(width-1)+footF*dx*.24+dx*(2+up*.5));
         thigh[0]+=lane;
       }
       if(open){
@@ -269,8 +315,18 @@ const Piloto = (() => {
         foot[0]+=round(out);knee[0]+=round(out*.8);thigh[0]+=round(out*.45);
       }
       const socket=sockets[s<0?0:1];
+      if(companion&&bow&&dy<-.5&&dx>.5&&s<0&&(shot||aim||handCarry)){
+        socket[0]+=8;socket[1]+=6;
+      }
       const shoulder=point(...socket);
       let f=walk?5-7.4*s*cos(phase-.24):5,r=10*s,h=21-sink+(walk?1.3*cos(phase-.24)**2:0);
+      if(freeArms){
+        // O punho segue um arco relativo ao ombro, atrasado em relação ao apoio.
+        const arc=.14-s*(.30+.14*abs(dx))*cos(phase-.22);
+        f=socket[0]+18*sin(arc);
+        r=socket[1]+s*(2.4+.6*cos(phase*2));
+        h=socket[2]-18*cos(arc);
+      }
       if(handCarry&&s<0){
         f=8+(walk?2.3*cos(phase-.32):0)+ev*forward*4;
         r=-9+sway;h=25-sink+(walk?.7*sin(phase):0)+ev*4;
@@ -305,9 +361,13 @@ const Piloto = (() => {
       }else if(bow&&(shot||aim)){
         const follow=shot?track([[0,0],[w.wind,0],[.59,1],[.77,.65],[1,0]],t):0;
         f=s<0?mix(8,25,raised):mix(1,14-14*pull-8*follow,raised);
-        const offset=-2-5*abs(dy);
+        const offset=-2-5*abs(dy)+(stance?.bowLane||0);
         r=s<0?mix(-9,offset,raised):mix(11,offset+4*follow,raised);
         h=25-sink+raised*(9+follow*2);
+        if(stance?.drawOutside&&s>0){
+          r+=raised*(12+Math.max(0,f)*.9);
+          h+=raised*5;
+        }
       }else if(guard&&s<0){
         f=4+block*13-recoil*6;
         r=-14+block*12-2*sin(Math.PI*block);
@@ -329,8 +389,21 @@ const Piloto = (() => {
       }else if(dodge){
         f=1+ev*(s*forward*12-lateral*6);r=s*11+sway-ev*lateral*6;h+=ev*(7-s*lateral*4);
       }
+      if(companion&&dy<-.5){
+        if(bow&&s<0&&(handCarry||shot||aim)){
+          const rest=1-raised;
+          if(dx>.5){f+=rest*14;r+=rest*17;}
+          else r-=rest*10;
+        }
+      }
       if(readyCarry&&!joined&&(s>0||dual)){
         f=7+push-s*step*2;r=10*s;h=24-sink+step*s;
+        // Na marcha armada o ombro também gira. Deixe a espada contrabalançar
+        // a perna mesmo no perfil, sem alterar a pose de ataque ou defesa.
+        if(walk&&shield&&family==='sword'&&!g){
+          f-=step*3*combat;
+          h-=step*4*combat;
+        }
         h+=(dual?5:7)*combat;
         f-=ev*4*combat;h+=ev*2*combat;
         if(dy>.5){
@@ -397,8 +470,25 @@ const Piloto = (() => {
         if(target){f=push+target[0];r=target[1]+sway;h=target[2]-sink;}
         else {r=s*(span+3);h+=.5;f*=.88;}
       }
-      const pole=[(walk?-1.4:-1)-raised*(s>0?3:0),s*(.7+raised),-1.5+raised*(s>0?2:0)];
-      const [wrist,joint]=solveArm(socket,[f,r,h],pole);
+      if(customSwing&&s===1){
+        // Alvo na base local do ator, antes da cinemática inversa.
+        f=push+customSwing.x*dx+customSwing.depth*dy;
+        r=-customSwing.x*dy+customSwing.depth*dx;
+        h=customSwing.height-sink;
+      }
+      // O braço livre acompanha o ombro. O punho recua no golpe e o cotovelo fica atrás dele.
+      const counter=relaxedArm&&s<0&&cut&&!shield&&!dual&&!two&&!bow&&!offhand&&!g&&!stance?.hands?.[0];
+      if(counter){
+        f=socket[0]+4+3*anticipation-5*hit;
+        r=socket[1]-4-2*hit;
+        h=socket[2]-16+3*anticipation-hit;
+      }
+      if(companion&&family==='staff'&&dx<-.5&&dy<-.5&&!joined&&s>0&&!cut){
+        f+=9;r-=12;
+      }
+      const pole=stance?.rearGrip&&joined?[-.35,s*1.45,-1.1]:counter?[-1,-.32,-.8]:[(walk?-1.4:-1)-raised*(s>0?3:0),s*(.7+raised),-1.5+raised*(s>0?2:0)];
+      const outside=stance?.drawOutside&&s>0;
+      const [wrist,joint]=solveArm(socket,[f,r,h],outside?[-2,1,-.85]:pole);
       const hand=point(...wrist),elbow=point(...joint);
       // A perspectiva da folha civil é mais baixa nos braços que nos pés.
       if(stance&&!stance.equipped){
@@ -418,11 +508,34 @@ const Piloto = (() => {
             hand[0]+=advance;elbow[0]+=round(advance*.45);
           }
         }
-        const sx=chest[0]-round(s*span*dy+dx*posture.depth*.24);
-        const sy=chest[1]+round(s*span*dx*(posture.shoulderSlope??(stance ? .25 : .55)))-(stance?2:0);
+        const [ox,oy]=seamOffset(s,posture.depth);
+        const sx=chest[0]+ox,sy=chest[1]+oy;
         elbow[0]+=round((sx-shoulder[0])*.5);
         elbow[1]+=round((sy-shoulder[1])*.5);
         shoulder[0]=sx;shoulder[1]=sy;
+        // O avanço extra do braço distante descreve um arco ao redor da costura.
+        if(walk&&profileView&&posture.reach&&!stance?.hands[s<0?0:1]){
+          const near=shoulder[2]>=chest[2];
+          const radius=near?25:27;
+          // Projetar uma única vez para não somar arredondamentos da passada.
+          const forward=round(dx*((near?1:12)-s*9*cos(phase-.24)));
+          elbow[0]+=round((sx+forward-hand[0])*.45);
+          hand[0]=sx+forward;
+          const drop=round(Math.sqrt(Math.max(0,radius*radius-forward*forward)));
+          elbow[1]+=round((sy+drop-hand[1])*.45);
+          hand[1]=sy+drop;
+        }
+      }
+      if(stance?.equipped&&(stance.seam||stance.depth)){
+        // Costura civil em repouso. No golpe, parte da rotação da clavícula
+        // acompanha a arma. Preservar os punhos e o encaixe das duas mãos.
+        const [ox,oy]=stance.seam?stance.seam(s):seamOffset(s,stance.depth);
+        const weight=stance.twoHandFront&&joined?1:stance.highLift&&joined?.58:cut||shot||aim||guard||g ? .45 : 1;
+        for(let axis=0;axis<2;axis++){
+          const delta=round((chest[axis]+(axis?oy:ox)-shoulder[axis])*weight);
+          shoulder[axis]+=delta;
+          elbow[axis]+=round(delta*.5);
+        }
       }
       if(shaftDepth&&joined&&s<0){
         const supportDepth=gripDistance*(axis[0]*dy+axis[1]*dx);
@@ -475,6 +588,13 @@ const Piloto = (() => {
       blade[0]=axis[0]*dx-axis[1]*dy;
       blade[1]=delta[2]*.55-axis[2];
       blade[2]=delta[2];
+      if((cut||idle)&&(gripCurve||stance?.adjustGrip)&&(family==='hammer'||family==='axe')){
+        // O alongamento do tronco não deve alongar o trecho rígido entre as mãos.
+        const [support,main]=limbs;
+        const y=main.hand[1]+round(blade[1]*gripDistance);
+        support.elbow[1]+=round((y-support.hand[1])*.5);
+        support.hand[1]=y;
+      }
     }
     if(shaftDepth)blade[1]+=shaftDepth*blade[2];
     if(guard&&!joined){
@@ -556,6 +676,34 @@ const Piloto = (() => {
       blade[0]=cos(theta)*length;blade[1]=sin(theta)*length;
     }
     // O suporte pertence ao antebraço anatômico esquerdo em todos os rumos.
+    if(customSwing?.blade)blade.splice(0,3,...customSwing.blade);
+    if(companion&&dx<-.5&&dy<-.5&&family==='staff'&&!joined&&!cut&&readyCarry){
+      blade[0]=-.83;blade[1]=-.63;
+    }
+    // O fio do machado está deslocado da haste. Resolver o ângulo no plano
+    // da câmera e manter a segunda mão no cabo durante a aproximação.
+    if(contactPoint&&cut&&(great||['axe','hammer','sword'].includes(family))&&contactPhase){
+      const delta=frame-Math.floor(contactPhase*n);
+      const u=Math.max(0,1-Math.abs(delta)/(heavy?7:5)),blend=u*u*(3-2*u);
+      const [support,main]=limbs,h=main.hand;
+      // Ao norte, manter o ataque na metade do alvo do lado da mão.
+      const side=dy<-.99&&family!=='sword'?Math.sign(h[0]-chest[0])*6:0;
+      const vx=contactPoint[0]+side-h[0],vy=contactPoint[1]-h[1],d=Math.hypot(vx,vy);
+      const offset=family!=='axe'?0:(dx<-.1||dy<-.99?-13:13);
+      const angle=Math.atan2(vy,vx)-Math.asin(offset/Math.max(d,Math.abs(offset),1));
+      const reach=weaponLength(Mostruario.slots.weapons[id])+(stance?.gripEnd||0)+(stance?.shaftExtra||0)-(family==='axe'?1:0);
+      const length=Math.min(1.08,Math.max(.30,Math.sqrt(Math.max(0,d*d-offset*offset))/reach));
+      const prev=Math.atan2(blade[1],blade[0]),turn=angle-prev;
+      const theta=prev+blend*Math.atan2(sin(turn),cos(turn));
+      const span=mix(Math.hypot(blade[0],blade[1]),length,blend);
+      if(blend>0){
+        blade[0]=cos(theta)*span;blade[1]=sin(theta)*span;
+        if(joined)for(let k=0;k<2;k++){
+          const change=round(h[k]+gripDistance*blade[k])-support.hand[k];
+          support.hand[k]+=change;support.elbow[k]+=round(change*.5);
+        }
+      }
+    }
     let buckler=null;
     if(shield&&!bow){
       const left=limbs.find(l=>l.s===-1);

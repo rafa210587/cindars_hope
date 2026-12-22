@@ -1,0 +1,107 @@
+{
+  "versao": 10,
+  "id": "cindar-06bbedac-82dc-4a73-a74a-3928e15c2ed9",
+  "base": "6cceddfa739d475bb8097d53ebc227a35a74178bc8473e831e444cfd9effb819",
+  "titulo": "Cindar’s Hope",
+  "dados": {
+    "items": {
+      "item_animal_goat_milk": {
+        "value": 28
+      },
+      "item_animal_goat_milk_gold": {
+        "value": 56
+      },
+      "item_animal_goat_milk_silver": {
+        "value": 42
+      },
+      "item_animal_wool": {
+        "value": 40
+      },
+      "item_animal_wool_gold": {
+        "value": 80
+      },
+      "item_animal_wool_silver": {
+        "value": 60
+      },
+      "item_consumable_food_bread": {
+        "value": 20
+      },
+      "item_consumable_food_goat_cheese": {
+        "value": 65
+      },
+      "item_consumable_food_grape_juice": {
+        "value": 45
+      },
+      "item_consumable_food_hearty_omelette": {
+        "value": 85
+      },
+      "item_consumable_food_miners_ration": {
+        "value": 50
+      },
+      "item_consumable_food_pepper_feast": {
+        "value": 130
+      },
+      "item_consumable_food_shadow_salad": {
+        "value": 75
+      },
+      "item_consumable_food_thandra_loaf": {
+        "value": 95
+      },
+      "item_consumable_potion_hp_small": {
+        "value": 40
+      },
+      "item_crop_brigandini_grape": {
+        "value": 52
+      },
+      "item_crop_brigandini_grape_gold": {
+        "value": 104
+      },
+      "item_crop_brigandini_grape_silver": {
+        "value": 78
+      },
+      "item_crop_carrot": {
+        "value": 14
+      },
+      "item_crop_carrot_gold": {
+        "value": 28
+      },
+      "item_crop_carrot_silver": {
+        "value": 21
+      },
+      "item_crop_sunpepper": {
+        "value": 30
+      },
+      "item_crop_sunpepper_gold": {
+        "value": 60
+      },
+      "item_crop_sunpepper_silver": {
+        "value": 45
+      },
+      "item_crop_thandra_wheat": {
+        "value": 32
+      },
+      "item_crop_thandra_wheat_gold": {
+        "value": 64
+      },
+      "item_crop_thandra_wheat_silver": {
+        "value": 48
+      },
+      "item_material_copper_ore": {
+        "value": 1
+      },
+      "item_material_fiber": {
+        "value": 6
+      },
+      "item_material_iron_ore": {
+        "value": 15
+      },
+      "item_material_stone": {
+        "value": 2
+      },
+      "item_material_wood": {
+        "value": 3
+      }
+    }
+  },
+  "mundo": {}
+}

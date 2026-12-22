@@ -193,6 +193,9 @@ module.exports=async function({load,press,click,label:clickLabel,evaluate,sleep,
     if(record.lost>0&&record.lines.includes(record.lost+' XP')){event('Perda de XP exibida na derrota',{run:s.run,floor:s.floor,...record});if(!capturedFalls.size)await capture('pos-correcoes/'+name+'/derrota-xp');capturedFalls.add(s.run);}
    }
    await label('Despertar na Fonte');explicit=true;switchTo('corpse');}}
+  else if(['continuity','fountainVisit'].includes(s.panel)){
+   await click('.talk-options button');explicit=true;action='Responder à cena';
+  }
   else if(advanced&&s.corpse&&s.scene!=='cave'&&s.gold+s.corpseGold>=50){if(mode!=='salvage')switchTo('salvage');if(s.scene==='farm')await map('Cindar’s Hope');else if(s.scene==='town'&&s.panel==='shrine'){const choices=await buttons();if(choices.includes('Pedir recuperação a Anya')){await label('Pedir recuperação a Anya');event('Resgate na Fonte',await read());const fragment=(await buttons()).find(n=>n.startsWith('Integrar Fragmento'));if(fragment){await label(fragment);event(fragment,await read());}if((await buttons()).includes('Beber água viva'))await label('Beber água viva');await close();explicit=true;switchTo('fight');}}else await nav('Fonte de Anya');}
   else if(round15||round16){const result=await magicPatrol({s,nav,map,buttons,usePotion,press,close,label,read,equip,prepareSpell,sleep,event,capture,name,active,evaluate,click});explicit=result.explicit;action=result.action;}
   else if(round14&&s.ending==='use'&&!s.branchDone&&s.epilogueDay!=null&&(s.scene==='cave'||s.hp<85&&s.scene!=='cave')){
@@ -230,7 +233,8 @@ module.exports=async function({load,press,click,label:clickLabel,evaluate,sleep,
   }
   else if(round13&&s.samples.final?.closed&&s.samples.soul?.closed&&!s.story.mq_act4_05_final_choice?.done){
    if(mode!=='storyRoute')switchTo('storyRoute');
-   const [id,target]=[['mq_act1_00','Padre Corvus'],['mq_act1_01_fonte_adormecida','Thalindra Véu-de-Lua'],['mq_act1_02_registros_perdidos','Maelor Cinza'],['mq_act1_03_eco_da_agua',null],['mq_act1_04_guardiao_da_agua',null],['mq_act1_05_fragmento_da_agua','Padre Corvus'],['mq_act2_01_records_of_silver','Thalindra Véu-de-Lua'],['mq_act2_02_the_veiled_visitor','Vaelrion'],['mq_act2_03_song_below','Liora Canta-Rio'],['mq_act2_04_gate_of_frost',null],['mq_act2_05_fragment_of_memory','Padre Corvus'],['mq_act3_01_blackstone_ledger','Thalindra Véu-de-Lua'],['mq_act3_02_thrall_mercy',null],['mq_act3_03_the_quiet_priest','Padre Corvus'],['mq_act3_04_warden_of_silence','Nymirian'],['mq_act3_05_fragment_of_life','Padre Corvus'],['mq_act4_01_litany_complete','Padre Corvus'],['mq_act4_02_the_jailer',null],['mq_act4_03_vel_karaum','Nymirian'],['mq_act4_04_broken_remembrance','Padre Corvus'],['mq_act4_05_final_choice','Padre Corvus']].find(([key])=>!s.story[key]?.done),entry=s.story[id],opts=await buttons();
+   const route=await evaluate("AldeiaDados.story.map(q=>[q.id,q.talk==='npc_nymirian'?'Nymirian':q.talk==='npc_vaelrion'?'Vaelrion':AldeiaDados.people[q.talk]?.name||null,q.depth])");
+   const [id,target,depth]=route.find(([key])=>!s.story[key]?.done),entry=s.story[id],opts=await buttons();
    const fromChest=id==='mq_act2_01_records_of_silver'&&s.silver<1?'Minério de prata':id==='mq_act2_03_song_below'&&s.crystals<6?'Cristal arcano':null;
    const missingPage=id==='mq_act3_01_blackstone_ledger'&&entry&&[['House_Archive','Arquivo de Thalindra','Praça central'],['House_Registry','Cartório','Câmara nordeste'],['House_MarketHall','Mercado coberto','Mercado oeste']].find(([house])=>!entry.found[house]);
    if(entry&&id==='mq_act4_01_litany_complete'&&s.verses<3){
@@ -242,21 +246,6 @@ module.exports=async function({load,press,click,label:clickLabel,evaluate,sleep,
     }else if(s.panel==='caveChest'&&opts.includes('Decifrar o verso na câmara')){
      await label('Decifrar o verso na câmara');const after=await read();event('Verso recuperado na câmara',{floor:s.floor,before:s.verses,after:after.verses,found:after.story[id].found,feedback:after.feedback});await close();explicit=true;
     }else await nav('Baú do andar');
-   }else if(id==='mq_act3_02_thrall_mercy'&&entry&&entry.freed<3){
-    if(s.scene==='cave'&&s.hp<65&&s.potions){explicit=await usePotion();}
-    else if(s.scene!=='cave')await map(s.scene==='farm'?'Caverna':'Fazenda');
-    else if(s.floor!==74){if(s.panel==='ascent'){const op=s.floor===75?'Subir ao andar 74':'Marco · andar 75';if(opts.includes(op)){await label(op);event('Percurso para libertar os servos',{op,floor:(await read()).floor});await close();explicit=true;}}else await nav('Subir um andar');}
-    else if(s.thrall&&s.thrall.distance<105&&s.thrall.hp<=s.thrall.max*.5){
-     if(s.panel!=='battle')await map('Preparar combate');
-     else if(opts.includes('Libertar o servo')){await label('Libertar o servo');const after=await read();event('Servo libertado na caverna',{floor:s.floor,id:s.thrall.id,hp:s.thrall.hp,max:s.thrall.max,freedBefore:entry.freed,freedAfter:after.story[id].freed,killsBefore:s.kills,killsAfter:after.kills});await close();explicit=true;}
-     else await close();
-    }else{
-     if(s.panel)await close();
-     await nav('Combate');
-     if(s.thrall&&s.thrall.distance<94&&s.thrall.hp>s.thrall.max*.5&&s.energy>=9){await press('x','KeyX');action='Enfraquecer servo';}
-     else if((!s.thrall||s.thrall.distance>140)&&s.distance!=null&&s.distance<120&&s.energy>=9){await press('x','KeyX');action='Ataque';}
-     else if(s.threat&&s.canDodge&&s.energy>14){await press(' ','Space');action='Esquiva';}
-    }
    }else if(missingPage){
     const [house,title,district]=missingPage;
     if(s.scene==='cave')await map('Fazenda');
@@ -274,10 +263,9 @@ module.exports=async function({load,press,click,label:clickLabel,evaluate,sleep,
    }else if(entry&&['Vaelrion','Nymirian'].includes(target)&&!entry.spoken){
     if(s.scene!=='cave')await map(s.scene==='farm'?'Caverna':'Fazenda');
     else if(s.panel!=='ascent')await nav('Subir um andar');
-    else{const depth=target==='Vaelrion'?15:id==='mq_act4_03_vel_karaum'?90:60;const op=s.floor===depth?'Ouvir '+target:'Marco · andar '+depth;if(opts.includes(op)){await label(op);explicit=true;event('Audiência na caverna',{op,floor:(await read()).floor,entry:(await read()).story[id],feedback:(await read()).feedback});await close();}}
+    else{const op=s.floor===depth?'Ouvir '+target:'Marco · andar '+depth;if(opts.includes(op)){await label(op);explicit=true;event('Audiência na caverna',{op,floor:(await read()).floor,entry:(await read()).story[id],feedback:(await read()).feedback});await close();}}
    }else if(s.scene==='cave')await map('Fazenda');
    else if(s.scene==='farm')await map('Cindar’s Hope');
-   else if(entry&&id==='mq_act3_03_the_quiet_priest'&&entry.spoken&&!entry.verdict&&opts.includes('Prender o sacerdote')){await label('Prender o sacerdote');explicit=true;event('Veredito de Corvus',{before:entry.verdict,after:(await read()).story[id].verdict});await close();}
    else if(!entry||!target||entry.spoken&&(id!=='mq_act3_03_the_quiet_priest'||entry.verdict)){
     if(s.scene==='interior')await map('Cindar’s Hope');
     else if(s.panel==='quests'){await click('[data-quest-id="'+id+'"]');const op=(await buttons()).find(n=>n.startsWith(entry?'Concluir · ':'Campanha · '));if(op){await label(op);event('Diário da história no pós-jogo',{id,op,day:s.day,before:entry||null,after:(await read()).story[id],goldBefore:s.gold,goldAfter:(await read()).gold,stoneBefore:s.stone,stoneAfter:(await read()).stone,silverBefore:s.silver,silverAfter:(await read()).silver,crystalsBefore:s.crystals,crystalsAfter:(await read()).crystals});explicit=true;await close();}}

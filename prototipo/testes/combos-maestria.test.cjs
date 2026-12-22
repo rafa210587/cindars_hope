@@ -5,13 +5,13 @@ const setup=require('./grimorio-arena.cjs')(av,g);
 
 function prepare(from,{distance=from==='C23'?30:80,full=true}={}){
  const {to}=g.duos.find(d=>d.from===from),{s,e,p}=setup(from,2,0,50);
- e.level=80;e.x=s.x+distance/3072;e.distracted=30;
+ e.level=80;e.x=s.x+distance/require('../piso-caverna').width;e.distracted=30;
  p.ranks[g.catalog[to].storage]=2;
  s.hp=full?av.limits(s).hp:1;
  av.act(s,'av:equipSkill:1:'+g.catalog[to].action);
  function use(index){
    const d=g.catalog[index?to:from];
-   const point={x:e.x+(!index&&from==='M20'?30:0)/3072,y:e.y};
+   const point={x:e.x+(!index&&from==='M20'?30:0)/require('../piso-caverna').width,y:e.y};
    assert.equal(g.withAim(s,d,point,()=>av.act(s,'av:slot:'+index)),d.name);
    for(let i=0;i<5;i++)av.tick(s,.1);
  }

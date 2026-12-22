@@ -189,7 +189,8 @@ function trainWeapon(a,weapon){
  return learnEntries(a);
 }
 const masterEntry=npc=>entryTechniques.find(e=>e.master===npc)?.id||null;
-const freeRanks=a=>Object.keys(a.entryLearned||{}).reduce((sum,id)=>sum+freeRank(a,id),0);
+const freeRanks=(a,tree)=>Object.keys(a.entryLearned||{}).reduce((sum,id)=>
+ sum+(!tree||D.nodes[catalog[id]?.storage]?.tree===tree?freeRank(a,id):0),0);
 function restoreEntries(a){
  for(const id of Object.keys(a.entryLearned||{}))if(catalog[id])a.ranks[catalog[id].storage]=Math.max(1,a.ranks[catalog[id].storage]||0);
 }
@@ -548,6 +549,27 @@ function cast(s,d,api,ally=null,foe=null){
  }
  return (ally?kits.get(ally.key).name+' · ':'')+d.name;
 }
+// A intenção não gasta recursos. No impacto assist revalida alvo, custos e urgências.
+function allyIntent(s,m,e,api,delay){
+ const kit=kits.get(m.key);
+ if(!kit)return 'light';
+ const tactics=globalThis.EscolasAliados||require('./escolas-aliados.js');
+ const pick=tactics.choose(s,m,e,api,kit,unlocked(s,m.key),catalog);
+ if(pick?.reason==='Socorro')return 'skill';
+ if(e.hp<=basicPower(s,m,api)*.6)return 'light';
+ const open=Math.max(e.weakUntil||0,e.coreExposed||0,e.recoverUntil||0,e.postureStun||0);
+ if(!e.pending&&open>s.adv.clock+.001)return open>=s.adv.clock+delay?'heavy':'light';
+ if(pick)return 'skill';
+ // Um leve conectado abre uma continuação curta contra o mesmo alvo.
+ // Um atirador fora do alcance imediato pode aproveitar o golpe
+ // dirigido ao herói. Não presumir segurança em áreas múltiplas.
+ const far=/^weapon_(bow|staff|wand|crossbow)_/.test(m.gear.id)&&
+   e.pending&&!e.pending.areas&&Number.isFinite(e.pending.x)&&Number.isFinite(e.pending.y)&&
+   api.distance(m,e)>50&&api.distance(m,e.pending)>Math.max(50,e.pending.radiusPx||0);
+ if((!e.pending||far)&&m.quickTarget===e.id&&m.quickUntil>s.adv.clock&&
+    s.hp>api.limits(s).hp*.35)return 'heavy';
+ return 'light';
+}
 function assist(s,m,e,api){
  const tactics=globalThis.EscolasAliados||require('./escolas-aliados.js');
  return tactics.assist(s,m,e,api,kits.get(m.key),unlocked(s,m.key),catalog,cast);
@@ -681,7 +703,7 @@ function impact(s,q,api,index){
    }
    if(['C10','C15','C16','M24','O18'].includes(id))api.hitPosture(a,e,Math.round(raw*.65*(a.clock-(a.rites?.still??a.clock)>=1?1+.08*rank(a,'PP1'):1)));
 
-   if(id==='M10'||id==='O23')api.visual(s,'grimPulse',last,e,{art:d.action,code:'chain',wet:!!wet,radius:10,...(id==='M10'?{rank:q.rank,step:victims.indexOf(e)}:{})});
+   if(id==='M10'||id==='O23')api.visual(s,'grimPulse',last,e,{art:d.action,code:'chain',...(q.ally?{chainAlly:q.ally}:{}),wet:!!wet,radius:10,...(id==='M10'?{rank:q.rank,step:victims.indexOf(e)}:{})});
    if(id==='D16'&&last!==q.from)api.visual(s,'grimPulse',last,e,{art:d.action,code:'ricochet',step:victims.indexOf(e),rank:q.rank});
    last=e;
    const status=id==='D06'||id==='C06'&&q.rank===3&&dist(e,point)<20?'bleed':id==='M11'||id==='N3'?'poison':elements[id]==='fire'?'burn':null;
@@ -712,6 +734,6 @@ function advance(s,api){
  });
  if(!a.grimCasts.length)delete a.grimCasts;
 }
-const grim={entryTechniques,entryProgress,teach,learnEntries,trainWeapon,masterEntry,freeRanks,restoreEntries,entryHint,bowRelease,resonance,weaponGrip,grip,gripLabels,gripBlock,fundamental,specialties,evolutions,specialty,choiceBlock,choose,affinity:paths.affinity,weighted:paths.weighted,describe:book.describe,rites,schools,familySpent,duos:combo.duos,ready:combo.ready,pruneDuos:combo.prune,practice,threshold,divineRank,credit,absorb,willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
+const grim={spent,entryTechniques,entryProgress,teach,learnEntries,trainWeapon,masterEntry,freeRanks,restoreEntries,entryHint,bowRelease,resonance,weaponGrip,grip,gripLabels,gripBlock,fundamental,specialties,evolutions,specialty,choiceBlock,choose,affinity:paths.affinity,weighted:paths.weighted,describe:book.describe,rites,schools,familySpent,duos:combo.duos,ready:combo.ready,pruneDuos:combo.prune,practice,threshold,divineRank,credit,absorb,willSpells,willBonus,windMs,pulseDelay,pulsePoint,withAim,aimRange,steps,forward,forwardRange,halfWidth,kitRank,allyRank,allyIntent,basicPower,areas,showers,firstImpactRadius,perHit,reference,restore,shield,supplies,self,aliases,linkBonus,scatter,data,catalog,actions,kits,points,rank,check,buy,slotBlock,allyLevel,unlocked,reward,profile,block,cast,assist,advance};
 globalThis.Grimorio=grim;if(typeof module!=='undefined')module.exports=grim;
 })();

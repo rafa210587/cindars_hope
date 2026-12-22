@@ -1,0 +1,3548 @@
+{
+  "resumo": {
+    "base": "6cceddfa739d475bb8097d53ebc227a35a74178bc8473e831e444cfd9effb819",
+    "contagem": 247,
+    "retestadas": [
+      "taticas-inimigos.test.cjs",
+      "picareta-progressao.test.cjs",
+      "oleos-ozzra-r19.test.cjs",
+      "mithril-ruinas.test.cjs",
+      "inicio-r18.test.cjs",
+      "fases-guardioes-r20.test.cjs",
+      "elites-r19.test.cjs",
+      "economia-vale.test.cjs",
+      "desfechos-ithryndor-r18.test.cjs",
+      "anciao-fases-r16.test.cjs"
+    ],
+    "totais": {
+      "original": {
+        "total": 1507,
+        "aprovados": 1495,
+        "pulados": 0
+      },
+      "nativo": {
+        "total": 1507,
+        "aprovados": 1495,
+        "pulados": 0
+      }
+    },
+    "divergentes": [],
+    "incompletos": []
+  },
+  "resultado": {
+    "xp-abate-r21.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "wyrm-r18.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "vozes-criaturas.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "viveiro.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "visibilidade-trailer.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "vigor-superficie-r33.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "vigias-cidade.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "vida-domestica.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "vida-campo.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "vento-cidade.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "venda-quantidade.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "venda-pilhas-atomica.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "venda-persistencia.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "vale-sul.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "trilha-vaalara.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "tregua-r19.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "transicao-caverna.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "terreno-livre.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "tentaculo-r31.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "temporada-livre.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "temporada-fazenda.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "sustento-rebanho.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "sono-moradores.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "sombra-fenda-r34.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "som-eventos-combate.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "solo-cidade.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "soleiras-fechadas.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "sobrevivencia-visual.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "skills-vaalara.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "servicos-dos-moradores.test.cjs": {
+      "original": {
+        "total": 27,
+        "aprovados": 27,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 27,
+        "aprovados": 27,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "sanguessuga-salva-r33.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "salao-estalagem.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "rotinas-cidade.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "rolamento.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "rochas-vale.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "ritmo-e-viagem.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "retorno-obras.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "reserva-feno.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "rega-aseprite.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "recuo-estalagem.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "rebanho.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "reacao-vaalara.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "reacao-combate.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "reacao-a-distancia-r18.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "rasgo-r30.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "raizes-r20.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "quintal-cabana.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "quadros-urbanos.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "punhos-r17.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "prontidao-espada.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "prontidao-companheiros.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "projeteis-leque-linha.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "projeteis-grimorio-r21.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "progressao-inimigos.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "progressao-fazenda.test.cjs": {
+      "original": {
+        "total": 16,
+        "aprovados": 16,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 16,
+        "aprovados": 16,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "producao-lunar-v20.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "procedencia.test.cjs": {
+      "original": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "pressao-v15.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "pressao-movimento.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "preparo-magias.test.cjs": {
+      "original": {
+        "total": 15,
+        "aprovados": 15,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 15,
+        "aprovados": 15,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "preparo-expedicao.test.cjs": {
+      "original": {
+        "total": 15,
+        "aprovados": 15,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 15,
+        "aprovados": 15,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "prato-orlan-r17.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "posicionamento-fazenda.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "populacao-caverna.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "pomar-rural.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "poderes-visuais.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "poco-lampioes.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "plantas-anexos.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "planta-cabana.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "pescado-r9.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "personagem.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "percurso-noturno.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "pecas-interiores.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "pavimento-urbano.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "pastagem.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "ossos-r29.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "orientacao-planta.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "oficios-rurais.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "oficio-visual.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "oficina-receita-lote.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "oficina-lote-persistencia.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "oficina-interiores.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "oferenda-r27.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "obras-niveis.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "nuvem-toxica-r18.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "nomes-equipamento-r28.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "nomes-combate-r18.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "noites-nyx.test.cjs": {
+      "original": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "ninhada-r29.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mundo.test.cjs": {
+      "original": {
+        "total": 14,
+        "aprovados": 14,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 14,
+        "aprovados": 14,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "moveis-cidade.test.cjs": {
+      "original": {
+        "total": 68,
+        "aprovados": 68,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 68,
+        "aprovados": 68,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "montante-r26.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mochila-descarte.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mobilidade-entrada.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mobiliario-ruas.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mobilia-cabana.test.cjs": {
+      "original": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "missoes-e-afinidade.test.cjs": {
+      "original": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mira-controle.test.cjs": {
+      "original": {
+        "total": 11,
+        "aprovados": 11,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 11,
+        "aprovados": 11,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "minis-r23.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "minichefes-r19.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mercadorias-feira.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mercador-caverna.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mecanicas-fichas-35-42.test.cjs": {
+      "original": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "matriarca-r19.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "marcas.test.cjs": {
+      "original": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "manifesto-remessas.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mana-cadencia-r18.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "magia-reacao.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "lotes-iso.test.cjs": {
+      "original": {
+        "total": 47,
+        "aprovados": 47,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 47,
+        "aprovados": 47,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "irrigacao-rural.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "interiores-jogo.test.cjs": {
+      "original": {
+        "total": 27,
+        "aprovados": 27,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 27,
+        "aprovados": 27,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "integridade-campanha.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "incubadora-nimble.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "implantacao-rural.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "impacto-real.test.cjs": {
+      "original": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "hud-heroi.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "habitantes.test.cjs": {
+      "original": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "habilidades-oficina-persistencia.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "guardioes-janelas-r18.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "guardiao-draconico-r25.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "guarda-direcional-r19.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "grupo-campanha.test.cjs": {
+      "original": {
+        "total": 18,
+        "aprovados": 18,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 18,
+        "aprovados": 18,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "grimorio.test.cjs": {
+      "original": {
+        "total": 23,
+        "aprovados": 23,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 23,
+        "aprovados": 23,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "grimorio-animacao.test.cjs": {
+      "original": {
+        "total": 20,
+        "aprovados": 20,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 20,
+        "aprovados": 20,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "golpes-perigosos-r19.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "golpes-corporais.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "giro-pecas.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "gestos-campo.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "fuga-corredor-r29.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "forja-texto.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "forja-modelos.test.cjs": {
+      "original": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "forja-combate.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "fontes-xp-r21.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "focos-e-postura.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "foco-lunar-r14.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "fluidez-vigor.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "fluidez-monstros.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "fluidez-impacto.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "fluidez-fraquezas.test.cjs": {
+      "original": {
+        "total": 31,
+        "aprovados": 31,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 31,
+        "aprovados": 31,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "fluidez-avisos.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "festas-praca.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "ferrao-r28.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "ferramentas-rurais.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "feira-rural.test.cjs": {
+      "original": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "fazenda.test.cjs": {
+      "original": {
+        "total": 15,
+        "aprovados": 15,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 15,
+        "aprovados": 15,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "fazenda-componentes.test.cjs": {
+      "original": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "extracao-lunar.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "estilos-combate.test.cjs": {
+      "original": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "estados-simultaneos-r17.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "estados-bando-r16.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "estado.test.cjs": {
+      "original": {
+        "total": 21,
+        "aprovados": 21,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 21,
+        "aprovados": 21,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "essencias-r19.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "esquiva-trajeto-r25.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "esquiva-aseprite.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "especiais-efeitos.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "escorpiao-r21.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "escala-criaturas.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "equipamentos-mochila.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "equilibrio-espada.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "ensino-thalindra.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "engine.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "elenco.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "economia-avancada.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "duelo-chefes.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "dreno-r33.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "direcoes-criaturas.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "diario-missoes.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "desvios-cidade.test.cjs": {
+      "original": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "derrota-xp-r17.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "defesa-v16.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "cultivos-paisagismo.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "cultivos-gelo-v20.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "critico-basico-r18.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "criaturas-isometricas.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "criaturas-isometricas-amostra.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "criaturas-animadas.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 8,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "criacao-rural.test.cjs": {
+      "original": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 10,
+        "aprovados": 10,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "corpos-mundo.test.cjs": {
+      "original": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "continuidade-combate.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "contato-interiores-vale.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "consumo-controle.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "confluencia-r15.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "combos-vaalara.test.cjs": {
+      "original": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "combos-poses.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "combate-animado.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "colosso-combate.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "circulacao-servicos.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "circulacao-ruas.test.cjs": {
+      "original": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "cinzas-r27.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "cidade-componentes.test.cjs": {
+      "original": {
+        "total": 13,
+        "aprovados": 13,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 13,
+        "aprovados": 13,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "ciclo-lunar.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "chaves-comercio.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "casa-ampliada.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "carrapato-r21.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "caminho-ruas.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "caminho-quartos.test.cjs": {
+      "original": {
+        "total": 31,
+        "aprovados": 31,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 31,
+        "aprovados": 31,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "cabana-progressao.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "bosque-rural.test.cjs": {
+      "original": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 6,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "biomas-caverna.test.cjs": {
+      "original": {
+        "total": 14,
+        "aprovados": 14,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 14,
+        "aprovados": 14,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "bestiario-selecao.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "bestiario-b.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "besta-runica-r22.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "baus-e-gelo.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "bau-quantidade.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "bau-pilhas-atomica.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "bau-persistencia.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "barreira-arcana-r16.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "bandos-r21.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "bando95-r28.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "aventura.test.cjs": {
+      "original": {
+        "total": 46,
+        "aprovados": 46,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 46,
+        "aprovados": 46,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "avenidas.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "atributos.test.cjs": {
+      "original": {
+        "total": 13,
+        "aprovados": 13,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 13,
+        "aprovados": 13,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "atributos-investidos-r24.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "atribuicao-rivais.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "atmosfera-rural.test.cjs": {
+      "original": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "atlas-vaalara.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "ataques-abissais-r31.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "arvores-rurais.test.cjs": {
+      "original": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 7,
+        "aprovados": 7,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "arvoredos-vale.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "artifice-r22.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "arsenal-visual.test.cjs": {
+      "original": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 12,
+        "aprovados": 12,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "arquivista-informacao-r15.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "armadilhas-caixotes.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "armadilha-espacial.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "arco-direcao-r17.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "arco-carga-r16.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "apoios-marcos-fazenda.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "apoios-cidade.test.cjs": {
+      "original": {
+        "total": 20,
+        "aprovados": 20,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 20,
+        "aprovados": 20,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "aparar-espelhado-r27.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "animais-cidade.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "ambiente-detalhes.test.cjs": {
+      "original": {
+        "total": 11,
+        "aprovados": 11,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 11,
+        "aprovados": 11,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "aldeia.test.cjs": {
+      "original": {
+        "total": 18,
+        "aprovados": 18,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 18,
+        "aprovados": 18,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "alcance-magico-r20.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "alas-estufa.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 1,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "agricultura-lunar.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 5,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "afloramentos.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "acolitovazio-r32.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "mithril-ruinas.test.cjs": {
+      "original": {
+        "total": 3,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": [
+          "55 e 71 conservam os snapshots de referência; 56 e 70 conservam mapa, encontros e posições"
+        ],
+        "detalhes": "|-"
+      },
+      "nativo": {
+        "total": 3,
+        "aprovados": 2,
+        "pulados": 0,
+        "erros": [
+          "55 e 71 conservam os snapshots de referência; 56 e 70 conservam mapa, encontros e posições"
+        ],
+        "detalhes": "|-"
+      }
+    },
+    "inicio-r18.test.cjs": {
+      "original": {
+        "total": 2,
+        "aprovados": 0,
+        "pulados": 0,
+        "erros": [
+          "abertura de enemy_cave_mite_queen sinaliza no chefe, preserva a remessa de lacaios ao recarregar e não atinge o jogador",
+          "abertura de enemy_fungal_patriarch sinaliza no chefe, preserva a remessa de lacaios ao recarregar e não atinge o jogador"
+        ],
+        "detalhes": "|-"
+      },
+      "nativo": {
+        "total": 2,
+        "aprovados": 0,
+        "pulados": 0,
+        "erros": [
+          "abertura de enemy_cave_mite_queen sinaliza no chefe, preserva a remessa de lacaios ao recarregar e não atinge o jogador",
+          "abertura de enemy_fungal_patriarch sinaliza no chefe, preserva a remessa de lacaios ao recarregar e não atinge o jogador"
+        ],
+        "detalhes": "|-"
+      }
+    },
+    "desfechos-ithryndor-r18.test.cjs": {
+      "original": {
+        "total": 1,
+        "aprovados": 0,
+        "pulados": 0,
+        "erros": [
+          "Proteger termina em aliança, Selar oferece duelo cerimonial e Usar desperta o dragão completo"
+        ],
+        "detalhes": "|-"
+      },
+      "nativo": {
+        "total": 1,
+        "aprovados": 0,
+        "pulados": 0,
+        "erros": [
+          "Proteger termina em aliança, Selar oferece duelo cerimonial e Usar desperta o dragão completo"
+        ],
+        "detalhes": "|-"
+      }
+    },
+    "anciao-fases-r16.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": [
+          "dormir restaura só a fase corrente do Ancião vivo da expedição ativa",
+          "andar 100 novo tem três fases, mergulho e pouso vulnerável sem repetir a invocação ao reabrir"
+        ],
+        "detalhes": "|-"
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 3,
+        "pulados": 0,
+        "erros": [
+          "dormir restaura só a fase corrente do Ancião vivo da expedição ativa",
+          "andar 100 novo tem três fases, mergulho e pouso vulnerável sem repetir a invocação ao reabrir"
+        ],
+        "detalhes": "|-"
+      }
+    },
+    "fases-guardioes-r20.test.cjs": {
+      "original": {
+        "total": 8,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": [
+          "o primeiro ataque após dano real usa o kit do limiar nos dois marcos",
+          "esquiva evita portal, confusão e fenda; fenda sem defesa causa dano e reposiciona"
+        ],
+        "detalhes": "|-"
+      },
+      "nativo": {
+        "total": 8,
+        "aprovados": 6,
+        "pulados": 0,
+        "erros": [
+          "o primeiro ataque após dano real usa o kit do limiar nos dois marcos",
+          "esquiva evita portal, confusão e fenda; fenda sem defesa causa dano e reposiciona"
+        ],
+        "detalhes": "|-"
+      }
+    },
+    "elites-r19.test.cjs": {
+      "original": {
+        "total": 11,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": [
+          "elites das vagas usam hash canônico, um afixo e +25% PV, apenas na primeira geração a partir do 6",
+          "Blindado tem 50% de postura adicional e defesa calculada a partir da ficha da criatura"
+        ],
+        "detalhes": "|-"
+      },
+      "nativo": {
+        "total": 11,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": [
+          "elites das vagas usam hash canônico, um afixo e +25% PV, apenas na primeira geração a partir do 6",
+          "Blindado tem 50% de postura adicional e defesa calculada a partir da ficha da criatura"
+        ],
+        "detalhes": "|-"
+      }
+    },
+    "economia-vale.test.cjs": {
+      "original": {
+        "total": 10,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": [
+          "o mapa conduz da escada à margem nos poços, lagos e santuário reais"
+        ],
+        "detalhes": "\"Cannot read properties of null (reading 'stair')\""
+      },
+      "nativo": {
+        "total": 10,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": [
+          "o mapa conduz da escada à margem nos poços, lagos e santuário reais"
+        ],
+        "detalhes": "\"Cannot read properties of null (reading 'stair')\""
+      }
+    },
+    "taticas-inimigos.test.cjs": {
+      "original": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 9,
+        "aprovados": 9,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "oleos-ozzra-r19.test.cjs": {
+      "original": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      },
+      "nativo": {
+        "total": 4,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": []
+      }
+    },
+    "picareta-progressao.test.cjs": {
+      "original": {
+        "total": 5,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": [
+          "sem espaço, sem vigor ou dois graus abaixo não cobra nem registra a retirada"
+        ],
+        "detalhes": "\"Cannot read properties of undefined (reading 'x')\""
+      },
+      "nativo": {
+        "total": 5,
+        "aprovados": 4,
+        "pulados": 0,
+        "erros": [
+          "sem espaço, sem vigor ou dois graus abaixo não cobra nem registra a retirada"
+        ],
+        "detalhes": "\"Cannot read properties of undefined (reading 'x')\""
+      }
+    }
+  }
+}

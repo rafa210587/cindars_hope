@@ -37,18 +37,19 @@
   const trees = {melee:'Corpo a corpo',ranged:'À distância',magic:'Magia',survival:'Sobrevivência',crafting:'Ofício'};
   const fragments = ['water','memory','life','hope'];
   const names = {water:'Água',memory:'Memória',life:'Vida',hope:'Esperança'};
-  const milestones = {15:'water',30:'memory',75:'life',101:'hope'};
+  const pace=globalThis.RitmoCampanha||require('./ritmo-campanha.js');
+  const milestones = {20:'water',50:'memory',75:'life',101:'hope'};
   const finalGuardians=['boss_vel_karaum','boss_cindrathel','boss_archivist_of_silence'];
   function remainingGuardians(a){
     if(a.fragments.includes('hope')||a.carried.includes('hope'))return [];
     return finalGuardians.filter(id=>!a.kills[id]);
   }
-  const bossCheckpointFloors=new Set([15,30,45,60,75,90]);
+  const bossCheckpointFloors=new Set([15,20,30,45,50,60,75,90]);
   const bands = [[10,'Caverna de Pedra'],[25,'Floresta Subterrânea'],[40,'Caverna de Gelo'],[55,'Caverna de Fogo'],[70,'Ruínas Antigas'],[85,'Abismo Sombrio'],[99,'Núcleo Corrompido'],[100,'Portão do Carcereiro'],[101,'Arquivo do Silêncio']];
   const endings = {
-    protect:['Proteger','A Fonte fica sob guarda. A memória da cidade é preservada. Ithryndor desperta como aliado.'],
-    seal:['Selar','O selo contém a corrupção. A cidade perde parte da memória; Ithryndor exige um duelo cerimonial.'],
-    use:['Usar','A tecnologia bromeciana permite explorar novas áreas. A corrupção pode retornar. Ithryndor desafia você em quatro fases.']
+    protect:['Proteger','As casas dividem a guarda. Água Viva, sementes e rega de um canteiro. Ithryndor oferece aliança.'],
+    seal:['Selar','O Arco se cala. Lembranças e cartas ficam. Há uma barreira, rondas na fazenda e um duelo cerimonial com Ithryndor.'],
+    use:['Usar','Rega de dois canteiros e escutas autorizadas. Extrair liga traz corrupção. Ithryndor desafia você em quatro fases.']
   };
   const presets = [['av-cave','Caverna · primeiro encontro'],['av-magic','Grimório e quatro habilidades'],['av-gear','Acessórios e relíquias'],['av-forge','Capstone · Forja Viva'],['av-conflict','Conflito entre criaturas'],['av-memory','Anya · água viva e respec'],['av-death','Derrota · lágrima ou Fonte'],['av-100','Portão do nível 100'],['av-101','Arquivista do Silêncio'],['av-end','Escolha final na Fonte']];
   const biomePreviews=new Map(bands.map((row,i)=>['av-bioma-'+i,i?bands[i-1][0]+1:1]));
@@ -816,7 +817,7 @@
     let boss=all.find(([,d])=>d.boss&&d.min===depth&&depth<101)?.[0];
     if(depth===101) boss=null;
     else if(depth===40)boss='enemy_glacier_maw';
-    else if(!boss&&milestones[depth]) boss='enemy_meteor_ooze_king';
+    else if(!boss&&(depth===15||milestones[depth])) boss='enemy_meteor_ooze_king';
     if(boss && D.enemies[boss]) enemies.unshift(makeEnemy(boss,key+'-boss',.60,.48,depth,true));
     if(depth===101){
       for(const [i,type] of remainingGuardians(a).entries()){
@@ -1448,6 +1449,8 @@
       damage=Math.max(damage,a.floor<5?Math.min(incoming*1.35,minimo):minimo);
     }
     if(!element||element==='physical')damage*=1-(armorProfile(s).resist||0);
+    if(s.scene==='cave'&&a.floor===100&&!a.festivalMatch&&enemyAttack?.boss)
+      damage*=1-.04*Math.min(5,s.village?.continuity?.helpers||0);
     if(s.scene==='cave'&&a.floor===100&&!a.festivalMatch&&enemyAttack&&!enemyAttack.boss){
       const mob=D.enemies[enemyAttack.type||enemyAttack.creature];
       if(mob&&!mob.boss&&!mob.mini)damage*=D.elderBalance.commonDamage;
@@ -1918,6 +1921,7 @@
     ritualDeath(s,e,true);
     if(e.eliteAffix==='Volatile'||deathMoves[e.type])armDeathBlasts(s,floorState(s),e);
     a.kills[e.type]=(a.kills[e.type]||0)+1;
+    if(e.type.endsWith('_thrall'))globalThis.ReacoesMoradores?.thrall(s,false);
     // O primeiro abate no andar 1 revela o vestígio de Maelor e abre Eco das Cavernas.
     if(a.floor===1&&s.village?.flags&&!s.village.flags.maelorVestige){
       s.village.flags.maelorVestige=true;
@@ -2894,7 +2898,9 @@
         }
       }
       if(action.landingRadius&&destination.radiusPx){
-        const missed=dist(atContact,destination)*1280>destination.radiusPx||dist(e,destination)*1280>destination.radiusPx||!sight(s,e,s)||a.grace>a.clock;
+        // A colisão pode parar o atacante exatamente na borda do pouso.
+        const radius=destination.radiusPx+1e-7;
+        const missed=dist(atContact,destination)*1280>radius||dist(e,destination)*1280>radius||!sight(s,e,s)||a.grace>a.clock;
         if(missed){
           e.chargeMissUntil=e.recoverUntil=a.clock+action.missRecovery;
           e.next=Math.max(e.next,e.recoverUntil);return '';
@@ -3440,12 +3446,14 @@
           if(s.hp>cap*.6)return false;
           healPlayer(s,Math.round(cap*fraction),'ally');return true;
         },
+        intent:(m,e,delay)=>grim.allyIntent(s,m,e,grimApi,delay),
         hit:(m,e,id,focus)=>{
           if(e.markedUntil>a.clock&&grim.rank(a,'D22')){e.markedUntil+=.3*grim.rank(a,'D22');passive(s,'D22');}
-          const assist=grim.assist(s,m,e,grimApi);
+          const intent=m.attack?.intent;
+          const assist=(!intent||intent==='skill')&&grim.assist(s,m,e,grimApi);
           // A técnica ofensiva ocupa esse ataque. Aplicar ambos dobrava o pico do turno.
           if(assist&&grim.catalog[m.lastTechnique].damage)return assist;
-          let damage=grim.basicPower(s,m,grimApi);
+          let damage=grim.basicPower(s,m,grimApi)*(intent==='heavy'?1.5:1);
           if(focus){
             const {role,skill}=focus;
             // Pressão de postura passa pelas mesmas imunidades e recargas do jogador.
@@ -3615,6 +3623,7 @@
     cancelSwings(s.adv);
     cancelSpell(s);
     const a=s.adv;if(a.floor!==floor&&ritualHere(s)?.outcome==='active')s.village.duel.outcome='abandoned';
+    (globalThis.Continuidade||require('./continuidade')).enter(s,floor);
     a.floor=floor;a.target=null;s.scene='cave';s.x=.50;s.y=.60;
     a.grace=a.clock+1.5;a.charge=null;a.chargingSkill=null;a.zone=null;const f=floorState(s);
     const newOre=floor>=16&&floor>s.adv.deepestXpFloor;
@@ -3630,7 +3639,9 @@
     if(!lockedCheckpoint&&(floor%5===0||floor===101)&&!a.checkpoints.includes(floor))a.checkpoints.push(floor);
     return 'Andar '+floor+' · '+bands[currentBand(a)][1]+(discoveryXp?' · +'+discoveryXp+' XP':'')+(newOre?' · +1 minério de têmpera':'')+(healingSealed(s)?' · '+healingBlock(s):'');
   }
-  function treeSpent(a,tree){return entries(a.ranks).reduce((n,[id,r])=>n+(D.nodes[id]?.tree===tree?r:0),0);}
+  function treeSpent(a,tree){
+    return entries(a.ranks).reduce((n,[id,r])=>n+(D.nodes[id]?.tree===tree?r:0),0)-grim.freeRanks(a,tree);
+  }
   const tierSpend=[0,5,11,18,26];
   function treeTier(a,tree){const n=treeSpent(a,tree);return tierSpend.filter(min=>n>=min).length;}
   const trainText=(pt,en)=>globalThis.Idioma?.escolher(pt,en)||pt;
@@ -4244,6 +4255,13 @@
     const source=q.speed?q.origin:{...q.origin,contactRadius:bodyRadius(e),
       sweepAxis:q.intact&&build.sweep[q.model]&&q.model!=='spear'&&q.model!=='hammer'?q.axis:null};
     const result=hit(s,e,damage*scale,massive&&heavy&&status==='stun'?'':status,false,held,s,0,ammo,true,bonus?.crit||0,null,heavy?':heavy':':light',source,!!bonus);
+    if(e.hp<before&&held&&held!=='unarmed'&&!a.festivalMatch)
+      announceTechniques(s,grim.trainWeapon(a,held));
+    if(e.hp<before&&(q.model==='great'||q.model==='axe')){
+      // Fixar o alvo primário do golpe, inclusive no abate. Nunca gravar no save.
+      q.ev.contact={id:e.id,type:e.type,x:e.x,y:e.y,at:a.clock};
+      q.ev.contactHold=.04;
+    }
     if(!q.speed&&e.hp<before&&(heavy||bonus))q.ev.contactHold=bonus?.055:.04;
     if(bonus?.mana&&e.hp<before)s.mana=Math.min(maxMana(a),s.mana+bonus.mana*recoveryFactor(a));
     if(intact&&!ranged&&e.hp<before&&(!massive||heavy||bonus)){
@@ -4338,9 +4356,6 @@
       ev.done=true;
       if(target){
         const message=resolveContact(s,q,target);
-        // Só acertos em criaturas contam como prática da arma.
-        if(target.kind!=='breakable'&&target.kind!=='discovery'&&q.held&&q.held!=='unarmed'&&!a.festivalMatch)
-          announceTechniques(s,grim.trainWeapon(a,q.held));
         if(edges.length>1&&target.kind!=='breakable'&&target.kind!=='discovery'){
           const cap=build.sweep[q.model][0]+Number(q.heavy)+(q.bonus?.targets||0);
           let count=1;
@@ -4555,12 +4570,12 @@
       case 'ascent':case 'descent':{
         if(s.scene!=='cave')return [];
         const f=floorState(s),boss=f.enemies.find(e=>e.boss&&e.hp>0);
-        if(area==='descent')return [A('down','Descer ao andar '+Math.min(101,a.floor+1),`Nível recomendado: ${recommendedLevel(a.floor+1)} · Seu nível: ${s.level}`,a.floor>=101?'Último andar':boss?'Derrote o guardião':a.floor===100&&(!a.gate||!a.fragments.includes('life'))?'Requer o Fragmento da Vida e o guardião derrotado':a.floor===100&&s.level<fonteLevel&&!a.visited[a.run+'-101']?'A Fonte exige nível '+fonteLevel+'. Enfrente criaturas nos andares 90 a 100.':'')];
+        if(area==='descent')return [A('down','Descer ao andar '+Math.min(101,a.floor+1),`Nível recomendado: ${recommendedLevel(a.floor+1)} · Seu nível: ${s.level}`,a.floor>=101?'Último andar':boss?'Derrote o guardião':pace.block(s,a.floor+1)|| (a.floor===100&&(!a.gate||!a.fragments.includes('life'))?'Requer o Fragmento da Vida e o guardião derrotado':a.floor===100&&s.level<fonteLevel&&!a.visited[a.run+'-101']?'A Fonte exige nível '+fonteLevel+'. Enfrente criaturas nos andares 90 a 100.':''))];
         const landing=caveFloor.patamar('ascent'),atExit=Math.hypot((s.x-landing.x)*caveWidth,(s.y-landing.y)*caveHeight)<=64&&sight(s,s,landing);
         const exitReason=atExit?'':'Aproxime-se da escada de saída.';
         rows.push(A('up',a.floor===1?'Sair para a fazenda':'Subir ao andar '+(a.floor-1),'O estado do andar fica salvo',a.floor===1?exitReason:''));
         rows.push(A('surface','Retornar à superfície','Voltar à fazenda',exitReason));
-        for(const n of a.checkpoints.filter(x=>x!==a.floor).slice().reverse())rows.push(A('check:'+n,'Marco · andar '+n,'Viajar para um marco descoberto'));
+        for(const n of a.checkpoints.filter(x=>x!==a.floor).slice().reverse())rows.push(A('check:'+n,'Marco · andar '+n,'Viajar para um marco descoberto',pace.block(s,n)));
         return rows;
       }
       case 'corpse':{
@@ -4720,7 +4735,7 @@
         const rows=['Andar '+a.floor+' · '+a.checkpoints.length+' marcos descobertos.'];
         return rows;
       }
-      case 'shrine':return ['Ato '+a.chapter+' · '+(a.fragments.map(id=>names[id]).join(' / ')||'Fonte adormecida'),a.ending?endings[a.ending][1]:'Fragmentos guardados: '+(a.carried.map(id=>names[id]).join(', ')||'nenhum')];
+      case 'shrine':return [(s.village?.quests?pace.status(s):'Ato '+a.chapter)+' · '+(a.fragments.map(id=>names[id]).join(' / ')||'Fonte adormecida'),a.ending?endings[a.ending][1]:'Fragmentos guardados: '+(a.carried.map(id=>names[id]).join(', ')||'nenhum')];
       case 'skills':return [a.points+' pontos disponíveis · '+trees[a.tree]+' · grau '+treeTier(a,a.tree),'Atalhos: '+a.slots.map((id,i)=>(i+1)+' '+(D.skills[id]?.name||'—')).join(' / ')];
       case 'character':return ['Nível '+s.level+' · '+Math.floor(s.xp)+'/'+nextXp(s.level)+' XP','Principal: '+weaponName(a.right)+' · secundária: '+weaponName(a.left),'Barreira '+a.barrier+' · magia preparada: '+D.spells[a.spell].name];
       case 'inventory':return ['Principal: '+weaponName(a.right)+' · '+(a.durability[a.right]||0)+' de integridade'];
@@ -5367,6 +5382,9 @@
       }
       case 'respawn':{
         a.run++;a.visited={};a.floor=1;a.target=null;a.dead=false;a.grace=a.clock+3;s.hp=maxHP(a);s.energy=maxEnergy(a);s.mana=maxMana(a);
+        (globalThis.Continuidade||require('./continuidade')).passage(s,'fall');
+        globalThis.ReacoesMoradores?.returned(s);
+        if(s.village)(globalThis.RetornoFonte||require('./retorno-fonte.js')).start(s);
         land(s,'anya');return 'Você despertou na Fonte de Anya. Seus marcos sobreviveram.';
       }
       case 'integrate':{
@@ -5394,6 +5412,7 @@
       case 'cancel':a.confirm=null;return 'Escolha cancelada.';
       case 'confirmEnding':{
         if(!a.gate||!a.fragments.includes('hope')||a.ending)return 'Escolha indisponível.';
+        if(s.village)s.village.epilogue={day:s.day};
         a.ending=a.confirm.slice(7);a.confirm=null;a.chapter=5;a.points++;return endings[a.ending][1];
       }
       case 'aftermath':{

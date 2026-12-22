@@ -35,6 +35,7 @@ function shadow(ctx,x,y,h){
 function show(ctx,a,x,y,dir,action,phase,time,scale=1){
  const hero=!a,body=hero?null:a.views[dirs.indexOf(dir)],height=(hero?42:body.height)*scale;
  const opt=hero?{id:'weapon_sword_iron',suit:'leather',dir,action,level:0,carry:'back'}:equipped(a,dir,action,phase);
+ if(!hero&&!opt.gesture)globalThis.aplicarRigCompanheiro?.(opt,a,a.gear.armor!==a.defaults.armor);
  const f=Math.min(Piloto.frames(opt.action,opt.id)-1,Math.floor(Piloto.frames(opt.action,opt.id)*phase));
  const z=height/66,k=z*(hero?1:body.width);
  const [dx,dy]=Piloto.rootStep(opt,f);
@@ -160,8 +161,8 @@ function render(t){
  title(420,294,slots.weapons[a.gear.id].name.split(' · ')[0]+(a.gear.shield?' e escudo':''),17);
 }
 const fields=['id','armor','cape','shield','neck','element'];
-function select(a){
- current=a;clock=0;$('time').value=0;
+function select(a,keepTime=false){
+ current=a;if(!keepTime){clock=0;$('time').value=0;}
  for(const member of roster)member.trails.clear();
  if(slots.weapons[a.gear.id].two)a.gear.shield='';
  for(const key of fields)$(key).value=a.gear[key];
@@ -177,7 +178,7 @@ function select(a){
  const group=['party','battle'].includes($('mode').value);
  $('allies').hidden=!group;
  $('dir').disabled=group||$('mode').value==='demo';
- render(0);
+ render(clock);
 }
 function loop(now){
  if(playing){clock=(clock+Math.min(.08,(now-last)/1000)*Number($('speed').value))%8;$('time').value=Math.floor(clock*20);render(clock)}
@@ -202,11 +203,11 @@ function init(){
    const source=key==='id'?slots.weapons:key==='element'?{fire:{name:'Fogo'},frost:{name:'Gelo'},storm:{name:'Raio'},venom:{name:'Veneno'}}:slots[key];
    if(!['id','armor'].includes(key))$(key).add(new Option('Nenhum',''));
    for(const [id,item] of Object.entries(source))$(key).add(new Option(item.name,id));
-   $(key).onchange=()=>{current.gear[key]=$(key).value;select(current)};
+   $(key).onchange=()=>{current.gear[key]=$(key).value;select(current,true)};
  }
  $('play').onclick=()=>{if(playing)return pause();playing=true;$('play').textContent='Pausar'};
  $('time').oninput=()=>{pause();clock=+$('time').value/20;current.trails.clear();render(clock)};
- $('reset').onclick=()=>{current.gear={...current.defaults};select(current)};
+ $('reset').onclick=()=>{current.gear={...current.defaults};select(current,true)};
  $('mode').onchange=$('dir').onchange=()=>select(current);
  const chosen=new URLSearchParams(location.search).get('npc');
  if(window.parent!==window){

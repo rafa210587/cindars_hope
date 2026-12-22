@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Moradores de Vaalara · Cindar’s Hope</title>
+  <link rel="stylesheet" href="tipografia.css">
+  <link rel="stylesheet" href="almanaque-vaalara.css?social=1&vinculos=1">
+  <style>
+    body{margin:0;background:linear-gradient(145deg,#15312d,#0c1919 58%);color:#f5ebd6;min-height:100vh;font:16px/1.5 var(--sans,system-ui)}
+    main{width:min(1460px,94%);margin:auto;padding:26px 0}
+    header small{color:#e8bf7b;letter-spacing:.15em;text-transform:uppercase}
+    h1{font:600 clamp(30px,6vw,48px) var(--serif,Georgia);margin:7px 0}
+    header p{color:#c7d6c9;margin:0 0 12px;max-width:92ch}
+    .av-book{padding:clamp(12px,3vw,26px)}
+    .av-link small{line-height:1.45}
+    .spread{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(390px,1fr);gap:20px;align-items:start}
+    .network{border:1px solid #556957;border-radius:10px;background:radial-gradient(ellipse at 43% 47%,#263e38,#0e1e20);overflow:hidden}
+    .network nav{display:flex;gap:10px;align-items:center;padding:12px 16px;flex-wrap:wrap;background:#152823;border-bottom:1px solid #536557}
+    .network nav strong{flex:1;color:#f2cb84;white-space:nowrap}
+    .network :is(select,button){background:#132321;color:#fff3d8;border:1px solid #63786b;font:inherit;padding:5px 9px;border-radius:5px;cursor:pointer}
+    .network svg{width:100%;display:block;min-width:540px}
+    .chart{overflow:auto}
+    .network text{font:bold 15px var(--sans,system-ui);fill:#f4edd7;paint-order:stroke;stroke:#142522;stroke-width:5px;stroke-linejoin:round}
+    .network g[role]{cursor:pointer}
+    .network g[role]:hover circle,.network g[role]:focus circle{stroke:white;stroke-width:4}
+    .network footer{padding:12px 18px;border-top:1px solid #536557;color:#c1d6cb;font-size:14px}
+    #book{min-width:0}
+    .av-book{scroll-margin-top:12px}
+    @media(min-width:961px){.network{position:sticky;top:10px}.network svg{max-height:calc(100vh - 152px)}}
+    @media(max-width:960px){.spread{grid-template-columns:100%}}
+  </style>
+  <script src="aldeia-dados.js"></script>
+  <script src="retratos.js"></script>
+  <script src="retratos-feicoes.js"></script>
+  <script src="relacoes-moradores.js?encontros=2"></script>
+  <script src="encontros-falas.js?encontros=2"></script>
+  <script src="vestigios-oficios.js"></script><script src="vestigios-bairros.js"></script><script src="repercussoes-cidade.js?v=2"></script><script src="bairros-brasa.js?bairros=1"></script><script src="praca-brasa.js"></script><script src="vida-moradores.js"></script><script src="memoria-moradores.js?lem=2"></script><script src="acordos-agua.js"></script><script src="encontros-moradores.js?vida=1&lem=2&acordos=1&encontros=5&bairros=1"></script>
+  <script src="rotinas-cidade.js?vida=1&lem=2&encontros=2&bairros=1"></script>
+  <script src="ciclo-lunar.js"></script>
+  <script src="perfis-semeio-brasa.js?vinculos=1"></script>
+  <script src="perfis-veu-gelo.js?vinculos=1"></script>
+  <script src="momentos-vaalara.js?vinculos=1"></script>
+  <script src="datas-sociais.js?social=1"></script><script src="calendario-vinculos.js?social=1"></script>
+  <script src="almanaque-vaalara.js?vida=1&lem=2&social=1&vinculos=1"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <small>Cindar’s Hope · Guia de autoria</small>
+      <h1>Moradores de Vaalara</h1>
+      <p>28 fichas e 72 vínculos. Escolha um nome ou siga um ramo para conhecer os dois lados da relação. As setas mostram quem sente o quê. Esta edição revela segredos da história.</p>
+      <p>As cores, inspirações e metas são propostas. O ciclo de nascimento indica o próximo pico lunar da data, sem determinar a personalidade do morador.</p>
+    </header>
+    <div class="spread">
+      <section class="network" aria-label="Mapa de vínculos">
+        <nav><strong id="count"></strong><select id="layers" aria-label="Filtrar por vínculo"><option value="">Todas as relações</option></select><button id="overview">Ver todos</button></nav>
+        <div class="chart"><svg viewBox="0 0 760 722" aria-label="Relações entre moradores"></svg></div>
+        <footer>Selecione um retrato para destacar suas ligações. O traço pontilhado indica um vínculo negativo. A ficha mostra a força e a direção de cada laço. O Peregrino é visitante e aparece pela ligação com Zrix.</footer>
+      </section>
+      <div id="book"></div>
+    </div>
+  </main>
+  <script src="mapa-vinculos.js?vinculos=1"></script>
+</body>
+</html>

@@ -43,7 +43,9 @@
     });
     const original = ler(raw);
     const historico = original?.adv?.visited;
-    if (historico?.codec === 'floor-tokens-1') {
+    if (historico?.codec === 'floor-lz-1') {
+      globalThis.AndaresCompactos.abrirAndares(historico, ler);
+    } else if (historico?.codec === 'floor-tokens-1') {
       let total = 0;
       for (const { packed, dictionary } of Object.values(historico.floors)) {
         exigir(typeof packed === 'string' && Array.isArray(dictionary) && dictionary.every(v => typeof v === 'string'),

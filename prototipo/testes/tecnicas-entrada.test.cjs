@@ -21,6 +21,31 @@ test('60 acertos de arma leve ensinam Avanço de Aço sem gastar ponto e anuncia
   assert.match(G.entryHint(p,'L2'),/60\/120 acertos com arma leve/);
 });
 
+test('esquiva não concede o acerto que ensinaria Avanço de Aço',()=>{
+  const {s,e,p}=arena('C01');
+  p.ranks={};p.weaponPractice={light:59};
+  Object.assign(e,{type:'enemy_kobold_scout',energy:100,stun:0,turnAt:1,defenseReady:0,lookX:-1,lookY:0});
+  assert.match(ateImpacto(s,'av:light'),/esquivou/);
+  assert.equal(p.weaponPractice.light,59);
+  assert.equal(G.rank(p,'C01'),0);
+});
+
+test('treinos anteriores e painel contam só patentes pagas de uma técnica de entrada',()=>{
+  const s=E.novo(),a=s.adv;
+  s.level=20;a.points=10;a.ranks={};
+  G.teach(a,'C01','pratica');
+  const school=G.schools.find(t=>t.rows.flat().includes('C01'));
+  assert.equal(G.spent(a,school),0);
+  assert.equal(G.check(a,G.catalog.C02),'Invista mais pontos nesta árvore.');
+  Object.assign(a.ranks,{melee_iron_grip:2,melee_guarded_stance:2});
+  const gate=()=>A.reviewTraining(s,'melee_two_handed_momentum').requirements.find(r=>r.key==='tree');
+  assert.equal(gate().have,4);assert.equal(gate().ok,false);
+  const before=G.spent(a,school);
+  a.ranks[G.catalog.C01.storage]=2;
+  assert.equal(gate().have,5);assert.equal(gate().ok,true);
+  assert.equal(G.spent(a,school),before+1);
+});
+
 test('acerto em objeto não conta e arma pesada treina a árvore pesada',()=>{
   const a={ranks:{},weaponPractice:{}};
   assert.deepEqual(G.trainWeapon(a,'weapon_bow_basic'),[]);assert.equal(a.weaponPractice.ranged,1);

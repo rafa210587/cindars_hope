@@ -38,6 +38,9 @@ test('a cota conta apenas lacaios temporários vivos e ativos',()=>{
 test('o guardião 75 avisa a investida, mantém a passagem fechada e perde um foco por pesado',()=>{
   const s=E.novo();A.init(s);
   s.scene='cave';s.adv.floor=74;
+  s.day=s.village.lastDay=85;
+  s.village.quests.mq_act2_05_fragment_of_memory={done:true,finishedDay:57};
+  s.village.quests.mq_act3_01_blackstone_ledger={done:true};
   assert.doesNotMatch(A.info(s,'descent').join(' '),/focos/);
   A.act(s,'av:down');
   const a=s.adv,f=a.visited[a.run+'-75'],e=f.enemies.find(o=>o.boss);

@@ -14,14 +14,14 @@ test('saída pela escada rejeita comandos remotos e conserva a incursão no pata
   }
 });
 
-test('banho da estalagem persiste à meia-noite e termina ao dormir ou desmaiar',()=>{
+test('banho da estalagem persiste à meia-noite e termina ao dormir, sem desmaio automático',()=>{
   const original=state.novo();original.day=4;original.hour=12;original.scene='interior';original.house='House_Inn';
   original.village.room='bath';original.fatigue=55;original.gold=49;original.energy=30;
   const cmd=village.actions(original,'services').find(a=>a.label==='Banho termal').id;
   assert.match(village.act(original,cmd),/Ouro insuficiente/);assert.equal(original.fatigue,55);assert.equal(original.gold,49);
   original.gold=50;village.act(original,cmd);assert.equal(original.gold,0);assert.equal(original.fatigue,0);assert.ok(original.village.restedUntilSleep);
   original.hour=23.5;state.tempo(original,1);assert.equal(original.day,5);assert.ok(original.village.restedUntilSleep);
-  const collapse=JSON.parse(JSON.stringify(original));state.tempo(collapse,1);state.tempo(collapse,1);assert.equal(collapse.hour,6);assert.ok(!collapse.village.restedUntilSleep);
+  state.tempo(original,2);assert.equal(original.hour,2.5);assert.ok(original.village.restedUntilSleep);
   const legacy=JSON.parse(JSON.stringify(original));delete legacy.village.restedUntilSleep;legacy.village.daily.rested=true;
   village.init(legacy);assert.equal(legacy.village.restedUntilSleep,true);assert.equal(legacy.village.daily.rested,undefined);
   village.act(legacy,'v:bed:sleep');assert.ok(!legacy.village.restedUntilSleep);

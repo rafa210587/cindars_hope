@@ -58,7 +58,7 @@ const dailyCases={
     }
   }],
   liora:[s=>{s.energy=s.mana=2;},s=>{assert.equal(s.energy,27);assert.equal(s.mana,27);}],
-  orlan:[s=>{s.hp=1;},s=>{assert.equal(s.day,2);assert.equal(s.hp,A.limits(s).hp);assert.equal(s.gold,1000);}],
+  orlan:[s=>{s.hp=1;},s=>{assert.equal(s.day,1);assert.ok(s.hour>=18&&s.hour<=20);assert.equal(s.hp,A.limits(s).hp);assert.equal(s.gold,1000);}],
   savra:[s=>{s.bag.item_material_rot_gland=1;s.adv.dot={end:10,status:'poison'};},s=>{assert.ok(!s.bag.item_material_rot_gland);M.act(s,'pack:food:item_consumable_potion_antidote');assert.ok(!s.adv.dot);}],
   maelor:[s=>{s.day=21;s.hour=21;},s=>assert.ok(s.village.flags.nyx)]
 };

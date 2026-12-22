@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ateliê de Vaalara · Revisão de criaturas</title><link rel="icon" href="../../../referencias/icone.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#f5ead8;font:16px/1.45 system-ui}main{max-width:1120px;margin:auto;padding:20px}
+nav,header,footer,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #334254}
+h1,h2{font:normal 30px Georgia;margin:6px 0}small,summary,a{color:#e4bd7c}small{letter-spacing:.08em;font-size:12px}button,select,input,textarea{font:inherit;min-width:0;border:1px solid #415060;border-radius:7px;color:inherit;background:#202934;padding:8px 12px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#364963;border-color:#efc27f}button:disabled{opacity:.36}input,textarea{cursor:text}nav{margin-top:16px}select{flex:1}input{width:24%}
+#list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}#list button{display:flex;align-items:center;text-align:left;font-size:14px;gap:8px}#list img{height:52px;width:48px;object-fit:contain}#list span{flex:1}
+#grid{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:12px;margin:16px 0}
+figure{background:#202834;border:1px solid #344152;border-radius:10px;overflow:hidden;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative}
+figure img{max-width:92%;max-height:82%;width:100%;object-fit:contain;image-rendering:pixelated}
+figcaption{background:#151f2b;width:100%;text-align:center;padding:8px;font-size:14px;color:#ffe0a7;position:absolute;bottom:0}
+figure>div{width:100%;aspect-ratio:1/1;background-repeat:no-repeat;margin-bottom:38px;background-position:center}
+#proposal{border-color:#9c825e}#proposal div{background-size:200% 200%}
+#info{white-space:pre-line;color:#d7dfe5}details{margin:10px 0;overflow-wrap:anywhere}summary{cursor:pointer}textarea{width:100%;margin:10px 0}#approve[aria-pressed=true]{background:#285548}
+#status{color:#94d9c2}article{background:#19212c;border-radius:10px;padding:16px;margin:14px 0}a{margin-right:10px}
+@media(max-width:700px){main{padding:12px}#list{grid-template-columns:repeat(2,1fr)}#list button{padding:4px;font-size:12px}#grid{grid-template-columns:1fr 1fr;gap:7px}#proposal{grid-column:1/3;grid-row:1}figure{min-height:180px}figure img{height:135px;margin-bottom:36px}input{width:100%}figcaption{font-size:12px}h1{font-size:25px}h2{font-size:23px}nav{gap:5px}select{font-size:14px}}
+#proposal canvas{width:100%;height:auto;margin-bottom:38px}#scale{width:100%;max-width:1080px;image-rendering:pixelated;display:block;margin:10px auto 16px}#original,#current{position:absolute;top:4%;height:78%}figure{min-height:200px}#choose{display:flex;gap:10px;margin:12px 0}
+</style>
+<script src="dados.js"></script><script src="quadros.js"></script>
+<main><header><div><small>CINDAR’S HOPE &nbsp; / &nbsp; DIREÇÃO DE ARTE</small><h1>Bestiário de Vaalara</h1></div><div><span id="progress"></span> &nbsp; <button id="export">Exportar decisões</button></div></header>
+<nav><input placeholder="Buscar entre 178 fichas" aria-label="Buscar" id="search"><button id="prev" aria-label="Anterior">‹</button><select id="picker" aria-label="Criatura"></select><button id="next" aria-label="Próxima">›</button></nav>
+<div id="list"></div>
+<nav><button id="before">‹ Lote anterior</button><button id="after">Próximo lote ›</button></nav>
+<small id="group"></small><h2 id="name"></h2>
+<a id="animation">Ver animações desta criatura ↗</a>
+<div id="choose"><button id="a">A · Proporção longa</button><button id="b">B · Estilo dos NPCs</button></div>
+<div id="grid">
+<figure><img id="original" alt="Referência de origem"><figcaption id="ref"></figcaption></figure>
+<figure><img id="current" alt="Desenho de referência do protótipo"><figcaption>Protótipo anterior</figcaption></figure>
+<figure id="proposal"><canvas id="study" width="640" height="640"></canvas><figcaption id="variant"></figcaption></figure>
+</div>
+<div class="actions"><button id="approve">Aprovar proposta</button><button id="restore">Preferir original</button><button id="revise">Pedir ajustes</button><button id="clear">Desmarcar</button><span id="status"></span></div>
+<textarea id="note" rows="2" placeholder="O que preservar ou mudar nesta criatura?" aria-label="Comentário"></textarea>
+<small id="saveInfo">Decisões salvas neste navegador. A aprovação não modifica o jogo.</small>
+<article><small id="scaleTitle">VERSÃO B · ALTURAS NA CAVERNA · COMPARAÇÃO AMPLIADA</small>
+<canvas id="scale" width="360" height="84" aria-label="Comparativo do protagonista com os quatro estudos"></canvas>
+<canvas id="bossScale" width="630" height="205" style="width:100%;image-rendering:pixelated" aria-label="Comparação das proporções propostas com o herói"></canvas>
+<p id="scaleNote">Cindrathel tem porte médio de 39 px e projeção espectral de 2,5 vezes. A prévia usa 98 px.</p>
+<small>REFERÊNCIAS DO PROJETO</small><p id="info"></p><details><summary>Ficha de combate e fontes</summary><p id="more" style="white-space:pre-line"></p></details></article>
+<footer><a href="lote-01.png">Lote 01 · A</a><a href="lote-01b.png">Lote 01 · B</a><a href="../lote-b.gif">Animações B</a><a href="lote-02.png">Lote 02</a><a href="../chefes.gif">Chefes em movimento</a><a href="lote-03.png">Lote 03</a><a href="../bestiario.html">Visor do protótipo</a></footer></main>
+<script>
+const $=id=>document.getElementById(id),cards=window.fichasVisuais,storeKey='vaalara.aprovacao.lote01.v1';
+let marks={},current=0;
+let version='B';
+const sheets={A:new Image(),B:new Image(),boss:new Image(),abyss:new Image()},heroes=new Image();
+const abyssRects=[[20,0,626,619],[658,40,588,578],[8,622,608,623],[636,644,612,598]];
+const bossRects=[[47,21,587,579],[663,5,518,600],[10,612,676,623],[686,606,543,609]];
+const visualHeight=i=>i===5?98:cards[i].height;
+const rects={A:[[0,0,627,590],[627,0,627,590],[0,590,627,664],[627,590,627,664]],
+B:[[48,47,523,579],[588,21,610,605],[80,746,441,490],[537,628,666,615]]};
+const batch=i=>Math.floor((i-12)/16);
+function loadSheet(i){
+  const n=batch(i),key='art'+n;
+  if(!sheets[key]){
+    const im=sheets[key]=new Image();
+    im.onload=()=>{if(batch(current)===n){renderStudy();scaleChart()}};
+    im.src='art-'+n+'.png';
+  }
+  return key;
+}
+function region(i){
+  const im=sheets[loadSheet(i)],n=batch(i),j=(i-12)%16;
+  const cols=n===10?3:4,rows=n===10?2:4,w=im.width/cols,h=im.height/rows;
+  const x=Math.round(j%cols*w),y=Math.round(Math.floor(j/cols)*h);
+  return [x,y,Math.round((j%cols+1)*w)-x,Math.round((Math.floor(j/cols)+1)*h)-y];
+}
+function renderStudy(){
+  const boss=current>=4;
+  const g=$('study').getContext('2d'),im=sheets[version],r=current>=12?region(current):current>=8?abyssRects[current-8]:boss?bossRects[current-4]:rects[version][current],s=610/Math.max(r[2],r[3]);
+  g.clearRect(0,0,640,640);
+  if(im.naturalWidth)g.drawImage(im,...r,320-r[2]*s/2,320-r[3]*s/2,r[2]*s,r[3]*s);
+  $('variant').textContent=current>=8?'Lote '+(1+Math.floor(current/4))+' · estudo estático':boss?'Lote 02 · animado':'Proposta '+version+' · estudo estático';
+  $('approve').textContent=boss?'Aprovar proposta':'Aprovar '+version;
+  $('a').setAttribute('aria-pressed',version==='A');$('b').setAttribute('aria-pressed',version==='B');
+}
+function scaleChart(){
+  if(!heroes.naturalWidth||!sheets.B.naturalWidth)return;
+  const g=$('scale').getContext('2d');
+  g.fillStyle='#293444';g.fillRect(0,0,360,84);g.fillStyle='#ffdfaa';g.font='9px sans-serif';g.textAlign='center';
+  g.imageSmoothingQuality='high';
+  g.drawImage(heroes,56,36,92,174,23,19,23,42);
+  g.fillText('Herói · 42',35,76);
+  for(const [i,x] of [104,176,244,315].entries()){
+    const r=rects.B[i],h=cards[i].height,w=Math.round(r[2]*h/r[3]);
+    g.drawImage(sheets.B,...r,Math.round(x-w/2),61-h,w,h);
+    g.fillText(['Ninrorin','Veilkin','Acólito','Orc'][i]+' · '+h,x,76);
+  }
+  if(!sheets.boss.naturalWidth)return;
+  const b=$('bossScale').getContext('2d');
+  b.fillStyle='#293444';b.fillRect(0,0,630,205);
+  b.imageSmoothingQuality='high';b.fillStyle='#ffe3ae';b.textAlign='center';b.font='bold 13px Georgia';
+  b.drawImage(heroes,56,36,92,174,32,116,22,42);
+  b.fillText('Herói',43,178);b.fillText('42 px',43,195);
+  for(const [j,x] of [147,271,420,567].entries()){
+    if(current>=12){
+      const i=current-current%4+j;
+      if(i>=cards.length||!sheets[version].naturalWidth)continue;
+      const r=region(i),h=visualHeight(i),w=Math.round(h*r[2]/r[3]);
+      b.drawImage(sheets[version],...r,x-Math.round(w/2),158-h,w,h);
+      b.fillText(cards[i].title,x,178,120);b.fillText(h+' px',x,195);continue;
+    }
+    const abyss=current>=8,r=(abyss?abyssRects:bossRects)[j],h=visualHeight(j+(abyss?8:4)),w=Math.round(h*r[2]/r[3]);
+    b.drawImage(abyss?sheets.abyss:sheets.boss,...r,Math.round(x-w/2),158-h,w,h);
+    b.fillText(abyss?['Porteiro','Cão abissal','Emboscador','Espreitador'][j]:['Arquivista','Cindrathel','Ithryndor','Vel-Karaúm'][j],x,178);
+    b.fillText(h+' px',x,195);
+  }
+}
+sheets.abyss.onload=()=>{renderStudy();scaleChart()};sheets.abyss.src='lote-03.png';
+sheets.boss.onload=()=>{renderStudy();scaleChart()};sheets.boss.src='lote-02.png';
+for(const key of ['A','B']){
+  sheets[key].onload=()=>{renderStudy();scaleChart()};
+  sheets[key].src=key==='B'?'lote-01b.png':'lote-01.png';
+  $(key.toLowerCase()).onclick=()=>{version=key;renderStudy()};
+}
+heroes.onload=scaleChart;heroes.src='referencia.png';
+try{marks=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
+cards.forEach((c,i)=>{
+  const saved=marks[c.id];
+  if(!saved||!('decision' in saved))marks[c.id]={...saved,decision:'approve',version:i<4?'B':i<8?'boss':i<12?'abyss':'art'+batch(i)};
+});
+const labels={approve:'Proposta aprovada',restore:'Original preferido',revise:'Ajustes pedidos'};
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('_',' ');
+function store(){
+  try{localStorage.setItem(storeKey,JSON.stringify(marks))}catch{$('saveInfo').textContent='Armazenamento local indisponível. Exporte as decisões antes de fechar.'}
+}
+function options(){
+  const q=fold($('search').value);$('picker').replaceChildren();
+  cards.forEach((c,i)=>{if(fold(c.title+' '+c.id).includes(q))$('picker').add(new Option((i+1)+' · '+c.title,i))});
+  if(!$('picker').length)$('picker').add(new Option('Sem resultados',''));
+}
+function show(i){
+  current=i;const c=cards[i],m=marks[c.id]||{},first=i<4,boss=i>=4&&i<8,abyss=i>=8&&i<12,hasStudy=i<cards.length;
+  if(![...$('picker').options].some(o=>o.value===String(i))){$('search').value='';options()}
+  $('picker').value=i;
+  $('name').textContent=c.title;$('group').textContent='LOTE '+(1+Math.floor(i/4))+' · EM JOGO  /  '+c.id+'  /  '+visualHeight(i)+' px';
+  $('animation').href='../bestiario.html#'+c.id;
+  $('bossScale').hidden=first||!hasStudy;$('scaleNote').hidden=!boss;$('scale').hidden=!first;
+  $('scale').style.display=first?'block':'none';
+  $('scaleTitle').textContent=abyss?'LOTE 03 · ESCALA PROPOSTA':i>=12?'ESCALA PROPOSTA · '+(1+Math.floor(i/4)):boss?'LOTE 02 · ESCALA EM JOGO':'VERSÃO B · ALTURAS NA CAVERNA · COMPARAÇÃO AMPLIADA';
+  $('original').src=c.original?'originais/'+c.id+'.png':quadros[c.id][0];$('ref').textContent=c.original?'Original · Unity':'Atlas anterior';
+  $('current').src=quadros[c.id][1];
+  $('proposal').style.display=hasStudy?'flex':'none';
+  $('grid').style.gridTemplateColumns=hasStudy?'':'1fr 1fr';
+  $('choose').style.display=first?'flex':'none';
+  if(hasStudy){version=i>=12?loadSheet(i):abyss?'abyss':boss?'boss':m.version||'B';renderStudy();scaleChart()}
+  $('info').textContent=c.art||c.lore||'Chefe legado da Caverna de Pedra. Não foi encontrada uma ficha visual individual. '+c.attack;
+  $('more').textContent=[c.attack,c.note,...c.refs].filter(Boolean).join('\n\n');
+  $('approve').hidden=!hasStudy;
+  $('note').value=m.note||'';$('status').textContent=labels[m.decision]||'Pendente';
+  if(m.decision==='approve')$('status').textContent=!first?'Proposta aprovada':'Aprovada · '+(m.version||'A');
+  for(const action of Object.keys(labels))$(action).setAttribute('aria-pressed',action===m.decision);
+  $('progress').textContent='Lote '+(1+Math.floor(i/4))+' · '+cards.slice(i-i%4,i-i%4+4).filter(c=>marks[c.id]?.decision).length+' de '+Math.min(4,cards.length-(i-i%4))+' avaliadas';
+  const start=i-i%4;
+  if($('list').dataset.start!==String(start))listBatch(start);
+  [...$('list').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===start+j));
+  history.replaceState(null,'','#'+c.id);
+}
+function listBatch(start){
+  $('list').replaceChildren();$('list').dataset.start=start;
+  cards.slice(start,start+4).forEach((c,j)=>{
+  const i=start+j,b=document.createElement('button'),im=new Image(),s=document.createElement('span');
+  im.src=c.original?'originais/'+c.id+'.png':quadros[c.id][0];im.alt='';s.textContent=(i+1)+' · '+c.title;b.append(im,s);b.onclick=()=>show(i);$('list').append(b);
+});}
+for(const action of ['approve','restore','revise','clear'])$(action).onclick=()=>{
+  const id=cards[current].id;marks[id]={...marks[id],version,decision:action==='clear'?null:action};store();show(current);
+};
+$('note').oninput=()=>{const id=cards[current].id;marks[id]={...marks[id],note:$('note').value};store()};
+$('picker').onchange=()=>{if($('picker').value!=='')show(+$('picker').value)};
+$('search').oninput=()=>{options();$('picker').onchange()};
+$('before').onclick=()=>show(current<4?cards.length-1:current-current%4-4);
+$('after').onclick=()=>show(current-current%4+4>=cards.length?0:current-current%4+4);
+$('prev').onclick=()=>show((current+cards.length-1)%cards.length);
+$('next').onclick=()=>show((current+1)%cards.length);
+$('export').onclick=()=>{
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({lotes:Array.from({length:Math.ceil(cards.length/4)},(_,i)=>i+1),decisoes:marks},null,2)],{type:'application/json'}));
+  link.download='vaalara-revisao.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+options();show(Math.max(0,cards.findIndex(c=>c.id===location.hash.slice(1))));
+</script></html>

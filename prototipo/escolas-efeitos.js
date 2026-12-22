@@ -318,7 +318,7 @@ function aura(g,id,x,y,time,rank=2,side=0,small=false){
  for(const sign of [-1,1]){
    if(side&&side!==sign)continue;
    const pulse=motion==='pulse'&&sin(t*8)>0;
-   let u=sign*((small?15:18)+(rush?4*wave:motion==='split'?3*abs(wave):0));
+   let u=sign*((small?(id==='C23'?32:15):18)+(rush?4*wave:motion==='split'?3*abs(wave):0));
    let v=base+(small?4:0)+round((motion==='lift'?3:1.6)*sin(t*5+sign*.55));
    // Deslocamentos curtos nas peças que seguem o equipamento. Os rastros de
    // movimento ficam baixos e os efeitos de proteção abrem quando o herói respira.
@@ -403,17 +403,17 @@ function field(g,id,x,y,r,time,rank){
  }
  g.restore();
 }
-function fields(g,s,W,H){
- const a=s.adv;if(!a||a.dead)return;
- const t=a.clock,x=s.x*W,y=s.y*H,r=a.rites;
+// Desenhar os familiares dos companheiros antes dos atores, no ponto real da invocação.
+function drawFamiliars(g,s,W,H,allied=true){
+ const a=s.adv,r=a?.rites;
+ if(!r?.summons||s.scene!=='cave'||a.dead||r.run!==a.run||r.floor!==a.floor)return;
+ const t=a.clock,x=s.x*W,y=s.y*H;
  g.save();
- if(s.scene==='cave'&&(!r||r.run===a.run&&r.floor===a.floor)){
-   for(const z of r?.zones||[])if(z.until>t)field(g,z.id,z.x*W,z.y*H,z.radius,t,z.rank);
-   for(const q of Object.values(r?.summons||{}))if(q&&q.until>t&&summons.has(q.id)){
+   for(const q of Object.values(r?.summons||{}))if(q&&!!q.ally===allied&&q.until>t&&summons.has(q.id)){
      const target=q.target&&a.visited?.[a.run+'-'+a.floor]?.enemies?.find(e=>e.id===q.target&&e.hp>0);
      const u=q.x*W,v=q.y*H,dir=target?(target.x<q.x?-1:1):q.facingRight==null?((q.goal?.x??s.x)<q.x?-1:1):q.facingRight?1:-1;
      // Um familiar aguardando ordem não encobre a silhueta do invocador.
-     const side=hypot(u-x,v-y)<24?-dir*27:0;
+     const side=!allied&&hypot(u-x,v-y)<24?-dir*27:0;
      const hit=q.lastStrike==null?0:clip(1-(t-q.lastStrike)/.35);
      // Preserve a leitura da presa quando um familiar grande cobre a posição dela.
      const overlap=q.rank>=2&&target&&abs(target.x*W-u-side)<36&&abs(target.y*H-v)<38;
@@ -429,6 +429,18 @@ function fields(g,s,W,H){
        g.fillStyle=t-q.hurtAt<.15?'#fff1c3':'#54dbcb';g.fillRect(bx,by,max(1,Math.round(30*q.hp/hp)),3);
      }
    }
+ g.restore();
+}
+function fields(g,s,W,H,alliedField){
+ const a=s.adv;if(!a||a.dead)return;
+ const t=a.clock,x=s.x*W,y=s.y*H,r=a.rites;
+ g.save();
+ if(s.scene==='cave'&&(!r||r.run===a.run&&r.floor===a.floor)){
+   for(const z of r?.zones||[])if(z.until>t){
+     if(z.ally&&z.id==='N6'&&alliedField)alliedField(z,()=>field(g,z.id,z.x*W,z.y*H,z.radius,t,z.rank));
+     else field(g,z.id,z.x*W,z.y*H,z.radius,t,z.rank);
+   }
+   drawFamiliars(g,s,W,H,false);
    if(a.threatUntil>t){
      const foes=a.visited?.[a.run+'-'+a.floor]?.enemies||[];
      const d=e=>hypot(e.x*W-x,e.y*H-y);
@@ -496,7 +508,10 @@ function fields(g,s,W,H){
    const start=list.length>2?Math.floor(t/1.2)%list.length:0;
    for(let j=0;j<min(2,list.length);j++){
      const {id,rank}=list[(start+j)%list.length];
-     aura(g,id,u,v,t,rank,list.length===1?0:j?1:-1,small);
+     const side=list.length===1?0:j?1:-1;
+     if(id==='S06'&&alliedField){
+       alliedField({id,ally:party,x:u/W,y:v/H},()=>aura(g,id,u,v,t,rank,side,small));
+     }else aura(g,id,u,v,t,rank,side,small);
    }
  };
  paint(effects,x,y);paint(legs,x,y);
@@ -524,7 +539,10 @@ function draw(g,ev,age,W,H){
  g.save();g.globalAlpha*=min(1,(1-t)*(launch?6:3.5));
  if(launch){
    const travel=['N1','N2','N3','N5','L3','L4'].includes(id);
-   const sx=x+cos(a)*14,sy=y-21+sin(a)*9;
+   // O halo nasce fora da silhueta, mas a chegada continua no alvo real.
+   const open=ev.ally&&['A1','J1','A4','N1','L2','P1','E1'].includes(id);
+   const sx=x+cos(a)*(open?29:14)+(open&&abs(cos(a))<.2?22:0);
+   const sy=y-21+sin(a)*(open?17:9);
    halo(sx,sy,9+rise*11);gem(sx,sy,round(3+4*rise));
    if(id==='P1'||id==='E1'){
      for(let i=0;i<10;i++){
@@ -635,9 +653,12 @@ function draw(g,ev,age,W,H){
      for(let j=0;j<3;j++)arc(cx,cy,16+j,20+j,a-1.83+t*2,a+.3+t*2,j+1,2);
      star(cx+15*cos(a+t*2),cy+18*sin(a+t*2),5);
    }else{
+     // A guarda compartilhada desfaz-se pelos pés. O arco superior
+     // já nasce aberto para não varrer o rosto durante a ativação.
+     const top=ev.ally?27:20*up,side=ev.ally?18:12*up;
      for(const s of [-1,1]){
-       line(cx,cy-20*up,cx+s*16,cy-12*up,2,2);
-       line(cx+s*16,cy-12*up,cx+s*12,cy+7*up,3,2);
+       line(cx,cy-top,cx+s*16,cy-side,2,2);
+       line(cx+s*16,cy-side,cx+s*12,cy+7*up,3,2);
        line(cx+s*12,cy+7*up,cx,cy+18*up,2,2);
        line(cx,cy-2,cx+s*8,cy-7,2,2);
      }
@@ -713,7 +734,7 @@ function draw(g,ev,age,W,H){
  }
  g.restore();return true;
 }
-const api={draw,fields,preview,styles,buffStyles,auraIds:Object.freeze(Object.keys(garments))};
+const api={draw,fields,drawFamiliars,preview,styles,buffStyles,auraIds:Object.freeze(Object.keys(garments))};
 globalThis.EscolasEfeitos=api;
 if(typeof module!=='undefined')module.exports=api;
 })();

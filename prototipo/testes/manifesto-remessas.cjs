@@ -13,7 +13,8 @@ module.exports=async function({load,evaluate,click,label,press,until,viewport,ca
     await until('!document.querySelector("#shade").hidden && document.querySelector("#panelTitle").textContent==='+JSON.stringify(destination),750);
   }
   async function fill(qty){
-    await evaluate(`(()=>{const sel=document.querySelector('#manifest-item');sel.value='item_crop_wheat';sel.dispatchEvent(new Event('change'));
+    await click('.manifest-form [data-choice="item_crop_wheat"]');
+    await evaluate(`(()=>{
       const n=document.querySelector('#manifest-quantity');n.value=${qty};n.dispatchEvent(new Event('input'));})()`);
   }
   const stored=()=>evaluate(`(()=>{const s=Estado.carregar('campanha');return {wheat:s.bag.item_crop_wheat,seed:s.bag.item_seed_wheat,gold:s.gold,box:s.village.shipment,paid:s.village.lastReceipt}})()`);
@@ -26,8 +27,9 @@ module.exports=async function({load,evaluate,click,label,press,until,viewport,ca
     return {values:[...form.querySelectorAll('dd')].map(e=>parseInt(e.textContent,10)),width:form.scrollWidth<=form.clientWidth,
       confirm:confirm.bottom<=window.innerHeight&&confirm.height>=44}})()`);
   assert.deepEqual(preview.values,[5,fixture.quote.total-fixture.quote.added,fixture.quote.added,fixture.quote.total]);
-  assert.ok(preview.width&&preview.confirm);
-  await capture('manifesto-remessas-412');await label('Cancelar');
+  await capture('manifesto-remessas-412');
+  assert.ok(preview.width&&preview.confirm,JSON.stringify(preview));
+  await label('Cancelar');
   const before=await stored();assert.equal(before.wheat,8);assert.deepEqual(before.box,{item_material_stone:2});
   await visit('Caixa de remessas');await send({evaluate,label,until},'Trigo',3);
   const after=await stored();assert.equal(after.gold,fixture.gold);assert.equal(after.seed,fixture.seed);assert.equal(after.wheat,5);assert.equal(after.box.item_crop_wheat,3);

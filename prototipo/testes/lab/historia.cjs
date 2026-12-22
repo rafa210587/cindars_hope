@@ -6,8 +6,14 @@ const Estado = require('../../estado');
 
 // O diário já inicia o próximo capítulo ao receber a recompensa.
 // As audiências subterrâneas ficam a cargo do explorador.
-module.exports = function historia(s, log) {
+module.exports = function historia(s, log, viradas) {
   const {x,y} = s;
+  function cenas(){
+    for(let page; (page=Continuidade.current(s));){
+      log('Cena · '+page.id);
+      if(!Continuidade.answer(s,page.id,page.options[0][0]))throw Error(page.id);
+    }
+  }
   function ir(scene) {
     s.scene=scene;
     s.house=null;
@@ -15,7 +21,8 @@ module.exports = function historia(s, log) {
     s.y=y;
   }
   function executar(id) {
-    const resposta=Estado.dispatch(s,'v:'+id);
+    const agir=q=>Estado.dispatch(q,'v:'+id);
+    const resposta=viradas&&id.startsWith('quests:finish:')?viradas(id,agir):agir(s);
     log(id+' · '+resposta);
   }
   function tentar(id) {
@@ -34,14 +41,13 @@ module.exports = function historia(s, log) {
     executar('enter:'+local);
     return s.house===local;
   }
-  function conversar(npc,missao,sacerdote=false) {
+  function conversar(npc,missao) {
     const agenda=plan(s,npc);
     if(!agenda || agenda.activity==='sleep' || !visitar(agenda.place)) return;
     if(s.village.chosen!==npc && !tentar('residents:choose:'+npc)) return;
     if(!missao?.spoken && tentar('residents:talk') && missao && !missao.spoken)
       tentar('residents:say:mission'); // Aniversário durante a chegada.
-    if(sacerdote && missao.spoken && !missao.verdict && s.house==='House_Temple')
-      tentar('residents:verdict:prison');
+    cenas();
   }
   function suprir(item,quantidade) {
     const falta=()=>quantidade-(s.bag[item]||0);
@@ -56,6 +62,7 @@ module.exports = function historia(s, log) {
   }
 
   try {
+    cenas();
     if(!s.village.daily.talknpc_dagna && (s.village.friend.npc_dagna||0)<10)
       conversar('npc_dagna');
     for(const {id,talk,cost} of story) {
@@ -63,8 +70,7 @@ module.exports = function historia(s, log) {
       if(!s.village.quests[id]) tentar('quests:story:'+id);
       const atual=s.village.quests[id];
       if(!atual) return {id,pendencia:'Capítulo indisponível'};
-      const sacerdote=id==='mq_act3_03_the_quiet_priest';
-      if(talk && (!atual.spoken || sacerdote && !atual.verdict)) conversar(talk,atual,sacerdote);
+      if(talk&&!atual.spoken)conversar(talk,atual);
       for(const [item,n] of Object.entries(cost||{})) suprir(item,n);
       if(id==='mq_act3_01_blackstone_ledger') {
         for(const casa of ['House_Archive','House_Registry','House_MarketHall'])
@@ -79,6 +85,7 @@ module.exports = function historia(s, log) {
         const r=s.village.rescue;
         if(r?.wheel&&r.tide&&!r.plan&&!r.partner)tentar('quests:vida:ready');
       }
+      cenas();
       const fim='quests:finish:'+id;
       const opcao=Aldeia.actions(s,'quests').find(a=>a.id==='v:'+fim);
       if(!opcao || opcao.disabled) return {id,pendencia:opcao?.detail||'Entrega indisponível'};

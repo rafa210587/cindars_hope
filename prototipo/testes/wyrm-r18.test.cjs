@@ -39,7 +39,7 @@ test('bando perto do jogador não suspende o guardião visível nem interrompe p
 test('Wyrm resiste a fogo e queimadura antiga, gelo ainda causa dano',()=>{
   const {s,e}=setup(),hp=e.hp;
   e.periodic={status_burn:{remaining:3,damage:4,next:0}};
-  s.adv.spell='spell_fireball';A.act(s,'av:magic');pulse(s,3);
+  s.adv.spell='spell_fireball';A.act(s,'av:magic');pulse(s,5);
   assert.equal(e.hp,hp);assert.ok(!e.periodic);
   assert.ok(A.effects(s).some(ev=>ev.kind==='deflect'&&ev.target===e.id));
   s.adv.spell='spell_ice_nova';A.act(s,'av:magic');pulse(s,5);

@@ -1,4 +1,5 @@
 'use strict';
+if(process.argv[8]?.startsWith('soltura'))require('./soltura.cjs')();
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const preparo=require('./preparo.cjs');
 const {financiar,treinar}=preparo;
@@ -39,7 +40,8 @@ if(variante){
   build.municao=require('./flechas.cjs')(variante,rel);
 }
 const log=t=>fs.appendFileSync(arquivo('diario.txt'),s.day+' · '+a.floor+' · '+t+'\n');
-const agir=k=>A.act(s,'av:'+k);
+const viradas=process.env.PROTO_VIRADAS==='1'?require('./viradas.cjs')(s,arquivo,()=>rng,n=>{rng=n;}):null;
+const agir=k=>viradas&&(/^(integrate:|confirmEnding)/.test(k))?viradas(k,q=>A.act(q,'av:'+k)):A.act(s,'av:'+k);
 const piso=()=>a.visited[a.run+'-'+a.floor];
 const pos=p=>{s.x=p.x;s.y=p.y;};
 const ativas=()=>AldeiaDados.story.filter(q=>!v.quests[q.id]?.done);
@@ -71,9 +73,9 @@ function dormir(){
 function visitar(){
   if(s.hour>=18)dormir();
   if(s.hour<11)E.tempo(s,11-s.hour);
-  const q=historia(s,log);
+  const q=historia(s,log,viradas);
   if(q.id==='mq_act1_02_registros_perdidos'&&!v.quests[q.id]?.spoken){
-    V.advanceHours(s,20-s.hour);historia(s,log);dormir();
+    V.advanceHours(s,20-s.hour);historia(s,log,viradas);dormir();
   }
 }
 function entrar(){

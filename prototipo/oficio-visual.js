@@ -41,7 +41,8 @@
     }
     if(a.kind==='hammer'){
       const hit=p.age>=450?a.contact+260:a.contact;
-      ctx.rotate(-1.25*(1-clamp((p.age-hit+130)/130))+.7*clamp((p.age-hit+70)/70));
+      const angle=-1.25*(1-clamp((p.age-hit+130)/130))+.7*clamp((p.age-hit+70)/70);
+      ctx.rotate(p.hammerArc?p.hammerArc(angle):angle);
       block(-1,-12,3,14,'#ae7c4c');block(-5,-15,11,5,'#59646d');block(-4,-15,9,2,'#c3d2ce');
     }
     if(a.kind==='stamp'){

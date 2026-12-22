@@ -22,12 +22,19 @@ proc.stdio[4].on('data',d=>{
     if(msg.method==='Page.screencastFrame'&&globalThis.quadroVaalara)globalThis.quadroVaalara(msg.params);
     if(msg.method==='Tracing.dataCollected')require('./ritmo-cenas.cjs').events?.(msg.params.value);
     if(msg.method==='Tracing.tracingComplete')require('./ritmo-cenas.cjs').finish?.();
-    if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails.exception?.description||msg.params.exceptionDetails.text);
+    if(msg.method==='Runtime.exceptionThrown'){
+      const detail=msg.params.exceptionDetails;
+      const description=detail.exception?.description||detail.text;
+      if(process.argv.includes('--semana-jogavel')&&!errors.length){
+        console.error(description,detail.url,detail.lineNumber+1,detail.stackTrace?.callFrames.slice(0,4));
+      }
+      errors.push(description);
+    }
     if(msg.method==='Log.entryAdded'&&msg.params.entry.level==='error')errors.push(msg.params.entry.text+((process.env.PROTO_POSTURA||process.env.PROTO_ATLAS_LUNAR||process.env.PROTO_PINHA||process.env.PROTO_COMBOS_VAALARA||process.env.PROTO_FLUIDEZ)&&msg.params.entry.url?' · '+msg.params.entry.url:''));
   }
 });
 function c(method,params={},sid=session){const id=++counter;return new Promise((resolve,reject)=>{
-  const timeout=process.env.PROTO_ANO_V20==='1'||process.env.PROTO_REPOSICAO_ARCO==='1'||process.env.PROTO_GRAVAR_REBANHO?60000:10000;
+  const timeout=process.argv.includes('--semana-jogavel')||process.env.PROTO_ANO_V20==='1'||process.env.PROTO_REPOSICAO_ARCO==='1'||process.env.PROTO_GRAVAR_REBANHO?60000:10000;
   waiting.set(id,{resolve,reject,timer:setTimeout(()=>{waiting.delete(id);reject(Error('Timeout '+method+' '+stderr));},timeout)});
   proc.stdio[3].write(JSON.stringify({id,method,params,sessionId:sid})+'\0');
 });}
@@ -510,6 +517,7 @@ async function main(){
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);
   if(process.argv.includes('--saves-longos'))return require('./lab/saves-longos.cjs')({load,evaluate,assert});
+  if(process.argv.includes('--semana-jogavel'))return require('./lab/semana-jogavel.cjs')({c,load,evaluate,press,sleep,viewport,errors});
   if(process.env.PROTO_LAB_VISUAL)return require('./lab/visual.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,viewport,load,preview,stored});
   if(process.env.PROTO_ESPECIALIZACOES)return require('./especializacoes-navegador.cjs')({c,load,viewport,evaluate,click,press,capture,until,sleep,assert,errors,base,path,pathToFileURL});
   if(process.env.PROTO_POSTURA==='1')return require('./postura-npcs.cjs')({c,evaluate,until,errors,assert,fs,path,base});
@@ -554,6 +562,18 @@ async function main(){
   if(process.argv.includes('--menu-cache'))return require('./menu-cache.cjs')({load,viewport,evaluate,until,c,assert,errors});
   if(process.argv.includes('--menu-entrada'))return require('./menu-entrada.cjs')({load,viewport,evaluate,until,press,c,assert,errors});
   if(process.env.PROTO_CINCO_SAVES)return require('./cinco-saves-web.cjs')({load,viewport,evaluate,until,assert,errors,click,label});
+  if(process.argv.includes('--retratos-elenco'))return require('./retratos-elenco.cjs')({load,viewport,evaluate,until,assert,errors,c,click});
+  if(process.argv.includes('--cenas-corvus'))return require('./cenas-corvus-web.cjs')({load,viewport,evaluate,until,assert,errors,c,press});
+  if(process.argv.includes('--encontros'))return require('./encontros-web.cjs')({load,viewport,evaluate,until,assert,errors,c,press,click,label});
+  if(process.argv.includes('--presenca-familia'))return require('./bairros-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press,presence:true});
+  if(process.argv.includes('--familia'))return require('./bairros-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press,family:true});
+  if(process.argv.includes('--vida'))return require('./bairros-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press,vida:true});
+  if(process.argv.includes('--memoria-moradores'))return require('./bairros-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press,memory:process.argv.includes('--templo')?'templo':process.argv.includes('--arquivo')?'arquivo':'forja'});
+  if(process.argv.includes('--pedidos-agua'))return require('./bairros-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press,orders:true});
+  if(process.argv.includes('--bairros-brasa'))return require('./bairros-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press});
+  if(process.argv.includes('--praca-brasa'))return require('./praca-brasa-web.cjs')({c,load,viewport,evaluate,click,until,sleep,assert,errors,press});
+  if(process.argv.includes('--ritmo-fonte'))return require('./ritmo-fonte-web.cjs')({press,load,viewport,evaluate,click,label,until,sleep,assert,errors});
+  if(process.argv.includes('--calendario-vinculos'))return require('./calendario-vinculos-web.cjs')({load,viewport,evaluate,until,assert,errors,c,press,click,sleep});
   if(process.env.PROTO_ABERTURA)return require('./abertura-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
   if(process.env.PROTO_ENCOSTA)return require('./encosta-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});
   if(process.env.PROTO_CONVERSA)return require('./conversa-web.cjs')({c,load,viewport,evaluate,press,sleep,until,assert,errors,click});

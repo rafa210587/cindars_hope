@@ -1,0 +1,927 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Vaalara · Criaturas da caverna</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:2rem 4%;max-width:1600px;background:#10191d;color:#f6edd9;font:16px/1.45 system-ui}
+h1,h2{font-family:Georgia,serif;font-weight:500;margin:.2em 0}h1{font-size:2.2rem}p{max-width:80ch;color:#c8d4d1}
+nav{background:#10191df7;padding:1em 0;position:sticky;top:0;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+input,select,article{background:#19262b;color:inherit;border:1px solid #435052;border-radius:10px;padding:.7em;font:inherit}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,550px),1fr));gap:1em}
+article{padding:1.1em;scroll-margin-top:10em}article:target{border-color:#ffcd81}a,header,output{color:#ffcd81}small{color:#9fb5b7}
+.pair{display:flex;justify-content:center;gap:6px;margin:12px 0}.pair a{flex:1;min-width:0;background:#10191d;display:grid;place-items:center}
+img{display:block;max-width:100%}footer{color:#a0dac4}footer:first-letter{text-transform:uppercase}
+</style><h1>Criaturas da caverna</h1><p>178 criaturas em 180 encontros de teste. A coluna esquerda mostra a primeira captura e a direita mostra o resultado. Clique para abrir em tamanho real.</p>
+<p>O herói serve de referência de escala. Os quadros de repouso podem variar. A Mandíbula Glacial e o Rei do Lodo aparecem em dois andares cada. O pescador das profundezas aparece revelado.</p>
+<nav><input type="search" placeholder="Nome ou identificação" aria-label="Pesquisar criatura"><select aria-label="Categoria"><option value="">Todas as categorias</option><option>Chefe</option><option>Minichefe</option><option>Regular</option></select><label><input type="checkbox"> Só ajustes</label><output></output></nav>
+<main><article id="n1" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n1">#1</a> · Chefe · Andar 10</header>
+    <h2>Cave Mite Queen</h2><small>enemy_cave_mite_queen</small>
+    <div class="pair"><a href="antes/1.png"><img loading="lazy" alt="Antes" src="antes/1.png"></a>
+    <a href="1.png"><img loading="lazy" alt="Depois" src="1.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n2" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n2">#2</a> · Chefe · Andar 15</header>
+    <h2>Meteor Ooze King</h2><small>enemy_meteor_ooze_king</small>
+    <div class="pair"><a href="antes/2.png"><img loading="lazy" alt="Antes" src="antes/2.png"></a>
+    <a href="2.png"><img loading="lazy" alt="Depois" src="2.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n3" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n3">#3</a> · Chefe · Andar 20</header>
+    <h2>Fungal Patriarch</h2><small>enemy_fungal_patriarch</small>
+    <div class="pair"><a href="antes/3.png"><img loading="lazy" alt="Antes" src="antes/3.png"></a>
+    <a href="3.png"><img loading="lazy" alt="Depois" src="3.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n4" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n4">#4</a> · Chefe · Andar 30</header>
+    <h2>Rimelock Colossus</h2><small>enemy_rimelock_colossus</small>
+    <div class="pair"><a href="antes/4.png"><img loading="lazy" alt="Antes" src="antes/4.png"></a>
+    <a href="4.png"><img loading="lazy" alt="Depois" src="4.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n5" data-kind="Chefe" data-adjust="false">
+    <header><a href="#n5">#5</a> · Chefe · Andar 40</header>
+    <h2>Glacier Maw</h2><small>enemy_glacier_maw</small>
+    <div class="pair"><a href="antes/5.png"><img loading="lazy" alt="Antes" src="antes/5.png"></a>
+    <a href="5.png"><img loading="lazy" alt="Depois" src="5.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n6" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n6">#6</a> · Chefe · Andar 50</header>
+    <h2>Cindershard Wyrm</h2><small>enemy_cindershard_wyrm</small>
+    <div class="pair"><a href="antes/6.png"><img loading="lazy" alt="Antes" src="antes/6.png"></a>
+    <a href="6.png"><img loading="lazy" alt="Depois" src="6.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n7" data-kind="Chefe" data-adjust="false">
+    <header><a href="#n7">#7</a> · Chefe · Andar 60</header>
+    <h2>Gravedelver Artificer Lord</h2><small>enemy_gravedelver_artificer_lord</small>
+    <div class="pair"><a href="antes/7.png"><img loading="lazy" alt="Antes" src="antes/7.png"></a>
+    <a href="7.png"><img loading="lazy" alt="Depois" src="7.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n8" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n8">#8</a> · Chefe · Andar 70</header>
+    <h2>Draconic Guardian</h2><small>enemy_draconic_guardian</small>
+    <div class="pair"><a href="antes/8.png"><img loading="lazy" alt="Antes" src="antes/8.png"></a>
+    <a href="8.png"><img loading="lazy" alt="Depois" src="8.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n9" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n9">#9</a> · Chefe · Andar 75</header>
+    <h2>Meteor Ooze King</h2><small>enemy_meteor_ooze_king</small>
+    <div class="pair"><a href="antes/9.png"><img loading="lazy" alt="Antes" src="antes/9.png"></a>
+    <a href="9.png"><img loading="lazy" alt="Depois" src="9.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n10" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n10">#10</a> · Chefe · Andar 80</header>
+    <h2>Abyssal Gatekeeper</h2><small>enemy_abyssal_gatekeeper</small>
+    <div class="pair"><a href="antes/10.png"><img loading="lazy" alt="Antes" src="antes/10.png"></a>
+    <a href="10.png"><img loading="lazy" alt="Depois" src="10.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n11" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n11">#11</a> · Chefe · Andar 90</header>
+    <h2>Void Herald</h2><small>enemy_void_herald</small>
+    <div class="pair"><a href="antes/11.png"><img loading="lazy" alt="Antes" src="antes/11.png"></a>
+    <a href="11.png"><img loading="lazy" alt="Depois" src="11.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n12" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n12">#12</a> · Chefe · Andar 100</header>
+    <h2>Draconic Elder</h2><small>enemy_draconic_elder</small>
+    <div class="pair"><a href="antes/12.png"><img loading="lazy" alt="Antes" src="antes/12.png"></a>
+    <a href="12.png"><img loading="lazy" alt="Depois" src="12.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n13" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n13">#13</a> · Chefe · Andar 101</header>
+    <h2>The Archivist of Silence</h2><small>boss_archivist_of_silence</small>
+    <div class="pair"><a href="antes/13.png"><img loading="lazy" alt="Antes" src="antes/13.png"></a>
+    <a href="13.png"><img loading="lazy" alt="Depois" src="13.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n14" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n14">#14</a> · Chefe · Andar 101</header>
+    <h2>Cindrathel, the Broken Remembrance</h2><small>boss_cindrathel</small>
+    <div class="pair"><a href="antes/14.png"><img loading="lazy" alt="Antes" src="antes/14.png"></a>
+    <a href="14.png"><img loading="lazy" alt="Depois" src="14.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n15" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n15">#15</a> · Chefe · Andar 101</header>
+    <h2>Ithryndor, the Buried Dawn</h2><small>boss_ithryndor</small>
+    <div class="pair"><a href="antes/15.png"><img loading="lazy" alt="Antes" src="antes/15.png"></a>
+    <a href="15.png"><img loading="lazy" alt="Depois" src="15.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n16" data-kind="Chefe" data-adjust="true">
+    <header><a href="#n16">#16</a> · Chefe · Andar 101</header>
+    <h2>Vel-Karaum, Warden of the Arch</h2><small>boss_vel_karaum</small>
+    <div class="pair"><a href="antes/16.png"><img loading="lazy" alt="Antes" src="antes/16.png"></a>
+    <a href="16.png"><img loading="lazy" alt="Depois" src="16.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n17" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n17">#17</a> · Minichefe · Andar 8</header>
+    <h2>Burrow Matron</h2><small>enemy_burrow_matron</small>
+    <div class="pair"><a href="antes/17.png"><img loading="lazy" alt="Antes" src="antes/17.png"></a>
+    <a href="17.png"><img loading="lazy" alt="Depois" src="17.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n18" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n18">#18</a> · Minichefe · Andar 8</header>
+    <h2>Old Scrounger King</h2><small>enemy_scrounger_king</small>
+    <div class="pair"><a href="antes/18.png"><img loading="lazy" alt="Antes" src="antes/18.png"></a>
+    <a href="18.png"><img loading="lazy" alt="Depois" src="18.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n19" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n19">#19</a> · Minichefe · Andar 20</header>
+    <h2>Packlord Ruvash</h2><small>enemy_packlord_ruvash</small>
+    <div class="pair"><a href="antes/19.png"><img loading="lazy" alt="Antes" src="antes/19.png"></a>
+    <a href="19.png"><img loading="lazy" alt="Depois" src="19.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n20" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n20">#20</a> · Minichefe · Andar 22</header>
+    <h2>Fungal Tyrant Sprout</h2><small>enemy_fungal_tyrant_sprout</small>
+    <div class="pair"><a href="antes/20.png"><img loading="lazy" alt="Antes" src="antes/20.png"></a>
+    <a href="20.png"><img loading="lazy" alt="Depois" src="20.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n21" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n21">#21</a> · Minichefe · Andar 36</header>
+    <h2>Glacier Maw</h2><small>enemy_glacier_maw</small>
+    <div class="pair"><a href="antes/21.png"><img loading="lazy" alt="Antes" src="antes/21.png"></a>
+    <a href="21.png"><img loading="lazy" alt="Depois" src="21.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n22" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n22">#22</a> · Minichefe · Andar 38</header>
+    <h2>Veilkin Witch</h2><small>enemy_veilkin_witch</small>
+    <div class="pair"><a href="antes/22.png"><img loading="lazy" alt="Antes" src="antes/22.png"></a>
+    <a href="22.png"><img loading="lazy" alt="Depois" src="22.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n23" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n23">#23</a> · Minichefe · Andar 50</header>
+    <h2>Ashwing Matriarch</h2><small>enemy_ashwing_matriarch</small>
+    <div class="pair"><a href="antes/23.png"><img loading="lazy" alt="Antes" src="antes/23.png"></a>
+    <a href="23.png"><img loading="lazy" alt="Depois" src="23.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n24" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n24">#24</a> · Minichefe · Andar 52</header>
+    <h2>Forge-Tyrant Vask</h2><small>enemy_forge_tyrant_vask</small>
+    <div class="pair"><a href="antes/24.png"><img loading="lazy" alt="Antes" src="antes/24.png"></a>
+    <a href="24.png"><img loading="lazy" alt="Depois" src="24.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n25" data-kind="Minichefe" data-adjust="true">
+    <header><a href="#n25">#25</a> · Minichefe · Andar 66</header>
+    <h2>Gnome Wargolem</h2><small>enemy_gnome_wargolem</small>
+    <div class="pair"><a href="antes/25.png"><img loading="lazy" alt="Antes" src="antes/25.png"></a>
+    <a href="25.png"><img loading="lazy" alt="Depois" src="25.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n26" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n26">#26</a> · Minichefe · Andar 68</header>
+    <h2>Lich Acolyte</h2><small>enemy_undead_lich_acolyte</small>
+    <div class="pair"><a href="antes/26.png"><img loading="lazy" alt="Antes" src="antes/26.png"></a>
+    <a href="26.png"><img loading="lazy" alt="Depois" src="26.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n27" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n27">#27</a> · Minichefe · Andar 80</header>
+    <h2>Orc Warlord</h2><small>enemy_orc_warlord</small>
+    <div class="pair"><a href="antes/27.png"><img loading="lazy" alt="Antes" src="antes/27.png"></a>
+    <a href="27.png"><img loading="lazy" alt="Depois" src="27.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n28" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n28">#28</a> · Minichefe · Andar 82</header>
+    <h2>Goblin Warchief</h2><small>enemy_goblin_warchief</small>
+    <div class="pair"><a href="antes/28.png"><img loading="lazy" alt="Antes" src="antes/28.png"></a>
+    <a href="28.png"><img loading="lazy" alt="Depois" src="28.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n29" data-kind="Minichefe" data-adjust="true">
+    <header><a href="#n29">#29</a> · Minichefe · Andar 94</header>
+    <h2>Herald's Hand</h2><small>enemy_heralds_hand</small>
+    <div class="pair"><a href="antes/29.png"><img loading="lazy" alt="Antes" src="antes/29.png"></a>
+    <a href="29.png"><img loading="lazy" alt="Depois" src="29.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n30" data-kind="Minichefe" data-adjust="false">
+    <header><a href="#n30">#30</a> · Minichefe · Andar 96</header>
+    <h2>Gravelborn Twins</h2><small>enemy_gravelborn_twins</small>
+    <div class="pair"><a href="antes/30.png"><img loading="lazy" alt="Antes" src="antes/30.png"></a>
+    <a href="30.png"><img loading="lazy" alt="Depois" src="30.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n31" data-kind="Regular" data-adjust="false">
+    <header><a href="#n31">#31</a> · Regular · Andar 1</header>
+    <h2>Blackroot Sprout</h2><small>enemy_blackroot_sprout</small>
+    <div class="pair"><a href="antes/31.png"><img loading="lazy" alt="Antes" src="antes/31.png"></a>
+    <a href="31.png"><img loading="lazy" alt="Depois" src="31.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n32" data-kind="Regular" data-adjust="false">
+    <header><a href="#n32">#32</a> · Regular · Andar 1</header>
+    <h2>Cave Bat</h2><small>enemy_cave_bat</small>
+    <div class="pair"><a href="antes/32.png"><img loading="lazy" alt="Antes" src="antes/32.png"></a>
+    <a href="32.png"><img loading="lazy" alt="Depois" src="32.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n33" data-kind="Regular" data-adjust="false">
+    <header><a href="#n33">#33</a> · Regular · Andar 1</header>
+    <h2>Cave Mite</h2><small>enemy_cave_mite</small>
+    <div class="pair"><a href="antes/33.png"><img loading="lazy" alt="Antes" src="antes/33.png"></a>
+    <a href="33.png"><img loading="lazy" alt="Depois" src="33.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n34" data-kind="Regular" data-adjust="false">
+    <header><a href="#n34">#34</a> · Regular · Andar 1</header>
+    <h2>Cracked Bone</h2><small>enemy_cracked_bone</small>
+    <div class="pair"><a href="antes/34.png"><img loading="lazy" alt="Antes" src="antes/34.png"></a>
+    <a href="34.png"><img loading="lazy" alt="Depois" src="34.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n35" data-kind="Regular" data-adjust="false">
+    <header><a href="#n35">#35</a> · Regular · Andar 1</header>
+    <h2>Glimmering Centipede</h2><small>enemy_glimmer_centipede</small>
+    <div class="pair"><a href="antes/35.png"><img loading="lazy" alt="Antes" src="antes/35.png"></a>
+    <a href="35.png"><img loading="lazy" alt="Depois" src="35.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n36" data-kind="Regular" data-adjust="false">
+    <header><a href="#n36">#36</a> · Regular · Andar 1</header>
+    <h2>Goblin Grashnaar Scavenger</h2><small>enemy_goblin_grashnaar_scavenger</small>
+    <div class="pair"><a href="antes/36.png"><img loading="lazy" alt="Antes" src="antes/36.png"></a>
+    <a href="36.png"><img loading="lazy" alt="Depois" src="36.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n37" data-kind="Regular" data-adjust="true">
+    <header><a href="#n37">#37</a> · Regular · Andar 1</header>
+    <h2>Kobold Scout</h2><small>enemy_kobold_scout</small>
+    <div class="pair"><a href="antes/37.png"><img loading="lazy" alt="Antes" src="antes/37.png"></a>
+    <a href="37.png"><img loading="lazy" alt="Depois" src="37.png"></a></div>
+    <footer>contraste</footer></article><article id="n38" data-kind="Regular" data-adjust="false">
+    <header><a href="#n38">#38</a> · Regular · Andar 1</header>
+    <h2>Mossling</h2><small>enemy_mossling</small>
+    <div class="pair"><a href="antes/38.png"><img loading="lazy" alt="Antes" src="antes/38.png"></a>
+    <a href="38.png"><img loading="lazy" alt="Depois" src="38.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n39" data-kind="Regular" data-adjust="false">
+    <header><a href="#n39">#39</a> · Regular · Andar 1</header>
+    <h2>Pale Grub</h2><small>enemy_pale_grub</small>
+    <div class="pair"><a href="antes/39.png"><img loading="lazy" alt="Antes" src="antes/39.png"></a>
+    <a href="39.png"><img loading="lazy" alt="Depois" src="39.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n40" data-kind="Regular" data-adjust="false">
+    <header><a href="#n40">#40</a> · Regular · Andar 1</header>
+    <h2>Roost Cave Bat</h2><small>enemy_roost_cave_bat</small>
+    <div class="pair"><a href="antes/40.png"><img loading="lazy" alt="Antes" src="antes/40.png"></a>
+    <a href="40.png"><img loading="lazy" alt="Depois" src="40.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n41" data-kind="Regular" data-adjust="false">
+    <header><a href="#n41">#41</a> · Regular · Andar 1</header>
+    <h2>Spore Crawler</h2><small>enemy_spore_crawler</small>
+    <div class="pair"><a href="antes/41.png"><img loading="lazy" alt="Antes" src="antes/41.png"></a>
+    <a href="41.png"><img loading="lazy" alt="Depois" src="41.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n42" data-kind="Regular" data-adjust="false">
+    <header><a href="#n42">#42</a> · Regular · Andar 1</header>
+    <h2>Stone Rat</h2><small>enemy_stone_rat</small>
+    <div class="pair"><a href="antes/42.png"><img loading="lazy" alt="Antes" src="antes/42.png"></a>
+    <a href="42.png"><img loading="lazy" alt="Depois" src="42.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n43" data-kind="Regular" data-adjust="true">
+    <header><a href="#n43">#43</a> · Regular · Andar 1</header>
+    <h2>Verdant Mite</h2><small>enemy_verdant_mite</small>
+    <div class="pair"><a href="antes/43.png"><img loading="lazy" alt="Antes" src="antes/43.png"></a>
+    <a href="43.png"><img loading="lazy" alt="Depois" src="43.png"></a></div>
+    <footer>contraste</footer></article><article id="n44" data-kind="Regular" data-adjust="false">
+    <header><a href="#n44">#44</a> · Regular · Andar 2</header>
+    <h2>Goblin Scrounger</h2><small>enemy_goblin_scrounger</small>
+    <div class="pair"><a href="antes/44.png"><img loading="lazy" alt="Antes" src="antes/44.png"></a>
+    <a href="44.png"><img loading="lazy" alt="Depois" src="44.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n45" data-kind="Regular" data-adjust="false">
+    <header><a href="#n45">#45</a> · Regular · Andar 2</header>
+    <h2>Kobold Sentry</h2><small>enemy_kobold_sentry</small>
+    <div class="pair"><a href="antes/45.png"><img loading="lazy" alt="Antes" src="antes/45.png"></a>
+    <a href="45.png"><img loading="lazy" alt="Depois" src="45.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n46" data-kind="Regular" data-adjust="false">
+    <header><a href="#n46">#46</a> · Regular · Andar 2</header>
+    <h2>Mushroom Puffball</h2><small>enemy_mushroom_puffball</small>
+    <div class="pair"><a href="antes/46.png"><img loading="lazy" alt="Antes" src="antes/46.png"></a>
+    <a href="46.png"><img loading="lazy" alt="Depois" src="46.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n47" data-kind="Regular" data-adjust="false">
+    <header><a href="#n47">#47</a> · Regular · Andar 2</header>
+    <h2>Stone Burrower</h2><small>enemy_stone_burrower</small>
+    <div class="pair"><a href="antes/47.png"><img loading="lazy" alt="Antes" src="antes/47.png"></a>
+    <a href="47.png"><img loading="lazy" alt="Depois" src="47.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n48" data-kind="Regular" data-adjust="false">
+    <header><a href="#n48">#48</a> · Regular · Andar 3</header>
+    <h2>Bandit Scavenger</h2><small>enemy_bandit_scavenger</small>
+    <div class="pair"><a href="antes/48.png"><img loading="lazy" alt="Antes" src="antes/48.png"></a>
+    <a href="48.png"><img loading="lazy" alt="Depois" src="48.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n49" data-kind="Regular" data-adjust="false">
+    <header><a href="#n49">#49</a> · Regular · Andar 3</header>
+    <h2>Rot Beetle</h2><small>enemy_rot_beetle</small>
+    <div class="pair"><a href="antes/49.png"><img loading="lazy" alt="Antes" src="antes/49.png"></a>
+    <a href="49.png"><img loading="lazy" alt="Depois" src="49.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n50" data-kind="Regular" data-adjust="false">
+    <header><a href="#n50">#50</a> · Regular · Andar 4</header>
+    <h2>Cracked Golem Shard</h2><small>enemy_cracked_golem_shard</small>
+    <div class="pair"><a href="antes/50.png"><img loading="lazy" alt="Antes" src="antes/50.png"></a>
+    <a href="50.png"><img loading="lazy" alt="Depois" src="50.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n51" data-kind="Regular" data-adjust="false">
+    <header><a href="#n51">#51</a> · Regular · Andar 4</header>
+    <h2>Grimfang Packleader</h2><small>enemy_grimfang_packleader</small>
+    <div class="pair"><a href="antes/51.png"><img loading="lazy" alt="Antes" src="antes/51.png"></a>
+    <a href="51.png"><img loading="lazy" alt="Depois" src="51.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n52" data-kind="Regular" data-adjust="false">
+    <header><a href="#n52">#52</a> · Regular · Andar 5</header>
+    <h2>Lake Lurker</h2><small>enemy_lake_lurker</small>
+    <div class="pair"><a href="antes/52.png"><img loading="lazy" alt="Antes" src="antes/52.png"></a>
+    <a href="52.png"><img loading="lazy" alt="Depois" src="52.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n53" data-kind="Regular" data-adjust="false">
+    <header><a href="#n53">#53</a> · Regular · Andar 11</header>
+    <h2>Burrowing Maggot</h2><small>enemy_burrowing_maggot</small>
+    <div class="pair"><a href="antes/53.png"><img loading="lazy" alt="Antes" src="antes/53.png"></a>
+    <a href="53.png"><img loading="lazy" alt="Depois" src="53.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n54" data-kind="Regular" data-adjust="false">
+    <header><a href="#n54">#54</a> · Regular · Andar 11</header>
+    <h2>Goblin Shaman</h2><small>enemy_goblin_shaman</small>
+    <div class="pair"><a href="antes/54.png"><img loading="lazy" alt="Antes" src="antes/54.png"></a>
+    <a href="54.png"><img loading="lazy" alt="Depois" src="54.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n55" data-kind="Regular" data-adjust="false">
+    <header><a href="#n55">#55</a> · Regular · Andar 11</header>
+    <h2>Goblin Shredder</h2><small>enemy_goblin_shredder</small>
+    <div class="pair"><a href="antes/55.png"><img loading="lazy" alt="Antes" src="antes/55.png"></a>
+    <a href="55.png"><img loading="lazy" alt="Depois" src="55.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n56" data-kind="Regular" data-adjust="false">
+    <header><a href="#n56">#56</a> · Regular · Andar 11</header>
+    <h2>Goblin Urudakh Trapper</h2><small>enemy_goblin_urudakh_trapper</small>
+    <div class="pair"><a href="antes/56.png"><img loading="lazy" alt="Antes" src="antes/56.png"></a>
+    <a href="56.png"><img loading="lazy" alt="Depois" src="56.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n57" data-kind="Regular" data-adjust="false">
+    <header><a href="#n57">#57</a> · Regular · Andar 11</header>
+    <h2>Hollow Stagling</h2><small>enemy_hollow_stagling</small>
+    <div class="pair"><a href="antes/57.png"><img loading="lazy" alt="Antes" src="antes/57.png"></a>
+    <a href="57.png"><img loading="lazy" alt="Depois" src="57.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n58" data-kind="Regular" data-adjust="false">
+    <header><a href="#n58">#58</a> · Regular · Andar 11</header>
+    <h2>Kobold Trapmaster</h2><small>enemy_kobold_trapmaster</small>
+    <div class="pair"><a href="antes/58.png"><img loading="lazy" alt="Antes" src="antes/58.png"></a>
+    <a href="58.png"><img loading="lazy" alt="Depois" src="58.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n59" data-kind="Regular" data-adjust="true">
+    <header><a href="#n59">#59</a> · Regular · Andar 11</header>
+    <h2>Mycobulwark</h2><small>enemy_mycobulwark</small>
+    <div class="pair"><a href="antes/59.png"><img loading="lazy" alt="Antes" src="antes/59.png"></a>
+    <a href="59.png"><img loading="lazy" alt="Depois" src="59.png"></a></div>
+    <footer>contraste</footer></article><article id="n60" data-kind="Regular" data-adjust="false">
+    <header><a href="#n60">#60</a> · Regular · Andar 11</header>
+    <h2>Nyx Moth</h2><small>enemy_nyx_moth</small>
+    <div class="pair"><a href="antes/60.png"><img loading="lazy" alt="Antes" src="antes/60.png"></a>
+    <a href="60.png"><img loading="lazy" alt="Depois" src="60.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n61" data-kind="Regular" data-adjust="false">
+    <header><a href="#n61">#61</a> · Regular · Andar 11</header>
+    <h2>Orc Nyx Stalker</h2><small>enemy_orc_nyx_stalker</small>
+    <div class="pair"><a href="antes/61.png"><img loading="lazy" alt="Antes" src="antes/61.png"></a>
+    <a href="61.png"><img loading="lazy" alt="Depois" src="61.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n62" data-kind="Regular" data-adjust="false">
+    <header><a href="#n62">#62</a> · Regular · Andar 11</header>
+    <h2>Rootsnare</h2><small>enemy_rootsnare</small>
+    <div class="pair"><a href="antes/62.png"><img loading="lazy" alt="Antes" src="antes/62.png"></a>
+    <a href="62.png"><img loading="lazy" alt="Depois" src="62.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n63" data-kind="Regular" data-adjust="false">
+    <header><a href="#n63">#63</a> · Regular · Andar 11</header>
+    <h2>Rotcap Cluster</h2><small>enemy_rotcap_cluster</small>
+    <div class="pair"><a href="antes/63.png"><img loading="lazy" alt="Antes" src="antes/63.png"></a>
+    <a href="63.png"><img loading="lazy" alt="Depois" src="63.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n64" data-kind="Regular" data-adjust="true">
+    <header><a href="#n64">#64</a> · Regular · Andar 11</header>
+    <h2>Spore Imp</h2><small>enemy_spore_imp</small>
+    <div class="pair"><a href="antes/64.png"><img loading="lazy" alt="Antes" src="antes/64.png"></a>
+    <a href="64.png"><img loading="lazy" alt="Depois" src="64.png"></a></div>
+    <footer>contraste</footer></article><article id="n65" data-kind="Regular" data-adjust="false">
+    <header><a href="#n65">#65</a> · Regular · Andar 11</header>
+    <h2>Thorn Archer</h2><small>enemy_thorn_archer</small>
+    <div class="pair"><a href="antes/65.png"><img loading="lazy" alt="Antes" src="antes/65.png"></a>
+    <a href="65.png"><img loading="lazy" alt="Depois" src="65.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n66" data-kind="Regular" data-adjust="false">
+    <header><a href="#n66">#66</a> · Regular · Andar 12</header>
+    <h2>Cave Leaper</h2><small>enemy_cave_leaper</small>
+    <div class="pair"><a href="antes/66.png"><img loading="lazy" alt="Antes" src="antes/66.png"></a>
+    <a href="66.png"><img loading="lazy" alt="Depois" src="66.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n67" data-kind="Regular" data-adjust="false">
+    <header><a href="#n67">#67</a> · Regular · Andar 12</header>
+    <h2>Orc Grunt</h2><small>enemy_orc_grunt</small>
+    <div class="pair"><a href="antes/67.png"><img loading="lazy" alt="Antes" src="antes/67.png"></a>
+    <a href="67.png"><img loading="lazy" alt="Depois" src="67.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n68" data-kind="Regular" data-adjust="false">
+    <header><a href="#n68">#68</a> · Regular · Andar 13</header>
+    <h2>Gravedelver Crossbowman</h2><small>enemy_gravedelver_crossbowman</small>
+    <div class="pair"><a href="antes/68.png"><img loading="lazy" alt="Antes" src="antes/68.png"></a>
+    <a href="68.png"><img loading="lazy" alt="Depois" src="68.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n69" data-kind="Regular" data-adjust="false">
+    <header><a href="#n69">#69</a> · Regular · Andar 13</header>
+    <h2>Orc War-Drummer</h2><small>enemy_orc_drummer</small>
+    <div class="pair"><a href="antes/69.png"><img loading="lazy" alt="Antes" src="antes/69.png"></a>
+    <a href="69.png"><img loading="lazy" alt="Depois" src="69.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n70" data-kind="Regular" data-adjust="false">
+    <header><a href="#n70">#70</a> · Regular · Andar 14</header>
+    <h2>Fungal Spreader</h2><small>enemy_fungal_spreader</small>
+    <div class="pair"><a href="antes/70.png"><img loading="lazy" alt="Antes" src="antes/70.png"></a>
+    <a href="70.png"><img loading="lazy" alt="Depois" src="70.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n71" data-kind="Regular" data-adjust="false">
+    <header><a href="#n71">#71</a> · Regular · Andar 14</header>
+    <h2>Mycelial Warden</h2><small>enemy_mycelial_warden</small>
+    <div class="pair"><a href="antes/71.png"><img loading="lazy" alt="Antes" src="antes/71.png"></a>
+    <a href="71.png"><img loading="lazy" alt="Depois" src="71.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n72" data-kind="Regular" data-adjust="false">
+    <header><a href="#n72">#72</a> · Regular · Andar 15</header>
+    <h2>Cave Stalker</h2><small>enemy_cave_stalker_cat</small>
+    <div class="pair"><a href="antes/72.png"><img loading="lazy" alt="Antes" src="antes/72.png"></a>
+    <a href="72.png"><img loading="lazy" alt="Depois" src="72.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n73" data-kind="Regular" data-adjust="false">
+    <header><a href="#n73">#73</a> · Regular · Andar 15</header>
+    <h2>Gloom Moth</h2><small>enemy_gloom_moth</small>
+    <div class="pair"><a href="antes/73.png"><img loading="lazy" alt="Antes" src="antes/73.png"></a>
+    <a href="73.png"><img loading="lazy" alt="Depois" src="73.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n74" data-kind="Regular" data-adjust="false">
+    <header><a href="#n74">#74</a> · Regular · Andar 17</header>
+    <h2>Spore Amalgam</h2><small>enemy_spore_amalgam</small>
+    <div class="pair"><a href="antes/74.png"><img loading="lazy" alt="Antes" src="antes/74.png"></a>
+    <a href="74.png"><img loading="lazy" alt="Depois" src="74.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n75" data-kind="Regular" data-adjust="false">
+    <header><a href="#n75">#75</a> · Regular · Andar 26</header>
+    <h2>Cold Cult Acolyte</h2><small>enemy_cold_cult_acolyte</small>
+    <div class="pair"><a href="antes/75.png"><img loading="lazy" alt="Antes" src="antes/75.png"></a>
+    <a href="75.png"><img loading="lazy" alt="Depois" src="75.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n76" data-kind="Regular" data-adjust="false">
+    <header><a href="#n76">#76</a> · Regular · Andar 26</header>
+    <h2>Crystal Leaper</h2><small>enemy_crystal_leaper</small>
+    <div class="pair"><a href="antes/76.png"><img loading="lazy" alt="Antes" src="antes/76.png"></a>
+    <a href="76.png"><img loading="lazy" alt="Depois" src="76.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n77" data-kind="Regular" data-adjust="false">
+    <header><a href="#n77">#77</a> · Regular · Andar 26</header>
+    <h2>Duergar Frostdelver</h2><small>enemy_duergar_frostdelver</small>
+    <div class="pair"><a href="antes/77.png"><img loading="lazy" alt="Antes" src="antes/77.png"></a>
+    <a href="77.png"><img loading="lazy" alt="Depois" src="77.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n78" data-kind="Regular" data-adjust="false">
+    <header><a href="#n78">#78</a> · Regular · Andar 26</header>
+    <h2>Duergar Shieldbreaker</h2><small>enemy_duergar_shieldbreaker</small>
+    <div class="pair"><a href="antes/78.png"><img loading="lazy" alt="Antes" src="antes/78.png"></a>
+    <a href="78.png"><img loading="lazy" alt="Depois" src="78.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n79" data-kind="Regular" data-adjust="false">
+    <header><a href="#n79">#79</a> · Regular · Andar 26</header>
+    <h2>Frost Gnawer</h2><small>enemy_frost_gnawer</small>
+    <div class="pair"><a href="antes/79.png"><img loading="lazy" alt="Antes" src="antes/79.png"></a>
+    <a href="79.png"><img loading="lazy" alt="Depois" src="79.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n80" data-kind="Regular" data-adjust="false">
+    <header><a href="#n80">#80</a> · Regular · Andar 26</header>
+    <h2>Frost Wailer</h2><small>enemy_frost_wailer</small>
+    <div class="pair"><a href="antes/80.png"><img loading="lazy" alt="Antes" src="antes/80.png"></a>
+    <a href="80.png"><img loading="lazy" alt="Depois" src="80.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n81" data-kind="Regular" data-adjust="false">
+    <header><a href="#n81">#81</a> · Regular · Andar 26</header>
+    <h2>Frost Wisp</h2><small>enemy_frost_wisp</small>
+    <div class="pair"><a href="antes/81.png"><img loading="lazy" alt="Antes" src="antes/81.png"></a>
+    <a href="81.png"><img loading="lazy" alt="Depois" src="81.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n82" data-kind="Regular" data-adjust="false">
+    <header><a href="#n82">#82</a> · Regular · Andar 26</header>
+    <h2>Frostshard Wisp</h2><small>enemy_frostshard_wisp</small>
+    <div class="pair"><a href="antes/82.png"><img loading="lazy" alt="Antes" src="antes/82.png"></a>
+    <a href="82.png"><img loading="lazy" alt="Depois" src="82.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n83" data-kind="Regular" data-adjust="false">
+    <header><a href="#n83">#83</a> · Regular · Andar 26</header>
+    <h2>Glacier Tick</h2><small>enemy_glacier_tick</small>
+    <div class="pair"><a href="antes/83.png"><img loading="lazy" alt="Antes" src="antes/83.png"></a>
+    <a href="83.png"><img loading="lazy" alt="Depois" src="83.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n84" data-kind="Regular" data-adjust="false">
+    <header><a href="#n84">#84</a> · Regular · Andar 26</header>
+    <h2>Glassbone</h2><small>enemy_glassbone</small>
+    <div class="pair"><a href="antes/84.png"><img loading="lazy" alt="Antes" src="antes/84.png"></a>
+    <a href="84.png"><img loading="lazy" alt="Depois" src="84.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n85" data-kind="Regular" data-adjust="false">
+    <header><a href="#n85">#85</a> · Regular · Andar 26</header>
+    <h2>Icebound Sentinel</h2><small>enemy_icebound_sentinel</small>
+    <div class="pair"><a href="antes/85.png"><img loading="lazy" alt="Antes" src="antes/85.png"></a>
+    <a href="85.png"><img loading="lazy" alt="Depois" src="85.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n86" data-kind="Regular" data-adjust="false">
+    <header><a href="#n86">#86</a> · Regular · Andar 26</header>
+    <h2>Undead Shambler</h2><small>enemy_undead_shambler</small>
+    <div class="pair"><a href="antes/86.png"><img loading="lazy" alt="Antes" src="antes/86.png"></a>
+    <a href="86.png"><img loading="lazy" alt="Depois" src="86.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n87" data-kind="Regular" data-adjust="false">
+    <header><a href="#n87">#87</a> · Regular · Andar 26</header>
+    <h2>Veilkin Skirmisher</h2><small>enemy_veilkin_skirmisher</small>
+    <div class="pair"><a href="antes/87.png"><img loading="lazy" alt="Antes" src="antes/87.png"></a>
+    <a href="87.png"><img loading="lazy" alt="Depois" src="87.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n88" data-kind="Regular" data-adjust="true">
+    <header><a href="#n88">#88</a> · Regular · Andar 27</header>
+    <h2>Mirrorfin Shoal</h2><small>enemy_mirrorfin_shoal</small>
+    <div class="pair"><a href="antes/88.png"><img loading="lazy" alt="Antes" src="antes/88.png"></a>
+    <a href="88.png"><img loading="lazy" alt="Depois" src="88.png"></a></div>
+    <footer>contraste</footer></article><article id="n89" data-kind="Regular" data-adjust="false">
+    <header><a href="#n89">#89</a> · Regular · Andar 27</header>
+    <h2>Orc Berserker</h2><small>enemy_orc_berserker</small>
+    <div class="pair"><a href="antes/89.png"><img loading="lazy" alt="Antes" src="antes/89.png"></a>
+    <a href="89.png"><img loading="lazy" alt="Depois" src="89.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n90" data-kind="Regular" data-adjust="false">
+    <header><a href="#n90">#90</a> · Regular · Andar 28</header>
+    <h2>Crystal Hound</h2><small>enemy_crystal_hound</small>
+    <div class="pair"><a href="antes/90.png"><img loading="lazy" alt="Antes" src="antes/90.png"></a>
+    <a href="90.png"><img loading="lazy" alt="Depois" src="90.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n91" data-kind="Regular" data-adjust="false">
+    <header><a href="#n91">#91</a> · Regular · Andar 28</header>
+    <h2>Gravedelver Warder</h2><small>enemy_gravedelver_warder</small>
+    <div class="pair"><a href="antes/91.png"><img loading="lazy" alt="Antes" src="antes/91.png"></a>
+    <a href="91.png"><img loading="lazy" alt="Depois" src="91.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n92" data-kind="Regular" data-adjust="false">
+    <header><a href="#n92">#92</a> · Regular · Andar 29</header>
+    <h2>Cultist Zealot</h2><small>enemy_cultist_zealot</small>
+    <div class="pair"><a href="antes/92.png"><img loading="lazy" alt="Antes" src="antes/92.png"></a>
+    <a href="92.png"><img loading="lazy" alt="Depois" src="92.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n93" data-kind="Regular" data-adjust="false">
+    <header><a href="#n93">#93</a> · Regular · Andar 29</header>
+    <h2>Veilkin Iceblade</h2><small>enemy_veilkin_iceblade</small>
+    <div class="pair"><a href="antes/93.png"><img loading="lazy" alt="Antes" src="antes/93.png"></a>
+    <a href="93.png"><img loading="lazy" alt="Depois" src="93.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n94" data-kind="Regular" data-adjust="false">
+    <header><a href="#n94">#94</a> · Regular · Andar 30</header>
+    <h2>Cold Cult Preacher</h2><small>enemy_coldcult_preacher</small>
+    <div class="pair"><a href="antes/94.png"><img loading="lazy" alt="Antes" src="antes/94.png"></a>
+    <a href="94.png"><img loading="lazy" alt="Depois" src="94.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n95" data-kind="Regular" data-adjust="false">
+    <header><a href="#n95">#95</a> · Regular · Andar 30</header>
+    <h2>Rime Stalker</h2><small>enemy_rime_stalker</small>
+    <div class="pair"><a href="antes/95.png"><img loading="lazy" alt="Antes" src="antes/95.png"></a>
+    <a href="95.png"><img loading="lazy" alt="Depois" src="95.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n96" data-kind="Regular" data-adjust="false">
+    <header><a href="#n96">#96</a> · Regular · Andar 32</header>
+    <h2>Frostbound Revenant</h2><small>enemy_frostbound_revenant</small>
+    <div class="pair"><a href="antes/96.png"><img loading="lazy" alt="Antes" src="antes/96.png"></a>
+    <a href="96.png"><img loading="lazy" alt="Depois" src="96.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n97" data-kind="Regular" data-adjust="false">
+    <header><a href="#n97">#97</a> · Regular · Andar 41</header>
+    <h2>Ash Crawler</h2><small>enemy_ash_crawler</small>
+    <div class="pair"><a href="antes/97.png"><img loading="lazy" alt="Antes" src="antes/97.png"></a>
+    <a href="97.png"><img loading="lazy" alt="Depois" src="97.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n98" data-kind="Regular" data-adjust="false">
+    <header><a href="#n98">#98</a> · Regular · Andar 41</header>
+    <h2>Cinder Spitter</h2><small>enemy_cinder_spitter</small>
+    <div class="pair"><a href="antes/98.png"><img loading="lazy" alt="Antes" src="antes/98.png"></a>
+    <a href="98.png"><img loading="lazy" alt="Depois" src="98.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n99" data-kind="Regular" data-adjust="false">
+    <header><a href="#n99">#99</a> · Regular · Andar 41</header>
+    <h2>Minor Earth Elemental</h2><small>enemy_earth_elemental_minor</small>
+    <div class="pair"><a href="antes/99.png"><img loading="lazy" alt="Antes" src="antes/99.png"></a>
+    <a href="99.png"><img loading="lazy" alt="Depois" src="99.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n100" data-kind="Regular" data-adjust="false">
+    <header><a href="#n100">#100</a> · Regular · Andar 41</header>
+    <h2>Ember Hound</h2><small>enemy_ember_hound</small>
+    <div class="pair"><a href="antes/100.png"><img loading="lazy" alt="Antes" src="antes/100.png"></a>
+    <a href="100.png"><img loading="lazy" alt="Depois" src="100.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n101" data-kind="Regular" data-adjust="false">
+    <header><a href="#n101">#101</a> · Regular · Andar 41</header>
+    <h2>Ember Tick</h2><small>enemy_ember_tick</small>
+    <div class="pair"><a href="antes/101.png"><img loading="lazy" alt="Antes" src="antes/101.png"></a>
+    <a href="101.png"><img loading="lazy" alt="Depois" src="101.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n102" data-kind="Regular" data-adjust="false">
+    <header><a href="#n102">#102</a> · Regular · Andar 41</header>
+    <h2>Furnace Warden</h2><small>enemy_furnace_warden</small>
+    <div class="pair"><a href="antes/102.png"><img loading="lazy" alt="Antes" src="antes/102.png"></a>
+    <a href="102.png"><img loading="lazy" alt="Depois" src="102.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n103" data-kind="Regular" data-adjust="true">
+    <header><a href="#n103">#103</a> · Regular · Andar 41</header>
+    <h2>Lava Bulwark</h2><small>enemy_lava_bulwark</small>
+    <div class="pair"><a href="antes/103.png"><img loading="lazy" alt="Antes" src="antes/103.png"></a>
+    <a href="103.png"><img loading="lazy" alt="Depois" src="103.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n104" data-kind="Regular" data-adjust="false">
+    <header><a href="#n104">#104</a> · Regular · Andar 41</header>
+    <h2>Magma Slug</h2><small>enemy_magma_slug</small>
+    <div class="pair"><a href="antes/104.png"><img loading="lazy" alt="Antes" src="antes/104.png"></a>
+    <a href="104.png"><img loading="lazy" alt="Depois" src="104.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n105" data-kind="Regular" data-adjust="false">
+    <header><a href="#n105">#105</a> · Regular · Andar 41</header>
+    <h2>Orc Kaand Ashcaller</h2><small>enemy_orc_kaand_ashcaller</small>
+    <div class="pair"><a href="antes/105.png"><img loading="lazy" alt="Antes" src="antes/105.png"></a>
+    <a href="105.png"><img loading="lazy" alt="Depois" src="105.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n106" data-kind="Regular" data-adjust="false">
+    <header><a href="#n106">#106</a> · Regular · Andar 41</header>
+    <h2>Orc Kaand Berserker</h2><small>enemy_orc_kaand_berserker</small>
+    <div class="pair"><a href="antes/106.png"><img loading="lazy" alt="Antes" src="antes/106.png"></a>
+    <a href="106.png"><img loading="lazy" alt="Depois" src="106.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n107" data-kind="Regular" data-adjust="false">
+    <header><a href="#n107">#107</a> · Regular · Andar 41</header>
+    <h2>Scorched Cultist</h2><small>enemy_scorched_cultist</small>
+    <div class="pair"><a href="antes/107.png"><img loading="lazy" alt="Antes" src="antes/107.png"></a>
+    <a href="107.png"><img loading="lazy" alt="Depois" src="107.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n108" data-kind="Regular" data-adjust="false">
+    <header><a href="#n108">#108</a> · Regular · Andar 42</header>
+    <h2>Cave Burrower Elite</h2><small>enemy_cave_burrower_elite</small>
+    <div class="pair"><a href="antes/108.png"><img loading="lazy" alt="Antes" src="antes/108.png"></a>
+    <a href="108.png"><img loading="lazy" alt="Depois" src="108.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n109" data-kind="Regular" data-adjust="false">
+    <header><a href="#n109">#109</a> · Regular · Andar 43</header>
+    <h2>Ember Scorpion</h2><small>enemy_ember_scorpion</small>
+    <div class="pair"><a href="antes/109.png"><img loading="lazy" alt="Antes" src="antes/109.png"></a>
+    <a href="109.png"><img loading="lazy" alt="Depois" src="109.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n110" data-kind="Regular" data-adjust="false">
+    <header><a href="#n110">#110</a> · Regular · Andar 44</header>
+    <h2>Cinder Shade</h2><small>enemy_cinder_shade</small>
+    <div class="pair"><a href="antes/110.png"><img loading="lazy" alt="Antes" src="antes/110.png"></a>
+    <a href="110.png"><img loading="lazy" alt="Depois" src="110.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n111" data-kind="Regular" data-adjust="false">
+    <header><a href="#n111">#111</a> · Regular · Andar 44</header>
+    <h2>Emberroot Horror</h2><small>enemy_emberroot_horror</small>
+    <div class="pair"><a href="antes/111.png"><img loading="lazy" alt="Antes" src="antes/111.png"></a>
+    <a href="111.png"><img loading="lazy" alt="Depois" src="111.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n112" data-kind="Regular" data-adjust="false">
+    <header><a href="#n112">#112</a> · Regular · Andar 45</header>
+    <h2>Sulfur Wyrmling</h2><small>enemy_sulfur_wyrmling</small>
+    <div class="pair"><a href="antes/112.png"><img loading="lazy" alt="Antes" src="antes/112.png"></a>
+    <a href="112.png"><img loading="lazy" alt="Depois" src="112.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n113" data-kind="Regular" data-adjust="false">
+    <header><a href="#n113">#113</a> · Regular · Andar 45</header>
+    <h2>Veilkin Pyromancer</h2><small>enemy_veilkin_pyromancer</small>
+    <div class="pair"><a href="antes/113.png"><img loading="lazy" alt="Antes" src="antes/113.png"></a>
+    <a href="113.png"><img loading="lazy" alt="Depois" src="113.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n114" data-kind="Regular" data-adjust="false">
+    <header><a href="#n114">#114</a> · Regular · Andar 46</header>
+    <h2>Corrupted Vine Horror</h2><small>enemy_corrupted_vine_horror</small>
+    <div class="pair"><a href="antes/114.png"><img loading="lazy" alt="Antes" src="antes/114.png"></a>
+    <a href="114.png"><img loading="lazy" alt="Depois" src="114.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n115" data-kind="Regular" data-adjust="false">
+    <header><a href="#n115">#115</a> · Regular · Andar 46</header>
+    <h2>Veilkin Pyrecaller</h2><small>enemy_veilkin_pyrecaller</small>
+    <div class="pair"><a href="antes/115.png"><img loading="lazy" alt="Antes" src="antes/115.png"></a>
+    <a href="115.png"><img loading="lazy" alt="Depois" src="115.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n116" data-kind="Regular" data-adjust="true">
+    <header><a href="#n116">#116</a> · Regular · Andar 47</header>
+    <h2>Abyssal Hound</h2><small>enemy_abyssal_hound</small>
+    <div class="pair"><a href="antes/116.png"><img loading="lazy" alt="Antes" src="antes/116.png"></a>
+    <a href="116.png"><img loading="lazy" alt="Depois" src="116.png"></a></div>
+    <footer>luz nas sombras</footer></article><article id="n117" data-kind="Regular" data-adjust="false">
+    <header><a href="#n117">#117</a> · Regular · Andar 48</header>
+    <h2>Steam Golem Prototype</h2><small>enemy_steam_golem_proto</small>
+    <div class="pair"><a href="antes/117.png"><img loading="lazy" alt="Antes" src="antes/117.png"></a>
+    <a href="117.png"><img loading="lazy" alt="Depois" src="117.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n118" data-kind="Regular" data-adjust="false">
+    <header><a href="#n118">#118</a> · Regular · Andar 56</header>
+    <h2>Chromatic Hoardling</h2><small>enemy_chromatic_hoardling</small>
+    <div class="pair"><a href="antes/118.png"><img loading="lazy" alt="Antes" src="antes/118.png"></a>
+    <a href="118.png"><img loading="lazy" alt="Depois" src="118.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n119" data-kind="Regular" data-adjust="false">
+    <header><a href="#n119">#119</a> · Regular · Andar 56</header>
+    <h2>Clockwork Guard</h2><small>enemy_clockwork_guard</small>
+    <div class="pair"><a href="antes/119.png"><img loading="lazy" alt="Antes" src="antes/119.png"></a>
+    <a href="119.png"><img loading="lazy" alt="Depois" src="119.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n120" data-kind="Regular" data-adjust="false">
+    <header><a href="#n120">#120</a> · Regular · Andar 56</header>
+    <h2>Gnome Gem Madcap</h2><small>enemy_gnome_gem_madcap</small>
+    <div class="pair"><a href="antes/120.png"><img loading="lazy" alt="Antes" src="antes/120.png"></a>
+    <a href="120.png"><img loading="lazy" alt="Depois" src="120.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n121" data-kind="Regular" data-adjust="false">
+    <header><a href="#n121">#121</a> · Regular · Andar 56</header>
+    <h2>Gnome Tinkerer</h2><small>enemy_gnome_tinkerer</small>
+    <div class="pair"><a href="antes/121.png"><img loading="lazy" alt="Antes" src="antes/121.png"></a>
+    <a href="121.png"><img loading="lazy" alt="Depois" src="121.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n122" data-kind="Regular" data-adjust="false">
+    <header><a href="#n122">#122</a> · Regular · Andar 56</header>
+    <h2>Gnomorin Rune Tinker</h2><small>enemy_gnomorin_rune_tinker</small>
+    <div class="pair"><a href="antes/122.png"><img loading="lazy" alt="Antes" src="antes/122.png"></a>
+    <a href="122.png"><img loading="lazy" alt="Depois" src="122.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n123" data-kind="Regular" data-adjust="false">
+    <header><a href="#n123">#123</a> · Regular · Andar 56</header>
+    <h2>Hoardmaw</h2><small>enemy_hoardmaw</small>
+    <div class="pair"><a href="antes/123.png"><img loading="lazy" alt="Antes" src="antes/123.png"></a>
+    <a href="123.png"><img loading="lazy" alt="Depois" src="123.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n124" data-kind="Regular" data-adjust="false">
+    <header><a href="#n124">#124</a> · Regular · Andar 56</header>
+    <h2>Mirror Adept</h2><small>enemy_mirror_adept</small>
+    <div class="pair"><a href="antes/124.png"><img loading="lazy" alt="Antes" src="antes/124.png"></a>
+    <a href="124.png"><img loading="lazy" alt="Depois" src="124.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n125" data-kind="Regular" data-adjust="false">
+    <header><a href="#n125">#125</a> · Regular · Andar 56</header>
+    <h2>Ninrorin Phantom</h2><small>enemy_ninrorin_phantom</small>
+    <div class="pair"><a href="antes/125.png"><img loading="lazy" alt="Antes" src="antes/125.png"></a>
+    <a href="125.png"><img loading="lazy" alt="Depois" src="125.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n126" data-kind="Regular" data-adjust="false">
+    <header><a href="#n126">#126</a> · Regular · Andar 56</header>
+    <h2>Oathless Shade</h2><small>enemy_oathless_shade</small>
+    <div class="pair"><a href="antes/126.png"><img loading="lazy" alt="Antes" src="antes/126.png"></a>
+    <a href="126.png"><img loading="lazy" alt="Depois" src="126.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n127" data-kind="Regular" data-adjust="true">
+    <header><a href="#n127">#127</a> · Regular · Andar 56</header>
+    <h2>Puzzle Golem</h2><small>enemy_puzzle_golem</small>
+    <div class="pair"><a href="antes/127.png"><img loading="lazy" alt="Antes" src="antes/127.png"></a>
+    <a href="127.png"><img loading="lazy" alt="Depois" src="127.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n128" data-kind="Regular" data-adjust="false">
+    <header><a href="#n128">#128</a> · Regular · Andar 56</header>
+    <h2>Rune Sentry Mk.II</h2><small>enemy_rune_sentry_mk2</small>
+    <div class="pair"><a href="antes/128.png"><img loading="lazy" alt="Antes" src="antes/128.png"></a>
+    <a href="128.png"><img loading="lazy" alt="Depois" src="128.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n129" data-kind="Regular" data-adjust="false">
+    <header><a href="#n129">#129</a> · Regular · Andar 56</header>
+    <h2>Rune Shard</h2><small>enemy_rune_shard</small>
+    <div class="pair"><a href="antes/129.png"><img loading="lazy" alt="Antes" src="antes/129.png"></a>
+    <a href="129.png"><img loading="lazy" alt="Depois" src="129.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n130" data-kind="Regular" data-adjust="false">
+    <header><a href="#n130">#130</a> · Regular · Andar 56</header>
+    <h2>Sealed Knight</h2><small>enemy_sealed_knight</small>
+    <div class="pair"><a href="antes/130.png"><img loading="lazy" alt="Antes" src="antes/130.png"></a>
+    <a href="130.png"><img loading="lazy" alt="Depois" src="130.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n131" data-kind="Regular" data-adjust="false">
+    <header><a href="#n131">#131</a> · Regular · Andar 57</header>
+    <h2>Construct Sentry</h2><small>enemy_construct_sentry</small>
+    <div class="pair"><a href="antes/131.png"><img loading="lazy" alt="Antes" src="antes/131.png"></a>
+    <a href="131.png"><img loading="lazy" alt="Depois" src="131.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n132" data-kind="Regular" data-adjust="false">
+    <header><a href="#n132">#132</a> · Regular · Andar 57</header>
+    <h2>Ninrorin Echo Warrior</h2><small>enemy_ninrorin_echo_warrior</small>
+    <div class="pair"><a href="antes/132.png"><img loading="lazy" alt="Antes" src="antes/132.png"></a>
+    <a href="132.png"><img loading="lazy" alt="Depois" src="132.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n133" data-kind="Regular" data-adjust="false">
+    <header><a href="#n133">#133</a> · Regular · Andar 58</header>
+    <h2>Mirror Golem</h2><small>enemy_mirror_golem</small>
+    <div class="pair"><a href="antes/133.png"><img loading="lazy" alt="Antes" src="antes/133.png"></a>
+    <a href="133.png"><img loading="lazy" alt="Depois" src="133.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n134" data-kind="Regular" data-adjust="false">
+    <header><a href="#n134">#134</a> · Regular · Andar 58</header>
+    <h2>Night Haunt</h2><small>enemy_night_haunt</small>
+    <div class="pair"><a href="antes/134.png"><img loading="lazy" alt="Antes" src="antes/134.png"></a>
+    <a href="134.png"><img loading="lazy" alt="Depois" src="134.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n135" data-kind="Regular" data-adjust="false">
+    <header><a href="#n135">#135</a> · Regular · Andar 60</header>
+    <h2>Gravedelver Runepriest</h2><small>enemy_gravedelver_runepriest</small>
+    <div class="pair"><a href="antes/135.png"><img loading="lazy" alt="Antes" src="antes/135.png"></a>
+    <a href="135.png"><img loading="lazy" alt="Depois" src="135.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n136" data-kind="Regular" data-adjust="false">
+    <header><a href="#n136">#136</a> · Regular · Andar 60</header>
+    <h2>Ruin Warden</h2><small>enemy_ruin_warden</small>
+    <div class="pair"><a href="antes/136.png"><img loading="lazy" alt="Antes" src="antes/136.png"></a>
+    <a href="136.png"><img loading="lazy" alt="Depois" src="136.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n137" data-kind="Regular" data-adjust="false">
+    <header><a href="#n137">#137</a> · Regular · Andar 62</header>
+    <h2>Corrupted Orc Champion</h2><small>enemy_corrupted_orc_champion</small>
+    <div class="pair"><a href="antes/137.png"><img loading="lazy" alt="Antes" src="antes/137.png"></a>
+    <a href="137.png"><img loading="lazy" alt="Depois" src="137.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n138" data-kind="Regular" data-adjust="false">
+    <header><a href="#n138">#138</a> · Regular · Andar 62</header>
+    <h2>Runic Warbeast</h2><small>enemy_runic_warbeast</small>
+    <div class="pair"><a href="antes/138.png"><img loading="lazy" alt="Antes" src="antes/138.png"></a>
+    <a href="138.png"><img loading="lazy" alt="Depois" src="138.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n139" data-kind="Regular" data-adjust="true">
+    <header><a href="#n139">#139</a> · Regular · Andar 71</header>
+    <h2>Abyssal Riftstalker</h2><small>enemy_abyssal_riftstalker</small>
+    <div class="pair"><a href="antes/139.png"><img loading="lazy" alt="Antes" src="antes/139.png"></a>
+    <a href="139.png"><img loading="lazy" alt="Depois" src="139.png"></a></div>
+    <footer>luz nas sombras</footer></article><article id="n140" data-kind="Regular" data-adjust="false">
+    <header><a href="#n140">#140</a> · Regular · Andar 71</header>
+    <h2>Abyssal Void Reaver</h2><small>enemy_abyssal_void_reaver</small>
+    <div class="pair"><a href="antes/140.png"><img loading="lazy" alt="Antes" src="antes/140.png"></a>
+    <a href="140.png"><img loading="lazy" alt="Depois" src="140.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n141" data-kind="Regular" data-adjust="false">
+    <header><a href="#n141">#141</a> · Regular · Andar 71</header>
+    <h2>Blackstone Thrall</h2><small>enemy_blackstone_thrall</small>
+    <div class="pair"><a href="antes/141.png"><img loading="lazy" alt="Antes" src="antes/141.png"></a>
+    <a href="141.png"><img loading="lazy" alt="Depois" src="141.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n142" data-kind="Regular" data-adjust="false">
+    <header><a href="#n142">#142</a> · Regular · Andar 71</header>
+    <h2>Draconic Wyrmling</h2><small>enemy_draconic_wyrmling</small>
+    <div class="pair"><a href="antes/142.png"><img loading="lazy" alt="Antes" src="antes/142.png"></a>
+    <a href="142.png"><img loading="lazy" alt="Depois" src="142.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n143" data-kind="Regular" data-adjust="false">
+    <header><a href="#n143">#143</a> · Regular · Andar 71</header>
+    <h2>Drow Arcane Adept</h2><small>enemy_drow_arcane_adept</small>
+    <div class="pair"><a href="antes/143.png"><img loading="lazy" alt="Antes" src="antes/143.png"></a>
+    <a href="143.png"><img loading="lazy" alt="Depois" src="143.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n144" data-kind="Regular" data-adjust="false">
+    <header><a href="#n144">#144</a> · Regular · Andar 71</header>
+    <h2>Drow Shadow Warden</h2><small>enemy_drow_shadow_warden</small>
+    <div class="pair"><a href="antes/144.png"><img loading="lazy" alt="Antes" src="antes/144.png"></a>
+    <a href="144.png"><img loading="lazy" alt="Depois" src="144.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n145" data-kind="Regular" data-adjust="false">
+    <header><a href="#n145">#145</a> · Regular · Andar 71</header>
+    <h2>Drow Shadowblade</h2><small>enemy_drow_shadowblade</small>
+    <div class="pair"><a href="antes/145.png"><img loading="lazy" alt="Antes" src="antes/145.png"></a>
+    <a href="145.png"><img loading="lazy" alt="Depois" src="145.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n146" data-kind="Regular" data-adjust="false">
+    <header><a href="#n146">#146</a> · Regular · Andar 71</header>
+    <h2>Ninrorin Echo Shade</h2><small>enemy_ninrorin_echo_shade</small>
+    <div class="pair"><a href="antes/146.png"><img loading="lazy" alt="Antes" src="antes/146.png"></a>
+    <a href="146.png"><img loading="lazy" alt="Depois" src="146.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n147" data-kind="Regular" data-adjust="false">
+    <header><a href="#n147">#147</a> · Regular · Andar 71</header>
+    <h2>Ninrorin Phasewalker</h2><small>enemy_ninrorin_phasewalker</small>
+    <div class="pair"><a href="antes/147.png"><img loading="lazy" alt="Antes" src="antes/147.png"></a>
+    <a href="147.png"><img loading="lazy" alt="Depois" src="147.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n148" data-kind="Regular" data-adjust="false">
+    <header><a href="#n148">#148</a> · Regular · Andar 71</header>
+    <h2>Shadow Sentinel</h2><small>enemy_shadow_sentinel</small>
+    <div class="pair"><a href="antes/148.png"><img loading="lazy" alt="Antes" src="antes/148.png"></a>
+    <a href="148.png"><img loading="lazy" alt="Depois" src="148.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n149" data-kind="Regular" data-adjust="false">
+    <header><a href="#n149">#149</a> · Regular · Andar 71</header>
+    <h2>Void Brood Larva</h2><small>enemy_void_brood_larva</small>
+    <div class="pair"><a href="antes/149.png"><img loading="lazy" alt="Antes" src="antes/149.png"></a>
+    <a href="149.png"><img loading="lazy" alt="Depois" src="149.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n150" data-kind="Regular" data-adjust="false">
+    <header><a href="#n150">#150</a> · Regular · Andar 71</header>
+    <h2>Void Spitter</h2><small>enemy_void_spitter</small>
+    <div class="pair"><a href="antes/150.png"><img loading="lazy" alt="Antes" src="antes/150.png"></a>
+    <a href="150.png"><img loading="lazy" alt="Depois" src="150.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n151" data-kind="Regular" data-adjust="false">
+    <header><a href="#n151">#151</a> · Regular · Andar 71</header>
+    <h2>Void Tick</h2><small>enemy_void_tick</small>
+    <div class="pair"><a href="antes/151.png"><img loading="lazy" alt="Antes" src="antes/151.png"></a>
+    <a href="151.png"><img loading="lazy" alt="Depois" src="151.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n152" data-kind="Regular" data-adjust="false">
+    <header><a href="#n152">#152</a> · Regular · Andar 72</header>
+    <h2>Abyssal Lurker</h2><small>enemy_abyssal_lurker</small>
+    <div class="pair"><a href="antes/152.png"><img loading="lazy" alt="Antes" src="antes/152.png"></a>
+    <a href="152.png"><img loading="lazy" alt="Depois" src="152.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n153" data-kind="Regular" data-adjust="false">
+    <header><a href="#n153">#153</a> · Regular · Andar 72</header>
+    <h2>Mindbound Thrall</h2><small>enemy_mindbound_thrall</small>
+    <div class="pair"><a href="antes/153.png"><img loading="lazy" alt="Antes" src="antes/153.png"></a>
+    <a href="153.png"><img loading="lazy" alt="Depois" src="153.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n154" data-kind="Regular" data-adjust="false">
+    <header><a href="#n154">#154</a> · Regular · Andar 73</header>
+    <h2>Deep Angler</h2><small>enemy_deep_angler</small>
+    <div class="pair"><a href="antes/154.png"><img loading="lazy" alt="Antes" src="antes/154.png"></a>
+    <a href="154.png"><img loading="lazy" alt="Depois" src="154.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n155" data-kind="Regular" data-adjust="false">
+    <header><a href="#n155">#155</a> · Regular · Andar 73</header>
+    <h2>Gloomspine Lurker</h2><small>enemy_gloomspine_lurker</small>
+    <div class="pair"><a href="antes/155.png"><img loading="lazy" alt="Antes" src="antes/155.png"></a>
+    <a href="155.png"><img loading="lazy" alt="Depois" src="155.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n156" data-kind="Regular" data-adjust="true">
+    <header><a href="#n156">#156</a> · Regular · Andar 74</header>
+    <h2>Greater Earth Elemental</h2><small>enemy_earth_elemental_greater</small>
+    <div class="pair"><a href="antes/156.png"><img loading="lazy" alt="Antes" src="antes/156.png"></a>
+    <a href="156.png"><img loading="lazy" alt="Depois" src="156.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n157" data-kind="Regular" data-adjust="false">
+    <header><a href="#n157">#157</a> · Regular · Andar 74</header>
+    <h2>Veilkin Void-Assassin</h2><small>enemy_veilkin_voidassassin</small>
+    <div class="pair"><a href="antes/157.png"><img loading="lazy" alt="Antes" src="antes/157.png"></a>
+    <a href="157.png"><img loading="lazy" alt="Depois" src="157.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n158" data-kind="Regular" data-adjust="true">
+    <header><a href="#n158">#158</a> · Regular · Andar 75</header>
+    <h2>Nyx Shade</h2><small>enemy_nyx_shade_elemental</small>
+    <div class="pair"><a href="antes/158.png"><img loading="lazy" alt="Antes" src="antes/158.png"></a>
+    <a href="158.png"><img loading="lazy" alt="Depois" src="158.png"></a></div>
+    <footer>luz nas sombras · barra elevada</footer></article><article id="n159" data-kind="Regular" data-adjust="true">
+    <header><a href="#n159">#159</a> · Regular · Andar 76</header>
+    <h2>Corrupted Pseudo-Wyrm</h2><small>enemy_corrupt_pseudowyrm</small>
+    <div class="pair"><a href="antes/159.png"><img loading="lazy" alt="Antes" src="antes/159.png"></a>
+    <a href="159.png"><img loading="lazy" alt="Depois" src="159.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n160" data-kind="Regular" data-adjust="false">
+    <header><a href="#n160">#160</a> · Regular · Andar 76</header>
+    <h2>Whisper of Veyraath</h2><small>enemy_whisper_of_veyraath</small>
+    <div class="pair"><a href="antes/160.png"><img loading="lazy" alt="Antes" src="antes/160.png"></a>
+    <a href="160.png"><img loading="lazy" alt="Depois" src="160.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n161" data-kind="Regular" data-adjust="true">
+    <header><a href="#n161">#161</a> · Regular · Andar 86</header>
+    <h2>Blackstone Wyvern</h2><small>enemy_blackstone_wyvern</small>
+    <div class="pair"><a href="antes/161.png"><img loading="lazy" alt="Antes" src="antes/161.png"></a>
+    <a href="161.png"><img loading="lazy" alt="Depois" src="161.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n162" data-kind="Regular" data-adjust="false">
+    <header><a href="#n162">#162</a> · Regular · Andar 86</header>
+    <h2>Corrupted Bone Knight</h2><small>enemy_corrupted_bone_knight</small>
+    <div class="pair"><a href="antes/162.png"><img loading="lazy" alt="Antes" src="antes/162.png"></a>
+    <a href="162.png"><img loading="lazy" alt="Depois" src="162.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n163" data-kind="Regular" data-adjust="false">
+    <header><a href="#n163">#163</a> · Regular · Andar 86</header>
+    <h2>Corrupted Draconic Spawn</h2><small>enemy_corrupted_draconic_spawn</small>
+    <div class="pair"><a href="antes/163.png"><img loading="lazy" alt="Antes" src="antes/163.png"></a>
+    <a href="163.png"><img loading="lazy" alt="Depois" src="163.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n164" data-kind="Regular" data-adjust="true">
+    <header><a href="#n164">#164</a> · Regular · Andar 86</header>
+    <h2>Corrupted Lich Shard</h2><small>enemy_corrupted_lich_shard</small>
+    <div class="pair"><a href="antes/164.png"><img loading="lazy" alt="Antes" src="antes/164.png"></a>
+    <a href="164.png"><img loading="lazy" alt="Depois" src="164.png"></a></div>
+    <footer>luz nas sombras · barra elevada</footer></article><article id="n165" data-kind="Regular" data-adjust="false">
+    <header><a href="#n165">#165</a> · Regular · Andar 86</header>
+    <h2>Draconic Ashspitter</h2><small>enemy_draconic_ashspitter</small>
+    <div class="pair"><a href="antes/165.png"><img loading="lazy" alt="Antes" src="antes/165.png"></a>
+    <a href="165.png"><img loading="lazy" alt="Depois" src="165.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n166" data-kind="Regular" data-adjust="true">
+    <header><a href="#n166">#166</a> · Regular · Andar 86</header>
+    <h2>Draconic Elder Kin</h2><small>enemy_draconic_elder_kin</small>
+    <div class="pair"><a href="antes/166.png"><img loading="lazy" alt="Antes" src="antes/166.png"></a>
+    <a href="166.png"><img loading="lazy" alt="Depois" src="166.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n167" data-kind="Regular" data-adjust="true">
+    <header><a href="#n167">#167</a> · Regular · Andar 86</header>
+    <h2>Draconic Void Wyrm</h2><small>enemy_draconic_void_wyrm</small>
+    <div class="pair"><a href="antes/167.png"><img loading="lazy" alt="Antes" src="antes/167.png"></a>
+    <a href="167.png"><img loading="lazy" alt="Depois" src="167.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n168" data-kind="Regular" data-adjust="false">
+    <header><a href="#n168">#168</a> · Regular · Andar 86</header>
+    <h2>Ninrorin Void Acolyte</h2><small>enemy_ninrorin_void_acolyte</small>
+    <div class="pair"><a href="antes/168.png"><img loading="lazy" alt="Antes" src="antes/168.png"></a>
+    <a href="168.png"><img loading="lazy" alt="Depois" src="168.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n169" data-kind="Regular" data-adjust="false">
+    <header><a href="#n169">#169</a> · Regular · Andar 86</header>
+    <h2>Ninrorin Void Knight</h2><small>enemy_ninrorin_void_knight</small>
+    <div class="pair"><a href="antes/169.png"><img loading="lazy" alt="Antes" src="antes/169.png"></a>
+    <a href="169.png"><img loading="lazy" alt="Depois" src="169.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n170" data-kind="Regular" data-adjust="false">
+    <header><a href="#n170">#170</a> · Regular · Andar 86</header>
+    <h2>Ninrorin Void Sentinel</h2><small>enemy_ninrorin_void_sentinel</small>
+    <div class="pair"><a href="antes/170.png"><img loading="lazy" alt="Antes" src="antes/170.png"></a>
+    <a href="170.png"><img loading="lazy" alt="Depois" src="170.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n171" data-kind="Regular" data-adjust="false">
+    <header><a href="#n171">#171</a> · Regular · Andar 86</header>
+    <h2>Sealed Observer</h2><small>enemy_sealed_observer</small>
+    <div class="pair"><a href="antes/171.png"><img loading="lazy" alt="Antes" src="antes/171.png"></a>
+    <a href="171.png"><img loading="lazy" alt="Depois" src="171.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n172" data-kind="Regular" data-adjust="true">
+    <header><a href="#n172">#172</a> · Regular · Andar 86</header>
+    <h2>Void Husk</h2><small>enemy_void_husk</small>
+    <div class="pair"><a href="antes/172.png"><img loading="lazy" alt="Antes" src="antes/172.png"></a>
+    <a href="172.png"><img loading="lazy" alt="Depois" src="172.png"></a></div>
+    <footer>luz nas sombras</footer></article><article id="n173" data-kind="Regular" data-adjust="true">
+    <header><a href="#n173">#173</a> · Regular · Andar 86</header>
+    <h2>Void Tendril Watcher</h2><small>enemy_void_tendril_watcher</small>
+    <div class="pair"><a href="antes/173.png"><img loading="lazy" alt="Antes" src="antes/173.png"></a>
+    <a href="173.png"><img loading="lazy" alt="Depois" src="173.png"></a></div>
+    <footer>nitidez na ampliação · barra elevada</footer></article><article id="n174" data-kind="Regular" data-adjust="false">
+    <header><a href="#n174">#174</a> · Regular · Andar 87</header>
+    <h2>Dread Chorister</h2><small>enemy_dread_chorister</small>
+    <div class="pair"><a href="antes/174.png"><img loading="lazy" alt="Antes" src="antes/174.png"></a>
+    <a href="174.png"><img loading="lazy" alt="Depois" src="174.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n175" data-kind="Regular" data-adjust="false">
+    <header><a href="#n175">#175</a> · Regular · Andar 87</header>
+    <h2>Veilkin Blademaster</h2><small>enemy_veilkin_blademaster</small>
+    <div class="pair"><a href="antes/175.png"><img loading="lazy" alt="Antes" src="antes/175.png"></a>
+    <a href="175.png"><img loading="lazy" alt="Depois" src="175.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n176" data-kind="Regular" data-adjust="false">
+    <header><a href="#n176">#176</a> · Regular · Andar 88</header>
+    <h2>Reality Render</h2><small>enemy_reality_render</small>
+    <div class="pair"><a href="antes/176.png"><img loading="lazy" alt="Antes" src="antes/176.png"></a>
+    <a href="176.png"><img loading="lazy" alt="Depois" src="176.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n177" data-kind="Regular" data-adjust="false">
+    <header><a href="#n177">#177</a> · Regular · Andar 88</header>
+    <h2>Starfall Remnant</h2><small>enemy_starfall_remnant</small>
+    <div class="pair"><a href="antes/177.png"><img loading="lazy" alt="Antes" src="antes/177.png"></a>
+    <a href="177.png"><img loading="lazy" alt="Depois" src="177.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n178" data-kind="Regular" data-adjust="false">
+    <header><a href="#n178">#178</a> · Regular · Andar 90</header>
+    <h2>Silence Warden</h2><small>enemy_silence_warden</small>
+    <div class="pair"><a href="antes/178.png"><img loading="lazy" alt="Antes" src="antes/178.png"></a>
+    <a href="178.png"><img loading="lazy" alt="Depois" src="178.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n179" data-kind="Regular" data-adjust="false">
+    <header><a href="#n179">#179</a> · Regular · Andar 90</header>
+    <h2>Veilkin Void-Knight</h2><small>enemy_veilkin_voidknight</small>
+    <div class="pair"><a href="antes/179.png"><img loading="lazy" alt="Antes" src="antes/179.png"></a>
+    <a href="179.png"><img loading="lazy" alt="Depois" src="179.png"></a></div>
+    <footer>Tratamento original mantido</footer></article><article id="n180" data-kind="Regular" data-adjust="false">
+    <header><a href="#n180">#180</a> · Regular · Andar 92</header>
+    <h2>Dread Choir</h2><small>enemy_dread_choir</small>
+    <div class="pair"><a href="antes/180.png"><img loading="lazy" alt="Antes" src="antes/180.png"></a>
+    <a href="180.png"><img loading="lazy" alt="Depois" src="180.png"></a></div>
+    <footer>Tratamento original mantido</footer></article></main>
+<script>
+const [query,changed]=document.querySelectorAll('input'),kind=document.querySelector('select');
+function update(){
+  let count=0;
+  for(const card of document.querySelectorAll('article')){
+    card.hidden=!!((kind.value&&kind.value!==card.dataset.kind)||(changed.checked&&card.dataset.adjust!=='true')||!card.textContent.toLowerCase().includes(query.value.trim().toLowerCase()));
+    if(!card.hidden)count++;
+  }
+  document.querySelector('output').textContent=count+' resultados';
+}
+document.querySelector('nav').addEventListener('input',update);update();
+</script></html>

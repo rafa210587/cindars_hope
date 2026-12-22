@@ -124,9 +124,16 @@ test('histórico profundo preserva os dois slots, texto escapado e snapshots leg
   disk.setItem(slot,old);const legacy=E.carregar('campanha',disk);
   assert.deepEqual(legacy.adv.visited,s.adv.visited);
   assert.ok(E.salvar(legacy,'campanha',disk));
-  assert.equal(JSON.parse(disk.getItem(slot)).adv.visited.codec,'floor-tokens-1');
+  const saved=JSON.parse(disk.getItem(slot));
+  assert.equal(saved.adv.visited.codec,'floor-lz-1');
   assert.ok(E.salvar(legacy,'teste',disk));
   for(const mode of ['teste','campanha'])assert.deepEqual(E.carregar(mode,disk).adv.visited,s.adv.visited);
+  saved.adv.visited.floors['1-1'].packed+='x';
+  disk.setItem(slot,JSON.stringify(saved));
+  assert.equal(E.carregar('campanha',disk),null);
+  saved.adv.visited={codec:'floor-tokens-1',floors:{'1-1':{dictionary:['"depth"'],packed:'{~0;:1}'}}};
+  disk.setItem(slot,JSON.stringify(saved));
+  assert.deepEqual(E.carregar('campanha',disk).adv.visited,{'1-1':{depth:1}});
 });
 test('atalhoPreservaCampanha',()=>{
   const disk=store(),s=E.novo();E.salvar(s,'campanha',disk);

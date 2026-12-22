@@ -11,11 +11,12 @@ const profile=fs.mkdtempSync(path.join(os.tmpdir(),'cindar-piloto-'));
 
 
 const proc=spawn(exe,['--headless','--disable-gpu','--disable-background-networking','--disable-extensions','--no-first-run','--disable-sync','--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','pipe','pipe','pipe']});
-const waiting=new Map(),errors=[];let counter=0,buf=Buffer.alloc(0),session,stderr='';
+const waiting=new Map(),errors=[],pending=[];let counter=0,buf=Buffer.alloc(0),session,stderr='';
 proc.stderr.on('data',d=>stderr=(stderr+d).slice(-3000));
 proc.on('exit',()=>{for(const f of waiting.values()){clearTimeout(f.timer);f.reject(Error('Navegador encerrou. '+stderr));}waiting.clear();});
 proc.stdio[4].on('data',d=>{
-  buf=Buffer.concat([buf,d]);let end;
+  if(!d.includes(0)){pending.push(d);return}
+  buf=Buffer.concat([buf,...pending,d]);pending.length=0;let end;
   while((end=buf.indexOf(0))>=0){const msg=JSON.parse(buf.subarray(0,end));buf=buf.subarray(end+1);
     if(msg.id){const cb=waiting.get(msg.id);if(cb){waiting.delete(msg.id);clearTimeout(cb.timer);if(msg.error)cb.reject(Error(msg.error.message));else cb.resolve(msg.result);}}
     if(msg.method==='Network.loadingFailed'&&msg.params.type==='Script')console.log(msg.params.errorText);
@@ -64,6 +65,13 @@ async function main(){
   if(process.argv.includes('--companhia')){
     const portable=process.argv.includes('--portatil');
     const url=portable?require('node:url').pathToFileURL(path.join(out,'companhia-elenco-portatil.html')).href:new URL('companheiros.html',await battleUrl()).href;
+    if(process.argv.includes('--elenco-rig')){
+      const page=process.argv.includes('--local')?require('node:url').pathToFileURL(path.join(base,'companheiros.html')).href:url;
+      await c('Page.navigate',{url:page+'?articulados=1&npc=npc_sael'});
+      await until('typeof Companhia!=="undefined"&&Companhia.ready&&globalThis.aplicarRigCompanheiro');
+      console.log(await evaluate(fs.readFileSync(path.join(base,'testes/dupla/provar-trajes.js'),'utf8')));
+      assert.deepEqual(errors,[]);return;
+    }
     await c('Page.navigate',{url});await until('globalThis.document.readyState==="complete"&&typeof Companhia!=="undefined"&&Companhia.ready');
     if(process.argv.includes('--detalhes')){
       const data=await evaluate(`(()=>{
@@ -131,7 +139,7 @@ async function main(){
   if(process.argv.includes('--jogo')){
     await c('Network.enable');
     const elder=process.argv.includes('--anciao'),long=process.argv.includes('--corredores')||elder,skirmish=process.argv.includes('--cerco'),hitboxes=process.argv.includes('--hitboxes')||skirmish||long;
-    await c('Page.navigate',{url:process.argv.includes('--batalhas')||hitboxes?await battleUrl():process.argv.includes('--local')?require('node:url').pathToFileURL(path.join(base,'index.html')).href:'http://127.0.0.1:8785/index.html'});
+    await c('Page.navigate',{url:process.argv.includes('--batalhas')||hitboxes?(await battleUrl())+(process.argv.includes('--duelo-fio')||process.argv.includes('--elenco-rig')?'?articulados=1':''):process.argv.includes('--local')?require('node:url').pathToFileURL(path.join(base,'index.html')).href:'http://127.0.0.1:8785/index.html'});
     await until("document.querySelector('#start')?.onclick!=null");
     if(process.argv.includes('--ritmo')){
       const menu=async()=>{
@@ -359,6 +367,141 @@ async function main(){
       }
       await evaluate(fs.readFileSync(path.join(base,'testes/combate-alcance.js'),'utf8'));
       for(let i=0;i<4;i++){await sleep(400);await evaluate('bancoAlcance.draw()');}
+      if(process.argv.includes('--ia-elenco')||process.argv.includes('--combate-elenco')||process.argv.includes('--tecnicas-elenco')){
+        assert.equal(await evaluate('globalThis.rigsProntos'),true);
+        await evaluate(fs.readFileSync(path.join(base,'testes/dupla/duelo.js'),'utf8')+';window.duelo=bancoAlcance.duel();true');
+        const keys=await evaluate('[...Grimorio.kits.keys()]');
+        const only=process.argv.find(x=>x.startsWith('--npc='))?.split('=')[1].split(',');
+        if(only)assert(only.every(k=>keys.includes(k)));
+        if(process.argv.includes('--grade-campo')){
+          await require('./dupla/montar-elenco-visual.cjs')(evaluate,only||keys,!only);
+          assert.deepEqual(errors,[]);return;
+        }
+        if(process.argv.includes('--ia-elenco')&&process.argv.includes('--ciclos')){
+          await evaluate(fs.readFileSync(path.join(__dirname,'dupla/ciclo.js'),'utf8')+';true');
+          await require('./dupla/ciclos.cjs')(evaluate,only||keys);
+          assert.deepEqual(errors,[]);return;
+        }
+        if(process.argv.includes('--ia-elenco')&&process.argv.includes('--amostrar-efeitos')){
+          await require('./dupla/amostrar-efeitos.cjs')(evaluate,only||keys);
+          assert.deepEqual(errors,[]);return;
+        }
+        if(process.argv.includes('--ia-elenco')&&process.argv.includes('--isolar-pegada')){
+          for(const [key,mode] of [['npc_brumdar','heavy'],['npc_gurd','skill']]){
+            await evaluate('duelo(0,false,true,"'+key+'",true,"ai-'+mode+'").then(()=>true)');
+            const photo=await evaluate('globalThis.pegadaIsolada=null;duelo(2,true,true,"'+key+'",true,"ai-'+mode+'").then(()=>pegadaIsolada)');
+            assert(photo);
+            fs.writeFileSync(path.resolve('Library/IA30',key,'pegada.png'),Buffer.from(photo.split(',')[1],'base64'));
+          }
+          assert.deepEqual(errors,[]);return;
+        }
+        if(process.argv.includes('--ia-elenco')){
+          for(const key of only||keys){
+            const folder=path.resolve('Library/IA30',key);
+            // A câmera ainda interpola a posição ao iniciar ou trocar de aliado.
+            if(process.argv.includes('--somente-tecnica'))await evaluate('duelo(7,false,true,"'+key+'",true,"ai-heavy").then(()=>true)');
+            fs.mkdirSync(folder,{recursive:true});
+            for(const mode of process.argv.includes('--somente-tecnica')?['skill']:['light','heavy','skill']){
+              const logs=[];
+              for(let i=0;i<8;i++){
+                const {photo,log:l}=await evaluate('duelo('+i+',true,true,"'+key+'",true,"ai-'+mode+'")');
+                const r=l.frames.find(f=>f.ms===(mode==='skill'?l.at:l.damageMs));
+                const melee=/^weapon_(hammer|sword)_/.test(l.id);
+                const ok=r&&r.foe&&r.rig===key&&r.dir===l.dir&&l.intent===mode&&
+                  (mode==='skill'?l.chosen===l.technique&&l.steps>0:
+                   !l.chosen&&r.action===l.action&&r.id===l.id&&l.damageMs>=l.delay*1000-.001&&l.damageMs<l.delay*1000+10.001);
+                if(!ok)throw Error(JSON.stringify({key,i,mode,r,intent:l.intent,chosen:l.chosen,steps:l.steps,action:l.action,damage:l.damageMs,delay:l.delay}));
+                if(mode!=='skill'&&melee&&!r.contact)console.warn('contato',key,mode,i);
+                logs.push(l);
+                fs.writeFileSync(path.join(folder,mode+i+'.png'),Buffer.from(photo,'base64'));
+              }
+              fs.writeFileSync(path.join(folder,mode+'.json'),JSON.stringify(logs));
+              console.log(key,mode,logs[0].chosen||logs[0].action);
+            }
+          }
+          assert.deepEqual(errors,[]);return;
+        }
+        if(process.argv.includes('--tecnicas-elenco')){
+          const skills={alaric:'C10',brumdar:'P1',corvus:'M03',dagna:'O03',eiran:'S20',gruta:'M06',gurd:'C01',hess:'C10',hund:'C15',liora:'E1',maelor:'M11',mara:'D13',mella:'M01',mirela:'M06',nimble:'O03',orlan:'O03',ozzra:'M03',pip:'D13',renko:'D13',sael:'D13',savra:'C10',sylveth:'D13',thalindra:'M03',tibbet:'M01',tovin:'O03',vaalara_wanderer_01:'J1',nymiriano:'M03',velorin:'D13',yael:'D06',zrix:'D13'};
+          for(const key of only||keys){
+            const folder=path.resolve('Library/Tecnicas30',key);
+            fs.mkdirSync(folder,{recursive:true});
+            for(const mode of process.argv.includes('--so-pesado')?['heavy']:['heavy',skills[key.slice(4)]]){
+              const logs=[];
+              for(let i=0;i<8;i++){
+                const {photo,log:l}=await evaluate('duelo('+i+',true,true,"'+key+'",true,"'+mode+'")');
+                const r=l.frames.find(f=>f.ms===(mode==='heavy'?l.damageMs:l.at));
+                if(!r||!r.foe||r.rig!==key||r.dir!==l.dir||r.action!==l.action||r.id!==l.id||
+                  (mode==='heavy'?!(r.contact&&r.frame===29&&l.damageMs>=l.delay*1000-.001&&l.damageMs<l.delay*1000+10.001):!(l.chosen===mode&&l.steps>0)))
+                  throw Error(JSON.stringify({key,i,mode,r,at:l.at,steps:l.steps,chosen:l.chosen,damage:l.damageMs,delay:l.delay}));
+                logs.push(l);
+                fs.writeFileSync(path.join(folder,(mode==='heavy'?'h':'t')+i+'.png'),Buffer.from(photo,'base64'));
+              }
+              fs.writeFileSync(path.join(folder,(mode==='heavy'?'h':'t')+'.json'),JSON.stringify(logs));
+              console.log(key,mode,logs.filter(l=>l.frames.some(f=>f.contact)).length);
+            }
+          }
+          assert.deepEqual(errors,[]);return;
+        }
+
+        for(const key of only||keys){
+          const folder=path.resolve('Library/Revisao30',key),data=[];
+          fs.mkdirSync(folder,{recursive:true});
+          for(let i=0;i<8;i++){
+            const {photo,log}=await evaluate('duelo('+i+',true,true,'+JSON.stringify(key)+',true)');
+            const r=log.frames.find(f=>f.ms===log.damageMs);
+            assert(r&&r.hp<log.hp&&r.foe&&r.rig===key&&r.dir===log.dir&&r.id===log.id&&r.action===log.action,JSON.stringify({key,i,r}));
+            if(/^weapon_(hammer|sword)_/.test(log.id))assert(r.contact&&r.frame===13,JSON.stringify({key,i,r}));
+            assert(log.damageMs>=log.delay*1000-.001&&log.damageMs<log.delay*1000+10.001);
+            assert(log.frames.every(f=>f.hp===(f.ms<log.damageMs?log.hp:r.hp)));
+            const drawn=new Set(log.frames.flatMap(f=>f.atlas||[]));
+            if(key==='npc_gurd')assert(['membros.png','gurd.png','rostos.png'].every(x=>drawn.has(x)));
+            if(['npc_brumdar','npc_sael'].includes(key))assert(drawn.has('sael-brumdar.png'));
+            data.push(log);
+            fs.writeFileSync(path.join(folder,i+'.png'),Buffer.from(photo,'base64'));
+          }
+          fs.writeFileSync(path.join(folder,'log.json'),JSON.stringify(data));
+          console.log(key,data.length);
+        }
+        assert.deepEqual(errors,[]);return;
+      }
+      if(process.argv.includes('--elenco-rig')){
+        assert.equal(await evaluate('globalThis.rigsProntos'),true);
+        await evaluate(fs.readFileSync(path.join(base,'testes/dupla/elenco.js'),'utf8')+';window.elencoRig=bancoAlcance.wardrobe();true');
+        const work=path.resolve('Library/ElencoRig'),keys=await evaluate('elencoRig.keys');
+        const only=process.argv.find(x=>x.startsWith('--npc='))?.split('=')[1].split(',');
+        if(only)assert(only.every(k=>keys.includes(k)));
+        for(const key of only||keys){
+          const dest=path.join(work,key);
+          fs.mkdirSync(dest,{recursive:true});
+          const log=await evaluate('elencoRig.prepare("'+key+'")');
+          if(!process.argv.includes('--medir')){
+            for(let j=0;j<log.frames;j+=8){
+              const image=await evaluate('elencoRig.record('+j+')');
+              fs.writeFileSync(path.join(dest,'tira-'+(j/8)+'.png'),Buffer.from(image,'base64'));
+            }
+          }
+          fs.writeFileSync(path.join(dest,'dados.json'),JSON.stringify(log));
+          console.log(key,log.cases,log.frames);
+        }
+        assert.deepEqual(errors,[]);return;
+      }
+      if(process.argv.includes('--duelo-fio')){
+        assert.equal(await evaluate('globalThis.rigsProntos'),true,'Rig da galeria não carregado');
+        await evaluate(fs.readFileSync(path.join(base,'testes/dupla/duelo.js'),'utf8')+';window.duelo=bancoAlcance.duel();true');
+        const video=process.argv.includes('--filmar'),data=[],free=process.argv.includes('--livre');
+        const ally=process.argv.includes('--gurd')?'npc_gurd':process.argv.includes('--brumdar')?'npc_brumdar':'';
+        if(ally)await evaluate("(async()=>{const img=new Image();img.src='arte/habitantes/"+ally+".png';await img.decode();return true})()");
+        const folder=ally?path.join(dir,ally+(free?'-livre':'')):free?path.join(dir,'livre'):dir;fs.mkdirSync(folder,{recursive:true});
+        for(let i=0;i<32;i++){
+          const {log,photo}=await evaluate('duelo('+i+','+video+','+free+','+JSON.stringify(ally)+')');
+          data.push(log);
+          if(photo)fs.writeFileSync(path.join(folder,'duelo-'+i+'.png'),Buffer.from(photo,'base64'));
+          if(i===0)console.log(JSON.stringify(log).slice(0,850));
+        }
+        fs.writeFileSync(path.join(folder,'duelo.json'),JSON.stringify(data));
+        console.log(data.length,errors.slice(-2));assert.deepEqual(errors,[]);return;
+      }
       if(skirmish){
         for(const pack of [false,true]){
           const {png,result}=await evaluate('bancoAlcance.skirmish('+pack+')');

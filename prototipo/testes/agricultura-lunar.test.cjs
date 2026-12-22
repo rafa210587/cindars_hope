@@ -37,7 +37,7 @@ test('botão sete · Alihana acelera a última rega e perder duas adia até D14'
    const p=v.plots[10];assert.equal(p.seed,L.seed);
    for(let i=0;i<6;i++){p.watered=!dry||i>=2;act(s,'bed:sleep');}
    assert.equal(p.age,dry?5:6);act(s,'plots:harvest');assert.equal(p.seed,L.seed);
-   A.advanceHours(s,10);assert.equal(p.bloom,dry?0:7);
+   A.advanceHours(s,18-s.hour);assert.equal(p.bloom,dry?0:7);
    if(dry){p.watered=true;while(s.day<=14)act(s,'bed:sleep');assert.equal(p.bloom,14);}
    act(s,'plots:harvest');assert.equal(s.bag.item_crop_lunar_orchid,1);assert.equal(v.lunar.harvestCount,1);
  }

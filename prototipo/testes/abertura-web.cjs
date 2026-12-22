@@ -27,6 +27,7 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
    await viewport(390,844);await start();await until(scene(3));await sleep(1000);await shot('celular');
    for(let i=3;i<=5;i++){
      await until(scene(i));
+     if(i===5){await sleep(850);await shot('templo');}
      assert.ok(await e('panelBody.scrollWidth<=panelBody.clientWidth&&panelBody.scrollHeight<=panelBody.clientHeight'));
      await press('e','KeyE');
    }

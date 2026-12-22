@@ -13,7 +13,28 @@ module.exports=async({load,viewport,evaluate:e,until,assert,errors,click,label})
   for(let i=2;i<=5;i++){
     await choose(i);
     assert.ok(await e('document.querySelector("#new-title").hidden'));
-    await click('#start');await until('!!document.querySelector(".arrival-next")');
+    if(i===2){
+      await e(`(()=>{
+        const reset=Estado.reiniciar,write=Storage.prototype.setItem;
+        Estado.reiniciar=(...args)=>{
+          Estado.reiniciar=reset;
+          return Object.assign(reset(...args),{day:4,intro:-1});
+        };
+        Storage.prototype.setItem=function(k,v){
+          if(k==='cindars-hope.web.v1.campanha2')throw new DOMException('quota','QuotaExceededError');
+          write.call(this,k,v);
+        };
+        window.restoreStorage=()=>{Storage.prototype.setItem=write};
+      })()`);
+      await click('#start');await click('#settings');await label('Nova campanha');
+      await label('Cancelar');
+      assert.ok(await e('document.querySelector(".pause-status").textContent.includes("Dia 4")'));
+      assert.equal(await e('Estado.carregar("campanha2")'),null);
+      await label('Nova campanha');await e('restoreStorage()');
+      await label('Começar do primeiro dia');
+      assert.equal(await e('Estado.carregar("campanha2").day'),1);
+    }else await click('#start');
+    await until('!!document.querySelector(".arrival-next")');
     await click('.arrival-next');await reload();
     assert.equal(await e('document.querySelector("#save-slots [aria-pressed=true]").textContent'),String(i));
   }

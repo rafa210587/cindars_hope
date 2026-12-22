@@ -415,7 +415,9 @@
   function clearPassage(scene,a,b,folga=0){
     const dx=(b.x-a.x)*W,dy=(b.y-a.y)*H,len=Math.hypot(dx,dy);
     const farm=farmScene(scene);
-    const parts=Math.max(1,farm?2*Math.ceil(len):Math.ceil(len/(scene==='town'?1:3)));
+    // Uma diagonal urbana pode cortar a quina de um sólido entre dois pixels.
+    // Preserve as amostras inteiras e confira também o meio de cada intervalo.
+    const parts=Math.max(1,farm||scene==='town'?2*Math.ceil(len):Math.ceil(len/3));
     // Margem lateral nos atalhos longos para não raspar os pés num vértice entre amostras.
     const ox=len?folga*dy/len/W:0,oy=len?-folga*dx/len/H:0;
     for(let k=1;k<=parts;k++){
@@ -1129,7 +1131,7 @@
       const mata=globalThis.MataCidade?.aplicar(actor,t,s,cam);
       if(!mata&&globalThis.DetalhesUrbanos?.aplicar(actor,t,s))continue;
       if(actor.modularUrbano||record.tipo==='cerca'||(record.tipo==='muro'&&record.id!=='muralha-porto'))continue;
-      if(record.id==='fonte-central'&&globalThis.FonteKanthor){actor.draw=ctx=>FonteKanthor.draw(ctx,record,t,options?.pessoas?s:null,s.day);continue;}
+      if(record.id==='fonte-central'&&globalThis.FonteKanthor){actor.draw=ctx=>FonteKanthor.draw(ctx,record,t,s,s.day);continue;}
       if(record.tipo==='animal'&&globalThis.AnimaisCidade){actor.depthY=AnimaisCidade.depth(record);actor.draw=ctx=>AnimaisCidade.draw(ctx,record,t);continue;}
       if(globalThis.PocoLampioes?.handles(record)){actor.draw=ctx=>PocoLampioes.draw(ctx,record,s.hour,t);continue;}
       if(record.tipo==='predio'&&record.id!=='predio-peixaria'&&record.id!=='portao-sul'){
@@ -1269,10 +1271,10 @@
   function mount(canvas,api){
     let tranca=null;
     const ctx=canvas.getContext('2d');
-    let camadaHeroi;
+    let camadaHeroi,falhaPoseAvisada=false;
     // Guarda apenas a pose atual, na resolução da tela. Reaplicar a mesma pose
     // deixa visível a parte coberta sem apagar telhados, copas ou o chão.
-    function guardarPose(x,y,h,pintar){
+    function guardarPose(x,y,h,pintar,reserva){
       const m=ctx.getTransform?.();
       if(!m){pintar(ctx);return;}
       const lado=Math.ceil(Math.max(m.a,m.d)*h*3/32)*32;
@@ -1281,7 +1283,20 @@
       const g=camadaHeroi.getContext('2d'),l=Math.floor(m.a*x+m.e-lado/2),top=Math.floor(m.d*y+m.f-lado*.67);
       g.clearRect(0,0,lado,lado);g.save();
       g.setTransform(m.a,m.b,m.c,m.d,m.e-l,m.f-top);
-      pintar(g);g.restore();
+      try{
+        pintar(g);
+      }catch(error){
+        if(!reserva)throw error;
+        if(!falhaPoseAvisada){
+          console.warn('Falha na pose equipada da mina. Usando a pose base neste quadro.',error);
+          falhaPoseAvisada=true;
+        }
+        // Descarte também transformações e recortes deixados pelo desenho interrompido.
+        camadaHeroi.width=lado;
+        g.save();
+        g.setTransform(m.a,m.b,m.c,m.d,m.e-l,m.f-top);
+        reserva(g);
+      }finally{g.restore();}
       const exibir=alpha=>{
         ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha*=alpha;
         ctx.drawImage(camadaHeroi,l,top);ctx.restore();
@@ -1355,12 +1370,21 @@
       }
       const terrain=nav(s);
       let proposed=[];
-      if(s.scene==='town')proposed=HabitantesAnimados.town(s,t).concat(figurantes(s));
+      if(s.scene==='town'){
+        proposed=HabitantesAnimados.town(s,t);
+        globalThis.PracaBrasa?.guide(proposed,occupants);
+        proposed=proposed.concat(figurantes(s));
+      }
       if(s.scene==='interior')proposed=HabitantesAnimados.interior(s,t,interiorGeo(s),(x,y)=>collision(terrain,x,y));
       if(s.scene==='farm'){
         proposed=farmVisual.residents(s,HabitantesAnimados.farm(s,t),abrigo);
+        if(!abrigo&&globalThis.PresencaFamilia){
+          const inside=farmVisual.room(s)==='farmhouse';
+          proposed.push(...PresencaFamilia.actors(s,t,inside,(x,y)=>collision(terrain,x/1500,y/1000)));
+        }
         if(s.village&&!abrigo&&!farmVisual.room(s)&&s.hour>=6&&s.hour<18){
-          const crew=globalThis.Aldeia?.farmWorkers?.(s.village)||[];
+          const crew=(globalThis.Aldeia?.farmWorkers?.(s.village)||[]).filter(id=>
+            !globalThis.FamiliaVaalara?.married(s.village,id));
           proposed=proposed.filter(p=>!crew.includes(p.key));
           const areas=['plots','plots','plots','forest','water','animals','workshop','chest','forest'];
           crew.forEach((key,i)=>{
@@ -1432,6 +1456,14 @@
       let found=places[s.scene]||[];
       if(s.scene==='farm'){
         found=destinosFazenda(s).map(p=>farmVisitor(p,s,residents));
+        for(const a of residents)if(a.family){
+          if(a.activity==='sleep'){
+            found.push({...point('familyRest',AldeiaDados.people[a.key].name,a.x/W,a.y/H),aviso:a.bedside||a.intent,cabana:true});
+          }else if(a.child){
+            const label=a.asleep?'Ajeitar a coberta':a.baby?'Cuidar do bebê':'Brincar em família';
+            found.push({...point('family'+a.child,label,a.x/W,a.y/H),child:a.child,cabana:true});
+          }else found.push({...point('residents',AldeiaDados.people[a.key].name,a.x/W,a.y/H),npc:a.key});
+        }
         if(!farmVisual.room(s))found.push(south.gate(s),...outcrops.spots(s));
         if(!farmVisual.room(s))found=found.concat(residents.filter(p=>p.worker).map(p=>
           ({...point('companions',AldeiaDados.people[p.key]?.name+' · '+Aldeia.companionRole(p.job),p.x/W,p.y/H),worker:p.key})));
@@ -1556,6 +1588,11 @@
       if(!p||api.blocked())return;
       const s=state(),area=p.area;
       if(p.aviso){api.notice(p.aviso);return;}
+      if(p.child){
+        const words=globalThis.FamiliaVaalara.care(s,p.child);
+        if(words)api.notice(words,5000);
+        return;
+      }
       if(area==='nyx'){
         if(Aldeia.bancaNyx(s)==='fechada'){api.notice('Tendas de Nyx · Yael atende das 20h às 2h.');return;}
         Object.assign(s.village,{chosen:'npc_yael',node:null,shop:'shop_yael',marketTab:'buy',activeCounter:'npc_yael'});
@@ -1846,10 +1883,11 @@
       // A rota do mapa pode contornar paredes até uma criatura fora de vista.
       // O desenho e a interação direta continuam usando a visibilidade local.
       const searching=area==='battle'&&s.scene==='cave';
-      if(s.scene==='farm'&&s.village?.cabana&&!s.village.cabana.legacy&&
-        (area==='farmLetter'||area==='chest'&&!globalThis.MobiliaCabana?.hasChest(s)))area='shipping';
+      const mailbox=s.scene==='farm'&&s.village?.cabana&&!s.village.cabana.legacy;
+      const letter=mailbox&&area==='farmLetter';
+      if(mailbox&&area==='chest'&&!globalThis.MobiliaCabana?.hasChest(s))area='shipping';
       const spots=hotspots(s,searching?globalThis.Aventura?.view(s):cave(s));
-      let p=spots.find(p=>area.startsWith('npc:')?p.npc===area.slice(4):area.startsWith('furniture:')?p.furniture===area.slice(10):p.area===area),chase=null;
+      let p=spots.find(p=>area.startsWith('npc:')?p.npc===area.slice(4):area.startsWith('furniture:')?p.furniture===area.slice(10):p.area===(letter?'shipping':area)),chase=null;
       if(anexos.dentro(s)&&area.startsWith('posto:'))p=spots.find(v=>v.posto&&v.label===area.slice(6));
       if(anexos.dentro(s)&&area==='workshop'){
         const job=s.village.process[s.village.anexo];
@@ -1886,10 +1924,12 @@
         p=inside?{...farmVisual.entries[inside],leaving:true,beyond:goal}:goal;
       }else if(s.scene==='farm'){
         const inside=farmVisual.room(s),target=farmVisual.innerTarget(area,s);
+        if(letter&&p)p={...p,area:'farmLetter'};
         if(target||area==='plots'||!p){
-          let goal=target||(area==='plots'?(plotIndex===undefined?farmVisual.current(s):farmVisual.location(plotIndex,s)):null)||farmVisual.entries[area]||destinosFazenda({...s,x:.5,y:.6}).find(v=>v.area===area);
+          let goal=target||(area==='plots'?(plotIndex===undefined?farmVisual.current(s):farmVisual.location(plotIndex,s)):null)||farmVisual.entries[area]||destinosFazenda({...s,x:.5,y:.6}).find(v=>v.area===(letter?'shipping':area));
           if(goal){
             goal=farmVisitor(goal,s,occupants);
+            if(letter)goal={...goal,area:'farmLetter'};
             const destinationRoom=farmVisual.room(goal);
             if(destinationRoom&&destinationRoom!==inside)goal={...farmVisual.entries[destinationRoom],beyond:goal};
             p=inside&&destinationRoom!==inside?{...farmVisual.entries[inside],leaving:true,beyond:goal}:goal;
@@ -2510,6 +2550,7 @@
       ctx.restore();
     }
     function renderActors(s,v,t,residents,near,visible=camera){
+      let heldTarget;
       const actors=[],add=(x,y,key,height,frame=0)=>actors.push({x,y,key,height,frame});
       const anexo=anexos.dentro(s);
       if(s.scene==='farm'&&!anexo&&!south.active(s))south.warmFloor(s);
@@ -2556,7 +2597,8 @@
           }
           urban.roomDoor(ctx,d,k,toque,drawSprite);
         }});
-        for(const wall of geom.walls)actors.push({x:(wall.x1+wall.x2)/2,y:wall.y,height:20,wall});
+        const keepsakes=globalThis.ObjetosMoradores?.items(s);
+        for(const wall of geom.walls)actors.push({x:(wall.x1+wall.x2)/2,y:wall.y,height:20,wall,keepsakes});
         for(const resident of residents){
           const bed=resident.activity==='sleep'&&furniture.find(p=>p.name==='bed_'+resident.key);
           // O colchão sustenta quem dorme: desenhe o corpo sobre a cama, mantendo o ponto da pose.
@@ -2659,6 +2701,13 @@
         }
         if(s.adv?.corpse?.floor===v.floor)add((s.adv.corpse.x??.36)*W,(s.adv.corpse.y??.70)*H,'chest_closed',36);
         for(const e of v.enemies)actors.push({x:e.x*W,y:e.y*H,e,height:EscalaCriaturas.altura(e.type)});
+        // No abate, manter a última silhueta só durante a pausa de contato.
+        const strike=fx?.swing?.contact;
+        if(strike&&s.adv.clock>=strike.at&&s.adv.clock-strike.at<.04&&!v.enemies.some(e=>e.id===strike.id)){
+          const e={...strike,hp:0,maxHp:1,dead:true};
+          heldTarget=e.id;
+          actors.push({x:e.x*W,y:e.y*H,e,height:EscalaCriaturas.altura(e.type)});
+        }
         for(const e of v.covered||[])actors.push({x:e.x*W,y:e.y*H,e,covered:true,height:EscalaCriaturas.altura(e.type)});
       }
       if(fx?.swing?.cancelled||fx?.heal?.cancelled||fx?.cast?.cancelled)fx=null;
@@ -2671,7 +2720,8 @@
       const elapsed=poseAge*(fx?.swingRate||1);
       fallenAt=v?.dead?(fallenAt??t):null;
       const hit=v?.effect?.kind==='hit'?(Date.now()-v.effect.at)/1000:Infinity;
-      const recoiling=hit>=0&&hit<.25&&hit<elapsed;
+      const striking=fx?.swing&&!fx.swing.cancelled&&poseAge<fx.recovery&&/^(axe|great)$/.test(Tecnica.family(fx.swing.art));
+      const recoiling=!striking&&hit>=0&&hit<.25&&hit<elapsed;
       const charging=s.adv?.charge||s.adv?.chargingSkill;
       const bowCharge=charging&&(s.adv.chargingSkill||globalThis.AventuraDados?.weapons?.[s.adv.right]?.type===4);
       const drawTarget=bowCharge&&v?.enemies?.find(e=>e.id===v.target);
@@ -2711,7 +2761,12 @@
         heroi.depthY=Math.max(heroi.y,lugar.y+1);
         heroi.y+=ajuste;
       }
-      let mostrarPose,heroBehind=false;
+      let mostrarPose,heroBehind=false,grip;
+      const restoreGrip=()=>{
+        ctx.save();ctx.imageSmoothingEnabled=false;
+        ctx.drawImage(grip.mask,grip.x,grip.y,grip.w,grip.h);
+        ctx.restore();
+      };
       for(const actor of actors.sort((a,b)=>(a.depthY??a.y)-(b.depthY??b.y))){
         const {x,y,key,height,frame,e}=actor;
         if(actor.wall){
@@ -2719,6 +2774,7 @@
           if(camera.projecao||wall.x2>=camera.left&&wall.x1<=camera.right){
             if(globalThis.InterioresJogo)InterioresJogo.partition(ctx,s.house,interiorGeo(s),wall);
             else urban.wall(ctx,wall);
+            if(actor.keepsakes?.length)ObjetosMoradores.draw(ctx,interiorGeo(s),wall,actor.keepsakes);
           }
           continue;
         }
@@ -2748,7 +2804,16 @@
         }else if(actor.worker){
           GrupoCampanha.drawWorker(ctx,actor,x,y,actorScale(s)/mapScale(s),img,t);
         }else if(actor.ally){
-          GrupoCampanha.draw(ctx,actor.ally,x,y,actorScale(s)/mapScale(s),img,s.adv.clock);
+          const a=s.adv,ally=actor.ally;
+          const prism=ally.key==='npc_hess'&&
+            (a.clock-a.allyTactics?.[ally.key]?.last?.A3<1.5||
+             (a.rites?.buffs?.A3?.ally===ally.key&&a.rites.buffs.A3.until>a.clock));
+          const id=ally.lastTechnique,elapsed=a.clock-a.allyTactics?.[ally.key]?.last?.[id];
+          const buff=a.rites?.buffs?.[id];
+          const protect=ally.key==='npc_hess'?prism:!!id&&(
+            elapsed>=0&&elapsed<1.6||buff?.ally===ally.key&&buff.until>a.clock||
+            a.grimCasts?.some(q=>q.ally===ally.key));
+          grip=GrupoCampanha.draw(ctx,ally,x,y,actorScale(s)/mapScale(s),img,a.clock,protect);
         }else if(actor.inhabitant){
           if(actor.kind!=='npc')shadow(x,y,height*.68*actorScale(s)/mapScale(s));
           // A colcha modular começa mais acima que no atlas. Alinhar só a pose ao travesseiro.
@@ -2760,6 +2825,11 @@
             ?HabitantesAnimados.bedPose({...actor,x,y},actor.bed,rest):{x,y,height:actor.height};
           const fade=actor.fade;
           if(fade<1){ctx.save();ctx.globalAlpha*=fade;}
+          if(actor.family&&(actor.child||actor.asleep)){
+            PresencaFamilia.draw(ctx,actor,img);
+            if(fade<1)ctx.restore();
+            continue;
+          }
           const paint=()=>HabitantesAnimados.draw(ctx,{...actor,world:true,x:poseX,y:poseY,height:tamanho*actorScale(s)/mapScale(s)},img);
           if(actor.kind==='npc')composeSprite(ctx,paint);else paint();
           if(fade<1)ctx.restore();
@@ -2774,6 +2844,7 @@
           ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
           globalThis.CombateAnimado?.drawEnemy(ctx,s,v,t,e,x*escalaEfeitos,y*escalaEfeitos,height,W*escalaEfeitos,H*escalaEfeitos,atlas,enemyAttacks,drawSprite,shadow);
           ctx.restore();
+          if(grip?.target!=null&&grip.target===e.id&&!actor.covered)restoreGrip();
           if(!actor.covered&&e.boss&&e.hp>0&&!e.sealed&&globalThis.TaticasInimigos)drawGuard(s,e,x,y,height);
         }else{
           if(actor.player){
@@ -2810,13 +2881,15 @@
                 world:true,rural:s.scene==='farm'||s.scene==='town'||s.scene==='interior',tool:fx?.tool,toolTier:s.village?.tools?.[fx?.tool||action]||0,onTip:tools?.tip,outcrop:fx?.id?.startsWith('v:outcrop:'),dir:facing,time:t,age:poseAge,walking:walk,moveDir:dir,distance:stride,action,
                 aim:fx?.aimDir,before:fx?.before,freeDash:fx?.freeDash,guard:showGuard,recovery:fx?.recovery,jumpPhase,
                 comboStep:fx?.swing?.comboStep,finisher:fx?.swing?.finisher,contactPhase:fx?.swing?.phase,
+                contactTarget:striking?(fx.swing.contact||(!fx.swing.done&&v?.enemies?.find(e=>e.id===fx.swing.target))):null,
                 charge:charging?{age:s.adv.clock-charging.start}:null,dead:fallenAt!=null,deadTime:fallenAt==null?0:t-fallenAt,pose,skill:fx?.skill,technique:fx?.technique,rank:fx?.cast?.rank,unarmed
               });
               if(!shown)player.draw(ctx,base,x,y,h,actor.pose);
             });
             if(sono)PlantaCabana.repousar(ctx,sono,x,y,h,pintarHeroi);
             else if(!crossing&&!saddle&&(s.scene==='town'||s.scene==='cave')){
-              mostrarPose=guardarPose(x,y,h,pintarHeroi);
+              mostrarPose=guardarPose(x,y,h,pintarHeroi,s.scene==='cave'?
+                g=>player.draw(g,base,x,y,h,actor.pose):null);
             }else pintarHeroi(ctx);
             if(saddle)ctx.restore();
             if(rim)ctx.restore();
@@ -2839,11 +2912,24 @@
       }
       if(s.scene==='town'||heroBehind)mostrarPose?.(s.scene==='town'?.6:.8);
       ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
+      // Preservar só os pixels visíveis imediatamente antes das partículas.
+      // Um obstáculo que já cobria a mão continua na frente dela.
+      if(grip){
+        // Incluir os chifres só após a ordenação dos atores. O recorte
+        // guarda a cena visível, inclusive um inimigo à frente do rosto.
+        grip.addPortrait?.();
+        const g=grip.mask.getContext('2d'),m=ctx.getTransform();
+        const x=grip.x*escalaEfeitos*m.a+m.e,y=grip.y*escalaEfeitos*m.d+m.f;
+        g.save();g.imageSmoothingEnabled=false;g.globalCompositeOperation='source-in';
+        g.drawImage(ctx.canvas,x,y,grip.w*escalaEfeitos*m.a,grip.h*escalaEfeitos*m.d,0,0,grip.mask.width,grip.mask.height);
+        g.restore();
+      }
       // O contorno de perigo deve sobreviver a um baú ou a uma vista em primeiro plano.
       if(s.scene==='cave')globalThis.DescobertasArte?.blessing(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos,img);
       globalThis.CombateAnimado?.drawGround?.(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos);
-      globalThis.CombateAnimado?.drawEffects(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos,atlas,drawSprite);
+      globalThis.CombateAnimado?.drawEffects(ctx,s,v,t,W*escalaEfeitos,H*escalaEfeitos,atlas,drawSprite,heldTarget);
       ctx.restore();
+      if(grip)restoreGrip();
       // O desenho da folha da porta acompanha village.door na própria fachada.
       if(portal&&s.village?.door!==portal.p.area.slice(5))portal=null;
     }
@@ -2999,6 +3085,13 @@
       else idleTime+=dt;
       camera=cameraFor(s,dt,now);if(!camera)return;
       const v=cave(s),residents=occupants,points=hotspots(s,v,residents);
+      if(api.overhear){
+        const meeting=!blocked&&globalThis.EncontrosMoradores?.active(s);
+        const local=meeting&&meeting.place===(s.scene==='interior'?s.house:s.scene);
+        const nearby=local&&(!meeting.square||PracaBrasa.together(meeting,residents))&&
+          points.some(p=>p.npc&&meeting.present.includes(p.npc)&&dist(s,p)*mapScale(s)<126);
+        api.overhear(nearby?meeting:null,now);
+      }
       const near=nearest(s,v,points);
       const currentLabel=tools?.status(s,dir,blocked,dx,dy)||
         (near?.stair||near?.cabana||near?.seat||near?.furniture?near.label:'');

@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudo de movimento · Cindar’s Hope</title><link rel="icon" href="../../referencias/icone.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1620;color:#ebeff3;font:16px system-ui}main{max-width:960px;margin:auto;padding:16px}h1{font: bold 30px Georgia;color:#ffe4b2;margin:8px 0}small{color:#a8c3d8}nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}button,select{background:#253649;color:#ffedcb;border:1px solid #4a6079;border-radius:8px;padding:10px;font:inherit}button{cursor:pointer}#pair{flex:1;min-width:180px}section{display:grid;grid-template-columns:1fr 1fr;gap:10px}canvas{width:100%;display:block;border-radius:12px}input{width:100%;accent-color:#ffce89}p{line-height:1.55}output{font-size:14px;color:#b6d2e9}a{color:#ffe4b2}@media(max-width:600px){section{grid-template-columns:1fr}h1{font-size:25px}nav{margin:8px 0}button,select{font-size:14px}article{max-width:360px;margin:auto}}
+</style><main><small>CINDAR’S HOPE &nbsp; / &nbsp; ESTUDO DE PERFIL</small>
+<h1>Movimento das criaturas</h1>
+<a id="iso" href="isometrico.html">Ver na caverna com a câmera isométrica ↗</a>
+<nav><select id="pair" aria-label="Dupla"></select><button id="play">Pausar</button><select id="speed" aria-label="Velocidade"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></nav>
+<section><article><canvas width="320" height="258"></canvas><input type="range" aria-label="Quadro da primeira criatura" min="0"><output></output></article><article><canvas width="320" height="258"></canvas><input type="range" aria-label="Quadro da segunda criatura" min="0"><output></output></article></section>
+<p>Arraste a barra para examinar uma pose. Os desenhos estão ampliados para comparar o movimento. As pausas e repetições não entram na contagem.</p>
+</main>
+<script>window.poses=[]</script>
+<script src="atlas0.js"></script>
+<script src="atlas1.js"></script>
+<script src="atlas2.js"></script>
+<script src="atlas3.js"></script>
+<script src="atlas4.js"></script>
+<script src="atlas5.js"></script>
+<script src="atlas6.js"></script>
+<script src="atlas7.js"></script>
+<script src="atlas8.js"></script>
+<script src="atlas9.js"></script>
+<script src="atlas10.js"></script>
+<script src="atlas11.js"></script>
+<script src="amostra.js"></script>
+<script>
+const selector=document.querySelector('#pair'),btn=document.querySelector('#play'),rate=document.querySelector('#speed');
+const cards=Array.from(document.querySelectorAll('article'));
+let running=true,pos=[0,0],last=0;
+for(let j=0;j<5;j++)selector.add(new Option(names[j*2]+' e '+names[j*2+1],j));
+selector.value=String(Math.max(0,Math.min(4,Number(location.hash.slice(1))||0)));
+function display(){
+  const link=document.querySelector('#iso');
+  const path='isometrico.html#'+['enemy_orc_grunt','enemy_drow_shadowblade','enemy_abyssal_hound','enemy_blackstone_wyvern','boss_vel_karaum'][+selector.value];
+  if(link.getAttribute('href')!==path)link.setAttribute('href',path);
+  cards.forEach((card,j)=>{
+    const i=Number(selector.value)*2+j,slider=card.querySelector('input');
+    const t=Math.floor(pos[j])%duration(i);
+    scene(card.querySelector('canvas').getContext('2d'),i,t);
+    slider.max=duration(i)-1;slider.value=t;
+    card.querySelector('output').textContent='Desenho '+(frame(i,t).index+1)+' de '+new Set(clips[i].map(x=>x.index)).size;
+  });
+}
+selector.onchange=()=>{pos=[0,0];location.hash=selector.value;display()};
+cards.forEach((card,j)=>card.querySelector('input').oninput=e=>{pos[j]=+e.target.value;running=false;btn.textContent='Reproduzir';display()});
+btn.onclick=()=>{running=!running;btn.textContent=running?'Pausar':'Reproduzir'};
+function tick(t){
+ if(running){if(last)pos=pos.map(v=>v+Math.min(100,t-last)*.012*Number(rate.value));display()}
+ last=t;requestAnimationFrame(tick);
+}
+ready.then(()=>{display();requestAnimationFrame(tick)});
+</script></html>

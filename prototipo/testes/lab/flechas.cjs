@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const id='item_ammo_arrow_wood';
 // Cada campanha roda em processo próprio. O preço de revenda fica intacto.
 module.exports=function experimento(variante,rel){
-  const precos={controle:20,preco15:15,preco10:10,recuperar:20};
+  const precos={controle:20,preco15:15,preco10:10,recuperar:20,soltura:20,'soltura-preco15':15,'soltura-recuperar':20};
   assert.ok(Object.hasOwn(precos,variante),'Variante de flechas inválida');
   const lote=precos[variante];
   if(lote!==20)AldeiaDados.shops.shop_blacksmith.stock[id]=[12,1,lote,''];
@@ -29,7 +29,7 @@ module.exports=function experimento(variante,rel){
       assert.ok(gasto+ganhos>=0);
       m.nativas+=ganhos;
       m.disparadas+=gasto+ganhos;
-      if(variante==='recuperar'&&ganhou&&!s.adv.dead&&gasto>=2){
+      if((variante==='recuperar'||variante==='soltura-recuperar')&&ganhou&&!s.adv.dead&&gasto>=2){
         const volta=Math.floor(gasto/2);
         bag[id]=resto+volta;
         m.recolhidas+=volta;

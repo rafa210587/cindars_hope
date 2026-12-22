@@ -18,5 +18,12 @@ function setup(id='M01',r=1,dir=0,level=36){
  if(d.action)av.act(s,'av:equipSkill:0:'+d.action);
  return {s,e,p,d};
 }
+// Alvo de treino imóvel sem abrir a guarda. Quebrar a postura convida
+// a IA a carregar um golpe pesado em vez de escolher uma técnica.
+setup.stationary=(...args)=>{
+ const state=setup(...args);
+ state.e.breathRestUntil=state.p.clock+100;
+ return state;
+};
 return setup;
 };

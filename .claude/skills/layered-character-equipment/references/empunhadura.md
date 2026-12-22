@@ -1,5 +1,7 @@
 # Contato e oclusão
 
+Para espada e escudo, rode `node prototipo/testes/auditar-articulados.cjs` e confira os dois extremos da marcha de perfil. Para sacar e guardar, acompanhe a mesma peça desde o suporte até o punho e na volta. Pause antes e depois da transferência, inclusive ao interromper a ação. Confira duplicação, perda de contato, ordem de camadas e saltos entre poses. A correia na posição certa ainda pode deixar a lâmina atravessar o rosto. Valide no desenho equipado e repita no destino quando a pose for exportada.
+
 Use piloto-corpo.js para resolver articulações e piloto-tecnicas.js para identificar a família. Confira `HeroiEquipado.geometry` e `ArsenalVisual.impactTime`. O desenho e o teste de contato precisam compartilhar a mesma fase, direção, altura e origem.
 
 - Escudo no antebraço esquerdo anatômico. Calcule a correia em relação ao cotovelo e ao pulso. Varie o tamanho sem deslocar o braço. No perfil distante o tronco oculta parte do escudo. Verifique guarda, repouso, caminhada e dano.

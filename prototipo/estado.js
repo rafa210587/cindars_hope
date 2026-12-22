@@ -5,6 +5,7 @@
   const origin=globalThis.Procedencia||(typeof require==='function'&&require('./procedencia.js'));
   const revisions=new WeakMap(),stale=new WeakSet(),invalidInventory=new WeakSet();
   const unread=Symbol('slot indisponível');
+  const andares=globalThis.AndaresCompactos||(typeof require==='function'&&require('./andares-compactos.js'));
   const floorTokens=new WeakMap();
   const locais = {farm:'Fazenda',town:"Cindar’s Hope",interior:'Interior',cave:'Caverna'};
   const grupos = () => [globalThis.Aldeia,globalThis.Aventura,globalThis.Marcas,globalThis.FazendaVisual].filter(Boolean);
@@ -27,32 +28,23 @@
     revisions.set(fresh,new Map([[k,revisions.get(anterior)?.get(k)??null]]));
     return fresh;
   }
-  // Compact only the repeated JSON string tokens of large cave histories.
-  // Structural punctuation and numeric coordinates retain their exact JSON representation.
   function serialize(s) {
     if(s.adv?.spellBarrier){
       s={...s,adv:{...s.adv}};Aventura.clearSpellBarrier(s.adv);
     }
     const visited=s.adv?.visited;
     if(!visited || Object.keys(visited).length<20)return JSON.stringify(s);
-    const floors={};
+    const floors={};let restante=andares.limite;
     for(const [id,floor] of Object.entries(visited)){
       const raw=JSON.stringify(floor),cached=floorTokens.get(floor);
+      restante-=raw.length;
+      if(restante<0)throw Error('Histórico acima do limite de leitura');
       if(cached?.raw===raw){floors[id]=cached.value;continue;}
-      const value=packFloor(raw);
+      const value={size:raw.length,packed:andares.compactarAndar(raw)};
       if(floor&&typeof floor==='object')floorTokens.set(floor,{raw,value});
       floors[id]=value;
     }
-    return JSON.stringify({...s,adv:{...s.adv,visited:{codec:'floor-tokens-1',floors}}});
-  }
-  function packFloor(raw) {
-    const dictionary=[],indices=new Map();
-    const packed=raw.replace(/"(?:\\.|[^"\\])*"/g,token=>{
-      let index=indices.get(token);
-      if(index===undefined){index=dictionary.length;indices.set(token,index);dictionary.push(token);}
-      return '~'+index.toString(36)+';';
-    });
-    return {dictionary,packed};
+    return JSON.stringify({...s,adv:{...s.adv,visited:{codec:'floor-lz-1',floors}}});
   }
   function salvar(s,mode='campanha',storage) {
     const k=key(mode);
@@ -128,6 +120,24 @@
   function validInventory(s,loading=false){
     const v=s.village||{},a=s.adv||{};
     if(v.landVersion===1&&!validLand(v))return false;
+    if(v.encounters!=null&&!(globalThis.EncontrosMoradores||require('./encontros-moradores.js')).valid(v.encounters,s.day,v))return false;
+    if(v.epilogue!=null&&!(globalThis.Epilogo||require('./epilogo')).valid(v.epilogue,s))return false;
+    if(v.continuity!=null&&!(globalThis.Continuidade||require('./continuidade')).valid(v.continuity,s.day))return false;
+    if(v.fountainVisit!=null&&!(globalThis.RetornoFonte||require('./retorno-fonte.js')).valid(v.fountainVisit))return false;
+    if(v.legacyDepth!=null&&(!Number.isInteger(v.legacyDepth)||v.legacyDepth<0||v.legacyDepth>101))return false;
+    if(Object.values(v.quests||{}).some(q=>q?.finishedDay!=null&&(!Number.isSafeInteger(q.finishedDay)||q.finishedDay<1||q.finishedDay>s.day)))return false;
+    if(v.witnessed!=null&&(!(globalThis.EncontrosMoradores||require('./encontros-moradores.js')).valid(v.witnessed,s.day)||
+      Object.entries(v.witnessed).some(([key,day])=>v.encounters?.[key]!==day)))return false;
+    if((v.memoryReplies!=null||v.encounters!=null)&&!(globalThis.MemoriaMoradores||require('./memoria-moradores.js')).valid(v,s.day))return false;
+    if(v.tasteHints!=null&&!(globalThis.PistasMoradores||require('./pistas-moradores.js')).valid(v.tasteHints,v))return false;
+    if(v.smallTalk!=null&&!(globalThis.Cotidiano||require('./cotidiano.js')).valid(v.smallTalk,s.day))return false;
+    if(v.rescue!=null&&!(globalThis.VidaMoradores||require('./vida-moradores.js')).valid(v,s.day))return false;
+    if(v.waterOrders!=null&&!(globalThis.PedidosAgua||require('./pedidos-agua.js')).valid(v.waterOrders,s.day,v))return false;
+    if(v.stories!=null&&!(globalThis.HistoriasVaalara||require('./historias-vaalara.js')).valid(v.stories,s.day))return false;
+    if(v.social!=null&&!(globalThis.DimensoesSociais||require('./dimensoes-sociais.js')).valid(v,s.day))return false;
+    if(v.invitations!=null&&!(globalThis.ConvitesMoradores||require('./convites-moradores.js')).valid(v.invitations,s.day))return false;
+    if(v.remarks!=null&&!(globalThis.ReacoesMoradores||require('./reacoes-moradores.js')).valid(v.remarks,s.day))return false;
+    if(v.moments!=null&&!(globalThis.CalendarioVinculos||require('./calendario-vinculos.js')).valid(v.moments,s.day))return false;
     if(!(globalThis.DemandaRural||require('./demanda-rural.js')).valid(v))return false;
     if(v.tools&&!(globalThis.GestaoFazenda||require('./gestao-fazenda.js')).valid(v))return false;
     if(v.party!=null||v.outfits!=null){
@@ -184,7 +194,8 @@
     try {
       const s=JSON.parse(raw);
       const history=s?.adv?.visited;
-      if(history?.codec==='floor-tokens-1'){
+      if(history?.codec==='floor-lz-1')s.adv.visited=andares.abrirAndares(history);
+      else if(history?.codec==='floor-tokens-1'){
         s.adv.visited=Object.fromEntries(Object.entries(history.floors).map(([id,{dictionary,packed}])=>
           [id,JSON.parse(packed.replace(/~([0-9a-z]+);/g,(_,key)=>dictionary[parseInt(key,36)]))]));
       }

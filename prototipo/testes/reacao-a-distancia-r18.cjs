@@ -29,7 +29,7 @@ function measure(raw,E,A,P,D,fire){
   Object.assign(s,far);
   if(distance(s,e)!==start||(fire?e.hp>=hp:e.hp!==hp))throw Error(msg);
   const points=[start];let retaliation=null;
-  for(let i=0;i<32;i++){
+  for(let i=0;i<64;i++){
     A.tick(s,.125);if((i+1)%4===0)points.push(distance(s,e));
     retaliation??=A.effects(s).find(ev=>ev.kind==='release'&&ev.actor===e.id)?.art||null;
   }

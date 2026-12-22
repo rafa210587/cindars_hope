@@ -64,9 +64,9 @@ test('proteção concedida pela IA acompanha doador e herói até expirar',()=>{
  const A=require('../aventura'),party=require('../grupo-campanha'),P=require('../piso-caverna');
  const setup=require('./grimorio-arena.cjs')(A,G);
  const [key,kit]=[...G.kits].find(([,k])=>k.ids.includes('A2'));
- const {s,p,e}=setup('C01',1,0,50);
+ const {s,p,e}=setup.stationary('C01',1,0,50);
  s.village.party=[key];s.village.companionXp={[key]:120000};
- e.postureStun=100;e.x=s.x+85/P.width;
+ e.x=s.x+85/P.width;
  const ally=party.members(s)[0];Object.assign(ally,{arriving:false,x:s.x+60/P.width,y:s.y});
  p.allyTactics={[key]:{run:p.run,floor:p.floor,ready:0,charges:6,arrows:12,last:Object.fromEntries(kit.ids.filter(k=>k!=='A2').map(k=>[k,40]))}};
  for(let i=0;i<25&&!p.rites?.buffs?.A2;i++)A.tick(s,.1);

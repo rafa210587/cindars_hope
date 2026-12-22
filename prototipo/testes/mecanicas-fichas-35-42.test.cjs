@@ -58,7 +58,7 @@ test('frenesi de Verdant Mite e Void Brood Larva fortalece o enxame e acelera se
   }
   function travelWithFrenzy(active){
     const {s,f,e}=encounter('enemy_verdant_mite');f.enemies=[e];e.next=10;e.frenzyUntil=active?10:0;
-    s.x=e.x+.1;const before=e.x;av.tick(s,.25);return Math.abs(e.x-before)*caveWidth;
+    s.x=e.x+300/caveWidth;const before=e.x;av.tick(s,.25);return Math.abs(e.x-before)*caveWidth;
   }
   assert.ok(travelWithFrenzy(true)>travelWithFrenzy(false),'Frenesi deve aumentar a velocidade de marcha');
 });

@@ -48,7 +48,7 @@ function main() {
   }
   if(v.flechas!==undefined){
     assert.deepEqual(classes,['arqueiro'],'Use --classes arqueiro com --flechas');
-    assert.ok(['controle','preco15','preco10','recuperar'].includes(v.flechas),'Variante de flechas inválida');
+    assert.ok(['controle','preco15','preco10','recuperar','soltura','soltura-preco15','soltura-recuperar'].includes(v.flechas),'Variante de flechas inválida');
   }
   const personalidades=selecionar(v.personalidades,catalogo.personalidades,'equilibrado');
   if(v.classes!==undefined||v.personalidades!==undefined){

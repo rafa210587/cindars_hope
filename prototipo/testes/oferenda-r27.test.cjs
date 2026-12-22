@@ -3,7 +3,7 @@ const A=require('../aventura'),V=require('../aldeia'),E=require('../estado');
 function encontro(){
   const s=E.novo();Object.assign(s,{scene:'cave',x:.5,y:.5});
   const a=s.adv;Object.assign(a,{floor:91,run:1,clock:4,grace:0});
-  const e={type:'enemy_silence_warden',id:'1-91-e1',hp:100,maxHp:100,x:s.x+50/3072,y:s.y,next:4};
+  const e={type:'enemy_silence_warden',id:'1-91-e1',hp:100,maxHp:100,x:s.x+50/require('../piso-caverna').width,y:s.y,next:4};
   const mine={cell:16,rows:Array(64).fill('.'.repeat(96)),encounter:{}};
   a.visited['1-91']={depth:91,enemies:[e],nodes:[],sites:[],terrain:{formations:[],mine}};
   return {s,e,mine};
@@ -26,7 +26,7 @@ test('a oferenda exige contato com um guardião vivo, visível e presente no and
   for(const change of [
     ({s})=>s.scene='farm',({s})=>s.adv.floor++,({s})=>s.adv.dead=true,
     ({s})=>s.adv.festivalMatch={},({e})=>e.hp=0,({e})=>e.sealed=true,
-    ({e})=>e.x+=40/3072,({mine})=>mine.rows[32]='.'.repeat(49)+'#'+'.'.repeat(46)
+    ({e})=>e.x+=40/require('../piso-caverna').width,({mine})=>mine.rows[32]='.'.repeat(49)+'#'+'.'.repeat(46)
   ]){
     const ctx=encontro(),{s}=ctx;s.bag.item_agua_viva=1;change(ctx);
     assert.ok(!offer(s));V.act(s,'v:caveChest:offering');

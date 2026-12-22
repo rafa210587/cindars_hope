@@ -314,7 +314,7 @@ function spray(ctx,x,y,t){
    ctx.fillStyle='#a3faff';ctx.fillRect(round(u),round(v),2,3);
  }
 }
-function magic(ctx,{n,rank,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facing,step,areaBonus=0,fade=1}){
+function magic(ctx,{n,rank,allied=false,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,move=0,facing,step,areaBonus=0,fade=1}){
  const t=2,up=rank>=2,c=cos(a),s=sin(a),ty=y-30,z=time-1.15,w=ease((time-.63)/.52);
  const blue='#82e6ff',green='#75efae',gold='#ffcb6e',fire='#ff7026',violet='#c4a1ff',acid='#baff49';
  const {box,line,oval,halo,arc,spark,blast,rune,bolt}=brushes(ctx);
@@ -337,7 +337,10 @@ function magic(ctx,{n,rank,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,mo
  };
  if([1,3,5,11].includes(n)&&w<1){
    const col=n===11?acid:n===3?blue:fire;
-   projectile(x,n===11?y:ty,w,col,n===5?11:5);
+   // Ao sul o cajado fica à esquerda do avental. Contornar os pés
+   // e convergir no ponto original, mantendo o tempo de voo.
+   const staff=allied&&n===1&&s>.98&&dist>20;
+   projectile(x,n===11?y:ty,w,col,n===5?11:5,staff?10:0,staff?[hx-29,hy-22]:hand);
  }
  if(n===5){
    fireballSplash(ctx,x,y,z,R||42,evolution==='a'?'solar':'fireball');
@@ -543,6 +546,7 @@ function magic(ctx,{n,rank,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,mo
  if(n===20){
    const q=ease((z+.29)*1.23),mass=1-q*q;
    if(mass>0&&z>=-.29){
+     ctx.save();if(allied)ctx.globalAlpha*=.42;
      const u=y-13,reach=Math.max(38,R);
      for(let i=0;i<9;i++){
        const f=(q+i*.37)%1,b=i*2.4+f*1.9,r=reach*(1-f);
@@ -551,14 +555,15 @@ function magic(ctx,{n,rank,evolution,hx,hy,x,y,hand,a,R,time,targets,loc,dist,mo
        box('#d4afff',px,py,2);
      }
      for(let j=0;j<3;j++)ribbon(box,t=>{
-       const b=j*tau/3+q*5+t*2.64,r=(5+(reach-5)*(1-t)**1.38)*mass;
+       const b=j*tau/3+q*5+t*2.64,inner=allied?17:5,r=(inner+(reach-inner)*(1-t)**1.38)*mass;
        return [x+cos(b)*r,u+sin(b)*r*.82-(1-t)*5];
-     },10*mass,['#31174e','#702bb0','#ae63eb','#f6d8ff']);
-     for(let i=-6;i<=6;i++){
+     },(allied?5:10)*mass,['#31174e','#702bb0','#ae63eb','#f6d8ff'],allied?22:32);
+     if(!allied)for(let i=-6;i<=6;i++){
        const r=Math.sqrt(43-i*i)*mass;
        box('#20102f',x-r,u+i*mass,2*r,2);
      }
      gleam(x+4*mass,u-4*mass,violet);
+     ctx.restore();
    }
    blast(x,ty,(z-.39)*2.4,violet,34,10);
  }
@@ -580,7 +585,7 @@ function campaignMagic(ctx,d,ev,seconds,W,H,hand,step=ev.step||0){
  }
  ctx.save();
  ctx.globalAlpha*=clamp((1.14-seconds)*3);
- magic(ctx,{n,rank,evolution:ev.evolution,hx,hy,x,y,hand:hand||loc(13,0,27),a,R,time,targets,loc,dist,move:dist,step,areaBonus:ev.areaBonus,facing:round(a*4/PI)});
+ magic(ctx,{n,rank,allied:!!ev.ally,evolution:ev.evolution,hx,hy,x,y,hand:hand||loc(13,0,27),a,R,time,targets,loc,dist,move:dist,step,areaBonus:ev.areaBonus,facing:round(a*4/PI)});
  ctx.restore();
 }
 // Kanthor surge atrás do herói. Os fragmentos de guarda ficam à frente dos pés.
@@ -760,7 +765,10 @@ function impactArt(ctx,d,ev,age,W,H){
    }
    spark(light,x,h,9);spray(x,h,gold,25,9,a,3);break;
  case 'C23':
-   for(let j=-1;j<=1;j++)shield(x+j*(15+12*q),h+10-9*lift+Math.abs(j)*5,11,metal);
+   if(ev.ally){
+     shield(x,y+6-3*lift,6,metal);
+     for(const side of [-1,1])shield(x+side*(27+5*q),h+6-6*lift,8,metal);
+   }else for(let j=-1;j<=1;j++)shield(x+j*(15+12*q),h+10-9*lift+Math.abs(j)*5,11,metal);
    break;
  case 'C24':oath(ctx,x,y,p,rank);break;
  case 'D01':case 'D18':{
@@ -1101,7 +1109,7 @@ function draw(ctx,ev,age,W,H){
      if(ev.ally&&age<600){
        ctx.save();ctx.globalAlpha*=1-(age/600)**2;
        ctx.font='bold 12px Georgia, "Times New Roman", serif';ctx.textAlign='center';ctx.fillStyle='#fff2b4';
-       ctx.fillText(d.name,ev.tx*W,ev.ty*H-54-age/30);ctx.restore();
+       ctx.fillText(d.name,ev.tx*W,ev.ty*H-(ev.labelLift??54)-age/30);ctx.restore();
      }
    }
    return;
@@ -1154,7 +1162,7 @@ function siegeFlight(ctx,id,j,left,x,y,duration){
    box('#fff0ba',u-5,v-5,4,2);
  }
 }
-function fields(ctx,s,W,H){
+function fields(ctx,s,W,H,alliedField){
  const a=s.adv;
  const trail=a.grimDuos?.M16;
  if(s.scene==='cave'&&trail?.until>a.clock&&trail.floor===a.floor&&trail.run===a.run&&Grimorio.ready(a,'M05')){
@@ -1185,7 +1193,8 @@ function fields(ctx,s,W,H){
        const left=wind+Grimorio.pulseDelay(p,j)-age,duration=j===0?wind:.37;
        if(left>duration)break;
        const point=Grimorio.pulsePoint(q.id,p,j,q,W,H);
-       siegeFlight(ctx,q.id,j,left,point.x*W,point.y*H,duration);
+       if(q.ally&&alliedField)alliedField(q,()=>siegeFlight(ctx,q.id,j,left,point.x*W,point.y*H,duration));
+       else siegeFlight(ctx,q.id,j,left,point.x*W,point.y*H,duration);
      }
    }
    if(q.id==='D24'){

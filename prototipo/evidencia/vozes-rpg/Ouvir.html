@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vozes da forja · Vaalara</title>
+<style>
+body{background:#121f22;color:#fff0d5;max-width:820px;margin:5vh auto;padding:0 5vw;font:16px/1.6 system-ui}
+h1,h2{font:normal clamp(30px,6vw,52px) Georgia;margin:6px 0}h2{font-size:24px}small,a{color:#efbe7f}p,footer{color:#bfd2ca}section{padding:18px;background:#203233;border:1px solid #47605a;border-radius:16px;margin:20px 0}button,select{background:#172628;color:inherit;font:inherit;padding:9px 13px;border-radius:8px;border:1px solid #55716a;cursor:pointer}select{max-width:100%}button:hover,button[aria-pressed=true]{background:#f2c58b;color:#182626}nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}audio{width:100%;height:42px}footer{font-size:14px}
+</style>
+<small>CINDAR’S HOPE &nbsp; • &nbsp; TESTE DE ELENCO</small>
+<h1>Vozes da forja</h1>
+<p>Escolha o personagem e a ação. Cada botão toca a mesma cena com uma voz diferente.</p>
+<section>
+<select id="ator" aria-label="Personagem"></select>
+<select id="acao" aria-label="Ação"><option value="especial">Especial</option><option value="morte">Morte</option></select>
+<nav></nav>
+<audio controls></audio>
+</section>
+<a href="Comparacao.mp3">Ouvir sequência de comparação · 27 s</a>
+<section>
+<h2>Anão de MaximB</h2>
+<p>Dois ataques, um grito curto, duas reações de dor e duas mortes.</p>
+<audio controls src="Anao-MaximB.mp3"></audio>
+<p><a href="Drunk-Dwarf-MaximB.zip">Pacote original · 41 arquivos OGG</a></p>
+<footer><a href="https://opengameart.org/content/drunk-dwarf-voice-pack">Drunk Dwarf Voice Pack, de MaximB</a>. A seleção em MP3 foi convertida para mono e recebeu pausas entre as gravações. Seleção sob <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. O ZIP mantém os arquivos originais.</footer>
+</section>
+<footer>As novas falas foram sintetizadas e processadas localmente com Piper. Fichas dos modelos <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_BR/faber/medium/MODEL_CARD">Faber</a>, <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_BR/cadu/medium/MODEL_CARD">Cadu</a> e <a href="https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/bryce/medium/MODEL_CARD">Bryce</a>. A voz atual vem do protótipo. As opções desta página não alteram o jogo.</footer>
+<script>
+const $=s=>document.querySelector(s),player=$('audio')
+for(const [id,name] of Object.entries({gravedelver_artificer_lord:'Artífice da Forja',duergar_frostdelver:'Duergar do gelo',duergar_shieldbreaker:'Quebra-escudos',gravedelver_runepriest:'Sacerdote das runas',gravedelver_crossbowman:'Besteiro',gravedelver_warder:'Guardião',orc_warlord:'Senhor da guerra orc',orc_drummer:'Tamborileiro orc',orc_berserker:'Berserker orc'}))$('#ator').add(new Option(name,id))
+let selected='pt-BR'
+function play(autoplay=true){
+ player.src=selected+'/enemy_'+$('#ator').value+'-'+$('#acao').value+'.mp3'
+ for(const b of $('nav').children)b.setAttribute('aria-pressed',b.value===selected)
+ if(autoplay)player.play()
+}
+for(const [folder,label] of [['../../audio/falas','Atual'],['pt-BR','Faber · PT'],['pt-BR-2','Cadu · PT'],['en-US','Bryce · EN']]){
+ const b=document.createElement('button');b.textContent=label;b.value=folder;b.onclick=()=>{selected=folder;play()};$('nav').append(b)
+}
+for(const s of document.querySelectorAll('select'))s.onchange=()=>play()
+for(const a of document.querySelectorAll('audio'))a.onplay=()=>{for(const b of document.querySelectorAll('audio'))if(a!==b)b.pause()}
+play(false)
+</script></html>

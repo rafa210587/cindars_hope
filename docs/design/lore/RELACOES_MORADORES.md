@@ -1,5 +1,26 @@
 # Rede de relações entre moradores
 
+[Abrir o atlas narrativo de autoria](atlas-narrativo.html) · Contém spoilers. A [Teia da Fonte](atlas-narrativo.html#trama/sethra/4) mostra a disputa pela passagem. Acompanhe as [pistas dos 28 moradores](atlas-narrativo.html#segredos/yael) e compare os [dilemas propostos](atlas-narrativo.html#dilemas/corvus). O filtro de etapa indica a primeira conexão relevante para autoria. O painel contém revelações posteriores. As demais abas cruzam a rede, os pedidos, os encontros, as quatro histórias de ofício e o calendário da campanha. O atlas lê os catálogos locais sem abrir uma partida. Os resumos de resgate, finais e histórias pessoais são editoriais. Ao mudar a lore, revisar esses resumos em [atlas-narrativo.js](atlas-narrativo.js) e os dados editoriais em [atlas-trama.js](atlas-trama.js).
+
+Para avaliar decisões, abra a [comparação de duas rotas de Eiran](atlas-narrativo.html#comparar/npc_eiran/trace.gait/sell.deal/soltar). A e B usam o mesmo antecedente. O ouro e as variações individuais vêm dos quatro arcos de ofício. A [campanha](atlas-narrativo.html#campanha/4) aproxima os 21 registros de missão dos trechos do enredo. A [simulação do resgate](atlas-narrativo.html#resgate/liora/1/1/seal) permite discutir os riscos e a próxima Vigília sem determinar uma morte ou modificar a partida. A busca aceita palavras sem acento e IDs de pedido.
+
+O grafo usa [Cytoscape.js](https://github.com/cytoscape/cytoscape.js) 3.35.1, distribuição local com [licença MIT](vendor/cytoscape-3.35.1/LICENSE). Arraste os nós, selecione um elo para examinar a pista e exporte a vista como PNG. Não há persistência do posicionamento após trocar de etapa.
+
+[Abrir o mapa interativo e as 28 fichas](../../../prototipo/moradores.html) · [Segredos de Semeio e Brasa](SEGREDOS_SEMEIO_BRASA.md) · [Segredos de Véu e Gelo](SEGREDOS_VEU_GELO.md)
+
+### Quatro histórias entre os pedidos
+
+A rede tem 72 vínculos direcionados. Os novos laços de ofício começam com força 1 em cada sentido. A relação cresce quando a conversa acontece na partida. O mapa público omite os segredos. As cenas abaixo são expansões do protótipo a partir de [ENREDO](ENREDO.md) e das [escolhas pessoais](../../../prototipo/cenas-moradores.js).
+
+| Morador | Antes do Fragmento da Água | Durante a investigação da febre | Consequência de um pedido concluído |
+|---|---|---|---|
+| Brumdar | Às 8h, Corvus se deita com ele para ouvir a pedra do templo. O segundo cabo ainda fica fora da conversa. | | Na forja às 8h, se Brumdar deu crédito à aprendiz, Mirela abre uma janela no couro para o nome aparecer. Se ele se calou, deixa uma ponta de linha que ele mesmo pode puxar. |
+| Eiran | Às 7h, Eiran mostra a Hess que a cabra dá três passos a mais com o arreio. | Às 7h, ajuda Orlan a afastar uma cama da parede da hospedaria. | Às 8h no estábulo, Savra encontra Eiran enchendo a tigela por hábito se o filhote voltou à caverna. Se ficou, tenta escrever o nome que Eiran lhe deu. |
+| Hess | Conta os passos da cabra com Eiran e ajusta o arreio. | | Às 8h na estalagem, Liora usa as fivelas de reserva como percussão na rota curta. Na longa, Hess fica para ouvir a quarta música. |
+| Tovin | Às 8h em casa, Renko o faz desdobrar o recibo antes de julgar a impressão. A fraude de Juramento Partido ainda não é conhecida. | | Às 19h em casa, Yael traz papel mais largo se ele assinou. Se lacrou o depoimento, ela escolhe um fio para proteger o envelope. |
+
+As consequências usam, respectivamente, sq_brumdar_3, sq_eiran_3, trust_npc_hess_2 e sq_tovin_2. As de Hess podem ocorrer desde o início se a decisão já foi tomada e Liora está presente. As demais exigem ao menos a fase da investigação. Continuam disponíveis nos atos seguintes até acontecerem. Cada horário é uma possibilidade na agenda, sujeita à presença dos dois, aos festivais e ao limite de um encontro por dia.
+
 Mapa gerado a partir de [relacoes-moradores.js](../../../prototipo/relacoes-moradores.js), que é a fonte. Ao mudar a rede, gere de novo este mapa. Laços são dirigidos: a primeira coluna diz o que essa pessoa sente pela segunda. Força de −3 a +3.
 
 Uso no jogo: quando uma escolha muda a amizade de alguém em 3 pontos ou mais, quem tem laço de força 2 ou mais com essa pessoa sente metade da mudança (família e amor sempre; os demais laços só se já conhecem o jogador), proporcional à força. Rivais sentem o inverso. Os valores de cada morador reagem aos temas da escolha. Nenhum ajuste passa de ±3 por escolha.
@@ -57,6 +78,22 @@ Uso no jogo: quando uma escolha muda a amizade de alguém em 3 pontos ou mais, q
 
 | De | Para | Força | Nota |
 |---|---|---|---|
+| Brumdar | Corvus | +1 | Ouve o sino de baixo para localizar a vibração. |
+| Corvus | Brumdar | +1 | Confia a Brumdar a hora em que a torre pode ficar em silêncio. |
+| Brumdar | Mirela | +1 | Pede a Mirela um jeito de proteger o cabo sem tapar a madeira. |
+| Mirela | Brumdar | +1 | Deixa ao ferreiro a decisão de onde termina o forro. |
+| Eiran | Hess | +1 | Leva a Hess as marcas que o arreio deixou. |
+| Hess | Eiran | +1 | Aprende a tirar a medida pelo passo do animal. |
+| Eiran | Orlan | +1 | Reconhece na hospedaria o desconforto dos animais junto à parede. |
+| Orlan | Eiran | +1 | Aceita testar a sugestão do tratador antes de mudar todos os quartos. |
+| Eiran | Savra | +1 | Confia a Savra o que sente depois de cuidar de um bicho ferido. |
+| Savra | Eiran | +1 | Pergunta pelo tratador quando acaba o curativo. |
+| Hess | Liora | +1 | Ajusta a correia ao modo como Liora canta. |
+| Liora | Hess | +1 | Ensina Hess a ouvir a fivela entre dois versos. |
+| Tovin | Renko | +1 | Confere com Renko as marcas da cera antes de arquivar os recibos. |
+| Renko | Tovin | +1 | Faz Tovin distinguir uma dobra de papel de uma falha no selo. |
+| Tovin | Yael | +1 | Respeita os limites do depoimento de Yael. |
+| Yael | Tovin | +1 | Cobra de Tovin a proteção que ele prometeu. |
 | Sael | Pip | +1 | Entrega a ele os tubos de argila que a maré solta. |
 | Renko | Yael | +1 | Jura não conhecer os caminhos das mercadorias dela. |
 | Dagna | Brumdar | +2 | Contam juntos os martelos que racham na mesma galeria. |
@@ -65,6 +102,8 @@ Uso no jogo: quando uma escolha muda a amizade de alguém em 3 pontos ou mais, q
 | Hess | Mirela | +2 | Duas fivelas a pedido dela. |
 | Nimble | Orlan | +1 | Mede o quarto seis de novo. |
 | Ozzra | Sael | +1 | Recebeu a tábua de marés para olhar a hora, não a água. |
+| Zrix | Peregrino de Vaalara | +1 | Comparam a ponte do mapa com o leito seco. |
+| Thalindra | Yael | +1 | Investiga a origem de uma cópia no mercado noturno. |
 | Alaric | Hund | +2 | Guarda e ronda. |
 | Hund | Zrix | +1 | Escolta das caravanas. |
 | Thalindra | Mara | +1 | Arquivo e cartório. |

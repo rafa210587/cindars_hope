@@ -176,6 +176,11 @@
         }else{
           if(p.tipo==='orla'||p.tipo==='margem')outline(g,p);
           ground.objeto(g,p,season);
+          if(p.tipo==='fonte'){
+            const dry=surface(p.w,p.h);
+            ground.objeto(dry,p,season,false);
+            sprites.set(p.id+'-seca',dry.canvas);
+          }
         }
         sprites.set(p.id,g.canvas);
       }
@@ -242,7 +247,8 @@
   }
   function actor(p,batch,t,s){
     if(p.rails)return lances(p,batch,t,s);
-    const tile=batch?.sprites.get(p.id);
+    const dry=p.tipo==='fonte'&&!s?.adv?.fragments?.includes('water');
+    const tile=batch?.sprites.get(dry?p.id+'-seca':p.id);
     if(!tile)return null;
     const time=fixedMotion?.matches?0:t;
     const a={componentId:p.id,x:(p.x+p.cx)*sx,y:p.pe*sy,height:(p.pe-p.y)*sy,draw(g){
@@ -261,7 +267,9 @@
         const bob=p.water&&!p.fixed&&!fixedMotion?.matches?oscillation*(p.tipo==='barco'?1.1:.65):0;
         g.drawImage(tile,x,y+bob,w,h);
       }
-      if(p.tipo==='fonte'){globalThis.FazendaVisual.spring(g,time);g.save();g.scale(sx,sy);globalThis.AmbienteAnimado?.aguaFonte?.(g,time);g.restore();}
+      if(p.tipo==='fonte'&&s?.adv?.fragments?.includes('water')){
+        globalThis.FazendaVisual.spring(g,time);g.save();g.scale(sx,sy);globalThis.AmbienteAnimado?.aguaFonte?.(g,time);g.restore();
+      }
       if(p.tipo==='tina'||p.tipo==='barco'||p.tipo==='portal'){
         g.save();g.scale(sx,sy);g.translate(p.x,p.y);
         if(p.tipo==='portal'){

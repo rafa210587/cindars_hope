@@ -157,14 +157,14 @@ function passive(g,id,x,y,age,rank){
 }
 // Resposta ao contato. Os fragmentos acompanham a direção real e não
 // representam projéteis adicionais. Os tiros em série usam só o primeiro pulso.
-function martial(g,d,x,y,rank,t,pal,dx,dy){
+function martial(g,d,x,y,rank,t,pal,dx,dy,ally){
  const id=d.id,final=rank===3;
  const q=1-(1-t)**3,lift=sin(PI*t);
  const put=(key,color,u,v,k,flip)=>stamp(g,key,color,x+u,y+v,k,flip);
  if(d.school==='heavy'){
    const guard=['C03','C08','C23','C24'].includes(id);
    for(const s of [-1,1]){
-     const u=s*(guard?23:32)*q;
+     const u=s*(ally&&id==='C23'?27+4*q:(guard?23:32)*q);
      if(guard){
        put(id==='C08'?'fang':'plate',pal,u,-21-10*lift,1.35,s<0);
        if(final)put(id==='C24'?'mantle':'vault',id==='C08'?'blood':'brass',u,-32-9*lift,1.6,s>0);
@@ -366,7 +366,7 @@ function draw(g,ev,age,W,H){
  const put=(x,y,size=1,flip=false,key=shape)=>stamp(g,key,pal,originX+x,originY+y,size*strength,flip);
  const count=rank+2;
  g.save();g.globalAlpha*=min(1,phase*12,(1-phase)*3)*(reduced?.matches ? .45 : .95);
- if(rank>=2&&d.k<2)martial(g,d,originX,originY,rank,t,pal,dx,dy);
+ if(rank>=2&&d.k<2)martial(g,d,originX,originY,rank,t,pal,dx,dy,ev.ally);
  if(rank>=2&&d.k===2&&transformed(g,id,originX+(id==='A1'?18*dx:0),originY,rank,t,reach,dx,dy)){
    g.restore();return;
  }

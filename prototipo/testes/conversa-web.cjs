@@ -17,6 +17,10 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
  if(farm)await e(`Object.assign(partida(),{scene:'farm',x:.62,y:.36,hour:6});partida().village.visitor='npc_mella';
  HabitantesAnimados.farm=()=>[{kind:'npc',key:'npc_mella',x:952,y:348,height:44,dx:0,dy:1,moving:false}];true`);
  else await e(`Object.assign(partida(),{scene:'town',x:.502,y:.69});HabitantesAnimados.town=()=>[{kind:'npc',key:'npc_pip',x:771,y:685,height:44,dx:0,dy:1,moving:false}];true`);
+ if(mode==='oficios')await e(`partida().hour=12;
+ partida().village.chainLog.sq_eiran_3={done:true};partida().village.flags.filhote_solto=true;
+ HabitantesAnimados.town=()=>[{kind:'npc',key:'npc_eiran',x:771,y:685,height:44,dx:0,dy:1,moving:false}];true`);
+ if(mode==='stories')await e("partida().hour=12;partida().village.chainLog.sq_pip_1={done:true};true");
  await sleep(600);
  const frame=()=>e('new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(1))))');
  const btn=async i=>{for(const on of [true,false]){await e('pad.buttons['+i+'].pressed='+on);await frame()}};
@@ -26,6 +30,24 @@ module.exports=async({c,load,viewport,evaluate:e,press,sleep,until,assert,errors
  else await press('e','KeyE');
  await until('!shade.hidden&&shade.matches(".near-talk")',20);
  await sleep(550);
+ if(mode==='stories'||mode==='oficios'){
+   const job=mode==='oficios',initial=await e('partida().gold');
+   for(const label of job?['O que viu no chão?','Vender a rota aos rastreadores.']:['E a correspondência?','Vou com você.']){
+     const find=`[...panelBody.querySelectorAll('button')].find(b=>b.textContent.trim()===${JSON.stringify(label)})`;
+     await until('!!('+find+')',30);
+     await e('('+find+').click()');
+   }
+   if(job){
+     await until('panelBody.querySelector(".talk-line")?.textContent.includes("+35 ouro")',30);
+     assert.equal(await e('partida().village.stories.tracks.answer'),'sell');
+     assert.equal(await e('partida().gold'),initial+35);
+     assert.ok(await e('panelBody.scrollWidth<=panelBody.clientWidth'));
+     assert.deepEqual(errors,[]);console.log('Eiran · venda da rota, fala e pagamento');return;
+   }
+   await until('panelBody.querySelector(".talk-line")?.textContent.includes("me dá a mão")',30);
+   assert.equal(await e('partida().village.stories.letters.answer'),'hand');
+   assert.deepEqual(errors,[]);console.log('Pip · escolha e resposta na conversa');return;
+ }
  const before=await e('JSON.stringify([partida().bag,partida().village.node,partida().gold])');
  console.log(await e('[partida().x,partida().y,shade.firstElementChild.getBoundingClientRect().toJSON(),panelBody.scrollWidth,panelBody.clientWidth]'));
  require('fs').writeFileSync('Library/dialog-'+mode+'.png',Buffer.from((await c('Page.captureScreenshot',{format:'png'})).data,'base64'));

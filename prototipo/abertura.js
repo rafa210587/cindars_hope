@@ -2,10 +2,10 @@
 globalThis.AberturaVaalara=(()=>{
   const cenas=[
     ['A viagem','The journey','Depois de tantos dias na estrada, finalmente avistei Cindar’s Hope.','After so many days on the road, I finally caught sight of Cindar’s Hope.'],
-    ['A herança','The inheritance','Tudo começou com uma carta de alguém que já havia partido.','It all began with a letter from someone who was already gone.'],
-    ['A fazenda','The farm','Ele me deixou uma terra esquecida pelo tempo.','He left me a patch of land that time had forgotten.'],
-    ['A fonte de Anya','Anya’s spring','Mas havia algo naquela terra que ainda permanecia vivo.','But something in that soil was still alive.'],
-    ['O templo de Kanthor','The temple of Kanthor','“Procure Corvus, no templo da cidade. Ele guarda o que eu não pude contar.”','“Find Corvus at the town temple. He holds the secret I could never share.”']
+    ['A carta','The letter','Duas coisas vieram no envelope. A chave da fazenda e uma carta de Dário, irmão mais velho da minha mãe.','The envelope held two things. The farm key and a letter from Dário, my mother’s older brother.'],
+    ['A fazenda','The farm','A chave ainda girava. As botas boas do meu tio estavam junto à porta.','The key still turned. My uncle’s good boots stood by the door.'],
+    ['A fonte de Anya','Anya’s spring','Enchi a caneca na primeira bacia e despejei na segunda. Três pancadas vieram de baixo.','I filled the cup in one basin and poured it into the other. Three knocks came from underneath.'],
+    ['O templo de Kanthor','The temple of Kanthor','“Procure Corvus, no templo da cidade. Ele sabe cuidar de quem chega.”','“Find Corvus at the town temple. He looks after newcomers.”']
   ];
   function mount(body,start,{text,save,finish}){
     let index=start>=0&&start<cenas.length?start:0,paused=false,elapsed=0,last=performance.now(),frame,active=true;

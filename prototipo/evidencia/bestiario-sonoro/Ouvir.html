@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestiário sonoro · Cindar’s Hope</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:32px 5% 132px;max-width:1160px;background:radial-gradient(ellipse at top left,#233d39,transparent 640px),#10191a;color:#f7edd5;font:16px/1.5 system-ui}
+header,footer,small{color:#b2cac2}header{letter-spacing:3px;font-size:12px}h1,h2{font:normal 42px Georgia;margin:14px 0}h2{font-size:27px;margin-top:38px}p{max-width:760px}button,input,select{font:inherit;background:#203333;color:inherit;border:1px solid #48615d;border-radius:7px;padding:8px 13px;margin:3px;cursor:pointer}button:hover,button.on,button:first-child.main{background:#e7c58b;color:#132020}article{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid #314442}strong{display:block;font:21px Georgia;color:#f0cd95}a{color:#f0cd95}footer{padding:24px 0;font-size:14px}aside{position:fixed;bottom:0;left:0;right:0;padding:13px 5%;background:#172926;border-top:1px solid #658177;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}audio{width:min(490px,95%);height:39px}#agora{font-size:14px}
+</style>
+<header>CINDAR’S HOPE &nbsp; / &nbsp; VAALARA</header><h1>Bestiário sonoro</h1>
+<p>95 propostas para ouvir antes de entrar no jogo. Comece pela comparação de 16 segundos. Primeiro vêm o morcego e o ácaro. Aos 7,5 segundos entra a rainha. A música continua no mesmo volume.</p>
+<div><button class="main" data-id="Comparar">▶ Comparar volumes</button><button data-id="Chefes">7 chefes sem música · 0:49</button><button data-id="Combate">7 chefes com trilha · 1:03</button></div>
+<h2>Os sete chefes</h2><small>Na montagem com trilha, ouça o especial, os impactos, a reação de dor e a morte. Cada trecho dura nove segundos.</small>
+<section id="boss"></section>
+<h2>Outras criaturas · 88</h2><input type="search" id="busca" placeholder="Nome da criatura" aria-label="Nome da criatura"><select id="tipo" aria-label="Família"><option value="">Todas as famílias</option></select>
+<section id="comuns"></section>
+<footer>Fontes CC0 com recortes, camadas, afinação e efeitos. Rubberduck · <a href="https://opengameart.org/content/80-cc0-creature-sfx">Creature SFX 1</a> e <a href="https://opengameart.org/content/80-cc0-creture-sfx-2">Creature SFX 2</a> · Ogrebane · <a href="https://opengameart.org/content/monster-sound-pack-volume-1">Monster Sound Pack</a>. Algumas espécies compartilham gravações de origem. Os nomes em inglês seguem o catálogo do protótipo.</footer>
+<aside><span id="agora" aria-live="polite">Escolha uma amostra</span><audio controls id="player"></audio></aside>
+<script src="lista.js"></script><script>
+const familias={asa:'Alados',inseto:'Insetos',esporo:'Fungos e raízes',limo:'Limos e aquáticos',fogo:'Fogo',metal:'Metal e guardiões',humano:'Humanoides',rato:'Roedores',pedra:'Pedra',fera:'Feras',gelo:'Gelo e cristal',sombra:'Sombras',espectro:'Espectros'};
+for(const [k,v] of Object.entries(familias))tipo.add(new Option(v,k));
+function linha([id,n,d,en,f],b){
+const btn=(k,s)=>'<button data-id="'+id+'-'+k+'">'+s+'</button>';
+return '<article><div><strong>'+n+'</strong><small>'+(b?d:familias[f])+'</small></div><div>'+btn(0,'Especial')+(b?btn(1,'Dor'):'')+btn(2,'Morte')+(b?btn('mix','Com trilha'):'')+'</div></article>'}
+boss.innerHTML=lista.slice(0,7).map(r=>linha(r,true)).join('');
+function mostrar(){comuns.innerHTML=lista.slice(7).filter(r=>(!tipo.value||r[4]===tipo.value)&&r[1].toLowerCase().includes(busca.value.toLowerCase().trim())).map(r=>linha(r,false)).join('')||'Nenhuma criatura encontrada.'}
+busca.oninput=tipo.onchange=mostrar;mostrar();
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+document.querySelector('.on')?.classList.remove('on');b.classList.add('on');
+agora.textContent=(b.closest('article')?.querySelector('strong')?.textContent||'Vaalara')+' · '+b.textContent;
+player.src=b.dataset.id+'.mp3';player.play().catch(err=>{if(err.name!=='AbortError')agora.textContent='Não foi possível abrir a amostra.'})};
+</script></html>

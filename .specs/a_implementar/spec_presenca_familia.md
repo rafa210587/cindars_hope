@@ -1,0 +1,3 @@
+# Presença da família na fazenda
+
+Escopo autorizado como continuação de spec_familia_moradores. Usar casamentos e adoções registrados, horas do jogo, agenda e sprites articulados atuais. Reservar convivência na cabana e no quintal, respeitar sono, turnos, amigos, encontros, festivais, ausências e progresso de Nymirian e Maelor. Diferenciar bebê, irmãos, brincadeiras e descanso. Permitir conversa física e cuidado sem vantagens econômicas. Validar primeiro no simulador e conferir apoio, câmera e acesso no navegador. A planta modular tem fundo horizontal, piso ortogonal de 16 unidades e soleira central. Preservar a perspectiva externa existente e a escala do elenco.

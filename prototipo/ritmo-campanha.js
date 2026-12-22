@@ -42,6 +42,7 @@
       const name=globalThis.AldeiaDados.story.find(q=>q.id===id).name;
       return tr('Conclua “'+name+'”','Complete “'+(globalThis.Idioma?.texto(name)||name)+'”');
     };
+    if(destination>60&&!completed(s,'mq_act3_04_warden_of_silence'))return need('mq_act3_04_warden_of_silence');
     for(const [i,[floor,,,prior,end]] of stages.entries()){
       if(destination<floor)break;
       // Confira a passagem que a viagem cruza, sem impedir circulação no trecho já aberto.
@@ -50,7 +51,7 @@
       if(completed(s,end))continue;
       const reason=[need(prior),wait(s,i)].filter(Boolean).join(' · ');
       if(reason)return reason;
-      // Os servos necessários à missão de misericórdia aparecem até o andar 80.
+      // Permitir o retorno ao setor mesmo antes de integrar a Vida.
       if(destination>last)return need(end);
     }
     return '';

@@ -114,6 +114,10 @@ test('os 21 capítulos exigem seus objetivos e persistem recompensa única',t=>{
     const type={mq_act1_04_guardiao_da_agua:'enemy_cave_mite_queen',mq_act2_04_gate_of_frost:'enemy_rimelock_colossus',mq_act4_02_the_jailer:'enemy_void_herald'}[q.id];
     if(type){assert(A.actions(s,'quests').find(x=>x.id.endsWith('finish:'+q.id)).disabled);s.adv.kills[type]=1;}
     const part={mq_act1_05_fragmento_da_agua:'water',mq_act2_05_fragment_of_memory:'memory',mq_act3_05_fragment_of_life:'life'}[q.id];
+    if(part||q.id==='mq_act4_03_vel_karaum'){
+      const pace=require('../ritmo-campanha'),stage=pace.stages.findIndex(row=>row[4]===q.id);
+      s.day=s.village.lastDay=pace.due(s,stage);
+    }
     if(part){assert(A.actions(s,'quests').find(x=>x.id.endsWith('finish:'+q.id)).disabled);s.adv.fragments.push(part);}
     if(q.cost?.item_quest_ledger_page)for(const house of ['House_Archive','House_Registry','House_MarketHall']){s.scene='interior';s.house=house;act(s,'interior:page');}
     if(q.cost?.item_quest_litany_verse)for(const floor of [75,76,77]){s.scene='cave';s.adv.floor=floor;s.adv.visited['1-'+floor]={depth:floor,sites:[{kind:'treasure',x:s.x,y:s.y}]};act(s,'caveChest:verse');}
@@ -127,6 +131,10 @@ test('os 21 capítulos exigem seus objetivos e persistem recompensa única',t=>{
     if(q.id.includes('quiet_priest'))act(s,'residents:verdict:exile');
     if(q.id.includes('broken_remembrance'))s.adv.carried.push('hope');
     if(q.id.includes('final_choice')){assert(A.actions(s,'quests').find(x=>x.id.endsWith('finish:'+q.id)).disabled);s.adv.fragments.push('hope');s.adv.ending='protect';}
+    if(q.id==='mq_act4_03_vel_karaum'){
+      assert(A.actions(s,'quests').find(x=>x.id.endsWith('finish:'+q.id)).disabled);
+      act(s,'quests:vida:rush');
+    }
     act(s,'quests:finish:'+q.id);act(s,'quests:finish:'+q.id);gold+=q.gold;
     assert(s.village.quests[q.id].done,q.id);assert.equal(s.gold,gold);
   }

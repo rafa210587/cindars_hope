@@ -15,6 +15,69 @@ function meet(s,id,hour){
 }
 const residents=s=>V.actions(s,'residents');
 
+test('objetivos pendentes não expõem o texto de escolhas nem permitem executá-las',()=>{
+  let checked=0;
+  for(const q of D.chains){
+    const s=E.novo(),v=s.village;
+    v.quests.mq_act1_00.done=true;v.friend[q.npc]=150;s.adv.chapter=5;
+    for(const prior of D.chains.filter(p=>p.npc===q.npc&&p.step<q.step))v.chainLog[prior.id]={done:true};
+    meet(s,q.npc,RotinasCidade.night(q.npc)?21:12);
+    V.act(s,'v:residents:request:'+q.id);
+    const sc=C.get(q.id);
+    for(const a of residents(s).filter(a=>a.disabled&&a.id.includes(':scene:'+q.id+':'))){
+      checked++;
+      assert.ok(!sc.choices.some(c=>[a.label,a.detail,a.disabled].some(t=>t.includes(c.label.pt))),q.id);
+      V.act(s,a.id);assert.equal(v.chainLog[q.id].done,false);
+    }
+  }
+  assert.ok(checked>=100);
+});
+
+test('ausência de Pip e Liora vale por turno, visita, festa e encontro já agendado',()=>{
+  const M=require('../encontros-moradores'),F=require('../retorno-fonte');
+  for(const id of ['npc_pip','npc_liora']){
+    const s=E.novo(),v=s.village;
+    v.quests.mq_act3_05_fragment_of_life={done:true};
+    v.flags[id==='npc_pip'?'pip_morto':'liora_morta']=true;
+    v.chosen=id;v.visitor=id;v.friend[id]=150;
+    for(let hour=0;hour<24;hour++){
+      s.hour=hour;
+      assert.equal(RotinasCidade.plan(s,id).place,undefined);
+      assert.ok(!RotinasCidade.peopleAt(s,'town').includes(id));
+      assert.ok(!V.actions(s,'visitors').some(a=>a.id.endsWith(':talk')));
+    }
+    s.hour=12;s.scene='town';V.act(s,'v:residents:talk');
+    assert.equal(v.friend[id],150);
+    const scene=M.scenes.find(q=>q.present.includes(id));
+    assert.ok(scene);s.hour=scene.hour;v.encounters={[scene.id]:s.day};
+    assert.ok(!M.active(s));
+    for(const day of Object.keys(D.festivals)){
+      s.day=Number(day);
+      for(s.hour=0;s.hour<24;s.hour++)assert.notEqual(RotinasCidade.hostOnDuty(s)?.[0],id);
+    }
+    if(id==='npc_pip'){
+      v.fountainVisit={id,phase:0,answer:-1};
+      assert.equal(F.read(s),null);F.answer(s,0);assert.equal(v.fountainVisit.answer,-1);
+    }
+  }
+});
+
+test('ao carregar, a ausência libera vagas e mantém vínculo e histórico do morador',()=>{
+  for(const id of ['npc_pip','npc_liora']){
+    const s=E.novo(),v=s.village;
+    v.quests.mq_act3_05_fragment_of_life={done:true};
+    v.flags[id==='npc_pip'?'pip_morto':'liora_morta']=true;
+    v.friend[id]=80;v.companions[id]=0;v.focus=id;v.visitor=id;v.party=[id];
+    let raw;const mem={setItem:(_,data)=>raw=data,getItem:()=>raw};
+    assert.ok(E.salvar(s,'teste',mem));
+    const copy=E.carregar('teste',mem);assert.ok(copy);V.init(copy);
+    const w=copy.village;
+    assert.deepEqual(w.party,[]);assert.equal(w.focus,null);assert.equal(w.visitor,null);
+    assert.equal(w.friend[id],80);assert.equal(w.companions[id],0);
+    assert.ok(!V.actions(copy,'companions').some(a=>a.id.endsWith(':'+id)));
+    assert.ok(!V.info(copy,'companions').join(' ').includes(D.people[id].name));
+  }
+});
 test('toda cena pertence a um pedido real e tem tradução',()=>{
   const ids=new Set(D.chains.map(q=>q.id).concat(['trust_npc_tibbet_3',...['tibbet','mella','sael','hess','velorin'].flatMap(n=>['trust_npc_'+n+'_1','trust_npc_'+n+'_2'])]));
   for(const id of C.ids){

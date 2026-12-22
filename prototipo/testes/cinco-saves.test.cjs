@@ -18,3 +18,21 @@ test('cinco campanhas isoladas preservam original, teste e alteração concorren
   assert.ok(E.conflito(reset));
   assert.deepEqual([...E.campanhas,'teste'].map(id=>E.carregar(id,disk).day),[1,2,10,4,5,6]);
 });
+test('reinício após falta de espaço conserva a revisão do slot vazio',()=>{
+  const id='campanha2',rows=new Map();
+  let full=true;
+  const disk={getItem:k=>rows.get(k)??null,setItem(k,v){
+    if(full)throw new Error('quota');
+    rows.set(k,v);
+  }};
+  const pending=E.reiniciar(id,null);pending.day=4;
+  assert.equal(E.salvar(pending,id,disk),false);
+  assert.equal(E.conflito(pending),false);
+  assert.equal(rows.size,0);
+  const reset=E.reiniciar(id,pending);
+  full=false;
+  assert.ok(E.salvar(reset,id,disk));
+  assert.equal(E.carregar(id,disk).day,1);
+  assert.equal(E.salvar(pending,id,disk),false);
+  assert.ok(E.conflito(pending));
+});

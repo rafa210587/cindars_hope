@@ -185,9 +185,9 @@
      if(f.chosen&&f.chosen!==o.id)continue;
      const row=el('div','');
      row.style.cssText='display:flex;align-items:center;gap:10px;padding:8px;margin:5px 0;border-radius:7px;background:#192925;border:1px solid '+(specialist(f)?'#ffd478':'#756244');
-     const npc=clients[client(o.id)],file=globalThis.Retratos?.find(path=>path.startsWith(npc+'_'));
+     const npc=clients[client(o.id)],file=globalThis.RetratosFeicoes?.rosto('npc_'+npc);
      if(file){
-       const pic=el('img','',row);pic.src='retratos/'+file;pic.alt=D.people['npc_'+npc].name;
+       const pic=el('img','',row);pic.src=file;pic.alt=D.people['npc_'+npc].name;
        pic.style.cssText='width:54px;height:60px;object-fit:cover;object-position:top;border-radius:5px;image-rendering:pixelated';
      }
      const key=f.preview||[o.item,o.item+'_silver',o.item+'_premium',o.item+'_gold',o.item+'_senya1',o.item+'_senya2',o.item+'_senya3'].find(k=>grade(k)>=(o.minimum||0)&&eligibleLots(s,k)>=o.qty)||(o.minimum?o.item+'_silver':o.item);

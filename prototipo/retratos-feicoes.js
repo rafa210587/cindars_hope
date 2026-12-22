@@ -5,9 +5,9 @@
   const pastas = {
     npc_brumdar:'brumdar_ferro_quieto', npc_dagna:'dagna_rocha_morna', npc_nimble:'nimble_galhobaixo',
     npc_pip:'pip_semente_solta', npc_ozzra:'ozzra_fumacazul', npc_renko:'renko_tres_sorrisos',
-    npc_gruta:'gruta_panela_funda', npc_mara:'mara_vellum', npc_sylveth:'sylveth', npc_yael:'yael_noite_mansa',
-    npc_thalindra:'thalindra_veu_de_lua', npc_maelor:'maelor_cinza', npc_velorin:'anciao_velorin',
-    npc_gurd:'gurd_carvalho_torto', npc_hund:'hund_carvalho_torto', npc_zrix:'zrix_das_estradas',
+    npc_gruta:'gruta_panela_funda', npc_mara:'mara_vellum', npc_yael:'yael_noite_mansa',
+    npc_thalindra:'thalindra_veu_de_lua',
+    npc_gurd:'gurd_carvalho_torto', npc_hund:'hund_carvalho_torto',
     npc_savra:'savra_escama_verde', npc_alaric:'ser_alaric_veyr', npc_mirela:'mirela_dos_lacos',
     npc_orlan:'orlan_pouso_curto', npc_mella:'mella_forno_quente', npc_eiran:'eiran_valeclaro',
     npc_liora:'liora_canta_rio', npc_sael:'sael_mare_quieta', npc_hess:'hess_couro_fundo',
@@ -20,17 +20,23 @@
     oficina:['npc_brumdar','npc_dagna','npc_nimble','npc_gurd','npc_ozzra','npc_hess'],
     beira:['npc_eiran','npc_savra','npc_sael','npc_zrix','npc_yael','npc_maelor','npc_tibbet']
   };
-  // Sem retrato pintado: usa o sprite de corpo, ampliado em pixel art, até a arte existir.
-  const corpos = { npc_corvus:'npc_corvus', npc_vaalara_wanderer_01:'npc_vaalara_wanderer_01' };
+  // Os novos recortes usam o próprio ID. A imagem neutra também serve aos painéis.
+  const articulados = new Set(['npc_corvus','npc_vaalara_wanderer_01','npc_nymiriano',
+    'npc_zrix','npc_velorin','npc_maelor','npc_sylveth']);
   const fundoDe = {};
   for (const [nome, ids] of Object.entries(fundos)) for (const id of ids) fundoDe[id] = nome;
   const perfil=Object.freeze({limiteClaro:90,limiteEscuro:65,busca:4,limiteTonalidade:16});
   const api = {
     perfil,
-    rosto(id, feicao = 'neutral') { const p = pastas[id]; return p ? 'retratos/feicoes/' + p + '_' + feicao + '.webp' : null; },
-    corpo(id) { return corpos[id] ? 'retratos/corpos/' + corpos[id] + '.png' : null; },
+    rosto(id, feicao = 'neutral') {
+      const novo=articulados.has(id);
+      const p=novo?id.slice(4):pastas[id];
+      if(!p)return null;
+      const dir=novo&&feicao==='neutral'?'retratos/':'retratos/feicoes/';
+      return dir+p+'_'+feicao+(novo?'.png':'.webp');
+    },
     fundo(id) { return 'retratos/fundos/bg_' + (fundoDe[id] || 'praca') + '.webp'; },
-    tem(id) { return Boolean(pastas[id]); },
+    tem(id) { return articulados.has(id)||Boolean(pastas[id]); },
     aplicar
   };
   globalThis.RetratosFeicoes = api;
@@ -40,7 +46,7 @@
     if(cache.size>limiteCache){const [antigo,anterior]=cache.entries().next().value;cache.delete(antigo);URL.revokeObjectURL(anterior);}
   }
   function aplicar(img,path){
-    if(!img||!path||typeof document==='undefined')return;
+    if(!img||!path||typeof document==='undefined'||path.endsWith('.png'))return;
     if(cache.has(path)){const url=cache.get(path);cache.delete(path);cache.set(path,url);img.src=url;return;}
     if(img.dataset.franjaPendente)return;
     const processar=()=>{

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elenco de Vaalara • Audição</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 20% 0%,#243d39,transparent 60%),#101b21;color:#faeed5;font:16px/1.5 system-ui;margin:0 auto;max-width:980px;padding:4vw}h1,h2{font:normal clamp(34px,5vw,54px) Georgia;margin:6px 0 18px}h2{font-size:27px;margin:6px 0}p{color:#c3d6cc;margin:7px 0 14px}a,small,b{color:#efbf7e}small,b{letter-spacing:1px;font:600 13px monospace}section{position:sticky;top:0;background:linear-gradient(120deg,#203c37,#243341);border:1px solid #69806d;padding:18px;border-radius:16px;box-shadow:0 8px 22px #0005}audio{width:100%;height:40px}footer{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:14px}main{margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}button{border-radius:12px;text-align:left;background:#192e30;color:inherit;font:inherit;padding:14px;border:1px solid #45635c;cursor:pointer}button:hover,button:focus-visible{border-color:#eec180}button[aria-pressed=true]{color:#172623;background:#eec180}span{display:block;font:13px/1.6 monospace;opacity:.85}label{margin-left:auto}@media(max-width:520px){body{font-size:14px}section{padding:12px}footer{gap:8px}label{margin-left:0}}
+</style>
+<small>CINDAR’S HOPE &nbsp; / &nbsp; AUDIÇÃO DE PERSONAGENS</small>
+<h1>Vozes de Vaalara</h1>
+<p>Escolha uma voz ou ouça a sequência inteira. Os trechos estão sem música para facilitar a comparação.</p>
+<section>
+<div aria-live="polite"><b></b><h2></h2><p></p></div>
+<audio controls src="Previa.mp3" preload="metadata"></audio>
+<footer><a id="origem" target="_blank" rel="noopener"></a><a id="lic"></a><a id="clip" download>MP3 isolado</a><label><input type="checkbox"> Repetir trecho</label></footer>
+</section>
+<main></main>
+<footer><a href="Previa.mp3" download>Baixar prévia</a><a href="Creditos.txt">Fontes, licenças e edição</a></footer>
+<script src="elenco.js"></script>
+<script>
+const $=s=>document.querySelector(s),a=$('audio'),stamp=t=>Math.floor(Math.round(t)/60)+':'+String(Math.round(t)%60).padStart(2,'0')
+let atual=0
+const botoes=elenco.map((f,i)=>{
+ const btn=document.createElement('button'),linha=document.createElement('span')
+ btn.textContent=f.label;linha.textContent=stamp(f.at)+' · '+f.credit.split(' — ')[0].replace('’s Horror Voicepack','')
+ btn.append(linha);$('main').append(btn)
+ btn.onclick=()=>{a.currentTime=f.at;mostrar(i);a.play()}
+ return btn
+})
+function mostrar(i){
+ atual=i;const f=elenco[i]
+ $('b').textContent=String(i+1).padStart(2,'0')+' / '+elenco.length+' · '+stamp(f.at)
+ $('h2').textContent=f.label;$('section p').textContent=f.note
+ $('#origem').textContent=f.credit.split(' — ')[0];$('#origem').href=f.url
+ $('#lic').textContent=f.lic;$('#lic').href=f.link;$('#clip').href=f.id+'.mp3'
+ botoes.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+}
+a.ontimeupdate=()=>{
+ if(a.seeking)return
+ const f=elenco[atual]
+ if($('input').checked&&!a.paused&&a.currentTime>=f.at+f.duration&&a.currentTime<f.at+f.duration+.48){a.currentTime=f.at;return}
+ const i=elenco.findLastIndex(t=>t.at<=a.currentTime+.001)
+ if(i>=0&&i!==atual)mostrar(i)
+}
+mostrar(0)
+</script></html>

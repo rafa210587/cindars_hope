@@ -57,30 +57,66 @@ globalThis.Manequim=(()=>{
     const dx=b[0]-a[0],dy=b[1]-a[1];
     tile(ctx,sheet,uv,middle(a,b,.5),w,Math.round(Math.hypot(dx,dy))+w*.75,mirror,Math.atan2(-dx,dy),'bar');
   }
-  // A montagem visual não desloca os pontos de uso da pose original.
-  function rig(p,row,flip){
+  // O mesmo contato da rotina governa o golpe e a inspeção. O minério
+  // tem uma única origem, com os punhos nos lados opostos da pedra.
+  function rig(p,row,flip,work){
     const v=views[row],dir=flip?-1:1;
     const x=round(p.hip[0]*.65),y=round(-p.hip[1]-(p.back?25:24));
     const pos=([u,w])=>[48+(u-48)*dir+x,w-y];
     const belt=pos(v.belt),head=add(pos(v.head),p.head[0]-p.chest[0],[1,0,-2,0,0][row]);
+    const u=work?.contact||0;
+    const ore=work?.row===16?add(belt,p.dx*(19+4*u),p.dy*3-5*u):null;
+    const lean=work?round(p.dx*4*u):0;
+    head[0]+=lean;
     const limbs=p.limbs.map(l=>{
       const right=row===0?l.s<0:row===3?l.s>0:l.near;
-      const shoulder=add(pos(v.shoulders[+right]),round((p.chest[0]-p.hip[0])*.75),-1);
+      const shoulder=add(pos(v.shoulders[+right]),round((p.chest[0]-p.hip[0])*.75)+lean,-1);
       const sign=right?dir:-dir;
       const swing=(l.hand[0]-p.hip[0]-p.dx*4+l.s*p.dy*14);
       const target=add(shoulder,sign*(row===2?0:1)+p.dx*4+swing*.95,22+Math.min(3,l.hand[1]-p.hip[1]-3)*.5);
-      const elbow=add(middle(shoulder,target,.53),-p.dx*2+sign,2);
+      // O punho sobe nas pontas do arco, em vez de esticar a manga do anão.
+      if(p.walk){
+        const reach=target[0]-shoulder[0];
+        const radius=l.near?24:22;
+        target[1]=shoulder[1]+round(Math.sqrt(Math.max(0,radius*radius-reach*reach)));
+      }
+      const hammer=work&&!ore&&l.s===(p.dx<-.1?-1:1);
+      if(ore){
+        target[0]=ore[0]-round(l.s*p.dy*8);
+        target[1]=ore[1]+round(l.s*p.dx*3);
+        // Ao envolver a pedra, o ombro avança sob a gola antes de
+        // estender o braço além dos dois segmentos de 13 px.
+        const reach=Math.hypot(target[0]-shoulder[0],target[1]-shoulder[1]);
+        if(reach>26){
+          const socket=middle(target,shoulder,26/reach);
+          shoulder[0]=socket[0];shoulder[1]=socket[1];
+        }
+      }else if(hammer){
+        const reach=row===1?10:row===4?16:23;
+        target[0]=shoulder[0]+round(p.dx*(reach-4*u)+sign*(1-Math.abs(p.dx))*6);
+        target[1]=shoulder[1]+round(row===1?17+7*u:6+13*u);
+      }
+      // Flexão perpendicular à linha ombro–punho. A profundidade reduz
+      // a abertura aparente de frente e a luva fecha o arco no retorno.
+      const dx=target[0]-shoulder[0],dy=target[1]-shoulder[1];
+      const span=Math.max(1,Math.hypot(dx,dy));
+      const bend=ore||hammer?Math.sqrt(Math.max(4,13*13-span*span/4)):4+dx*p.dx*.13;
+      const pole=ore||hammer?-Math.sign(dx):Math.abs(p.dx)>.1?-p.dx:sign*.45;
+      const elbow=add(middle(shoulder,target,.5),pole*bend*dy/span,-pole*bend*dx/span);
       const root=add(belt,sign*(row===2?2:7),6);
       const side=row===2,diagonal=row===1||row===4;
       const foot=[48+round(l.foot[0]*(side?1.15:1.05)+sign*(diagonal?3:side?0:2)),86+round(l.foot[1]*(diagonal?.68:.8))];
-      const knee=add(middle(root,foot,.52),p.dx*3,-1);
-      return {shoulder,elbow,hand:target,root,foot,knee,near:l.near,right,z:l.foot[2]};
+      // A fase de balanço já está na pose do Piloto. Conserve a flexão
+      // projetada, inclusive quando a bota passa sob o avental.
+      const flex=l.knee[0]-(l.thigh[0]+l.foot[0])*.5;
+      const knee=add(middle(root,foot,.5),flex,-1-Math.abs(flex)*.23);
+      return {shoulder,elbow,hand:target,root,foot,knee,near:l.near,right,z:l.foot[2],roll:l.roll,hammer};
     });
-    return {limbs,belt,head};
+    return {limbs,belt,head,ore};
   }
-  function paint(ctx,a,sheet,p,options={}){
+  function paint(ctx,a,sheet,p,options={},work,art){
     const row=Math.floor(a.frame/5),v=views[row],flip=a.flip;
-    const {limbs,belt,head}=rig(p,row,flip);
+    const {limbs,belt,head,ore}=rig(p,row,flip,work);
     const dims=proportions(a.key,options.proportions);
     const chest=round(v.width*dims.chest),waist=round(v.width*dims.waist),hem=round(v.width*dims.hem);
     const outfit=options.outfit||'forge',plate=outfit==='steel',plain=outfit==='shirt';
@@ -88,7 +124,7 @@ globalThis.Manequim=(()=>{
     const piece=(...args)=>tile(ctx,sheet,...args);
     const segment=(...args)=>bone(ctx,sheet,...args);
     const metal=[2,46,42,15,13],cloth=[2,53,70,10,9];
-    function leg({root,knee,foot}){
+    function leg({root,knee,foot,roll}){
       if(show('legs')){
         segment(cloth,root,knee,round(15*dims.legs));
         segment([0,35,76,10,7],knee,middle(knee,foot,.74),round(13*dims.legs));
@@ -96,20 +132,27 @@ globalThis.Manequim=(()=>{
       if(show('boots')){
         const toe=add(foot,p.dx*3,0);
         const uv=row===0?[0,33,81,16,11]:row===3?[3,36,80,14,11]:row===2?[2,23,78,18,11]:row===1?[1,34,80,16,11]:[4,30,79,15,12];
-        piece(uv,toe,(row===2?18:16)+round((dims.legs-1)*9),12,flip,0,'bar');
+        piece(uv,toe,(row===2?18:16)+round((dims.legs-1)*9),12,flip,p.dx*roll*.11,'bar');
         if(plate)piece(metal,knee,round(11*dims.legs),8,flip);
       }
     }
-    function arm({shoulder,elbow,hand,right}){
+    function prop(point){
+      if(!art||options.only)return;
+      // Centro da empunhadura medido em cada célula de 32 px.
+      const grip=ore?[16,22]:[[14,15],[15,15],[15,17],[15,17],[15,15],[14,15]][work.frame];
+      ctx.save();ctx.translate(...point);
+      ctx.scale(p.dx<-.1||row===0?-1.2:1.2,1.2);
+      if(!ore)ctx.rotate(.25+work.contact*.48);
+      ctx.drawImage(art,work.frame*32,work.row*32,32,32,-grip[0],-grip[1],32,32);
+      ctx.restore();
+    }
+    function arm({shoulder,elbow,hand,right,hammer}){
       const mirror=right===flip;
       const width=round(12*dims.arms);
       if(show('arms')){
-        segment([0,65,45,12,12],middle(shoulder,elbow,.32),elbow,width,mirror);
+        segment([0,65,45,12,12],middle(shoulder,elbow,.22),elbow,width,mirror);
+        piece([0,66,49,10,8],elbow,width-1,width-1,mirror);
         if(plate)segment(metal,shoulder,middle(shoulder,elbow,.65),13,mirror);
-      }
-      if(show('gloves')){
-        segment(plate?metal:[0,65,55,12,12],middle(elbow,hand,.4),hand,width-1,mirror);
-        piece([0,65,61,11,10],hand,width-1,12,mirror);
       }
       if(show('shoulders')){
         const cap=width+(row===2?4:row===1||row===4?3:2);
@@ -118,6 +161,11 @@ globalThis.Manequim=(()=>{
           const uv=row===0?[0,63,34,13,12]:row===1?[1,59,37,14,12]:row===3?[3,62,34,14,11]:row===4?[4,51,39,14,12]:metal;
           piece(uv,shoulder,cap+(plate?2:0),plate?16:14,mirror);
         }
+      }
+      if(show('gloves')){
+        segment(plate?metal:[0,65,55,12,12],middle(elbow,hand,.28),hand,width-1,mirror);
+        if(hammer)prop(hand);
+        piece([0,65,61,11,10],hand,width-1,12,mirror);
       }
     }
     const body=()=>{
@@ -178,7 +226,9 @@ globalThis.Manequim=(()=>{
       if(show(fringe))ctx.drawImage(sheet,27,row*96+seam,45,60-seam,27,seam,45,60-seam);
       ctx.restore();
     }
-    ctx.save();ctx.imageSmoothingEnabled=false;
+    // No mapa, filtre apenas a redução. Com zoom, desenhe as peças na
+    // resolução da câmera sem interpolar as bordas da folha de 96 px.
+    ctx.save();ctx.imageSmoothingEnabled=!!a.world&&(ctx.getTransform?.()?.a??1)<1;
     limbs.slice().sort((a,b)=>a.z-b.z).forEach(leg);
     if(options.armor){
       // Projeta a roupa do protagonista nas juntas do anão. A escala converte
@@ -200,8 +250,13 @@ globalThis.Manequim=(()=>{
       ctx.restore();return;
     }
     const front=l=>row===0||row!==3&&l.near;
+    if(ore&&p.back)prop(ore);
     limbs.filter(l=>!front(l)).forEach(arm);
-    body();hair();limbs.filter(front).forEach(arm);face();
+    body();hair();
+    if(work)face();
+    if(ore&&!p.back)prop(ore);
+    limbs.filter(front).forEach(arm);
+    if(!work)face();
     if(options.bones){
       ctx.strokeStyle='#ffe684';ctx.lineWidth=.75;
       for(const l of limbs)for(const chain of [[head,l.shoulder,l.elbow,l.hand],[head,belt,l.root,l.knee,l.foot]]){

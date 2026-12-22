@@ -2,8 +2,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const E=require('../estado'),A=require('../aventura');require('../aldeia');require('../mochila');
 const cases=[
-  ['enemy_cave_mite_queen',10,'miteBrood','enemy_cave_mite',110],
-  ['enemy_fungal_patriarch',20,'action_fungal_patriarch_special','enemy_spore_crawler',218]
+  ['enemy_cave_mite_queen',10,'miteBrood','enemy_cave_mite',185],
+  ['enemy_fungal_patriarch',20,'action_fungal_patriarch_special','enemy_spore_crawler',367]
 ];
 for(const [boss,floor,move,ally,hp] of cases){
   test('abertura de '+boss+' sinaliza no chefe, preserva a remessa de lacaios ao recarregar e não atinge o jogador',()=>{

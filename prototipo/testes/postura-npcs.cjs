@@ -4,11 +4,13 @@
 module.exports=async({c,evaluate,until,errors,assert,fs,path,base})=>{
   const dir=path.resolve(base,'../Library/postura-npcs');
   fs.mkdirSync(dir,{recursive:true});
-  await c('Page.navigate',{url:'http://127.0.0.1:8785/testes/catalogo-npcs.html#npc_hess/walk/7'});
+  const port=Number(process.env.PROTO_POSTURA_PORT||8785);
+  await c('Page.navigate',{url:'http://127.0.0.1:'+port+'/testes/catalogo-npcs.html#npc_hess/walk/7'});
   await until('document.querySelector("#status")?.hidden');
   await evaluate('document.querySelector("#play").click()');
   const keys=await evaluate('Object.keys(RotinasCidade.profiles)');
   assert.equal(keys.length,30);
+  if(process.env.PROTO_CORTES)return require('./cortes-npcs.cjs')({keys,fs,path,evaluate,errors,assert});
   const report=[],joints=[];
   for(const key of keys){
     const {png,original,checks,heights,comparison}=await evaluate(`(${audit.toString()})(${JSON.stringify(key)})`);

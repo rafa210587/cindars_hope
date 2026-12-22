@@ -260,6 +260,7 @@
     ctx.restore();
   }
   function drawGuardians(ctx,s,t,W,H,height=42){
+    globalThis.EscolasEfeitos?.drawFamiliars?.(ctx,s,W,H);
     if(!s.adv||s.adv.dead)return;
     const f=frame(s,t);
     for(const ev of f.events){
@@ -918,7 +919,9 @@
       stamp(ctx,braced||attackId==='wardenBash'||attackId.includes('shield_bash')?'shield-side':'ward',x+side*height*.22,y-height*.48,height*.58,p);
     }
     const baseBar=y-height-(height>=68?13:6)-(elevacaoExtra[e.type]||0);
-    const yBar=!f.study&&Math.abs(s.x*W-x)<(e.boss?46:32)&&baseBar>s.y*H-50&&baseBar<s.y*H+9
+    const ally=!f.study&&globalThis.GrupoCampanha?.active?.(s);
+    const crowded=ally&&Math.abs(ally.x*W-x)<46&&baseBar>ally.y*H-60&&baseBar<ally.y*H+9;
+    const yBar=crowded?y+7:!f.study&&Math.abs(s.x*W-x)<(e.boss?46:32)&&baseBar>s.y*H-50&&baseBar<s.y*H+9
       ?s.y*H-51:baseBar;
     if(e.eliteAffix&&e.name&&(e.id===v.target||e.pending||e.hp<e.maxHp)){
       const text=e.id===v.target?e.name:e.name.split(' · ')[0];
@@ -1086,7 +1089,7 @@
     if(p<.5)diamond(ctx,tx,ty,7*(1-2*p),'#fff6cf');
     ctx.restore();
   }
-  function drawEffects(ctx,s,v,t,W,H,atlas,drawSprite){
+  function drawEffects(ctx,s,v,t,W,H,atlas,drawSprite,heldTarget){
     if(!s.adv)return;const f=frame(s,t);
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
     if(!f.study&&s.scene==='cave'){
@@ -1104,8 +1107,10 @@
         stroke(ctx,'#261923',5,tip);stroke(ctx,'#ffe59c',2.5,tip);
       }
     }
-    globalThis.GrimorioEfeitos?.fields(ctx,s,W,H);
-    globalThis.EscolasEfeitos?.fields(ctx,s,W,H);
+    const alliedField=s.scene==='cave'&&powers?.drawAllyEvent&&ctx.getTransform&&s.village?.party?.length?
+      (token,paint)=>powers.drawAllyEvent(ctx,{ally:token.ally,code:token.id,tx:token.x,ty:token.y,radius:token.radius},0,W,H,s,v,escala,paint):null;
+    globalThis.GrimorioEfeitos?.fields(ctx,s,W,H,alliedField);
+    globalThis.EscolasEfeitos?.fields(ctx,s,W,H,alliedField);
     if(s.adv.weaknessUntil>f.clock){
       const x=s.x*W+12,y=s.y*H-33+Math.sin(f.clock*4);
       stroke(ctx,'#452e55',4,[[x-4,y],[x,y+4],[x+4,y]]);
@@ -1196,7 +1201,11 @@
         const owner=!ev.enemy&&!ev.ally&&['M06','D23','C05','C21','S23','C24','S24','O24'].includes(code);
         const captive=ev.target!=null&&['S08','O08'].includes(code)&&v?.enemies?.find(e=>e.id===ev.target);
         const fx=owner?{...ev,x:s.x,y:s.y,tx:s.x,ty:s.y}:captive?{...ev,tx:captive.x,ty:captive.y}:ev;
-        if(powers?.drawEvent)powers.drawEvent(ctx,fx,age,W,H);
+        if(fx.chainAlly&&alliedField)
+          powers.drawAllyEvent(ctx,{...fx,ally:fx.chainAlly},age,W,H,s,v,escala);
+        else if(fx.ally&&!fx.enemy&&s.scene==='cave'&&powers?.drawAllyEvent&&ctx.getTransform)
+          powers.drawAllyEvent(ctx,fx,age,W,H,s,v,escala);
+        else if(powers?.drawEvent)powers.drawEvent(ctx,fx,age,W,H);
         else globalThis.GrimorioEfeitos?.draw(ctx,fx,age,W,H);
         continue;
       }
@@ -1212,7 +1221,7 @@
             diamond(ctx,px,py,2+i*.4,'#caa9e6');
           }
         }
-        if(ev.down&&!playerHit&&ev.creature&&age<500){
+        if(ev.down&&!playerHit&&ev.creature&&age<500&&ev.target!==heldTarget){
           const q=age/500;
           ctx.save();ctx.globalAlpha*=1-q;ctx.translate(tx,ev.ty*H);ctx.rotate(Math.sign(ev.tx-ev.x||1)*q*.50);
           ctx.scale(1+.07*q,1-.4*q);if(q<.16)ctx.filter='brightness(2)';
@@ -1237,9 +1246,24 @@
             }
           }else if(ev.kind==='deflect'){
             const bladeParry=!playerHit&&(ev.art==='mirrorRiposte'||ev.art==='mirrorReturn');
-            if(!bladeParry&&!(s.adv.grace>s.adv.clock)){rune(ctx,tx,ty,age/350,palette.ward,'ward');stamp(ctx,'ward',tx,ty,29,age/330);}
+            if(!bladeParry&&!(s.adv.grace>s.adv.clock)){
+              if(playerHit&&s.village?.party?.length){
+                // Abrir a guarda ao redor do herói e levar o selo ao pé do escudo.
+                const r=23+3*sat(age/350);
+                ctx.save();ctx.globalAlpha*=sat((350-age)/115);
+                stroke(ctx,palette.ward[1],2,[[tx-r,ty-16],[tx,ty-29],[tx+r,ty-16],[tx+r-4,ty+14],[tx,ty+28],[tx-r+4,ty+14],[tx-r,ty-16]]);
+                stamp(ctx,'ward',tx,ty+23,17,age/330);
+                ctx.restore();
+              }else{
+                rune(ctx,tx,ty,age/350,palette.ward,'ward');stamp(ctx,'ward',tx,ty,29,age/330);
+              }
+            }
           }else{
             const color=playerHit?palette.blood:col;
+            // Preservar a silhueta da arma no primeiro quadro do impacto.
+            ctx.save();
+            if(playerHit||ev.art==='companion'||/^weapon_(axe_|sword_blackstone)/.test(ev.art))
+              ctx.globalAlpha*=.22+.78*sat(age/105);
             if(ev.contactRadius&&age<100&&ev.amount>0){
               const d=Math.hypot(tx-x,ty-y)||1,ux=(tx-x)/d,uy=(ty-y)/d;
               const end=Math.max(0,d-ev.contactRadius),start=Math.min(end,Math.max(16,end*.48));
@@ -1264,15 +1288,27 @@
             const kind=playerHit&&ev.guarded?'ward':playerHit?'blood':family;
             stamp(ctx,kind,tx,ty,ev.down?31:23,age/330);
             if(ev.weight&&ev.amount>0&&age<210)weightAccent(ctx,ev,tx,ty,age,W,H);
+            ctx.restore();
           }
         }
         if(p<1&&ev.amount>0&&!v?.hiddenHUD?.includes('damage')){
-          const lift=(ev.creature&&!playerHit?creatureHeight-7:9)+ease(p)*19;
+          const lift=(playerHit?29:ev.creature?creatureHeight-7:9)+ease(p)*19;
           ctx.globalAlpha*=Math.min(1,(1-p)*3);
           ctx.font=ev.weight?'bold 15px "Segoe UI", system-ui, sans-serif':'bold 12px "Segoe UI", system-ui, sans-serif';ctx.textAlign='center';ctx.lineWidth=3;
           ctx.strokeStyle='#24191e';ctx.fillStyle=playerHit?'#ffa58c':ev.aimed?'#70ffdb':col[2];
           const text='−'+ev.amount+(ev.critical?'!':'');
-          ctx.strokeText(text,tx,ty-lift);ctx.fillText(text,tx,ty-lift);
+          // Ao atacar para baixo, o texto sobre o alvo cairia no rosto do herói.
+          const ally=!playerHit&&globalThis.GrupoCampanha?.active?.(s);
+          let offset=!playerHit&&ty>y&&Math.abs(tx-x)<19&&/^weapon_(axe_|sword_blackstone)/.test(ev.art)?29:0;
+          if(ally){
+            // Reservar a trajetória inteira do texto para que ele não troque de lado ao subir.
+            const half=ctx.measureText(text).width/2+17;
+            const crosses=(actor,d)=>ty>actor.y*H-53&&ty<actor.y*H+52&&Math.abs(tx+d-actor.x*W)<half;
+            const side=tx<ally.x*W?-1:1;
+            const lanes=[offset,side*29,-side*29,side*46,-side*46,side*60,-side*60];
+            offset=lanes.find(d=>!crosses(ally,d)&&!crosses(s,d))??offset;
+          }
+          ctx.strokeText(text,tx+offset,ty-lift);ctx.fillText(text,tx+offset,ty-lift);
         }
         // Elos adicionais saem da última criatura efetivamente atingida.
         if(ev.art?.includes('lightning_chain')&&ev.actor!=='player'&&age<275)lightning(ctx,x,y,tx,ty,age/275,palette.storm);

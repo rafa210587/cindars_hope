@@ -48,7 +48,7 @@ Use `.claude/skills/<name>/SKILL.md` when task matches:
 | `spec-execution` | Implementing any spec |
 | `gameplay-test-scenario` | Creating human test plan for runtime/gameplay specs |
 | `boss-encounter-audit` | Audit minor bosses, guardians and final choices when encounter access, phases or one-time rewards are in doubt. |
-| `animation-readability-audit` | Audit key poses, attack telegraphs and directional sprite timing when rig or sheet coverage can differ from live animation. |
+| `animation-readability-audit` | Audit articulated gait metrics against rendered frames, key poses, attack telegraphs and directional timing. |
 | `mining-relic-audit` | Audit ore extraction and deity rewards when material tiers, altar offerings or progression effects may be unreachable. |
 | `playtest-campaign-audit` | Audit a playable RPG campaign across systems, measure organic progression and coordinate a cross-domain review. |
 | `economy-loop-audit` | Audit prices, repeatable profit, crafting tiers and reward payouts across farm, town and cave. |
@@ -130,8 +130,9 @@ Use `.claude/skills/<name>/SKILL.md` when task matches:
 | `aseprite-authoring` | Edit existing pixel art as layered Aseprite candidates through CLI/Lua while preserving source, animation and import contracts |
 | `visual-asset-review` | Review static sprites and actual transparency against an approved reference |
 | `sprite-animation-review` | Review contacts, gait, timing and frame continuity |
+| `companion-combat-rig` | Build articulated pixel-art NPCs in the hero and Gurd style, audit equipment and abilities in eight directions and capture the game camera |
 | `companion-visual-integration` | Verify NPC identity across routine, following, combat and equipment transitions in the browser |
-| `isometric-character-motion` | Refine eight-direction humanoid poses, gait and actions in the prototype |
+| `isometric-character-motion` | Adapt eight-direction gait and actions by anatomy and pilot extreme poses in the prototype |
 | `isometric-creature-animation` | Author and integrate isometric monster and boss motion with gameplay timing |
 | `layered-character-equipment` | Fit modular equipment layers to NPC poses and check hand placement and occlusion |
 | `sprite-scene-integration` | Integrate approved sprites; check import, scale, sorting and collision |

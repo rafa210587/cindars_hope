@@ -160,18 +160,33 @@ test('a névoa do andar 100 permite a cura do companheiro de cajado',()=>{
  av.tick(s,.1);assert.equal(s.hp,45);
 });
 test('foco de arco pressiona postura e varinha aproveita exposição',()=>{
- function shot(id,focused,exposed){
+ function shot(id,focused,exposed,open=false){
    const {s,e}=cave();e.hp=e.maxHp=500;
    assert.ok(group.equip(s.village,key,{...gear,id}));
    if(focused)assert.ok(group.order(s,'focus'));
    if(exposed)e.coreExposed=s.adv.clock+5;
-   for(let i=0;i<10;i++)av.tick(s,.1);
+   if(open)e.weakUntil=s.adv.clock+5;
+   // A carga da varinha termina depois da antiga janela fixa de um segundo.
+   av.tick(s,.1);
+   const attack=group.members(s)[0].attack;
+   if(open||exposed)assert.equal(attack.intent,'heavy');
+   for(let i=0;i<19&&!attack.done;i++)av.tick(s,.1);
+   assert.ok(attack.done&&e.hp<500,id);
    return {damage:500-e.hp,posture:e.posture};
  }
  const normal=shot('weapon_bow_steel',false,false),focused=shot('weapon_bow_steel',true,false);
  assert.ok(focused.damage>normal.damage);
  assert.ok(focused.posture<(normal.posture??Infinity));
- assert.ok(shot('weapon_wand_simple',true,true).damage>shot('weapon_wand_simple',true,false).damage);
+ const exposed=shot('weapon_wand_simple',true,true).damage;
+ assert.ok(exposed>shot('weapon_wand_simple',true,false).damage);
+ // Mesma carga nos dois casos, para distinguir exposição de golpe pesado.
+ const charged=shot('weapon_wand_simple',true,false,true).damage;
+ assert.ok(exposed>charged);
+ // A exposição também aumenta o dano sem foco. Isole o ganho adicional
+ // da varinha acima desse multiplicador, com um ponto para arredondamento.
+ const passive=shot('weapon_wand_simple',false,true).damage;
+ const baseline=shot('weapon_wand_simple',false,false,true).damage;
+ assert.ok(exposed>charged*passive/baseline+1);
 });
 
 test('a primeira conversa dá um ponto e a prévia do minério confere com o presente diário e o aniversário',()=>{

@@ -44,7 +44,7 @@ test('jardins da cidade recolhem girassóis no inverno, trocam o solo e voltam n
 test('pose repetida continua se deslocando, roupa e animação invalidam o desenho',()=>{
   const paints=[],positions=[];
   const scene=vm.createContext({
-    document:{createElement:()=>({getContext:()=>({clearRect(){}})})},
+    document:{createElement:()=>({getContext:()=>({clearRect(){},scale(){}})})},
     GestosEquipados:{remaining:()=>-5,sample:()=>null},
     Mostruario:{slots:{weapons:{},cape:{}}},
     ForjaJogo:{model:()=>null,read:a=>({level:a.level})},
@@ -60,6 +60,20 @@ test('pose repetida continua se deslocando, roupa e animação invalidam o desen
   assert.equal(paints.length,4);
   a.level=1;draw(9,.25);draw(9,.26);
   assert.equal(paints.length,6);
+  a.level=0;
+  const buffers=[];
+  let zoom=1;
+  const camera={...g,getTransform:()=>({a:zoom}),drawImage(buffer,x,y,w,h){
+    buffers.push([buffer.width,buffer.height,x,y,w,h,this.imageSmoothingEnabled]);
+  }};
+  for(zoom of [1,3,3,1])draw(9,.26,camera);
+  assert.equal(paints.length,9);
+  assert.deepEqual(buffers,[
+    [160,144,-71,-84,160,144,false],
+    [320,288,-71,-84,160,144,false],
+    [320,288,-71,-84,160,144,false],
+    [160,144,-71,-84,160,144,false]
+  ]);
 });
 test('vinheta acompanha o jogador, preserva a resolução e não congela a névoa',()=>{
   const layers=[],blits=[],fog=[];

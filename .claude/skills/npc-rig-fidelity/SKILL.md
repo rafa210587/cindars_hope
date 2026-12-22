@@ -13,6 +13,8 @@ Leia [Método do Sael](metodo-sael.md) antes de editar. Comece pela aprovação 
 
 ## 1. Diagnosticar antes de editar
 
+Em caminhada, compare a saída de `node prototipo/testes/auditar-articulados.cjs` nas duas revisões. Avalie a pose que chega ao desenho. Para Sael inclua `SaelCamadas.attach`, para Brumdar use `Manequim.rig`, e para Gurd confira o alcance depois do ajuste da costura. Alterações de perspectiva podem mudar a distância projetada entre mão e ombro. Confira o lado oposto e os segmentos antes da projeção antes de concluir que um braço esticou.
+
 - Abra a referência aprovada e `prototipo/arte/habitantes/<id>.png`. Compare em escala nativa e ampliada com `testes/atelie-movimento.html` e `testes/catalogo-npcs.html` servidos da raiz do protótipo. No catálogo, a URL guarda personagem, ação e direção. Pause no defeito.
 - Anote ID, ação, direção, fase, roupa, objeto, diferença observada e causa provável. Distinga traço ausente na fonte, máscara estreita, pivô errado, ordem de desenho e erro de escala. Repita com o lado oposto.
 - Meça na célula de 96 px a linha das solas, centros do quadril, cinto e crânio, limites do queixo, ombros, mãos, largura do peito e barra. Compare a mesma fase. Na caminhada há 20 passos de animação por ciclo, cinco colunas na folha e oito rumos projetados. Consulte `HabitantesAnimados.gait` para a linha, coluna e reflexão reais.

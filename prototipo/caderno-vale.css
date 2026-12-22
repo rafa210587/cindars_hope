@@ -41,6 +41,15 @@
 .dialog[data-vale] .manifest-header p,.dialog[data-vale] #panelBody>.info{color:#f2e2c9}
 .dialog[data-vale] .manifest-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;padding:16px;align-items:start}
 .dialog[data-vale] .manifest-form>*{grid-column:1;min-width:0}
+#panelBody .manifest-form .choice-tiles{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;max-height:none}
+#panelBody .manifest-form .choice-tiles button{flex:0 0 80%;min-width:0;scroll-snap-align:start;font-size:13px;padding:6px}
+@media(max-width:680px){
+  #panelBody .manifest-form .choice-tiles{padding:0 0 2px;scrollbar-width:thin}
+  #panelBody .manifest-form .choice-tiles button{height:46px;padding:2px 6px}
+  #panelBody .manifest-form label{font-size:15px;margin:0 0 3px}
+  #panelBody .manifest-form .manifest-receipt{padding:5px 8px;margin:5px 0}
+  #panelBody .manifest-form .manifest-status{margin:4px 0;font-size:12px}
+}
 .dialog[data-vale] .manifest-form label,.dialog[data-vale] .manifest-form .info,.dialog[data-vale] .manifest-status{color:#502e24}
 .dialog[data-vale] .manifest-form label{font:var(--peso-destaque) 17px var(--serif);margin:4px 0 6px}
 .dialog[data-vale] .manifest-form :is(input,select){color:#37231f;background:#fff0c7;border:2px solid #94623e;font-size:15px;min-height:44px}

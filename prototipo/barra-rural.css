@@ -20,6 +20,16 @@
 .rural-charge small{font-size:12px;text-align:center}
 #interact{touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
 #stage:has(.rural.is-open) :is(#tutorial,#quest-hud){visibility:hidden}
+.rural-box .seed-packets[role=group]:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-height:98px;overflow:auto}
+.rural-box .seed-packets[role=group][hidden]{display:none}
+.rural-box .seed-packets button[data-seed]{display:flex;gap:5px;align-items:center;justify-content:center;min-height:42px;min-width:max-content;padding:3px 9px;color:#fff3c5;font-weight:bold}
+.seed-packets .bag-icon{display:grid;width:28px;height:28px}
+.seed-packets .bag-icon img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+@media(max-width:680px){
+  #stage #tutorial{left:8px;right:8px;top:124px;max-width:none;padding:8px 35px 9px 12px}
+  #stage #tutorial small{display:none}
+  #stage #tutorial strong{font-size:16px;margin:0 0 3px}
+}
 @media(max-width:760px){
   .rural{top:9px;font-size:12px}
   .rural .rural-switch{padding:2px 5px;gap:3px;min-height:32px}

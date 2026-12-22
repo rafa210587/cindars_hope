@@ -42,8 +42,8 @@ module.exports = async function ({load, viewport, evaluate, click, until, press,
   assert.deepEqual((await stored()).bag, bag);
   await viewport(412, 780);
   await press('j', 'KeyJ');
-  await until("!!document.querySelector('#quest-picker')");
-  await evaluate(`(() => {const picker = document.querySelector('#quest-picker'); picker.value = '${supplies}'; picker.dispatchEvent(new Event('change', {bubbles:true}));})()`);
+  await until("!!document.querySelector('.quest-roster button')");
+  await click('[data-quest-id="'+supplies+'"]');
   await until("document.querySelector('#quest-detail').innerText.includes('50')");
   assert.ok(await evaluate("document.querySelector('#panelBody').scrollWidth <= document.querySelector('#panelBody').clientWidth + 1"));
   await capture('diario-missoes-retrato');

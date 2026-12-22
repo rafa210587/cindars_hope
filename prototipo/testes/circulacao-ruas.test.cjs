@@ -4,12 +4,12 @@ require('../mundo-dados.js');
 const {path,collision,places}=require('../mundo.js');
 const {stalls}=require('../enderecos-cidade.js');
 const point=(x,y)=>({x:x/1250,y:y/833});
-function walk(from,to){
+function walk(from,to,density=1){
   const steps=path('town',from,to);
   assert.deepEqual(steps.at(-1),{x:to.x,y:to.y},'destino '+(to.area??JSON.stringify(to)));
   let previous=from;
   for(const step of steps){
-    const n=Math.ceil(Math.hypot((previous.x-step.x)*1536,(previous.y-step.y)*1024));
+    const n=Math.ceil(density*Math.hypot((previous.x-step.x)*1536,(previous.y-step.y)*1024));
     for(let i=0;i<=n&&n;i++)assert.ok(collision('town',previous.x+(step.x-previous.x)*i/n,previous.y+(step.y-previous.y)*i/n));
     previous=step;
   }
@@ -46,6 +46,12 @@ test('a curva da viela sul aceita a diagonal nos dois sentidos sem liberar cerca
 test('da praça a todas as 24 fachadas e aos marcos externos com retorno até o ponto exato',()=>{
   const origin=point(636,476);
   for(const target of places.town){walk(origin,target);walk(target,origin);}
+  // A diagonal antiga cortava uma quina sólida entre dois nós da grade.
+  const tavern=places.town.find(p=>p.area==='tavern');
+  const archive=places.town.find(p=>p.area==='door:House_Archive');
+  assert.equal(collision('town',247.557/1250,307.876/833),false);
+  walk(tavern,archive,8);
+  walk(archive,tavern,8);
 });
 test('feira permite atendimento, encontro e volta, mas impede que os pés atravessem cada banca',()=>{
   const market=places.town.find(p=>p.area==='door:House_MarketHall');

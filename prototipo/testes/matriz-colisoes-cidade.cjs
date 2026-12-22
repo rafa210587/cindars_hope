@@ -1,4 +1,5 @@
 'use strict';
+const assert=require('node:assert/strict');
 const load=f=>require('../'+f);load('mundo-dados.js');
 const w=load('mundo.js'),db=load('cidade-componentes.js'),roads=load('avenidas-cidade.js'),doors=load('enderecos-cidade.js');
 const animais=load('animais-cidade.js'),corpos=load('corpos-mundo.js');
@@ -112,5 +113,17 @@ if(require.main===module){
   fs.writeFileSync(alvo,JSON.stringify({escopo:'Cidade do protótipo, coordenadas 1250 × 833, estado inicial do editor. A resolução dos figurantes é isolada dos moradores.',catalogo:db.catalogo.length,total:matrix.length,componentes:matrix},null,2));
   const falhas=matrix.filter(r=>r.estado==='REVISAR');
   console.log(falhas.map(p=>p.id),Object.fromEntries(Object.entries(Object.groupBy(matrix,r=>r.estado)).map(([k,v])=>[k,v.length])));
-  if(falhas.length)process.exitCode=1;
 }
+// A CLI e a suíte exercitam a mesma matriz, inclusive os limites por ator.
+const actors=matrix.filter(p=>p.tipo==='animal'||p.tipo==='figurante');
+assert.equal(actors.length,16);
+assert.equal(new Set(actors.map(p=>p.id)).size,16);
+for(const item of actors){
+  assert.equal(item.estado,'AMOSTRADO',JSON.stringify(item));
+  assert.equal(item.n,item.tipo==='figurante'?4:/^animal-[123]$/.test(item.id)?32:3,item.id);
+}
+const figure=actors.find(item=>item.id==='figura-11');
+assert.ok(figure,'figura-11 ausente');
+assert.ok(Math.abs(figure.amostras[0].x-1099)<.001,'figura-11 x');
+assert.ok(Math.abs(figure.amostras[0].y-637)<.001,'figura-11 y');
+assert.deepEqual(matrix.filter(p=>p.estado==='REVISAR'),[]);

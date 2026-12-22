@@ -33,7 +33,7 @@
       const start=stage==='work'&&h<15.4?'back':
         stage==='back'&&h>=returnHour&&h<returnHour+.4?'work':
         stage==='back'&&h<9.6?'front':stage;
-      m={day:s.day,pos:post[start],stage:start,t,points:[],stride:0,dx:0,dy:1};memory.set(key,m);
+      m={day:s.day,pos:post[start],stage:start,t,stoppedAt:t,points:[],stride:0,dx:0,dy:1};memory.set(key,m);
     }
     if(stage!==m.stage){
       const points=[];let previous=m.pos,complete=true;
@@ -56,8 +56,9 @@
     }
     m.stride+=traveled;m.t=t;
     const moving=m.points.length>0;
+    if(moving||traveled>0)m.stoppedAt=t;
     return {x:m.pos.x*W,y:m.pos.y*H,dx:moving?m.dx:0,dy:moving?m.dy:stage==='work'?-1:1,
-      moving,distance:m.stride,sinceStop:0,untilMove:0};
+      moving,distance:m.stride,sinceStop:t-m.stoppedAt,untilMove:0};
   }
   const api={resolve};globalThis.TrajetoAtendentes=api;if(typeof module!=='undefined')module.exports=api;
 })();

@@ -280,7 +280,7 @@
       }
       if(phase>0&&d.k===0&&[3,8,23,24].includes(d.i)){
         for(const side of [-1,1]){
-          const u=x+side*(28-13*phase);
+          const u=x+side*(ev.ally&&id==='C23'?32+3*phase:28-13*phase);
           stroke([[u-side*5,y-33],[u,y-25],[u,y-13]],3,id==='C08'?color:'#99dfff');
           point(u,y-25,3,light);
         }
@@ -367,6 +367,55 @@
     if(!drawTechnique(ctx,ev,age,W,H))globalThis.GrimorioEfeitos?.draw(ctx,ev,age,W,H);
     if(foreground)globalThis.Assinaturas?.draw(ctx,ev,age,W,H);
   }
-  const api={profiles,draw,pose,drawTechnique,drawEvent,windMs};globalThis.PoderesVisuais=api;
+  // Amostrar a cena já ordenada. Uma névoa de magia aliada pode passar
+  // pelo rosto, mas não deve apagar as feições nem a reação do alvo.
+  const faces=[];
+  function drawAllyEvent(ctx,ev,age,W,H,state,view,scale,paint){
+    const m=ctx.getTransform();
+    if(m.b||m.c||m.a<=0||m.d<=0)return paint?paint():drawEvent(ctx,ev,age,W,H);
+    let used=0;
+    function preserve(actor,lift,radius){
+      const r=Math.ceil(radius*m.a),x=Math.round(actor.x*W*m.a+m.e)-r,y=Math.round((actor.y*H-lift)*m.d+m.f)-r;
+      if(x+2*r<0||x>=ctx.canvas.width||y+2*r<0||y>=ctx.canvas.height)return;
+      let tile=faces[used];
+      if(!tile||tile.r!==r){
+        const image=document.createElement('canvas');
+        image.width=image.height=r*2;
+        const c=image.getContext('2d'),fade=c.createRadialGradient(r,r,r*.3,r,r,r);
+        fade.addColorStop(0,'rgba(0,0,0,.78)');fade.addColorStop(.63,'rgba(0,0,0,.55)');fade.addColorStop(1,'transparent');
+        tile=faces[used]={c,image,fade,r};
+      }
+      used++;tile.x=x;tile.y=y;
+      const g=tile.c;
+      g.globalCompositeOperation='copy';g.drawImage(ctx.canvas,x,y,2*r,2*r,0,0,2*r,2*r);
+      g.globalCompositeOperation='destination-in';g.fillStyle=tile.fade;g.fillRect(0,0,2*r,2*r);
+    }
+    preserve(state,31,13);
+    const source=globalThis.GrupoCampanha?.members(state).find(o=>o.key===ev.ally);
+    if(source){
+      preserve(source,28,16);
+      if(ev.code==='O18')preserve(source,16,12);
+      // Explosão, gelo e impacto junto ao corpo. A área de proteção acompanha
+      // o porte e deixa a borda do efeito visível ao redor do aliado.
+      if(['O03','O20','M03','M05','C13','C15','O06','O21','D11'].includes(ev.code)){
+        const size=HabitantesAnimados.porte(source.key,'cave')/50;
+        preserve(source,16*size,14*size);
+        preserve(source,7*size,10*size);
+      }
+    }
+    for(const enemy of view?.enemies||[]){
+      if(enemy.hp<=0||Math.hypot((enemy.x-ev.tx)*W,(enemy.y-ev.ty)*H)>Math.max(52,ev.radius||0))continue;
+      const h=(scale?.altura(enemy.type)||39)*(view.actorRatio||1);
+      preserve(enemy,h*.68,Math.min(20,h*.4));
+      if(ev.code==='chain'||ev.code==='S06')preserve(enemy,h*.45,Math.min(17,h*.38));
+    }
+    if(paint)paint();else drawEvent(ctx,{...ev,labelLift:78},age,W,H);
+    ctx.save();ctx.resetTransform();
+    for(let i=0;i<used;i++){
+      const {image,x,y}=faces[i];ctx.drawImage(image,x,y);
+    }
+    ctx.restore();
+  }
+  const api={profiles,draw,pose,drawTechnique,drawEvent,drawAllyEvent,windMs};globalThis.PoderesVisuais=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

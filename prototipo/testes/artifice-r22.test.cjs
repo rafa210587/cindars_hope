@@ -33,7 +33,7 @@ test('fase três mantém as faixas fixas após recarga, com corredores seguros e
     let save;assert.ok(E.salvar(q.s,'copia',{getItem:()=>null,setItem:(_,v)=>{save=v;}}));
     const s=E.carregar('copia',{getItem:()=>save}),f=s.adv.visited['122-60'],e=f.enemies.find(x=>x.boss);
     assert.deepEqual(e.pending.lanes,q.e.pending.lanes);
-    P.move(s,s.x,s.y+(q.key==='w'?-1:1)*offset/2048,f.nodes,[e]);
+    P.move(s,s.x,s.y+(q.key==='w'?-1:1)*offset/require('../piso-caverna').height,f.nodes,[e]);
     const target=e.pending.at;advance(s,target-s.adv.clock+.04);
     assert.equal(e.uses,1);assert.equal(e.pending,null);assert.ok(e.coreExposed-s.adv.clock>1.4);
     assert.equal(A.effects(s).some(ev=>ev.actor===e.id&&ev.art==='artificerOverload'&&ev.kind==='impact'&&ev.amount>0),offset!==24);

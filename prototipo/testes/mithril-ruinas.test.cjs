@@ -20,34 +20,24 @@ test('o último golpe exige espaço para minério e pedra juntos e respeita a re
   s.packReservations[2]=stone;assert.ok(!row().disabled);A.act(s,id);
   assert.equal(n.remaining,0);assert.equal(s.bag[crystal],1);assert.equal(s.bag[stone],pack.stackLimit(stone)+1);
 });
-test('55 e 71 conservam os snapshots de referência; 56 e 70 conservam mapa, encontros e posições',()=>{
-  // Capturados da versão anterior ao veio das Ruínas. Nos extremos internos somente a espécie e seus golpes podem mudar.
-  const before={55:'3d21e6a845194a6d26f67a3a86ddbfa71f3a91e4705a6e03df07f6bb3b9ba761',
-    56:'57add3956a5b70621f8b8e7feabab24c457f69d47b0e572a2f2ba67563a6ef6c',
-    70:'172c4450b0c2a14eb5dd44a52c76d4487679e4f930a38f3fffcba57f9adec06a',
-    71:'cbcbb2c627066b53d270f4466e30b1db1ec3490bc15cf57dde2bcb2eae897de9'};
+test('semente 713 conserva os quatro andares completos e garante um veio nas Ruínas',()=>{
+  // Referência integral com bioma sorteado, bandos, descobertas e mercador.
+  const before={
+    55:'f5e9d679f2982c241cced168a94bbe6c159b08c389928a13fc067bcabd82dfb5',
+    56:'305205db869f37b86066013907cb6492b1ff5e8e7f7cdbefa2357961777a2e50',
+    70:'4e7c958a2c4380472c69fae27d23835ca9c4c7f2ff66c553e0a2a69910aeea08',
+    71:'2ad51c27ff9f6dafe5b2a8bab63e3d5d4226148c14bdb08ffe7ca71388fa1253'
+  };
   for(const depth of [55,56,70,71]){
-    const f=floor(fresh(depth)),ruins=depth>=56&&depth<=70;
-    const {merchant,...previousFields}=f; // O estoque do mercador foi acrescentado depois desses hashes.
-    const compared=ruins?{...previousFields,nodes:f.nodes.map(({type,remaining,...n})=>n)}:previousFields;
-    // Projeta os PV históricos das vagas recém-balanceadas. IDs, espécie e terreno continuam completos.
-    compared.enemies=compared.enemies.map(e=>{
-      const entry=D.enemies[e.type];
-      if(e.boss)return e;
-      if(!e.eliteAffix&&!entry.elite&&!entry.mini)
-        assert.equal(e.maxHp,Math.round(12+Math.sqrt(entry.hp||60)*2+(depth-1)*(.9+.006*(depth-1))));
-      const {eliteAffix,...original}=e;
-      original.hp=original.maxHp=Math.round(12+Math.sqrt(entry.hp||60)*2+(depth-1)*.9);
-      return original;
-    });
-    if(depth===70){
-      // O hash histórico inclui os 165 PV anteriores do guardião. Todas as posições e IDs seguem no hash.
-      compared.enemies=compared.enemies.map(e=>e.type==='enemy_draconic_guardian'&&e.boss?{...e,hp:165,maxHp:165}:e);
-    }
-    assert.equal(hash(compared),before[depth]);
-    const count=f.nodes.filter(n=>n.type===ore).length;
-    if(ruins)assert.equal(count,1);else assert.equal(count>0,depth===71);
+    const f=floor(fresh(depth));
+    assert.equal(hash(f),before[depth],String(depth));
+    const veins=f.nodes.filter(n=>n.type===ore);
+    assert.equal(veins.length,depth===56||depth===70?1:0);
+    for(const node of veins)assert.equal(node.remaining,D.ores[ore].hits);
   }
+  // No 71 o bioma varia. O mithril também pode aparecer na distribuição natural.
+  const other=fresh(71);other.adv.world=714;
+  assert.ok(floor(other).nodes.some(n=>n.type===ore));
 });
 test('a sala 56 do save real anterior preserva todos os dados; a próxima sala nova entrega o minério uma vez',()=>{
   const s=structuredClone(require('../evidencia/pos-correcoes/campanha-45-r5/partida-final.json'));

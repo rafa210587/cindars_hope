@@ -23,36 +23,67 @@ function aproximar(s,e,piso,longe){
 const dt=.1;
 function ameaca(s,piso){
  const golpe=piso.enemies.find(o=>o.hp>0&&!o.sealed&&o.pending?.at<=s.adv.clock+dt);
- return golpe||piso.shots?.find(p=>dist(s,p)<13+p.speed*dt);
+ return golpe||piso.shots?.find(p=>{
+  // Só defender projéteis cuja trajetória cruza o herói neste passo.
+  const x=(s.x-p.x)*P.width,y=(s.y-p.y)*P.height;
+  const t=Math.max(0,Math.min(p.left,p.speed*dt,x*p.dx+y*p.dy));
+  return Math.hypot(x-t*p.dx,y-t*p.dy)<13&&A.sight(s,p,{x:p.x+t*p.dx/P.width,y:p.y+t*p.dy/P.height});
+ });
 }
 module.exports=function lutar(s,e,log,build,rel){
  const a=s.adv,piso=a.visited[a.run+'-'+a.floor],act=k=>A.act(s,'av:'+k);
  if(e.hp<=0)return true;
  const mago=build.ramo==='M', arco=build.ramo==='D', longe=mago||arco;
- if(e.sealed||!aproximar(s,e,piso,longe&&!e.type.endsWith('_thrall')))return false;
+ const m=rel.diagnostico??={guardas:0,passosGuarda:0,esquivas:0,passosSemVigor:0,
+  d03ComAbertura:0,motivos:{},zerado:{},tempoComEspera:0};
+ let espera=0;
+ function recuo(motivo){
+  m.motivos[motivo]=(m.motivos[motivo]||0)+1;
+  if(!a.dead&&s.energy===0)m.zerado[motivo]=(m.zerado[motivo]||0)+1;
+  if(motivo==='tempo'&&espera>0)m.tempoComEspera++;
+  return false;
+ }
+ if(e.sealed||!aproximar(s,e,piso,longe&&!e.type.endsWith('_thrall')))return recuo('acesso');
  const servo=e.type.endsWith('_thrall')&&V.actions(s,'battle').some(x=>x.id==='v:battle:mercy');
  const skills=build.slots.filter(id=>G.rank(a,id)).slice(0,4).map(id=>G.catalog[id]);
  if(mago&&a.spell!=='arcane_projectile')act('spell:arcane_projectile');
- const contar=id=>rel.habilidades[id]=(rel.habilidades[id]||0)+1;
+ const contar=id=>{
+  if(id==='D03'&&(e.postureStun>a.clock||e.recoverUntil>a.clock))m.d03ComAbertura++;
+  return rel.habilidades[id]=(rel.habilidades[id]||0)+1;
+ };
  for(const [i,d] of skills.entries())if(a.slots[i]!==d.action)act('equipSkill:'+i+':'+d.action);
  act('target:'+e.id);
  const vida=A.limits(s).hp;
+ let motivo='tempo';
+ try{
  for(let i=0;i<(e.boss?3000:500)&&e.hp>0&&!a.dead;i++){
+  const perigo=ameaca(s,piso);
+  if(A.guardActive(s)&&!perigo)A.endGuard(s);
   if(servo&&e.hp<=e.maxHp*.5){
    const msg=V.act(s,'v:battle:mercy');
    if(e.freed){log(msg);return true}
   }
   if(pack.pendingUse(s)){A.tick(s,dt);continue}
-  if(s.hp<vida*build.recuar||!a.durability[a.right]||arco&&!s.bag.item_ammo_arrow_wood)break;
+  if(s.hp<vida*build.recuar){motivo='vida';break}
+  if(!a.durability[a.right]){motivo='arma';break}
+  if(arco&&!s.bag.item_ammo_arrow_wood){motivo='flechas';break}
   if(a.pendingSpell){A.tick(s,dt);continue;}
-  const perigo=ameaca(s,piso);
-  if(perigo&&s.energy>=1){
-   if(build.comportamento?.hesitar(a.floor,e.type)){A.tick(s,dt);continue}
+  if(perigo&&(A.guardActive(s)||s.energy>=1)){
+   const mantendo=A.guardActive(s);
+   if(!mantendo&&build.comportamento?.hesitar(a.floor,e.type)){A.tick(s,dt);continue}
    mirar(s,perigo);
-   if(a.guardRearmAt>a.clock&&s.energy>=A.dodgeCost(s)&&!(a.cooldowns.dodge>a.clock)&&!(a.rootUntil>a.clock))act('dodge');
-   else act('block');
+   if(!mantendo){
+    // Uma flecha já cobrada pode ser interrompida antes de sair do arco.
+    const pendentes=arco&&A.effects(s).filter(ev=>ev.actor==='player'&&ev.kind==='light'&&!ev.done);
+    if(a.guardRearmAt>a.clock&&s.energy>=A.dodgeCost(s)&&!(a.cooldowns.dodge>a.clock)&&!(a.rootUntil>a.clock)){
+     act('dodge');if(a.cooldowns.dodge>a.clock)m.esquivas++;
+    }else{
+     act('block');if(A.holdGuard(s))m.guardas++;
+    }
+    if(arco)m.canceladosPorDefesa=(m.canceladosPorDefesa||0)+pendentes.filter(ev=>ev.cancelled).length;
+   }
+   if(A.guardActive(s))m.passosGuarda++;
    A.tick(s,dt);
-   if(A.guardActive(s))A.endGuard(s);
    continue;
   }
   if(s.hp<vida*build.pocao){
@@ -82,8 +113,9 @@ module.exports=function lutar(s,e,log,build,rel){
     const combo=A.comboInfo(s);
     act(!longe&&!servo&&combo?.keys[combo.step]==='Q'?'heavy':'light');
    }
-  }
+  }else{espera++;m.passosSemVigor++}
   A.tick(s,dt);
  }
- return e.hp<=0;
+ return a.dead?recuo('morte'):e.hp<=0||recuo(motivo);
+ }finally{if(a.dead||A.guardActive(s))A.endGuard(s)}
 };

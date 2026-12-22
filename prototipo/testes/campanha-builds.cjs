@@ -256,7 +256,7 @@ function encounters(){
  for(const e of f().enemies){
   if(!e.hp||e.hidden||e.boss)continue;
   const x=(e.x-u.x)*3072,y=(e.y-u.y)*2048,t=(x*dx+y*dy)/(dx*dx+dy*dy);
-  if(t>=0&&t<=1&&Math.hypot(x-dx*t,y-dy*t)<(route==='atalho'?75:185))list.push({e,t});
+  if(route==='explorar'||(t>=0&&t<=1&&Math.hypot(x-dx*t,y-dy*t)<(route==='atalho'?75:185)))list.push({e,t});
  }
  return list.sort((x,y)=>x.t-y.t).map(o=>o.e);
 }

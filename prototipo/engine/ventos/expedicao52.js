@@ -7,6 +7,16 @@
  const ponto=v=>v&&[v.x,v.y].every(x=>Number.isFinite(x)&&x>=0&&x<=1);
  function abrir(v,limite){
    if(!v?.codec)return v;
+   if(v.codec==='floor-lz-1'){
+     ok(obj(v.floors)&&Object.keys(v.floors).length<=limite&&Object.keys(v.floors).every(k=>/^\d+-\d+$/.test(k)),'índice de andar inválido.');
+     const estado=globalThis.AndaresCompactos||(typeof require==='function'&&require('../../andares-compactos'));
+     ok(estado?.abrirAndares,'leitor de andares indisponível.');
+     return estado.abrirAndares(v,texto=>{
+       const f=JSON.parse(texto);
+       (typeof module==='undefined'?FormatoVaalara:require('../formato')).seguro(f);
+       return f;
+     });
+   }
    ok(v.codec==='floor-tokens-1'&&obj(v.floors)&&Object.keys(v.floors).length<=limite,'arquivo compactado incompatível.');
    const saida={};let total=0;
    for(const [k,d] of Object.entries(v.floors)){
