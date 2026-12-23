@@ -26,6 +26,8 @@ Em v9, action ainda desloca poses inteiras e separa parte da asa no sopro. Para 
 
 Comece com uma direção legível e a mais ocluída. Confira a câmera do jogo antes de expandir. A quantidade de células do atlas não mede quantos desenhos foram feitos. Documente poses mantidas, recortes, espelhos e desenhos novos.
 
+No piloto v10 do golpe do orc, braços refeitos com segmentos geométricos passaram na auditoria de pixels e foram reprovados na revisão visual. Funcionou manter as poses do catálogo e girar o braço pintado no ombro, com pernas fixas e revelação da arte original no vão do corte. Exemplo em `prototipo/evidencia/trio-feras-candidato-v10/fontes/golpe-orc.lua`. Para testar uma folha sem publicá-la, defina `TRIO_CANDIDATO` e use `--candidato` no simulador do trio.
+
 ## Exportar uma edição sem reconstruí-la
 
 Salve a versão editada em outra pasta. Use o script desta skill a partir da raiz. O destino deve ser inédito. A exportação respeita o que está visível no arquivo e não modifica a fonte.
