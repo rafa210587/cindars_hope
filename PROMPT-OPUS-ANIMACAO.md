@@ -36,7 +36,8 @@ $tarefa = @"
 Você é o produtor de pixel art. Leia AGENTS.md e .claude/skills/pixel-art-creature-cels/SKILL.md.
 Produza o ataque de lâmina do enemy_corrupted_orc_champion, kind 0, row 4, em L e NO. Grave só em $destino. Use prototipo/fontes/trio-cels/orc-4.aseprite como fonte e orc-1.aseprite como referência de peso e identidade. Confira action_corrupted_orc_champion_melee. Preserve as demais direções, o contato e o número de quadros. Desenhe mão, braço, lâmina e apoio com antecipação e recuperação legíveis. Mantenha o fio à frente e a lâmina fora do rosto. Não deforme o corpo. Entregue editável candidato, PNG completo, prancha dos intervalos alterados e relatório com quadros, comandos, espelhos e limitações. Não altere runtime, referências, galeria ou Git. Não use serviços pagos. Se algo falhar, preserve o que foi produzido e reporte.
 "@
-codex exec --sandbox workspace-write -i prototipo/arte/trio-cels/0-4.png -i prototipo/evidencia/trio-feras/0-4.png -o "$destino/entrega.md" $tarefa
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$tarefa | codex exec --sandbox workspace-write -i prototipo/arte/trio-cels/0-4.png -i prototipo/evidencia/trio-feras/0-4.png -o "$destino/entrega.md" -
 if ($LASTEXITCODE -ne 0) { throw 'Confira a execução antes de integrar' }
 ```
 
