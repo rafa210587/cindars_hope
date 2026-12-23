@@ -2619,9 +2619,10 @@
         const merchant=globalThis.MercadorCaverna.current(s);
         if(merchant&&!merchant.legacy){
           const pose={x:merchant.x*W,y:merchant.y*H,...globalThis.MercadorCaverna.pose(merchant)};
-          const vendor=HabitantesAnimados.body('npc_vaalara_wanderer_01','npc',pose,57,t);
+          const key='npc_vaalara_wanderer_01';
+          const vendor=HabitantesAnimados.body(key,'npc',pose,HabitantesAnimados.porte(key,s.scene),t);
           actors.push({...pose,draw:g=>{
-            shadow(pose.x,pose.y,57);
+            shadow(pose.x,pose.y,vendor.height);
             HabitantesAnimados.draw(g,vendor,img);
           }});
         }

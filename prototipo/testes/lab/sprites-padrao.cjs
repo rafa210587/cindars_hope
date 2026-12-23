@@ -113,9 +113,59 @@ async function simulate(){
   };
   return {counts,missing};
 }
+async function peregrino(){
+  if(!await globalThis.rigsProntos)throw Error('Rig ausente');
+  const s=Estado.novo();s.scene='cave';s.intro=-1;Aventura.init(s);
+  const a=s.adv;a.world=713;a.heading='down';a.left=null;Aventura.view(s);
+  const f=a.visited['1-1'],W=PisoCaverna.width,H=PisoCaverna.height;
+  f.enemies=[];a.target=null;
+  const p=PisoCaverna.arenaPoint(f,{x:.5,y:.5});
+  Object.assign(s,p);
+  const m=f.merchant={x:s.x+40/W,y:s.y,offers:[]};
+  const canvas=document.createElement('canvas');
+  canvas.style.cssText='width:960px;height:560px;position:absolute;left:-2000px;top:0';document.body.append(canvas);
+  const raf=window.requestAnimationFrame,draw=HabitantesAnimados.draw,pose=MercadorCaverna.pose;
+  const key='npc_vaalara_wanderer_01',expected=HabitantesAnimados.porte('npc_renko','cave');
+  let next,height,t=performance.now();
+  const manual=fn=>{window.requestAnimationFrame=cb=>{next=cb;return 1};try{return fn()}finally{window.requestAnimationFrame=raf}};
+  HabitantesAnimados.draw=function(ctx,actor,...args){
+    if(actor.key===key)height=actor.height;
+    return draw.call(this,ctx,actor,...args);
+  };
+  try{
+    const world=manual(()=>Mundo.mount(canvas,{state:()=>s,blocked:()=>false,near(){},save(){}}));
+    world.zoomBy(4);
+    const paint=()=>manual(()=>next(t+=100));
+    paint();await new Promise(r=>setTimeout(r,1000));
+    const cv=document.createElement('canvas');cv.width=320;cv.height=240;
+    const g=cv.getContext('2d'),samples=[];
+    cv.style.cssText='position:fixed;inset:0;width:320px;height:240px;z-index:999999';
+    for(let i=0;i<8;i++){
+      const rad=i*Math.PI/4;
+      MercadorCaverna.pose=v=>v===m?{dx:Math.cos(rad),dy:Math.sin(rad),moving:i!==2,distance:12}:pose(v);
+      height=null;paint();paint();
+      samples.push(height);
+      if(i===2){
+        g.drawImage(canvas,Math.round(canvas.width/2)-110,Math.round(canvas.height/2)-160,320,240,0,0,320,240);
+        document.body.append(cv);
+      }
+    }
+    return {samples,expected};
+  }finally{HabitantesAnimados.draw=draw;MercadorCaverna.pose=pose;canvas.remove()}
+}
 module.exports=async({load,evaluate,assert,errors,c,viewport})=>{
   await viewport(2200,1440);
   await load();
+  if(process.argv.includes('--peregrino')){
+    const {samples,expected}=await evaluate('('+peregrino+')()');
+    const {data:shot}=await c('Page.captureScreenshot',{format:'png',clip:{x:0,y:0,width:320,height:240,scale:1}});
+    fs.mkdirSync('Library',{recursive:true});
+    fs.writeFileSync('Library/peregrino-caverna.png',Buffer.from(shot,'base64'));
+    console.log({samples,expected});
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(samples,Array(8).fill(expected));
+    return;
+  }
   const {counts,missing}=await evaluate('('+simulate+')()');
   const png=await c('Page.captureScreenshot',{format:'png'});
   fs.mkdirSync('Library',{recursive:true});
