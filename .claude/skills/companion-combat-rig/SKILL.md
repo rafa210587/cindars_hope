@@ -173,3 +173,47 @@ Use as pranchas como amostras e o filme para continuidade. Separar o que foi vis
 - No protótipo, use os módulos de ofício em `testes/dupla`. Em gestos-oficio, defina a trajetória local de cada mão antes da solução dos cotovelos. Em camadas-oficio, recorte tecido, punho e mão da própria folha, respeitando o pintor específico. Em ferramentas-oficio, fixe a peça à mão ou entre as palmas e respeite o plano dianteiro ou traseiro. Preserve retrato, roupa, altura e escala da marcha. Confira se o item não cobre o rosto e se o punho segue visível no perfil.
 - Caso de regressão na vista sul nos quadros 4 e 12. A projeção axial encurtava o martelo de Gurd e Brumdar sobre o corpo e alinhava a vara do Sael à linha. Mantenha uma componente lateral pelo lado da mão direita, normalize a direção do cabo e confira o arco da vara também em N e nas diagonais. A prévia desses três usa o acabamento de campanha. Verifique a rotina civil separadamente.
 - Rode o cenário de grade e a inspeção de galeria descritos em `prototipo/testes/SIMULACOES.md`. Confira hashes, articulações, margem do recorte, movimento e duração por ofício. Registre os quadros vistos separadamente. Uma folha diferente da referência não garante melhora visual.
+
+### Proposta de peças individuais em lote
+
+Use `--grade-campo --atlas27` conforme SIMULACOES.md. O jogo carrega atlas-elenco, atlas-bracos e atlas-pernas no index. A opção verifica o desenho em uso, sem injetar peças. A referência anterior está em historico/npcs/antes-atlas27. Para verificar a procedência compare os hashes em fontes.json, o porte, a altura central e a folha de origem por ID. Compare a grade em `elenco.html?atlas27=1&comparar=1` com os mesmos instantes e o mesmo recorte de 184 px em ambos os lados.
+
+Revise os painéis traseiros em N, NE e NO, na marcha 4/16 e no ofício 4/8/12/20. Em Mella, o painel rígido cobria o laço do avental. Em Zrix, apagava a dobra diagonal da capa. Preserve o pintor dorsal da roupa específica quando houver sobreposição desse tipo e confira também Orlan e Gruta. Verifique se o recorte da prancha comporta o cajado inteiro. Uma revisão da prévia não cobre a partida nem autoriza substituir os vídeos de luta.
+
+### Integração no protótipo e comparação de combate
+
+1. Abra a partida sem parâmetro. Garanta que a cidade, o retrato de trabalho e a campanha consomem o traje próprio. Na campanha confira o campo atlasIndividual de costume e na cidade o de opt. O vendedor da caverna também pode aparecer como aliado. Identifique o ator pela rota e pelo ID antes de concluir que falta um atlas.
+2. Alaric, Sylveth e Liora partem da base equipada. Aplique as peças à base deles apenas para a roupa inicial. Ao trocar a armadura, mantenha o traje escolhido e o retrato. Confira marcha e trabalho contra todos os 432 arquivos da proposta antes de renovar a grade padrão. Preserve Gurd, Brumdar e Sael.
+3. Execute os comandos de combate em SIMULACOES.md. Compare o instante e o dano do ataque leve e pesado, arma, direção e inimigo. Para as 12 técnicas, use os quadros da câmera com os efeitos já revisados nos dois lados. O antes é a coluna direita de CiclosPorte. Confira os tempos, PV e pulsos da gravação anterior antes de juntar cada par. Não confunda uma técnica de proteção sem dano com uma falha de ativação.
+4. Confira na galeria a troca de NPC, cada técnica e os oito atalhos de direção. A seleção de uma habilidade isolada testa execução e duração. A escolha livre da IA e as demais combinações de equipamento exigem cenários próprios. Registre separadamente amostra visual e contagens automáticas.
+
+### Troca e retirada de armadura no elenco
+
+- Em Savra, compare N, NE e NO nos quadros de marcha 4 e 16 e no trabalho. O desenho vertical da folha original fica sob o painel de escamas. Preserve o painel dorsal nativo como em Mella e Zrix. Confira a cauda e a crista separadamente, inclusive durante o ataque.
+- Use o cenário de equipamentos em SIMULACOES.md. Filme o traje original, pesada, média, leve e arcana e volte ao traje original. Verifique cinco IDs distintos. Se o traje inicial já for couro leve ou aço pesado, use couro reforçado ou pedra negra na prova correspondente. Confira o ID do atlas ao vestir e retirar, a variante, a arma, o escudo e o retrato. A seleção da armadura deve prevalecer sobre o desenho do traje inicial.
+- Mantenha escala, fase da marcha e instante do golpe na repetição final. Compare os 32 quadros de cada rumo com os da entrada, antes da compressão. Verifique as bordas do recorte na câmera, inclusive a ponta iluminada da lança de Savra nos perfis com túnica arcana (janela de 256 × 240, margem de três pixels). Confira o vídeo codificado e os atalhos nas duas galerias. Preserve a gravação anterior fora da pasta publicada.
+
+### Conferência conjunta dos 30
+
+Use o cenário de panorama em prototipo/testes/SIMULACOES.md. Compare a grade completa com a seleção de 27 nas mesmas fases e confirme que o trio está na grade completa. Preserve o porte em relação ao chão. A altura central inclui armas acima da cabeça, como nos martelos de Nimble, Tovin e Gurd ao norte. Confira a cabeça sem usar a ponta da arma como referência.
+
+- Compare marcha 4 e 16, ofício 12 e as fases vizinhas. Em Nymirian ao sul, eleve as duas mãos e confira se ainda há dedos azuis impressos no quadril. Separe a faixa do cinto da barra bordada.
+- Em Sael confira a continuidade da linha até a boia em L 20–22, SO 18–19 e NE 19, inclusive na menor escala. Um ponto de apoio válido em cada ponta não garante uma linha visível.
+- Em Gurd e Brumdar acompanhe a segunda elevação do martelo quadro a quadro de 9 a 15 em S e SE. Confira a ordem de mão, cabo e peito, o punho na frente do cabo e os dois contatos aos 335 e 595 ms. Preserve os tempos de jogo.
+- Compare os eventos de leve, pesado e técnica por ID e rumo com a câmera completa. Diferencie a técnica escolhida pela IA da matriz das 12. Revise cortes na gravação original antes de atribuir uma falha à sprite. Registre em separado os quadros vistos, as medições e a aprovação do jogador.
+
+### Repetir as 12 técnicas do elenco atual
+
+Para a galeria completa use o [cenário dos 2.880 ciclos](../../../prototipo/testes/SIMULACOES.md#ciclos-dos-30-com-as-sprites-atuais). A seleção de 27 continua disponível para estudar mudanças de desenho. A aba Habilidades usa uma única fonte para todos, inclusive Sael, Gurd e Brumdar. Nos dois lados do vídeo o personagem, a escala e o instante são atuais. A esquerda desliga a proteção visual dos efeitos aliados. A direita mantém a composição do jogo.
+
+1. Preserve as capturas anteriores. Use --revisao30 --ciclos --refazer para gerar uma rodada nova. Abra o jogo padrão. Verifique os 27 atlas individuais e confira a arte própria do trio. Isole uma habilidade por recarga e mantenha um inimigo da simulação. A reação do kobold é adiada. Não atribua ao cenário a validação de decisões livres da IA.
+2. Verifique ativação, último pulso, expiração, PV e todos os instantes contra a versão anterior de cada NPC. Confira o preparo de N2 e N4, as técnicas de suporte sem dano e a transição para 5×. Conte separadamente passos de simulação, amostras gravadas e imagens que alguém examinou.
+3. Ordene os picos de alteração do aliado, tronco, protagonista e inimigo. As janelas de 17 × 17 servem para triagem. Inspecione quadros vizinhos e o vídeo no tamanho da câmera. No gelo M03 e na onda J2 confira o rosto do alvo a oeste e ao sul. O interior da magia precisa deixar a reação legível sem apagar a silhueta externa do efeito. Confira também A3 no peito de Hess e O20 e O21 junto ao protagonista.
+4. Após uma correção, regrave todos os usuários das técnicas afetadas nas oito direções. Publique só depois de completar os 360 arquivos e validar as séries. Nas duas galerias confira o caminho real do MP4, o manifesto associado e os oito saltos, inclusive no trio. Na página detalhada confira também último pulso, destaque e passo de quadro.
+
+## Preservar a referência v1 dos 30 NPCs
+
+1. Na raiz, execute `node prototipo/testes/dupla/referencia30.cjs`. Exija a cópia histórica e as fontes, folhas e vídeos atuais íntegros. Se houver diferença, registre os caminhos antes de editar. Nunca use `--criar` para resolver divergências.
+2. Depois de alterar uma pose, rode `node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --grade-campo --conferir-v1`. Confira 480 folhas de 24 quadros, incluindo os três personagens com arte própria. Uma seleção de 27 só cobre 432 folhas. Preserve os arquivos candidatos em Library/GradeCampo até comparar com a mesma direção e fase da v1.
+3. Compare as alturas na mesma linha dos pés e zoom. Confira rosto, cabelo, chifres, mangas, mãos, arma, costas e oclusões. Para ataques, equipamento e poderes, compare novas gravações com os MP4 históricos por direção, incluindo preparo, contato e recuperação. A igualdade das folhas civis não cobre combate.
+4. Uma alteração intencional exige revisão lado a lado e aprovação explícita antes de promover outra versão. Preserve a v1 e seu hash. Se faltar o histórico, registre a verificação como pendente e recupere a cópia original.

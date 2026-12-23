@@ -156,7 +156,7 @@ module.exports=async({base,out,c,evaluate,errors,assert,viewport,until,sleep,cap
     })()`);
     fs.writeFileSync(path.join(dir,'norte.png'),Buffer.from(png,'base64'));return;
   }
-  if(mode==='bestia'||mode==='bestiaGIF'){
+  if(mode==='bestia'||mode==='bestia178'||mode==='bestiaGIF'){
     const groups=[
       ['abyssal_gatekeeper','abyssal_hound','abyssal_lurker','abyssal_riftstalker'],
       ['orc_drummer','gnome_wargolem','thorn_archer','drow_shadowblade'],
@@ -164,16 +164,21 @@ module.exports=async({base,out,c,evaluate,errors,assert,viewport,until,sleep,cap
       ['frost_wisp','meteor_ooze_king','mushroom_puffball','dread_choir']
     ];
     assert.equal(await evaluate('BestiarioB.ready'),true);
-    if(mode==='bestia'){
-      const report=[];
-      for(let start=0;start<170;start+=5){
-        const rows=await evaluate('('+require('./audita-bestia.cjs').toString()+')('+start+')');
+    if(mode!=='bestiaGIF'){
+      const all=mode==='bestia178',count=all?178:170,report=[];
+      if(all)await evaluate('Promise.all([LoteB.ready,ChefesAnimados.ready]).then(()=>true)');
+      for(let start=0;start<count;start+=5){
+        if(all)await evaluate(`Promise.all(Object.keys(FichasCriaturas).slice(${start},${start+5}).map(async id=>{
+          if(LotesIso.catalog[id])await LotesIso.load(id).decode();
+          if(LotesIso.fixGestures[id])await LotesIso.loadFix(id).decode();
+        })).then(()=>true)`);
+        const rows=await evaluate('('+require('./audita-bestia.cjs').toString()+')('+start+','+all+')');
         report.push(...rows);
       }
-      fs.writeFileSync(path.join(dir,'bestia.json'),JSON.stringify(report,null,2));
+      fs.writeFileSync(path.join(dir,mode+'.json'),JSON.stringify(report,null,2));
       const bad=report.filter(o=>o.edge||o.empty||o.bad);
       console.log(report.length,report.reduce((z,o)=>z+o.frames,0),bad.length,bad.slice(0,6));
-      assert.equal(report.length,170);assert.equal(bad.length,0);
+      assert.equal(report.length,count);assert.equal(bad.length,0);
     }else{
       for(const [i,group] of groups.entries()){
         await evaluate('window.renderDemo=('+require('./demo-bestia.cjs').toString()+')('+JSON.stringify(group)+')');

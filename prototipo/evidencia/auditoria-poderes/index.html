@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaalara · Auditoria de poderes</title>
+<style>
+*{box-sizing:border-box}body{background:#101b20;color:#f4f1dd;font:16px/1.5 system-ui;margin:0 auto;max-width:1320px;padding:24px}h1,h2,p{margin:6px 0 12px}h1{font:600 clamp(28px,5vw,44px) Georgia}small,a{color:#9cdccc}a{margin-right:14px}nav{display:flex;flex-wrap:wrap;gap:10px;padding:10px 0}button,select{color:#ecf8ef;background:#193337;border:1px solid #45665d;border-radius:8px;padding:9px;font:inherit;max-width:100%}button{cursor:pointer}button:hover,button:focus,select:focus{border-color:#f6c477}#entry{flex:auto;min-width:0}#frame{display:block;image-rendering:pixelated;width:100%;border:1px solid #48605d;border-radius:8px}#times{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;color:#b0cec7;gap:4px;margin:8px 0}#times span{background:#172b31;padding:4px}#note{color:#eabe78}#id{overflow-wrap:anywhere}p{max-width:90ch}
+</style>
+<small>VAALARA &nbsp; / &nbsp; REVISÃO VISUAL</small>
+<h1>Magias e golpes</h1>
+<p>Seis instantes do visor do protótipo, da preparação à execução. Leia da esquerda para a direita. Os tempos abaixo seguem o relógio da prévia.</p>
+<a href="escala.png">Escala dos monstros e NPCs</a><a href="../../personagens.html?ciclo=npc_gurd&tecnica=O18">Ciclos dos 30 NPCs</a><a href="../refino-13/bestiario.html">Bestiário animado</a><a href="../../grimorio.html">Grimório</a><a href="revisao.md" download>Relatório ↓</a>
+<nav><select id="group" aria-label="Categoria"></select><button id="prev" aria-label="Anterior">←</button><select id="entry" aria-label="Poder"></select><button id="next" aria-label="Próximo">→</button></nav>
+<small id="id"></small><p id="note"></p><img id="frame" alt="Sequência de seis poses"><div id="times"></div>
+<p>Na prévia de criatura aparece o primeiro usuário do conjunto. Uma ação sem vínculo usa um besouro para demonstrar o efeito. Os números medem alterações na camada de efeitos e não indicam dano nem confirmam colisão.</p>
+<script src="../../aventura-dados.js"></script><script src="amostras.js"></script>
+<script>
+const q=id=>document.getElementById(id),group=q('group'),entry=q('entry'),d=AventuraDados;
+const groups={spells:'Magias',skills:'Habilidades',light:'Leves',heavy:'Pesados',enemyActions:'Criaturas',extra:'Sem vínculo direto'};
+const sets=Object.fromEntries(Object.keys(groups).map(k=>[k,amostras.filter(a=>(a.kind==='enemyActions'&&!a.users.length?'extra':a.kind)===k)]));
+for(const [k,v] of Object.entries(groups))group.add(new Option(v+' · '+sets[k].length,k));
+function show(){
+ const a=sets[group.value][entry.selectedIndex];
+ const file=a.kind+'-'+a.id;
+ q('frame').src=file+'.png';q('id').textContent=a.id+'  ·  '+(entry.selectedIndex+1)+' / '+entry.length;
+ q('note').textContent=[a.users.length?'Em cena · '+d.enemies[a.users[0]].name+' ('+a.users.length+' usuários)':group.value==='extra'?'Prévia com '+d.enemies[a.actor].name+' por '+a.preview.via+'. Uso em partida não confirmado.':'',a.scores.some(s=>s.border)?'Efeito alcança a borda da prévia.':'',a.id==='skill_crafting_field_patch'?'Remendo visível na ferramenta junto à mão. Sem camada frontal separada.':a.scores.every(s=>!s.change)?'Sem alteração frontal detectada nesta amostra. Confira a pose e o instante de disparo.':''].filter(Boolean).join('  ·  ');
+ q('times').replaceChildren(...a.scores.map((s,i)=>{const el=document.createElement('span');el.textContent=(i+1)+' · '+Math.round(s.ms)+' ms · '+s.change+' px';return el}));
+ history.replaceState(null,'','#'+file);
+}
+function fill(index=0){
+ entry.replaceChildren(...sets[group.value].map(a=>new Option((a.actor?d.enemies[a.actor].name+' · ':'')+(d[a.kind]?.[a.id]?.name||d.weapons[a.id]?.name||'Desarmado')+' · '+a.id,a.id)));
+ entry.selectedIndex=index;show();
+}
+group.onchange=()=>fill();entry.onchange=show;
+for(const [id,n] of [['prev',-1],['next',1]])q(id).onclick=()=>{entry.selectedIndex=(entry.selectedIndex+n+entry.length)%entry.length;show()};
+const k=Object.keys(sets).find(k=>sets[k].some(a=>'#'+a.kind+'-'+a.id===location.hash))||'spells';
+group.value=k;fill(Math.max(0,sets[k].findIndex(a=>'#'+a.kind+'-'+a.id===location.hash)));
+</script></html>

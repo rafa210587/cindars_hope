@@ -4,7 +4,7 @@ globalThis.elencoEquipado=[
   "name": "Ser Alaric Veyr",
   "labels": [
    "Espada + escudo   /   Placas de aço",
-   "Espada + escudo   /   Placas de aço",
+   "Espada + escudo   /   Placas de pedra negra",
    "Espada grande   /   Cota de ferro",
    "Arco   /   Couro",
    "Adagas duplas   /   Túnica arcana"
@@ -39,7 +39,7 @@ globalThis.elencoEquipado=[
    "Martelo   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Mangual   /   Túnica arcana"
   ]
  },
@@ -50,7 +50,7 @@ globalThis.elencoEquipado=[
    "Cajado   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Lança   /   Túnica arcana"
   ]
  },
@@ -83,7 +83,7 @@ globalThis.elencoEquipado=[
    "Espada + escudo   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Varinha   /   Túnica arcana"
   ]
  },
@@ -94,7 +94,7 @@ globalThis.elencoEquipado=[
    "Espada + escudo   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Adagas duplas   /   Túnica arcana"
   ]
  },
@@ -116,7 +116,7 @@ globalThis.elencoEquipado=[
    "Cajado   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Maça   /   Túnica arcana"
   ]
  },
@@ -127,7 +127,7 @@ globalThis.elencoEquipado=[
    "Arco   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Besta   /   Couro",
+   "Besta   /   Couro cravejado",
    "Mangual   /   Túnica arcana"
   ]
  },
@@ -160,7 +160,7 @@ globalThis.elencoEquipado=[
    "Martelo   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Cajado   /   Túnica arcana"
   ]
  },
@@ -171,7 +171,7 @@ globalThis.elencoEquipado=[
    "Cajado   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Varinha   /   Túnica arcana"
   ]
  },
@@ -182,7 +182,7 @@ globalThis.elencoEquipado=[
    "Varinha   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Adagas duplas   /   Túnica arcana"
   ]
  },
@@ -193,7 +193,7 @@ globalThis.elencoEquipado=[
    "Arco   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Besta   /   Couro",
+   "Besta   /   Couro cravejado",
    "Machado grande   /   Túnica arcana"
   ]
  },
@@ -204,7 +204,7 @@ globalThis.elencoEquipado=[
    "Arco   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Besta   /   Couro",
+   "Besta   /   Couro cravejado",
    "Maça   /   Túnica arcana"
   ]
  },
@@ -226,7 +226,7 @@ globalThis.elencoEquipado=[
    "Espada + escudo   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Lança   /   Túnica arcana"
   ]
  },
@@ -270,7 +270,7 @@ globalThis.elencoEquipado=[
    "Martelo   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Arco   /   Couro",
+   "Arco   /   Couro cravejado",
    "Adagas duplas   /   Túnica arcana"
   ]
  },
@@ -314,7 +314,7 @@ globalThis.elencoEquipado=[
    "Arco   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Besta   /   Couro",
+   "Besta   /   Couro cravejado",
    "Lança   /   Túnica arcana"
   ]
  },
@@ -325,7 +325,7 @@ globalThis.elencoEquipado=[
    "Arco   /   Couro",
    "Espada + escudo   /   Placas de aço",
    "Espada grande   /   Cota de ferro",
-   "Besta   /   Couro",
+   "Besta   /   Couro cravejado",
    "Martelo   /   Túnica arcana"
   ]
  }

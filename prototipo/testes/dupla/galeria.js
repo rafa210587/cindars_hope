@@ -15,7 +15,7 @@ globalThis.conferirCiclos=async(key,only)=>{
  for(const item of ciclosFilmados[key]){
    if(only&&item.id!==only)continue;
    choices.value=item.id;choices.onchange();await wait();
-   if(!new URL(f.src).pathname.endsWith('/'+key+'-'+item.id+'.mp4')||f.videoWidth!==840||f.videoHeight!==500||Math.abs(f.duration-item.frames/10)>.015)throw Error('Filme '+f.src+' '+f.duration+' '+item.frames);
+   if(!new URL(f.src).pathname.endsWith('/ciclos-finais30/'+key+'-'+item.id+'.mp4')||f.videoWidth!==840||f.videoHeight!==500||Math.abs(f.duration-item.frames/10)>.015)throw Error('Filme '+f.src+' '+f.duration+' '+item.frames);
    for(const [i,b] of [...$('rumosLuta').children].entries()){
      b.click();await wait(item.starts[i]/10);jumps++;
    }
@@ -111,8 +111,9 @@ globalThis.conferirGaleria=async()=>{
    $('avancarLuta').click();await until(()=>!fight.seeking&&Math.abs(fight.currentTime-t-.04)<.002);
    $('voltarLuta').click();await until(()=>!fight.seeking&&Math.abs(fight.currentTime-t)<.002);
    await until(()=>outfits.readyState>=2&&!outfits.seeking);
-   if(outfits.videoWidth!==1536||Math.abs(outfits.duration-8)>.03||!new URL(outfits.src).pathname.endsWith('/'+opt.value+'.mp4')||!$('vestir').href.endsWith('npc='+opt.value))throw Error('Elenco '+opt.value);
-   for(const [i,b] of [...$('conjuntos').children].entries()){
+   const botoes=[...$('conjuntos').children].filter(b=>!b.hidden);
+   if(outfits.videoWidth!==(botoes.length===6?2048:1536)||Math.abs(outfits.duration-1.6*botoes.length)>.03||!new URL(outfits.src).pathname.endsWith('/'+opt.value+'.mp4')||!$('vestir').href.endsWith('npc='+opt.value))throw Error('Elenco '+opt.value);
+   for(const [i,b] of botoes.entries()){
      b.click();await until(()=>!outfits.seeking&&Math.abs(outfits.currentTime-1.6*i)<.01);
    }
  }
@@ -229,8 +230,9 @@ globalThis.conferirTrajes=async key=>{
    throw Error('Falha no traje '+key+' '+v.currentTime);
  };
  await until(()=>new URL(v.src).pathname.endsWith('/'+key+'.mp4'));
- if(v.videoWidth!==1536||v.videoHeight!==794||Math.abs(v.duration-8)>.03||$('conjuntos').children.length!==5)throw Error(key);
- for(const [i,b] of [...$('conjuntos').children].entries()){
+ const novo=!['npc_gurd','npc_brumdar','npc_sael'].includes(key),botoes=[...$('conjuntos').children].filter(b=>!b.hidden);
+ if(v.videoWidth!==(novo?2048:1536)||v.videoHeight!==(novo?1050:794)||Math.abs(v.duration-(novo?9.6:8))>.03||botoes.length!==(novo?6:5))throw Error(key);
+ for(const [i,b] of botoes.entries()){
    b.click();await until(()=>Math.abs(v.currentTime-i*1.6)<.01);
  }
  return true;

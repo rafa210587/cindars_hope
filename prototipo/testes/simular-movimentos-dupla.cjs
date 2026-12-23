@@ -26,8 +26,9 @@ const env=vm.createContext({
   Image:class {decode(){return new Promise(()=>{});}}
 });
 for(const [,src] of read('companheiros.html').matchAll(/<script src="([^"]+)"><\/script>/g)){
-  vm.runInContext(read(src),env,{filename:src});
-  if(src==='companheiros.js')break;
+  const file=src.split(/[?#]/,1)[0];
+  vm.runInContext(read(file),env,{filename:file});
+  if(file==='companheiros.js')break;
 }
 const {Piloto:P,Companhia:C,Oficina,Mostruario,Tecnica}=vm.runInContext('({Piloto,Companhia,Oficina,Mostruario,Tecnica})',env);
 const {HabitantesAnimados:H,ElencoArticulado:E,GrupoCampanha:G}=env;

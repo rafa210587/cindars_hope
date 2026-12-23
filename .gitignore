@@ -121,3 +121,13 @@ CLAUDE.local.md
 # Cenas temporarias do Test Runner nao sao conteudo do jogo.
 /Assets/InitTestScene*.unity
 /Assets/InitTestScene*.unity.meta
+
+# Anexos locais, pacotes exportados e registros brutos do simulador
+/.codex-attachments/
+/prototipo/evidencia/**/*.apk
+/prototipo/evidencia/**/*.zip
+/prototipo/evidencia/**/*.jsonl
+/prototipo/evidencia/pos-correcoes/**/interromper
+/prototipo/evidencia/pos-correcoes/**/pausa-*
+/prototipo/evidencia/pos-correcoes/**/sessao.json
+/prototipo/evidencia/pos-correcoes/**/regressoes.txt

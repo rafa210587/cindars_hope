@@ -103,7 +103,7 @@ globalThis.atlasElenco=(()=>{
    const atlas=cache.get(id),original=c.panel;
    // Uma capa ou um laço dorsal já ocupa este plano da roupa, inclusive
    // quando o pintor nativo deixa o avental para a camada de acessórios.
-   const dorsal=opt.dir.startsWith('up')&&['mella','orlan','gruta','zrix','mara','tibbet','vaalara_wanderer_01','nymiriano'].includes(id);
+   const dorsal=opt.dir.startsWith('up')&&['savra','mella','orlan','gruta','zrix','mara','tibbet','vaalara_wanderer_01','nymiriano'].includes(id);
    if(!dorsal)c.panel=(ctx,p,art)=>{
      original?.(ctx,p,art);
      const v=Math.abs(p.dx)>.95?2:Math.abs(p.dx)<.1?(p.back?4:0):(p.back?3:1);

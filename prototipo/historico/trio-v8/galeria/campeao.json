@@ -1,0 +1,85 @@
+{
+  "length": 225,
+  "log": [
+    {
+      "dir": "Leste",
+      "id": "action_corrupted_orc_champion_melee",
+      "frame": 72
+    },
+    {
+      "dir": "Leste",
+      "id": "action_corrupted_orc_champion_special",
+      "frame": 120
+    },
+    {
+      "dir": "Sudeste",
+      "id": "action_corrupted_orc_champion_melee",
+      "frame": 297
+    },
+    {
+      "dir": "Sudeste",
+      "id": "action_corrupted_orc_champion_special",
+      "frame": 345
+    },
+    {
+      "dir": "Sul",
+      "id": "action_corrupted_orc_champion_melee",
+      "frame": 522
+    },
+    {
+      "dir": "Sul",
+      "id": "action_corrupted_orc_champion_special",
+      "frame": 570
+    },
+    {
+      "dir": "Sudoeste",
+      "id": "action_corrupted_orc_champion_melee",
+      "frame": 747
+    },
+    {
+      "dir": "Sudoeste",
+      "id": "action_corrupted_orc_champion_special",
+      "frame": 795
+    },
+    {
+      "dir": "Oeste",
+      "id": "action_corrupted_orc_champion_melee",
+      "frame": 972
+    },
+    {
+      "dir": "Oeste",
+      "id": "action_corrupted_orc_champion_special",
+      "frame": 1020
+    },
+    {
+      "dir": "Noroeste",
+      "id": "action_corrupted_orc_champion_melee",
+      "frame": 1197
+    },
+    {
+      "dir": "Noroeste",
+      "id": "action_corrupted_orc_champion_special",
+      "frame": 1245
+    },
+    {
+      "dir": "Norte",
+      "id": "action_corrupted_orc_champion_melee",
+      "frame": 1422
+    },
+    {
+      "dir": "Norte",
+      "id": "action_corrupted_orc_champion_special",
+      "frame": 1470
+    },
+    {
+      "dir": "Nordeste",
+      "id": "action_corrupted_orc_champion_melee",
+      "frame": 1647
+    },
+    {
+      "dir": "Nordeste",
+      "id": "action_corrupted_orc_champion_special",
+      "frame": 1695
+    }
+  ]
+}

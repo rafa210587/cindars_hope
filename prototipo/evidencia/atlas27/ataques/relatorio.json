@@ -1,0 +1,4991 @@
+{
+  "rumos": [
+    "right",
+    "upright",
+    "up",
+    "upleft",
+    "left",
+    "downleft",
+    "down",
+    "downright"
+  ],
+  "colunas": [
+    "Antes",
+    "Depois"
+  ],
+  "linhas": [
+    "light",
+    "heavy"
+  ],
+  "pendentes": [],
+  "personagens": {
+    "npc_alaric": {
+      "arma": "weapon_sword_steel",
+      "video": "npc_alaric.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        }
+      ]
+    },
+    "npc_corvus": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_corvus.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_dagna": {
+      "arma": "weapon_hammer_steel",
+      "video": "npc_dagna.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        }
+      ]
+    },
+    "npc_eiran": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_eiran.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_gruta": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_gruta.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_hess": {
+      "arma": "weapon_sword_steel",
+      "video": "npc_hess.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        }
+      ]
+    },
+    "npc_hund": {
+      "arma": "weapon_sword_steel",
+      "video": "npc_hund.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        }
+      ]
+    },
+    "npc_liora": {
+      "arma": "weapon_wand_simple",
+      "video": "npc_liora.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_maelor": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_maelor.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_mara": {
+      "arma": "weapon_bow_steel",
+      "video": "npc_mara.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        }
+      ]
+    },
+    "npc_mella": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_mella.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_mirela": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_mirela.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_nimble": {
+      "arma": "weapon_hammer_steel",
+      "video": "npc_nimble.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        }
+      ]
+    },
+    "npc_orlan": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_orlan.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_ozzra": {
+      "arma": "weapon_wand_simple",
+      "video": "npc_ozzra.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_pip": {
+      "arma": "weapon_bow_steel",
+      "video": "npc_pip.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        }
+      ]
+    },
+    "npc_renko": {
+      "arma": "weapon_bow_steel",
+      "video": "npc_renko.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        }
+      ]
+    },
+    "npc_savra": {
+      "arma": "weapon_sword_steel",
+      "video": "npc_savra.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 790,
+          "quadro": 29,
+          "contato": true
+        }
+      ]
+    },
+    "npc_sylveth": {
+      "arma": "weapon_bow_steel",
+      "video": "npc_sylveth.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        }
+      ]
+    },
+    "npc_thalindra": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_thalindra.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_tibbet": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_tibbet.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_tovin": {
+      "arma": "weapon_hammer_steel",
+      "video": "npc_tovin.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 17,
+          "impactoMs": 320,
+          "quadro": 13,
+          "contato": true
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 29,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 930,
+          "quadro": 29,
+          "contato": true
+        }
+      ]
+    },
+    "npc_vaalara_wanderer_01": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_vaalara_wanderer_01.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_nymiriano": {
+      "arma": "weapon_staff_oak",
+      "video": "npc_nymiriano.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "light",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 20,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "heavy",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 970,
+          "quadro": 33,
+          "contato": null
+        }
+      ]
+    },
+    "npc_velorin": {
+      "arma": "weapon_bow_steel",
+      "video": "npc_velorin.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        }
+      ]
+    },
+    "npc_yael": {
+      "arma": "weapon_bow_steel",
+      "video": "npc_yael.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        }
+      ]
+    },
+    "npc_zrix": {
+      "arma": "weapon_bow_steel",
+      "video": "npc_zrix.mp4",
+      "light": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 14,
+          "impactoMs": 730,
+          "quadro": 22,
+          "contato": null
+        }
+      ],
+      "heavy": [
+        {
+          "rumo": "right",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "up",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "upleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "left",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downleft",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "down",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        },
+        {
+          "rumo": "downright",
+          "acao": "shot",
+          "inimigo": "enemy_kobold_scout",
+          "distancia": 64,
+          "pv": 200,
+          "dano": 25,
+          "impactoMs": 1060,
+          "quadro": 17,
+          "contato": null
+        }
+      ]
+    }
+  }
+}

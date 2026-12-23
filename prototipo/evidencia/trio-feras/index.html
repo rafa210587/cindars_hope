@@ -1,0 +1,92 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cindar’s Hope · Três criaturas da caverna</title>
+<style>
+body{margin:0 auto;padding:24px 12px 48px;background:#0a1419;color:#f7edd4;font:16px/1.5 system-ui;max-width:896px}
+h1{font:clamp(26px,5vw,40px) Georgia;margin:.3em 0}small,a{color:#9be1d4}p{color:#bdd1cf}video{display:block;width:100%;background:#122025;border-radius:10px;image-rendering:pixelated}
+nav,section{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}button{font:inherit;border-radius:6px;background:#152830;color:#e7eee4;padding:8px 12px;cursor:pointer;border:1px solid #38525a}button.on,button:hover{background:#ffce78;color:#142126}a{margin-left:auto;align-self:center}
+</style>
+<small>VAALARA &nbsp; / &nbsp; BESTIÁRIO &nbsp; / &nbsp; CÂMERA DA CAVERNA</small>
+<h1>Animação quadro a quadro</h1>
+<nav id="list"></nav><video id="player" controls playsinline muted loop preload="metadata"></video>
+<section id="directions"></section><section id="moves"></section>
+<label><input type="checkbox" id="repeatMove"> Repetir só o movimento selecionado</label><section id="tools"><a id="open" download>Baixar MP4</a></section>
+<p id="details"></p>
+<p>À esquerda, a articulação anterior. À direita, a marcha em 16 desenhos por direção, com novas poses de apoio, passagem e impulso. Os ataques usam as poses originais. O sopro prolongado continua nas duas versões. Os dois lados foram gravados na mesma velocidade. Nos dois últimos trechos o simulador dispara eventos de impacto normal e com exposição. As vistas espelhadas foram preservadas. <a href="../../historico/trio-v8/galeria/index.html">Ver a revisão anterior</a>. Capturas do protótipo em encontro controlado, mundo 713, 32 quadros por segundo. As ações foram acionadas para a comparação visual. O teste não mede dano nem a frequência de escolha pela IA.</p>
+<section style="background:#263735;border-radius:12px;padding:12px">
+<canvas id="celView" width="118" height="104" style="width:min(354px,100%);image-rendering:pixelated"></canvas>
+<div><h2>Passada em detalhe</h2><p>Use as direções acima para girar a vista.</p>
+<button id="celToggle">Pausar</button> <button id="celPrev">−1</button> <button id="celNext">+1</button>
+<p id="celNumber"></p><a id="celSource" download>Baixar fonte do Aseprite</a></div></section>
+<details><summary>Auditoria visual por golpe</summary>
+<p>Colunas de L a NE em sentido horário. As linhas mostram preparação, contato e recuperação. Na última prancha mostram marcha, impacto e impacto com exposição. Clique para ampliar.</p>
+<div id="checks"></div></details>
+<script>
+const data=[
+ ['campeao','Campeão orc',225,'Marcha, corte com a lâmina e especial de corrupção.'],
+ ['wyvern','Wyvern',282,'Marcha, mordida, sopro de fogo e rasante com ferrão. A câmera está mais aberta nos dois lados para enquadrar as asas.'],
+ ['golem','Golem de espelho',223,'Marcha, golpe de punho e preparação do reflexo.']
+];
+let index=0,sections=[],selected=0,bearing=0;
+const sheet=new Image(),g=celView.getContext('2d');
+let cel=0,tick=0,active=true;
+function showCel(){
+ if(!sheet.complete||!sheet.naturalWidth)return;
+ g.clearRect(0,0,118,104);
+ g.drawImage(sheet,160*cel+21,160*bearing+39,118,104,0,0,118,104);
+ celNumber.textContent='Quadro '+(cel+1)+' / 16 · '+directions.children[bearing].textContent
+}
+function setCel(n){active=false;celToggle.textContent='Reproduzir';cel=(n+16)%16;showCel()}
+celPrev.onclick=()=>setCel(cel-1);celNext.onclick=()=>setCel(cel+1);
+celToggle.onclick=()=>{active=!active;celToggle.textContent=active?'Pausar':'Reproduzir'};
+function progress(t){
+ const interval=[48,68,55][index];
+ if(active&&t-tick>=interval){tick=t-(t-tick)%interval;cel=(cel+1)%16}
+ showCel();requestAnimationFrame(progress)
+}
+requestAnimationFrame(progress);
+const repeat=document.getElementById('repeatMove');
+function jump(d,j){
+ bearing=d;selected=j;
+ player.currentTime=(d*data[index][2]+sections[j][1])/32;
+ mark(moves,j);mark(directions,d);player.play();
+}
+function watch(){
+ if(!player.paused&&!player.seeking&&sections.length){
+   const n=data[index][2],frame=player.currentTime*32;
+   if(repeat.checked){
+     const start=bearing*n+sections[selected][1],end=bearing*n+(sections[selected+1]?.[1]??n);
+     if(frame>=end||frame<start-.2)player.currentTime=start/32;
+   }else{
+     bearing=Math.min(7,Math.floor(frame/n));
+     selected=sections.findLastIndex(a=>a[1]<=frame-bearing*n+.01);
+     mark(moves,selected);mark(directions,bearing);
+   }
+ }
+ requestAnimationFrame(watch)
+}
+repeat.onchange=()=>{if(repeat.checked)jump(bearing,selected)};
+function button(p,t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;p.append(b)}
+function mark(p,i){[...p.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+function choose(i){
+ index=i;moves.replaceChildren();cel=0;sheet.src='../../arte/trio-cels/'+i+'-1.png?v=9';celSource.href='../../fontes/trio-cels/'+['orc','wyvern','golem'][i]+'-1.aseprite';
+ const panel=document.getElementById('checks');panel.replaceChildren();
+ for(const [row,label] of [[[4,'Corte'],[6,'Corrupção']],[[4,'Mordida'],[5,'Sopro'],[6,'Ferrão']],[[4,'Punho'],[5,'Reflexo']]][i].concat([['mov','Marcha e reações']])){
+   const a=document.createElement('a'),img=new Image();
+   a.href=img.src=i+'-'+row+'.png?v=9';img.style.width='100%';img.alt=label;
+   a.append(label,img);panel.append(a)
+ }
+ const actions=[['Marcha',0],...[[['Corte',72],['Corrupção',120]],[['Mordida',72],['Sopro',105],['Ferrão',180]],[['Punho',72],['Reflexo',126]]][i]];
+ actions.push(['Impacto',data[i][2]-48],['Impacto exposto',data[i][2]-24]);
+ sections=actions;selected=bearing=0;
+ actions.forEach(([label],j)=>button(moves,label,()=>jump(bearing,j)));mark(moves,0);
+ const [file,name,n,info]=data[i];player.poster=file+'.png?v=9';player.src=file+'.mp4?v=9';
+ document.querySelector('#open').href=player.src;details.textContent=info;mark(list,i);mark(directions,0);history.replaceState(null,'','#'+file)
+}
+data.forEach(([file,name],i)=>button(list,name,()=>choose(i)));
+['L','SE','S','SO','O','NO','N','NE'].forEach((t,d)=>button(directions,t,()=>jump(d,repeat.checked?selected:0)));
+requestAnimationFrame(watch);
+for(const v of [.25,.5,1])button(tools,v+'×',()=>player.playbackRate=v);
+button(tools,'−1 quadro',()=>{player.pause();player.currentTime-=1/32});
+button(tools,'+1 quadro',()=>{player.pause();player.currentTime+=1/32});
+choose(Math.max(0,data.findIndex(d=>'#'+d[0]===location.hash)));
+</script></html>

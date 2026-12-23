@@ -299,7 +299,11 @@ globalThis.Dupla = (corpos,membros,gurd,heroi,rostos)=>{
       if(!rear&&!opt.form&&!opt.gesture&&['light','heavy'].includes(opt.action)&&
          Mostruario.slots.weapons[opt.id]?.two&&['hammer','axe'].includes(Mostruario.slots.weapons[opt.id].family))
         {opt.stance.gripEnd=4;opt.stance.adjustGrip=data=>golpeDeOmbro({...data,broad:true});}
-      if(d===2&&['hammer','axe'].includes(Mostruario.slots.weapons[opt.id]?.family))opt.stance.twoHandFront=true;
+      if(d===2&&['hammer','axe'].includes(Mostruario.slots.weapons[opt.id]?.family)){
+        opt.stance.twoHandFront=true;
+        // A mão de apoio fica além da munhequeira, sem mover o ponto de impacto.
+        if(opt.rigKey==='npc_gurd')opt.stance.gripSpacing=12;
+      }
       if(rear&&d===6){opt.stance.gripEnd=4;opt.stance.highLift=true;}
       if(rear&&d===7){
         opt.stance.turn+=.66;

@@ -1,6 +1,12 @@
 # Revisão visual dos 30 companheiros
 
-[Galeria interativa](../../elenco.html?v=porte5) · [Equipamentos](../elenco-rig/equipamentos.csv) · [Ciclos de habilidades](../ciclos-elenco/ciclos.csv)
+[Ver os 30 juntos](../../elenco.html?grupo=andar) · [Leve](grupo-light.csv) · [Pesado](grupo-heavy.csv) · [Técnica da IA](grupo-skill.csv)
+
+A rodada conjunta passou por 240 combinações de NPC e direção em cada ação. O vídeo de ofícios sincroniza as fases. As fichas preservam o ritmo de cada personagem. Os três filmes de combate reúnem capturas individuais da câmera contra o batedor kobold. A técnica mostrada é a escolhida pela IA. As pranchas de efeitos usam os [novos ciclos das 12 habilidades](../ciclos-finais30/revisao.md).
+
+[Antes e depois dos ofícios](oficios-revistos.png) em pares de linhas. A linha superior de cada par mostra o problema e a inferior mostra a correção. Em ordem, Nymirian ao sul, Sael a leste, Gurd e Brumdar a sudeste. O primeiro e os dois últimos pares cobrem os quadros 9 a 14. Sael cobre 18 a 23.
+
+[Galeria interativa](../../elenco.html?grupo=heavy) · [Equipamentos](../elenco-rig/equipamentos.csv) · [Ciclos de habilidades](../ciclos-elenco/ciclos.csv)
 
 Cada nome abre uma prancha com oito rumos. As três primeiras linhas mostram o quadro 4 da marcha, o 12 do ofício e o 19 do equipamento original. A última linha usa o maior valor entre as regiões de rosto e tronco do aliado em cada direção. O código da técnica e o instante identificam a amostra. Quadro inicial numerado como zero. A grade é uma prévia. As duas últimas linhas usam a câmera do protótipo.
 

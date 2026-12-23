@@ -66,6 +66,20 @@ async function main(){
    const url=require('node:url').pathToFileURL(path.resolve(base,'elenco.html')).href;
    await viewport(1260,1700);await c('Page.navigate',{url:url+'?oficios=1&comparar=1'+(atlas?'&atlas27=1':'')});
    await until("document.readyState==='complete'&&document.querySelectorAll('.card').length==="+(atlas?27:30));
+   if(process.argv.includes('--grupo30')){
+     await evaluate("group30.open=true;true");
+     for(let i=0;i<5;i++){
+       await evaluate("actions30["+i+"].click();true");
+       await until("video30.readyState>=2&&video30.videoWidth===1200&&video30.videoHeight===1212&&Math.abs(video30.duration-11.52)<.02");
+       await evaluate("video30.pause();true");
+       for(let d=0;d<8;d++){
+         await evaluate("$('directions30').children["+d+"].click();true");
+         await until("!video30.seeking&&Math.abs(video30.currentTime-"+d*1.44+")<.02");
+       }
+     }
+     await evaluate("group30.open=false;true");
+     console.log('5 filmes do elenco, 40 atalhos');
+   }
    for(const action of ['work','walk']){
      await evaluate("document.getElementById('"+action+"').click()");
      await evaluate('paused=true');
@@ -89,7 +103,7 @@ async function main(){
    await evaluate("$('search').value='hess';filter();true");
    assert.equal(await evaluate("cards.filter(c=>!c.b.hidden).length"),1);
    await evaluate("$('search').value='';filter();cards[0].b.click();true");
-   if(atlas)await until("!$('atlasSheet').hidden&&$('atlasSheet').naturalWidth===2048&&movie.hidden");
+   if(atlas)await until("!$('atlasSheet').hidden&&$('atlasSheet').naturalWidth===2944&&movie.hidden");
    for(const action of ['combat','gear','ai']){
      await evaluate("$('"+action+"').click();true");await until('movie.readyState>=2');
    }
@@ -99,10 +113,68 @@ async function main(){
      for(const card of cards){
        openActor(card.a);movie.pause();
        const image=new Image();image.src=$('sheet').href;await image.decode();
-       if(!image.src.includes('/'+card.a.key+'.png')||image.naturalWidth!==(atlas?2048:1616)||image.naturalHeight!==(atlas?936:960))return false;
+       if(!image.src.includes('/'+card.a.key+'.png')||image.naturalWidth!==(renovado(card.a.key)?2944:1616)||image.naturalHeight!==(renovado(card.a.key)?1220:960))return false;
      }
      return true;
    })()`));
+   if(atlas&&process.argv.includes('--armaduras')){
+     for(let n=0;n<27;n++){
+       const result=await evaluate(`(async()=>{
+         const a=cards[${n}].a;
+         openActor(a);showVideo('gear');movie.pause();
+         const wait=async ok=>{
+           for(let i=0;i<400;i++){
+             if(movie.error)throw Error(movie.src);
+             if(movie.readyState>=2&&!movie.seeking&&ok())return;
+             await new Promise(r=>setTimeout(r,20));
+           }
+           throw Error('Traje '+a.key+' '+movie.currentTime);
+         };
+         await wait(()=>movie.currentSrc.includes('/elenco-rig/'+a.key+'.mp4'));
+         if(movie.videoWidth!==2048||movie.videoHeight!==1050||Math.abs(movie.duration-9.6)>.01||jumps.hidden)return false;
+         const buttons=[...jumps.children].filter(b=>!b.hidden);
+         for(const [i,b] of buttons.entries()){
+           b.click();await wait(()=>Math.abs(movie.currentTime-1.6*i)<.01);
+         }
+         return buttons.length===6&&buttons[5].textContent==='Retorno';
+       })()`);
+       assert(result,'Conjunto '+n);
+     }
+     console.log('27 vídeos e 162 atalhos de armadura');
+   }
+   if(atlas&&process.argv.includes('--videos27')||!atlas&&process.argv.includes('--ciclos30')){
+     const results=[];
+     for(let index=0;index<(atlas?27:30);index++){
+       const res=await evaluate(`(async()=>{
+         const a=cards[${index}].a;
+         openActor(a);
+         const once=(event)=>new Promise((resolve,reject)=>{
+           const done=()=>{movie.removeEventListener('error',fail);resolve()};
+           const fail=()=>{movie.removeEventListener(event,done);reject(Error('Falha '+movie.src))};
+           movie.addEventListener(event,done,{once:true});movie.addEventListener('error',fail,{once:true});
+         });
+         let check=0;
+         for(const clip of (atlas?[null,...ciclosFilmados[a.key]]:ciclosFilmados[a.key])){
+           if(clip)$('tech').value=clip.id;
+           showVideo(clip?'combat':'ai');movie.pause();
+           await once('loadeddata');
+           const src=clip?'ciclos-finais30/'+a.key+'-'+clip.id:'atlas27/ataques/'+a.key;
+           const duration=clip?clip.frames/10:11.52;
+           if(!movie.src.includes('/'+src+'.mp4')||Math.abs(movie.duration-duration)>.06||movie.videoWidth!==(clip?840:800)||movie.videoHeight!==(clip?500:972)||jumps.hidden)
+             throw Error(src+' duração '+movie.duration+' / '+duration);
+           for(let d=7;d>=0;d--){
+             const ready=once('seeked');jumps.children[d].click();await ready;
+             if(Math.abs(movie.currentTime-(clip?clip.starts[d]/10:d*1.44))>.01)throw Error(src+' rumo '+d);
+             check++;
+           }
+         }
+         return [a.key,check];
+       })()`);
+       assert.equal(res[1],atlas?104:96);results.push(res);
+       console.log(res.join(' '));
+     }
+     fs.writeFileSync(path.join(base,atlas?'evidencia/atlas27/saltos.json':'evidencia/ciclos-finais30/saltos.json'),JSON.stringify(results,null,2));
+   }
    await evaluate("$('next').click();$('prev').click();$('close').click();true");
    assert.deepEqual(errors,[]);console.log(atlas?'27 personagens · 432 pares': '30 personagens · 480 folhas · 8 direções · filtro e vídeos OK');return;
  }
@@ -134,7 +206,7 @@ async function main(){
      const keys=await evaluate('elencoEquipado.map(a=>a.key)');
      assert.equal(keys.length,30);
      for(const key of keys)await evaluate('conferirTrajes("'+key+'")');
-     assert.deepEqual(errors,[]);console.log('30 vídeos · 150 conjuntos conferidos');return;
+     assert.deepEqual(errors,[]);console.log('30 vídeos · 150 conjuntos e 27 retornos conferidos');return;
    }
    if(process.argv.includes('--ciclos')){
      const keys=await evaluate('Object.keys(ciclosFilmados)');assert.equal(keys.length,30);

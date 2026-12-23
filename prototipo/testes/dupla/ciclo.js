@@ -59,7 +59,10 @@ globalThis.filmarCiclo=(()=>{
        draw();
        const f=frame,z=status();
        if(!f.painted||!z.origin||!z.foe)throw Error('Cena incompleta '+[ally,skill,dir,ms,z.foe]);
-       pair.drawImage(before.canvas,f.x,f.y,200,192,0,0,200,192);
+       if(globalThis.atlasAntes){
+         const n=rows.length;
+         pair.drawImage(atlasAntes[Math.floor(n/32)],400*(n%4)+200,192*Math.floor(n%32/4),200,192,0,0,200,192);
+       }else pair.drawImage(before.canvas,f.x,f.y,200,192,0,0,200,192);
        if(globalThis.preparoAnterior&&ms<1000){
          const n=ms/100;
          pair.drawImage(preparoAnterior,400*(n%4),192*Math.floor(n/4),200,192,0,0,200,192);

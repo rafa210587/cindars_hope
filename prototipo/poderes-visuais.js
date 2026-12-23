@@ -407,6 +407,8 @@
       if(enemy.hp<=0||Math.hypot((enemy.x-ev.tx)*W,(enemy.y-ev.ty)*H)>Math.max(52,ev.radius||0))continue;
       const h=(scale?.altura(enemy.type)||39)*(view.actorRatio||1);
       preserve(enemy,h*.68,Math.min(20,h*.4));
+      // Gelo, fagulha e onda passam pelo rosto antes de chegar ao chão.
+      if(['M01','M03','M08','M23','J2'].includes(ev.code))preserve(enemy,h*.54,Math.min(20,h*.46));
       if(ev.code==='chain'||ev.code==='S06')preserve(enemy,h*.45,Math.min(17,h*.38));
     }
     if(paint)paint();else drawEvent(ctx,{...ev,labelLift:78},age,W,H);

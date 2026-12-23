@@ -1,0 +1,1426 @@
+[
+  {
+    "id": "enemy_meteor_ooze_king",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_abyssal_riftstalker",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_abyssal_void_reaver",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ash_crawler",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_blackroot_sprout",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_blackstone_wyvern",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cave_bat",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cave_mite",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cinder_spitter",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_clockwork_guard",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cold_cult_acolyte",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_corrupted_bone_knight",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_corrupted_draconic_spawn",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_corrupted_lich_shard",
+    "frames": 1152,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cracked_bone",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_crystal_leaper",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_draconic_ashspitter",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_draconic_elder_kin",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_draconic_void_wyrm",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_drow_arcane_adept",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_drow_shadow_warden",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_drow_shadowblade",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_duergar_frostdelver",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_duergar_shieldbreaker",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ember_tick",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_frost_gnawer",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_frost_wailer",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_furnace_warden",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_glassbone",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gnome_gem_madcap",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gnomorin_rune_tinker",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_goblin_grashnaar_scavenger",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_goblin_urudakh_trapper",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_hollow_stagling",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_icebound_sentinel",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_kobold_scout",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_lava_bulwark",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_mirror_adept",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_mossling",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_mycobulwark",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ninrorin_echo_shade",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ninrorin_phasewalker",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ninrorin_void_acolyte",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ninrorin_void_knight",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ninrorin_void_sentinel",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_nyx_moth",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_oathless_shade",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_orc_kaand_ashcaller",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_orc_kaand_berserker",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_orc_nyx_stalker",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_puzzle_golem",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_rootsnare",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_rune_shard",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_scorched_cultist",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_sealed_knight",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_shadow_sentinel",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_spore_imp",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_stone_rat",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_thorn_archer",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_void_spitter",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_void_tick",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "boss_archivist_of_silence",
+    "frames": 640,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "boss_cindrathel",
+    "frames": 1536,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "boss_ithryndor",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "boss_vel_karaum",
+    "frames": 640,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_abyssal_gatekeeper",
+    "frames": 1152,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_abyssal_hound",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_abyssal_lurker",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ashwing_matriarch",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_bandit_scavenger",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_blackstone_thrall",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_burrow_matron",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_burrowing_maggot",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cave_burrower_elite",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cave_leaper",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cave_mite_queen",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cave_stalker_cat",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_chromatic_hoardling",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cinder_shade",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cindershard_wyrm",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_coldcult_preacher",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_construct_sentry",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_corrupt_pseudowyrm",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_corrupted_orc_champion",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_corrupted_vine_horror",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cracked_golem_shard",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_crystal_hound",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_cultist_zealot",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_deep_angler",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_draconic_elder",
+    "frames": 1152,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_draconic_guardian",
+    "frames": 1152,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_draconic_wyrmling",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_dread_choir",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_dread_chorister",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_earth_elemental_greater",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_earth_elemental_minor",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ember_hound",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ember_scorpion",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_emberroot_horror",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_forge_tyrant_vask",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_frost_wisp",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_frostbound_revenant",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_frostshard_wisp",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_fungal_patriarch",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_fungal_spreader",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_fungal_tyrant_sprout",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_glacier_maw",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_glacier_tick",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_glimmer_centipede",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gloom_moth",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gloomspine_lurker",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gnome_tinkerer",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gnome_wargolem",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_goblin_scrounger",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_goblin_shaman",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_goblin_shredder",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_goblin_warchief",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gravedelver_artificer_lord",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gravedelver_crossbowman",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gravedelver_runepriest",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gravedelver_warder",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_gravelborn_twins",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_grimfang_packleader",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_heralds_hand",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_hoardmaw",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_kobold_sentry",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_kobold_trapmaster",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_lake_lurker",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_magma_slug",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_mindbound_thrall",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_mirror_golem",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_mirrorfin_shoal",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_mushroom_puffball",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_mycelial_warden",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_night_haunt",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ninrorin_echo_warrior",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ninrorin_phantom",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_nyx_shade_elemental",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_orc_berserker",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_orc_drummer",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_orc_grunt",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_orc_warlord",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_packlord_ruvash",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_pale_grub",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_reality_render",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_rime_stalker",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_rimelock_colossus",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_roost_cave_bat",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_rot_beetle",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_rotcap_cluster",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_ruin_warden",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_rune_sentry_mk2",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_runic_warbeast",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_scrounger_king",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_sealed_observer",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_silence_warden",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_spore_amalgam",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_spore_crawler",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_starfall_remnant",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_steam_golem_proto",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_stone_burrower",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_sulfur_wyrmling",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_undead_lich_acolyte",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_undead_shambler",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_veilkin_blademaster",
+    "frames": 1024,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_veilkin_iceblade",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_veilkin_pyrecaller",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_veilkin_pyromancer",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_veilkin_skirmisher",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_veilkin_voidassassin",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_veilkin_voidknight",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_veilkin_witch",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_verdant_mite",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_void_brood_larva",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_void_herald",
+    "frames": 1152,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_void_husk",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_void_tendril_watcher",
+    "frames": 768,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  },
+  {
+    "id": "enemy_whisper_of_veyraath",
+    "frames": 896,
+    "edge": 0,
+    "empty": 0,
+    "bad": 0,
+    "issues": []
+  }
+]

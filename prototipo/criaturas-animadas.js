@@ -102,7 +102,7 @@
     const now=performance.now();
     if(!fichas[type])return null;
     if(pose){
-      const approved=iso?.tile(type,pose,dir,action,phase)||globalThis.BestiarioB?.tile(type,pose,dir,action)||globalThis.ChefesAnimados?.tile(type,pose,dir)||globalThis.LoteB?.tile(type,pose,dir,facing);
+      const approved=iso?.tile(type,pose,dir,action,phase??{facing})||globalThis.BestiarioB?.tile(type,pose,dir,action)||globalThis.ChefesAnimados?.tile(type,pose,dir)||globalThis.LoteB?.tile(type,pose,dir,facing);
       if(approved)return approved;
       const tile=globalThis.RedesenhoCriaturas?.quadro?.(type,dir,pose,facing);
       if(tile)return tile;
@@ -170,11 +170,22 @@
     }
     if(release&&atk!=null){
       const p=clamp((now-release.at)/duration);
+      if(type==='enemy_blackstone_wyvern'&&attackId==='action_cindershard_wyrm_special'){
+        // Sustentar a boca aberta durante o jato e recuperar quando soltar as brasas.
+        const k=p<.75?[8,9,10,9][Math.floor(p*16)%4]:11+Math.min(4,Math.floor((p-.75)*20));
+        return [atk,k];
+      }
       return atk<4?[atk,Math.min(15,Math.floor(ease(p)*16))]:[atk,attackFrame(p,8)];
     }
     if(impact)return [impact.exposed?3:2,Math.min(15,Math.floor(clamp(impactAge/270)*16))];
     if(moving){
       const length=motion.stride;
+      if(iso?.trio2D?.includes(type)){
+        // Distância do ciclo completo em unidades do piso, com apoio
+        // alternado. A cadência acompanha o deslocamento real.
+        const cycle=type==='enemy_blackstone_wyvern'?48:type==='enemy_mirror_golem'?39:34;
+        return [1,Math.floor(length/cycle*16+motion.phase)%16];
+      }
       return [1,Math.floor(length/beat[0]*16+motion.phase)%16];
     }
     return [0,Math.floor(time/beat[1]*16+motion.phase)%16];
@@ -182,6 +193,8 @@
   function draw(ctx,tex,type,frame,facing,height){
     // As novas poses têm altura de referência própria, diferente da folha antiga.
     const k=height/(tex.bodyHeight||fichas[type][1]);
+    // O ampliador compartilha seu canvas entre espécies e não retém o ID.
+    if(tex.rigId||(tex.singlePose&&iso?.trio2D?.includes(type)))ctx.imageSmoothingEnabled=false;
     ctx.scale(tex.authoredSides?1:facing,1);
     const single=tex.width===cell||tex.width===160||tex.singlePose===true,side=single?tex.width:cell;
     ctx.drawImage(tex,single?0:frame[1]*cell,single?0:frame[0]*cell,side,side,Math.round(-40*k),Math.round(-67*k),Math.round(cell*k),Math.round(cell*k));

@@ -51,6 +51,7 @@
   // ready preserva o contrato anterior; fixReady indica se o novo lote completo carregou.
   const ready=baseReady;
   function duration(id,action){
+    if(id==='enemy_blackstone_wyvern'&&action==='action_cindershard_wyrm_special')return 1250;
     const profile=profiles[id];
     if(!profile)return lots?.duration(id,action);
     if(profile)return profile[/special|shadowDance|BarbedSting|breath|quake|pounce/.test(action)?4:3];
@@ -121,7 +122,53 @@
   function index(id,pose,dir,action,phase={}){
     return fixIndex(id,pose,dir,action,phase)??legacyIndex(id,pose,dir,action,phase);
   }
+  // Sprites originais com articulação de ataque em pixels inteiros. As poses de ataque preservam
+  // a escolha do contato e da recuperação feita pela simulação.
+  const trio=['enemy_corrupted_orc_champion','enemy_blackstone_wyvern','enemy_mirror_golem'];
+  const sheets=new Map(),poses=new Map();
+  const trioReady=root&&atlas?Promise.all(trio.flatMap((id,i)=>Array.from({length:i===2?6:7},(_,row)=>{
+    const im=new Image();im.src=new URL('arte/trio-cels/'+i+'-'+row+'.png',root).href;
+    return im.decode().then(()=>{
+      if(im.naturalWidth!==2560||im.naturalHeight!==1280)return false;
+      sheets.set(id+row,im);return true;
+    },()=>false);
+  }))).then(r=>r.every(Boolean)):Promise.resolve(false);
   function tile(id,pose,dir,action,phase){
+    const sheet=pose&&sheets.get(id+pose[0]);
+    if(!sheet||api.usarArquivoAnterior)return source(id,pose,dir,action,phase);
+    const side=phase?.facing<0;
+    const d=dir==='up'?6:dir==='down'?2:dir==='upRight'?(side?5:7):dir==='downRight'?(side?3:1):side?4:0;
+    const line=d;
+    const code=id+'/'+pose[0]+'/'+pose[1]+'/'+line;
+    if(!poses.has(code)){
+      const cv=document.createElement('canvas');cv.width=cv.height=160;
+      cv.authoredSides=true;cv.rigId=id;cv.bodyHeight=34;cv.art2d=true;cv.pixelVersion=9;
+      cv.getContext('2d').drawImage(sheet,pose[1]*160,line*160,160,160,0,0,160,160);
+      // Mantém a célula integral para o bestiário. No combate a chama é
+      // uma camada separada, presa à boca e orientada pelo alvo do release.
+      if(id===trio[1]&&pose[0]===5&&pose[1]>=8){
+        const rear=d>=5,sign=side?-1:1;
+        const points=pose[1]>10?[[104,113],[131,113],[131,130],[104,130]]:rear?[[86,82],[91,75],[98,64],[127,50],[129,86],[106,87],[95,84]]:
+          [[82,96],[91,98],[103,99],[132,105],[132,140],[105,140],[93,117],[89,108]];
+        const layer=()=>{
+          const c=document.createElement('canvas');c.width=c.height=160;
+          const g=c.getContext('2d');
+          g.drawImage(cv,0,0);g.globalCompositeOperation='destination-out';
+          g.beginPath();
+          for(const [u,v] of points)g.lineTo(80+sign*(u-80),v);
+          g.closePath();
+          g.fill();
+          c.bodyHeight=34;c.authoredSides=true;c.rigId=id;
+          return c;
+        };
+        cv.breath={body:pose[1]<=10||(!rear&&pose[1]<=12)?layer():cv,x:sign*(rear?7:3),y:rear?-52:-36};
+      }
+      if(poses.size>=200)poses.delete(poses.keys().next().value);
+      poses.set(code,cv);
+    }
+    return poses.get(code);
+  }
+  function source(id,pose,dir,action,phase){
     if(lots?.catalog[id])return lots.tile(id,pose,dir,action,phase);
     const fixed=fixIndex(id,pose,dir,action,phase);
     const fix=fixed==null?null:fixSheet(id);
@@ -141,7 +188,7 @@
     }
     return cache.get(key);
   }
-  const api={phaseActions:lots?.phaseActions,ids,ready,fixReady,index,legacyIndex,fixIndex,fixGestures,fixOffset,loadFix:fixSheet,tile,duration,rhythm:id=>profiles[id]||lots?.rhythm(id)};
+  const api={trio2D:trio,trioReady,phaseActions:lots?.phaseActions,ids,ready,fixReady,index,legacyIndex,fixIndex,fixGestures,fixOffset,loadFix:fixSheet,tile,duration,rhythm:id=>profiles[id]||lots?.rhythm(id)};
   globalThis.IsoCriaturas=api;
   if(typeof module!=='undefined')module.exports=api;
 })();

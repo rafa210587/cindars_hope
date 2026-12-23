@@ -466,6 +466,15 @@ Os roteiros usam [combate](campanha-builds.cjs) e [agricultura](temporada-fazend
 
 A amostra inicial teve 16 recuos por vida baixa, um arqueiro sem flechas e um mago parado no andar 19 pela missão O Guardião da Água. Nenhuma das 18 campanhas venceu. A automação de combate não resolve essa missão. Não use esses números para estimar a dificuldade para pessoas ou validar a campanha inteira. Teste controles, caminhos, legibilidade e diversão na interface.
 
+## Movimento do elenco na versão padrão
+
+Rode `node prototipo/testes/navegador.cjs --sprites-padrao --movimento` com Chrome ou Edge. A entrada normal do protótipo deve carregar os 30 moradores e o herói. O cenário verifica a identidade do desenho em oito direções e gera imagens em `Library/`.
+
+- Em `movimento-elenco-1.png` e `movimento-elenco-2.png`, cada linha traz quatro amostras de marcha diagonal, quatro de trabalho e seis de ataque frontal. As colunas de trabalho do herói usam a picareta.
+- Em `movimento-gurd.png` e `movimento-gurd-pesado.png`, cada linha mostra uma direção. Confira a elevação, a passagem diante do peito e a volta à guarda. A terceira linha é a vista frontal. O cenário percorre 101 instantes por golpe nessa vista e verifica o alinhamento da mão de apoio com o cabo, com tolerância de 1,5 unidade de desenho.
+
+As grades usam poses controladas. Confira também a câmera jogável, o alvo e a oclusão antes de aprovar uma animação de combate.
+
 ## Combate de aliados
 
 Na raiz, comece pelo cenário de caverna para mudanças de IA, recarga, abertura de dupla ou ataque de companheiro.
@@ -612,3 +621,89 @@ Use `node prototipo/testes/lab/continuidade.cjs --n5` e depois `node prototipo/t
 3. Execute `node prototipo/testes/piloto-protagonista.cjs --elenco --oficios` para a prévia civil. O cenário terminou sem erros. Com as capturas de equipamento e efeitos em Library, execute `./prototipo/testes/dupla/rever-porte.ps1` e repita com `-Efeitos` para renovar as pranchas individuais.
 4. Execute `node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual`. A comparação carregou os 30 pares nas 8 direções e passou na verificação de arquivos, períodos, pausa, avanço de quadro, filtro e vídeos. Abra [a comparação](../elenco.html?oficios=1&comparar=1). O modo de comparação reaplica a mesma duração às duas versões para isolar o desenho e a pose.
 5. Inspeção visual por amostragem na grade frontal e nas poses 4 e 12 de perfis, diagonais e vistas axiais, com atenção aos cabos de Gurd, Brumdar e Nimble e à linha do Sael. A aprovação estética do elenco segue aberta. O cenário de grade não exercita combate ou a duração real de uma jornada.
+
+### Sprites de 27 companheiros em avaliação
+
+- Execute `node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --grade-campo --atlas27` e depois `./prototipo/testes/dupla/rever-atlas27.ps1`. A opção mantém Gurd, Brumdar e Sael fora da seleção e preserva elenco-campo como controle. Marcha e primeiro ofício, oito rumos e 24 fases renderizaram 10.368 quadros. Os 27 mantiveram o porte e as medianas de altura. A margem mínima de 22 px supera o corte de 20 px. Nenhuma das 432 folhas repetiu a referência inteira. O relatório de `node prototipo/testes/auditar-articulados.cjs` ficou idêntico antes e depois.
+- Valide a [galeria](../elenco.html?atlas27=1&comparar=1) com `node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual --atlas27`. Confira também sem a opção final para preservar a versão padrão. Consulte a [revisão individual](../evidencia/atlas27/revisao.md). A grade agora verifica o atlas fornecido pela partida. A referência anterior à integração está em `historico/npcs/antes-atlas27`.
+
+### Integração e combate dos 27
+
+Na raiz do projeto, com Chrome e o FFmpeg local já presentes, preserve os registros de referência em Library/IA30 e Library/CiclosPorte. A segunda coluna de CiclosPorte é o antes correto para manter os mesmos efeitos. Confira o hash das fontes antes de reutilizar capturas. Passe --refazer para renovar os ciclos quando a arte mudar.
+
+```powershell
+node prototipo/testes/auditar-articulados.cjs
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --grade-campo --atlas27
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --atlas27
+node prototipo/testes/dupla/videos-ataques27.cjs
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --atlas27 --ciclos
+node prototipo/testes/dupla/montar-ciclos.cjs --atlas27 --publicar
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual --atlas27 --videos27
+```
+
+Para distribuir os ciclos use --lote=0 até --lote=5 uma vez cada. A opção --atlas27 abre a partida sem o parâmetro de prévia. Compare os 27 trajes iniciais nas oito direções com o batedor kobold do piso 1-1. O cenário de ataques exige o ID da arma própria, o quadro do dano, o inimigo visível e o instante de perda de PV. O cenário de habilidades percorre as 12 técnicas com efeitos de cada kit, incluindo preparo para N2 e N4, passo de 50 ms e dissipação. Confere os pulsos esperados e a série de tempo, pulsos e PV contra a captura anterior. Os atalhos devem abrir o instante inicial de cada rumo em todos os vídeos. Os filmes de troca de armadura foram atualizados no cenário abaixo.
+
+Resultados registrados na [revisão do elenco](../evidencia/atlas27/revisao.md). A captura da grade reproduziu os 432 arquivos da proposta. A abertura sem parâmetro foi conferida em Alaric, Mella, Peregrino e Zrix. Os 432 ataques coincidiram com os registros anteriores. O relatório de marcha manteve o mesmo hash e os 26 testes existentes de elenco passaram. A verificação automática de seleção de traje diferencia o vendedor civil da caverna do mesmo ID na equipe.
+
+### Troca de armaduras dos 27 com atlas individual
+
+```sh
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --atlas27
+node prototipo/testes/dupla/montar-elenco.cjs --atlas27
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --galeria --trajes-atuais
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual --atlas27 --armaduras
+```
+
+Para repetir só Savra, acrescente `--npc=npc_savra` ao primeiro comando. A captura foi dividida em lotes por NPC. Mundo 713, piso 1-1 sem inimigos, câmera do protótipo em escala de jogo. Esperado em cada rumo: cinco IDs de armadura distintos e retorno idêntico ao original. Conferir também variante, arma, escudo e a margem de três pixels em 256 × 240.
+
+Resultado: 27.648 casos, 1.080 combinações de personagem, traje e direção mais 216 retornos. Das 41.472 vistas renderizadas, nenhuma atingiu a margem. As 6.912 vistas de retorno coincidiram com as iniciais nas tiras PNG antes da compressão. Os 27 filmes têm 192 quadros a 20 fps. A galeria do atlas conferiu 162 atalhos e 432 pares de folhas. A geral conferiu 30 vídeos, 150 conjuntos e 27 retornos. Gurd, Brumdar e Sael mantêm as gravações anteriores.
+
+A revisão visual independente por amostragem indicou risco de corte na arma longa. Após ampliar o enquadramento, conferimos no MP4 da Savra o traje original e a lança com túnica arcana. Veja [as costas](../evidencia/atlas27/savra-costas.png) e [os vídeos](../elenco.html?atlas27=1&armaduras=npc_savra). A aprovação artística humana continua pendente.
+
+### Panorama do elenco completo
+
+Na raiz, preserve as folhas anteriores em Library/AntesFinal30 antes da primeira captura. Use a mesma versão do jogo nos dois tamanhos da grade. O cenário de batalha usa o mundo 713 do banco de alcance.
+
+```sh
+node prototipo/testes/auditar-articulados.cjs
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --grade-campo
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --grade-campo --atlas27
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --revisao30
+node prototipo/testes/dupla/panorama30.cjs
+./prototipo/testes/dupla/rever-atlas27.ps1
+./prototipo/testes/dupla/rever-porte.ps1
+./prototipo/testes/dupla/rever-porte.ps1 -Efeitos
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual --grupo30
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual --atlas27
+```
+
+Resultado observado na rodada conjunta
+
+- A marcha manteve o hash anterior. As 11.520 poses de marcha e ofício têm dois membros por lado verificados pelo rig, movimento e margem mínima de 22 pixels. As 432 folhas comuns coincidem byte a byte. Mudaram apenas 26 das 480 folhas (oito de trabalho por ferreiro, oito de pesca e duas de Nymirian em S).
+- A inspeção independente amostrou 720 poses e revisitou os quatro achados. [Confira as correções](../evidencia/elenco-campo/revisao.md). A elevação extra nos martelos em N vinha do equipamento. A escala permaneceu igual.
+- 240 leves e 240 pesados com redução de PV, 240 técnicas da IA com ativação, contra o batedor kobold. O montador exige contato para espadas e martelos, confere o ID da arma, o alvo, o rig e o rumo. As capturas são duelos separados. Esta rodada não repete a matriz das 12 habilidades.
+- A galeria reproduziu cinco MP4 com 40 atalhos. As duas seleções carregaram nas oito direções. Verificação humana final pendente.
+
+### Ciclos dos 30 com as sprites atuais
+
+```sh
+node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --ciclos --revisao30 --refazer
+node prototipo/testes/dupla/montar-ciclos.cjs --revisao30 --publicar
+./prototipo/testes/dupla/rever-porte.ps1 -Efeitos -CiclosFinais
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --elenco-visual --ciclos30
+node prototipo/testes/estilos-gurd/capturar.cjs guarda --dupla --galeria --companhia --ciclos
+```
+
+Use os lotes --lote=0 até --lote=5 na captura para distribuir os IDs. A primeira execução usou Library/CiclosFinais30 vazia. Ao retomar o mesmo lote sem mudança, omita --refazer para pular as combinações já concluídas. Para repetir só os efeitos corrigidos, use --refazer --ids=M01,M03,M08,M23,J2. Para montar em paralelo à captura use --acompanhar sem --publicar e faça a publicação completa após a última regravação.
+
+Mundo 713, batedor kobold de 200 PV, recargas isoladas, resposta do batedor adiada. Resultado esperado e observado em 30 NPCs × 12 habilidades × 8 direções, 2.880 séries de tempo, pulsos e PV iguais às respectivas referências. Foram 3.808 pulsos e 109.176 pares de quadros. A montagem com --publicar compara o trio com CiclosPorte e os demais com CiclosAtlas27. A [revisão](../evidencia/ciclos-finais30/revisao.md) separa medidas da inspeção de poses e identifica a limitação da muralha de gelo. A rodada integra o protótipo em cenário controlado e não cobre campanha ou Unity.
+
+## Referência visual v1
+
+Na raiz, execute `node prototipo/testes/dupla/referencia30.cjs`. O SHA-256 do manifesto e dos 1.008 arquivos da cópia local em `prototipo/historico/npcs/referencia-v1/` deve conferir com a versão ativa. A verificação passou. Como controle negativo, as folhas anteriores da Savra em `antes-atlas27` produziram 16 divergências. Preserve o histórico fora das pastas de publicação. Não substitua a v1.
+
+Execute `node prototipo/testes/piloto-protagonista.cjs --jogo --hitboxes --elenco-rig --ia-elenco --grade-campo --conferir-v1`. Resultado esperado e observado de 480 folhas idênticas, 30 NPCs × 8 direções × caminhada e trabalho, 24 quadros por folha. Esse modo encerra antes da publicação. Se divergir, inspecione os candidatos em `Library/GradeCampo`. Para combate compare também gravações novas com os vídeos congelados. Um vídeo preservado não demonstra que o jogo atual o reproduz.
+
+### Poderes e criaturas
+
+Consulte [cenários, comandos, resultados e limites](../evidencia/auditoria-poderes/revisao.md). Comece pela simulação do encontro. O visor complementa a análise com seis instantes e a galeria permite localizar cada ID. Não aprove um golpe apenas por ter pixels no visor.

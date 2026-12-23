@@ -54,6 +54,8 @@ globalThis.criarDuelo=({s,a,e,nativeHp,floor,start,draw,canvas,world,now,advance
    return hero.call(this,ctx,base,x,y,h,...args);
  };
  Oficina.paint=function(ctx,base,opt,frame,...rest){
+   if(globalThis.validarAtlas27&&opt.rigKey===ally&&(opt.costume?.atlasIndividual||opt.atlasIndividual)!==ally.slice(4))
+     throw Error('Sprite incorreta em combate '+ally);
    if(standard&&pos&&member&&['light','shot','heavy'].includes(opt.action)){
      if(opt.rigKey!==ally||(opt.id!==member.gear.id&&opt.id!==member.swapWeapon)||!opt.portrait||rest[1]?.limbs.length!==2)throw Error('Rig ou arma incorreto '+ally);
      const atlas=new Set(),image=ctx.drawImage;

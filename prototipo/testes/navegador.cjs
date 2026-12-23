@@ -516,6 +516,7 @@ async function main(){
   }
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Log.enable');await c('Page.enable');await viewport(1280,800);
+  if(process.argv.includes('--sprites-padrao'))return require('./lab/sprites-padrao.cjs')({load,evaluate,assert,errors,c,viewport});
   if(process.argv.includes('--saves-longos'))return require('./lab/saves-longos.cjs')({load,evaluate,assert});
   if(process.argv.includes('--semana-jogavel'))return require('./lab/semana-jogavel.cjs')({c,load,evaluate,press,sleep,viewport,errors});
   if(process.env.PROTO_LAB_VISUAL)return require('./lab/visual.cjs')({c,evaluate,until,assert,errors,press,click,label,sleep,viewport,load,preview,stored});

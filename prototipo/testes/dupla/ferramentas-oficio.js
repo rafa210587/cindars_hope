@@ -27,7 +27,7 @@ globalThis.FerramentasOficio=(()=>{
    // Na vista axial o braço direito fica à esquerda da tela ao olhar para sul.
    const axial=Math.abs(dx)<.1,side=axial?-Math.sign(dy):Math.sign(dx);
    if(g.kind==='hammer'){
-     const pitch=g.pitch*.88;
+     const pitch=dy>0&&!axial?Math.min(.78,g.pitch*.88):g.pitch*.88;
      const x=side*(.58+.53*Math.cos(pitch));
      const y=dy*.23-Math.sin(pitch);
      const length=Math.hypot(x,y);
@@ -47,7 +47,7 @@ globalThis.FerramentasOficio=(()=>{
    const reel=dot(h,dx*3,4);
    oval(ink,reel[0],reel[1],3,3);gem(reel,gold);
    const mid=dot(between(tip,float,.5),0,4);
-   line('#c2e3da',tip,mid);line('#c2e3da',mid,float);
+   line('#c2e3da',tip,mid,2);line('#c2e3da',mid,float,2);
    line('#83c8ca',dot(float,-4,2),dot(float,4,2));
    gem(float,'#f55238');rect(white,float[0]-1,float[1]-1,3);
    return true;

@@ -214,7 +214,8 @@ const Piloto = (() => {
     // O alcance no plano do mapa é circular. Abra a projeção da haste
     // vertical gradualmente na estocada, mantendo o apoio sobre o cabo.
     const shaftDepth=.32*extension;
-    const gripDistance=family==='spear'?13-4*extension:family==='staff'?10:great?8:9;
+    const gripDistance=cut&&joined&&stance?.gripSpacing?stance.gripSpacing:
+      family==='spear'?13-4*extension:family==='staff'?10:great?8:9;
     const pitch=readyCarry?mix(.62,style.pitch,combat)+.07*step-.16*ev*combat-.2*landing*weight:move?move.pitch:guard?1.20-.37*block:mix(1.74,.94,ready);
     const carryTurn=joined&&dy>.5?mix(-.38,dx<-.5?.15:dx>.5?-.9:-1.28,stance?.equipped?1:combat):-.38;
     const yaw=readyCarry?carryTurn:move?move.yaw:guard?-.9:-.35;

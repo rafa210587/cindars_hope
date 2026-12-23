@@ -1,5 +1,5 @@
 # Pranchas de inspeção. Só recorta quadros já gravados, sem reamostragem.
-param([switch]$Efeitos,[int]$Inicio=0,[int]$Ate=30)
+param([switch]$Efeitos,[switch]$CiclosFinais,[int]$Inicio=0,[int]$Ate=30)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $root=(Resolve-Path .).Path
@@ -11,7 +11,8 @@ function Copy-FrameRegion($file,$x,$y,$w,$h,$destX,$destY){
  finally{$image.Dispose()}
 }
 if($Efeitos){
- $peaks=Get-Content Library/CiclosPorte/selecionados.json -Raw | ConvertFrom-Json -AsHashtable
+ $cycles=if($CiclosFinais){'Library/CiclosFinais30'}else{'Library/CiclosPorte'}
+ $peaks=Get-Content "$cycles/selecionados.json" -Raw | ConvertFrom-Json -AsHashtable
 }
 for($n=$Inicio;$n -lt $Ate;$n+=5){
  $pitch=if($Efeitos){208}else{560}
@@ -27,7 +28,7 @@ for($n=$Inicio;$n -lt $Ate;$n+=5){
   for($d=0;$d -lt 8;$d++){
    if($Efeitos){
     $p=$peaks[$key][$d]
-    $file="Library/CiclosPorte/$key/$($p.id)-$d-$($p.sheet).png"
+    $file="$cycles/$key/$($p.id)-$d-$($p.sheet).png"
     Copy-FrameRegion $file (200+400*($p.frame%4)) (192*[math]::Floor(($p.frame%32)/4)) 200 192 ($d*200) $y
     $g.DrawString("$($p.id) $($p.ms)ms",[Drawing.SystemFonts]::DefaultFont,[Drawing.Brushes]::White,($d*200),$y)
     continue
@@ -35,7 +36,10 @@ for($n=$Inicio;$n -lt $Ate;$n+=5){
    $x=$d*200+8
    Copy-FrameRegion "prototipo/evidencia/elenco-campo/$key-andar-$d.png" (224*4+20) 20 184 184 $x $y
    Copy-FrameRegion "prototipo/evidencia/elenco-campo/$key-oficio-$d.png" 20 244 184 184 $x ($y+184)
-   Copy-FrameRegion "Library/ElencoRig/$key/tira-2.png" (768+192*($d%4)) (352+176*[math]::Floor($d/4)) 192 176 ($x-4) ($y+368)
+   $wide=$key -notin 'npc_gurd','npc_sael','npc_brumdar'
+   $w=if($wide){256}else{192}
+   $h=if($wide){240}else{176}
+   Copy-FrameRegion "Library/ElencoRig/$key/tira-2.png" (4*$w+$w*($d%4)+($w-192)/2) (2*$h+$h*[math]::Floor($d/4)+($h-176)/2) 192 176 ($x-4) ($y+368)
   }
  }
  $tag=if($Efeitos){'efeitos'}else{'poses'}

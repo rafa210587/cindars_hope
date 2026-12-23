@@ -8,7 +8,7 @@
 <small>CINDAR’S HOPE &nbsp; / &nbsp; VAALARA</small><h1>Elenco em movimento</h1>
 <section id="vestuario">
 <h2>Companheiros · armas e armaduras</h2>
-<nav><a href="elenco.html?v=porte5">Ver os 30 companheiros juntos ↗</a></nav>
+<nav><a href="elenco.html?atlas27=1&luta=npc_alaric">Sprites atuais · ataques e habilidades dos 27 ↗</a><a href="elenco.html?v=campo27">Ver os 30 companheiros juntos ↗</a></nav>
 <nav><select id="membro" aria-label="Companheiro"></select>
 <a id="vestir" target="_blank">Experimentar equipamento ↗</a>
 <a href="index.html?articulados=1" target="_blank">Prévia jogável ↗</a></nav>
@@ -17,8 +17,8 @@
 <section id="painelCiclo" hidden>
 <nav><label>Habilidade <select id="escolherCiclo" aria-label="Habilidade do aliado"></select></label>
 <button id="destaqueCiclo">Maior diferença nos rostos</button><button id="pulsoCiclo">Último pulso</button>
-<a id="linkCiclo">Link deste ciclo</a><a href="evidencia/ciclos-elenco/ciclos.csv" download>2.880 ciclos ↓</a>
-<a href="evidencia/ciclos-elenco/revisao.md" download>Auditoria ↓</a></nav>
+<a id="linkCiclo">Link deste ciclo</a><a href="evidencia/ciclos-finais30/ciclos.csv" download>2.880 ciclos ↓</a>
+<a href="evidencia/ciclos-finais30/revisao.md" download>Auditoria ↓</a></nav>
 <p id="faseCiclo"></p></section>
 <nav id="linksEfeitos"><a id="pranchaEfeitos" target="_blank">Ver 12 técnicas × 8 direções ↗</a><a href="?efeitos=npc_mella">Mella · fogo</a><a href="?efeitos=npc_nimble">Nimble · defesa</a><a href="?efeitos=npc_sael">Sael · arco</a><a href="?efeitos=npc_thalindra">Thalindra · espiral</a><a href="evidencia/efeitos-elenco/revisao.md" download>Revisão ↓</a><a href="evidencia/efeitos-elenco/amostras.csv" download>2.784 amostras ↓</a><a href="evidencia/efeitos-elenco/ia.csv" download>232 duelos ↓</a></nav>
 <nav id="linksCortes"><a href="?cortes=npc_hess">Hess · Prisma em NO</a><a href="evidencia/cortes-elenco/prisma/comparacao.png" target="_blank">Sprites do Hess ↗</a><a href="evidencia/cortes-elenco/prisma/revisao.md" download>Revisão do Prisma ↓</a><a href="evidencia/cortes-elenco/flexao/comparacao.png" target="_blank">Hess e Mella · detalhes ↗</a><a href="evidencia/cortes-elenco/flexao/revisao.md" download>Revisão dos dois ↓</a><a href="evidencia/cortes-elenco/flexao/chifres.csv" download>Estabilidade dos chifres ↓</a><a href="evidencia/cortes-elenco/acabamento/comparacao.png" target="_blank">Rodada anterior · três exemplos ↗</a><a href="evidencia/cortes-elenco/comparacao.png" target="_blank">Rodada anterior · seis exemplos ↗</a><a href="?cortes=npc_orlan">Orlan · mangas</a><a href="?cortes=npc_mella">Mella · mangas</a><a href="evidencia/cortes-elenco/acabamento/auditoria.csv" download>Dados dos três ↓</a><a href="evidencia/cortes-elenco/acabamento/revisao.md" download>Revisão dos três ↓</a><a href="?cortes=npc_sylveth">Sylveth · trança</a><a href="?cortes=npc_renko">Renko · casaco</a><a href="?cortes=npc_zrix">Zrix · bico</a><a href="evidencia/cortes-elenco/auditoria.csv" download>Dados ↓</a><a href="evidencia/cortes-elenco/revisao.md" download>Revisão ↓</a></nav>
@@ -91,11 +91,11 @@
 <a id="arco" href="evidencia/dupla/arco.csv">Visibilidade dos braços · CSV</a>
 <a id="fiel" href="evidencia/dupla/fidelidade.csv" hidden>Fidelidade por camada</a><details id="atlas" hidden><summary>Comparar os corpos · PNG sem perdas</summary><p>Sael antes e depois à esquerda. Brumdar antes e depois à direita.</p><nav id="vistas"></nav><a id="ver" target="_blank"><img style="max-width:none;image-rendering:pixelated" id="quadro" alt="Comparação das proporções e do traje"></a></details>
 <details id="braco"><summary>Detalhe do braço livre · sudoeste</summary><img src="evidencia/dupla/braco.png" alt="Punho livre antes e depois"></details></section></main>
-<script src="evidencia/elenco-rig/elenco.js?v=porte5"></script>
+<script src="evidencia/elenco-rig/elenco.js?v=trajes27"></script>
 <script src="evidencia/combate-elenco/revisao.js"></script>
 <script src="evidencia/tecnicas-elenco/videos.js"></script>
 <script src="evidencia/ia-elenco/videos.js"></script>
-<script src="evidencia/ciclos-elenco/videos.js?v=porte5"></script>
+<script src="evidencia/ciclos-finais30/videos.js?v=ciclos30a"></script>
 <script>
 const $=id=>document.getElementById(id),video=$('filme'),base='evidencia/dupla/';
 {
@@ -104,9 +104,9 @@ const $=id=>document.getElementById(id),video=$('filme'),base='evidencia/dupla/'
  const actors=elencoEquipado.slice().sort((a,b)=>a.name.localeCompare(b.name,'pt'));
  for(const a of actors)member.add(new Option(a.name,a.key));
  const refresh=()=>{
-   const i=Math.min(4,Math.floor(outfits.currentTime/1.6));
+   const i=Math.min($('conjuntos').lastElementChild.hidden?4:5,Math.floor(outfits.currentTime/1.6));
    const a=actors[member.selectedIndex];
-   $('pecas').textContent=a.labels[i];
+   $('pecas').textContent=i===5?'Retorno · '+a.labels[0]:a.labels[i];
    [...$('conjuntos').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  };
  const fight=$('luta'),rumos=$('rumosLuta');
@@ -251,10 +251,12 @@ const $=id=>document.getElementById(id),video=$('filme'),base='evidencia/dupla/'
      'Esquerda · '+info.weapon+(info.swap?' equipada para este teste. ':'. ')+
      'A carga é dirigida e o dano segue a regra básica do aliado. Direita · '+info.skill+' com a arma original. O kobold tem 26 PV à esquerda e 200 à direita.':
      'Um ataque básico por direção com o equipamento original e as técnicas em recarga.';
+   const atualizado=!['npc_gurd','npc_brumdar','npc_sael'].includes(a.key);
+   if(atualizado&&!full)$('contextoLuta').textContent='Registro anterior à atualização das sprites. '+$('contextoLuta').textContent;
    $('kitTestado').textContent=info.list.join('  ·  ');
    if(full){
      $('parecer').textContent=a.name+' · '+ciclo.name+' · '+ciclo.id;
-     $('contextoLuta').textContent='Mesma escala e instante nos dois lados. À esquerda, efeitos anteriores. À direita, efeitos revisados. O kobold tem 200 PV. A técnica é isolada pela recarga das outras habilidades. O tempo inclui a preparação, os pulsos e a dissipação. Trechos persistentes acelerados aparecem com 5×.';
+     $('contextoLuta').textContent='Sprite atual dos dois lados, no mesmo instante. Efeitos anteriores à esquerda e atuais à direita.'+' O kobold tem 200 PV. A técnica é isolada pela recarga das outras habilidades. O tempo inclui a preparação, os pulsos e a dissipação. Trechos persistentes acelerados aparecem com 5×.';
      $('kitTestado').textContent='Arma original · '+record.weapon+' · Câmera da caverna · 10 quadros por segundo';
    }
    fight.onloadedmetadata=()=>{
@@ -263,7 +265,7 @@ const $=id=>document.getElementById(id),video=$('filme'),base='evidencia/dupla/'
    };
    const folder={npc_hess:'prisma',npc_mella:'flexao',npc_orlan:'acabamento'}[a.key];
    const cutFolder='cortes-elenco'+(folder?'/'+folder:'');
-   fight.src=$('abrirLuta').href=full?'evidencia/ciclos-elenco/'+a.key+'-'+ciclo.id+'.mp4?v=porte5':'evidencia/'+(fx?'efeitos-elenco':cuts?cutFolder:pair?'oclusao-elenco':ai?'ia-elenco':compare?'tecnicas-elenco':'combate-elenco')+'/'+a.key+'.mp4';
+   fight.src=$('abrirLuta').href=full?'evidencia/ciclos-finais30/'+a.key+'-'+ciclo.id+'.mp4?v=ciclos30a':'evidencia/'+(fx?'efeitos-elenco':cuts?cutFolder:pair?'oclusao-elenco':ai?'ia-elenco':compare?'tecnicas-elenco':'combate-elenco')+'/'+a.key+'.mp4';
  }
  $('verEfeitos').onclick=()=>loadFight('fx');
  $('verCortes').onclick=()=>loadFight('cuts');
@@ -276,13 +278,14 @@ const $=id=>document.getElementById(id),video=$('filme'),base='evidencia/dupla/'
    loadFight(comparison);
    $('vestir').href='companheiros.html?articulados=1&npc='+a.key;
    outfits.onloadedmetadata=()=>{
-     outfits.currentTime=t;outfits.playbackRate=Number($('ritmo').value);
+     outfits.currentTime=t>=outfits.duration?0:t;outfits.playbackRate=Number($('ritmo').value);
      if(playing)outfits.play().catch(()=>{});
    };
-   outfits.src=$('abrirTraje').href='evidencia/elenco-rig/'+a.key+'.mp4?v=porte5';
+   $('conjuntos').lastElementChild.hidden=['npc_gurd','npc_sael','npc_brumdar'].includes(a.key);
+   outfits.src=$('abrirTraje').href='evidencia/elenco-rig/'+a.key+'.mp4?v=trajes27';
    refresh();
  };
- for(const [i,label] of ['Original','Espada e escudo','Espadão','Arco ou besta','Túnica arcana'].entries()){
+ for(const [i,label] of ['Original','Espada e escudo','Espadão','Arco ou besta','Túnica arcana','Retorno'].entries()){
    const b=document.createElement('button');b.textContent=label;
    b.onclick=()=>{outfits.currentTime=i*1.6+.001;refresh()};
    $('conjuntos').append(b);

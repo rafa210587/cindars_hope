@@ -1,0 +1,70 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cindar’s Hope · Três criaturas da caverna</title>
+<style>
+body{margin:0 auto;padding:24px 12px 48px;background:#0a1419;color:#f7edd4;font:16px/1.5 system-ui;max-width:896px}
+h1{font:clamp(26px,5vw,40px) Georgia;margin:.3em 0}small,a{color:#9be1d4}p{color:#bdd1cf}video{display:block;width:100%;background:#122025;border-radius:10px;image-rendering:pixelated}
+nav,section{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}button{font:inherit;border-radius:6px;background:#152830;color:#e7eee4;padding:8px 12px;cursor:pointer;border:1px solid #38525a}button.on,button:hover{background:#ffce78;color:#142126}a{margin-left:auto;align-self:center}
+</style>
+<small>VAALARA &nbsp; / &nbsp; BESTIÁRIO &nbsp; / &nbsp; CÂMERA DA CAVERNA</small>
+<h1>Revisão do pixel art em oito direções</h1>
+<nav id="list"></nav><video id="player" controls playsinline muted loop preload="metadata"></video>
+<section id="directions"></section><section id="moves"></section>
+<label><input type="checkbox" id="repeatMove"> Repetir só o movimento selecionado</label><section id="tools"><a id="open" download>Baixar MP4</a></section>
+<p id="details"></p>
+<p>À esquerda, a articulação anterior. À direita, a passada com apoio alternado e o sopro prolongado. Os dois lados foram gravados na mesma velocidade. Nos dois últimos trechos o simulador dispara eventos de impacto normal e com exposição. As vistas espelhadas foram preservadas. <a href="../../historico/trio-v7/galeria/index.html">Ver a revisão anterior</a>. Capturas do protótipo em encontro controlado, mundo 713, 32 quadros por segundo. As ações foram acionadas para a comparação visual. O teste não mede dano nem a frequência de escolha pela IA.</p>
+<details><summary>Auditoria visual por golpe</summary>
+<p>Colunas de L a NE em sentido horário. As linhas mostram preparação, contato e recuperação. Na última prancha mostram marcha, impacto e impacto com exposição. Clique para ampliar.</p>
+<div id="checks"></div></details>
+<script>
+const data=[
+ ['campeao','Campeão orc',225,'Marcha, corte com a lâmina e especial de corrupção.'],
+ ['wyvern','Wyvern',282,'Marcha, mordida, sopro de fogo e rasante com ferrão. A câmera está mais aberta nos dois lados para enquadrar as asas.'],
+ ['golem','Golem de espelho',223,'Marcha, golpe de punho e preparação do reflexo.']
+];
+let index=0,sections=[],selected=0,bearing=0;
+const repeat=document.getElementById('repeatMove');
+function jump(d,j){
+ bearing=d;selected=j;
+ player.currentTime=(d*data[index][2]+sections[j][1])/32;
+ mark(moves,j);mark(directions,d);player.play();
+}
+function watch(){
+ if(!player.paused&&!player.seeking&&sections.length){
+   const n=data[index][2],frame=player.currentTime*32;
+   if(repeat.checked){
+     const start=bearing*n+sections[selected][1],end=bearing*n+(sections[selected+1]?.[1]??n);
+     if(frame>=end||frame<start-.2)player.currentTime=start/32;
+   }else{
+     bearing=Math.min(7,Math.floor(frame/n));
+     selected=sections.findLastIndex(a=>a[1]<=frame-bearing*n+.01);
+     mark(moves,selected);mark(directions,bearing);
+   }
+ }
+ requestAnimationFrame(watch)
+}
+repeat.onchange=()=>{if(repeat.checked)jump(bearing,selected)};
+function button(p,t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;p.append(b)}
+function mark(p,i){[...p.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+function choose(i){
+ index=i;moves.replaceChildren();
+ const panel=document.getElementById('checks');panel.replaceChildren();
+ for(const [row,label] of [[[4,'Corte'],[6,'Corrupção']],[[4,'Mordida'],[5,'Sopro'],[6,'Ferrão']],[[4,'Punho'],[5,'Reflexo']]][i].concat([['mov','Marcha e reações']])){
+   const a=document.createElement('a'),img=new Image();
+   a.href=img.src=i+'-'+row+'.png?v=8';img.style.width='100%';img.alt=label;
+   a.append(label,img);panel.append(a)
+ }
+ const actions=[['Marcha',0],...[[['Corte',72],['Corrupção',120]],[['Mordida',72],['Sopro',105],['Ferrão',180]],[['Punho',72],['Reflexo',126]]][i]];
+ actions.push(['Impacto',data[i][2]-48],['Impacto exposto',data[i][2]-24]);
+ sections=actions;selected=bearing=0;
+ actions.forEach(([label],j)=>button(moves,label,()=>jump(bearing,j)));mark(moves,0);
+ const [file,name,n,info]=data[i];player.poster=file+'.png?v=8';player.src=file+'.mp4?v=8';
+ document.querySelector('#open').href=player.src;details.textContent=info;mark(list,i);mark(directions,0);history.replaceState(null,'','#'+file)
+}
+data.forEach(([file,name],i)=>button(list,name,()=>choose(i)));
+['L','SE','S','SO','O','NO','N','NE'].forEach((t,d)=>button(directions,t,()=>jump(d,repeat.checked?selected:0)));
+requestAnimationFrame(watch);
+for(const v of [.25,.5,1])button(tools,v+'×',()=>player.playbackRate=v);
+button(tools,'−1 quadro',()=>{player.pause();player.currentTime-=1/32});
+button(tools,'+1 quadro',()=>{player.pause();player.currentTime+=1/32});
+choose(Math.max(0,data.findIndex(d=>'#'+d[0]===location.hash)));
+</script></html>

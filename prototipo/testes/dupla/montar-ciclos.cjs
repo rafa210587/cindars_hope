@@ -1,12 +1,14 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const {kits,catalog}=require('../../grimorio');
-const current=process.argv.includes('--porte');
+const final30=process.argv.includes('--revisao30');
+const atlas=process.argv.includes('--atlas27'),current=final30||atlas||process.argv.includes('--porte');
+if(final30)assert(!atlas&&!process.argv.includes('--porte'),'Escolha uma única versão para os ciclos');
 if(process.argv.includes('--publicar')){
  assert(current,'Publicação requer --porte');
  assert(!process.argv.some(x=>x==='--pranchas'||x==='--parcial'||x.startsWith('--lote=')),'Publicação requer montagem completa');
 }
-const root=current?'Library/CiclosPorte/':'Library/Ciclos30/',out=current?'Library/CiclosPorte/videos/':'Library/Ciclos30/videos/';
+const root=final30?'Library/CiclosFinais30/':atlas?'Library/CiclosAtlas27/':current?'Library/CiclosPorte/':'Library/Ciclos30/',out=final30?root+'videos/':atlas?'Library/CiclosAtlas27/videos/':current?'Library/CiclosPorte/videos/':'Library/Ciclos30/videos/';
 const bin='Library/revisao-codecs/imageio_ffmpeg/binaries/',ff=bin+fs.readdirSync(bin).find(n=>n.endsWith('.exe'));
 fs.mkdirSync(out,{recursive:true});
 const dirs=['right','upright','up','upleft','left','downleft','down','downright'],labels=['L','NE','N','NO','O','SO','S','SE'];
@@ -16,6 +18,7 @@ function processClips(){
  const manifest={},lines=['npc,id,rumo,ativacao_ms,ultimo_pulso_ms,fim_ms,pulsos,pv_final,quadros,aliado_antes,aliado_depois,heroi_antes,heroi_depois,alvo_antes,alvo_depois,tronco_antes,tronco_depois'],peaks=[];
  let movies=0,frames=0,pulses=0;
  for(const [key,kit] of kits){
+   if(atlas&&['npc_gurd','npc_brumdar','npc_sael'].includes(key))continue;
    if(batch!=null&&[...kits.keys()].indexOf(key)%6!==Number(batch))continue;
    const ids=kit.ids.filter(id=>catalog[id].fx);
    assert.equal(ids.length,12);
@@ -40,6 +43,12 @@ function processClips(){
      const spans=[],input=[],starts=[],overlay=[],cuts=[];
      for(const [i,l] of logs.entries()){
        const rows=l.rows;
+       if(final30&&process.argv.includes('--publicar')){
+         const previous=['npc_gurd','npc_brumdar','npc_sael'].includes(key)?'CiclosPorte':'CiclosAtlas27';
+         const old=JSON.parse(fs.readFileSync('Library/'+previous+'/'+key+'/'+paths[i]+'.json'));
+         for(const k of ['at','last','ms','expires','pulses'])assert.equal(l[k],old[k],sources[i]+' '+k);
+         assert.deepEqual(rows.map(r=>r.slice(0,3)),old.rows.map(r=>r.slice(0,3)),sources[i]);
+       }
        assert(l.dir===dirs[i]&&l.ally===key&&l.skill===id&&l.enemy==='enemy_kobold_scout'&&l.pulses===l.expected&&l.pulses>0&&l.ms>=l.last+1400&&l.ms===rows.at(-1)[0]&&(!l.expires||l.ms>=l.expires));
        assert(rows.every((r,j)=>r[0]===(l.tail!=null&&j>l.tail/100?l.tail+(j-l.tail/100)*500:100*j)&&(!j||r[1]>=rows[j-1][1]))&&rows.at(-1)[1]===l.expected);
        const sums=Array(8).fill(0);
@@ -68,9 +77,9 @@ function processClips(){
      if(encode){
        const title=kit.name+'   /   '+catalog[id].name+'   ·   '+id;
        const filters=['untile=4x8',"select='"+spans.join('+')+"'",'settb=1/10','setpts=N','scale=800:384:flags=neighbor','pad=840:500:20:72:color=0x122025',
-         text(title,420,6,22),text('Antes',220,38,20),text('Depois',620,38,20,'9ae2cb'),...overlay];
+         text(title,420,6,22),text(final30?'Efeito anterior':atlas?'Sprite anterior':'Antes',220,38,20),text(final30?'Efeito atual':atlas?'Sprite atual':'Depois',620,38,20,'9ae2cb'),...overlay];
        const tmp=dest+'.tmp.mp4';
-       execFileSync(ff,['-v','error','-y','-threads','2','-f','image2pipe','-framerate','10/32','-c:v','png','-i','pipe:0','-filter_threads','1','-vf',filters.join(','),'-threads','2','-r','10','-c:v','libx264','-preset','veryfast','-g','10','-pix_fmt','yuv420p','-crf','15','-movflags','+faststart',tmp],{input:Buffer.concat(input)});
+       execFileSync(ff,['-v','error','-y','-threads','2','-f','image2pipe','-framerate','10/32','-c:v','png','-i','pipe:0','-filter_threads','1','-vf',filters.join(','),'-threads','2','-r','10','-c:v','libx264','-preset',atlas?'ultrafast':'veryfast','-g','10','-pix_fmt','yuv420p','-crf','15','-movflags','+faststart',tmp],{input:Buffer.concat(input)});
        fs.renameSync(tmp,dest);
        fs.writeFileSync(root+key+'/'+id+'.feito',String(n));
      }
@@ -81,7 +90,7 @@ function processClips(){
  console.log({movies,frames,pulses});
  if(batch!=null)return true;
  fs.writeFileSync(root+'picos.json',JSON.stringify(peaks));
- if(current&&(movies===360||process.argv.includes('--pranchas'))){
+ if(!atlas&&current&&(movies===360||process.argv.includes('--pranchas'))){
    const review={};
    for(const {key,id,dir,region,after,ms} of peaks){
      if(!['aliado','tronco'].includes(region))continue;
@@ -95,14 +104,15 @@ function processClips(){
    fs.writeFileSync(root+'selecionados.json',JSON.stringify(review,null,2));
  }
  if(process.argv.includes('--pranchas'))return true;
- if(movies===360){
-   assert.equal(lines.length,2881);
+ if(movies===(atlas?324:360)){
+   assert.equal(lines.length,1+movies*8);
    fs.writeFileSync(out+'videos.js','globalThis.ciclosFilmados='+JSON.stringify(manifest)+';\n');
    fs.writeFileSync(out+'ciclos.csv',lines.join('\n')+'\n');
    if(process.argv.includes('--publicar')){
-     const target='prototipo/evidencia/ciclos-elenco/';
+     const target=final30?'prototipo/evidencia/ciclos-finais30/':atlas?'prototipo/evidencia/atlas27/ciclos/':'prototipo/evidencia/ciclos-elenco/';
+     fs.mkdirSync(target,{recursive:true});
      const clips=Object.entries(manifest).flatMap(([key,items])=>items.map(item=>key+'-'+item.id+'.mp4'));
-     assert.equal(new Set(clips).size,360);
+     assert.equal(new Set(clips).size,movies);
      for(const file of clips)assert(fs.statSync(out+file).size>0,file);
      for(const file of [...clips,'ciclos.csv','videos.js'])fs.copyFileSync(out+file,target+file);
    }

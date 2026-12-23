@@ -275,6 +275,13 @@
       globalThis.GrimorioEfeitos?.guardianBehind(ctx,owner.x*W,owner.y*H,f.now-ev.at,ev.rank||1);
     }
   }
+  // drawGround roda após os atores. Os pilares devem ficar sob o elenco inteiro.
+  function drawPillars(ctx,s,t,W,H){
+    const f=frame(s,t);
+    for(const ev of f.events)if(ev.kind==='release'&&ev.art==='action_mirror_golem_melee'){
+      hostile.release(ctx,ev,f.now-ev.at,W,H);
+    }
+  }
   function drawGround(ctx,s,v,t,W,H){
     if(!s.adv)return;
     const f=frame(s,t),catalog=globalThis.AventuraDados;
@@ -554,6 +561,48 @@
     frame.bodyHeight=reference;frame.singlePose=true;frame.authoredSides=tex.authoredSides;
     return frame;
   }
+  // Sopro em pixels locais. O tempo do release move o fogo mesmo quando
+  // a pose da boca é mantida. A frente alcança o alvo no primeiro contato.
+  const flames=[];
+  function drawBreath(ctx,unit,distance,progress){
+    const frame=Math.min(47,Math.floor(48*sat(progress)));
+    let c=flames[frame];
+    if(!c){
+      c=document.createElement('canvas');c.width=68;c.height=40;
+      const g=c.getContext('2d'),p=frame/48;
+      const colors=['#b93518','#e24a0a','#ff7913','#ffaf18','#ffdb36','#fff882','#ffffd8'];
+      const tail=Math.max(0,(p-.70)*260);
+      const heat=Math.max(0,1-Math.max(0,p-.69)*4.1);
+      for(let x=0;x<62&&heat>0;x++){
+        const u=x/60,phase=x*.29-frame*.84;
+        const bend=u*(2*Math.sin(phase*.61)+Math.sin(phase*1.45));
+        const wave=Math.sin(phase)+.53*Math.sin(phase*1.83);
+        const radius=(2+u*(10+wave*2.7+2*Math.sin(frame*.87)))*Math.min(1,(62-x)/9)*heat;
+        const center=20+bend;
+        for(let y=Math.floor(center-radius-3);y<=center+radius+3;y++){
+          const ridge=Math.sin(y*1.7+phase*.78)*u;
+          const front=tail+ridge*6;
+          if(x<front)continue;
+          const v=Math.abs(y-center+ridge)/(radius+.1)+u*.12;
+          const q=Math.floor(6.9-6.6*v+.65*Math.sin(phase+y*.7)-Math.max(0,p-.68)*7);
+          if(q<0)continue;
+          g.fillStyle=colors[Math.min(q,6)];g.fillRect(x,y,1,1);
+        }
+      }
+      // Faíscas ultrapassam a língua principal e esfriam separadamente.
+      for(let i=0;i<24;i++){
+        const age=(frame+i*7)%15;
+        if(frame-age>31||age>frame+4)continue;
+        const x=8+(i*13%28)+age*(2+i%3);
+        const y=20+(i%2?1:-1)*(3+(i*17%8)+age*.45)+Math.sin(age+i)*2;
+        g.fillStyle=colors[Math.max(0,5-Math.floor(age*.4))];
+        g.fillRect(x,Math.round(y),age<7?2:1,1);
+      }
+      flames[frame]=c;
+    }
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(c,0,-20*unit,68*Math.min(2.2*unit,distance/58),40*unit);
+  }
   function drawEnemy(ctx,s,v,t,e,x,y,height,W,H,atlas,first,drawSprite,shadow){
     const f=frame(s,t),now=f.now,base=artBase(e,atlas),mode=globalThis.AventuraDados?.enemies[e.type]?.move||'';
     if(f.study)t/=1000;
@@ -601,7 +650,7 @@
       }
     }
     const massive=globalThis.AventuraDados?.massive?.(e)??e.boss;
-    const framePose=player?.sequence(e.type,{pending:warning,release,impact:massive?null:impact,
+    const framePose=player?.sequence(e.type,{pending:warning,release,impact:massive&&!iso?.trio2D?.includes(e.type)?null:impact,
       impactAge:impact?now-impact.at-effectDelay(f.events,impact):0,now,clock:f.clock,time:t,motion:m,moving,
       duration:warning?(warning.duration||action?.windup||.5):mirrorMove?200:(iso?.duration(e.type,attackId)||globalThis.ArsenalVisual?.enemyDuration(action)||400)});
     // Um evento sem pose de ataque não deve virar uma passada contra o deslocamento.
@@ -781,11 +830,21 @@
     if(warning?.execution)ctx.filter='sepia(.85) saturate(4) hue-rotate(315deg) brightness(1.25)';
     if(!f.study&&y>s.y*H&&overlap(s,e,W,H,height))rim(ctx,'#ed997bd9');
     ctx.translate(x+dx,y+lift);ctx.rotate(angle);ctx.scale(sx,sy);
-    const body=acabamento(ctx,f,e.type,tex,height);
+    const breath=release&&tex?.breath;
+    const body=acabamento(ctx,f,e.type,breath?breath.body:tex,height);
     if(painted){
       // O sinal que selecionou a mão da espada deve ser o mesmo usado na projeção.
       const side=e.type==='enemy_corrupted_bone_knight'&&phase?phase.facing:m.facing;
       player.draw(ctx,body,e.type,painted,side,height);
+      if(breath){
+        const unit=height/68,mx=breath.x*unit,my=breath.y*unit;
+        const aimX=release.tx*W-x-dx-mx,aimY=release.ty*H-y-lift-19-my;
+        // O alcance de dano continua sendo da simulação. Evita ampliar
+        // indefinidamente quando o alvo já saiu do alcance.
+        const progress=(now-release.at)/iso.duration(e.type,attackId);
+        ctx.translate(mx,my);ctx.rotate(Math.atan2(aimY,aimX));
+        drawBreath(ctx,unit,Math.hypot(aimX,aimY),progress);
+      }
     }else if(bite){
       const cell=biteTexture.naturalWidth/4,cellHeight=biteTexture.naturalHeight;
       const w=Math.round(height*cell/cellHeight);
@@ -1347,7 +1406,7 @@
           }
           ctx.restore();continue;
         }
-        if(!(ev.art==='action_rot_beetle_melee'&&biteTexture?.naturalWidth))
+        if(ev.art!=='action_mirror_golem_melee'&&!(ev.art==='action_rot_beetle_melee'&&biteTexture?.naturalWidth))
           hostile.release(ctx,ev,age,W,H);
       }else if(ev.kind==='block'&&age<560)rune(ctx,x,y,age/560,palette.ward,'ward');
       else if(ev.kind==='mine'&&age<310)burst(ctx,tx,ty,age/310,palette.earth,16);
@@ -1372,7 +1431,7 @@
     const base=artBase(e,atlas);
     drawSprite(ctx,atlas[base]?base:atlas[base+'_idle']?base+'_idle':base+'_walk',0,0,52);
   }
-  const api={portrait,studyFrame,castArt,element,shape,drawEnemy,drawEffects,drawGuardians,drawGround,drawShield,footprint,heroRim,attackAge,contactAge};
+  const api={drawPillars,portrait,studyFrame,castArt,element,shape,drawEnemy,drawEffects,drawGuardians,drawGround,drawShield,footprint,heroRim,attackAge,contactAge};
   globalThis.CombateAnimado=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();

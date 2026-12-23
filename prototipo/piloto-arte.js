@@ -584,10 +584,15 @@ const Oficina = (() => {
       }
       line(dark,at(0,-4),at(0,4),3);
     }
+    // A ferramenta levantada continua no plano da mão nas vistas frontais.
+    const behindBody=p.back||(g?.pitch>1&&!(opt.oficioRevisto&&g.kind==='hammer'&&dy>0));
     function accessory(){
       if(!g)return;
       const {kind,t,p:old,pulse}=g,h=right.hand;
-      if(opt.oficioRevisto&&globalThis.FerramentasOficio?.special(g,h,dx,dy,{line,rect,dot,oval,gem,between}))return;
+      if(opt.oficioRevisto&&globalThis.FerramentasOficio?.special(g,h,dx,dy,{line,rect,dot,oval,gem,between})){
+        if(kind==='hammer')part(h,h,3,3,costume?.skin||skin);
+        return;
+      }
       if(old.oficio||old.survival){
         const unit=QuadrosPersonagem[old.key].height/66;
         const draw=old.oficio?OficioVisual.tool:SobrevivenciaVisual.held;
@@ -781,7 +786,7 @@ const Oficina = (() => {
         part(left.hand,left.hand,3,3,palm);
         line(palm[3],dot(left.hand,-1,-1),dot(left.hand,1,-1),1);
       }
-      if(p.back||g?.pitch>1)accessory();
+      if(behindBody)accessory();
       if(dualFar)offhand();
       if(mount?.behind)shield(mount);
     });
@@ -815,13 +820,14 @@ const Oficina = (() => {
       if(onBack&&p.back&&!opt.hideStarter)carry();
       if(mount&&!mount.behind)shield(mount);
       if(p.dual&&!onBack&&!dualFar)offhand();
-      if(!rear&&p.joined&&!left.near){
+      if(!rear&&p.joined&&!left.near&&!inFront(left)){
         part(between(left.elbow,left.hand,.35),left.hand,3,3,fabric);
       }
       if(!right.near&&(p.overhead||p.highGuard)&&right.hand[0]>chest[0]+5)arm(right);
       if(!rear)held();
-      if(!p.back&&!(g?.pitch>1))accessory();
-      if(!onBack&&!rear){
+      if(!behindBody)accessory();
+      const broadGrip=opt.stance?.gripSpacing&&p.joined&&p.cut&&!onBack&&!rear;
+      if(!onBack&&!rear&&!broadGrip){
         const h=p.bow?left.hand:right.hand;
         if(!p.bow&&p.cut){
           const palm=costume?.skin||(leather?boot:skin);
@@ -852,6 +858,22 @@ const Oficina = (() => {
         ctx.clip();
         arm(right);
         ctx.restore();
+      }
+      if(broadGrip){
+        // A manga frontal já foi pintada. Feche os dedos por cima do cabo
+        // e preserve a faixa de madeira visível entre as duas mãos.
+        const palm=costume?.skin||skin;
+        const [u,v]=p.blade,mag=Math.hypot(u,v)||1;
+        const along=(h,d,k)=>dot(h,(d*u-k*v)/mag,(d*v+k*u)/mag);
+        for(const {hand,elbow} of [left,right]){
+          const wrist=between(elbow,hand,.68);
+          part(wrist,wrist,4,4,boot);
+          part(hand,hand,3,3,palm);
+          for(const d of [-1,1]){
+            line(palm[1],along(hand,d,-2),along(hand,d,2));
+            line(palm[4],along(hand,d,-2),along(hand,d,0));
+          }
+        }
       }
       adorn('frente');
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Criaturas quadro a quadro"
+  short_description: "Desenhar e exportar poses em pixel art com Lua e Aseprite"
+  default_prompt: "Use $pixel-art-creature-cels para preparar uma animação de criatura a partir da sprite aprovada."

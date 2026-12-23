@@ -51,6 +51,75 @@ async function battleUrl(){
 async function main(){
   const {targetId}=await c('Target.createTarget',{url:'about:blank'});session=(await c('Target.attachToTarget',{targetId,flatten:true})).sessionId;
   await c('Runtime.enable');await c('Page.enable');await viewport(1200,900);
+  if(process.argv.includes('--galeria-trio')){
+    await c('Page.navigate',{url:require('node:url').pathToFileURL(path.join(out,'trio-feras/index.html')).href});
+    await until("document.querySelectorAll('#list button').length===3");
+    for(let i=0;i<3;i++){
+      await evaluate('list.children['+i+'].click()');
+      await until("player.readyState>=1&&sheet.naturalWidth===2560");
+      assert.equal(await evaluate('(()=>{celNext.click();const c0=cel;celNext.click();const stepped=cel===(c0+1)%16;celToggle.click();return stepped})()'),true);
+      assert.equal(await evaluate('player.duration'),[56.25,70.5,55.75][i]);
+      await evaluate("tools.querySelector('button').click();directions.children[6].click()");
+      await until('player.currentTime>20&&!player.seeking&&player.readyState>=2');
+      console.log(await evaluate("player.pause();[details.textContent,player.currentTime,player.playbackRate]"));
+      await until("Array.from(document.querySelectorAll('#checks img')).every(im=>im.complete&&im.naturalWidth>0)");
+      assert.equal(await evaluate("document.querySelectorAll('#checks img').length"),i===1?4:3);
+      await evaluate("moves.lastElementChild.click()");
+      await until("!player.seeking&&player.readyState>=2");
+      assert.equal(await evaluate("player.pause();Math.abs(player.currentTime-(player.duration*7/8-.75))<.4"),true);
+      await evaluate("moves.children["+(i===1?2:0)+"].click();repeat.click();player.playbackRate=1");
+      await until("!player.seeking&&player.readyState>=2");
+      const start=await evaluate("bearing*data[index][2]/32+sections[selected][1]/32");
+      await evaluate("player.currentTime=(bearing*data[index][2]+sections[selected+1][1]-2)/32");
+      await until("!player.seeking&&Math.abs(player.currentTime-"+start+")<.5");
+      await evaluate("player.pause();repeat.click()");
+    }
+    assert.deepEqual(errors,[]);console.log('PASS · Trio · vídeos, pranchas e reações');return;
+  }
+  if(process.argv.includes('--galeria-bestia')){
+    await c('Page.navigate',{url:new URL('evidencia/refino-13/bestiario.html',await battleUrl()).href});
+    await until("document.querySelector('output')?.value.includes('/ 16')");
+    let total=0;
+    for(let offset=0;offset<178;offset+=10)total+=await evaluate(`(async()=>{
+      playing=false;
+      const batch=ids.slice(${offset},${offset+10});
+      for(const id of batch){
+        sel.value=id;await reset();
+        if(!loaded)throw Error(id);
+        for(const i of [0,4]){
+          act.selectedIndex=i;k=8;paint();
+          for(let d=0;d<8;d++){
+            const a=d*Math.PI/4,x=1+Math.round(Math.cos(a)),y=1+Math.round(Math.sin(a));
+            const data=ctx.getImageData(160*x,160*y,160,160).data;
+            if(!data.some((v,j)=>j%4===3&&v>100))throw Error(id+' '+i+' '+d);
+          }
+        }
+      }
+      return batch.length;
+    })()`);
+    assert.equal(total,178);assert.deepEqual(errors,[]);console.log('Bestiário',total);
+    if(process.env.PROTO_REVIEW13==='bestia178')await require('./review13.cjs')({base,out,c,evaluate,errors,assert,viewport,until,sleep});
+    return;
+  }
+  if(process.argv.includes('--galeria-poderes')){
+    await c('Page.navigate',{url:new URL('evidencia/auditoria-poderes/index.html#spells-spell_ice_nova',await battleUrl()).href});
+    await until("document.querySelector('#frame')?.naturalWidth===1260");
+    assert.equal(await evaluate("entry.value"),'spell_ice_nova');
+    let total=0;
+    for(const k of await evaluate('Object.keys(sets)')){
+      const n=await evaluate(`(async()=>{
+        group.value='${k}';group.onchange();
+        for(let i=0;i<entry.length;i++){
+          const im=q('frame');await im.decode();
+          if(im.naturalWidth!==1260||im.naturalHeight!==(['spell_ice_nova','senya_rupture'].includes(entry.value)?840:356)||!im.src.endsWith('-'+entry.value+'.png'))throw Error(im.src);
+          q('next').click();
+        }
+        return entry.length;
+      })()`);
+      console.log(k,n);total+=n;
+    }
+    assert.equal(total,491);assert.deepEqual(errors,[]);return;
+  }
   if(process.argv.includes('--elenco')){
     await c('Page.navigate',{url:new URL('evidencia/elenco.html',await battleUrl()).href});
     await until('document.querySelector("#status")?.textContent.includes("Selecione um morador")');
@@ -139,8 +208,23 @@ async function main(){
   if(process.argv.includes('--jogo')){
     await c('Network.enable');
     const elder=process.argv.includes('--anciao'),long=process.argv.includes('--corredores')||elder,skirmish=process.argv.includes('--cerco'),hitboxes=process.argv.includes('--hitboxes')||skirmish||long;
-    await c('Page.navigate',{url:process.argv.includes('--batalhas')||hitboxes?(await battleUrl())+(process.argv.includes('--duelo-fio')||process.argv.includes('--elenco-rig')?'?articulados=1':''):process.argv.includes('--local')?require('node:url').pathToFileURL(path.join(base,'index.html')).href:'http://127.0.0.1:8785/index.html'});
-    await until("document.querySelector('#start')?.onclick!=null");
+    await c('Page.navigate',{url:process.argv.includes('--batalhas')||hitboxes?(await battleUrl())+(!process.argv.includes('--atlas27')&&!process.argv.includes('--revisao30')&&(process.argv.includes('--duelo-fio')||process.argv.includes('--elenco-rig'))?'?articulados=1':''):process.argv.includes('--local')?require('node:url').pathToFileURL(path.join(base,'index.html')).href:'http://127.0.0.1:8785/index.html'});
+    await until("document.querySelector('#start')?.onclick!=null",process.argv.includes('--revisao30')?1600:160);
+    if(process.argv.includes('--trio-feras')){
+      await until('globalThis.rigsProntos&&globalThis.BestiarioB');
+      await require('./trio-feras.cjs')(evaluate);
+      assert.deepEqual(errors,[]);return;
+    }
+    if(process.argv.includes('--comparar-criaturas')){
+      await until("globalThis.rigsProntos&&globalThis.BestiarioB");
+      await require('./comparar-criaturas.cjs')(evaluate);
+      assert.deepEqual(errors,[]);return;
+    }
+    if(process.argv.includes('--visor-poderes')){
+      await until("globalThis.VisorPoderes&&globalThis.rigsProntos");
+      await require('./auditar-visor.cjs')(evaluate);
+      assert.deepEqual(errors,[]);return;
+    }
     if(process.argv.includes('--ritmo')){
       const menu=async()=>{
         await evaluate(`document.querySelector('#title [data-panel="system"]').click()`);
@@ -371,7 +455,9 @@ async function main(){
         assert.equal(await evaluate('globalThis.rigsProntos'),true);
         await evaluate(fs.readFileSync(path.join(base,'testes/dupla/duelo.js'),'utf8')+';window.duelo=bancoAlcance.duel();true');
         const keys=await evaluate('[...Grimorio.kits.keys()]');
+        const atlas27=process.argv.includes('--atlas27');
         const only=process.argv.find(x=>x.startsWith('--npc='))?.split('=')[1].split(',');
+        if(atlas27)await evaluate('globalThis.validarAtlas27=true');
         if(only)assert(only.every(k=>keys.includes(k)));
         if(process.argv.includes('--grade-campo')){
           await require('./dupla/montar-elenco-visual.cjs')(evaluate,only||keys,!only);
@@ -397,11 +483,12 @@ async function main(){
         }
         if(process.argv.includes('--ia-elenco')){
           for(const key of only||keys){
-            const folder=path.resolve('Library/IA30',key);
+            if(atlas27&&['npc_gurd','npc_brumdar','npc_sael'].includes(key))continue;
+            const folder=path.resolve(process.argv.includes('--revisao30')?'Library/Revisao30':atlas27?'Library/Ataques27':'Library/IA30',key);
             // A câmera ainda interpola a posição ao iniciar ou trocar de aliado.
             if(process.argv.includes('--somente-tecnica'))await evaluate('duelo(7,false,true,"'+key+'",true,"ai-heavy").then(()=>true)');
             fs.mkdirSync(folder,{recursive:true});
-            for(const mode of process.argv.includes('--somente-tecnica')?['skill']:['light','heavy','skill']){
+            for(const mode of atlas27?['light','heavy']:process.argv.includes('--somente-tecnica')?['skill']:['light','heavy','skill']){
               const logs=[];
               for(let i=0;i<8;i++){
                 const {photo,log:l}=await evaluate('duelo('+i+',true,true,"'+key+'",true,"ai-'+mode+'")');
@@ -472,6 +559,7 @@ async function main(){
         const only=process.argv.find(x=>x.startsWith('--npc='))?.split('=')[1].split(',');
         if(only)assert(only.every(k=>keys.includes(k)));
         for(const key of only||keys){
+          if(process.argv.includes('--atlas27')&&['npc_sael','npc_brumdar','npc_gurd'].includes(key))continue;
           const dest=path.join(work,key);
           fs.mkdirSync(dest,{recursive:true});
           const log=await evaluate('elencoRig.prepare("'+key+'")');
@@ -481,7 +569,7 @@ async function main(){
               fs.writeFileSync(path.join(dest,'tira-'+(j/8)+'.png'),Buffer.from(image,'base64'));
             }
           }
-          fs.writeFileSync(path.join(dest,'dados.json'),JSON.stringify(log));
+          if(!process.argv.includes('--medir'))fs.writeFileSync(path.join(dest,'dados.json'),JSON.stringify(await evaluate('elencoRig.audit()')));
           console.log(key,log.cases,log.frames);
         }
         assert.deepEqual(errors,[]);return;
@@ -1072,4 +1160,4 @@ async function main(){
   console.log('PASS · versão portátil');
   assert.deepEqual(errors,[]);
 }
-main().catch(e=>{console.error(e,errors);process.exitCode=1}).finally(()=>{proc.kill();server?.close();});
+main().catch(e=>{console.error(e,errors);process.exitCode=1}).finally(()=>{proc.kill();server?.close();server?.closeAllConnections();});

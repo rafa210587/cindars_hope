@@ -1,11 +1,21 @@
 /* Visor do protótipo: amostras visuais com as mesmas poses, chão e efeitos usados na campanha. */
 (() => {
-  const W=420,H=178,textures=new Map();
+  const W=420,textures=new Map();
   function texture(url){
     if(!textures.has(url)){const image=new Image();image.src=url;textures.set(url,image);}
     const image=textures.get(url);return image.complete&&image.naturalWidth?image:null;
   }
+  // Um conjunto alternativo permite estudar a pose, mas não prova uso pela IA.
+  function previewActor(d,id){
+    const sets=Object.keys(d.sets).filter(k=>k.startsWith('actionset_')&&d.sets[k].actions?.includes(id)&&d.enemies[k.slice(10)]);
+    if(sets.length===1)return {type:sets[0].slice(10),via:'conjunto alternativo'};
+    const types=Object.keys(d.enemies).filter(k=>k.startsWith('enemy_')&&id.startsWith('action_'+k.slice(6)+'_'));
+    if(types.length===1)return {type:types[0],via:'nome da ação'};
+    if(id==='action_blackroot_thorn_shot'&&d.enemies.enemy_blackroot_sprout)return {type:'enemy_blackroot_sprout',via:'nome da espécie'};
+    return null;
+  }
   function mount(body,current={}){
+    let H=178;
     const d=AventuraDados,fx=CombateAnimado,atlas=QuadrosMundo;
     const choose=document.createElement('select'),group=document.createElement('select'),speed=document.createElement('select');
     const timeline=document.createElement('input'),play=document.createElement('button'),canvas=document.createElement('canvas');
@@ -30,11 +40,19 @@
     }
     function chooseAction(){
       age=0;timeline.value=0;const id=choose.value;
-      owner=owners.get(id);const enemy=group.value==='enemyActions';
+      const enemy=group.value==='enemyActions',candidate=enemy&&!owners.has(id)?previewActor(d,id):null;
+      owner=owners.get(id)||candidate?.type;
+      const wide=id==='spell_ice_nova'||id==='senya_rupture';
+      H=wide?420:178;
+      canvas.height=H;canvas.style.aspectRatio=W+'/'+H;
+      state.x=wide?.5:.29;state.y=wide?.53:.68;
+      canvas.dataset.preview=JSON.stringify(candidate);
+      canvas.dataset.owner=owner||'';
       const skill=d.skills[id],isWeapon=group.value==='light'||group.value==='heavy';
       releaseAt=enemy?1000*globalThis.CriaturasAnimadas.prepare(d.enemyActions[id],d.enemies[owner]?.boss):skill?.maxCharge?160+1000*(skill.chargeTime||1):160;
+      canvas.dataset.start=releaseAt;
       total=enemy?releaseAt+850:isWeapon?Math.max(1300,(globalThis.ArsenalVisual?.motion?.(id,group.value==='heavy',0)?.duration||.8)*1000+550):releaseAt+1290;
-      name.textContent=enemy?(owner?d.enemies[owner].name:'Ação de catálogo sem criatura equipada')+' · '+id:
+      name.textContent=enemy?(candidate?'Estudo por '+candidate.via+' · '+d.enemies[owner].name+' · uso não confirmado':owner?d.enemies[owner].name:'Ação de catálogo sem criatura equipada')+' · '+id:
         isWeapon?groups[group.value]+' · '+(d.weapons[id]?.name||'Desarmado'):skill?(Object.values(d.nodes).find(n=>n.action===id)?.description||skill.name):d.spells[id].name;
       timeline.max=total;canvas.setAttribute('aria-label',choose.selectedOptions[0]?.textContent);
     }
@@ -54,7 +72,7 @@
       const meleeSkill=id.startsWith('skill_melee'),rangedSkill=id.startsWith('skill_ranged');
       const px=state.x,py=state.y,melee=enemyAction?![1,2,3,9,10].includes(d.enemyActions[id].kind):armed?!['bow','staff','wand'].includes(family):meleeSkill;
       const targetDistance=melee?.09:ability?.shape===2?.22:.41;
-      const ex=px+targetDistance,ey=.67,elapsed=age-releaseAt;
+      const ex=px+targetDistance,ey=py-.01,elapsed=age-releaseAt;
       const travels=meleeSkill&&globalThis.CorpoGolpes?.travel(id);
       const landing=travels?{x:px+.6*(ex-px),y:py+.6*(ey-py)}:undefined;
       const waterTargets=id==='skill_crafting_irrigador_portatil'?[{x:px+.12,y:py+.10},{x:px+.20,y:py+.11},{x:px+.28,y:py+.08}]:undefined;

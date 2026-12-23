@@ -1,0 +1,4 @@
+interface:
+  display_name: "Direção de sprites com Opus e Codex"
+  short_description: "Delegar poses, revisar entregas e validar na câmera do jogo"
+  default_prompt: "Use $sprite-production-orchestration para coordenar um piloto de animação com fontes e comparação visual."

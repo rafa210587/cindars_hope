@@ -2,6 +2,10 @@
 
 2D pixel-art RPG + farm sim in Unity/C#. World: Vaalara / Cindar's Hope / Dornecia. Specs live in `.specs/`; never recreate `specs/` or `spec/`.
 
+## Visual regression checks
+
+For prototype NPCs, preserve the frozen 30-character reference described in AGENTS.md. Follow [the simulator procedure](prototipo/testes/SIMULACOES.md#referência-visual-v1) before replacing captures. For powers and monsters, distinguish catalog previews, simulated encounters and visual inspection.
+
 ## Initial reading
 
 Read this router, `docs/project/CURRENT_STATE.md` and the files relevant to the selected journey below.

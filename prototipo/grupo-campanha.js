@@ -43,7 +43,7 @@ function equipped(c,a,dir,action,motion){
  const body=a.views[dirs.indexOf(dir)];
 
  // O traje inicial dos moradores conserva as mangas e painéis próprios.
- const costume=own&&(!pilots[a.key]||a.key==='npc_brumdar')?body.native:body.opt.costume;
+ const costume=own&&(body.native.atlasIndividual||!pilots[a.key]||a.key==='npc_brumdar')?body.native:body.opt.costume;
  return {...body.opt,costume,id:g.id,dir,action:motion?'idle':action,gesture:motion,metalPalette:own&&a.key==='npc_alaric'?['#121e29','#1b2d40','#34495d','#566e83','#a3baca']:null,
   livery:own&&!a.dye?body.opt.livery:own&&a.key==='npc_sylveth'?['#1f2815','#354817','#4c6920','#769a30','#baca53']:null,
   insignia:own?(a.key==='npc_liora'?(ctx,p)=>wardrobe(ctx,p,costume.hem,motion):body.insignia):null,shield:!!g.shield&&!model.two,shieldType:g.shield.includes('tower')?'tower':'round',

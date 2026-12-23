@@ -535,6 +535,13 @@ globalThis.ElencoArticulado=(()=>{
           ctx.drawImage(sheet,cx-10,belt-3,20,5,-10,-2,20,5);
           patch(ctx,sheet,[10,0],cx,belt-1,4,4,3,3);
         }else{
+          if(id==='nymiriano'&&row===0){
+            // Na folha frontal os punhos ocupam x 31–38 e 56–62 até a barra azul.
+            const split=Math.round((hem+1)*(70-belt)/(end-belt));
+            ctx.drawImage(sheet,39,belt,16,70-belt,-drawWidth,0,drawWidth*2,split);
+            ctx.drawImage(sheet,34,70,26,end-70,-drawWidth,split,drawWidth*2,hem+1-split);
+            ctx.restore();return;
+          }
           const start=baker?68:belt;
           ctx.drawImage(sheet,cx-edge,source*96+start,edge*2,end-start,-drawWidth,0,drawWidth*2,hem+1);
         }
@@ -1629,16 +1636,21 @@ globalThis.ElencoArticulado=(()=>{
     }
     const coat=a.previewRig?.study&&!a.previewRig.armor;
     if(coat)a.previewRig.study.fit(opt,a,sheet,work);
+    if(work&&!coat&&!a.previewRig?.armor&&a.activity!=='sleep'&&globalThis.atlasElenco){
+      opt.rigKey=a.key;
+      globalThis.atlasElenco(opt,sheet);
+    }
     return {opt,frame,lift:coat?1.5:groundFit[id]||0,height:height*(coat ? .93 : 1)*(sizeFit[id]||1)*72/(hip+46+opt.stance.torso),width:.35*width+.65*scaleX};
   }
   // Uma superfície por identidade. A pose só é redesenhada quando o
   // quadro muda. A posição no mundo não entra na chave da animação.
   const byContext=new WeakMap();
   function draw(ctx,a,work,sheet,load){
-    if(a.key==='npc_sael'&&!a.previewRig?.armor&&a.previewRig?.study!==false&&
+    const special=!a.previewRig&&globalThis.visualCivilEspecial?.(a.key);
+    if(!special&&a.key==='npc_sael'&&!a.previewRig?.armor&&a.previewRig?.study!==false&&
        (!work||a.activity==='fish')&&a.activity!=='sleep')
       a={...a,previewRig:{...a.previewRig,study:SaelCamadas}};
-    if(a.key==='npc_brumdar'&&globalThis.Manequim&&
+    if(!special&&a.key==='npc_brumdar'&&globalThis.Manequim&&
        (!work||!a.previewRig?.armor&&(a.activity==='craft'||a.activity==='examine'))){
       const {opt,frame}=options(a,work,sheet,load);
       const size=a.height/96;
@@ -1654,11 +1666,15 @@ globalThis.ElencoArticulado=(()=>{
     const entry=last.get(a.key),buffer=entry.buffer;
     const tick=work||a.key==='npc_tibbet'?Math.floor(a.clock*24):0;
     const stamp=[a.previewRig?.study?.id,a.sector,opt.action,frame,a.activity,tick,work?.frame,Math.round((work?.contact||0)*32),JSON.stringify(a.previewRig?.proportions),armor?.suit,armor?.armorVariant].join('/');
-    if(entry.stamp!==stamp||entry.sheet!==sheet){
+    if(entry.stamp!==stamp||entry.sheet!==sheet||entry.special!==!!special){
       buffer.setTransform(2,0,0,2,0,0);
       buffer.clearRect(0,0,160,144);
       let complete=true;
       const resolve=url=>{const image=load(url);if(!image)complete=false;return image;};
+      if(!work&&!armor&&!a.previewRig?.study&&globalThis.atlasElenco){
+        opt.rigKey=a.key;
+        globalThis.atlasElenco(opt,sheet);
+      }
       opt.costume.draw=(slot,p,d)=>adorn(slot,p,d,a.key.slice(4),a,work,resolve,sheet);
       if(armor){
         const {chest,depth,waist,arm,forearm,thigh,hem,skin}=opt.costume;
@@ -1668,10 +1684,11 @@ globalThis.ElencoArticulado=(()=>{
           palm:Math.max(3,Math.round(arm*.65)),draw:(slot,p,d)=>identity(slot,p,d,a.key.slice(4),sheet)
         }});
       }
+      if(special)special(opt,work,a);
       const study=!armor&&a.previewRig?.study;
       const pose=study?.attach?.(Piloto.pose(opt,frame),a,work);
       Oficina.paint(buffer,null,opt,frame,'all',pose);
-      entry.sheet=sheet;entry.stamp=complete?stamp:null;
+      entry.sheet=sheet;entry.stamp=complete?stamp:null;entry.special=!!special;
     }
     const z=height*a.height/72,k=z*width;
     ctx.save();
@@ -1795,6 +1812,14 @@ globalThis.ElencoArticulado=(()=>{
         ctx.drawImage(sheet,s<0?34:54,66,6,10,cx-3,y,7,10);
       }
     };
+    if(globalThis.atlasElenco){
+      const {sleeve,pants,shoes}=opt.costume;
+      // Os três pilotos equipam a base de armadura mesmo com o traje inicial.
+      const base=['alaric','sylveth','liora'].includes(id)?costume:native;
+      const visual={rigKey:key,dir,costume:{...base,sleeve,pants,shoes}};
+      globalThis.atlasElenco(visual,sheet);
+      if(visual.atlasIndividual)Object.assign(native,visual.costume,{atlasIndividual:id});
+    }
     return {height:height*49*66/72,width,native,insignia,opt:{livery:opt.livery,portrait:opt.portrait,stance,costume}};
   }
   function identity(slot,p,d,id,sheet,study){

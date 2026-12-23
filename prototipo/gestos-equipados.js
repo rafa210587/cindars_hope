@@ -38,10 +38,13 @@ globalThis.GestosEquipados=(()=>{
       Object.assign(g,{push:-9*recoil,lean:-8*recoil,sink:6*recoil,twist:.56*recoil,
         hand:[1+4*recoil,11+3*recoil,23+10*recoil],recoil});
     }else if(['axe','pick','hoe','hammer'].includes(kind)){
-      const high=kind==='hammer'?Math.sin(Math.PI*sat((p.age-(p.age<450?0:260))/work.contact)):wind;
-      g.push=7*snap-4*high;g.sink=8*snap-high;g.lean=5*snap;g.twist=.57*high-.45*snap;
-      g.hand=[7+11*snap+4*high,11-6*snap,24+20*high-8*snap];
-      g.pitch=.42+1.04*high-.96*snap;
+      // A segunda preparação começa no primeiro impacto, sem trocar de pose aos 450 ms.
+      const rebound=kind==='hammer'&&p.age>=work.contact;
+      const high=kind!=='hammer'?wind:rebound?Math.sin(Math.PI*sat((p.age-work.contact)/260)):Math.sin(Math.PI*p.age/work.contact);
+      const strike=rebound?(1-high)*(1-ease((p.age-work.contact-260)/(work.end-work.contact-260))):snap;
+      g.push=7*strike-4*high;g.sink=8*strike-high;g.lean=5*strike;g.twist=.57*high-.45*strike;
+      g.hand=[7+11*strike+4*high,11-6*strike,24+20*high-8*strike];
+      g.pitch=.42+1.04*high-.96*strike;
     }else if(['kneel','sow','harvest','gather','patch','stamp','camp','dress'].includes(kind)){
       g.knees=pulse;g.sink=13*pulse;g.push=8*pulse;g.lean=6*pulse;g.bowHead=4*pulse;
       g.hand=[1+17*pulse,11-8*pulse,23-18*pulse+(kind==='dress'?4*pulse*Math.sin(8*Math.PI*t):0)];

@@ -4,14 +4,7 @@ const jobs={guard:'Guarda',craft:'Fabricação',listen:'Atendimento',examine:'In
 
 // Executada na página do simulador, com os atlas reais de ?articulados=1.
 async function capture(key,atlas){
- if(atlas&&!globalThis.atlasElenco){
-   for(const name of ['atlas-bracos','atlas-pernas','atlas-elenco']){
-     await new Promise((resolve,reject)=>{
-       const scr=document.createElement('script');
-       scr.onload=resolve;scr.onerror=()=>reject(Error(name));scr.src='testes/dupla/'+name+'.js';document.head.append(scr);
-     });
-   }
- }
+ if(!globalThis.atlasElenco)throw Error('A página do jogo não carregou os atlas');
  const H=HabitantesAnimados,G=GrupoCampanha,job=RotinasCidade.profiles[key].work[0];
  const images={},load=name=>images[name],actor=G.create(key);
  for(const name of ['arte/habitantes/'+key+'.png','arte/habitantes/oficios.png','arte/personagem.png']){
@@ -32,16 +25,7 @@ async function capture(key,atlas){
  const paint=Oficina.paint,sources=new Set();
  Oficina.paint=function(ctx,base,opt,frame,part,p){
    if(opt.rigKey!==key||opt.dir!==dir||!opt.portrait||p?.limbs.length!==2)throw Error(key+' rig '+opt.rigKey+' '+opt.dir+' '+dir);
-   if(atlas){
-     if(!actor.roupa){
-       const a=H.body(key,'npc',{x:0,y:0,dx:0,dy:1,moving:false,distance:0,sinceStop:0},H.porte(key,'town'),0);
-       actor.roupa=ElencoArticulado.options(a,null,actor.sheet,load).opt.costume;
-     }
-     const {sleeve,pants,shoes}=actor.roupa;
-     opt.costume={...opt.costume,sleeve,pants,shoes};
-     globalThis.atlasElenco(opt,actor.sheet);
-     if(!opt.atlasIndividual)throw Error('atlas ausente '+key);
-   }
+   if(!['npc_sael','npc_brumdar','npc_gurd'].includes(key)&&(opt.atlasIndividual||opt.costume.atlasIndividual)!==key.slice(4))throw Error('atlas ausente '+key);
    const points=p.limbs.flatMap(l=>[...l.hand,...l.elbow,...l.foot,...l.shoulder]);
    if(!points.every(Number.isFinite))throw Error(key+' articulações inválidas');
    poses.add(points.join());result.frames++;
@@ -108,6 +92,8 @@ async function capture(key,atlas){
 
 module.exports=async(evaluate,keys,publish)=>{
  const atlas=process.argv.includes('--atlas27');
+ const check=process.argv.includes('--conferir-v1');
+ if(check)assert(!atlas&&publish&&keys.length===30,'A conferência v1 exige o elenco completo');
  if(atlas)keys=keys.filter(k=>!['npc_gurd','npc_sael','npc_brumdar'].includes(k));
  const stage=atlas?'Library/Atlas27/':'Library/GradeCampo/',out=atlas?'prototipo/evidencia/atlas27/':'prototipo/evidencia/elenco-campo/',index={},report={};
  fs.mkdirSync(stage,{recursive:true});
@@ -122,7 +108,7 @@ module.exports=async(evaluate,keys,publish)=>{
  if(!publish)return;
  const hash=file=>require('node:crypto').createHash('sha256').update(fs.readFileSync('prototipo/'+file)).digest('hex');
  const files=new Set(['arte-hd/manifesto.js','rig-em-campo.js','habitantes-animados.js','elenco-articulado.js','grupo-campanha.js',
-   'piloto-arte.js',...['gestos-oficio.js','camadas-oficio.js','ferramentas-oficio.js','dupla.js','npcs.js','estilo-npcs.js','sael-brumdar.png','corpos.png','membros.png','heroi.png','gurd.png','rostos.png'].map(x=>'testes/dupla/'+x)]);
+   'piloto-arte.js','gestos-equipados.js','oficio-visual.js',...['atlas-bracos.js','atlas-pernas.js','atlas-elenco.js','gestos-oficio.js','camadas-oficio.js','ferramentas-oficio.js','dupla.js','npcs.js','estilo-npcs.js','sael-brumdar.png','corpos.png','membros.png','heroi.png','gurd.png','rostos.png'].map(x=>'testes/dupla/'+x)]);
  for(const key of keys){
    files.add('arte/habitantes/'+key+'.png');
    const sources=report[key].fontes;
@@ -132,10 +118,10 @@ module.exports=async(evaluate,keys,publish)=>{
    assert(sources.includes(key==='npc_gurd'?'testes/dupla/gurd.png':expected),key+' sem folha própria '+sources.join());
    if(['npc_sael','npc_brumdar'].includes(key))assert(sources.includes('testes/dupla/sael-brumdar.png'));
    if(atlas){
-     for(const f of ['atlas-bracos','atlas-pernas','atlas-elenco'])files.add('testes/dupla/'+f+'.js');
+     // Compare sempre com a versão preservada antes da integração.
      for(const action of ['andar','oficio'])for(let d=0;d<8;d++){
        const file=key+'-'+action+'-'+d+'.png';
-       assert(!fs.readFileSync(stage+file).equals(fs.readFileSync('prototipo/evidencia/elenco-campo/'+file)),file+' sem mudança');
+       assert(!fs.readFileSync(stage+file).equals(fs.readFileSync('prototipo/historico/npcs/antes-atlas27/'+file)),file+' sem mudança');
      }
    }
    const {alturas,porte}=report[key];
@@ -143,6 +129,9 @@ module.exports=async(evaluate,keys,publish)=>{
    assert(Math.abs(median/porte-1.52)<.21,key+' fora de escala '+median+'/'+porte);
  }
  assert.equal(Object.keys(index).length,atlas?27:30);
+ // Em caso de regressão, deixe as folhas novas no estágio, sem substituir a galeria.
+ require('./referencia30.cjs')(stage,keys);
+ if(check)return;
  fs.mkdirSync(out,{recursive:true});
  for(const key of keys)for(const action of ['andar','oficio'])for(let d=0;d<8;d++){
    const file=key+'-'+action+'-'+d+'.png';fs.copyFileSync(stage+file,out+file);

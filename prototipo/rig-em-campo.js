@@ -1,6 +1,5 @@
-// Prévia jogável do mesmo rig usado por compararGolpes. O relógio e o alvo
-// pertencem à partida. A opção não grava nada no personagem ou no save.
-if(new URLSearchParams(location.search).get('articulados')==='1'){
+// Aparência padrão da partida. O relógio, o alvo e o equipamento vêm do jogo.
+if(new URLSearchParams(location.search).get('articulados')!=='0'){
  globalThis.rigsProntos=(async()=>{
    const root='testes/dupla/';
    for(const id of ['dupla','npcs','estilo-npcs']){
@@ -20,16 +19,17 @@ if(new URLSearchParams(location.search).get('articulados')==='1'){
      const views=Piloto.dirs.map(dir=>ElencoArticulado.companion(key,dir,sheet));
      // Altura pintada do atlas em unidades do rig, do apoio até a cabeça.
      const painted={npc_sael:76,npc_brumdar:69,npc_gurd:60};
-     actors[key]={sheet,views,painted:painted[key]};
+     actors[key]={...GrupoCampanha.create(key),sheet,views,painted:painted[key]};
    }
    const dupla=Dupla(corpos,membros,gurd,heroi,rostos),smith=RigNpcs(dupla);
    globalThis.atlasNpcs=atlas;
    // Em outros corpos só transferir o movimento. Retrato e roupa pertencem à vista do NPC.
    globalThis.aplicarRigCompanheiro=(opt,actor,armor)=>{
      const key=actor.key;
+     opt.rigKey=key;
      if(key==='npc_gurd')dupla(opt,true,armor);
      else if(key==='npc_brumdar'||key==='npc_sael'){
-       const body={...actor,...actors[key]};
+       const body={...actor,sheet:actors[key].sheet,views:actors[key].views};
        smith(opt,body,armor);
        opt.tintedAtlas=npcTints.get(body.sheet);
      }else{
@@ -70,12 +70,38 @@ if(new URLSearchParams(location.search).get('articulados')==='1'){
        if(panel)opt.costume.panel=(ctx,p,art)=>panel(ctx,{...p,compactHem:true},art);
        opt.stance={...opt.stance,spread:(opt.stance.spread||0)+2};
      }
-     opt.rigKey=key;
    };
    const surface=document.createElement('canvas');
    surface.width=600;surface.height=510;
    const g=surface.getContext('2d');
    const mask=surface.cloneNode().getContext('2d');
+   // Duas armas, ferramentas e técnicas usam a composição por camadas do herói.
+   globalThis.aplicarVisualHeroi=(opt,armor)=>{
+     dupla(opt,false,armor);
+     opt.rigKey='hero';
+   };
+   // Estes três moradores têm folhas próprias. Preserve as mãos e os objetos
+   // da rotina civil em vez de equipar a arma de campanha.
+   const civilByKey=new Map(Object.keys(actors).map(key=>[key,(opt,work,a)=>{
+     if(work&&(a.activity==='fish'||a.activity==='craft')){
+       const t=(a.sinceStop??a.clock)/HabitantesAnimados.period(a.activity)%1;
+       const fish=a.activity==='fish',id='skill_crafting_quick_repair',dir=opt.dir;
+       const pose=fish?{action:'fish',age:t*1600,t,dir}:OficioVisual.pose(id,dir,t*OficioVisual.actions[id].end);
+       opt.gesture=GestosEquipados.gesture(pose,fish?'fish':'hammer');
+       opt.oficioRevisto=true;
+       opt.hideStarter=true;
+       opt.stance={...opt.stance,hands:[null,null]};
+     }
+     const civil=opt.costume.draw,stance=opt.stance;
+     aplicarRigCompanheiro(opt,actors[key],false);
+     opt.stance=stance;
+     const draw=opt.costume.draw;
+     opt.costume.draw=(slot,p,art)=>{
+       draw?.(slot,p,art);
+       if(work&&!opt.gesture&&slot===(p.back?'costas':'maos'))civil(slot,p,art);
+     };
+   }]));
+   globalThis.visualCivilEspecial=key=>civilByKey.get(key);
    globalThis.RigEmCampo=(ctx,base,x,y,height,opt,frame,actor,phase,armor)=>{
      if(opt.form||opt.gesture||opt.empty)return false;
      return pintar(ctx,base,x,y,height,opt,frame,actor,phase,armor);
@@ -87,7 +113,7 @@ if(new URLSearchParams(location.search).get('articulados')==='1'){
      const key=actor?.key||'hero';
      const orc=key==='npc_gurd';
      if(actor){
-       if(actors[key]&&!opt.empty)Object.assign(opt,GrupoCampanha.equipped(null,{...actor,...actors[key]},opt.dir,opt.action,null));
+       if(actors[key]&&!opt.empty)Object.assign(opt,GrupoCampanha.equipped(null,{...actor,views:actors[key].views},opt.dir,opt.action,null));
        aplicarRigCompanheiro(opt,actor,armor);
      }
      else dupla(opt,orc,armor);

@@ -107,6 +107,7 @@ globalThis.HeroiEquipado=(()=>{
       const phase=input.charge?frame/(Piloto.frames(opt.action,opt.id)-1):Math.min(1,start+input.age/input.recovery*(1-start));
       if(RigEmCampo(ctx,base,x,y,height,opt,frame,null,Number.isFinite(phase)?phase:0,!!a.worn?.armor))return true;
     }
+    if(input.world)globalThis.aplicarVisualHeroi?.(opt,!!a.worn?.armor);
     const pixels=input.world?scale*(ctx.getTransform?.().a??1):1;
     // Com zoom, componha as peças antes de reduzir para a grade da câmera.
     // O tamanho no mundo e os pontos de contato continuam em unidades da pose.

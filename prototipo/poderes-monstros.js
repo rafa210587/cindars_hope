@@ -90,6 +90,15 @@ function wind(g,s,x,y,p,hot){
  const c=s.colors,q=Math.floor(p*10);
  g.save();g.globalAlpha*=hot?1.35:1.55;
  const lift=10+p*13+sin(q*.85)*1.5;
+ // Duas marcas convergem no símbolo. Mantêm livre o centro do aviso e não sugerem outra área de dano.
+ if(s.id.endsWith('_special')){
+   const gap=round(17-7*p),cy=round(y-lift);
+   for(const side of [-1,1])for(let i=-3;i<=3;i++){
+     const u=x+side*(gap+Math.abs(i)*2);
+     tile(g,c[0],u-1,cy+2*i-1,5,4);
+     tile(g,hot?c[4]:c[3],u,cy+2*i,3,2);
+   }
+ }
  glyph(g,s,x,y-lift,hot?2:1,0,s.seed%2);
  for(let i=0;i<5;i++){
    const a=s.seed+i*2.4+q*.26,d=19-9*p+i;
@@ -179,7 +188,18 @@ function release(g,ev,age,W,H){
  }else{
    for(const point of ev.areas||[{x:buff?ev.x:ev.tx,y:buff?ev.y:ev.ty,radiusPx:ev.radiusPx}]){
      const cx=point.x*W,cy=point.y*H,r=point.radiusPx||26;
-     if(s.motif==='ember'&&globalThis.BrasasVaalara)BrasasVaalara.sprite(g,cx,cy,p,r);
+     if(s.motif==='ember'&&globalThis.BrasasVaalara){
+       if(id.endsWith('_special')){
+         // Desloca o brilho para as laterais após o impacto. O alvo continua visível entre as chamas.
+         g.save();g.globalAlpha*=Math.max(.16,.88-p*3);
+         BrasasVaalara.sprite(g,cx,cy,p,r);g.restore();
+         for(const side of [-1,1]){
+           const u=cx+side*r*(.38+.35*grow);
+           glyph(g,s,u,cy-5-8*p,1,0,side<0);
+           for(let i=0;i<4;i++)tile(g,c[2+i%3],u+side*sin(k*.4+i)*4,cy-6-((i*7+k*2)%23),2,3);
+         }
+       }else BrasasVaalara.sprite(g,cx,cy,p,r);
+     }
      else{
        if(id==='school_M11'){
          for(let j=0;j<18;j++){

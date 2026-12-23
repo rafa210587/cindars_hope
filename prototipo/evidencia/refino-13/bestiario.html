@@ -16,6 +16,7 @@ select,button{font:inherit;background:#252f3d;color:inherit;border:1px solid #6b
 <script src="../../chefes-animados.js"></script><script src="../../criaturas-lote-b.js"></script><script src="../../criaturas-lotes-iso.js"></script><script src="../../criaturas-isometricas.js"></script><script src="../../criaturas-animadas.js"></script>
 <main><small>CINDAR’S HOPE</small><h1>Bestiário em movimento</h1>
 <a href="previas/" style="color:#f4dfbc">Ver prévias estáticas e comparar com os originais</a>
+<a style="color:#9cdccc" href="../trio-feras/index.html">Campeão, wyvern e golem · vídeos de antes e depois</a> · <a style="color:#9cdccc" href="../auditoria-poderes/escala.png">Escala anterior ao trio</a>
 <div><button id="prev" aria-label="Anterior">‹</button><select id="species" aria-label="Criatura"></select><button id="next" aria-label="Próxima">›</button></div>
 <div><select id="action" aria-label="Movimento"></select><button id="pause">Pausar</button></div>
 <canvas width="480" height="480"></canvas>
@@ -27,20 +28,33 @@ ctx.imageSmoothingEnabled=false;
 const ids=Object.keys(FichasCriaturas).sort();
 ids.forEach((id,i)=>sel.add(new Option((i+1)+' / '+ids.length+' · '+id.replace(/^enemy_/,'').replaceAll('_',' '),id)));
 let playing=true,k=0,focus=0,last=0;
-function reset(){
+let loaded=false;
+async function reset(){
+  loaded=false;
+  const id=sel.value;
   act.replaceChildren();['Repouso','Deslocamento','Dano','Vulnerável'].forEach((s,i)=>act.add(new Option(s,i)));
   for(const [id,row] of Object.entries(FichasCriaturas[sel.value][2]))act.add(new Option(id.replace('action_'+sel.value.replace(/^enemy_/,'')+'_','').replaceAll('_',' '),row));
-  act.value=1;k=0;paint();
+  act.value=1;k=0;
+  ctx.clearRect(0,0,480,480);
+  try{
+    await Promise.all([IsoCriaturas.trioReady,IsoCriaturas.ready,IsoCriaturas.fixReady,BestiarioB.ready,LoteB.ready,ChefesAnimados.ready,
+      LotesIso.load(id)?.decode(),LotesIso.loadFix(id)?.decode()]);
+    if(id===sel.value){loaded=true;paint();}
+  }catch{if(id===sel.value)$('output').value='Falha ao carregar a arte';}
 }
 function paint(){
+  if(!loaded)return;
   ctx.clearRect(0,0,480,480);
   for(let i=0;i<8;i++){
     const a=i*Math.PI/4,dx=Math.round(Math.cos(a)),dy=Math.round(Math.sin(a));
     const {dir,facing}=CriaturasAnimadas.direction(dx,dy);
     const action=Object.keys(FichasCriaturas[sel.value][2])[act.selectedIndex-4];
-    const tile=CriaturasAnimadas.texture(sel.value,[Number(act.value),k],dir,facing,action);
+    const tile=CriaturasAnimadas.texture(sel.value,[Number(act.value),k],dir,facing,action,{facing});
     function draw(x,y,size){
-      ctx.save();ctx.translate(x,y);ctx.scale(facing,1);ctx.drawImage(tile,-size/2,-size/2,size,size);ctx.restore();
+      if(!tile)return;
+      ctx.save();ctx.translate(x,y+size*54/160);
+      CriaturasAnimadas.draw(ctx,tile,sel.value,[Number(act.value),k],facing,(tile.bodyHeight||FichasCriaturas[sel.value][1])*size/80);
+      ctx.restore();
     }
     if(i===focus){ctx.fillStyle='#394456';ctx.fillRect(160+160*dx,160+160*dy,160,160);draw(240,240,240);}
     draw(240+160*dx,240+160*dy,160);

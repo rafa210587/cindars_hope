@@ -20,3 +20,8 @@
 *.cs text eol=lf
 *.md text eol=lf
 *.json text eol=lf
+
+# Vídeos de campanha e galerias de animação
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+# A referência visual usa SHA-256 dos bytes originais.
+prototipo/historico/npcs/referencia-v1/** -text

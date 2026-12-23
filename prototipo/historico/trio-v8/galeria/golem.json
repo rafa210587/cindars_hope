@@ -1,0 +1,85 @@
+{
+  "length": 223,
+  "log": [
+    {
+      "dir": "Leste",
+      "id": "action_mirror_golem_melee",
+      "frame": 72
+    },
+    {
+      "dir": "Leste",
+      "id": "action_mirror_golem_special",
+      "frame": 126
+    },
+    {
+      "dir": "Sudeste",
+      "id": "action_mirror_golem_melee",
+      "frame": 295
+    },
+    {
+      "dir": "Sudeste",
+      "id": "action_mirror_golem_special",
+      "frame": 349
+    },
+    {
+      "dir": "Sul",
+      "id": "action_mirror_golem_melee",
+      "frame": 518
+    },
+    {
+      "dir": "Sul",
+      "id": "action_mirror_golem_special",
+      "frame": 572
+    },
+    {
+      "dir": "Sudoeste",
+      "id": "action_mirror_golem_melee",
+      "frame": 741
+    },
+    {
+      "dir": "Sudoeste",
+      "id": "action_mirror_golem_special",
+      "frame": 795
+    },
+    {
+      "dir": "Oeste",
+      "id": "action_mirror_golem_melee",
+      "frame": 964
+    },
+    {
+      "dir": "Oeste",
+      "id": "action_mirror_golem_special",
+      "frame": 1018
+    },
+    {
+      "dir": "Noroeste",
+      "id": "action_mirror_golem_melee",
+      "frame": 1187
+    },
+    {
+      "dir": "Noroeste",
+      "id": "action_mirror_golem_special",
+      "frame": 1241
+    },
+    {
+      "dir": "Norte",
+      "id": "action_mirror_golem_melee",
+      "frame": 1410
+    },
+    {
+      "dir": "Norte",
+      "id": "action_mirror_golem_special",
+      "frame": 1464
+    },
+    {
+      "dir": "Nordeste",
+      "id": "action_mirror_golem_melee",
+      "frame": 1633
+    },
+    {
+      "dir": "Nordeste",
+      "id": "action_mirror_golem_special",
+      "frame": 1687
+    }
+  ]
+}

@@ -113,6 +113,16 @@ Reaproveite movimentos por anatomia e ação. Preserve silhueta, proporções e 
 
 Para marcha no protótipo, comece por `node prototipo/testes/auditar-articulados.cjs`. Siga [movimento isométrico](.claude/skills/isometric-character-motion/SKILL.md) para criar poses e [revisão de animação](.claude/skills/animation-readability-audit/SKILL.md) para verificá-las. Registre separadamente as medições, as imagens inspecionadas e a aprovação humana.
 
+## Identidade de pixel art
+
+Cindar’s Hope usa sprites 2D. Preserve os desenhos aprovados, a paleta por material, os contornos e as proporções. Ao reaproveitar movimentos, mantenha o estilo de cada criatura. A técnica de volumes 3D pixelizados fica separada para outros jogos. Confira a origem real de cada pose, inclusive com o zoom da câmera. Diferencie rumos testados de vistas desenhadas.
+
+## Referência visual dos 30 NPCs
+
+Antes de alterar a arte, a escala, os movimentos ou o equipamento do elenco do protótipo, execute `node prototipo/testes/dupla/referencia30.cjs`. Preserve `prototipo/historico/npcs/referencia-v1/` e seu manifesto. Se faltar a cópia local, recupere o original. Nunca recrie a referência a partir do estado em análise.
+
+Antes de publicar, siga a [comparação visual do elenco](prototipo/testes/SIMULACOES.md#referência-visual-v1). Investigue divergências, inclusive mudanças de fonte sem diferença aparente. Mantenha mudanças intencionais em uma pasta candidata até aprovação visual explícita de uma nova versão. Compare também os ciclos de combate na câmera do jogo.
+
 ## Git
 
 Permitido ao agente:

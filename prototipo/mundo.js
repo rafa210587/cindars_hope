@@ -2750,6 +2750,7 @@
       const heroi=actors.at(-1);
       if(s.adv){
         ctx.save();ctx.scale(1/escalaEfeitos,1/escalaEfeitos);
+        globalThis.CombateAnimado?.drawPillars?.(ctx,s,t,W*escalaEfeitos,H*escalaEfeitos);
         globalThis.CombateAnimado?.drawGuardians?.(ctx,s,t,W*escalaEfeitos,H*escalaEfeitos,heroi.height*actorScale(s));
         ctx.restore();
       }
